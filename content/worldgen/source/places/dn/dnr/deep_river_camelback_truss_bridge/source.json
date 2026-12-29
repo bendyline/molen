@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.deep_river_camelback_truss_bridge",
+  "kind": "static-structure",
+  "title": "Deep River Camelback Truss Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.deep_river_camelback_truss_bridge",
+        "output": "assets/places/dn/dnr/deep_river_camelback_truss_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d15958166953f605ce5b221daaffaa57470e09b8c35fda87344f900396294496"
+      }
+    ],
+    "generators": [
+      {
+        "id": "deep_river_camelback_truss_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

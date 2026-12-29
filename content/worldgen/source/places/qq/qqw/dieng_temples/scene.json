@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Dieng Temples",
+  "seed": "dieng_temples",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      37.00672675127533,
+      39.30699920654297,
+      59.37067486454324
+    ],
+    "lookAt": [
+      0.2200002670288086,
+      5.034999847412109,
+      -0.6299998760223389
+    ],
+    "fov": 50
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.dieng_temples",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.48,
+              0.78,
+              0.38
+            ],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

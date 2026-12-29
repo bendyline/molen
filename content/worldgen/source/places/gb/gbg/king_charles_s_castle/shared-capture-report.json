@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.king_charles_s_castle",
-  "inputHash": "sha256:d19c182d3b383744565f9aafdb3baadb15ec7dc903c9e03aab1c86dec34ed90e",
-  "sourceHash": "sha256:a5dde57468df91f9d2ac863e84e8d6f4f5db39648961bc173328362fd259c5be",
-  "runtimeHash": "sha256:918b6a28c7e4363a69745b758636ff398edf85d351c781d3c71b02361ed83f03",
+  "inputHash": "sha256:35f2cfe39bf56b8c5aad7ce54840732c0acf06ca0b20bb337ed9e633210cf835",
+  "sourceHash": "sha256:73342cc2d704d1a5f678064baf8b137e88cb1b866a03648116e496a703b6d31f",
+  "runtimeHash": "sha256:e3f2cf881b1fb985359c3f8d3e295c4ba6dda44c1f3105b79509e447155ff9dc",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:78a65f964591a50860175fe9ff25182900dae6b9dfa8b0f04453769cdff6afbf",
+  "placementHash": "sha256:a871e507c00e2fa3e75b1e1016228abc221d570f529b89fae28f7fc2bfa0ae48",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_ashlar": {
       "path": "materials/stone_ashlar.matgraph.json",
@@ -23,12 +23,16 @@
     "matgraph:molen.worldgen.material.stone_granite": {
       "path": "materials/stone_granite.matgraph.json",
       "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
+    },
+    "matgraph:molen.worldgen.material.wood_vertical": {
+      "path": "materials/wood_vertical.matgraph.json",
+      "hash": "sha256:032b10ff6bed9e1af8e5f3fce2a7c51d02dbb169c203c94353a0bdcbdbadfb19"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:a5d297af124b6bb81ecab7bd901100f88836e1af8543e12aff04becedfe0692a",
+      "hash": "sha256:0b11a9e69299750e90f6e29e3e8d9e57c0c582e5c6c6a84c284a48c509223384",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -38,51 +42,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "king-charles-s-castle",
         "position": [
-          -63.90868670924101,
+          -63.908209451357834,
           0,
-          -63.57042686501518
+          -63.56818190170452
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2152,
+        "meshes": 4,
+        "triangles": 19900,
         "bounds": {
           "min": [
-            -16.44310290797148,
+            -16.512491830508225,
             0,
-            -11.869621200952679
+            -11.96832838607952
           ],
           "max": [
-            15.61145489232149,
-            4.279819011688232,
-            12.794960097875446
+            15.680848471005447,
+            4.880000114440918,
+            12.896646589506418
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -16.44310343780955,
+            -16.512492829392215,
             0,
-            -11.869621941990312
+            -11.968329622304992
           ],
           "max": [
-            15.611456674538513,
-            4.279819011688232,
-            12.794960766465698
+            15.680846066121177,
+            4.880000114440918,
+            12.896648404276805
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8867a1c2-c946-40ca-bcc7-77c4c2a8ee1c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "766f1bf1-e04b-4e74-a77c-51e3cd92abbe",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8f63541b-5a00-47ad-9684-d268650320c1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c03b6dfe-220b-4224-9485-7a063272e354",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "94352295-ae12-4dd0-8dfa-28f6c2b719da",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.king_charles_s_castle"
         ],
         "selectionBounds": [
-          -6.349542268191315,
-          49.96303921581766,
-          -6.347754781475964,
-          49.96418905947352
+          -6.349542261526533,
+          49.96303919565058,
+          -6.347754774811182,
+          49.964189039306916
         ],
         "terrainSamples": [
           {
@@ -101,25 +106,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2154
+        "draws": 5,
+        "renderedTriangles": 19902
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:5453cb35bc031352a5437216c3caf526c2c065de55dc6df9c517522abdadaa3f",
+      "hash": "sha256:f6eaa24107e32d1fbaf6fbe573bab3d579dcd5650b9cb424033c4c5e65ef4657",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -129,51 +141,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "king-charles-s-castle",
         "position": [
-          -63.90868670924101,
+          -63.908209451357834,
           0,
-          -63.57042686501518
+          -63.56818190170452
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2152,
+        "meshes": 4,
+        "triangles": 19900,
         "bounds": {
           "min": [
-            -16.44310290797148,
+            -16.512491830508225,
             0,
-            -11.869621200952679
+            -11.96832838607952
           ],
           "max": [
-            15.61145489232149,
-            4.279819011688232,
-            12.794960097875446
+            15.680848471005447,
+            4.880000114440918,
+            12.896646589506418
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -16.44310343780955,
+            -16.512492829392215,
             0,
-            -11.869621941990312
+            -11.968329622304992
           ],
           "max": [
-            15.611456674538513,
-            4.279819011688232,
-            12.794960766465698
+            15.680846066121177,
+            4.880000114440918,
+            12.896648404276805
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8867a1c2-c946-40ca-bcc7-77c4c2a8ee1c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "766f1bf1-e04b-4e74-a77c-51e3cd92abbe",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8f63541b-5a00-47ad-9684-d268650320c1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c03b6dfe-220b-4224-9485-7a063272e354",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "94352295-ae12-4dd0-8dfa-28f6c2b719da",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.king_charles_s_castle"
         ],
         "selectionBounds": [
-          -6.349542268191315,
-          49.96303921581766,
-          -6.347754781475964,
-          49.96418905947352
+          -6.349542261526533,
+          49.96303919565058,
+          -6.347754774811182,
+          49.964189039306916
         ],
         "terrainSamples": [
           {
@@ -192,25 +205,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2154
+        "draws": 5,
+        "renderedTriangles": 19902
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:6e9fe054c1b8ee002aa9471e5427724466903d62cad6b12e80744a8693e64658",
+      "hash": "sha256:982044f5c9bf9bfd5ecabec4fd6b3e2512f40afa2f0a865523185ec8eea13dd4",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -220,51 +240,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "king-charles-s-castle",
         "position": [
-          -63.90868670924101,
+          -63.908209451357834,
           0,
-          -63.57042686501518
+          -63.56818190170452
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2152,
+        "meshes": 4,
+        "triangles": 19900,
         "bounds": {
           "min": [
-            -16.44310290797148,
+            -16.512491830508225,
             0,
-            -11.869621200952679
+            -11.96832838607952
           ],
           "max": [
-            15.61145489232149,
-            4.279819011688232,
-            12.794960097875446
+            15.680848471005447,
+            4.880000114440918,
+            12.896646589506418
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -16.44310343780955,
+            -16.512492829392215,
             0,
-            -11.869621941990312
+            -11.968329622304992
           ],
           "max": [
-            15.611456674538513,
-            4.279819011688232,
-            12.794960766465698
+            15.680846066121177,
+            4.880000114440918,
+            12.896648404276805
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8867a1c2-c946-40ca-bcc7-77c4c2a8ee1c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "766f1bf1-e04b-4e74-a77c-51e3cd92abbe",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8f63541b-5a00-47ad-9684-d268650320c1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c03b6dfe-220b-4224-9485-7a063272e354",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "94352295-ae12-4dd0-8dfa-28f6c2b719da",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.king_charles_s_castle"
         ],
         "selectionBounds": [
-          -6.349542268191315,
-          49.96303921581766,
-          -6.347754781475964,
-          49.96418905947352
+          -6.349542261526533,
+          49.96303919565058,
+          -6.347754774811182,
+          49.964189039306916
         ],
         "terrainSamples": [
           {
@@ -283,25 +304,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2154
+        "draws": 5,
+        "renderedTriangles": 19902
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:901ad2f9a1cf61018bd108b764f3c61f2c5379b935c41f0cfca2470ee417ff9b",
+      "hash": "sha256:e36f6c1eea7ce5c5e5f3fac3a7f339d98ca520f050d8ebfd33ad28554c52628b",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -311,51 +339,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "king-charles-s-castle",
         "position": [
-          -63.90868670924101,
+          -63.908209451357834,
           0,
-          -63.57042686501518
+          -63.56818190170452
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2152,
+        "meshes": 4,
+        "triangles": 19900,
         "bounds": {
           "min": [
-            -16.44310290797148,
+            -16.512491830508225,
             0,
-            -11.869621200952679
+            -11.96832838607952
           ],
           "max": [
-            15.61145489232149,
-            4.279819011688232,
-            12.794960097875446
+            15.680848471005447,
+            4.880000114440918,
+            12.896646589506418
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -16.44310343780955,
+            -16.512492829392215,
             0,
-            -11.869621941990312
+            -11.968329622304992
           ],
           "max": [
-            15.611456674538513,
-            4.279819011688232,
-            12.794960766465698
+            15.680846066121177,
+            4.880000114440918,
+            12.896648404276805
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8867a1c2-c946-40ca-bcc7-77c4c2a8ee1c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "766f1bf1-e04b-4e74-a77c-51e3cd92abbe",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8f63541b-5a00-47ad-9684-d268650320c1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c03b6dfe-220b-4224-9485-7a063272e354",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "94352295-ae12-4dd0-8dfa-28f6c2b719da",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.king_charles_s_castle"
         ],
         "selectionBounds": [
-          -6.349542268191315,
-          49.96303921581766,
-          -6.347754781475964,
-          49.96418905947352
+          -6.349542261526533,
+          49.96303919565058,
+          -6.347754774811182,
+          49.964189039306916
         ],
         "terrainSamples": [
           {
@@ -374,25 +403,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2154
+        "draws": 5,
+        "renderedTriangles": 19902
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:4cb1458db6f8b8cdd0e2f84bc8d231f6f6d5ad441a3144341a385c99abd3c33d",
+      "hash": "sha256:7e823af0e479379277f0649c19995500327c91062f1901241477364c4240de41",
       "camera": {
         "name": "overview",
         "position": [
@@ -412,51 +448,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "king-charles-s-castle",
         "position": [
-          -63.90868670924101,
+          -63.908209451357834,
           0,
-          -63.57042686501518
+          -63.56818190170452
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2152,
+        "meshes": 4,
+        "triangles": 19900,
         "bounds": {
           "min": [
-            -16.44310290797148,
+            -16.512491830508225,
             0,
-            -11.869621200952679
+            -11.96832838607952
           ],
           "max": [
-            15.61145489232149,
-            4.279819011688232,
-            12.794960097875446
+            15.680848471005447,
+            4.880000114440918,
+            12.896646589506418
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -16.44310343780955,
+            -16.512492829392215,
             0,
-            -11.869621941990312
+            -11.968329622304992
           ],
           "max": [
-            15.611456674538513,
-            4.279819011688232,
-            12.794960766465698
+            15.680846066121177,
+            4.880000114440918,
+            12.896648404276805
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8867a1c2-c946-40ca-bcc7-77c4c2a8ee1c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "766f1bf1-e04b-4e74-a77c-51e3cd92abbe",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8f63541b-5a00-47ad-9684-d268650320c1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c03b6dfe-220b-4224-9485-7a063272e354",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "94352295-ae12-4dd0-8dfa-28f6c2b719da",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.king_charles_s_castle"
         ],
         "selectionBounds": [
-          -6.349542268191315,
-          49.96303921581766,
-          -6.347754781475964,
-          49.96418905947352
+          -6.349542261526533,
+          49.96303919565058,
+          -6.347754774811182,
+          49.964189039306916
         ],
         "terrainSamples": [
           {
@@ -475,25 +512,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2154
+        "draws": 5,
+        "renderedTriangles": 19902
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:828e7d9e1cbaf1d6dc543f9ed8d242be2f618b0cb1d4412c2232045986b4f29c",
+      "hash": "sha256:7834677b71298c1c13232f29de9e9843f634ca7a297b8800c14e5966c4750df9",
       "camera": {
         "name": "profile",
         "position": [
@@ -513,51 +557,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "king-charles-s-castle",
         "position": [
-          -63.90868670924101,
+          -63.908209451357834,
           0,
-          -63.57042686501518
+          -63.56818190170452
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2152,
+        "meshes": 4,
+        "triangles": 19900,
         "bounds": {
           "min": [
-            -16.44310290797148,
+            -16.512491830508225,
             0,
-            -11.869621200952679
+            -11.96832838607952
           ],
           "max": [
-            15.61145489232149,
-            4.279819011688232,
-            12.794960097875446
+            15.680848471005447,
+            4.880000114440918,
+            12.896646589506418
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -16.44310343780955,
+            -16.512492829392215,
             0,
-            -11.869621941990312
+            -11.968329622304992
           ],
           "max": [
-            15.611456674538513,
-            4.279819011688232,
-            12.794960766465698
+            15.680846066121177,
+            4.880000114440918,
+            12.896648404276805
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8867a1c2-c946-40ca-bcc7-77c4c2a8ee1c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "766f1bf1-e04b-4e74-a77c-51e3cd92abbe",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8f63541b-5a00-47ad-9684-d268650320c1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c03b6dfe-220b-4224-9485-7a063272e354",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "94352295-ae12-4dd0-8dfa-28f6c2b719da",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.king_charles_s_castle"
         ],
         "selectionBounds": [
-          -6.349542268191315,
-          49.96303921581766,
-          -6.347754781475964,
-          49.96418905947352
+          -6.349542261526533,
+          49.96303919565058,
+          -6.347754774811182,
+          49.964189039306916
         ],
         "terrainSamples": [
           {
@@ -576,25 +621,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2154
+        "draws": 5,
+        "renderedTriangles": 19902
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:4e319a7b867977f3a27de674531ccabfbc9207ee5515fdbff8e62cf29fcdbf87",
+      "hash": "sha256:7a1d795ca94ea661de317a54a6a2ad2a0fe5e7ab43c5a0ca558896e40880bbec",
       "camera": {
         "name": "above",
         "position": [
@@ -614,51 +666,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "king-charles-s-castle",
         "position": [
-          -63.90868670924101,
+          -63.908209451357834,
           0,
-          -63.57042686501518
+          -63.56818190170452
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2152,
+        "meshes": 4,
+        "triangles": 19900,
         "bounds": {
           "min": [
-            -16.44310290797148,
+            -16.512491830508225,
             0,
-            -11.869621200952679
+            -11.96832838607952
           ],
           "max": [
-            15.61145489232149,
-            4.279819011688232,
-            12.794960097875446
+            15.680848471005447,
+            4.880000114440918,
+            12.896646589506418
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -16.44310343780955,
+            -16.512492829392215,
             0,
-            -11.869621941990312
+            -11.968329622304992
           ],
           "max": [
-            15.611456674538513,
-            4.279819011688232,
-            12.794960766465698
+            15.680846066121177,
+            4.880000114440918,
+            12.896648404276805
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8867a1c2-c946-40ca-bcc7-77c4c2a8ee1c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "766f1bf1-e04b-4e74-a77c-51e3cd92abbe",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8f63541b-5a00-47ad-9684-d268650320c1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c03b6dfe-220b-4224-9485-7a063272e354",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "94352295-ae12-4dd0-8dfa-28f6c2b719da",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.king_charles_s_castle"
         ],
         "selectionBounds": [
-          -6.349542268191315,
-          49.96303921581766,
-          -6.347754781475964,
-          49.96418905947352
+          -6.349542261526533,
+          49.96303919565058,
+          -6.347754774811182,
+          49.964189039306916
         ],
         "terrainSamples": [
           {
@@ -677,25 +730,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2154
+        "draws": 5,
+        "renderedTriangles": 19902
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:311cc32d07d60bdb26478bc1dd7faf7900ebd2ce298234ee450836ee501ee250",
+      "hash": "sha256:1e1d4cecfb312322d71ea4060b41b23880657593bd0e8df1119b9c925eed1919",
       "camera": {
         "name": "placement",
         "placement": true
@@ -705,51 +765,52 @@
         "mode": "geographic-flat-terrain",
         "placementId": "king-charles-s-castle",
         "position": [
-          -63.90868670924101,
+          -63.908209451357834,
           0,
-          -63.57042686501518
+          -63.56818190170452
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2152,
+        "meshes": 4,
+        "triangles": 19900,
         "bounds": {
           "min": [
-            -16.44310290797148,
+            -16.512491830508225,
             0,
-            -11.869621200952679
+            -11.96832838607952
           ],
           "max": [
-            15.61145489232149,
-            4.279819011688232,
-            12.794960097875446
+            15.680848471005447,
+            4.880000114440918,
+            12.896646589506418
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -16.44310343780955,
+            -16.512492829392215,
             0,
-            -11.869621941990312
+            -11.968329622304992
           ],
           "max": [
-            15.611456674538513,
-            4.279819011688232,
-            12.794960766465698
+            15.680846066121177,
+            4.880000114440918,
+            12.896648404276805
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8867a1c2-c946-40ca-bcc7-77c4c2a8ee1c",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "766f1bf1-e04b-4e74-a77c-51e3cd92abbe",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "8f63541b-5a00-47ad-9684-d268650320c1"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "c03b6dfe-220b-4224-9485-7a063272e354",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "94352295-ae12-4dd0-8dfa-28f6c2b719da",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.king_charles_s_castle"
         ],
         "selectionBounds": [
-          -6.349542268191315,
-          49.96303921581766,
-          -6.347754781475964,
-          49.96418905947352
+          -6.349542261526533,
+          49.96303919565058,
+          -6.347754774811182,
+          49.964189039306916
         ],
         "terrainSamples": [
           {
@@ -768,20 +829,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2154
+        "draws": 5,
+        "renderedTriangles": 19902
       }
     }
   ],

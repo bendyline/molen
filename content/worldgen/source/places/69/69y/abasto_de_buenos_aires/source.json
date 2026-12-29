@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abasto_de_buenos_aires",
+  "kind": "static-structure",
+  "title": "Abasto de Buenos Aires",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abasto_de_buenos_aires",
+        "output": "assets/places/69/69y/abasto_de_buenos_aires/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c03990307707cb145b0c18972d01814ad0a717b2ae1702ad2fa6e1d5eb20c66b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abasto_de_buenos_aires",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

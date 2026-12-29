@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "White House (Rock Hill, South Carolina)",
+  "seed": "white_house_rock_hill_south_carolina",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      10.424211114687424,
+      14.324123479127884,
+      17.901405898256467
+    ],
+    "lookAt": [
+      0,
+      4.612507611513138,
+      0.8990857601165771
+    ],
+    "fov": 50
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.white_house_rock_hill_south_carolina",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.48,
+              0.78,
+              0.38
+            ],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

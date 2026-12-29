@@ -2,8 +2,13 @@
 import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 const site = { "id": "gilcrease_museum", "title": "Gilcrease Museum", "anchor": [-96.02127204, 36.1746818], "heading": -90, "description": "Gilcrease Museum — 2-level study with glass, skylight.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 10 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/gilcrease-museum-wp", "license": "Qualla story overlay, textual facts", "facts": "Born from the personal obsession of a Creek Indian oil man, Tulsa's Gilcrease Museum holds the world's largest collection of American Western art, 300,000 anthropological artifacts, and documents dating to 1494, all saved from dispersal by a citizen-led bond election in 1954." }, { "url": "https://www.openstreetmap.org/way/395867756", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 145 × 105 metres." }], "footprint": [145, 105] };
 const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = { "rank": 361, "rings": [[[-12.5, -52.5], [-12.5, -42.5], [3.5, -42.5], [3.5, -35.5], [14.5, -33.5], [14.5, -15.5], [21.5, -13.5], [28.5, -8.5], [36.5, 7.5], [34.5, 7.5], [35.5, 19.5], [31.5, 19.5], [32.5, 27.5], [44.5, 26.5], [46.5, 29.5], [44.5, 33.5], [48.5, 37.5], [59.5, 26.5], [72.5, 39.5], [59.5, 52.5], [53.5, 46.5], [16.5, 47.5], [16.5, 38.5], [9.5, 38.5], [9.5, 42.5], [-1.5, 42.5], [-1.5, 28.5], [-34.5, 28.5], [-34.5, 31.5], [-37.5, 31.5], [-37.5, 36.5], [-44.5, 36.5], [-44.5, 31.5], [-53.5, 31.5], [-61.5, 38.5], [-72.5, 27.5], [-64.5, 21.5], [-64.5, 17.5], [-61.5, 17.5], [-61.5, -14.5], [-58.5, -14.5], [-58.5, -22.5], [-62.5, -22.5], [-62.5, -25.5], [-65.5, -27.5], [-66.5, -34.5], [-62.5, -34.5], [-62.5, -42.5], [-52.5, -42.5], [-52.5, -52.5]]], "faces": [48, 49, 0, 48, 0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 5, 7, 8, 5, 8, 9, 5, 9, 10, 5, 10, 11, 5, 11, 12, 12, 13, 14, 12, 14, 15, 12, 15, 16, 16, 17, 18, 16, 18, 19, 16, 19, 20, 16, 20, 21, 16, 21, 22, 16, 22, 23, 23, 24, 25, 23, 25, 26, 27, 28, 29, 29, 30, 31, 29, 31, 32, 33, 34, 35, 33, 35, 36, 33, 36, 37, 33, 37, 38, 33, 38, 39, 33, 39, 40, 33, 40, 41, 41, 42, 43, 43, 44, 45, 43, 45, 46, 46, 47, 48, 46, 48, 1, 46, 1, 3, 46, 3, 5, 46, 5, 12, 12, 16, 23, 12, 23, 26, 12, 26, 27, 27, 29, 32, 27, 32, 33, 27, 33, 41, 41, 43, 46, 41, 46, 12, 41, 12, 27], "w": 145, "d": 105, "h": 10, "floors": 2, "pitch": 0, "bays": 3.56, "features": ["glass", "skylight"], "palette": ["cba778", "8a5f48", "8a5434", "2d4654", "f2e0c4"] };
+const layout = {"rank":361,"rings":[[[-72.0422,27.6994],[-64.5705,21.1918],[-64.5705,17.8175],[-61.6783,17.8175],[-61.6783,-14.2384],[-58.3039,-14.2384],[-58.545,-22.6742],[-62.4013,-22.4332],[-62.4013,-25.3255],[-63.8474,-25.3255],[-64.5705,-26.0485],[-65.2936,-27.9767],[-66.0166,-27.9767],[-66.0166,-34.2433],[-62.4013,-34.2433],[-62.6423,-42.679],[-52.5194,-42.679],[-52.5194,-52.5609],[-12.7508,-52.5609],[-12.7508,-42.92],[3.6387,-42.92],[3.8797,-35.9304],[5.8079,-34.9663],[6.5309,-33.0382],[14.2436,-33.0382],[14.4847,-15.2025],[17.859,-14.4795],[21.7153,-13.0333],[25.5717,-10.8641],[28.946,-8.2129],[31.5972,-4.8386],[33.7664,-1.2233],[35.2125,2.8741],[36.1766,7.2125],[34.0074,7.2125],[34.0074,8.8997],[35.9356,8.8997],[35.9356,19.9867],[31.5972,19.9867],[31.5972,25.7712],[32.3203,25.7712],[32.3203,27.2173],[44.3714,26.7353],[45.5765,27.2173],[46.0585,29.6275],[45.8175,31.7967],[44.8534,33.2429],[48.9508,37.3402],[59.0737,26.7353],[72.0889,39.7504],[59.3147,52.5246],[53.2892,46.7401],[40.756,46.7401],[40.756,47.9452],[16.8949,47.9452],[16.4128,38.7864],[12.5565,39.0274],[12.5565,38.3043],[9.4232,38.3043],[9.4232,42.1607],[-1.4228,42.1607],[-1.6638,30.1096],[-1.1818,30.1096],[-1.4228,28.6634],[-34.4428,28.9045],[-34.4428,31.3147],[-37.5761,31.3147],[-37.5761,36.3761],[-44.5657,36.3761],[-44.5657,31.3147],[-53.7245,31.3147],[-61.4372,38.5453]]],"faces":[70,71,0,70,0,1,70,1,2,70,2,3,70,3,4,70,4,5,70,5,6,6,7,8,8,9,10,8,10,11,11,12,13,11,13,14,14,15,16,16,17,18,16,18,19,16,19,20,16,20,21,16,21,22,16,22,23,23,24,25,25,26,27,25,27,28,25,28,29,25,29,30,25,30,31,25,31,32,25,32,33,25,33,34,25,34,35,35,36,37,35,37,38,39,40,41,41,42,43,41,43,44,41,44,45,41,45,46,41,46,47,47,48,49,47,49,50,47,50,51,47,51,52,52,53,54,52,54,55,55,56,57,58,59,60,58,60,61,58,61,62,58,62,63,64,65,66,66,67,68,66,68,69,69,70,6,6,8,11,6,11,14,6,14,16,6,16,23,6,23,25,6,25,35,6,35,38,6,38,39,6,39,41,6,41,47,6,47,52,6,52,55,6,55,57,6,57,58,6,58,63,6,63,64,6,64,66,6,66,69],"w":145,"d":105,"h":10,"floors":2,"pitch":0,"bays":3.56,"features":["glass"],"palette":["cba778","8a5f48","8a5434","2d4654","f2e0c4"]};
 function build(out, level) {
+  const sink=out;let made=0;
+  function room(n=12){return made+n<=[998,3994,15994,63994][level]}
+  const counted=k=>(s,m,a,...rest)=>{made+=a.length-2;sink[k](s,m,a,...rest)};
+  out={addTriangle:counted('addTriangle'),addQuad:counted('addQuad'),addConvexPolygon:counted('addConvexPolygon')};
+
   const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
   const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
   function box(x, y, z, w2, h2, d2, c, slot = "stone") {
@@ -85,7 +90,7 @@ function build(out, level) {
     mass(h, h + eave, roof, "roof");
   }
   if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const links = [];
+  const panes=[], links=[];
   for (const ring of rings) for (let i = 0; i < ring.length; i++) {
     const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
     if (length < 1.4) continue;
@@ -126,7 +131,7 @@ function build(out, level) {
           panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
           panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
         }
-        budget -= price;
+        panes.push({side,center,y,width,ph}); budget -= price;
       }
     }
   }
@@ -153,10 +158,99 @@ function build(out, level) {
     }
   }
   const top = h + Math.max(pitch, eave);
-  box(0, h - 0.21, 0, w * 0.38, 4.86, d * 0.27, "846550");
-  box(0, h + 4.51, 0, w * 0.41, 0.71, d * 0.29, "ac977d");
-  box(-0.08 * w, h + 5.12, 0, w * 0.17, 1.73, d * 0.18, "87a7ad");
-  for (let j = -5; j <= 5; j++) box(0.031 * w * j, h - 0.14, d * 0.137, 0.65, 4.95, 1.45, trim);
+  {
+  // The visible facade follows the original exterior wall. All offsets are local metres.
+  const tagged=k=>["ribbon","pier"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
+  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
+  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
+  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
+  const gable=(u,y,b,r,D,C)=>{
+    const n=S(4,8,18,32);
+    if(room(12*n+48)){
+      for(let i=0;i<n;i++){
+        const q=(i+.5)/n;
+        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
+      }
+      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
+      slab(u,y-.172,b+.27,.191,D+.157,trim)
+    }
+  };
+  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
+    if(!room(N*16))return
+    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
+    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
+  };
+  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
+
+
+
+  if(L>0){
+    for(const side of links){
+      if(!room(48))break
+      line(side,h-.235,.149,.234,trim)
+      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
+        for(let i=1;i<floors&&room(36);i++){
+          const y=unit*i;
+          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
+          if(tagged("balcony")){
+            line(side,y+.743,.085,.824,trim)
+            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
+          }
+        }
+      }
+      if(tagged('cornice')){
+        line(side,h-.48,.12,.35,trim)
+        line(side,h-.724,.082,.219,body)
+      }
+      if(tagged('pier')){
+        const n=Math.max(2,Math.round(side.length/bays));
+        for(let k=0;k<=n&&room(36);k++){
+          const u=.36+(side.length-.72)*k/n
+          panel(side,u,.182,.41,h-.581,.346,-.089,body)
+          if(L>1){
+            panel(side,u,.16,.584,.476,.482,-.052,trim)
+            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
+          }
+        }
+      }
+    }
+  }
+  if(L>1){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(60))break
+      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
+      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
+      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
+    }
+  }
+  if(L===3){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(192))break
+      if(tagged('arch')){
+        const ry=Math.min(B*.46,H*.34)
+        for(let i=0;i<9;i++){
+          const t=Math.PI*(i+.5)/9
+          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
+        }
+      }else if(tagged('artdeco')){
+        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
+      }else if(tagged('sash')||tagged('ribbon')){
+        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
+        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
+      }
+      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
+    }
+    if(tagged('boards')||tagged('slats'))for(const side of links){
+      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
+    }
+    if(tagged('cornice'))for(const side of links){
+      const n=Math.floor(side.length/.438)
+      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
+    }
+  }
+
+  }
+
 }
 export {
   build,

@@ -121,12 +121,13 @@ export function build(out,d){
     fan(out,slot,back.reverse(),c);
   }
   const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
+  const n=[6,10,22,42][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
     if(d){
       cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
       cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
+      if(d>1){cyl('trim',x,z,h-r*.971,h-r*.838,r*1.17,c,n);cyl('trim',x,z,h-r*.254,h-r*.061,r*1.467,c,n)}
     }
   }
   function cap(x,z,y,r,h,c){
@@ -144,7 +145,7 @@ export function build(out,d){
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
 
-  const sand=rgb('bc7754'),rose=rgb('d69873');
+  const sand=rgb('bd906a'),rose=rgb('d3aa83');
   box('wall',0,-2.63,24,4.74,0,21.44,sand);
   box('wall',0,-4.87,23.71,2.67,21.34,37.11,sand);
   box('trim',0,.77,24.39,4.31,19.87,22.44,rose);

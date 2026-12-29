@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mountain_quarries_bridge",
+  "kind": "static-structure",
+  "title": "No Hands Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mountain_quarries_bridge",
+        "output": "assets/places/9q/9qc/mountain_quarries_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4baf284630b352bdc849ce71032e8fe476c7964e40ff4936db4b31b9ba774ded"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mountain_quarries_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

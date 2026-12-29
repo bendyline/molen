@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_pickens",
+  "kind": "static-structure",
+  "title": "Fort Pickens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_pickens",
+        "output": "assets/places/dj/dj3/fort_pickens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fba8c843079e210f3b66680c3936e692cd95c6e1b94605eec2403b5c497f7174"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_pickens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

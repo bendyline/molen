@@ -99,7 +99,7 @@ export function build(out,d){
       const a=j*Math.PI/n;
       loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
     }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
+    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.129-offset*.61);
     fan(out,slot,a,c);
     for(let i=0;i<a.length;i++){
       const j=(i+1)%a.length;
@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=10,b=29.5,c=stone;
+  const w=10,b=29.5,c=rgb('c6b8a3');
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
@@ -191,6 +191,18 @@ export function build(out,d){
     }
   }
   keep(0,9,8.3,19,7,.61);range(0,-18,7,11.5,10,6.2,slate);for(let j=0;j<5;j++)box('wall',0,28,7.86-j*1.56,.85,6.9+1.51*j,8.44+1.51*j,c);roundel(walls(0,0,8,28.9)[0][0],0,9.75,1.74,.24,glass,'window');
+
+cyl('wall',-6.372,28.774,.01,13.73,2.247,c,n);
+    cyl('trim',-6.372,28.774,13.597,14.158,2.662,wood,n);
+    cyl('roof',-6.372,28.774,15.889,20.012,2.916,rgb('aa5632'),n,.092);
+    for(let j=0;j<8;j++)cyl('wall',-6.372+2.371*Math.cos(j*Math.PI/4),28.774+2.371*Math.sin(j*Math.PI/4),14.056,15.964,.113,wood,6);
+    if(d){
+      const F=facade([0,28.916],[1,0]);
+      roundel(F,0,9.75,2.048,.336,c);
+      roundel(F,0,9.75,1.768,.401,shade);
+      for(let i=0;i<4;i++)arch(F,0,.024+i*.042,2.663-i*.397,6.869-i*.543,i===3?shade:i%2?c:stone,'door',.511+.133*i,3.72);
+    }
+
 }
 
 export const skyline = (out)=>build(out,0);

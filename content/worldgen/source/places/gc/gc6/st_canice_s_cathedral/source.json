@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_canice_s_cathedral",
+  "kind": "static-structure",
+  "title": "St Canice's Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_canice_s_cathedral",
+        "output": "assets/places/gc/gc6/st_canice_s_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d57d08e259f4ae6698d6362e14781ae1f4543a8d08d3b2c28d8d7c912d1371ee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_canice_s_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

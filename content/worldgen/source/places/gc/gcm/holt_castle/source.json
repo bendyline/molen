@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holt_castle",
+  "kind": "static-structure",
+  "title": "Holt Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holt_castle",
+        "output": "assets/places/gc/gcm/holt_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb4aafcf8a66a923c1c4d754badfcd5fd1a1e3b6095a0ba51b9cd62b5d6834db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holt_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

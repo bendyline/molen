@@ -77,7 +77,7 @@ export function build(out, level) {
  }
 
 
- const basalt='645951',lip='a58463',dark='352c28'
+ const basalt='534942',lip='a58970',dark='251f1e'
  box(0,-1.4,-6,29,1.47,30,'827163')
  for(let s of [-1,1]){
   rock(9.8*s,-1.8,-10,6.7,15,15,basalt,S(7,12,16,24),.065)
@@ -96,9 +96,13 @@ export function build(out, level) {
  profile(0,-16.4,[[0,1.45],[2,1.45],[2.3,1.6],[3.3,1.1],[3.7,.55],[4.22,.55]],'b49a7d',S(7,12,24,36))
 
  const N=S(10,22,36,60)
- const pt=(i,z)=>[4.06*cos(i*Math.PI/N),4.61+4.05*sin(i*Math.PI/N),z]
+ const pt=(i,z)=>[4.06*cos(i*Math.PI/N),4.61+4.38*sin(i*Math.PI/N),z]
  for(let i=0;i<N;i++){
-   beam(pt(i,.43),pt(i+1,.43),.43,lip)
+   beam(pt(i,.43),pt(i+1,.43),.37,lip)
+   if(L)for(let k=0;k<(L===3?5:1);k++){
+    const P=j=>[(4.52+.174*k)*cos(Math.PI*j/N),4.61+(4.87+.174*k)*sin(Math.PI*j/N),.33-.049*k]
+    beam(P(i),P(i+1),.114,k%2?basalt:'937862')
+   }
    beam(pt(i+.5,.12),pt(i+.5,-20.4),.45*10/N+.13,dark)
    if(L>1)for(let j=0;j<7;j++)beam(pt(i,-j*2.6),pt(i+1,-j*2.6),.134,'8d765f')
  }
@@ -110,6 +114,13 @@ export function build(out, level) {
  if(L)for(let i=0;i<6;i++)box(0,-.72,.86+i*.54,6,.99-i*.12,.66,'977e67')
 
 
+
+
+ if(L>1)for(let s of [-1,1])for(let j=0;j<7;j++){
+  let y=5.3+j*.87,x=s*(10.2-.19*j)
+  rock(x,y,-1,5.51,.84+.21*cos(j*4),5.1+.56*sin(4*j),j%2?'64564c':'786454',S(5,7,11,21))
+  if(L===3)for(let k=0;k<8;k++)rock(x+s*.98*(k-3),y,3.38+.56*sin(4*j),.72,.69,.73,k%2?'695345':'856e59',13)
+ }
 }
 
 export const skyline = (out)=>build(out,0);

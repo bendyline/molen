@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.third_thai_lao_friendship_bridge",
+  "kind": "static-structure",
+  "title": "Third Thai–Lao Friendship Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.third_thai_lao_friendship_bridge",
+        "output": "assets/places/w7/w74/third_thai_lao_friendship_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ccedb0fda374e98d3fd46b04d6b294eabf340a9f4c54865c29c4943b46dc7c73"
+      }
+    ],
+    "generators": [
+      {
+        "id": "third_thai_lao_friendship_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

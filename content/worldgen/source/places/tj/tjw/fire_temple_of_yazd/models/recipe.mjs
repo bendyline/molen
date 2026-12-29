@@ -144,7 +144,7 @@ export function build(out,d){
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
 
-  box('wall',0,-1.52,12.51,8.63,0,7.94,rgb('cb965e'));
+  box('wall',0,-1.52,12.51,8.63,0,7.94,rgb('d0ba95'));
   box('foundation',0,0,12.72,10.29,0,1.51,stone);
   box('trim',0,-.54,12.87,10.41,7.39,8.33,ivory);
   box('wall',0,8.31,6.8,1.56,8.12,9.97,stone);
@@ -154,13 +154,17 @@ export function build(out,d){
   const R=facade([0,9.87],[1,0]);
   roundel(R,0,9.08,.67,.2,rgb('317989'));
   if(d){
-    for(let i=0;i<8;i++)box('trim',0,10.51+i*.32,3.18,.18,.02,1.47-.18*i,light);
+    for(let i=0;i<8;i++)box('trim',0,10.51+i*.32,6.324,.18,.02,1.47-.18*i,light);
     for(const s of [-1,1]){
       for(let i=0;i<4;i++)band('trim',R,s*(1.74+i*.29),1.2,8.61+i*.21,8.75+i*.21,rgb('297491'),.15);
       for(const u of [3.21,6.67,10.29])windowBay(F,s*u,2.38,.83,3.11,false);
     }
   }
 
+
+
+if(d)for(let j=-21;j<=21;j++)box('trim',j*.548,9.411,.091,.16,8.21,8.806,light);
+    box('trim',0,9.418,12.166,.267,8.782,8.98,ivory);
 }
 
 export const skyline = (out)=>build(out,0);

@@ -143,13 +143,13 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=12,b=14.5,H=6.4,h=7,levels=1,timber=wood,tiles=wood,step=0.78;
+  const w=12,b=14.5,H=6.4,h=7,levels=1,timber=wood,tiles=rgb('585954'),step=0.78;
   box('foundation',0,0,w,b,0,.96,stone);
   for(let i=0;i<levels;i++){
     const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
     box('wall',0,0,x,z,y-.24,e,timber);
     hip(out,'roof',0,0,e+.03,h*.36,X,Z,X*.74,Z*.72,tiles,.22);
-    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(.13,(X-Z)*.69),.17,tiles);
+    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,X*.412,.17,tiles); box('roof',0,0,X*.438,.246,e+h-.062,e+h+.347,rgb('3e403c'));
     if(d){
       box('trim',0,0,X*.98,Z*.98,e-.45,e-.18,timber);
       const bays=Math.min(11,Math.max(3,Math.round(X/1.8))|1);

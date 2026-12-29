@@ -75,7 +75,7 @@ export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('efefea'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const human=(x,y,z,H,c,pose)=>{
@@ -100,7 +100,7 @@ export function build(out,d){
  if(cape){elbow=[s*.303,.789,.021];hand=[s*.475,.798,.027]}
  if(pose==='rust'){elbow=[s*.273,.847,.01];hand=[s*.372,1,.026]}
  if(pose==='helmet'){elbow=s===1?[.227,.631,.018]:[-.242,.706,.004];hand=s===1?[.118,.55,.056]:[-.382,.717,.049]}
- if(pose==='robe'){elbow=[s*.13,.565,.053];hand=s===1?[.059,.514,.133]:[-.09,.723,.154]}
+ if(pose==='robe'){elbow=[s*.13,.565,.053];hand=s===1?[.059,.514,.133]:[-.09,.753,.154]}
  if(coat&&s===1)hand=[.02,.56,.128];
  rod(shoulder,elbow,.084,mystic?.127:.079);
  rod(elbow,hand,.066,cape?.093:.065);
@@ -112,11 +112,16 @@ export function build(out,d){
  if(pose==='helmet'){
  turn(0,.02,[[.953,.082],[.977,.079],[1.014,.034]]);turn(0,.033,[[.945,.098],[.959,.099]]);turn(0,0,[[.504,.122,.084],[.544,.121,.084]],T)
  }
- if(pose==='robe'){turn(0,.004,[[.961,.073],[1.022,.062],[1.07,.029]]);sphere(-.105,.765,.162,.044,.044,.044);turn(.064,.147,[[.387,.031],[.45,.046],[.523,.021]])}
+ if(pose==='robe'){turn(0,.004,[[.961,.073],[1.014,.069],[1.039,.049],[1.07,.029]]);sphere(-.105,.765,.162,.044,.044,.044);turn(.064,.147,[[.387,.031],[.45,.046],[.523,.021]])}
  if(pose==='rust')for(let i=0;i<9;i++)rod([0,.91,.002],[0,.984-.021*i,-.142-.017*i],.024,.045);
  if(coat&&d)for(let i=0;i<5;i++)sphere(0,.484+.045*i,.077,.008,.008,.009)
  };
 l(0,0,[[-1,20],[3,19],[6.4,16.1]],A);human(0,6.33,0,87.53,W,'robe');if(d)for(let i=0;i<24;i++){let a=i*tau/24;l(14.6*cos(a),14.6*sin(a),[[4,2.32],[7,2.94],[9.1,.37]],W,'stone',7)}b(0,0,19,5,3.3,1.1,K)
+  function exteriorDetails(){
+    if(d>1)for(let s of sides)for(let i=0;i<6;i++)f(s*4.83,46.41+i*1.26,7.67,s*9.46,71.7+i*.89,7.12,.61,.86,W,'wall');
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bass_rock_lighthouse",
+  "kind": "static-structure",
+  "title": "Bass Rock Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bass_rock_lighthouse",
+        "output": "assets/places/gc/gcy/bass_rock_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54af69e58059c21c00a2375154697bd0f93b5f11c29686be27d8562e212b5e57"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bass_rock_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

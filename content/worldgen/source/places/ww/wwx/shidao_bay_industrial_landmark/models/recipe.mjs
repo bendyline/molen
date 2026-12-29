@@ -104,7 +104,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const ivory=rgb('dddeda'),gray=rgb('b4babe'),white=rgb('f2f2ee'),blue=rgb('31678d'),teal=rgb('5186a6'),dark=rgb('4f606e'),slate=rgb('797e83');
+ const ivory=rgb('dddeda'),gray=rgb('c2bfb4'),white=rgb('deddd5'),blue=rgb('597b94'),teal=rgb('5186a6'),dark=rgb('4f606e'),slate=rgb('797e83');
  const b=(...a)=>block(out,...a);
  b('base',0,-1.4,0,110,3.55,69,slate);
  for(const [x,z,w,l,h,paint] of [[-29,-7,46,47,46,white],[20,-6,52,42,31,ivory],[11,21,82,18,16,gray]]){
@@ -125,7 +125,7 @@ export function build(out,d){
   }
  }
  const profile=Array.from({length:[6,12,22,38][d]},(_,i)=>{
-  const t=i/([6,12,22,38][d]-1);return [-21.12+t*42.24,.53+4.74*Math.sin(t*Math.PI)];
+  const t=i/([6,12,22,38][d]-1);return [-21.12+t*42.24,.53+3.31*Math.sin(t*Math.PI)];
  });
  sweep(out,[[-5.82,31.69,-6],[46.11,31.69,-6]],[[21.12,0],[-21.12,0],...profile],'roof',[gray]);
  if(d>1)for(let i=0;i<(d===2?12:27);i++){
@@ -136,6 +136,13 @@ export function build(out,d){
   }
  }
  if(d)for(let i=0;i<4;i++)b('blue',-45+i*10.7,12.43,-30.71,6.91,22.47,.43,teal);
+  function exteriorDetails(){
+    if(d>1)for(let [x,z,w,t,h] of [[-29,-7,46,47,46],[11,21,82,18,16]]){
+      for(let k=-4;k<=4;k++)b('roof',x+k*w*.11,h+.711,z,.162,.123,t+.67,ivory)
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

@@ -2,8 +2,13 @@
 import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 const site = { "id": "bodleian_library", "title": "Bodleian Library", "anchor": [-1.25438814, 51.7540536], "heading": -14.036, "description": "Bodleian Library — 3-level study with tower, parapet.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 13 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/bodleian-library-wp", "license": "Qualla story overlay, textual facts", "facts": "Oxford's vast research library, refounded by Thomas Bodley in 1602, holds 13 million printed items and treasures from the Magna Carta to a Gutenberg Bible." }, { "url": "https://www.openstreetmap.org/relation/62123", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 52 × 50 metres." }], "footprint": [51.903, 50.205] };
 const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = { "rank": 259, "rings": [[[-24.981, -14.431], [-18.918, -13.946], [-18.19, -25.102], [25.951, -24.375], [25.951, 25.102], [-19.403, 25.102], [-18.675, 13.946], [-25.951, 14.188]], [[-15.522, -11.035], [-15.765, 10.55], [-10.672, 10.793], [-11.157, 16.856], [12.612, 16.614], [12.127, 10.308], [18.19, 10.793], [18.433, -10.793], [13.097, -10.065], [12.369, -15.401], [-10.186, -15.886], [-10.429, -10.793]]], "faces": [7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 8, 8, 9, 7, 8, 7, 0, 8, 0, 1, 8, 1, 2, 6, 7, 10, 6, 10, 11, 18, 8, 2, 18, 2, 3, 5, 6, 11, 5, 11, 12, 17, 18, 3, 4, 5, 12, 4, 12, 14, 4, 14, 15, 15, 17, 3, 15, 3, 4], "w": 51.903, "d": 50.205, "h": 13, "floors": 3, "pitch": 0, "bays": 3.56, "features": ["tower", "parapet"], "palette": ["cba778", "8a5f48", "8a5434", "2d4654", "f2e0c4"] };
+const layout = {"rank":259,"rings":[[[-24.981,-14.431],[-18.918,-13.946],[-18.19,-25.102],[25.951,-24.375],[25.951,25.102],[-19.403,25.102],[-18.675,13.946],[-25.951,14.188]],[[-15.522,-11.035],[-15.765,10.55],[-10.672,10.793],[-11.157,16.856],[12.612,16.614],[12.127,10.308],[18.19,10.793],[18.433,-10.793],[13.097,-10.065],[12.369,-15.401],[-10.186,-15.886],[-10.429,-10.793]]],"faces":[7,9,10,12,13,14,15,16,17,18,19,8,8,9,7,8,7,0,8,0,1,8,1,2,6,7,10,6,10,11,18,8,2,18,2,3,5,6,11,5,11,12,17,18,3,4,5,12,4,12,14,4,14,15,15,17,3,15,3,4],"w":51.903,"d":50.205,"h":13,"floors":3,"pitch":0,"bays":4.2,"features":[],"palette":["d6c39f","7b7568","8a5434","2d4654","e4d6bc"]};
 function build(out, level) {
+  const sink=out;let made=0;
+  function room(n=12){return made+n<=[998,3994,15994,63994][level]}
+  const counted=k=>(s,m,a,...rest)=>{made+=a.length-2;sink[k](s,m,a,...rest)};
+  out={addTriangle:counted('addTriangle'),addQuad:counted('addQuad'),addConvexPolygon:counted('addConvexPolygon')};
+
   const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
   const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
   function box(x, y, z, w2, h2, d2, c, slot = "stone") {
@@ -85,7 +90,7 @@ function build(out, level) {
     mass(h, h + eave, roof, "roof");
   }
   if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const links = [];
+  const panes=[], links=[];
   for (const ring of rings) for (let i = 0; i < ring.length; i++) {
     const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
     if (length < 1.4) continue;
@@ -126,7 +131,7 @@ function build(out, level) {
           panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
           panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
         }
-        budget -= price;
+        panes.push({side,center,y,width,ph}); budget -= price;
       }
     }
   }
@@ -153,64 +158,100 @@ function build(out, level) {
     }
   }
   const top = h + Math.max(pitch, eave);
-  if (layout.rank === 259) {
-    const x = 21.96;
-    box(x, h - 0.4, 0, 8, 8.6, 10, body);
-    for (let i = 0; i < 3; i++) {
-      const y = h + i * 2.58;
-      box(x, y, 0, 8.49, 0.24, 10.42, trim);
-      if (L) for (let s of [-1, 1]) for (let z of [-2.8, 0, 2.8]) box(x + s * 4, y + 0.42, z, 0.19, 1.72, 1.37, glass);
-    }
-    for (let s of [-1, 1]) for (let t of [-1, 1]) {
-      box(x + 3.65 * s, h - 0.35, t * 4.64, 0.93, 10.21, 0.94, trim);
-      profile(x + 3.65 * s, t * 4.64, [[h + 9.7, 0.78], [h + 11.4, 0.1]], body, 6);
-    }
-    for (let s of [-1, 1]) for (let i = -2; i <= 2; i++) box(x + 3.71 * s, h + 8.05, i * 1.69, 0.76, 0.96, 0.81, trim);
-  } else if (layout.rank === 273) {
-    const x = 59.7, z = 30.4, copper = "51796e";
-    box(x, h - 0.65, z, 15.45, 49.65, 15.2, body);
-    box(x, 68.86, z, 16.6, 1.85, 16.48, trim);
-    for (let i of [-1, 1]) for (let j of [-1, 1]) box(x + 6 * i, 69, z + 6 * j, 2.85, 8, 2.85, body);
-    profile(x, z, [[76, 11.75], [79.2, 10], [83, 6.6], [84, 6.9], [92, 5.5], [96, 2.6], [98, 0.54]], copper, 8);
-    if (L) for (let i of [-1, 1]) for (let j of [-1, 0, 1]) {
-      box(x + i * 7.7, 53, z + j * 3.35, 0.22, 13, 1.8, glass);
-      box(x + j * 3.35, 53, z + i * 7.59, 1.8, 13, 0.22, glass);
-    }
-    beam([x, 97.5, z], [x, 105, z], 0.21, "e5b533");
-    for (let i = 0; i < 3; i++) {
-      const a = i * tau / 3, dx = x + 2.8 * cos(a), dz = z + 2.8 * sin(a);
-      beam([x, 102, z], [dx, 102, dz], 0.18, "e9bc3f");
-      profile(dx, dz, [[101.6, 0.92], [103.7, 1.56]], "ffc342", 6);
-    }
-  } else if (has("spire") || has("tower") || has("twin") || has("cupola") || has("clock")) {
-    const q = has("cupola") ? 0.078 : has("twin") ? 0.088 : 0.108;
-    const R = Math.max(1.06, Math.min(edge * q, 10)), H = has("tower") ? h * 2.17 : has("spire") ? h * 1.63 : Math.min(h * 0.54, 2.97 * R);
-    for (let s of has("twin") ? [-1, 1] : [has("tower") || has("clock") ? 1 : 0]) {
-      const x = w * 0.365 * s, z = s ? d * 0.31 : 0, y = top + H;
-      box(x, h * 0.81, z, R * 2, y - 0.81 * h, R * 2, body);
-      box(x, y - 0.47, z, 2.21 * R, 0.48, R * 2.21, trim);
-      const t = has("spire") ? Math.min(4 * R, h * 1.65) : 1.68 * R;
-      profile(x, z, [[y - 0.04, 1.18 * R], [y + 0.22 * t, 1.03 * R], [y + 0.87 * t, 0.24 * R], [y + t, 0.1 * R]], roof, S(5, 8, 14, 22));
-      if (L) for (let k of [-1, 1]) {
-        box(x, y - H * 0.79, z + k * R, 0.66 * R, H * 0.48, 0.18, glass);
-        box(x + k * R, y - H * 0.79, z, 0.18, H * 0.48, 0.66 * R, glass);
+  {
+  // The visible facade follows the original exterior wall. All offsets are local metres.
+  const tagged=k=>["cornice","sash","pier"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
+  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
+  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
+  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
+  const gable=(u,y,b,r,D,C)=>{
+    const n=S(4,8,18,32);
+    if(room(12*n+48)){
+      for(let i=0;i<n;i++){
+        const q=(i+.5)/n;
+        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
       }
-      if (has("tower")) beam([x, y + t - 0.2, z], [x, y + t + R, z], R * 0.055, "cea246");
+      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
+      slab(u,y-.172,b+.27,.191,D+.157,trim)
+    }
+  };
+  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
+    if(!room(N*16))return
+    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
+    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
+  };
+  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
+
+
+
+
+  if(L>0){
+    for(const side of links){
+      if(!room(48))break
+      line(side,h-.235,.149,.234,trim)
+      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
+        for(let i=1;i<floors&&room(36);i++){
+          const y=unit*i;
+          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
+          if(tagged("balcony")){
+            line(side,y+.743,.085,.824,trim)
+            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
+          }
+        }
+      }
+      if(tagged('cornice')){
+        line(side,h-.48,.12,.35,trim)
+        line(side,h-.724,.082,.219,body)
+      }
+      if(tagged('pier')){
+        const n=Math.max(2,Math.round(side.length/bays));
+        for(let k=0;k<=n&&room(36);k++){
+          const u=.36+(side.length-.72)*k/n
+          panel(side,u,.182,.41,h-.581,.346,-.089,body)
+          if(L>1){
+            panel(side,u,.16,.584,.476,.482,-.052,trim)
+            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
+          }
+        }
+      }
     }
   }
-  if (has("arch") || has("parapet") || has("mural")) {
-    const length = front.length;
-    if (has("parapet")) for (let k = 0; k < 9; k++) panel(front, length * (k + 0.5) / 9, h, length * 0.059, 1.48, 0.74, -0.24, trim);
-    if (has("arch") && L) {
-      const n = Math.max(2, Math.min(17, Math.round(length / 4.5))), step = length / n;
-      for (let j = 0; j < n; j++) {
-        let c = step * (j + 0.5);
-        panel(front, c, 0.1, step * 0.64, unit * 0.56, 0.31, 0, glass);
-        for (let i = 0; i < 4; i++) panel(front, c, unit * 0.57 + unit * i * 0.055, step * (0.64 - 0.032 * i * i), unit * 0.055, 0.31, 0, glass);
-      }
+  if(L>1){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(60))break
+      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
+      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
+      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
     }
-    if (has("mural")) for (let i = 0; i < 13; i++) panel(front, length * (i + 0.5) / 13, h * 0.32, length / 13, h * (0.45 + 0.15 * cos(i)), 0.25, 0.15, [roof, "a84736", "cd8732", "206867"][i % 4]);
   }
+  if(L===3){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(192))break
+      if(tagged('arch')){
+        const ry=Math.min(B*.46,H*.34)
+        for(let i=0;i<9;i++){
+          const t=Math.PI*(i+.5)/9
+          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
+        }
+      }else if(tagged('artdeco')){
+        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
+      }else if(tagged('sash')||tagged('ribbon')){
+        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
+        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
+      }
+      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
+    }
+    if(tagged('boards')||tagged('slats'))for(const side of links){
+      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
+    }
+    if(tagged('cornice'))for(const side of links){
+      const n=Math.floor(side.length/.438)
+      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
+    }
+  }
+
+  }
+
 }
 export {
   build,

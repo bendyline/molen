@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.broch_of_mousa",
+  "kind": "static-structure",
+  "title": "Broch of Mousa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.broch_of_mousa",
+        "output": "assets/places/gf/gfx/broch_of_mousa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c42f359db439945e21a9584ebf74d8282e94b7493be9fb1d598152b5e06fdaa6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "broch_of_mousa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_hotel_point_clear_alabama",
+  "kind": "static-structure",
+  "title": "Grand Hotel (Point Clear, Alabama)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_hotel_point_clear_alabama",
+        "output": "assets/places/dj/dj3/grand_hotel_point_clear_alabama/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c39dc9c424bfc5bda9191bc032566bdc7172b50d275bee96c24ff81948d0221"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_hotel_point_clear_alabama",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

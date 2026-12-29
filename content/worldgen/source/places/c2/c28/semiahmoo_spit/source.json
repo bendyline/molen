@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.semiahmoo_spit",
+  "kind": "static-structure",
+  "title": "Semiahmoo Spit",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.semiahmoo_spit",
+        "output": "assets/places/c2/c28/semiahmoo_spit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dcb01b40ba64e887fd4b1b0c8d0443e87925c8ec769f48cb6dcb0cbd13439f13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "semiahmoo_spit",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.izusan_shrine",
+  "kind": "static-structure",
+  "title": "Izusan Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.izusan_shrine",
+        "output": "assets/places/xn/xn4/izusan_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f93c4feaff570cbda340b79efb74a1f32e87f3b2245b9a594aabe347f690d678"
+      }
+    ],
+    "generators": [
+      {
+        "id": "izusan_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

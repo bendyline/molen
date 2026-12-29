@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.drumcliff_monastery",
+  "kind": "static-structure",
+  "title": "Drumcliff Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.drumcliff_monastery",
+        "output": "assets/places/gc/gc9/drumcliff_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b6acc9b24e37d4c68d0bab9e4d14949593e67872db81b511bb5da15175d8ae9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "drumcliff_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jacobus_vanderveer_house",
+  "kind": "static-structure",
+  "title": "Jacobus Vanderveer House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jacobus_vanderveer_house",
+        "output": "assets/places/dr/dr4/jacobus_vanderveer_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81727e8a9927e6595b26330f5eb78b2c308d73ce469de91d906266e416be9b58"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jacobus_vanderveer_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

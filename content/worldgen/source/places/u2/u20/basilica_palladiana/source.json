@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_palladiana",
+  "kind": "static-structure",
+  "title": "Basilica Palladiana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_palladiana",
+        "output": "assets/places/u2/u20/basilica_palladiana/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b24a72ec7298f5849384f97c5827d1f584d8dbe0f46a2437d63e2fc8ff42c52c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_palladiana",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "fukuroda_falls",
+  "title": "Fukuroda Falls",
+  "assetId": "molen.worldgen.structure.fukuroda_falls",
+  "quallaRank": 769,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 140.4076388888889,
+    "latitude": 36.76444444444444
+  },
+  "visualBrief": "The 120 m cascade at Fukuroda is around 73 m wide and divided into four distinct tiers.",
+  "referencePages": [
+    "https://qualla.com/a/fukuroda-falls-wp",
+    "https://www.openstreetmap.org/#map=15/36.76444444444444/140.4076388888889",
+    "https://qualla.com/fukuroda-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29163/12780.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29164/12780.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29163/12781.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29164/12781.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14582/6390.png",
+    "https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_-_%E8%A2%8B%E7%94%B0%E3%81%AE%E6%BB%9D(%E3%81%B5%E3%81%8F%E3%82%8D%E3%81%A0%E3%81%AE%E3%81%9F%E3%81%8D).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xne/fukuroda_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -294,
+      -159,
+      -288
+    ],
+    "max": [
+      294,
+      94,
+      288
+    ]
+  },
+  "size": [
+    588,
+    253,
+    576
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681928,
+    "sha256": "sha256:0568b46e9fcbc7216228236681a88c36b76ee56e2c4f0ff0fd443333af2bb656"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -668.2607073322148,
+        290.90000000000003,
+        -103.31537657022707
+      ],
+      "lookAt": [
+        0,
+        -32.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -600.3700339837152,
+        114.5,
+        -413.72913445198975
+      ],
+      "lookAt": [
+        0,
+        -32.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -169.72482844547355,
+        802.4599999999999,
+        16.448495650197817
+      ],
+      "lookAt": [
+        0,
+        -32.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -159,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        -32.5,
+        0
+      ]
+    },
+    "cameraYaw": 4.109
+  }
+}

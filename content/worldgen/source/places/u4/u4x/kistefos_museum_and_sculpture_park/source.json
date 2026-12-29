@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kistefos_museum_and_sculpture_park",
+  "kind": "static-structure",
+  "title": "Kistefos Museum and Sculpture Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kistefos_museum_and_sculpture_park",
+        "output": "assets/places/u4/u4x/kistefos_museum_and_sculpture_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b5c98098361c3232060dd20c7429236170b773626ffe313371fc1807e64a766"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kistefos_museum_and_sculpture_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

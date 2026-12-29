@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.batemans_brewery",
+  "kind": "static-structure",
+  "title": "Batemans Brewery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.batemans_brewery",
+        "output": "assets/places/u1/u12/batemans_brewery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4cf3b4156aa77a5440424d0668a99feef6acb25011c8d7618700d4502c274424"
+      }
+    ],
+    "generators": [
+      {
+        "id": "batemans_brewery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

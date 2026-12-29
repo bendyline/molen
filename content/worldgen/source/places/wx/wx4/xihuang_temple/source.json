@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xihuang_temple",
+  "kind": "static-structure",
+  "title": "Xihuang Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xihuang_temple",
+        "output": "assets/places/wx/wx4/xihuang_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:726d9b975829a70346e42f3d14610e20e00094d27fa7561b52b05958852c30c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xihuang_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

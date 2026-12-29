@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leatherman_cave",
+  "kind": "static-structure",
+  "title": "The Leatherman's Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leatherman_cave",
+        "output": "assets/places/dr/dr7/leatherman_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ca5ca9f55106904b8afdd1981468e98638a037072d968b362b59e9ca0df997c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leatherman_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

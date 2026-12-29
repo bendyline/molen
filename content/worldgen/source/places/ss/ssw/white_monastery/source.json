@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.white_monastery",
+  "kind": "static-structure",
+  "title": "White Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.white_monastery",
+        "output": "assets/places/ss/ssw/white_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a128728afa2ca0161bf2e2bf18291aa99ec89f9497a41dd42bbcee871e2f43b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "white_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

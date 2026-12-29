@@ -67,6 +67,11 @@ export const site={
 };
 const form={};
 export function build(out,d){
+ const writer=out;let used=0;
+ const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
+ out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
+ const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
+ 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -74,20 +79,39 @@ export function build(out,d){
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
+ 
+ const skin=C('346c50'),fascia=C('4c6353'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
  const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
+ 
+ c=c.map((a,i)=>skin[i]*.79+a*.21);
+ cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
  b(x,y-.24,z,w,h+.24,t,c);
+ orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
+ if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
+ 
  if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:Math.min(t*.27,w*.33));
  else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
  if(d===0)return;
  for(let k=0;k<2;k++)for(let s of sides){
  const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
  const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
+ 
+ const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
+ if(d>1){
+ for(let i=0;i<N;i++)for(let j of [-1,1])orn(2,12,()=>edge((i+.5+j*.374)*dx-span*.5,.174,.069,h-.48,.096,fascia));
+ }
  for(let j=0;j<n;j++){
  let v=(j+.27)*h/n;
  if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
  else for(let i=0;i<N;i++){
  let u=dx*(i+.5)-span/2;
  box(u,v,dx*.59,h/n*.56,.15,G);
+ 
+ orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
+ if(d===3){
+ orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
+ for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
+ }
  if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
  }
  }
@@ -97,6 +121,8 @@ export function build(out,d){
  const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
  const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
 hall(0,8,45,22,7,1,P,C('3c6958'),4);hall(-4,-11,25,39,8.5,1,T,C('4a7258'),3);b(-4,0,-71,1.74,14,1.74,S);b(-4,13,-71,14,1.51,2,K);for(let s of sides){let x=-4+s*5;f(x,7,-28,x,14,-71,.19,.19,I);let z=s>0?-41:-58,y=7-(z+28)*7/43;b(x,y-1.8,z,.21,1.8,.21,K);b(x,y-3.72,z,2.51,1.97,2.31,C('36815e'));b(x,y-3.2,z,2.57,1.08,2.39,G,'glass');if(d)for(let j=0;j<6;j++)b(x,13.7,-73+j*.8,1.13,.67,.4,A)}
+ 
+ for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
 }
 
 export const skyline = (out)=>build(out,0);

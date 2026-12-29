@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amroth_castle",
+  "kind": "static-structure",
+  "title": "Amroth Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amroth_castle",
+        "output": "assets/places/gc/gch/amroth_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01cc8385d7db8f75c4d218ed6224457d12fd13a433223db045c78cd62eebe194"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amroth_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

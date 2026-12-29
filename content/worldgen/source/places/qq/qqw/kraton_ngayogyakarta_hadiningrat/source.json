@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kraton_ngayogyakarta_hadiningrat",
+  "kind": "static-structure",
+  "title": "Kraton Ngayogyakarta Hadiningrat",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kraton_ngayogyakarta_hadiningrat",
+        "output": "assets/places/qq/qqw/kraton_ngayogyakarta_hadiningrat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e07425c1c6620b176952a17a88cf559f3820ba37eeeaacc8d10e29763df79841"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kraton_ngayogyakarta_hadiningrat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

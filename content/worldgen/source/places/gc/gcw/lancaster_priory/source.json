@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lancaster_priory",
+  "kind": "static-structure",
+  "title": "Lancaster Priory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lancaster_priory",
+        "output": "assets/places/gc/gcw/lancaster_priory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57e84c985d6ef794ae4e6168d7e61a1044a952d978c4a9d6bd04d9aabaa733e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lancaster_priory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

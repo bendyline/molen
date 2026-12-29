@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_ethnology_japan",
+  "kind": "static-structure",
+  "title": "National Museum of Ethnology (Japan)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_ethnology_japan",
+        "output": "assets/places/xn/xn0/national_museum_of_ethnology_japan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb2e18cb3103add40fae0ec96ee45d8e71b77ddf01821a89e9521d746d67894c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_ethnology_japan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

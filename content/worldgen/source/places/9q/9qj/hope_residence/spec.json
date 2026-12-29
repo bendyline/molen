@@ -1,0 +1,224 @@
+{
+  "id": "hope_residence",
+  "title": "Hope Residence",
+  "assetId": "molen.worldgen.structure.hope_residence",
+  "quallaRank": 1160,
+  "category": "residence",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -116.51175549,
+    "latitude": 33.78759128
+  },
+  "visualBrief": "Hope Residence — 1-level study with oculus, glass.",
+  "referencePages": [
+    "https://qualla.com/a/hope-residence-wp",
+    "https://www.openstreetmap.org/relation/12413009",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2889/6556.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-116.5149332,33.7849502,-116.5085778,33.7902323"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qj/hope_residence/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 4 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The 2016 Sentinel mosaic supplies setting only. Use the mapped perimeter and preserve the surrounding ground. Vertical scale, finishes, openings and fine details estimated. "
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -33.77089309692383,
+      -0.6899999976158142,
+      -32.30474853515625
+    ],
+    "max": [
+      33.76446533203125,
+      13.904000282287598,
+      32.30612564086914
+    ]
+  },
+  "size": [
+    67.53535842895508,
+    14.594000279903412,
+    64.61087417602539
+  ],
+  "mesh": {
+    "triangles": 62736,
+    "vertices": 126868,
+    "materials": 3,
+    "bytes": 5322544,
+    "sha256": "sha256:377d46c78a7484b68ca84e12179e9f289b3f0ccff54b4f415d6aea40449dd117"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        40.58790118884556,
+        44.424792805910116,
+        66.20836599685349
+      ],
+      "lookAt": [
+        -0.0047931671142578125,
+        6.607000142335892,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        8.355197047244669,
+        23.48994329571724,
+        83.32104984844217
+      ],
+      "lookAt": [
+        -0.0047931671142578125,
+        6.607000142335892,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        14.044062072816407,
+        102.50211725354194,
+        13.644453331445584
+      ],
+      "lookAt": [
+        -0.0047931671142578125,
+        6.607000142335892,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.0047931671142578125,
+        6.607000142335892,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

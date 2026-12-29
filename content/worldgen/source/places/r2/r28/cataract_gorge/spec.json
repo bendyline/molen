@@ -1,0 +1,171 @@
+{
+  "id": "cataract_gorge",
+  "title": "Cataract Gorge",
+  "assetId": "molen.worldgen.structure.cataract_gorge",
+  "quallaRank": 1617,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 147.11944444444,
+    "latitude": -41.446111111111
+  },
+  "visualBrief": "Cataract Gorge. South Esk River basin beneath the Alexandra Suspension Bridge.",
+  "referencePages": [
+    "https://qualla.com/a/cataract-gorge-wp",
+    "https://www.openstreetmap.org/#map=15/-41.446111111111/147.11944444444",
+    "https://qualla.com/cataract-gorge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29774/20535.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29775/20535.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29774/20536.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29775/20536.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14887/10268.png",
+    "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Cataract_Gorge_and_the_Tamar_River.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r2/r28/cataract_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Height of suspension span, trail approaches and river edge interpolated. The basin and river are represented at distance with widened water.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -575,
+      -57,
+      -465
+    ],
+    "max": [
+      575,
+      171,
+      465
+    ]
+  },
+  "size": [
+    1150,
+    228,
+    930
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:687efdd46fc278e00b1fda33e186d470e39e1d5d18eadb90875301687602cf8f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1076.9658302331152,
+        816,
+        -767.5616265227808
+      ],
+      "lookAt": [
+        0,
+        57,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1405.6355490194992,
+        344.5,
+        -240.13476077538382
+      ],
+      "lookAt": [
+        0,
+        57,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        215.25257194451262,
+        1690,
+        -254.73236989293764
+      ],
+      "lookAt": [
+        0,
+        57,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -57,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        57,
+        0
+      ]
+    },
+    "cameraYaw": 1.74
+  }
+}

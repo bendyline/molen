@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.altar_wedge_tomb",
+  "kind": "static-structure",
+  "title": "Altar Wedge Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.altar_wedge_tomb",
+        "output": "assets/places/gc/gc1/altar_wedge_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d8946ac94eaebb6366d1ae097ead3561264b6aeefe22d042bfe97d116081227"
+      }
+    ],
+    "generators": [
+      {
+        "id": "altar_wedge_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

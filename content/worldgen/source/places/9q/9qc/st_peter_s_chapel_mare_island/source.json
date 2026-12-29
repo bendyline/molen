@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_peter_s_chapel_mare_island",
+  "kind": "static-structure",
+  "title": "The Navy's Tiffany Chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_peter_s_chapel_mare_island",
+        "output": "assets/places/9q/9qc/st_peter_s_chapel_mare_island/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:453f797b8af48b25744834e91c13f42c636c100bb89a93ef9d19be19647f3775"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_peter_s_chapel_mare_island",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

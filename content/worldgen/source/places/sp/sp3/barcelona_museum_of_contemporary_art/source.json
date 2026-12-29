@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barcelona_museum_of_contemporary_art",
+  "kind": "static-structure",
+  "title": "Barcelona Museum of Contemporary Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barcelona_museum_of_contemporary_art",
+        "output": "assets/places/sp/sp3/barcelona_museum_of_contemporary_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c81f1ccea667926babd112e32e0bf52038679ef035e9633f8d5d11822b1d152c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barcelona_museum_of_contemporary_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

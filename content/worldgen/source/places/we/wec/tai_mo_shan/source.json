@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tai_mo_shan",
+  "kind": "static-structure",
+  "title": "Tai Mo Shan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tai_mo_shan",
+        "output": "assets/places/we/wec/tai_mo_shan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ccc478bcd276a2cd0fc1102b4919382e27c13c539c47cf5884c443f47528d169"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tai_mo_shan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -191,6 +191,12 @@ export function build(out,d){
     }
   }
   range(0,-1,4.52,9,6.3,3.35,slate);keep(0,7,2.04,2.5,10.6,.04);
+
+
+if(d){
+    for(let j of [-1,1])for(let k of [-1,1])cyl('trim',j*1.97,7+k*2.34,9.611,12.028,.294,c,6,.082);
+    for(let [F]of walls(0,7,2.04,2.5))for(let j=-2;j<=2;j++)band('wall',F,j*.774,.204,10.156,10.932,c,.56,-.372);
+  }
 }
 
 export const skyline = (out)=>build(out,0);

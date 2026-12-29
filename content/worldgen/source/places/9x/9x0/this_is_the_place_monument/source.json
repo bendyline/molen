@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.this_is_the_place_monument",
+  "kind": "static-structure",
+  "title": "This Is the Place Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.this_is_the_place_monument",
+        "output": "assets/places/9x/9x0/this_is_the_place_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd0cb3f35a56077951c53d98f0d4a14ddc6f06665c258ff1040ea8478607341b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "this_is_the_place_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

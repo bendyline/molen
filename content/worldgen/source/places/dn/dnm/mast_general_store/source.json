@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mast_general_store",
+  "kind": "static-structure",
+  "title": "Mast General Store",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mast_general_store",
+        "output": "assets/places/dn/dnm/mast_general_store/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:021b272993f5cbd02db5b2dd8d703e2320beeadf0146ba38b53cd571e7eb1bb6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mast_general_store",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "petroleum_museum_malaysia",
+  "title": "The Grand Old Lady of Canada Hill",
+  "assetId": "molen.worldgen.structure.petroleum_museum_malaysia",
+  "quallaRank": 2394,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.99491667,
+    "latitude": 4.38941667
+  },
+  "visualBrief": "Grand Old Lady. A 30 m open timber derrick on Canada Hill above Miri.",
+  "referencePages": [
+    "https://qualla.com/a/petroleum-museum-malaysia-wp",
+    "https://www.openstreetmap.org/#map=15/4.38941667/113.99491667",
+    "https://qualla.com/petroleum-museum-malaysia/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26759/15983.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26760/15983.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26759/15984.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26760/15984.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13380/7992.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=113.9873487,4.3818709,114.0024847,4.3969625"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w8/w8c/petroleum_museum_malaysia/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Derrick height and axis at the mapped well. Lattice spacing, platforms and simplified museum roofs are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -216,
+      -60,
+      -175
+    ],
+    "max": [
+      216,
+      31.190000534057617,
+      175
+    ]
+  },
+  "size": [
+    432,
+    91.19000053405762,
+    350
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:6af14a80bd4e502309b998098f62b6ece12329a794c2d168ed7c89ca19b0a91a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        316.2316721278736,
+        110.8750002670288,
+        383.15502025056253
+      ],
+      "lookAt": [
+        0,
+        -14.404999732971191,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        127.33254292448743,
+        93.59500026702881,
+        520.3263263687352
+      ],
+      "lookAt": [
+        0,
+        -14.404999732971191,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        101.17087881875271,
+        599.0350002670287,
+        73.88864377589599
+      ],
+      "lookAt": [
+        0,
+        -14.404999732971191,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -60,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        -14.404999732971191,
+        0
+      ]
+    },
+    "cameraYaw": 0.23999999999999994
+  }
+}

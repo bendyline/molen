@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_tolukko",
+  "kind": "static-structure",
+  "title": "Fort Tolukko",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_tolukko",
+        "output": "assets/places/wb/wb4/fort_tolukko/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d78f06334e9d4c199fe660ff47e5a45fbb38849117ed5736fa55dcc1a0c39d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_tolukko",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

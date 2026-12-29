@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ayu_dag",
+  "kind": "static-structure",
+  "title": "Ayu-Dag",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ayu_dag",
+        "output": "assets/places/sz/szb/ayu_dag/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3bfb3a2d00f803996c0cd63d2dd161a4973e7ec76b639f98db03c2b3e96f9c1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ayu_dag",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

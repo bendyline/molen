@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yali_falls_dam",
+  "kind": "static-structure",
+  "title": "Yali Falls Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yali_falls_dam",
+        "output": "assets/places/w6/w6s/yali_falls_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:924466e6df9abc9cc4d9ce0b77d4d7b7d4b5296d6f0d170a9014519b9b5fe52c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yali_falls_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

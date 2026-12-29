@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.calandbrug",
+  "kind": "static-structure",
+  "title": "Calandbrug",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.calandbrug",
+        "output": "assets/places/u1/u15/calandbrug/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9efefd7a01d1b48f2e97ccc1354cf91c83b83a9d3f118ff322fd71c37100d871"
+      }
+    ],
+    "generators": [
+      {
+        "id": "calandbrug",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

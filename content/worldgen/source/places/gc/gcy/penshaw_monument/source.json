@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.penshaw_monument",
+  "kind": "static-structure",
+  "title": "Penshaw Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.penshaw_monument",
+        "output": "assets/places/gc/gcy/penshaw_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:370b3576060b03dd872dc6ed208a23106ca5ab82f900415d8e6bbf715461b511"
+      }
+    ],
+    "generators": [
+      {
+        "id": "penshaw_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

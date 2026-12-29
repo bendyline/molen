@@ -1,0 +1,171 @@
+{
+  "id": "elliott_knob",
+  "title": "Elliott Knob",
+  "assetId": "molen.worldgen.structure.elliott_knob",
+  "quallaRank": 1884,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.3144,
+    "latitude": 38.1664
+  },
+  "visualBrief": "Elliott Knob on Great North Mountain, with a small open area around the high point.",
+  "referencePages": [
+    "https://qualla.com/a/elliott-knob-wp",
+    "https://qualla.com/elliott-knob/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2290/3154.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2291/3154.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2290/3155.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2291/3155.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4582/6310.png",
+    "https://commons.wikimedia.org/wiki/File:Elliott_Knob_SE.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnz/elliott_knob/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1360 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1805,
+      -674,
+      -1840
+    ],
+    "max": [
+      1805,
+      2.9997854232788086,
+      1840
+    ]
+  },
+  "size": [
+    3610,
+    676.9997854232788,
+    3680
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:724352cb178da27568fdf93c3f7ce59306c77b2db20d53a4f78a5727b5b8a7cc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3896.616529619326,
+        952.4998927116394,
+        1651.1219279924305
+      ],
+      "lookAt": [
+        0,
+        -335.5001072883606,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3008.904135140226,
+        584.4998927116394,
+        3430.6399032157324
+      ],
+      "lookAt": [
+        0,
+        -335.5001072883606,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1055.0891613153553,
+        4890.099892711639,
+        160.32062148975112
+      ],
+      "lookAt": [
+        0,
+        -335.5001072883606,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -674,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -335.5001072883606,
+        0
+      ]
+    },
+    "cameraYaw": 0.72
+  }
+}

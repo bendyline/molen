@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_ludwig",
+  "kind": "static-structure",
+  "title": "Museum Ludwig",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_ludwig",
+        "output": "assets/places/u1/u1h/museum_ludwig/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d09b88bbd305250d7236f3b3f74088e860ccf4924b3b9c8c698d9a30f565dfa5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_ludwig",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

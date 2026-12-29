@@ -1,0 +1,224 @@
+{
+  "id": "biltmore_estate",
+  "title": "Biltmore Estate",
+  "assetId": "molen.worldgen.structure.biltmore_estate",
+  "quallaRank": 2564,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -82.55308382,
+    "latitude": 35.54079485
+  },
+  "visualBrief": "Biltmore Estate — Cut pale masonry under steep slate-gray roofs with a strong central spire, elaborate tall windows and many dormers.",
+  "referencePages": [
+    "https://qualla.com/a/biltmore-estate-wp",
+    "https://www.openstreetmap.org/way/225453264",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4434/6459.png",
+    "https://commons.wikimedia.org/wiki/File:Biltmore_Estate,_Asheville,_North_Carolina.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnm/biltmore_estate/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 16 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -56.048500061035156,
+      -0.9919999837875366,
+      -28.783000946044922
+    ],
+    "max": [
+      56.048500061035156,
+      49.90536880493164,
+      30.83333969116211
+    ]
+  },
+  "size": [
+    112.09700012207031,
+    50.89736878871918,
+    59.61634063720703
+  ],
+  "mesh": {
+    "triangles": 44988,
+    "vertices": 90660,
+    "materials": 3,
+    "bytes": 3806072,
+    "sha256": "sha256:0b3783d889f0c318a24f4abe6d13fa25c5c2aafac99eef45ed767f9517bd2e0e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        67.3804209200314,
+        86.78146529436111,
+        110.92542704393678
+      ],
+      "lookAt": [
+        0,
+        24.00714522600174,
+        1.0251693725585938
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        13.876872882377283,
+        52.03139525651932,
+        139.33102709798143
+      ],
+      "lookAt": [
+        0,
+        24.00714522600174,
+        1.0251693725585938
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        23.319905084648187,
+        183.18488539934157,
+        23.67380167655215
+      ],
+      "lookAt": [
+        0,
+        24.00714522600174,
+        1.0251693725585938
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9919999837875366,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        24.00714522600174,
+        1.0251693725585938
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

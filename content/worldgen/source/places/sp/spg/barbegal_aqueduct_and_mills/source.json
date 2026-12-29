@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barbegal_aqueduct_and_mills",
+  "kind": "static-structure",
+  "title": "Barbegal aqueduct and mills",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barbegal_aqueduct_and_mills",
+        "output": "assets/places/sp/spg/barbegal_aqueduct_and_mills/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1cf0163c86a0db9bf8001d456a6773aebec4a28e9e9b2ec097e9cda8917a1657"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barbegal_aqueduct_and_mills",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

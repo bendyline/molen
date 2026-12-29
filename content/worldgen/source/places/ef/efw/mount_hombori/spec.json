@@ -1,0 +1,169 @@
+{
+  "id": "mount_hombori",
+  "title": "Mount Hombori",
+  "assetId": "molen.worldgen.structure.mount_hombori",
+  "quallaRank": 1223,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.6688888888889,
+    "latitude": 15.257222222222
+  },
+  "visualBrief": "Hombori Tondo sandstone table and its tall banded cliffs above the Sahel plain.",
+  "referencePages": [
+    "https://qualla.com/a/mount-hombori-wp",
+    "https://qualla.com/mount-hombori/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4057/3744.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4058/3744.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8116/7489.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-1.6901633,15.2366976,-1.6476144,15.2777468"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ef/efw/mount_hombori/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1155 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1680,
+      -875,
+      -1480
+    ],
+    "max": [
+      1680,
+      3,
+      1480
+    ]
+  },
+  "size": [
+    3360,
+    878,
+    2960
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:627859b8bcaf58e3a8c48989687875841ea6cc63f406d228d6c2146fea3709ce"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3666.876569189985,
+        437.6,
+        1218.405608295318
+      ],
+      "lookAt": [
+        0,
+        -436,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2988.7924171237714,
+        404,
+        2902.75883382403
+      ],
+      "lookAt": [
+        0,
+        -436,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        971.9591149469906,
+        4335.2,
+        68.92632930500972
+      ],
+      "lookAt": [
+        0,
+        -436,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -875,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -436,
+        0
+      ]
+    },
+    "cameraYaw": 0.8
+  }
+}

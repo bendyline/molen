@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edo_tokyo_open_air_architectural_museum",
+  "kind": "static-structure",
+  "title": "Edo-Tokyo Open Air Architectural Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edo_tokyo_open_air_architectural_museum",
+        "output": "assets/places/xn/xn7/edo_tokyo_open_air_architectural_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f7415fa0629f2d516991b8f896f2d7fef136cc3da6c2f648b43d3c3059ab0f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edo_tokyo_open_air_architectural_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

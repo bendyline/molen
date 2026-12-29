@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ichinomiya_sengen_shrine",
+  "kind": "static-structure",
+  "title": "Ichinomiya Sengen Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ichinomiya_sengen_shrine",
+        "output": "assets/places/xn/xn6/ichinomiya_sengen_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a79e1862137b9f801b6ba215c0e81b559fa77cd5379ed0483414f8d66b057e71"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ichinomiya_sengen_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

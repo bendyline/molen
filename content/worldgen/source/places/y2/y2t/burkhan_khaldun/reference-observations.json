@@ -41,11 +41,19 @@
       "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13153/5643.png",
       "license": "Mapzen Terrain Tiles, open data (USGS, SRTM and other sources). https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "facts": "Terrarium elevations at model control points, metres. See terrainSamples."
+    },
+    {
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=108.950989,48.7228655,109.069603,48.8010545",
+      "license": "CC BY 4.0",
+      "creator": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+      "date": "2026-12-28",
+      "facts": "Lighter branching strips on a mostly wooded upland."
     }
   ],
   "estimates": [
     "The story’s flight description and published summit coordinates place the mountain west of the article’s general reference point. The 2,359 m centre cell receives a one metre summit correction.",
-    "The model covers the upper watershed. Treeline, stone fields and gullies are estimated. Paths, pilgrimage cairns and any archaeological sites are omitted."
+    "The model covers the upper watershed. Treeline, stone fields and gullies are estimated. Paths, pilgrimage cairns and any archaeological sites are omitted.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "terrainSamples": [
     {

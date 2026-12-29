@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_norikura",
+  "kind": "static-structure",
+  "title": "Mount Norikura",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_norikura",
+        "output": "assets/places/xn/xn3/mount_norikura/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ad9359040bc2114c73a734ccff0f778d0026e460eb0eb661d8fecb699bb04f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_norikura",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nagoya_city_museum",
+  "kind": "static-structure",
+  "title": "Nagoya City Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nagoya_city_museum",
+        "output": "assets/places/xn/xn1/nagoya_city_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:029c5caa858a3ad7f95943dff9341662b647607fea40906a26660c0e906a7323"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nagoya_city_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

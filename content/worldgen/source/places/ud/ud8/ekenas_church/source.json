@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ekenas_church",
+  "kind": "static-structure",
+  "title": "Ekenäs Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ekenas_church",
+        "output": "assets/places/ud/ud8/ekenas_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17592b11373a873f7fc4b9e6b45abea9172db66f1f26ed97f61d81c89ed8de99"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ekenas_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

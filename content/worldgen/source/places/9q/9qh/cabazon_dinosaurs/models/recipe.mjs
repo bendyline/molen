@@ -131,7 +131,7 @@ export function build(out, level) {
    quad4(out,slot,...A.reverse(),rgb(c));quad4(out,slot,...B,rgb(c))
  }
 
-const grey='888e85', moss='627857', warm='c1b78e', cream='f4e3b8', dark='251d18'
+const grey='888e85', moss='687c6d', warm='c1b78e', cream='e9dfc9', dark='251d18'
  // The longitudinal sections wind round the horizontal spine. The tyrannosaur points south.
  function spine(stations,color,turn=false){
  const n=S(6,12,21,36)
@@ -197,10 +197,15 @@ const grey='888e85', moss='627857', warm='c1b78e', cream='f4e3b8', dark='251d18'
  if(L){
  box(1,2.55,32.83,2.29,.61,.24,'9f402e')
  for(let i=0;i<5;i++)box(.22+i*.37,2.67,32.98,.18,.35,.08,cream)
- box(-1.6,14.69,-22.47,1.91,.34,3.54,'a84c3a')
+ box(-1.6,14.69,-22.47,1.91,.34,3.54,'974544')
  }
 
 
+  function exteriorDetails(){
+    if(L>1)for(let s of [-1,1])for(let j=0;j<6;j++)rock(-1.62+s*(1.23-.026*j),16.64+.23*sin(.58*j),-23.81+j*.39,.153,.37,.23,'778872',S(4,5,7,11));
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

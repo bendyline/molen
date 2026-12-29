@@ -1,0 +1,171 @@
+{
+  "id": "mount_royal",
+  "title": "Mount Royal",
+  "assetId": "molen.worldgen.structure.mount_royal",
+  "quallaRank": 2599,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.58888888888889,
+    "latitude": 45.506388888888885
+  },
+  "visualBrief": "Mount Royal. Steel cross on the high ground of Montréal’s wooded park.",
+  "referencePages": [
+    "https://qualla.com/a/mount-royal-wp",
+    "https://www.openstreetmap.org/#map=15/45.506388888888885/-73.58888888888889",
+    "https://qualla.com/mount-royal/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9685/11721.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9686/11721.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9685/11722.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9686/11722.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4842/5860.png",
+    "https://commons.wikimedia.org/wiki/File:Montreal_from_above_Mont_Royal.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f2/f25/mount_royal/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Lattice, cross-brace pattern, height and green canopy are estimated for a daylight view.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -520,
+      -140,
+      -540
+    ],
+    "max": [
+      520,
+      50.07600021362305,
+      540
+    ]
+  },
+  "size": [
+    1040,
+    190.07600021362305,
+    1080
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:ecbfe647df65cc16c110f99d4a63b1dbb558568e266405405ca5d7facfb2f864"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        711.5013854447977,
+        289.83800010681153,
+        1018.0028381640853
+      ],
+      "lookAt": [
+        0,
+        -44.96199989318848,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        213.35894229779817,
+        225.03800010681152,
+        1322.0947778966395
+      ],
+      "lookAt": [
+        0,
+        -44.96199989318848,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        237.35629069880073,
+        1488.6380001068114,
+        204.34341502898104
+      ],
+      "lookAt": [
+        0,
+        -44.96199989318848,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -140,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        -44.96199989318848,
+        0
+      ]
+    },
+    "cameraYaw": 0.15999999999999998
+  }
+}

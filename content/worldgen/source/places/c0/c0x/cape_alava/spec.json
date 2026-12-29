@@ -1,0 +1,202 @@
+{
+  "id": "cape_alava",
+  "title": "Cape Alava",
+  "assetId": "molen.worldgen.structure.cape_alava",
+  "quallaRank": 1432,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.73661111111,
+    "latitude": 48.166666666667
+  },
+  "visualBrief": "Cape Alava. Low evergreen headland and scattered offshore rocks on the northwestern Pacific shore.",
+  "referencePages": [
+    "https://qualla.com/a/cape-alava-wp",
+    "https://www.openstreetmap.org/#map=15/48.166666666667/-124.73661111111",
+    "https://qualla.com/cape-alava/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2514/5683.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2515/5683.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2514/5684.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2515/5684.png",
+    "https://commons.wikimedia.org/wiki/File:Cape_Alava_Ozette_Island.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0x/cape_alava/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Offshore stacks raised where they are finer than the source elevation grid. Individual sea stack heights, tidal extent and forest colours are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1115,
+      -4,
+      -965
+    ],
+    "max": [
+      1115,
+      92.50743103027344,
+      965
+    ]
+  },
+  "size": [
+    2230,
+    96.50743103027344,
+    1930
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:99f7aa7c87b0634965bf210d64038ac980a49953a104153ea166c7f7d1432c11"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2563.945463263606,
+        1092.3537155151366,
+        53.32833590103053
+      ],
+      "lookAt": [
+        0,
+        44.25371551513672,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2514.389244658375,
+        601.7537155151367,
+        -1150.7292324201583
+      ],
+      "lookAt": [
+        0,
+        44.25371551513672,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -623.1330785092987,
+        3210.8537155151366,
+        172.99149247152062
+      ],
+      "lookAt": [
+        0,
+        44.25371551513672,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        44.25371551513672,
+        0
+      ]
+    },
+    "cameraYaw": -2
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

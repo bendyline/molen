@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.morelos_dam",
+  "kind": "static-structure",
+  "title": "Morelos Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.morelos_dam",
+        "output": "assets/places/9m/9my/morelos_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86aff71bf14f3da9a548dd7805856d15339277fc96931043f6db0bde4abe9bba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "morelos_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

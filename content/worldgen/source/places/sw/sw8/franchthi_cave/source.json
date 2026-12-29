@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.franchthi_cave",
+  "kind": "static-structure",
+  "title": "Franchthi Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.franchthi_cave",
+        "output": "assets/places/sw/sw8/franchthi_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77f383abe9c25c9f6789b899a43dbdc96f174af1a48c34089c653e1a7db688a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "franchthi_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

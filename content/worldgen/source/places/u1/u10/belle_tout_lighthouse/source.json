@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.belle_tout_lighthouse",
+  "kind": "static-structure",
+  "title": "Belle Tout Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.belle_tout_lighthouse",
+        "output": "assets/places/u1/u10/belle_tout_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65896126759ba36d1ac968939f81e46e70b177ccfd5444977ced63cb1ab1a406"
+      }
+    ],
+    "generators": [
+      {
+        "id": "belle_tout_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

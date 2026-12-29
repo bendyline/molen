@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dinopolis",
+  "kind": "static-structure",
+  "title": "Dinópolis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dinopolis",
+        "output": "assets/places/ez/ezp/dinopolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70721aded7eaf50577a26aa22071f334ddc923b7c7186b8eae24f3ffd0dc4713"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dinopolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gundicha_temple",
+  "kind": "static-structure",
+  "title": "Gundicha Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gundicha_temple",
+        "output": "assets/places/tg/tgt/gundicha_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:185246d488a5f88a4aafdb5896036d929b4a1b1c92a634e50647186c277bda67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gundicha_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -15,7 +15,7 @@ for(const q of [[A,B,C,D],[F,E,H,G],[D,C,G,H],[E,F,B,A],...(ends?[[E,A,D,H],[B,F
 }
 
 export function build(out,d){
- const silver=rgb('bac4cc'),steel=rgb('8c9daa'),iron=rgb('506575'),concrete=rgb('968e80');
+ const silver=rgb('bac4cc'),steel=rgb('98a6b3'),iron=rgb('506575'),concrete=rgb('968e80');
  const box=(...args)=>section(out,args[0],frame,...args.slice(1));
  const cable=x=>Math.abs(x)<=72?9.6+3.5*(x/72)**2:13.1-3.1*(1-(1-(Math.abs(x)-72)/62.75)**2);
  box('deck',-134.75,134.75,10.65,11,-2,2,silver);
@@ -59,10 +59,15 @@ export function build(out,d){
   for(const s of [-1,1]){
    const arm=(u,y,z)=>{let [a,b,c]=slope(u,y,s*z);return frame(u,b,z)};
    section(out,'steel',arm,x-.18,x+.18,10.22,10.63,2.92*s-1.23,2.92*s+1.23,steel);
+   if(d>1)for(const t of [-1,1]){
+    const u=x+t*.194,z=s*3.9,h=cable(x)
+    box('steel',u-.058,u+.058,h-.28,h+.259,z-.496,z+.496,silver)
+    if(d===3)for(let k of [-1,1])box('steel',u-.037,u+.037,h+.242,h+.327,z+k*.421-.036,z+k*.421+.036,iron)
+   }
    if(d>0)box('steel',x-.25,x+.25,cable(x)-.25,cable(x)+.22,3.9*s-.48,3.9*s+.48,iron);
   }
  }
- if(d===3)for(let i=1;i<898;i++){const x=-134.75+i*.3;box('deck',x-.014,x+.014,10.96,11.012,-1.9,1.9,steel)}
+ if(d>1)for(let i=1;i<898;i+=d===3?1:3){const x=-134.75+i*.3;box('deck',x-.014,x+.014,10.96,11.012,-1.9,1.9,steel)}
 }
 
 export const skyline = outward((out)=>build(out,0),{maxTriangles:1000});

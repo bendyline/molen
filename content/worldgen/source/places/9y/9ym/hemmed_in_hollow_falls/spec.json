@@ -1,0 +1,198 @@
+{
+  "id": "hemmed_in_hollow_falls",
+  "title": "Hemmed-In-Hollow Falls",
+  "assetId": "molen.worldgen.structure.hemmed_in_hollow_falls",
+  "quallaRank": 2325,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -93.3074,
+    "latitude": 36.0721
+  },
+  "visualBrief": "Hemmed-In-Hollow. A thin 209-foot Ozark fall dissolving below a sandstone rim.",
+  "referencePages": [
+    "https://qualla.com/a/hemmed-in-hollow-falls-wp",
+    "https://www.openstreetmap.org/#map=15/36.0721/-93.3074",
+    "https://qualla.com/hemmed-in-hollow-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7890/12859.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7891/12859.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3945/6429.png",
+    "https://commons.wikimedia.org/wiki/File:Buffalo2010_096.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9y/9ym/hemmed_in_hollow_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -390.5,
+      -54,
+      -400
+    ],
+    "max": [
+      390.5,
+      285.8055419921875,
+      400
+    ]
+  },
+  "size": [
+    781,
+    339.8055419921875,
+    800
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:bf6e215e03fda216355341ba3e65571af986d3dc3072d860a410be683231fbbf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -556.7714932771563,
+        507.90277099609375,
+        732.3970946651312
+      ],
+      "lookAt": [
+        0,
+        115.90277099609375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -884.077701180944,
+        315.90277099609375,
+        449.96735245417267
+      ],
+      "lookAt": [
+        0,
+        115.90277099609375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -90.34505541560691,
+        1251.9027709960938,
+        213.68615060866932
+      ],
+      "lookAt": [
+        0,
+        115.90277099609375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -54,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        115.90277099609375,
+        0
+      ]
+    },
+    "cameraYaw": -1.1
+  }
+}

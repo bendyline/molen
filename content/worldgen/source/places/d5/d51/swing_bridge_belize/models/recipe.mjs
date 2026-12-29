@@ -96,8 +96,12 @@ export const site={
   ],
   "elevation": 4.6
 };
-const form={"style":"swing","span":38,"tower":0,"pierCount":2,"shade":"536c5d","h":4.6,"fork":0,"girder":1.2};
+const form={"style":"swing","span":38,"tower":0,"pierCount":2,"shade":"aa493e","h":4.6,"fork":0,"girder":1.2};
 export function build(out,d){
+ const target=out,budget=[995,3980,15970,63950][d];let triangles=0;
+ const wrap=name=>(slot,material,pts,...args)=>{triangles+=pts.length-2;target[name](slot,material,pts,...args)};
+ out={addTriangle:wrap('addTriangle'),addQuad:wrap('addQuad'),addConvexPolygon:wrap('addConvexPolygon')};
+ 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -134,7 +138,7 @@ export function build(out,d){
  if(d>1)for(const s of sides)b(x,-h,u+s*width*.32,q*.49,high,.37,P,'stone')
  };
  for(let i=0;i<N;i++)pier(-half+.95+(L-1.9)*i/Math.max(1,N-1));
- if(d>1&&w>5&&style!=='water'&&style!=='rail')for(let i=0;i<L-6;i+=Math.max(7,L/90))bar(at(i-half,.018),at(i+3-half,.018),.13,W,'steel',.026);
+ if(d>1&&style==='road')for(let i=0;i<L-6;i+=Math.max(7,L/90))bar(at(i-half,.018),at(i+3-half,.018),.13,W,'steel',.026);
 
  const a=span/2,hh=Math.min(16,span*.108);
  if(style==='swing')pier(0,w*.88);
@@ -149,7 +153,7 @@ export function build(out,d){
  b(a*s,tower-2,0,9,3,w+2,C0,'steel');b(a*s,tower-7,0,5,4.7,w*.73,I,'steel')
  }
  }
- if(style!=='lift'){
+ if(style==='rail'){
  for(const s of sides){
  let n=[6,12,23,35][d],z=v*s;
  const pt=i=>at((2*i/n-1)*a,hh*(style==='swing'?1.11-.53*Math.abs(2*i/n-1):1),z);
@@ -168,6 +172,29 @@ export function build(out,d){
  if(d>1)for(let i=-half;i<half;i+=Math.max(.89,L/220))b(...at(i,height+.018),.26,.17,w*.86,T);
  }
 
+ // Photo-referenced detailing relative to the mapped deck alignment.
+ {
+ const flange=C('c4c9c5'),primary=C0,depth0=girder;
+ const submit=(min,units,put)=>{if(d>=min) {if(triangles+units*12<=budget)put()}};
+ const beamAt=(a,c,width,color=primary,height=width,slot='steel')=>bar(at(...a),at(...c),width,color,slot,height);
+ const block=(x,y,z,dx,dy,dz,color=primary,slot='steel')=>b(...at(x,y,z),dx,dy,dz,color,slot);
+ const edgeStrip=(stage,offset,y,width,height,color,slot='steel')=>{
+   submit(stage,Math.ceil((p.length*8-4)*2/12),()=>{for(const s of sides)ribbon(out,p,slot,width,s*offset,y,y+height,color)})
+ };
+ 
+  edgeStrip(0,v,-.471,.285,.412,flange)
+  edgeStrip(0,v,1.018,.24,.205,primary)
+  edgeStrip(1,v,.497,.102,.072,flange)
+  for(let i=0;i<=36;i++)submit(1,2,()=>{for(const s of sides)
+    block((L-.31)*(i/36-.5),-.08,v*s,.125,1.254,.158,i%2?flange:primary)})
+  for(const s of sides)submit(2,3,()=>{
+    block(0,-girder-1.51,1.98*s,5.46,1.385,1.32,primary)
+    block(0,-girder-.24,1.98*s,5.94,.321,1.55,flange)
+    block(0,-girder-1.63,1.98*s,5.59,.221,1.58,K)
+  })
+ 
+ }
+ 
 }
 
 export const skyline = (out)=>build(out,0);

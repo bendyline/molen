@@ -1,0 +1,169 @@
+{
+  "id": "bastei",
+  "title": "Bastei",
+  "assetId": "molen.worldgen.structure.bastei",
+  "quallaRank": 2524,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.072999909526521,
+    "latitude": 50.96174392142805
+  },
+  "visualBrief": "Bastei. Seven sandstone arches across a forty-metre cleft between weathered Elbe pillars.",
+  "referencePages": [
+    "https://qualla.com/a/bastei-wp",
+    "https://www.openstreetmap.org/#map=15/50.96174392142805/14.072999909526521",
+    "https://qualla.com/bastei/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17664/10975.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17665/10975.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8832/5487.png",
+    "https://commons.wikimedia.org/wiki/File:Elbe_viewed_from_Bastei.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u3/u34/bastei/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The bridge span and number of arches follow the story. Piers, ledges, walking surface and rock fissures inferred between terrain samples.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -270,
+      -146,
+      -235
+    ],
+    "max": [
+      270,
+      53,
+      235
+    ]
+  },
+  "size": [
+    540,
+    199,
+    470
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:7fe874216881a80b6ec464a6789748afbdd445c67381ad564e7c2515ade6a287"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -212.93953842983527,
+        272.09999999999997,
+        583.3504546782223
+      ],
+      "lookAt": [
+        0,
+        -46.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -480.34163846632043,
+        88.5,
+        466.51481257886195
+      ],
+      "lookAt": [
+        0,
+        -46.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -15.633913046893284,
+        720.3,
+        155.81765228253886
+      ],
+      "lookAt": [
+        0,
+        -46.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -146,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -46.5,
+        0
+      ]
+    },
+    "cameraYaw": -0.8
+  }
+}

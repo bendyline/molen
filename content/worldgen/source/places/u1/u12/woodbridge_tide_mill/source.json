@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.woodbridge_tide_mill",
+  "kind": "static-structure",
+  "title": "Woodbridge Tide Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.woodbridge_tide_mill",
+        "output": "assets/places/u1/u12/woodbridge_tide_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97204b0f4eeb0af88b8ce08418da97398f42ff0edae2dc1782ca2c0cd821b26b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "woodbridge_tide_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sancaktar_hayrettin_mosque",
+  "kind": "static-structure",
+  "title": "Sancaktar Hayrettin Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sancaktar_hayrettin_mosque",
+        "output": "assets/places/sx/sxk/sancaktar_hayrettin_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4b5ba77cdf7da06d0c3fb24bbd4c842f49f48eaf003925dc83fa7fa1a6abda5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sancaktar_hayrettin_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

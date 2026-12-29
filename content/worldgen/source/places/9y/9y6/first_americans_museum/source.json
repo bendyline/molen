@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.first_americans_museum",
+  "kind": "static-structure",
+  "title": "First Americans Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.first_americans_museum",
+        "output": "assets/places/9y/9y6/first_americans_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5febd7507ad4782a5982eb5a6657c5e240912a93f25f6137c05adf9af40b331e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "first_americans_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

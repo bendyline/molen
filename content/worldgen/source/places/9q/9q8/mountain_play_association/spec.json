@@ -1,0 +1,169 @@
+{
+  "id": "mountain_play_association",
+  "title": "Mountain Play Association",
+  "assetId": "molen.worldgen.structure.mountain_play_association",
+  "quallaRank": 2143,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.608,
+    "latitude": 37.9126
+  },
+  "visualBrief": "Cushing Memorial Amphitheatre. A broad fan of stone seating integrated into Mount Tamalpais.",
+  "referencePages": [
+    "https://qualla.com/a/mountain-play-association-wp",
+    "https://www.openstreetmap.org/#map=15/37.9126/-122.608",
+    "https://qualla.com/mountain-play-association/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5223/12649.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5224/12649.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2611/6324.png",
+    "https://commons.wikimedia.org/wiki/File:Mountain_Play_stage_Annie_2003.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q8/mountain_play_association/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Semi-circular rows, stage orientation and paving interpreted on the mapped slope. Row count is simplified for the angular resolution.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -179,
+      -87,
+      -145
+    ],
+    "max": [
+      179,
+      39.15380859375,
+      145
+    ]
+  },
+  "size": [
+    358,
+    126.15380859375,
+    290
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681472,
+    "sha256": "sha256:426cf2e85729c0fcda60fd132502fc074421cbaa34a50a4452dc0ac4221b2805"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        312.0037831439855,
+        201.616904296875,
+        268.6085056431402
+      ],
+      "lookAt": [
+        0,
+        -23.923095703125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        176.950652878845,
+        65.576904296875,
+        407.1282756647473
+      ],
+      "lookAt": [
+        0,
+        -23.923095703125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        92.99143754730254,
+        484.43690429687496,
+        46.164758668124016
+      ],
+      "lookAt": [
+        0,
+        -23.923095703125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -87,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        -23.923095703125,
+        0
+      ]
+    },
+    "cameraYaw": 0.41
+  }
+}

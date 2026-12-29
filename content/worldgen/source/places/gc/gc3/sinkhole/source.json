@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sinkhole",
+  "kind": "static-structure",
+  "title": "Pouldergaderry Sinkhole",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sinkhole",
+        "output": "assets/places/gc/gc3/sinkhole/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4022f62beac9c413c7b3232e55d2dd1c4f30eae73500e375266acfe4b22c0dbf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sinkhole",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

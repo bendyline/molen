@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ponce_de_leon_inlet_light",
+  "kind": "static-structure",
+  "title": "Ponce de Leon Inlet Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ponce_de_leon_inlet_light",
+        "output": "assets/places/dj/djn/ponce_de_leon_inlet_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cecbdaeb197a91db44c25040dee7a4f08653bf9b1ac214e966331df24b894c1a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ponce_de_leon_inlet_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

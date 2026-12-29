@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_batok",
+  "kind": "static-structure",
+  "title": "The Coconut Shell Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_batok",
+        "output": "assets/places/qw/qw8/mount_batok/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cda5a9a9c8a46e547bca16ec1df82a5c1c5d4c11e1f5e00bcd3cdd7a4cf60404"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_batok",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

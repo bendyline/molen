@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.marble_cave_crimea",
+  "kind": "static-structure",
+  "title": "Marble Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.marble_cave_crimea",
+        "output": "assets/places/sz/szb/marble_cave_crimea/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e91264971e0bba1d7dfe70af39b25ff7370053f8e4aee9f9ee4d063224c3bcf3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "marble_cave_crimea",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

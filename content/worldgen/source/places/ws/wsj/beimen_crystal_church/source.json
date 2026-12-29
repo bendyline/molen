@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beimen_crystal_church",
+  "kind": "static-structure",
+  "title": "Beimen Crystal Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beimen_crystal_church",
+        "output": "assets/places/ws/wsj/beimen_crystal_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:762e68c6cbd4a80ef187a0711737715f5abf5bd86fcf01d0fc02ee11fc3cef4a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beimen_crystal_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "id": "loyalist_house",
+  "title": "Loyalist House",
+  "assetId": "molen.worldgen.structure.loyalist_house",
+  "quallaRank": 1913,
+  "category": "residence",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -66.06129775,
+    "latitude": 45.2745172
+  },
+  "visualBrief": "Loyalist House — 2-level study with ridge, portico.",
+  "referencePages": [
+    "https://qualla.com/a/loyalist-house-wp",
+    "https://www.openstreetmap.org/way/160050322",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5185/5876.png",
+    "https://commons.wikimedia.org/wiki/File:Loyalist_House_in_Saint_John.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f8/f81/loyalist_house/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 8 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.471499919891357,
+      -0.6899999976158142,
+      -6.522757053375244
+    ],
+    "max": [
+      7.471499919891357,
+      12.930000305175781,
+      7.791802883148193
+    ]
+  },
+  "size": [
+    14.942999839782715,
+    13.620000302791595,
+    14.314559936523438
+  ],
+  "mesh": {
+    "triangles": 7892,
+    "vertices": 15792,
+    "materials": 3,
+    "bytes": 665660,
+    "sha256": "sha256:aec583ddbe9dcec447afa749f67dc2b769575ab323fb7532149e359dadc88956"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9.669583596278011,
+        15.128574563264849,
+        17.292104351193586
+      ],
+      "lookAt": [
+        0,
+        6.1200001537799835,
+        1.5206129550933838
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.9914328310641252,
+        10.141685158014297,
+        21.368515875113996
+      ],
+      "lookAt": [
+        0,
+        6.1200001537799835,
+        1.5206129550933838
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3.3465770708214393,
+        28.963170977830885,
+        4.770857468477262
+      ],
+      "lookAt": [
+        0,
+        6.1200001537799835,
+        1.5206129550933838
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        6.1200001537799835,
+        1.5206129550933838
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

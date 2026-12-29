@@ -89,6 +89,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -143,7 +149,9 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=7.5,b=10.5,c=stone;
+  const bodyHue=rgb("91846d"),edgeHue=rgb("b2a18d");
+
+  const w=7.5,b=10.5,c=bodyHue;
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
@@ -155,7 +163,7 @@ export function build(out,d){
     }
     if(!scar&&d){
       band('trim',F,0,L/2,H-.36,H+.08,c,t+.14,-t-.14);
-      if(portal)arch(F,0,.16,Math.min(2.26,L*.18),H*.78,shade,'door',t+.16);
+      if(portal)arch(F,0,.16,Math.min(2.26,L*.18),3.61,shade,'door',t+.16);
       const count=Math.ceil(L/5);
       for(let j=0;j<count;j++){
         const u=(j*2+1-count)*L/(2*count);
@@ -190,7 +198,18 @@ export function build(out,d){
       hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
     }
   }
-  ring(round(0,0,7.2,10),.56,3,.51);keep(0,-1,4.62,5.23,10.4,.36);rubble(0,2,6,7,1);
+  ring(round(0,0,7.2,10),.56,3,.51);keep(0,-1,4.62,5.23,10.4,.09);rubble(0,2,6,7,1);
+  {
+  if(room(24)){
+    box('wall',-3.46,-4.04,1.11,1.03,0,17.39,c);
+    box('trim',-3.46,-4.04,1.23,1.14,16.66,17.08,edgeHue);
+  }
+  if(d)for(let [F,u]of walls(0,-1,4.62,5.23)){
+    for(let j=-3;j<=3&&room(12);j++)band('wall',F,u*j/3.5,.32,9.42,10.88,c,.89,.21);
+    for(let j of [-2,2])if(room(12))band('door',F,j,.22,5.61,7.9,shade,.96,.37);
+  }
+  }
+
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_wrath",
+  "kind": "static-structure",
+  "title": "Cape Wrath",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_wrath",
+        "output": "assets/places/gf/gfk/cape_wrath/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e281574d2c2c926e35c5e92669fec1da63010a724b13f2e7ec1d5d790bb81c9b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_wrath",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

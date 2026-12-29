@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chrome_island_lighthouse",
+  "kind": "static-structure",
+  "title": "Chrome Island Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chrome_island_lighthouse",
+        "output": "assets/places/c0/c0z/chrome_island_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4a7748242f305cf9c22996a8665ddb8349869030e223b729f93e71eef3e2765"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chrome_island_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

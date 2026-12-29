@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chlemoutsi",
+  "kind": "static-structure",
+  "title": "Chlemoutsi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chlemoutsi",
+        "output": "assets/places/sq/sqx/chlemoutsi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e9cfeca653ac82423cee67296b741dcbed17dbfbcfebfc48d7a5adb0c7de6b27"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chlemoutsi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

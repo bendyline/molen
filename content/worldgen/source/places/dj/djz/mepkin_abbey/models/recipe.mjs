@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=6.5, b=16.5, H=6,pitch=4,style="square",bays=6, T=0, tw=0, domes=0, masonry=rgb("ac5740"),topColor=wood;
+  const w=11.248, b=16.367, H=6,pitch=4,style="square",bays=6, T=0, tw=0, domes=0, masonry=rgb("ac5740"),topColor=wood;
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -237,6 +237,12 @@ export function build(out,d){
     }
   }
 
+
+
+if(d)for(let [F,u] of walls(0,0,a,b)){
+      band('trim',F,0,u+.188,e-.411,e-.151,wood,.298);
+      if(d>1)for(let j=-10;j<=10;j++)band('trim',F,u*j*.094,.061,e-.72,e-.278,wood,.346);
+    }
 }
 
 export const skyline = (out)=>build(out,0);

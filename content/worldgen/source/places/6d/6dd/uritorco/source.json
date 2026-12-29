@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uritorco",
+  "kind": "static-structure",
+  "title": "Uritorco",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uritorco",
+        "output": "assets/places/6d/6dd/uritorco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ca9cc562902ff524575dded56a36530d545ed26053437edd5380e5b898a7da3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uritorco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

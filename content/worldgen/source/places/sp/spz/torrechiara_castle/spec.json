@@ -14,7 +14,8 @@
   "referencePages": [
     "https://qualla.com/a/torrechiara-castle-wp",
     "https://www.openstreetmap.org/relation/2399613",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8659/5915.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8659/5915.png",
+    "https://commons.wikimedia.org/wiki/File:Castello_di_Torrechiara_birdsview.jpg"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -189,34 +190,35 @@
     }
   },
   "limitations": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
+    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline.",
+    "Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -35,
+      -35.310001373291016,
       0,
-      -36.5
+      -36.810001373291016
     ],
     "max": [
-      35,
+      35.310001373291016,
       30.420000076293945,
-      36.5
+      36.810001373291016
     ]
   },
   "size": [
-    70,
+    70.62000274658203,
     30.420000076293945,
-    73
+    73.62000274658203
   ],
   "mesh": {
-    "triangles": 15760,
-    "vertices": 31502,
-    "materials": 5,
-    "bytes": 1326472,
-    "sha256": "sha256:f1db44c7bd0e744523024001fc70bb799751727aa07d921a516e5d57dea62618"
+    "triangles": 30940,
+    "vertices": 61862,
+    "materials": 6,
+    "bytes": 2602120,
+    "sha256": "sha256:c5c83590bc7413304092bf6f2e6b98c7397a98f643e2a19b97144fda36fee76c"
   },
   "sharedSurfaces": [
     {
@@ -232,6 +234,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {

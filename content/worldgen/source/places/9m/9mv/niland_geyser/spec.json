@@ -1,0 +1,171 @@
+{
+  "id": "niland_geyser",
+  "title": "Niland Geyser",
+  "assetId": "molen.worldgen.structure.niland_geyser",
+  "quallaRank": 2383,
+  "category": "hot spring",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.576916,
+    "latitude": 33.284992
+  },
+  "visualBrief": "Niland Geyser. A turbid, moving mud spring beside the railway, set in a low agricultural plain.",
+  "referencePages": [
+    "https://qualla.com/a/niland-geyser-wp",
+    "https://www.openstreetmap.org/#map=15/33.284992/-115.576916",
+    "https://qualla.com/niland-geyser/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5863/13167.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5864/13167.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5863/13168.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5864/13168.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2931/6583.png",
+    "https://commons.wikimedia.org/wiki/File:CA_111_north_Niland.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9m/9mv/niland_geyser/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Illustrative low mud pool centered at the story coordinates. A migrating spring changes shape and position. Road, rail and crust widths are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -79.5,
+      -9,
+      -75
+    ],
+    "max": [
+      79.5,
+      2.057662010192871,
+      75
+    ]
+  },
+  "size": [
+    159,
+    11.057662010192871,
+    150
+  ],
+  "mesh": {
+    "triangles": 63360,
+    "vertices": 190080,
+    "materials": 1,
+    "bytes": 7604676,
+    "sha256": "sha256:4d24c7e76570e0c999e77b79bd1514f8c402e511e5e93247fb5ee4b34c2fe558"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        72.88571562195172,
+        72.84883100509643,
+        167.69554245201624
+      ],
+      "lookAt": [
+        0,
+        -3.4711689949035645,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -7.884297128236798,
+        36.278831005096436,
+        197.00229302927843
+      ],
+      "lookAt": [
+        0,
+        -3.4711689949035645,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        28.270818044495023,
+        222.30883100509644,
+        36.42654179434351
+      ],
+      "lookAt": [
+        0,
+        -3.4711689949035645,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -59.35,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -3.4711689949035645,
+        0
+      ]
+    },
+    "cameraYaw": -0.040000000000000036
+  }
+}

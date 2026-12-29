@@ -110,7 +110,13 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const red=rgb('9e4d36'),buff=rgb('d6b075'),sand=rgb('b69577'),plinth=rgb('877568'),dark=rgb('302c26'),shade=rgb('553d31'),leaf=rgb('748148');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+ const red=rgb('887d72'),buff=rgb('ae9c82'),sand=rgb('b69577'),plinth=rgb('877568'),dark=rgb('302c26'),shade=rgb('553d31'),leaf=rgb('748148');
  const b=(...a)=>block(out,...a);
  sweep(out,[[-36,0,-1],[36,0,-1]],[[8,-.9],[-20,-.9],[-17,3.66],[-10,8.62],[-5,9.54],[3,9.41],[6,8.52]],'grass',[leaf,leaf,rgb('627241'),leaf,rgb('8c9352'),leaf,leaf]);
  b('base',0,-.47,4.52,64.6,1.61,6.58,plinth);
@@ -155,6 +161,11 @@ export function build(out,d){
   for(let i=0;i<22;i++)b('door',-2.59+i*.247,.13,9.26,.215,3.77,.09,shade);
   if(d===3)for(let i=0;i<44;i++)for(let j=0;j<3;j++)b('base',-31.57+i*1.45+(j%2)*.49,.12+j*.35,7.862,1.38,.33,.21,sand);
  }
+  function exteriorDetails(){
+  if(d>1)for(let j=0;j<47&&room(12);j++)b('stone',-31.32+j*1.35,8.61,7.31,1.31,.33+.074*Math.cos(j*5.23),1+.071*Math.sin(j),j%4?buff:plinth);
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.votkinsk_machine_building_plant",
+  "kind": "static-structure",
+  "title": "Votkinsk Machine Building Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.votkinsk_machine_building_plant",
+        "output": "assets/places/v4/v4n/votkinsk_machine_building_plant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:50cb41061ce663a7730051ffc6adae025a154f26b1841245656527d1a8d2b71b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "votkinsk_machine_building_plant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

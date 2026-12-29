@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.commander_s_palace",
+  "kind": "static-structure",
+  "title": "Commander's Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.commander_s_palace",
+        "output": "assets/places/9v/9vr/commander_s_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:709780b858471493ea296cc2128f7d08e497507a9196dc51b920596364a0af89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "commander_s_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

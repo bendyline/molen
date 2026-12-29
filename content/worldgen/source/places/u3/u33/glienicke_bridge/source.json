@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glienicke_bridge",
+  "kind": "static-structure",
+  "title": "Glienicke Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glienicke_bridge",
+        "output": "assets/places/u3/u33/glienicke_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b836257eb395899bec5bfeec528dee6465a6d7dd2fc3f58412a65197122cca1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glienicke_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

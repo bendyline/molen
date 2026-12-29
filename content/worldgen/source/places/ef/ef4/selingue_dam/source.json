@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.selingue_dam",
+  "kind": "static-structure",
+  "title": "Sélingué Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.selingue_dam",
+        "output": "assets/places/ef/ef4/selingue_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b208148fc8296aad099dce6a842f52be7aa03960561383ed0f7f748ff5d8a37"
+      }
+    ],
+    "generators": [
+      {
+        "id": "selingue_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

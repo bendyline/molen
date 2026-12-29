@@ -18,7 +18,8 @@
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13691/7169.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13692/7169.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13691/7170.png",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13692/7170.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13692/7170.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=120.8342778,21.8850571,120.8712782,21.9193869"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -121,7 +122,8 @@
     }
   },
   "limitations": [
-    "White tower is illustrative in position and height. Shoreline generalized from local terrain."
+    "White tower is illustrative in position and height. Shoreline generalized from local terrain.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "importOptions": {
     "optimize": false
@@ -134,21 +136,21 @@
     ],
     "max": [
       1405,
-      97.00846862792969,
+      97.29655456542969,
       1160
     ]
   },
   "size": [
     2810,
-    103.00846862792969,
+    103.29655456542969,
     2320
   ],
   "mesh": {
-    "triangles": 43632,
-    "vertices": 130896,
+    "triangles": 48786,
+    "vertices": 146358,
     "materials": 3,
-    "bytes": 5238248,
-    "sha256": "sha256:b32981c4b43bc904c97c72700278cc569fb5707c15d618e3e050809e279367b9"
+    "bytes": 5856728,
+    "sha256": "sha256:c550625d1294f0513d3dbc7bb00cfec6972ed4493528b8ee9637902bf9c5017f"
   },
   "sharedSurfaces": [
     {

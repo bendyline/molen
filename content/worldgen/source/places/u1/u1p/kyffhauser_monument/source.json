@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kyffhauser_monument",
+  "kind": "static-structure",
+  "title": "Kyffhäuser Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kyffhauser_monument",
+        "output": "assets/places/u1/u1p/kyffhauser_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1520702e7d0226090f5296eb89c857ba707e90755d7871d9aa6fb8a823cd16bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kyffhauser_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

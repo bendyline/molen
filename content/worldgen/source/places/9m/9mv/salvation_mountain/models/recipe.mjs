@@ -71,7 +71,7 @@ export function build(out, level) {
  const paint=['c25739','d38a44','f3c947','629a66','388eac','ede4ce','b63f43']
  for(let k=0;k<6;k++){
    const y=k*2.3,w=29-k*3.8,d=25-k*3.5
-   profile(-4,-2,[[k?y-.22:-2,w,d],[y+1.35,w-.72,d-1],[y+2.34,w-2.32,d-2.1]],k<2?['bda77e',paint[k+2]]:['f6ead4',k===5?'ece2ca':'80b7c7'],S(10,17,32,55),.044)
+   profile(-4,-2,[[k?y-.22:-2,w,d],[y+1.35,w-.72,d-1],[y+2.34,w-2.32,d-2.1]],k<2?['bda77e',paint[k+2]]:['f6ead4',k===5?'ece2ca':'70afc2'],S(10,17,32,55),.044)
    if(L)for(let i=0;i<S(0,9,21,37);i++){
      const t=.35+2.38*(i+.5)/S(0,9,21,37),x=-4+(w-2.5)*cos(t),z=-2+(d-2.3)*sin(t)
      if(Math.abs(x+4)<(k===4||k===5?7.9:3))continue
@@ -80,8 +80,8 @@ export function build(out, level) {
  }
  box(-4,13.5,-2,.52,5,.56,'faffee')
  box(-4,16.8,-2,3.05,.57,.63,'f9f8ef')
- for(let s of [-1,1])rock(-4+1.6*s,7.8,12.3,2.1,3.5,1.12,'cb2431',S(6,9,14,20))
- for(let i=0;i<5;i++)box(-4,6.1+i*.4,14.5-i*.38,.8+i*1.05,.65,.86,'cb2431')
+ for(let s of [-1,1])rock(-4+1.6*s,7.8,12.3,2.1,3.5,1.12,'cf3448',S(6,9,14,20))
+ for(let i=0;i<5;i++)box(-4,6.1+i*.4,14.5-i*.38,.8+i*1.11,.65,.86,'cb2431')
  for(let i=0;i<11;i++)box(-4+1.05*sin(i*.62),-.6+i*.61,23-i*.94,2.7,1.03,1.21,'f6c72f')
  for(let i=0;i<3;i++){rock(19+3*i,-1,-14+i*9,6,8+i,6,['dbad77','8dbece','e1cba3'][i])
  if(L)rock(19+3*i,-.4,-9+i*9,2,5.4,1.26,'513b2c')}
@@ -94,6 +94,14 @@ export function build(out, level) {
  }
 
 
+  function exteriorDetails(){
+    if(L>1)for(let i=0;i<18;i++){
+ const a=i*tau/18;
+ rock(-4+3.16*cos(a),8.16+1.56*sin(a),13.04-.81*sin(a),.34,.49,.32,i%2?'e54466':'e5839a',S(0,5,7,10),.046);
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

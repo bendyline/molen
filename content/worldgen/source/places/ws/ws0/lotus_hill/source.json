@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lotus_hill",
+  "kind": "static-structure",
+  "title": "Lotus Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lotus_hill",
+        "output": "assets/places/ws/ws0/lotus_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:705eaefce68132075773f32e39f8249c59b223c2fc402d696866f82e06d004a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lotus_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

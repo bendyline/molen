@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cataract_gorge",
+  "kind": "static-structure",
+  "title": "Cataract Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cataract_gorge",
+        "output": "assets/places/r2/r28/cataract_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:687efdd46fc278e00b1fda33e186d470e39e1d5d18eadb90875301687602cf8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cataract_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

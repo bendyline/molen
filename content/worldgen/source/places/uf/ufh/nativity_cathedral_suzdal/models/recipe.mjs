@@ -131,7 +131,7 @@ export function build(out,d){
     }
   }
 
-  const frame=rgb('f3efdf'),white=rgb('e3dfd3'),slate=rgb('596472'),blue=rgb('245ba4'),gold=rgb('f6c549'),glass=rgb('424855');
+  const frame=rgb('f3efdf'),white=rgb('e3dfd3'),slate=rgb('596472'),blue=rgb('1e5583'),gold=rgb('f6c549'),glass=rgb('424855');
   const n=[6,10,20,32][d];
   box('wall',-1.35,0,13.44,10.72,0,14,white);
   hip(out,'roof',-1.35,0,13.82,1.91,13.67,10.97,3.17,.18,slate);
@@ -145,11 +145,13 @@ export function build(out,d){
     cyl('trim',x,z,19.41,20.12,r+.23,white,n);
     for(let j=0;j<8;j++){
       const a=j*Math.PI/4,s=Math.sin(a),c=Math.cos(a);
+      if(!j&&d)cyl('trim',x,z,19.943,20.107,.879*r,gold,n);
       const F=facade([x+s*r,z+c*r],[c,-s]);
       arch(F,0,16.11,r*.151,2.88,glass);
       if(d>=2)for(const [k,u] of [[.53,1.16],[.95,1.19],[1.31,.94]]){
         const px=x+r*u*s,pz=z+r*u*c;
-        box('trim',px,pz,.125,.125,20+r*k-.12,20+r*k+.12,gold);
+        box('trim',px,pz,.109,.109,20+r*k-.167,20+r*k+.167,gold);
+          box('trim',px,pz,.17,.17,20+r*k-.049,20+r*k+.049,gold);
       }
     }
   }

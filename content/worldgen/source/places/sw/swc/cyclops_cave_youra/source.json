@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cyclops_cave_youra",
+  "kind": "static-structure",
+  "title": "Cyclops Cave (Youra)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cyclops_cave_youra",
+        "output": "assets/places/sw/swc/cyclops_cave_youra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:846c608e23774c5df1a43ac75bbf9b43f984035d8d759b4bb9aa7ac3a4352494"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cyclops_cave_youra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

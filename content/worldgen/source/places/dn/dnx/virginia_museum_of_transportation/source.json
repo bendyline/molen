@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.virginia_museum_of_transportation",
+  "kind": "static-structure",
+  "title": "Virginia Museum of Transportation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.virginia_museum_of_transportation",
+        "output": "assets/places/dn/dnx/virginia_museum_of_transportation/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:883538d1a11fe7392c73f18f22324bf83cbad5b8e0764a14a960ca9f1ccdc4fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "virginia_museum_of_transportation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

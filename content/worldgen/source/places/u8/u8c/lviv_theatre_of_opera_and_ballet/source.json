@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lviv_theatre_of_opera_and_ballet",
+  "kind": "static-structure",
+  "title": "Lviv Theatre of Opera and Ballet",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lviv_theatre_of_opera_and_ballet",
+        "output": "assets/places/u8/u8c/lviv_theatre_of_opera_and_ballet/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f16ad38f351d31869e953eaf4b1e4891acbca3ca97e6e0e83c2d0c55ba79dd7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lviv_theatre_of_opera_and_ballet",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kerimaki_church",
+  "kind": "static-structure",
+  "title": "Kerimäki Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kerimaki_church",
+        "output": "assets/places/ue/ueh/kerimaki_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a5f4a34e194714eee7561f2ca2ee204fdb4fc9014ed8eb2442eed85f546314e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kerimaki_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

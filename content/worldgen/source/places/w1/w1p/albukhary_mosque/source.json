@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.albukhary_mosque",
+  "kind": "static-structure",
+  "title": "Albukhary Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.albukhary_mosque",
+        "output": "assets/places/w1/w1p/albukhary_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:470aa1576568577fd0e17af30d548beb0735b03f008d158d27760554d6d5fd8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "albukhary_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

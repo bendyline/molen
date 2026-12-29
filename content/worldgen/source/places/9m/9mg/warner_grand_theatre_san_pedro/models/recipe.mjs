@@ -81,7 +81,7 @@ export const surfaces = {
 
 
 export function build(out,d){
-  const ivory=rgb('e7dcc5'),red=rgb('a82e2f'),gold=rgb('dfae59'),glass=rgb('365362'),roof=rgb('887f76'),dark=rgb('593724');
+  const ivory=rgb('e3dfd4'),red=rgb('766960'),gold=rgb('dfae59'),glass=rgb('365362'),roof=rgb('887f76'),dark=rgb('593724');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
 
@@ -129,6 +129,7 @@ export function build(out,d){
     }
   }
   if(d===3)for(let i=-21;i<=21;i++)box('trim',x+.26*i,23.19,.067,.077,4.46,4.59,gold);
+  if(d>1){for(let j=-5;j<=5;j++)box('trim',x+j*.966,23.32,.184,.162,6.38,6.895,gold);for(let s of [-1,1])box('trim',x+s*.362,21.915,.066,1.739,6.635,20.869,ivory)}
 }
 
 export const skyline = (out)=>build(out,0);

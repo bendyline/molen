@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_narryer",
+  "kind": "static-structure",
+  "title": "Mount Narryer",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_narryer",
+        "output": "assets/places/qe/qe6/mount_narryer/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e5fca76bebe6d8270f564b5ad40472a328dae1b3423012da31983223e09649a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_narryer",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

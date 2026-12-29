@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.balmerino_abbey",
+  "kind": "static-structure",
+  "title": "Balmerino Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.balmerino_abbey",
+        "output": "assets/places/gf/gfj/balmerino_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ac99a9c320e4c0584ac72d1434d2774c368efe9aa3a07cf8df0dccb8619f657"
+      }
+    ],
+    "generators": [
+      {
+        "id": "balmerino_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

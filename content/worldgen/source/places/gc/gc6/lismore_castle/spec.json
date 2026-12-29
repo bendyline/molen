@@ -14,7 +14,8 @@
   "referencePages": [
     "https://qualla.com/a/lismore-castle-wp",
     "https://www.openstreetmap.org/relation/13223684",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7830/5401.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7830/5401.png",
+    "https://commons.wikimedia.org/wiki/File:Lismore_Castle_(Lismore,_Co._Waterford).jpg"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -189,34 +190,35 @@
     }
   },
   "limitations": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
+    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline.",
+    "Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -45.22999954223633,
+      -45.310001373291016,
       0,
-      -37.72999954223633
+      -37.810001373291016
     ],
     "max": [
-      45.22999954223633,
-      27.940000534057617,
+      45.310001373291016,
+      33.619998931884766,
       40.380001068115234
     ]
   },
   "size": [
-    90.45999908447266,
-    27.940000534057617,
-    78.11000061035156
+    90.62000274658203,
+    33.619998931884766,
+    78.19000244140625
   ],
   "mesh": {
-    "triangles": 18656,
-    "vertices": 36636,
-    "materials": 4,
-    "bytes": 1545664,
-    "sha256": "sha256:480f34a1c7d00335bc1e85e18c6212f586ec2bd2ad52f17b0b2b84c53be38324"
+    "triangles": 47024,
+    "vertices": 93276,
+    "materials": 5,
+    "bytes": 3925592,
+    "sha256": "sha256:ba1b5c4041de1450e04a704320b3149207a2f986040633070bb78a4f5f92275b"
   },
   "sharedSurfaces": [
     {
@@ -227,6 +229,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {

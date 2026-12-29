@@ -1,0 +1,201 @@
+{
+  "id": "yellowstone_falls",
+  "title": "Yellowstone Falls",
+  "assetId": "molen.worldgen.structure.yellowstone_falls",
+  "quallaRank": 1350,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -110.499722,
+    "latitude": 44.712778
+  },
+  "visualBrief": "Upper Yellowstone Falls. White plunge over the 109 ft lip into a gold and ochre gorge.",
+  "referencePages": [
+    "https://qualla.com/a/yellowstone-falls-wp",
+    "https://www.openstreetmap.org/#map=15/44.712778/-110.499722",
+    "https://qualla.com/yellowstone-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3162/5911.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3163/5911.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3162/5912.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3163/5912.png",
+    "https://commons.wikimedia.org/wiki/File:Upper_Falls_of_the_Yellowstone_River,_Yellowstone.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9x/9xc/yellowstone_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    [
+      "This excerpt covers the upper falls at the story pin and the adjoining river bend. The distant lower drop lies outside this patch. Flow and ledge profiles are estimates."
+    ],
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1005,
+      -51,
+      -444
+    ],
+    "max": [
+      1005,
+      96.66666412353516,
+      444
+    ]
+  },
+  "size": [
+    2010,
+    147.66666412353516,
+    888
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:56d970d2440a512a6d56a730be73882be959c322402622f1893004834dbd8051"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1438.2928631205723,
+        987.6333320617675,
+        -1809.5153743188878
+      ],
+      "lookAt": [
+        0,
+        22.833332061767578,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2245.136950550996,
+        525.3333320617676,
+        -1082.320577865252
+      ],
+      "lookAt": [
+        0,
+        22.833332061767578,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        238.53093950181886,
+        2877.0333320617674,
+        -531.8603208553724
+      ],
+      "lookAt": [
+        0,
+        22.833332061767578,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -51,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        22.833332061767578,
+        0
+      ]
+    },
+    "cameraYaw": 2.02
+  }
+}

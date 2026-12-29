@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.church_of_saint_paul_malacca",
-  "inputHash": "sha256:dc976c6073c18229e093356a38075fbfb058dd42810250385061b0a53dc2a947",
-  "sourceHash": "sha256:4b8fd70c869747ab08c49135faea21dbcd5f30cb21a462bff3664dae987d052c",
-  "runtimeHash": "sha256:6f9d3b5e9d6f3602c6ed950d807b1ce2c6bdf7d2801a54f4233c0e4baba0bcb4",
+  "inputHash": "sha256:36818510b736d2d35ca1d9792b7eb702fe8f78100959304766d5e5cc447499c7",
+  "sourceHash": "sha256:8b049398656cc08ac769ba3a88ccea14b1cc3556c05e6a07617f06b2724f69a5",
+  "runtimeHash": "sha256:6eb4bc810714599629213e1710cf6f60d03faa3b64f7f8d34f2ad6a5b4aca60d",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:9a294d4728161bbf5a7f2676e0f7359148469dffc73bc3618226e0b0160b9aac",
+  "placementHash": "sha256:5cfbad8acefc797cab7ea37274c87999c4bd7866743005877e675c011b6dd2da",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_sandstone": {
       "path": "materials/stone_sandstone.matgraph.json",
@@ -20,6 +20,10 @@
       "path": "materials/stone_limestone.matgraph.json",
       "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
     },
+    "matgraph:molen.worldgen.material.window_grid": {
+      "path": "materials/window_grid.matgraph.json",
+      "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
+    },
     "matgraph:molen.worldgen.material.wood_vertical": {
       "path": "materials/wood_vertical.matgraph.json",
       "hash": "sha256:032b10ff6bed9e1af8e5f3fce2a7c51d02dbb169c203c94353a0bdcbdbadfb19"
@@ -28,7 +32,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:177b1030f5a75c221e0055509ac3b417102e7477a13aab988fa573aab4799562",
+      "hash": "sha256:ef05419ca58f3c334aa51cf35ddd65411b2d7f5cfd75d8446faac062c9a05f9d",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -38,23 +42,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "church-of-saint-paul-malacca",
         "position": [
-          -64.1206727847457,
+          -64.78766408935189,
           0,
-          -64.11253021104494
+          -64.73450973900617
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 1716,
+        "meshes": 4,
+        "triangles": 1920,
         "bounds": {
           "min": [
-            -18.603888116776943,
+            -18.603887233883142,
             0,
-            -18.016064146591816
+            -18.01606491478742
           ],
           "max": [
-            18.377168096601963,
-            12.579999923706055,
-            17.83425476209959
+            18.377168979495764,
+            13.730999946594238,
+            17.834261623298516
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -65,24 +69,25 @@
           ],
           "max": [
             18.37716764954336,
-            12.579999923706055,
+            13.730999946594238,
             17.834258543683347
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bda7b6ca-26e1-4552-a3b1-ca297436cd72",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6122f749-94a5-473b-b590-9e4112425b30",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "95bc51a8-62a4-4fa6-88fa-44c9cfff8872",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.church_of_saint_paul_malacca"
         ],
         "selectionBounds": [
-          102.24842357210437,
-          2.1922060889841966,
-          102.24957425826278,
-          2.1933559325470804
+          102.24841757602888,
+          2.1922116763234967,
+          102.24956826218731,
+          2.1933615198820804
         ],
         "terrainSamples": [
           {
@@ -101,27 +106,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_sandstone": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.earth_adobe": 1
         },
-        "draws": 4,
-        "renderedTriangles": 1718
+        "draws": 5,
+        "renderedTriangles": 1922
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:9fa3cbc490d35a5e4f71d46113ffcf0e43cbd2de7b918d3135e4cea76c695a35",
+      "hash": "sha256:c31c7237b246c6306f28b2d4a874099ee1ec06a928d6f47826e4d5552c35415a",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -131,23 +146,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "church-of-saint-paul-malacca",
         "position": [
-          -64.1206727847457,
+          -64.78766408935189,
           0,
-          -64.11253021104494
+          -64.73450973900617
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 1716,
+        "meshes": 4,
+        "triangles": 1920,
         "bounds": {
           "min": [
-            -18.603888116776943,
+            -18.603887233883142,
             0,
-            -18.016064146591816
+            -18.01606491478742
           ],
           "max": [
-            18.377168096601963,
-            12.579999923706055,
-            17.83425476209959
+            18.377168979495764,
+            13.730999946594238,
+            17.834261623298516
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -158,24 +173,25 @@
           ],
           "max": [
             18.37716764954336,
-            12.579999923706055,
+            13.730999946594238,
             17.834258543683347
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bda7b6ca-26e1-4552-a3b1-ca297436cd72",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6122f749-94a5-473b-b590-9e4112425b30",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "95bc51a8-62a4-4fa6-88fa-44c9cfff8872",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.church_of_saint_paul_malacca"
         ],
         "selectionBounds": [
-          102.24842357210437,
-          2.1922060889841966,
-          102.24957425826278,
-          2.1933559325470804
+          102.24841757602888,
+          2.1922116763234967,
+          102.24956826218731,
+          2.1933615198820804
         ],
         "terrainSamples": [
           {
@@ -194,27 +210,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_sandstone": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.earth_adobe": 1
         },
-        "draws": 4,
-        "renderedTriangles": 1718
+        "draws": 5,
+        "renderedTriangles": 1922
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:3e5f162fb1b3e18dbeea9334f5ff04346381c5a2ee5bc8af41a2445b238123e1",
+      "hash": "sha256:a99820e1d8e60433385708df2f8146564e81c97a6e62d657e2f3c5dd6e127327",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -224,23 +250,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "church-of-saint-paul-malacca",
         "position": [
-          -64.1206727847457,
+          -64.78766408935189,
           0,
-          -64.11253021104494
+          -64.73450973900617
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 1716,
+        "meshes": 4,
+        "triangles": 1920,
         "bounds": {
           "min": [
-            -18.603888116776943,
+            -18.603887233883142,
             0,
-            -18.016064146591816
+            -18.01606491478742
           ],
           "max": [
-            18.377168096601963,
-            12.579999923706055,
-            17.83425476209959
+            18.377168979495764,
+            13.730999946594238,
+            17.834261623298516
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -251,24 +277,25 @@
           ],
           "max": [
             18.37716764954336,
-            12.579999923706055,
+            13.730999946594238,
             17.834258543683347
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bda7b6ca-26e1-4552-a3b1-ca297436cd72",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6122f749-94a5-473b-b590-9e4112425b30",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "95bc51a8-62a4-4fa6-88fa-44c9cfff8872",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.church_of_saint_paul_malacca"
         ],
         "selectionBounds": [
-          102.24842357210437,
-          2.1922060889841966,
-          102.24957425826278,
-          2.1933559325470804
+          102.24841757602888,
+          2.1922116763234967,
+          102.24956826218731,
+          2.1933615198820804
         ],
         "terrainSamples": [
           {
@@ -287,27 +314,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_sandstone": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.earth_adobe": 1
         },
-        "draws": 4,
-        "renderedTriangles": 1718
+        "draws": 5,
+        "renderedTriangles": 1922
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:0fceea4476016412bcb72377cb04643fc99548a324c197723f029844a115464d",
+      "hash": "sha256:e4566408a3f0b19a9513729a76c8e395a422783e88315b06d40a7ead19c59baf",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -317,23 +354,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "church-of-saint-paul-malacca",
         "position": [
-          -64.1206727847457,
+          -64.78766408935189,
           0,
-          -64.11253021104494
+          -64.73450973900617
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 1716,
+        "meshes": 4,
+        "triangles": 1920,
         "bounds": {
           "min": [
-            -18.603888116776943,
+            -18.603887233883142,
             0,
-            -18.016064146591816
+            -18.01606491478742
           ],
           "max": [
-            18.377168096601963,
-            12.579999923706055,
-            17.83425476209959
+            18.377168979495764,
+            13.730999946594238,
+            17.834261623298516
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -344,24 +381,25 @@
           ],
           "max": [
             18.37716764954336,
-            12.579999923706055,
+            13.730999946594238,
             17.834258543683347
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bda7b6ca-26e1-4552-a3b1-ca297436cd72",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6122f749-94a5-473b-b590-9e4112425b30",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "95bc51a8-62a4-4fa6-88fa-44c9cfff8872",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.church_of_saint_paul_malacca"
         ],
         "selectionBounds": [
-          102.24842357210437,
-          2.1922060889841966,
-          102.24957425826278,
-          2.1933559325470804
+          102.24841757602888,
+          2.1922116763234967,
+          102.24956826218731,
+          2.1933615198820804
         ],
         "terrainSamples": [
           {
@@ -380,27 +418,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_sandstone": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.earth_adobe": 1
         },
-        "draws": 4,
-        "renderedTriangles": 1718
+        "draws": 5,
+        "renderedTriangles": 1922
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:6953c02719a6703802b805f5b8911caae7d134472966104fcc84f63f5285a62a",
+      "hash": "sha256:ffd02e16b5b4f3334e1c9917a1ebc605e2e9e069f4c72241a9efd6b625f9724f",
       "camera": {
         "name": "overview",
         "position": [
@@ -420,23 +468,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "church-of-saint-paul-malacca",
         "position": [
-          -64.1206727847457,
+          -64.78766408935189,
           0,
-          -64.11253021104494
+          -64.73450973900617
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 1716,
+        "meshes": 4,
+        "triangles": 1920,
         "bounds": {
           "min": [
-            -18.603888116776943,
+            -18.603887233883142,
             0,
-            -18.016064146591816
+            -18.01606491478742
           ],
           "max": [
-            18.377168096601963,
-            12.579999923706055,
-            17.83425476209959
+            18.377168979495764,
+            13.730999946594238,
+            17.834261623298516
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -447,24 +495,25 @@
           ],
           "max": [
             18.37716764954336,
-            12.579999923706055,
+            13.730999946594238,
             17.834258543683347
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bda7b6ca-26e1-4552-a3b1-ca297436cd72",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6122f749-94a5-473b-b590-9e4112425b30",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "95bc51a8-62a4-4fa6-88fa-44c9cfff8872",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.church_of_saint_paul_malacca"
         ],
         "selectionBounds": [
-          102.24842357210437,
-          2.1922060889841966,
-          102.24957425826278,
-          2.1933559325470804
+          102.24841757602888,
+          2.1922116763234967,
+          102.24956826218731,
+          2.1933615198820804
         ],
         "terrainSamples": [
           {
@@ -483,27 +532,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_sandstone": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.earth_adobe": 1
         },
-        "draws": 4,
-        "renderedTriangles": 1718
+        "draws": 5,
+        "renderedTriangles": 1922
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:e4abefc0bbb4cba909d1a14ca35cbb2d48a93898c7f991724fa168d9d3cd006e",
+      "hash": "sha256:954f45447c6e10e1a9f7bae89f80977174fc3eef94b0434dc64ddfc12ee5c305",
       "camera": {
         "name": "profile",
         "position": [
@@ -523,23 +582,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "church-of-saint-paul-malacca",
         "position": [
-          -64.1206727847457,
+          -64.78766408935189,
           0,
-          -64.11253021104494
+          -64.73450973900617
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 1716,
+        "meshes": 4,
+        "triangles": 1920,
         "bounds": {
           "min": [
-            -18.603888116776943,
+            -18.603887233883142,
             0,
-            -18.016064146591816
+            -18.01606491478742
           ],
           "max": [
-            18.377168096601963,
-            12.579999923706055,
-            17.83425476209959
+            18.377168979495764,
+            13.730999946594238,
+            17.834261623298516
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -550,24 +609,25 @@
           ],
           "max": [
             18.37716764954336,
-            12.579999923706055,
+            13.730999946594238,
             17.834258543683347
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bda7b6ca-26e1-4552-a3b1-ca297436cd72",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6122f749-94a5-473b-b590-9e4112425b30",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "95bc51a8-62a4-4fa6-88fa-44c9cfff8872",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.church_of_saint_paul_malacca"
         ],
         "selectionBounds": [
-          102.24842357210437,
-          2.1922060889841966,
-          102.24957425826278,
-          2.1933559325470804
+          102.24841757602888,
+          2.1922116763234967,
+          102.24956826218731,
+          2.1933615198820804
         ],
         "terrainSamples": [
           {
@@ -586,27 +646,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_sandstone": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.earth_adobe": 1
         },
-        "draws": 4,
-        "renderedTriangles": 1718
+        "draws": 5,
+        "renderedTriangles": 1922
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:f7a717cd5acc1568e3dbf281a5a8be775c9504df8e4859fa1d23fdcab4e1c52c",
+      "hash": "sha256:79656fbd922a388f92f4810704fab97c6b2d842de395d4d01eb0078370246a19",
       "camera": {
         "name": "above",
         "position": [
@@ -626,23 +696,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "church-of-saint-paul-malacca",
         "position": [
-          -64.1206727847457,
+          -64.78766408935189,
           0,
-          -64.11253021104494
+          -64.73450973900617
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 1716,
+        "meshes": 4,
+        "triangles": 1920,
         "bounds": {
           "min": [
-            -18.603888116776943,
+            -18.603887233883142,
             0,
-            -18.016064146591816
+            -18.01606491478742
           ],
           "max": [
-            18.377168096601963,
-            12.579999923706055,
-            17.83425476209959
+            18.377168979495764,
+            13.730999946594238,
+            17.834261623298516
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -653,24 +723,25 @@
           ],
           "max": [
             18.37716764954336,
-            12.579999923706055,
+            13.730999946594238,
             17.834258543683347
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bda7b6ca-26e1-4552-a3b1-ca297436cd72",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6122f749-94a5-473b-b590-9e4112425b30",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "95bc51a8-62a4-4fa6-88fa-44c9cfff8872",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.church_of_saint_paul_malacca"
         ],
         "selectionBounds": [
-          102.24842357210437,
-          2.1922060889841966,
-          102.24957425826278,
-          2.1933559325470804
+          102.24841757602888,
+          2.1922116763234967,
+          102.24956826218731,
+          2.1933615198820804
         ],
         "terrainSamples": [
           {
@@ -689,27 +760,37 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_sandstone": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.earth_adobe": 1
         },
-        "draws": 4,
-        "renderedTriangles": 1718
+        "draws": 5,
+        "renderedTriangles": 1922
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:987aa50224082d304dec638ec4e356c627a14c45a834c379472248c0f8fc521b",
+      "hash": "sha256:a7cf1bb7f7480e2fe2aae9a468b50dd2cbf15ff0a4658dd970d5f1e01a6e1ad8",
       "camera": {
         "name": "placement",
         "placement": true
@@ -719,23 +800,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "church-of-saint-paul-malacca",
         "position": [
-          -64.1206727847457,
+          -64.78766408935189,
           0,
-          -64.11253021104494
+          -64.73450973900617
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 1716,
+        "meshes": 4,
+        "triangles": 1920,
         "bounds": {
           "min": [
-            -18.603888116776943,
+            -18.603887233883142,
             0,
-            -18.016064146591816
+            -18.01606491478742
           ],
           "max": [
-            18.377168096601963,
-            12.579999923706055,
-            17.83425476209959
+            18.377168979495764,
+            13.730999946594238,
+            17.834261623298516
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -746,24 +827,25 @@
           ],
           "max": [
             18.37716764954336,
-            12.579999923706055,
+            13.730999946594238,
             17.834258543683347
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "bda7b6ca-26e1-4552-a3b1-ca297436cd72",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6122f749-94a5-473b-b590-9e4112425b30",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "95f8ec61-dccc-46cb-a9be-a096399e8039",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "95bc51a8-62a4-4fa6-88fa-44c9cfff8872",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "1e721ae8-57e2-4be0-bb8d-38289e82a06b"
         },
         "loads": [
           "molen.worldgen.structure.church_of_saint_paul_malacca"
         ],
         "selectionBounds": [
-          102.24842357210437,
-          2.1922060889841966,
-          102.24957425826278,
-          2.1933559325470804
+          102.24841757602888,
+          2.1922116763234967,
+          102.24956826218731,
+          2.1933615198820804
         ],
         "terrainSamples": [
           {
@@ -782,22 +864,32 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_sandstone": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.wood_painted_shingle": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_basalt": 1,
+          "molen.worldgen.material.earth_adobe": 1
         },
-        "draws": 4,
-        "renderedTriangles": 1718
+        "draws": 5,
+        "renderedTriangles": 1922
       }
     }
   ],

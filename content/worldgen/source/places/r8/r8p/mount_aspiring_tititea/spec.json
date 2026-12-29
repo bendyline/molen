@@ -1,0 +1,171 @@
+{
+  "id": "mount_aspiring_tititea",
+  "title": "Mount Aspiring / Tititea",
+  "assetId": "molen.worldgen.structure.mount_aspiring_tititea",
+  "quallaRank": 1256,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 168.728,
+    "latitude": -44.384
+  },
+  "visualBrief": "The sharp, snow-armoured pyramid of Tititea above the Southern Alps valleys.",
+  "referencePages": [
+    "https://qualla.com/a/mount-aspiring-tititea-wp",
+    "https://qualla.com/mount-aspiring-tititea/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3967/2612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3968/2612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3967/2613.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3968/2613.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15870/10450.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Aspiring,_Otago,_New_Zealand,_22_July_2005.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r8/r8p/mount_aspiring_tititea/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 3033 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4345,
+      -2709,
+      -4555
+    ],
+    "max": [
+      4345,
+      12,
+      4555
+    ]
+  },
+  "size": [
+    8690,
+    2721,
+    9110
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:12ddf1d994602d4de9658ebfc348501749825f50fe5e7b9a157542e28e86f0bd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -7659.849285133822,
+        1202.3000000000002,
+        7147.290478148683
+      ],
+      "lookAt": [
+        0,
+        -1348.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -10789.201305026918,
+        929,
+        3346.9072529135706
+      ],
+      "lookAt": [
+        0,
+        -1348.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1425.6539095502733,
+        11587.699999999999,
+        2224.218186281198
+      ],
+      "lookAt": [
+        0,
+        -1348.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2709,
+    "scale": 63,
+    "focus": {
+      "center": [
+        0,
+        -1348.5,
+        0
+      ]
+    },
+    "cameraYaw": -1.27
+  }
+}

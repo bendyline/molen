@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leningrad_hero_city_obelisk",
+  "kind": "static-structure",
+  "title": "Leningrad Hero City Obelisk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leningrad_hero_city_obelisk",
+        "output": "assets/places/ud/udt/leningrad_hero_city_obelisk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eafa4a6bdccd09407b75bb3dc5add89f3c8b95e2be10f816707e00d0a3a98b09"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leningrad_hero_city_obelisk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

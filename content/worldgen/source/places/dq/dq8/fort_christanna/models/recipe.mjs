@@ -8,11 +8,8 @@ export const site = {
     36.715833
   ],
   "heading": 31,
-  "footprint": [
-    156,
-    156
-  ],
-  "description": "Fort Christanna — archaeological reading of the five low bastion sites spaced a hundred yards apart.",
+  "footprint": [4, 3],
+  "description": "Fort Christanna memorial. A horizontal cannon rests on a tapered stone marker beside a low information panel. The historic fort perimeter is absent.",
   "estimates": [
     "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Point-based placement. Plan size and heading are estimates unless described above."
   ],
@@ -29,7 +26,7 @@ export const site = {
 export const surfaces = {
   "wall": {
     "slot": "wall",
-    "graph": "earth_rammed",
+    "graph": "stone_granite",
     "roughness": 0.83,
     "metallic": 0
   },
@@ -84,6 +81,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -138,7 +141,9 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=78,b=78,c=rgb('836e50');
+  const bodyHue=rgb("b4b2b0"),edgeHue=rgb("704d3e");
+
+  const w=78,b=78,c=bodyHue;
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
@@ -185,7 +190,30 @@ export function build(out,d){
       hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
     }
   }
-  for(let [x,z] of round(0,0,77.7,5))hip(out,'wall',x,z,.29,.93,6.8,6.8,4,4,c,.29);if(d)ring(round(0,0,77.7,5),.92,.34,.16);box('trim',0,0,1,1,0,2.3,stone);
+  
+  function exteriorDetails(){
+  box('foundation',0,0,.73,.64,0,.21,rgb('605954'));
+ box('foundation',0,0,.68,.57,.19,.31,rgb('8a8783'));
+ hip(out,'trim',0,0,.31,1.06,.49,.41,.38,.34,bodyHue);
+ const k=[10,16,28,48][d];
+ const profile=[[-.87,.068],[-.81,.106],[-.73,.127],[-.71,.158],[-.53,.146],[-.49,.156],[-.47,.141],[.69,.104],[.72,.118],[.81,.118],[.826,.108]];
+ const ringAt=([x,r])=>Array.from({length:k},(_,j)=>[x,1.49-r*Math.cos(j*2*Math.PI/k),r*Math.sin(j*2*Math.PI/k)]);
+ for(let i=1;i<profile.length;i++){
+   const a=ringAt(profile[i-1]),b=ringAt(profile[i]);
+   for(let j=0;j<k;j++)quad4(out,'trim',a[j],b[j],b[(j+1)%k],a[(j+1)%k],edgeHue);
+ }
+   for(let s of [-1,1])box('trim',1.42+s*.39,-1.25,.039,.043,0,1.16,shade);
+   box('trim',1.42,-1.25,.58,.064,.91,1.22,light);
+ fan(out,'trim',ringAt(profile[0]),edgeHue);
+ fan(out,'trim',ringAt(profile.at(-1)).reverse(),edgeHue);
+ if(d){
+   fan(out,'trim',ringAt([.833,.072]).reverse(),shade);
+   box('trim',0,.397,.32,.023,.61,1.08,rgb('a5a19e'));
+
+ }
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

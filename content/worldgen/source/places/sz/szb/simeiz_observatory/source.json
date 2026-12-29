@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.simeiz_observatory",
+  "kind": "static-structure",
+  "title": "Simeiz Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.simeiz_observatory",
+        "output": "assets/places/sz/szb/simeiz_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7b4b9f0c42fefe70f2934713ebe74610ef9e6419490619f24beb2f06ba79119"
+      }
+    ],
+    "generators": [
+      {
+        "id": "simeiz_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

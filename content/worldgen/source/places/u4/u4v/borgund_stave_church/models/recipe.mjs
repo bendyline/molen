@@ -1,3 +1,4 @@
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { abox, lathe, rgb, facade, fbox, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const site = {
@@ -88,7 +89,7 @@ function walls(x,z,w,b) {
 }
 
 
-export function build(out,d) {
+function compose(out,d) {
   const post=rgb('855030'), timber=rgb('62402c'), tar=rgb('322725'), shingle=rgb('47312a'), dark=rgb('211d1a');
   const box=(slot,x,z,w,b,y,h,c)=>abox(out,slot,[x-w,y,z-b],[x+w,h,z+b],c);
   function ridge(x,w,y,dragon){
@@ -114,10 +115,32 @@ export function build(out,d) {
     hip(out,'roof',x,0,y,h,w,b,a,c,finish);
     if(!d)return;
     for(const [F,k] of walls(x,0,w,b)) fbox(out,'trim',F,-k,k,y-.17,y-.035,-.07,.035,post,{bottom:true});
-    if(d===3) for(let i=.26;i<h-.13;i+=.24){
-      const f=i/h;
-      hip(out,'roof',x,0,y+i,.07,w+(a-w)*f+.047,b+(c-b)*f+.047,w+(a-w)*f-.08,b+(c-b)*f-.08,tar,.04);
+    if(d<2)return;
+    // Project a staggered course onto each pitched face. Keep creases and a dark lower lip.
+    const yrows=Math.max(2,Math.round(h/(d===3?.235:.43)));
+    const ring=(t,i)=>{
+      const u=w+(a-w)*t,v=b+(c-b)*t;
+      return [x+[-u,u,u,-u][i],y+t*h+.022,[-v,-v,v,v][i]];
+    };
+    for(let j=0;j<yrows;j++)for(let i=0;i<4;i++){
+      if(i%2===1 && a===w)continue; const left=ring(j/yrows,i),right=ring(j/yrows,(i+1)%4);
+      const high=ring((j+1)/yrows,i),end=ring((j+1)/yrows,(i+1)%4);
+      const count=Math.max(1,Math.round(Math.hypot(left[0]-right[0],left[2]-right[2])/(d===3?.24:.64)));
+      const mix=(p,q,t)=>p.map((v,k)=>v+t*(q[k]-v));
+      for(let k=0;k<count;k++){
+        const u=k/count,v=(k+.97)/count;
+        const A=mix(left,right,u),B=mix(left,right,v);
+        const f=.95+.16*Math.sin(k*37+j*13+i);
+        const C=mix(high,end,u),D=mix(high,end,v);
+        A[1]+=.035; B[1]+=.035;
+        quad4(out,'roof',A,C,D,B,finish.map(c=>c*f));
+        quad4(out,'roof',B,D,C,A,tar);
+        if(d===3)quad4(out,'roof',B,A,[A[0],A[1]-.053,A[2]],[B[0],B[1]-.053,B[2]],tar);
+        if(d===3)quad4(out,'roof',[A[0],A[1]-.053,A[2]],A,B,[B[0],B[1]-.053,B[2]],tar);
+      }
     }
+
+
   }
   box('foundation',-2.5,0,5.07,4.97,0,.45,rgb('807468'));
   box('wall',-2.5,0,5,4.9,.39,2.8,timber);
@@ -132,8 +155,33 @@ export function build(out,d) {
   tier(3.91,2.45,3.56,2.7,1.88,1.62,1.94,tar);
   tier(3.8,2.31,2.56,5.13,3.62,2.31,.08,shingle);
   ridge(3.8,2.45,8.78,true);
-  lathe(out,'wall',[5.5,0],[[0,2.54,2.54],[3.05,2.54,2.54]],12,timber);
-  lathe(out,'roof',[5.5,0],[[2.91,2.82,2.82],[6.56,.22,.22]],12,tar,{capBottom:true});
+  // Recessed upper drum above the projecting eastern skirt.
+  const sides=[12,20,36,56][d];
+  function round(slot,layers,color){
+    lathe(out,slot,[5.5,0],layers.map(([y,r])=>[y,r,r]),sides,color,{capBottom:true});
+  }
+  round('foundation',[[0,2.57],[.4,2.57]],rgb('83766c'));
+  round('wall',[[.38,2.48],[2.73,2.48]],timber);
+  round('roof',[[2.61,2.82],[2.8,2.82],[4.5,1.37]],shingle);
+  round('wall',[[4.39,1.42],[5.12,1.42]],post);
+  round('roof',[[5,1.66],[5.16,1.66],[6.74,.86]],tar);
+  round('wall',[[6.62,.88],[7.35,.88]],timber);
+  round('roof',[[7.27,1.03],[7.39,1.03],[8.63,.065]],shingle);
+  box('trim',5.5,0,.066,.067,8.52,9.39,tar);
+  box('trim',5.5,0,.071,.36,8.99,9.12,tar);
+  if(d){
+    for(let i=-8;i<=8;i++){
+      const a=i*Math.PI/16;
+      box('trim',5.5+2.466*Math.cos(a),2.466*Math.sin(a),.064,.064,.35,2.68,post);
+    }
+    if(d>1)for(const [y,h,r,t] of [[2.8,1.7,2.82,1.37],[5.16,1.58,1.66,.86],[7.39,1.24,1.03,.065]]){
+      for(let i=1;i<7;i++){
+        const v=y+h*i/7,u=r+(t-r)*i/7;
+        round('roof',[[v-.035,u+.064],[v+.045,u-.004]],rgb('3a2a25'));
+      }
+    }
+  }
+
   box('wall',-2.5,0,1.15,1.14,10,13.17,timber);
   tier(-2.5,1.52,1.48,13.06,1.52,.82,.74,shingle);
   box('wall',-2.5,0,.88,.8,14.17,15.23,timber);
@@ -162,6 +210,7 @@ export function build(out,d) {
   }
 }
 
+export const build=outward(compose,{maxTriangles:[1000,4000,16000,64000]});
 export const skyline = (out)=>build(out,0);
 export const district = (out)=>build(out,1);
 export const street = (out)=>build(out,2);

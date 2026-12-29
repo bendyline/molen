@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wulai_atayal_museum",
+  "kind": "static-structure",
+  "title": "Wulai Atayal Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wulai_atayal_museum",
+        "output": "assets/places/ws/wsq/wulai_atayal_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d31f7170b89b1604b18c2213ec3a104068ed18d29cb4d3638809ffe98c1edabe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wulai_atayal_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

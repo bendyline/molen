@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edgar_allan_poe_house_and_museum",
+  "kind": "static-structure",
+  "title": "Edgar Allan Poe House and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edgar_allan_poe_house_and_museum",
+        "output": "assets/places/dq/dqc/edgar_allan_poe_house_and_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5008d25096bfe8ea03efac07119bc4f3aca539641c0a2622bd069675b828963f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edgar_allan_poe_house_and_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

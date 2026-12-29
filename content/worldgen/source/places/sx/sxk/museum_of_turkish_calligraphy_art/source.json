@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_turkish_calligraphy_art",
+  "kind": "static-structure",
+  "title": "Museum of Turkish Calligraphy Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_turkish_calligraphy_art",
+        "output": "assets/places/sx/sxk/museum_of_turkish_calligraphy_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e343efc2e8cd0d60fca0f27d5f391631f8f1398232d6adbfca53004c1426825"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_turkish_calligraphy_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

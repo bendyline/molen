@@ -1,0 +1,171 @@
+{
+  "id": "ngoc_linh",
+  "title": "Ngọc Linh",
+  "assetId": "molen.worldgen.structure.ngoc_linh",
+  "quallaRank": 853,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 107.98333333333,
+    "latitude": 15.066666666667
+  },
+  "visualBrief": "The forested 2,598 m summit of Ngọc Linh in the Annamite Range.",
+  "referencePages": [
+    "https://qualla.com/a/ngoc-linh-wp",
+    "https://qualla.com/ngoc-linh/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6552/3748.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6553/3748.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6552/3749.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6553/3749.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13106/7498.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=107.9442388,15.028916,108.0224279,15.1044173"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w6/w6s/ngoc_linh/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2598 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3090,
+      -1301,
+      -2390
+    ],
+    "max": [
+      3090,
+      183.99972534179688,
+      2390
+    ]
+  },
+  "size": [
+    6180,
+    1484.9997253417969,
+    4780
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:49b2623cf79e81be8c23964d9a089074e7eb3a1534fe13053c3ca951bd3d08fe"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3714.738136010195,
+        2902.2998626708986,
+        6058.891778276906
+      ],
+      "lookAt": [
+        0,
+        -558.5001373291016,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        765.0434384479737,
+        986.4998626708984,
+        7624.9159193585665
+      ],
+      "lookAt": [
+        0,
+        -558.5001373291016,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1285.6455861101247,
+        8217.099862670899,
+        1248.6377644919896
+      ],
+      "lookAt": [
+        0,
+        -558.5001373291016,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1301,
+    "scale": 43,
+    "focus": {
+      "center": [
+        0,
+        -558.5001373291016,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

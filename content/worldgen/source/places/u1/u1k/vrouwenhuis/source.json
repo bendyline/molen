@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vrouwenhuis",
+  "kind": "static-structure",
+  "title": "Vrouwenhuis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vrouwenhuis",
+        "output": "assets/places/u1/u1k/vrouwenhuis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a81bffa20e17356440b9fd6209dd49ac0a73f7a3ea747b3702ab500d00c41d3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vrouwenhuis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

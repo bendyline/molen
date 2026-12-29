@@ -1,0 +1,174 @@
+{
+  "id": "hokitika_gorge",
+  "title": "Hokitika Gorge",
+  "assetId": "molen.worldgen.structure.hokitika_gorge",
+  "quallaRank": 1024,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 171.018891,
+    "latitude": -42.955527
+  },
+  "visualBrief": "The glacial blue Hokitika River cuts a granite gorge beneath a narrow suspension footbridge.",
+  "referencePages": [
+    "https://qualla.com/a/hokitika-gorge-wp",
+    "https://www.openstreetmap.org/#map=15/-42.955527/171.018891",
+    "https://qualla.com/hokitika-gorge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31949/20721.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31950/20721.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31951/20721.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31949/20722.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31950/20722.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31951/20722.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15975/10360.png",
+    "https://commons.wikimedia.org/wiki/File:TWC_Hokitika_Gorge_%E2%80%A2_Stewart_Nimmo_%E2%80%A2_MRD_10.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rb/rb3/hokitika_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Approaches are tapered to estimated ground levels on either bank. Footbridge profile and construction details are schematic.",
+    "Channel and local slopes estimated between elevation controls. The watercourse follows the sampled stream segments with extensions into the terrain edge. Channel width enlarged for distant tiers.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -510,
+      -52.599998474121094,
+      -465
+    ],
+    "max": [
+      510,
+      54.11469650268555,
+      465
+    ]
+  },
+  "size": [
+    1020,
+    106.71469497680664,
+    930
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681492,
+    "sha256": "sha256:ed01ba0c6003f9d1ac5b497dfaa36d00ce1d97bd9803a2c2c62b7bfd7a83f2d5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        510.21457151247307,
+        714.7573490142822,
+        1056.22445105969
+      ],
+      "lookAt": [
+        0,
+        0.7573490142822266,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        0,
+        255.75734901428223,
+        1264.8
+      ],
+      "lookAt": [
+        0,
+        0.7573490142822266,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        190.559591884909,
+        1449.157349014282,
+        226.2403189987517
+      ],
+      "lookAt": [
+        0,
+        0.7573490142822266,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -52.599998474121094,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        0.7573490142822266,
+        0
+      ]
+    },
+    "cameraYaw": 0
+  }
+}

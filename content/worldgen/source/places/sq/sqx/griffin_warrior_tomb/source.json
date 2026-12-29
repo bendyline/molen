@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.griffin_warrior_tomb",
+  "kind": "static-structure",
+  "title": "Griffin Warrior Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.griffin_warrior_tomb",
+        "output": "assets/places/sq/sqx/griffin_warrior_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c3f6347c74b0d77a36d5cdc59bfc7bf19f88de5c9c6d3eade8d571283f5cad7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "griffin_warrior_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newberry_volcano",
+  "kind": "static-structure",
+  "title": "Newberry Volcano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newberry_volcano",
+        "output": "assets/places/9r/9rc/newberry_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:08e5d2a1fd7df184c7b8c517d519cfebc79e8fb3c99e01f92d286d60d40a9828"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newberry_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

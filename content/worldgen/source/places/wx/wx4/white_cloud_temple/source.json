@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.white_cloud_temple",
+  "kind": "static-structure",
+  "title": "White Cloud Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.white_cloud_temple",
+        "output": "assets/places/wx/wx4/white_cloud_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e2d380b7350d5e6321fac8c6b3ffd65537b0f3f6d162cd12f1be6a10d6c29cb2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "white_cloud_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

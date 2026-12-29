@@ -1,30 +1,30 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.fort_christanna",
-  "inputHash": "sha256:addde1023fb7dbe67df10c3df69d2b2cb37c55b18880f7452bd711fabcb6bcbc",
-  "sourceHash": "sha256:d95087a45ad27b957468c5d9688a4354bf5333d8e97eb4dd091529f481a0d939",
-  "runtimeHash": "sha256:b84fda0162290b4d9b8b3e54ebd8b24473890b54f9cfac5ad95e2a5334a20c77",
+  "inputHash": "sha256:0b82f7714f9b2c5c81cccb9d7762c7e58d78cb2460b457f4bacb36d43bc7817c",
+  "sourceHash": "sha256:37fe4a060ac35de094ad1e61960412f235d00c79d13a3864551d4e30b676dc71",
+  "runtimeHash": "sha256:11c9330fa188e350689f76714056bc979c96b1d801bfe472f8ea0e08f6569e25",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:ee2d87be14b174b0a1d66af6e9ff2fb1bc94d1eca99f0208d0fa7dc2f69512c0",
+  "placementHash": "sha256:8855aa3eba22733c407c8cb1e703efe43da1a91e8d56a42c863a47cfa0ecbde2",
   "materialGraphs": {
-    "matgraph:molen.worldgen.material.earth_rammed": {
-      "path": "materials/earth_rammed.matgraph.json",
-      "hash": "sha256:50d08191738cc33191b08f2c393121852dce456454ac98f67653cbcbe8ba3c46"
-    },
     "matgraph:molen.worldgen.material.stone_limestone": {
       "path": "materials/stone_limestone.matgraph.json",
       "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
+    },
+    "matgraph:molen.worldgen.material.stone_granite": {
+      "path": "materials/stone_granite.matgraph.json",
+      "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:71b727c12977d4e623a9b62be2405f575eef8ee81b497f10ca42e2585c3440c6",
+      "hash": "sha256:44ed16d18afcf500065881bbdf922e6bd234e96be4dfea4a4a41253a1f1739b8",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -34,50 +34,50 @@
         "mode": "geographic-flat-terrain",
         "placementId": "fort-christanna",
         "position": [
-          -131.82140494976193,
+          -63.34213564824313,
           0,
-          -121.64079382037744
+          -63.99786903662607
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 2272,
+        "triangles": 1190,
         "bounds": {
           "min": [
-            -85.03954841289669,
+            -0.9553558630868793,
             0,
-            -86.73532583331689
+            -0.9245658139698207
           ],
           "max": [
-            80.85422371234745,
-            2.299999952316284,
-            75.93289087200537
+            2.3910949425771832,
+            1.6480000019073486,
+            0.9245629091747105
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -85.03954999882528,
+            -0.9553565064364666,
             0,
-            -86.73532500498382
+            -0.9245648646953866
           ],
           "max": [
-            80.85422327253741,
-            2.299999952316284,
-            75.93289591695259
+            2.391094637239,
+            1.6480000019073486,
+            0.9245648646953866
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "c6b4dffc-32fd-4bc6-b8e9-e85591d697e9",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "74001137-d60e-49a0-8ae8-976ef9a5c762"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "b2c96cf9-9a79-4d01-9685-b3311c053d05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "cc6d57b9-dcde-4754-b76d-d07b601878b1"
         },
         "loads": [
           "molen.worldgen.structure.fort_christanna"
         ],
         "selectionBounds": [
-          -77.8700882409755,
-          36.714626021234025,
-          -77.86721940726922,
-          36.71692571007134
+          -77.86932083614757,
+          36.715258056924,
+          -77.86788641929444,
+          36.71640790048795
         ],
         "terrainSamples": [
           {
@@ -96,21 +96,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 3,
-        "renderedTriangles": 2274
+        "renderedTriangles": 1192
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:81f16933f3c943d267d889801ed4e18efb87785fcb742501d3d7ba98aa7479a5",
+      "hash": "sha256:b86a3440207df78428d3c70d5e2c1ece3ea79372dab80509a96a8318421dd57d",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -120,50 +118,50 @@
         "mode": "geographic-flat-terrain",
         "placementId": "fort-christanna",
         "position": [
-          -131.82140494976193,
+          -63.34213564824313,
           0,
-          -121.64079382037744
+          -63.99786903662607
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 2272,
+        "triangles": 1190,
         "bounds": {
           "min": [
-            -85.03954841289669,
+            -0.9553558630868793,
             0,
-            -86.73532583331689
+            -0.9245658139698207
           ],
           "max": [
-            80.85422371234745,
-            2.299999952316284,
-            75.93289087200537
+            2.3910949425771832,
+            1.6480000019073486,
+            0.9245629091747105
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -85.03954999882528,
+            -0.9553565064364666,
             0,
-            -86.73532500498382
+            -0.9245648646953866
           ],
           "max": [
-            80.85422327253741,
-            2.299999952316284,
-            75.93289591695259
+            2.391094637239,
+            1.6480000019073486,
+            0.9245648646953866
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "c6b4dffc-32fd-4bc6-b8e9-e85591d697e9",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "74001137-d60e-49a0-8ae8-976ef9a5c762"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "b2c96cf9-9a79-4d01-9685-b3311c053d05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "cc6d57b9-dcde-4754-b76d-d07b601878b1"
         },
         "loads": [
           "molen.worldgen.structure.fort_christanna"
         ],
         "selectionBounds": [
-          -77.8700882409755,
-          36.714626021234025,
-          -77.86721940726922,
-          36.71692571007134
+          -77.86932083614757,
+          36.715258056924,
+          -77.86788641929444,
+          36.71640790048795
         ],
         "terrainSamples": [
           {
@@ -182,21 +180,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 3,
-        "renderedTriangles": 2274
+        "renderedTriangles": 1192
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:cf5e073eeacc5f3644b7fdb8a7b1e9600e931ce33c1b094a03794abeb3ee72ce",
+      "hash": "sha256:ea9c23c440f825b922cb4380ee3e3c82089ce91fbbb2095c957d29756f9ba4d6",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -206,50 +202,50 @@
         "mode": "geographic-flat-terrain",
         "placementId": "fort-christanna",
         "position": [
-          -131.82140494976193,
+          -63.34213564824313,
           0,
-          -121.64079382037744
+          -63.99786903662607
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 2272,
+        "triangles": 1190,
         "bounds": {
           "min": [
-            -85.03954841289669,
+            -0.9553558630868793,
             0,
-            -86.73532583331689
+            -0.9245658139698207
           ],
           "max": [
-            80.85422371234745,
-            2.299999952316284,
-            75.93289087200537
+            2.3910949425771832,
+            1.6480000019073486,
+            0.9245629091747105
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -85.03954999882528,
+            -0.9553565064364666,
             0,
-            -86.73532500498382
+            -0.9245648646953866
           ],
           "max": [
-            80.85422327253741,
-            2.299999952316284,
-            75.93289591695259
+            2.391094637239,
+            1.6480000019073486,
+            0.9245648646953866
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "c6b4dffc-32fd-4bc6-b8e9-e85591d697e9",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "74001137-d60e-49a0-8ae8-976ef9a5c762"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "b2c96cf9-9a79-4d01-9685-b3311c053d05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "cc6d57b9-dcde-4754-b76d-d07b601878b1"
         },
         "loads": [
           "molen.worldgen.structure.fort_christanna"
         ],
         "selectionBounds": [
-          -77.8700882409755,
-          36.714626021234025,
-          -77.86721940726922,
-          36.71692571007134
+          -77.86932083614757,
+          36.715258056924,
+          -77.86788641929444,
+          36.71640790048795
         ],
         "terrainSamples": [
           {
@@ -268,21 +264,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 3,
-        "renderedTriangles": 2274
+        "renderedTriangles": 1192
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:9bd079b2fa37c41df385269c02a47220f95cab6331695e78a6717a1d2fc5771c",
+      "hash": "sha256:843d3c8857f277850910b7f967f3e717bf302b8cc4315de083b0a4eef26cc316",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -292,50 +286,50 @@
         "mode": "geographic-flat-terrain",
         "placementId": "fort-christanna",
         "position": [
-          -131.82140494976193,
+          -63.34213564824313,
           0,
-          -121.64079382037744
+          -63.99786903662607
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 2272,
+        "triangles": 1190,
         "bounds": {
           "min": [
-            -85.03954841289669,
+            -0.9553558630868793,
             0,
-            -86.73532583331689
+            -0.9245658139698207
           ],
           "max": [
-            80.85422371234745,
-            2.299999952316284,
-            75.93289087200537
+            2.3910949425771832,
+            1.6480000019073486,
+            0.9245629091747105
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -85.03954999882528,
+            -0.9553565064364666,
             0,
-            -86.73532500498382
+            -0.9245648646953866
           ],
           "max": [
-            80.85422327253741,
-            2.299999952316284,
-            75.93289591695259
+            2.391094637239,
+            1.6480000019073486,
+            0.9245648646953866
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "c6b4dffc-32fd-4bc6-b8e9-e85591d697e9",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "74001137-d60e-49a0-8ae8-976ef9a5c762"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "b2c96cf9-9a79-4d01-9685-b3311c053d05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "cc6d57b9-dcde-4754-b76d-d07b601878b1"
         },
         "loads": [
           "molen.worldgen.structure.fort_christanna"
         ],
         "selectionBounds": [
-          -77.8700882409755,
-          36.714626021234025,
-          -77.86721940726922,
-          36.71692571007134
+          -77.86932083614757,
+          36.715258056924,
+          -77.86788641929444,
+          36.71640790048795
         ],
         "terrainSamples": [
           {
@@ -354,32 +348,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 3,
-        "renderedTriangles": 2274
+        "renderedTriangles": 1192
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:d378dc2ca87be61aa04ab8dac36fc68a9525fef12505f30388be2fa6511a2da6",
+      "hash": "sha256:8ae15f23ed2e662214553e72ed61d97d768acb6c9560a7f809675f2812d44c81",
       "camera": {
         "name": "overview",
         "position": [
-          97.01247839523211,
-          91.53074094295502,
-          165.6510600633201
+          2.4866477293000866,
+          2.8993795511726885,
+          2.9682340860991823
         ],
         "lookAt": [
-          0,
-          1.149999976158142,
-          7.419689178466797
+          0.5649999976158142,
+          0.8240000009536743,
+          -0.3370000123977661
         ],
         "fov": 50
       },
@@ -388,50 +380,50 @@
         "mode": "geographic-flat-terrain",
         "placementId": "fort-christanna",
         "position": [
-          -131.82140494976193,
+          -63.34213564824313,
           0,
-          -121.64079382037744
+          -63.99786903662607
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 2272,
+        "triangles": 1190,
         "bounds": {
           "min": [
-            -85.03954841289669,
+            -0.9553558630868793,
             0,
-            -86.73532583331689
+            -0.9245658139698207
           ],
           "max": [
-            80.85422371234745,
-            2.299999952316284,
-            75.93289087200537
+            2.3910949425771832,
+            1.6480000019073486,
+            0.9245629091747105
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -85.03954999882528,
+            -0.9553565064364666,
             0,
-            -86.73532500498382
+            -0.9245648646953866
           ],
           "max": [
-            80.85422327253741,
-            2.299999952316284,
-            75.93289591695259
+            2.391094637239,
+            1.6480000019073486,
+            0.9245648646953866
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "c6b4dffc-32fd-4bc6-b8e9-e85591d697e9",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "74001137-d60e-49a0-8ae8-976ef9a5c762"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "b2c96cf9-9a79-4d01-9685-b3311c053d05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "cc6d57b9-dcde-4754-b76d-d07b601878b1"
         },
         "loads": [
           "molen.worldgen.structure.fort_christanna"
         ],
         "selectionBounds": [
-          -77.8700882409755,
-          36.714626021234025,
-          -77.86721940726922,
-          36.71692571007134
+          -77.86932083614757,
+          36.715258056924,
+          -77.86788641929444,
+          36.71640790048795
         ],
         "terrainSamples": [
           {
@@ -450,32 +442,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 3,
-        "renderedTriangles": 2274
+        "renderedTriangles": 1192
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:2c285c473756f0580e21afed14529c5d2794ba405ae546efb4490ca65ab8c32b",
+      "hash": "sha256:1ab3526eced2b0d247e380503d7eedca46c64d089b293ccdc2c063751cbdbe40",
       "camera": {
         "name": "profile",
         "position": [
-          19.979540233100415,
-          41.49854505062103,
-          206.54866242198057
+          0.9877624985863541,
+          1.6310920482610687,
+          3.8521920426739484
         ],
         "lookAt": [
-          0,
-          1.149999976158142,
-          7.419689178466797
+          0.5649999976158142,
+          0.8240000009536743,
+          -0.3370000123977661
         ],
         "fov": 50
       },
@@ -484,50 +474,50 @@
         "mode": "geographic-flat-terrain",
         "placementId": "fort-christanna",
         "position": [
-          -131.82140494976193,
+          -63.34213564824313,
           0,
-          -121.64079382037744
+          -63.99786903662607
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 2272,
+        "triangles": 1190,
         "bounds": {
           "min": [
-            -85.03954841289669,
+            -0.9553558630868793,
             0,
-            -86.73532583331689
+            -0.9245658139698207
           ],
           "max": [
-            80.85422371234745,
-            2.299999952316284,
-            75.93289087200537
+            2.3910949425771832,
+            1.6480000019073486,
+            0.9245629091747105
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -85.03954999882528,
+            -0.9553565064364666,
             0,
-            -86.73532500498382
+            -0.9245648646953866
           ],
           "max": [
-            80.85422327253741,
-            2.299999952316284,
-            75.93289591695259
+            2.391094637239,
+            1.6480000019073486,
+            0.9245648646953866
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "c6b4dffc-32fd-4bc6-b8e9-e85591d697e9",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "74001137-d60e-49a0-8ae8-976ef9a5c762"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "b2c96cf9-9a79-4d01-9685-b3311c053d05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "cc6d57b9-dcde-4754-b76d-d07b601878b1"
         },
         "loads": [
           "molen.worldgen.structure.fort_christanna"
         ],
         "selectionBounds": [
-          -77.8700882409755,
-          36.714626021234025,
-          -77.86721940726922,
-          36.71692571007134
+          -77.86932083614757,
+          36.715258056924,
+          -77.86788641929444,
+          36.71640790048795
         ],
         "terrainSamples": [
           {
@@ -546,32 +536,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 3,
-        "renderedTriangles": 2274
+        "renderedTriangles": 1192
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:07f4bfe833d24c3007a9688949ecdd43bdf3489f35e2614f621b58974ca7fa95",
+      "hash": "sha256:362f3456f943616afabd1d986bca66e3d8d1938ddd56a5100110e42a14ae78e6",
       "camera": {
         "name": "above",
         "position": [
-          33.575358498995875,
-          230.32973599910736,
-          40.02856757476558
+          1.2952261356558377,
+          5.58968637553067,
+          0.31636021637488654
         ],
         "lookAt": [
-          0,
-          1.149999976158142,
-          7.419689178466797
+          0.5649999976158142,
+          0.8240000009536743,
+          -0.3370000123977661
         ],
         "fov": 50
       },
@@ -580,50 +568,50 @@
         "mode": "geographic-flat-terrain",
         "placementId": "fort-christanna",
         "position": [
-          -131.82140494976193,
+          -63.34213564824313,
           0,
-          -121.64079382037744
+          -63.99786903662607
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 2272,
+        "triangles": 1190,
         "bounds": {
           "min": [
-            -85.03954841289669,
+            -0.9553558630868793,
             0,
-            -86.73532583331689
+            -0.9245658139698207
           ],
           "max": [
-            80.85422371234745,
-            2.299999952316284,
-            75.93289087200537
+            2.3910949425771832,
+            1.6480000019073486,
+            0.9245629091747105
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -85.03954999882528,
+            -0.9553565064364666,
             0,
-            -86.73532500498382
+            -0.9245648646953866
           ],
           "max": [
-            80.85422327253741,
-            2.299999952316284,
-            75.93289591695259
+            2.391094637239,
+            1.6480000019073486,
+            0.9245648646953866
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "c6b4dffc-32fd-4bc6-b8e9-e85591d697e9",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "74001137-d60e-49a0-8ae8-976ef9a5c762"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "b2c96cf9-9a79-4d01-9685-b3311c053d05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "cc6d57b9-dcde-4754-b76d-d07b601878b1"
         },
         "loads": [
           "molen.worldgen.structure.fort_christanna"
         ],
         "selectionBounds": [
-          -77.8700882409755,
-          36.714626021234025,
-          -77.86721940726922,
-          36.71692571007134
+          -77.86932083614757,
+          36.715258056924,
+          -77.86788641929444,
+          36.71640790048795
         ],
         "terrainSamples": [
           {
@@ -642,21 +630,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 3,
-        "renderedTriangles": 2274
+        "renderedTriangles": 1192
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:cd83b7df81b8fd40a76a952f7b6d9a69e462e2aedfef0e06ce37ef6762005997",
+      "hash": "sha256:2219854c231c732a64f11883881bac5c2cbf43380f3faec60257ceb849eb29ce",
       "camera": {
         "name": "placement",
         "placement": true
@@ -666,50 +652,50 @@
         "mode": "geographic-flat-terrain",
         "placementId": "fort-christanna",
         "position": [
-          -131.82140494976193,
+          -63.34213564824313,
           0,
-          -121.64079382037744
+          -63.99786903662607
         ],
         "heading": 0,
         "meshes": 2,
-        "triangles": 2272,
+        "triangles": 1190,
         "bounds": {
           "min": [
-            -85.03954841289669,
+            -0.9553558630868793,
             0,
-            -86.73532583331689
+            -0.9245658139698207
           ],
           "max": [
-            80.85422371234745,
-            2.299999952316284,
-            75.93289087200537
+            2.3910949425771832,
+            1.6480000019073486,
+            0.9245629091747105
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -85.03954999882528,
+            -0.9553565064364666,
             0,
-            -86.73532500498382
+            -0.9245648646953866
           ],
           "max": [
-            80.85422327253741,
-            2.299999952316284,
-            75.93289591695259
+            2.391094637239,
+            1.6480000019073486,
+            0.9245648646953866
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "c6b4dffc-32fd-4bc6-b8e9-e85591d697e9",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "74001137-d60e-49a0-8ae8-976ef9a5c762"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "b2c96cf9-9a79-4d01-9685-b3311c053d05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "cc6d57b9-dcde-4754-b76d-d07b601878b1"
         },
         "loads": [
           "molen.worldgen.structure.fort_christanna"
         ],
         "selectionBounds": [
-          -77.8700882409755,
-          36.714626021234025,
-          -77.86721940726922,
-          36.71692571007134
+          -77.86932083614757,
+          36.715258056924,
+          -77.86788641929444,
+          36.71640790048795
         ],
         "terrainSamples": [
           {
@@ -728,16 +714,14 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 3,
-        "renderedTriangles": 2274
+        "renderedTriangles": 1192
       }
     }
   ],

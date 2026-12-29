@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wakulla_volcano",
+  "kind": "static-structure",
+  "title": "Wakulla Volcano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wakulla_volcano",
+        "output": "assets/places/dj/djk/wakulla_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca799238393a8610924dbaf1229c014b9773326828b48fd2f2deae32bef1b17f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wakulla_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

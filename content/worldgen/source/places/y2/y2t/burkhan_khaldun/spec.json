@@ -19,7 +19,8 @@
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3288/1410.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3287/1411.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3288/1411.png",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13153/5643.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13153/5643.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=108.950989,48.7228655,109.069603,48.8010545"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -123,7 +124,8 @@
   },
   "limitations": [
     "The story’s flight description and published summit coordinates place the mountain west of the article’s general reference point. The 2,359 m centre cell receives a one metre summit correction.",
-    "The model covers the upper watershed. Treeline, stone fields and gullies are estimated. Paths, pilgrimage cairns and any archaeological sites are omitted."
+    "The model covers the upper watershed. Treeline, stone fields and gullies are estimated. Paths, pilgrimage cairns and any archaeological sites are omitted.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "importOptions": {
     "optimize": false
@@ -146,11 +148,11 @@
     5600
   ],
   "mesh": {
-    "triangles": 43200,
-    "vertices": 129600,
+    "triangles": 64000,
+    "vertices": 192000,
     "materials": 3,
-    "bytes": 5186404,
-    "sha256": "sha256:0d5dfbbab42d9a0319136d45a57d4f2cc5e9f90cb1f9935cf7aa72408887e0df"
+    "bytes": 7682404,
+    "sha256": "sha256:e07f28e57bb021dd640e08c01ff595698ad5f62b8873502d438005729a34d1c5"
   },
   "sharedSurfaces": [
     {

@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.palais_royal",
-  "inputHash": "sha256:8663bb0e66729bd42cf75b03b939e1914024222a109d0a4fb12ce055c0a505f2",
-  "sourceHash": "sha256:864641ec4ba11dc43738e4d11131304ec35b6b76e1a09f8116a0028a1de140e4",
-  "runtimeHash": "sha256:425df333e0e4d461938de52a0ec6bc162b604cf83a3fe452bc05fb748ac7106a",
+  "inputHash": "sha256:dfa29906528b8edf0ab97d7b8fc844e97e61840aa011fc6f5c6055b3b9f8711b",
+  "sourceHash": "sha256:f70ed76eae69994e543831bc5b51b7ece44607c806d10de1817a772298668a54",
+  "runtimeHash": "sha256:4e9826101221e45096d080ae4c241fd8661df03cb93724db35d3269af002617f",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:8e8337e11b2907d068e425a14c3723cf6a49850be99b77317e60ce07e767cf48",
+  "placementHash": "sha256:e3ac65862f4c6a4655af1d0c676b5c79bef7f3d74654cc40ea45c5968f06d881",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_ashlar": {
       "path": "materials/stone_ashlar.matgraph.json",
@@ -24,6 +24,10 @@
       "path": "materials/stone_limestone.matgraph.json",
       "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
     },
+    "matgraph:molen.worldgen.material.stone_granite": {
+      "path": "materials/stone_granite.matgraph.json",
+      "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
+    },
     "matgraph:molen.worldgen.material.window_grid": {
       "path": "materials/window_grid.matgraph.json",
       "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
@@ -36,7 +40,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:bd3cfdc05a92f41f98cade4a92dbfb12298c75facdd9873b3f2b4bebe5d58211",
+      "hash": "sha256:fa7b519f25dab5994a595fb6680ba7f44cfeb5457a93349e1722512714dcd9ac",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -46,23 +50,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "palais-royal",
         "position": [
-          -128.21650213043904,
+          -128.4575847030501,
           0,
-          -127.37194004748017
+          -126.671796745155
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 13648,
+        "meshes": 6,
+        "triangles": 38124,
         "bounds": {
           "min": [
-            -90.66084951203084,
+            -90.66085084684892,
             0,
-            -88.18104878161103
+            -88.18104738602415
           ],
           "max": [
-            90.66084772307659,
-            30.030000686645508,
-            88.1810537269339
+            90.66085401765304,
+            31.420000076293945,
+            88.18104749312624
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -73,26 +77,27 @@
           ],
           "max": [
             90.6608503622328,
-            30.030000686645508,
+            31.420000076293945,
             88.18104867766417
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.palais_royal"
         ],
         "selectionBounds": [
-          2.3350975745707747,
-          48.86239310113867,
-          2.3385933126577934,
-          48.864692788525325
+          2.3350942825335435,
+          48.862386811498766,
+          2.338590020620562,
+          48.86468649917444
         ],
         "terrainSamples": [
           {
@@ -115,21 +120,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 13650
+        "draws": 7,
+        "renderedTriangles": 38126
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:497aec41aa3465c895f565f7d9539d137e2ae080987d7e3556c0501c7b5f2a49",
+      "hash": "sha256:9c4730c87883ab6168cff1769ff07495b1a4e46be94929381dedb6f712cca2e5",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -139,23 +145,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "palais-royal",
         "position": [
-          -128.21650213043904,
+          -128.4575847030501,
           0,
-          -127.37194004748017
+          -126.671796745155
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 13648,
+        "meshes": 6,
+        "triangles": 38124,
         "bounds": {
           "min": [
-            -90.66084951203084,
+            -90.66085084684892,
             0,
-            -88.18104878161103
+            -88.18104738602415
           ],
           "max": [
-            90.66084772307659,
-            30.030000686645508,
-            88.1810537269339
+            90.66085401765304,
+            31.420000076293945,
+            88.18104749312624
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -166,26 +172,27 @@
           ],
           "max": [
             90.6608503622328,
-            30.030000686645508,
+            31.420000076293945,
             88.18104867766417
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.palais_royal"
         ],
         "selectionBounds": [
-          2.3350975745707747,
-          48.86239310113867,
-          2.3385933126577934,
-          48.864692788525325
+          2.3350942825335435,
+          48.862386811498766,
+          2.338590020620562,
+          48.86468649917444
         ],
         "terrainSamples": [
           {
@@ -208,21 +215,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 13650
+        "draws": 7,
+        "renderedTriangles": 38126
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:b60f47b5561a3c9088b625ea6fb20290f530a732b85082ae95b48443c00c6aa6",
+      "hash": "sha256:5bf1f6c36be6406750fbf60cada7c67d64fc42fa8c40fe08bf02d8789888b6be",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -232,23 +240,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "palais-royal",
         "position": [
-          -128.21650213043904,
+          -128.4575847030501,
           0,
-          -127.37194004748017
+          -126.671796745155
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 13648,
+        "meshes": 6,
+        "triangles": 38124,
         "bounds": {
           "min": [
-            -90.66084951203084,
+            -90.66085084684892,
             0,
-            -88.18104878161103
+            -88.18104738602415
           ],
           "max": [
-            90.66084772307659,
-            30.030000686645508,
-            88.1810537269339
+            90.66085401765304,
+            31.420000076293945,
+            88.18104749312624
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -259,26 +267,27 @@
           ],
           "max": [
             90.6608503622328,
-            30.030000686645508,
+            31.420000076293945,
             88.18104867766417
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.palais_royal"
         ],
         "selectionBounds": [
-          2.3350975745707747,
-          48.86239310113867,
-          2.3385933126577934,
-          48.864692788525325
+          2.3350942825335435,
+          48.862386811498766,
+          2.338590020620562,
+          48.86468649917444
         ],
         "terrainSamples": [
           {
@@ -301,21 +310,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 13650
+        "draws": 7,
+        "renderedTriangles": 38126
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:55e2956b70a02444ac24d44ba9aa459e63fc782f3d2a232ec7e69d4097d2b331",
+      "hash": "sha256:e295bf1852a73d989da4db647ee4e4bb89c8c8f2313c2fbe36e42165f577de87",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -325,23 +335,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "palais-royal",
         "position": [
-          -128.21650213043904,
+          -128.4575847030501,
           0,
-          -127.37194004748017
+          -126.671796745155
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 13648,
+        "meshes": 6,
+        "triangles": 38124,
         "bounds": {
           "min": [
-            -90.66084951203084,
+            -90.66085084684892,
             0,
-            -88.18104878161103
+            -88.18104738602415
           ],
           "max": [
-            90.66084772307659,
-            30.030000686645508,
-            88.1810537269339
+            90.66085401765304,
+            31.420000076293945,
+            88.18104749312624
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -352,26 +362,27 @@
           ],
           "max": [
             90.6608503622328,
-            30.030000686645508,
+            31.420000076293945,
             88.18104867766417
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.palais_royal"
         ],
         "selectionBounds": [
-          2.3350975745707747,
-          48.86239310113867,
-          2.3385933126577934,
-          48.864692788525325
+          2.3350942825335435,
+          48.862386811498766,
+          2.338590020620562,
+          48.86468649917444
         ],
         "terrainSamples": [
           {
@@ -394,21 +405,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 13650
+        "draws": 7,
+        "renderedTriangles": 38126
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:c57ea86058c71dd9f41a72a1f612c7bd52e23b06d1b93c8283e85e46c11d5ffc",
+      "hash": "sha256:17c4646dfdc00afcc5b72ce6b31586d74e28edf7f6fef3e87eb39900bd78c69f",
       "camera": {
         "name": "overview",
         "position": [
@@ -428,23 +440,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "palais-royal",
         "position": [
-          -128.21650213043904,
+          -128.4575847030501,
           0,
-          -127.37194004748017
+          -126.671796745155
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 13648,
+        "meshes": 6,
+        "triangles": 38124,
         "bounds": {
           "min": [
-            -90.66084951203084,
+            -90.66085084684892,
             0,
-            -88.18104878161103
+            -88.18104738602415
           ],
           "max": [
-            90.66084772307659,
-            30.030000686645508,
-            88.1810537269339
+            90.66085401765304,
+            31.420000076293945,
+            88.18104749312624
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -455,26 +467,27 @@
           ],
           "max": [
             90.6608503622328,
-            30.030000686645508,
+            31.420000076293945,
             88.18104867766417
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.palais_royal"
         ],
         "selectionBounds": [
-          2.3350975745707747,
-          48.86239310113867,
-          2.3385933126577934,
-          48.864692788525325
+          2.3350942825335435,
+          48.862386811498766,
+          2.338590020620562,
+          48.86468649917444
         ],
         "terrainSamples": [
           {
@@ -497,21 +510,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 13650
+        "draws": 7,
+        "renderedTriangles": 38126
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:3aa02b8c416a0dd634e5f94ef56d5ff8e1547b5bb70e6e093d9216fdac1d1ed8",
+      "hash": "sha256:5ccc2243e3757c0280a92d9cbe65f1c4f5bb62f0a607c0cfbe909ad801ea962e",
       "camera": {
         "name": "profile",
         "position": [
@@ -531,23 +545,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "palais-royal",
         "position": [
-          -128.21650213043904,
+          -128.4575847030501,
           0,
-          -127.37194004748017
+          -126.671796745155
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 13648,
+        "meshes": 6,
+        "triangles": 38124,
         "bounds": {
           "min": [
-            -90.66084951203084,
+            -90.66085084684892,
             0,
-            -88.18104878161103
+            -88.18104738602415
           ],
           "max": [
-            90.66084772307659,
-            30.030000686645508,
-            88.1810537269339
+            90.66085401765304,
+            31.420000076293945,
+            88.18104749312624
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -558,26 +572,27 @@
           ],
           "max": [
             90.6608503622328,
-            30.030000686645508,
+            31.420000076293945,
             88.18104867766417
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.palais_royal"
         ],
         "selectionBounds": [
-          2.3350975745707747,
-          48.86239310113867,
-          2.3385933126577934,
-          48.864692788525325
+          2.3350942825335435,
+          48.862386811498766,
+          2.338590020620562,
+          48.86468649917444
         ],
         "terrainSamples": [
           {
@@ -600,21 +615,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 13650
+        "draws": 7,
+        "renderedTriangles": 38126
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:7b087623ce62e39273d6c61e597b2e5960ed389faab011a00882bba86d9cfef1",
+      "hash": "sha256:1c25e5094221d298a086f3656cf8acc7f43ac18ed5f8b8046aedbe9ed07803de",
       "camera": {
         "name": "above",
         "position": [
@@ -634,23 +650,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "palais-royal",
         "position": [
-          -128.21650213043904,
+          -128.4575847030501,
           0,
-          -127.37194004748017
+          -126.671796745155
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 13648,
+        "meshes": 6,
+        "triangles": 38124,
         "bounds": {
           "min": [
-            -90.66084951203084,
+            -90.66085084684892,
             0,
-            -88.18104878161103
+            -88.18104738602415
           ],
           "max": [
-            90.66084772307659,
-            30.030000686645508,
-            88.1810537269339
+            90.66085401765304,
+            31.420000076293945,
+            88.18104749312624
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -661,26 +677,27 @@
           ],
           "max": [
             90.6608503622328,
-            30.030000686645508,
+            31.420000076293945,
             88.18104867766417
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.palais_royal"
         ],
         "selectionBounds": [
-          2.3350975745707747,
-          48.86239310113867,
-          2.3385933126577934,
-          48.864692788525325
+          2.3350942825335435,
+          48.862386811498766,
+          2.338590020620562,
+          48.86468649917444
         ],
         "terrainSamples": [
           {
@@ -703,21 +720,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 13650
+        "draws": 7,
+        "renderedTriangles": 38126
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:079d600267b771c5984b93f5e7a30bd5008968af2a0d1c3fc7c0ba3b3d392f1f",
+      "hash": "sha256:f025de0ee349d53a53e5ab1cb5e6636a61543d628883de8d66ecd00a85bc7801",
       "camera": {
         "name": "placement",
         "placement": true
@@ -727,23 +745,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "palais-royal",
         "position": [
-          -128.21650213043904,
+          -128.4575847030501,
           0,
-          -127.37194004748017
+          -126.671796745155
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 13648,
+        "meshes": 6,
+        "triangles": 38124,
         "bounds": {
           "min": [
-            -90.66084951203084,
+            -90.66085084684892,
             0,
-            -88.18104878161103
+            -88.18104738602415
           ],
           "max": [
-            90.66084772307659,
-            30.030000686645508,
-            88.1810537269339
+            90.66085401765304,
+            31.420000076293945,
+            88.18104749312624
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -754,26 +772,27 @@
           ],
           "max": [
             90.6608503622328,
-            30.030000686645508,
+            31.420000076293945,
             88.18104867766417
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.palais_royal"
         ],
         "selectionBounds": [
-          2.3350975745707747,
-          48.86239310113867,
-          2.3385933126577934,
-          48.864692788525325
+          2.3350942825335435,
+          48.862386811498766,
+          2.338590020620562,
+          48.86468649917444
         ],
         "terrainSamples": [
           {
@@ -796,16 +815,17 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 13650
+        "draws": 7,
+        "renderedTriangles": 38126
       }
     }
   ],

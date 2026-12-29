@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mandalay_hill",
+  "kind": "static-structure",
+  "title": "Mandalay Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mandalay_hill",
+        "output": "assets/places/w5/w5u/mandalay_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3cdb21cdb0df62ac929ab86fb965bc31fd22d853606268f2f4f5247b16c3cd06"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mandalay_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_palace_potsdam",
+  "kind": "static-structure",
+  "title": "New Palace, Potsdam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_palace_potsdam",
+        "output": "assets/places/u3/u33/new_palace_potsdam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f880fbcb26092d36c48e31ee9d2dcd51fd705e703d147440cd7c494198b3c1b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_palace_potsdam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

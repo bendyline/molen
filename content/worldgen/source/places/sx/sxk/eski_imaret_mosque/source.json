@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eski_imaret_mosque",
+  "kind": "static-structure",
+  "title": "Eski Imaret Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eski_imaret_mosque",
+        "output": "assets/places/sx/sxk/eski_imaret_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:460bdcb15aa07277aa9f22f351db14d75d288571e3c0cfd00268e38190f0bac2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eski_imaret_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

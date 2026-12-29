@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.selimiye_mosque_uskudar",
+  "kind": "static-structure",
+  "title": "Selimiye Mosque, Üsküdar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.selimiye_mosque_uskudar",
+        "output": "assets/places/sx/sxk/selimiye_mosque_uskudar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:19c9b68b45b36a63b6ae8262d54260de191a27e86cf9b8468afa6b381dd2fd5f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "selimiye_mosque_uskudar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

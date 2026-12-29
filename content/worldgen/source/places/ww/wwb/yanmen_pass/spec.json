@@ -1,0 +1,171 @@
+{
+  "id": "yanmen_pass",
+  "title": "Yanmen Pass",
+  "assetId": "molen.worldgen.structure.yanmen_pass",
+  "quallaRank": 1348,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.86008241236965,
+    "latitude": 39.1886788489903
+  },
+  "visualBrief": "Yanmen. An excerpt of the inner Great Wall and its three gates through the mountainous pass.",
+  "referencePages": [
+    "https://qualla.com/a/yanmen-pass-wp",
+    "https://www.openstreetmap.org/#map=15/39.1886788489903/112.86008241236965",
+    "https://qualla.com/yanmen-pass/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26656/12500.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26657/12500.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26656/12501.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26657/12501.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13328/6250.png",
+    "https://commons.wikimedia.org/wiki/File:Yanmenguan3.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/wwb/yanmen_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The 6 m high wall and fortified gates are drawn between the mapped towers. Individual gate identities, widths and roof details are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -625,
+      -83,
+      -550
+    ],
+    "max": [
+      625,
+      105.17516326904297,
+      550
+    ]
+  },
+  "size": [
+    1250,
+    188.17516326904297,
+    1100
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:949f5bc306f0cf33acd057d23d1e603a360bb3165871876af5f6243f7dcaff83"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        881.355474711811,
+        561.0875816345215,
+        1135.6138327774622
+      ],
+      "lookAt": [
+        0,
+        11.087581634521484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        323.11284476145437,
+        323.5875816345215,
+        1515.9479178224296
+      ],
+      "lookAt": [
+        0,
+        11.087581634521484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        286.195105637607,
+        1786.0875816345215,
+        222.4828341896942
+      ],
+      "lookAt": [
+        0,
+        11.087581634521484,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -83,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        11.087581634521484,
+        0
+      ]
+    },
+    "cameraYaw": 0.21000000000000002
+  }
+}

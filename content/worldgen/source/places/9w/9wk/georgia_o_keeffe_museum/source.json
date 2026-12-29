@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.georgia_o_keeffe_museum",
+  "kind": "static-structure",
+  "title": "Georgia O'Keeffe Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.georgia_o_keeffe_museum",
+        "output": "assets/places/9w/9wk/georgia_o_keeffe_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:414696603186e9b9e1e0452967efad29dbf0f4e79d3b6cce5e24465e4db4d6fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "georgia_o_keeffe_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "mount_lao",
+  "title": "Mount Lao",
+  "assetId": "molen.worldgen.structure.mount_lao",
+  "quallaRank": 1330,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.625,
+    "latitude": 36.181
+  },
+  "visualBrief": "Granite ribs of coastal Mount Lao rise above the lower wooded ravines.",
+  "referencePages": [
+    "https://qualla.com/a/mount-lao-wp",
+    "https://qualla.com/mount-lao/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3420/1605.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3420/1606.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13681/6423.png",
+    "https://commons.wikimedia.org/wiki/File:20240730_Dabiao_Mountain_of_Mount_Lao_01.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/wwm/mount_lao/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1132.7 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3270,
+      -913,
+      -3275
+    ],
+    "max": [
+      3270,
+      186.69985961914062,
+      3275
+    ]
+  },
+  "size": [
+    6540,
+    1099.6998596191406,
+    6550
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:92d8ae34fd434ba1916a579167f2f72943fbd85f9b271824734694646c3d6d46"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1790.4950335623912,
+        2125.8499298095703,
+        7316.603295572913
+      ],
+      "lookAt": [
+        0,
+        -363.1500701904297,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1693.111306550021,
+        1274.3499298095703,
+        7943.567089389531
+      ],
+      "lookAt": [
+        0,
+        -363.1500701904297,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        893.9538745811145,
+        8937.84992980957,
+        1675.9912649299256
+      ],
+      "lookAt": [
+        0,
+        -363.1500701904297,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -913,
+    "scale": 46,
+    "focus": {
+      "center": [
+        0,
+        -363.1500701904297,
+        0
+      ]
+    },
+    "cameraYaw": -0.21000000000000002
+  }
+}

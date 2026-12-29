@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sistema_nohoch_nah_chich",
+  "kind": "static-structure",
+  "title": "Sistema Nohoch Nah Chich",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sistema_nohoch_nah_chich",
+        "output": "assets/places/d5/d59/sistema_nohoch_nah_chich/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a9fcdb21218b95ee0dd8619468a8ef9e9451806921db7122adde17eab685104"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sistema_nohoch_nah_chich",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

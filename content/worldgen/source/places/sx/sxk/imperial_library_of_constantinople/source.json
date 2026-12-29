@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.imperial_library_of_constantinople",
+  "kind": "static-structure",
+  "title": "Imperial Library of Constantinople",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.imperial_library_of_constantinople",
+        "output": "assets/places/sx/sxk/imperial_library_of_constantinople/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7528be2efae0844630a6310b99736045e7427f0840f65025d7a48d9860ae8969"
+      }
+    ],
+    "generators": [
+      {
+        "id": "imperial_library_of_constantinople",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

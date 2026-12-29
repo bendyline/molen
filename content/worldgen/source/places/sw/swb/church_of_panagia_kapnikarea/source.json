@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_panagia_kapnikarea",
+  "kind": "static-structure",
+  "title": "Church of Panagia Kapnikarea",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_panagia_kapnikarea",
+        "output": "assets/places/sw/swb/church_of_panagia_kapnikarea/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:92bb80dc3e26e283a85bf8606b9a4e50ab92919b8cd4ae3da5e550352c8e498f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_panagia_kapnikarea",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

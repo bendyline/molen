@@ -68,14 +68,14 @@ export function build(out, level) {
 
  const stacks=[[-14,-6,7,9,8],[1,-10,9,7,11],[14,-6,7,11,13],[16,9,5,6,9],[4,10,8,5,7],[-10,5,5,4,5]]
  for(const [x,z,w,d,h] of stacks){
-  const n=S(5,8,12,20),N=S(3,6,13,26),bands=[[-2,w,d]],palette=[]
+  const n=S(6,9,11,34),N=S(3,8,28,28),bands=[[-2,w,d]],palette=[]
   for(let j=0;j<N;j++){
    const k=1-.22*j/N+.06*sin(j*5)
-   bands.push([h*(j+.22)/N,w*k*.93,d*k*.91],[h*(j+.82)/N,w*k,d*k],[h*(j+1)/N,w*k*.96,d*k*.95])
-   palette.push('514e43',j%2?'908477':'a79880','c0b7a6')
+   bands.push([h*(j+.22)/N,w*k*.87,d*k*.84],[h*(j+.82)/N,w*k,d*k],[h*(j+1)/N,w*k*.96,d*k*.95])
+   palette.push('393836',j%2?'787571':'99958e','bcb8b0')
   }
-  profile(x,z,bands,palette,n,.13)
-  if(L)rock(x,h-.25,z,w*.64,1.32,d*.66,'667043',S(0,6,12,22))
+  profile(x,z,bands,palette,n,.19)
+  if(L)rock(x,h-.25,z,w*.57,.71,d*.58,'667043',S(0,6,12,22))
  }
  profile(2,1,[[-1,2.7],[6,1.8,1.3],[9,2.3,1.5,1],[11,1,1,2]],['a6cbcd','c1dcde','e4eeed'],S(6,9,15,22),.18)
  if(L)for(let i=0;i<S(0,14,74,216);i++){

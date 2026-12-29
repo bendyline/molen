@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ponce_city_market",
+  "kind": "static-structure",
+  "title": "Ponce City Market",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ponce_city_market",
+        "output": "assets/places/dn/dnh/ponce_city_market/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f10faa447f73e589ed9bb10605b67a34ffe484dde918b54582454817a73045f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ponce_city_market",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

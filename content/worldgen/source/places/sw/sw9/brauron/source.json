@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brauron",
+  "kind": "static-structure",
+  "title": "Brauron",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brauron",
+        "output": "assets/places/sw/sw9/brauron/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0af7aa26a264b702c71a9a407ec3f6b2ea5e71dc8a2c04c58295e5efd3b7de20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brauron",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

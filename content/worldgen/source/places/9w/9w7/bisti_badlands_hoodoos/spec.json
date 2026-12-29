@@ -1,0 +1,170 @@
+{
+  "id": "bisti_badlands_hoodoos",
+  "title": "Bisti Badlands",
+  "assetId": "molen.worldgen.structure.bisti_badlands_hoodoos",
+  "quallaRank": 1132,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -108.23,
+    "latitude": 36.27
+  },
+  "visualBrief": "Bisti badlands excerpt with small clusters of caprock hoodoos around the pale eroded mudstone channels.",
+  "referencePages": [
+    "https://qualla.com/a/bisti-badlands-hoodoos-wk",
+    "https://qualla.com/bisti-badlands-hoodoos/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6532/12836.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6533/12836.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6532/12837.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6533/12837.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3266/6418.png",
+    "https://commons.wikimedia.org/wiki/File:-conservationlands15_Social_Media_Takeover,_Sept_15th,_Top_15_Facts-_Bisti_Di-Na-Zin_(21458688041).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9w7/bisti_badlands_hoodoos/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Individual eroded columns and caprocks are representative of the area. They are placed procedurally rather than at any surveyed or named formation.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -395,
+      -15,
+      -387
+    ],
+    "max": [
+      395,
+      15.824878692626953,
+      387
+    ]
+  },
+  "size": [
+    790,
+    30.824878692626953,
+    774
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:6954ae83718e2ec693784e5ec948595b0260c82a108ead0e0c296983b569cd80"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        801.2586675549749,
+        229.51243934631347,
+        428.2018188518427
+      ],
+      "lookAt": [
+        0,
+        0.41243934631347656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        577.1262048802473,
+        197.91243934631348,
+        791.5437471425838
+      ],
+      "lookAt": [
+        0,
+        0.41243934631347656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        222.4900933817113,
+        1122.2124393463134,
+        54.63486384166597
+      ],
+      "lookAt": [
+        0,
+        0.41243934631347656,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -15,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        0.41243934631347656,
+        0
+      ]
+    },
+    "cameraYaw": 0.6300000000000001
+  }
+}

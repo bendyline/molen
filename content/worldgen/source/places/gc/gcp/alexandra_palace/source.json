@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alexandra_palace",
+  "kind": "static-structure",
+  "title": "Alexandra Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alexandra_palace",
+        "output": "assets/places/gc/gcp/alexandra_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc37f574daf0ef8fdba9d7cfc0c5854db8915db59163bd4fa35e7de01163d396"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alexandra_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

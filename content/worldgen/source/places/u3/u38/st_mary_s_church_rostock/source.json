@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_s_church_rostock",
+  "kind": "static-structure",
+  "title": "St. Mary's Church, Rostock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_s_church_rostock",
+        "output": "assets/places/u3/u38/st_mary_s_church_rostock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:75b42f3a807686e6f6679ce4b7ef0578296a1c440342328a3f64ba55abc3142b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_s_church_rostock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

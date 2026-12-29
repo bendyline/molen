@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ksar_said_palace",
+  "kind": "static-structure",
+  "title": "Ksar Saïd Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ksar_said_palace",
+        "output": "assets/places/sn/snx/ksar_said_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5b929a34c4689a7d0159e0bf3c5edd64c2bd1634abd8f540b4d48771c30881c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ksar_said_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

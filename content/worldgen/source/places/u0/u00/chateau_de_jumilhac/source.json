@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chateau_de_jumilhac",
+  "kind": "static-structure",
+  "title": "Château de Jumilhac",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chateau_de_jumilhac",
+        "output": "assets/places/u0/u00/chateau_de_jumilhac/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73fd9576fb7f8ce81c3961ccfce7af54a9a799eb05bedaf63679cf2db27074dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chateau_de_jumilhac",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_oeta",
+  "kind": "static-structure",
+  "title": "Mount Oeta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_oeta",
+        "output": "assets/places/sq/sqz/mount_oeta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:19ab62adb403469c7be0438ff420a046cdd4ada39787f52dd1b807eb4f678290"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_oeta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

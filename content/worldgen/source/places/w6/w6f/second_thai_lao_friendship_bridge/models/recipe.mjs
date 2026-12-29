@@ -270,7 +270,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const P=deckPoint,gray=rgb('b7b3a9'),shadow=rgb('99968e'),light=rgb('d9d3c5'),asphalt=rgb('595a5a'),white=rgb('e6e4d7'),yellow=rgb('edbe4e'),iron=rgb('777e7e');
+ const P=deckPoint,gray=rgb('bdbab4'),shadow=rgb('99968e'),light=rgb('d9d3c5'),asphalt=rgb('595a5a'),white=rgb('e6e4d7'),yellow=rgb('edbe4e'),iron=rgb('777e7e');
  const bar=(slot,a,b,y,z,w,h,color)=>beam(out,slot,P(a,y,z),P(b,y,z),w,h,color);
  for(let i=0;i<piers.length;i++){
   const x=piers[i],sail=Math.abs(x)===310,abut=i===0||i===piers.length-1,river=Math.abs(x)<=800;
@@ -279,7 +279,12 @@ export function build(out,d){
   col(-11,Y-2.6,w,r,gray);
   if(d>0){
    col(Y-5.32,Y-3.47,w+1.3,r+1.8,shadow);
-   col(-6,1.32,w+5.7,r+4.7,shadow);
+   col(-6,1.32,w+5.7,r+4.7,rgb('906e56'));
+   if(d>1)col(-.15,.32,w+5.81,r+4.81,rgb('786451'))
+   if(d===3){
+    col(1.55,1.84,w+.65,r+.67,rgb('986f4f'))
+    for(let j=0;j<4;j++)col(1.78+j*.83,2.64+j*.83,w+.062-j*.008,r+.06-j*.008,rgb(['a57753','ab8060','af8969','bb987d'][j]))
+   }
    if(d>1){
     col(.87,1.58,w+6.1,r+5.27,gray);
     for(const sign of [-1,1])block(out,'piers',X+sign*(w*.5),1.2,Z,.41,Y-6.4,r*.61,shadow);

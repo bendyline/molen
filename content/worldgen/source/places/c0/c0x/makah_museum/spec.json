@@ -1,0 +1,224 @@
+{
+  "id": "makah_museum",
+  "title": "Makah Museum",
+  "assetId": "molen.worldgen.structure.makah_museum",
+  "quallaRank": 1076,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.59862477,
+    "latitude": 48.36832021
+  },
+  "visualBrief": "Makah Museum — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.",
+  "referencePages": [
+    "https://qualla.com/a/makah-museum-wp",
+    "https://www.openstreetmap.org/way/193161561",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2521/5670.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-124.6026002,48.3656792,-124.5946493,48.3709612"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0x/makah_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 7 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -35.0514030456543,
+      -0.6899999976158142,
+      -21.883699417114258
+    ],
+    "max": [
+      34.287418365478516,
+      10.649999618530273,
+      23.30310821533203
+    ]
+  },
+  "size": [
+    69.33882141113281,
+    11.339999616146088,
+    45.18680763244629
+  ],
+  "mesh": {
+    "triangles": 6498,
+    "vertices": 13106,
+    "materials": 3,
+    "bytes": 552232,
+    "sha256": "sha256:79824aec546b9cf6c3726770994a1507e2c4e2901441d697b44ac814ffbfce4b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        42.06189451401978,
+        44.10655870556832,
+        71.40507111389171
+      ],
+      "lookAt": [
+        0,
+        4.919999867677689,
+        2.8003787994384766
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        8.662569265569717,
+        22.41399934887886,
+        89.13712646122573
+      ],
+      "lookAt": [
+        0,
+        4.919999867677689,
+        2.8003787994384766
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        14.557335415157992,
+        104.28591692090033,
+        16.938675501206152
+      ],
+      "lookAt": [
+        0,
+        4.919999867677689,
+        2.8003787994384766
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.919999867677689,
+        2.8003787994384766
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

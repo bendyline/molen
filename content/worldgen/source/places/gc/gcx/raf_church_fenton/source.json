@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.raf_church_fenton",
+  "kind": "static-structure",
+  "title": "RAF Church Fenton",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.raf_church_fenton",
+        "output": "assets/places/gc/gcx/raf_church_fenton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c8f102dfc2e26a472945f1f106b6761c4b2febc725adade9d2ade2fb1ac92c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "raf_church_fenton",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

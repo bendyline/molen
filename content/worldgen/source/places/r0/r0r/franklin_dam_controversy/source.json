@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.franklin_dam_controversy",
+  "kind": "static-structure",
+  "title": "Franklin Dam Controversy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.franklin_dam_controversy",
+        "output": "assets/places/r0/r0r/franklin_dam_controversy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae69287d40ef004d73f35f5023745c5dc559f9ba8aae56273a86a6c570fc40e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "franklin_dam_controversy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

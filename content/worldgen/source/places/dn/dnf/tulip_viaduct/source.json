@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tulip_viaduct",
+  "kind": "static-structure",
+  "title": "Tulip Viaduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tulip_viaduct",
+        "output": "assets/places/dn/dnf/tulip_viaduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d55da071f0c80a757c07e98a8f3f11cc3fa04d776084eb871ee25a8f5c03059e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tulip_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

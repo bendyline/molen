@@ -99,7 +99,13 @@ function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
 
 
 export function build(out,d) {
-  const ochre=rgb('b6976c'),chalk=rgb('e8dfc9'),stone=rgb('96846d'),shade=rgb('494239');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+  const ochre=rgb('c7b69e'),chalk=rgb('e9e0cf'),stone=rgb('96846d'),shade=rgb('494239');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
 
@@ -134,7 +140,7 @@ export function build(out,d) {
     }
     lathe(out,'foundation',[38,46],[[.28,1.85,1.85],[.62,1.85,1.85]],n,ochre);
     for(const [x,z] of [[-73,-47],[77,-43],[94,16]]){
-      lathe(out,'trim',[x,z],[[6.64,1.63,1.63],[10.2,1.63,1.63]],8,chalk);
+      lathe(out,'trim',[x,z],[[6.64,1.63,1.63],[10.2,1.63,1.63]],[8,10,16,24][d],chalk);
       lathe(out,'roof',[x,z],[[10.18,1.92,1.92],[11.97,.19,.19]],8,stone,{capBottom:true});
     }
   }
@@ -145,6 +151,11 @@ export function build(out,d) {
   box('door',-66.37,82,.17,1.03,.07,3.75,shade);
   if(d>=2)for(let j=0;j<5;j++)box('window',-63+j*3.55,86.5,.46,.12,3.19,5.11,shade);
   if(d===3)for(let i=0;i<18;i++)box('trim',-3.1+i*.81,-6.71,.27,.21,8.54,8.82,ochre);
+  function exteriorDetails(){
+  if(d)for(let [x,z] of [[-73,-47],[77,-43],[94,16]])if(room(44))lathe(out,'trim',[x,z],[[9.34,1.73,1.73],[9.66,1.88,1.88]],12,chalk,{capBottom:true});
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

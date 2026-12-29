@@ -1,0 +1,171 @@
+{
+  "id": "bufa_hill",
+  "title": "Bufa Hill",
+  "assetId": "molen.worldgen.structure.bufa_hill",
+  "quallaRank": 1614,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -102.562,
+    "latitude": 22.7772
+  },
+  "visualBrief": "La Bufa. Summit crag and the arc of plazas, museum and mausoleum high above Zacatecas.",
+  "referencePages": [
+    "https://qualla.com/a/bufa-hill-wp",
+    "https://www.openstreetmap.org/#map=15/22.7772/-102.562",
+    "https://qualla.com/bufa-hill/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7048/14253.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7049/14253.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7048/14254.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7049/14254.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3524/7126.png",
+    "https://commons.wikimedia.org/wiki/File:Bufa_clara_y_bella.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9s/9sp/bufa_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Crest outcrops, plaza extent, roof profiles and symbolic plinths are estimated from mapped positions.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -550,
+      -206,
+      -585
+    ],
+    "max": [
+      550,
+      33.77577590942383,
+      585
+    ]
+  },
+  "size": [
+    1100,
+    239.77577590942383,
+    1170
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:d788890780c652a071a5e8b9089610a0bad39c67fc95b88e6bed6ba1510875e4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        866.7948981783132,
+        288.16052856445316,
+        1029.0951629912793
+      ],
+      "lookAt": [
+        0,
+        -86.23947143554688,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        358.9336640864618,
+        206.26052856445312,
+        1405.6981414178035
+      ],
+      "lookAt": [
+        0,
+        -86.23947143554688,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        275.9918807750345,
+        1575.160528564453,
+        197.36507225509564
+      ],
+      "lookAt": [
+        0,
+        -86.23947143554688,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -206,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        -86.23947143554688,
+        0
+      ]
+    },
+    "cameraYaw": 0.24999999999999994
+  }
+}

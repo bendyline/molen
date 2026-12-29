@@ -93,13 +93,13 @@ export function build(out, level) {
  }
 
 
- const white='efdbbd',red='a45338',dark='493e3a'
+ const white='f0e6ce',red='b05e42',dark='493e3a'
  box(0,-.74,0,30.46,.99,34,'bb9d77')
  for(let s of [-1,1]){
     box(11.63*s,.22,0,7.24,5.9,34,white)
-    hip(11.63*s,6.08,0,7.68,2.38,34.65,red,.4)
+    hip(11.63*s,6.08,0,7.68,1.493,34.65,red,.4)
     box(0,.23,12.24*s,16.09,5.71,9.48,white)
-    hip(0,5.92,12.24*s,16.7,2.03,10,red,.8)
+    hip(0,5.92,12.24*s,16.7,1.441,10,red,.8)
     for(let i=-4;i<=4;i++){
       if(Math.abs(i)>1||s>0)box(s*15.27,1.69,i*3.65,.13,2.85,1.27,dark)
       if(Math.abs(i)<4)box(i*3.96,1.67,s*17.01,1.41,2.88,.12,dark)
@@ -120,6 +120,7 @@ export function build(out, level) {
  }
 
 
+  if(L>1)for(let s of [-1,1])for(let i=-3;i<=3;i++){box(i*3.96,4.486,s*17.064,1.584,.157,.227,white);box(i*3.96,1.551,s*17.082,1.538,.178,.308,white)}
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaichi_school",
+  "kind": "static-structure",
+  "title": "Kaichi School",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaichi_school",
+        "output": "assets/places/xn/xn6/kaichi_school/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99fddfb12ddb73b96ebb8e054da1bd1ae1136d6a29a7a1af0d7a2e0210b65dd7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaichi_school",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

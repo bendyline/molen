@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.marysville_cotton_mill",
+  "kind": "static-structure",
+  "title": "Marysville Cotton Mill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.marysville_cotton_mill",
+        "output": "assets/places/f8/f80/marysville_cotton_mill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eccb643add4b060b3312064f1f673b0406aa323c23996d540003a62ef76c3e42"
+      }
+    ],
+    "generators": [
+      {
+        "id": "marysville_cotton_mill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

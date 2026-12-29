@@ -1,0 +1,169 @@
+{
+  "id": "taum_sauk_mountain",
+  "title": "Taum Sauk Mountain",
+  "assetId": "molen.worldgen.structure.taum_sauk_mountain",
+  "quallaRank": 823,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.7279,
+    "latitude": 37.570327777778
+  },
+  "visualBrief": "Broad forested high point of the St. Francois Mountains on Taum Sauk Mountain.",
+  "referencePages": [
+    "https://qualla.com/a/taum-sauk-mountain-wp",
+    "https://qualla.com/taum-sauk-mountain/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4062/6344.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4063/6344.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4062/6345.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4063/6345.png",
+    "https://commons.wikimedia.org/wiki/File:Taum_sauk_tour_(4).JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9y/9yx/taum_sauk_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1125,
+      -178,
+      -970
+    ],
+    "max": [
+      1125,
+      6.100954055786133,
+      970
+    ]
+  },
+  "size": [
+    2250,
+    184.10095405578613,
+    1940
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:c71f0d377248508390aa9c780a68516d7ac1fc9335d04b0be59dd4a5d9b87c3f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1352.4532048580807,
+        1174.0504770278933,
+        2205.907200828971
+      ],
+      "lookAt": [
+        0,
+        -85.94952297210693,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        278.53523244465066,
+        476.55047702789307,
+        2776.0616211256915
+      ],
+      "lookAt": [
+        0,
+        -85.94952297210693,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        468.0748493119386,
+        3109.050477027893,
+        454.6011278490254
+      ],
+      "lookAt": [
+        0,
+        -85.94952297210693,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -178,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        -85.94952297210693,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

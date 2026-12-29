@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fyrish_monument",
+  "kind": "static-structure",
+  "title": "Fyrish Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fyrish_monument",
+        "output": "assets/places/gf/gfk/fyrish_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:150877bca91f749ffd728c68567e9d47da20d8451235f10fb65ee0f834d45802"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fyrish_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

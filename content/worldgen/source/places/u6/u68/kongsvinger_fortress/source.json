@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kongsvinger_fortress",
+  "kind": "static-structure",
+  "title": "Kongsvinger Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kongsvinger_fortress",
+        "output": "assets/places/u6/u68/kongsvinger_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4da6f4649a840b705a7ce201924ffcf643e4f4645d9684aed8e037f73747f2c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kongsvinger_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

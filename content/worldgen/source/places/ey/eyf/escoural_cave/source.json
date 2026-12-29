@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.escoural_cave",
+  "kind": "static-structure",
+  "title": "Escoural Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.escoural_cave",
+        "output": "assets/places/ey/eyf/escoural_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:813893c2ba905dce2d085ae226c38dc88dabf2093b22c33104c01e6ba1f3f0b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "escoural_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

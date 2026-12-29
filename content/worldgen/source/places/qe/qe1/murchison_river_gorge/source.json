@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.murchison_river_gorge",
+  "kind": "static-structure",
+  "title": "Murchison River Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.murchison_river_gorge",
+        "output": "assets/places/qe/qe1/murchison_river_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa1cc2960f151a77f4c30b004249be89fdae2e41aa1241ffe61ee8faa5739e24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "murchison_river_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

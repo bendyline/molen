@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.city_museum_st_louis_missouri",
+  "kind": "static-structure",
+  "title": "City Museum (St. Louis, Missouri)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.city_museum_st_louis_missouri",
+        "output": "assets/places/9y/9yz/city_museum_st_louis_missouri/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ab1a6a6b4c3cb25fb193aacbf2a8be322392d27b7d949001b19c7c5b5a4d62f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "city_museum_st_louis_missouri",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

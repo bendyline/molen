@@ -69,7 +69,7 @@ export function build(out, level) {
  }
 
 
- const wall='dad0b5',slab='a99679',dark='354548',red='8f3925'
+ const wall='b7a996',slab='a99679',dark='354548',red='967d67'
  box(0,-.8,0,30.7,2.13,30.43,slab)
  box(0,1.32,-.87,30.07,11.91,28.04,wall)
  box(0,13.16,-.83,30.8,.77,28.8,slab)
@@ -99,6 +99,7 @@ export function build(out, level) {
  }
 
 
+  box(0,13.936,-.8,19.29,4.934,15.812,wall);box(0,18.771,-.8,19.89,.316,16.233,slab);for(let j=0;j<4;j++)box(-6.48+j*4.32,15.253,7.109,1.804,1.78,.12,dark);if(L)for(let k=-6;k<=6;k++)box(2.29*k,13.934,13.231,1.64,1.21,1.97,wall)
 }
 
 export const skyline = (out)=>build(out,0);

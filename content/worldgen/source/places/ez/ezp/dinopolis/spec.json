@@ -1,0 +1,224 @@
+{
+  "id": "dinopolis",
+  "title": "Dinópolis",
+  "assetId": "molen.worldgen.structure.dinopolis",
+  "quallaRank": 1527,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.08093644,
+    "latitude": 40.33344093
+  },
+  "visualBrief": "Dinópolis — White opaque exterior hall with a large red-brown sign band, a darker overhanging roof and small recessed doorway.",
+  "referencePages": [
+    "https://qualla.com/a/dinopolis-wp",
+    "https://www.openstreetmap.org/way/47296311",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8142/6182.png",
+    "https://commons.wikimedia.org/wiki/File:Dinopolis_Teruel_2018_(02).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ez/ezp/dinopolis/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 9 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/47296311 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -84.6539077758789,
+      -0.6899999976158142,
+      -25.445999145507812
+    ],
+    "max": [
+      84.65181732177734,
+      9.399999618530273,
+      25.44590950012207
+    ]
+  },
+  "size": [
+    169.30572509765625,
+    10.089999616146088,
+    50.89190864562988
+  ],
+  "mesh": {
+    "triangles": 3684,
+    "vertices": 7388,
+    "materials": 3,
+    "bytes": 312604,
+    "sha256": "sha256:70721aded7eaf50577a26aa22071f334ddc923b7c7186b8eae24f3ffd0dc4713"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        100.12499515915304,
+        97.66524761319161,
+        164.78810133226406
+      ],
+      "lookAt": [
+        -0.03194427490234375,
+        4.35499981045723,
+        1.4279842376708984
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        20.595191884782235,
+        46.01136043667793,
+        207.01131581140012
+      ],
+      "lookAt": [
+        -0.03194427490234375,
+        4.35499981045723,
+        1.4279842376708984
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        34.63169078821237,
+        240.9631281673908,
+        35.093812722587636
+      ],
+      "lookAt": [
+        -0.03194427490234375,
+        4.35499981045723,
+        1.4279842376708984
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 2,
+    "focus": {
+      "center": [
+        -0.03194427490234375,
+        4.35499981045723,
+        1.4279842376708984
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

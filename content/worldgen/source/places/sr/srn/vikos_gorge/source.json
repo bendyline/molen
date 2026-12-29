@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vikos_gorge",
+  "kind": "static-structure",
+  "title": "Vikos Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vikos_gorge",
+        "output": "assets/places/sr/srn/vikos_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc6d16716fe70e2e7e3d3f5762e7b465e0eb38b11e44bfc952f04e1a84413fb3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vikos_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -63,10 +63,16 @@ export const site={
 };
 const form={};
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('bb9564'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('d5b07b'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const stone=(x,z,w,h,t,a,c=P,y=0)=>{
@@ -78,6 +84,15 @@ export function build(out,d){
  stone(x+Rx*cos(a),z+Rz*sin(a),scale*1.32,scale,scale,a,i%3?A:Q,y)
  }};
 l(0,0,[[-1,12],[5,11],[10,7],[13,2.42]],U,'base',d?28:12);for(let s of sides){b(s*4,0,25,3.22,4.6,32,A,'stone');if(d)for(let i=0;i<6;i++)b(s*2.36,.67*i,25,.44,.58,32,P,'stone')}b(0,0,12.2,4.94,5,.5,K);b(0,4.93,12,11.3,1.87,3,P);if(d>1)for(let i=0;i<10;i++)l(0,0,[[i*.78,12.18-i*.23],[i*.78+.47,12.09-i*.23]],A,'stone',28)
+  function exteriorDetails(){
+    if(d)for(let s of sides){
+ for(let j=0;j<13;j++)f(s*(2.15-j*.157),6.76+j*.238,12.47,s*(1.99-j*.157),7.02+j*.238,12.47,.38,.41,P,'stone');
+ if(s<0)for(let j=0;j<13;j++)b(0,6.82+j*.233,12.27,4.17-j*.313,.244,.41,K,'stone');
+ if(d>1)for(let j=0;j<7;j++)for(let k=0;k<13&&room(12);k++)b(s*2.16,j*.649+.03,10.11+k*2.43+(j%2)*.76,.34,.612,2.36,(j+k)%3?P:Q,'stone');
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mellerstain_house",
+  "kind": "static-structure",
+  "title": "Mellerstain House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mellerstain_house",
+        "output": "assets/places/gc/gcy/mellerstain_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c944b2e5a7fb4e14b42699a1808df10d8d53711cc9c6c5cb100005ff8d075943"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mellerstain_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "mount_guanyin_dongguan",
+  "title": "Mount Guanyin (Dongguan)",
+  "assetId": "molen.worldgen.structure.mount_guanyin_dongguan",
+  "quallaRank": 974,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.1163,
+    "latitude": 22.9048
+  },
+  "visualBrief": "Guanyin Mountain summit terrace and seated 33 metre sculpture in white stone, with the forest dropping away to the north.",
+  "referencePages": [
+    "https://qualla.com/a/mount-guanyin-dongguan-wp",
+    "https://www.openstreetmap.org/#map=15/22.9048/114.1163",
+    "https://qualla.com/mount-guanyin-dongguan/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26770/14240.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26771/14240.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26770/14241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26771/14241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13385/7120.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.1068834,22.8961259,114.1257166,22.9134741"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/ws1/mount_guanyin_dongguan/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Anchor follows the mapped temple and statue rather than the story pin near the lower reservoir. The 33 m seated figure is rendered as a stylised silhouette. Terrace width and crown proportions are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -710,
+      -338,
+      -675
+    ],
+    "max": [
+      710,
+      84.7845687866211,
+      675
+    ]
+  },
+  "size": [
+    1420,
+    422.7845687866211,
+    1350
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:5b2d02e449bd0808f8badeb741aac15280b766c1a62408c90066cd482c61260e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -977.3050113217608,
+        327.7922843933106,
+        -1308.2675241881427
+      ],
+      "lookAt": [
+        0,
+        -126.60771560668945,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -335.2961974732964,
+        228.39228439331055,
+        -1728.581239039678
+      ],
+      "lookAt": [
+        0,
+        -126.60771560668945,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -320.4105424784459,
+        1889.7922843933104,
+        -258.68189783722397
+      ],
+      "lookAt": [
+        0,
+        -126.60771560668945,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -338,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        -126.60771560668945,
+        0
+      ]
+    },
+    "cameraYaw": -2.95
+  }
+}

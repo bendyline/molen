@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.johnstown_castle",
+  "kind": "static-structure",
+  "title": "Johnstown Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.johnstown_castle",
+        "output": "assets/places/gc/gc7/johnstown_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:26dc57bcf4a359ee517d83d894d070e8fbf32e2cf81e5ea5b648c99d992d7904"
+      }
+    ],
+    "generators": [
+      {
+        "id": "johnstown_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

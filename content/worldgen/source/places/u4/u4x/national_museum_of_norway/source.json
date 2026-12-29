@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_norway",
+  "kind": "static-structure",
+  "title": "National Museum of Norway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_norway",
+        "output": "assets/places/u4/u4x/national_museum_of_norway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6377eddcbc41f916f7aef54ae790ad14ba53ae812db425e7ba892ee5e8ac278b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_norway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "import-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

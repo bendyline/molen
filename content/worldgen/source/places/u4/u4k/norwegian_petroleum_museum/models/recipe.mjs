@@ -99,8 +99,8 @@ export const surfaces={
 const block=(out,slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z+b/2],c);
 
 export function build(out,d){
- const stone=rgb('938e83'),steel=rgb('a6b1b4'),iron=rgb('475a63'),glass=rgb('406980'),roof=rgb('778383');
- const b=(...a)=>block(out,...a),n=[9,20,32,52][d];
+ const stone=rgb('938e83'),steel=rgb('c6cbce'),iron=rgb('475a63'),glass=rgb('406980'),roof=rgb('778383');
+ const b=(...a)=>block(out,...a),n=[9,20,32,64][d];
  b('base',-8,-1,0,42,3.26,43,stone);
  b('stone',-9,2.17,-.45,34,11.67,41.6,stone);
  b('roof',-9,13.76,-.45,34.5,.46,41.88,roof);
@@ -142,7 +142,7 @@ export function build(out,d){
     if(d>1)b('trim',x+Math.cos(t)*7.98,8.07,z+Math.sin(t)*7.98,.085,7.46,.085,roof);
    }
   }
-  if(d>1)for(const y of [10.1,12.3,14.5])cylinder('trim',y,.091,8.05,roof);
+  if(d>1)for(const y of [8.67,9.54,10.41,11.28,12.15,13.02,13.89,14.76,15.52])cylinder('trim',y,.091,8.05,roof);
   if(d===3)for(let j=0;j<24;j++)b('trim',x+7.92*Math.cos(j*Math.PI/12),16.1,z+7.92*Math.sin(j*Math.PI/12),.061,1.05,.061,iron);
  }
  if(d>0){

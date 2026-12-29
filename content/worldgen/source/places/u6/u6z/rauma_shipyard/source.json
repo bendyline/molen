@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rauma_shipyard",
+  "kind": "static-structure",
+  "title": "Rauma shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rauma_shipyard",
+        "output": "assets/places/u6/u6z/rauma_shipyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b246c184d16dd477904dcff5333cf38635bef5132085462a70e097b2ffeb4458"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rauma_shipyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

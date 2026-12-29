@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_aruba_aloe",
+  "kind": "static-structure",
+  "title": "Royal Aruba Aloe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_aruba_aloe",
+        "output": "assets/places/d6/d6n/royal_aruba_aloe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:befec0d379a037d91f11c47723152f1aed2732b10ac0a59ee2f861cd4286a956"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_aruba_aloe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

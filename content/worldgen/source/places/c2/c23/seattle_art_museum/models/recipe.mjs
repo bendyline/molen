@@ -98,7 +98,7 @@ export const surfaces={
 const block=(out,slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z+b/2],c);
 
 export function build(out,d){
- const sandstone=rgb('ccbea5'),pale=rgb('e1d9c7'),dark=rgb('635d54'),glass=rgb('405664'),brick=rgb('a26951'),grey=rgb('847e71');
+ const sandstone=rgb('c8aa9b'),pale=rgb('e1d9c7'),dark=rgb('635d54'),glass=rgb('405664'),brick=rgb('a2665f'),grey=rgb('847e71');
  const b=(...a)=>block(out,...a);
  b('base',0,-1.2,0,68.4,1.58,33.5,grey);
  b('stone',0,.26,-1.24,68.15,22.64,30.98,sandstone);
@@ -108,7 +108,7 @@ export function build(out,d){
  b('stone',12,23.17,-6.05,38.27,3.42,18,pale);
  b('roof',12,26.55,-6.05,38.48,.26,18.17,grey);
  b('glazing',-32.95,.38,2,3.18,17.46,25,glass);
- const N=[4,9,18,28][d];
+ const N=[4,9,23,49][d];
  for(let i=0;i<10;i++){
   const x=-30.24+6.72*i,arc=(j,k=0)=>{
    const t=2*j/N-1;
@@ -142,6 +142,7 @@ export function build(out,d){
   for(const s of [-1,1])for(let j=0;j<33;j++)b('trim',s*34.13,7.7,-16+j, .15,14.75,.15,pale);
  }
  if(d===3)for(let j=0;j<66;j++)b('trim',-32.5+j,.45,15.84,.075,6.72,.11,grey);
+  if(d)for(let i=0;i<=10;i++){let x=-33.6+6.72*i;for(let j=0;j<3;j++)b('trim',x,3.17+j*.33,16.22,1.277,.233,1.333,j===1?glass:pale)}
 }
 
 export const skyline = (out)=>build(out,0);

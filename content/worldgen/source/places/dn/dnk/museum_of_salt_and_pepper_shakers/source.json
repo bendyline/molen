@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_salt_and_pepper_shakers",
+  "kind": "static-structure",
+  "title": "Museum of Salt and Pepper Shakers",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_salt_and_pepper_shakers",
+        "output": "assets/places/dn/dnk/museum_of_salt_and_pepper_shakers/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68589b80aa4f60b3c6f043a790411e3d30efef61f42b31569b4a78cd80a37ffb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_salt_and_pepper_shakers",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

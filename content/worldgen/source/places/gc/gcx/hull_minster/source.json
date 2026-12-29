@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hull_minster",
+  "kind": "static-structure",
+  "title": "Hull Minster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hull_minster",
+        "output": "assets/places/gc/gcx/hull_minster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d535c591016dab7f103272e3274715929bfe0bc88d0ed5e38d041a8883aef186"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hull_minster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

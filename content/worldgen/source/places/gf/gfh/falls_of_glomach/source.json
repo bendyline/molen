@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.falls_of_glomach",
+  "kind": "static-structure",
+  "title": "Falls of Glomach",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.falls_of_glomach",
+        "output": "assets/places/gf/gfh/falls_of_glomach/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c4ea8921366a9668049623cee7e85c5c0eb8c59caa839758806727c1706d3f3d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "falls_of_glomach",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

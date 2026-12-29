@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sheikh_ahmad_e_jami_mausoleum",
+  "kind": "static-structure",
+  "title": "Sheikh Ahmad-e Jami Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sheikh_ahmad_e_jami_mausoleum",
+        "output": "assets/places/tq/tq7/sheikh_ahmad_e_jami_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1bc4a6273c590bbbcdd7860d467fbbfa81e42644b309479a40721ce543c5b6d9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sheikh_ahmad_e_jami_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

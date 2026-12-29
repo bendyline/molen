@@ -1,0 +1,169 @@
+{
+  "id": "vikos_gorge",
+  "title": "Vikos Gorge",
+  "assetId": "molen.worldgen.structure.vikos_gorge",
+  "quallaRank": 711,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.740833,
+    "latitude": 39.928889
+  },
+  "visualBrief": "A deeply incised section of Vikos Gorge with pale limestone walls and a narrow forested floor.",
+  "referencePages": [
+    "https://qualla.com/a/vikos-gorge-wp",
+    "https://www.openstreetmap.org/#map=15/39.928889/20.740833",
+    "https://qualla.com/vikos-gorge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4567/3103.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4568/3103.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9135/6206.png",
+    "https://commons.wikimedia.org/wiki/File:Vikos-gorge.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sr/srn/vikos_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel and local slopes estimated between elevation controls. The watercourse follows the sampled stream segments with extensions into the terrain edge. Channel width enlarged for distant tiers.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1335,
+      -211,
+      -1205
+    ],
+    "max": [
+      1335,
+      1044,
+      1205
+    ]
+  },
+  "size": [
+    2670,
+    1255,
+    2410
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:cc6d16716fe70e2e7e3d3f5762e7b465e0eb38b11e44bfc952f04e1a84413fb3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2159.419456654859,
+        2285.5,
+        2182.860018466697
+      ],
+      "lookAt": [
+        0,
+        416.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1072.8416584097301,
+        1084,
+        3132.156990953784
+      ],
+      "lookAt": [
+        0,
+        416.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        663.8066073287355,
+        4207.9,
+        398.62423166023643
+      ],
+      "lookAt": [
+        0,
+        416.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -211,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        416.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.33
+  }
+}

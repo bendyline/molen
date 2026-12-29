@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_machar_s_cathedral",
+  "kind": "static-structure",
+  "title": "St Machar's Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_machar_s_cathedral",
+        "output": "assets/places/gf/gfn/st_machar_s_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f992883d136df117509db37c9ba137447d52aebaec9195dc4a9d3d3fa22f006"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_machar_s_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

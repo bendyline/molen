@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_our_lady_of_the_omen",
+  "kind": "static-structure",
+  "title": "Cathedral of Our Lady of the Omen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_our_lady_of_the_omen",
+        "output": "assets/places/uc/uc1/cathedral_of_our_lady_of_the_omen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7afe347ba8d2228571358343377910be0c1ac438a685f731c90e86ee13fa3496"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_our_lady_of_the_omen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

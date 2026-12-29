@@ -186,22 +186,54 @@ function mix(a,b,t) {
 // The cap and skirt meet the same boundary vertices as the relief.
 function relief(out,d,base,ground,surface) {
   const n = [18,36,72,144][d];
+  // Interpolate coarse surface classes in local east/south metres.
+  // EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH
+  // (Contains modified Copernicus Sentinel data 2016), CC BY 4.0.
+  const coverMap='..s.gdg..dgddddddddgggdddd..d.............gsss.gdgdddgdgdggddddddd....sd............gg.ssdgdggggdgdggddgddd...d..s.............gg.ssdggggdgdggdggggddd..d.d...............d..ssdggdggddddd.dgddddddddd................gsss.dgdddgdg.d.dgggd.ddddd...d.............g.ss..ggddg.d..ggd...dgd.ddd.d.............ggg.s..dggddd..dgddddddgdd.d.dd..dd..........d...dgdggdddgddgddddgggddd.ddddd...........ds..dddddgdgggddddgggggddd.dddd...........gss..dddggddggggdgdgggggddddddd.............ss..ddggdddddddddgdddddgddddd............d.s...ddgdddddddddddggddd.sddd..............d...ddggggdddddddddgggd..ggd...............gss.ddddd..ddddd.ddddddgggd................ds..dddsssd.d..dd..d.ddggg.................ds.dddds.s...ss.sss..dggg...................s.dddss..ss.ssssss.gggg..................dss.ddd.ssssssssss.sdggg...................dss.dggdg..s.s.....dd.......................s.dggggg.ss.......dds....................ds....gg.dss.....g...g....................ds...s.ddds.ggggdg.........................ss...sdd.sg..............................dsss..ss....................................s.s.s.....................................d.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................', size=42;
+  const sampleTone=(x,z,tone)=>{
+    const u=clamp(.5+x/2516)*size-.5,v=clamp(.5+z/2516)*size-.5;
+    const i=Math.floor(u),j=Math.floor(v);
+    const at=(a,b)=>{
+      if(a<0||b<0||a>=size||b>=size)return tone;
+      const c=coverMap[b*size+a];
+      return c==='g'?rgb('375831'):c==='r'?rgb('ad5535'):c==='s'?rgb('c4a371'):c==='d'?rgb('595344'):tone;
+    };
+    return mix(mix(at(i,j),at(i+1,j),u-i),mix(at(i,j+1),at(i+1,j+1),u-i),v-j);
+  };
   const face = (a,b,c) => {
     const x=(a[0]+b[0]+c[0])/3, y=(a[1]+b[1]+c[1])/3+site.elevation, z=(a[2]+b[2]+c[2])/3;
+    // Triangle sizes vary at breaklines. Normalize by the projected area of this face.
     const dx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]);
     const dz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
-    const slope=Math.hypot(dx,dz)*n*n/(width*depth);
+    const slope=Math.hypot(dx,dz)/Math.abs((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]));
     const [slot,color]=surface(x,y,z,slope);
-    tri(out,slot,a,b,c,typeof color==='string'?rgb(color):color);
+    const baseColor=typeof color==='string'?rgb(color):color;
+    const tone=mix('716646','625447',clamp((slope-.18)*1.7));
+    const weight=/water|river|lake|foam|sea|surf|building|beacon/i.test(slot)?0:0.235*clamp((.84-Math.max(...baseColor))/.36);
+    tri(out,slot,a,b,c,mix(baseColor,mix(tone,sampleTone(x,z,tone),.66),weight*1.43));
   };
   const rows = Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>{
     const x=width*(i/n-.5), z=depth*(j/n-.5);
     return [x,ground(x,z,height(x,z))-site.elevation,z];
   }));
+  // Compare both possible diagonals with a fresh center sample of the source
+  // elevation field. Add a center vertex only where neither diagonal resolves the shape.
+  // Boundary samples are unchanged, so the terrain skirt shares all of its edge vertices.
+  const cells=[], limit=[68,488,2384,10400][d];
+  const tolerance=Math.max(.015,Math.min(width,depth)/n*.009);
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-    const a=rows[j][i], b=rows[j+1][i], c=rows[j+1][i+1], e=rows[j][i+1];
-    if(Math.abs(a[1]-c[1])<Math.abs(e[1]-b[1])){face(a,b,c);face(c,e,a);}
-    else {face(a,b,e);face(b,c,e);}
+    const a=rows[j][i],b=rows[j+1][i],c=rows[j+1][i+1],e=rows[j][i+1];
+    const x=(a[0]+c[0])*.5,z=(a[2]+c[2])*.5;
+    const y=ground(x,z,height(x,z))-site.elevation;
+    const ac=Math.abs(y-(a[1]+c[1])*.5), be=Math.abs(y-(b[1]+e[1])*.5);
+    cells.push({a,b,c,e,x,y,z,ac,be,error:Math.min(ac,be)});
+  }
+  cells.sort((a,b)=>b.error-a.error);
+  for(const [j,{a,b,c,e,x,y,z,ac,be,error}] of cells.entries()){
+    if(j<limit && error>tolerance){
+      const m=[x,y,z];face(a,b,m);face(b,c,m);face(c,e,m);face(e,a,m);
+    }else if(ac<be){face(a,b,c);face(c,e,a);}
+    else{face(a,b,e);face(b,c,e);}
   }
   const floor=base-site.elevation, center=[width*.0173,floor,depth*.0237], bed=Object.keys(surfaces)[0];
   const edge=(a,b)=>{

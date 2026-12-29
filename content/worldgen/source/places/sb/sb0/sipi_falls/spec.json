@@ -1,0 +1,199 @@
+{
+  "id": "sipi_falls",
+  "title": "Sipi Falls",
+  "assetId": "molen.worldgen.structure.sipi_falls",
+  "quallaRank": 1507,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 34.379444444444,
+    "latitude": 1.3377777777778
+  },
+  "visualBrief": "Sipi Falls. Successive plunge pools down the flank of Mount Elgon, with the main chute west of centre.",
+  "referencePages": [
+    "https://qualla.com/a/sipi-falls-wp",
+    "https://www.openstreetmap.org/#map=15/1.3377777777778/34.379444444444",
+    "https://qualla.com/sipi-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9756/8130.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9757/8130.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9756/8131.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9757/8131.png",
+    "https://commons.wikimedia.org/wiki/File:Sipi_Falls2.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sb/sb0/sipi_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -880,
+      -256,
+      -910
+    ],
+    "max": [
+      880,
+      180.39181518554688,
+      910
+    ]
+  },
+  "size": [
+    1760,
+    436.3918151855469,
+    1820
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:7ad6b5c43819d2ba468cc71eef1db3c190785ec61ddc94507f975da70cef3ba4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1865.297004608584,
+        835.7959075927735,
+        949.3766821437333
+      ],
+      "lookAt": [
+        0,
+        -37.80409240722656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2256.3119990225405,
+        417.19590759277344,
+        46.929767386018995
+      ],
+      "lookAt": [
+        0,
+        -37.80409240722656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -396.52579783304645,
+        2546.5959075927735,
+        348.3391043980935
+      ],
+      "lookAt": [
+        0,
+        -37.80409240722656,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -256,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -37.80409240722656,
+        0
+      ]
+    },
+    "cameraYaw": -1.55
+  }
+}

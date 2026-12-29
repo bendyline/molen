@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_inn_at_little_washington",
+  "kind": "static-structure",
+  "title": "The Inn at Little Washington",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_inn_at_little_washington",
+        "output": "assets/places/dq/dqb/the_inn_at_little_washington/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a721be4516279fcde9d1a21c04f04b475641c2d91318446fee8623baa5615bc7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_inn_at_little_washington",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

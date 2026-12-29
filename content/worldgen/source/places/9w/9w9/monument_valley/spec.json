@@ -21,7 +21,8 @@
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1591/3188.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1590/3189.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1591/3189.png",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3182/6378.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3182/6378.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-110.1135887,36.9605659,-110.0524113,37.0094341"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -125,7 +126,8 @@
   },
   "limitations": [
     "Anchor chosen between the three buttes. Top widths and axes fitted to high DEM cells near the published summits. Thumb outlines and stepped joints are interpreted.",
-    "Ground clipped locally to substitute profile geometry for the coarse DEM cliffs. Colour and stratal spacing are estimates."
+    "Ground clipped locally to substitute profile geometry for the coarse DEM cliffs. Colour and stratal spacing are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "importOptions": {
     "optimize": false
@@ -148,11 +150,11 @@
     2200
   ],
   "mesh": {
-    "triangles": 55680,
-    "vertices": 167040,
+    "triangles": 64000,
+    "vertices": 192000,
     "materials": 3,
-    "bytes": 6684004,
-    "sha256": "sha256:52390f1b1128cb5e7857461827f8a7bbc43f1a8720e4aa2af3cf504a09d3efea"
+    "bytes": 7682404,
+    "sha256": "sha256:e2e655be382e75607229cbf5861d70843ae77ed97730a40175e475d43dedb9d4"
   },
   "sharedSurfaces": [
     {

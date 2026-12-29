@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bellingrath_gardens_and_home",
+  "kind": "static-structure",
+  "title": "Bellingrath Gardens and Home",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bellingrath_gardens_and_home",
+        "output": "assets/places/dj/dj3/bellingrath_gardens_and_home/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a7f79d7b71a81bd4917e96ecb904f1e4b3a0b5d138bb36a772bf46302f11d314"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bellingrath_gardens_and_home",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

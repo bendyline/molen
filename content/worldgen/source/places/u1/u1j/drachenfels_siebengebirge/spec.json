@@ -1,0 +1,172 @@
+{
+  "id": "drachenfels_siebengebirge",
+  "title": "Drachenfels (Siebengebirge)",
+  "assetId": "molen.worldgen.structure.drachenfels_siebengebirge",
+  "quallaRank": 2605,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.2097222222222,
+    "latitude": 50.665277777778
+  },
+  "visualBrief": "Drachenfels. Fragments of the summit keep and rock terrace above the Rhine.",
+  "referencePages": [
+    "https://qualla.com/a/drachenfels-siebengebirge-wp",
+    "https://www.openstreetmap.org/#map=15/50.665277777778/7.2097222222222",
+    "https://qualla.com/drachenfels-siebengebirge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17039/11017.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17040/11017.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17039/11018.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17040/11018.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8520/5509.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=7.1978175,50.657732,7.221627,50.6728236"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1j/drachenfels_siebengebirge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A local triangular filter smooths the quantized elevation grid.",
+    "The broken profile of the ruined keep and the slope beneath it are estimates based on the surviving summit site.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -417.5,
+      -241,
+      -345
+    ],
+    "max": [
+      417.5,
+      52.41999816894531,
+      345
+    ]
+  },
+  "size": [
+    835,
+    293.4199981689453,
+    690
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:3327721085645624daa06879e12ceb77499993e5ee00d9f7e9c9c832de088481"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -746.1831455626326,
+        164.55999908447268,
+        604.3928985173924
+      ],
+      "lookAt": [
+        0,
+        -94.29000091552734,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1007.9458944713336,
+        114.45999908447266,
+        236.85065720487887
+      ],
+      "lookAt": [
+        0,
+        -94.29000091552734,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -144.61087612590325,
+        1091.4099990844727,
+        194.22748777168144
+      ],
+      "lookAt": [
+        0,
+        -94.29000091552734,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -241,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -94.29000091552734,
+        0
+      ]
+    },
+    "cameraYaw": -1.34
+  }
+}

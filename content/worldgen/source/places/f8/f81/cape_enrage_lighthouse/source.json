@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_enrage_lighthouse",
+  "kind": "static-structure",
+  "title": "Cape Enrage Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_enrage_lighthouse",
+        "output": "assets/places/f8/f81/cape_enrage_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e52d0129c0f1de09189e74fc0516f589af115976dc7aef1281654c662ee460e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_enrage_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

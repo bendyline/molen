@@ -1,0 +1,173 @@
+{
+  "id": "jetnamsklumpen",
+  "title": "Jetnamsklumpen",
+  "assetId": "molen.worldgen.structure.jetnamsklumpen",
+  "quallaRank": 1705,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.191388888889,
+    "latitude": 65.130833333333
+  },
+  "visualBrief": "Broad granite-gneiss dome of Jetnamsklumpen with patches of snow at high elevation.",
+  "referencePages": [
+    "https://qualla.com/a/jetnamsklumpen-wp",
+    "https://qualla.com/jetnamsklumpen/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2208/1061.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2209/1061.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2210/1061.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2208/1062.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2209/1062.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2210/1062.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8837/4249.png",
+    "https://commons.wikimedia.org/wiki/File:Jetnamsklumpen.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u7/u7d/jetnamsklumpen/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 1513 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2210,
+      -672,
+      -1915
+    ],
+    "max": [
+      2210,
+      10.999850273132324,
+      1915
+    ]
+  },
+  "size": [
+    4420,
+    682.9998502731323,
+    3830
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:331e52f4c88ec55331602a14ccbc7b843b4f787905db1b1d05ac262f40d48a31"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2525.641740659714,
+        1039.6999251365662,
+        4411.124890301494
+      ],
+      "lookAt": [
+        0,
+        -330.50007486343384,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        383.3427576875496,
+        774.4999251365662,
+        5467.377522188175
+      ],
+      "lookAt": [
+        0,
+        -330.50007486343384,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        892.3061488725458,
+        5945.899925136566,
+        920.2178963073072
+      ],
+      "lookAt": [
+        0,
+        -330.50007486343384,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -672,
+    "scale": 31,
+    "focus": {
+      "center": [
+        0,
+        -330.50007486343384,
+        0
+      ]
+    },
+    "cameraYaw": 0.07
+  }
+}

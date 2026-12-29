@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.drum_castle",
+  "kind": "static-structure",
+  "title": "Drum Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.drum_castle",
+        "output": "assets/places/gf/gfn/drum_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f65dd9762ac8f2f7e803b740946edbbd6d8e04768ad8e476888248cd0d2e028"
+      }
+    ],
+    "generators": [
+      {
+        "id": "drum_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

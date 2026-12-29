@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.windy_hill_open_space_preserve",
+  "kind": "static-structure",
+  "title": "Windy Hill Open Space Preserve",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.windy_hill_open_space_preserve",
+        "output": "assets/places/9q/9q9/windy_hill_open_space_preserve/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95ca9f469bacac18fd44e491c73b1ffe21c097ec12266dd8d3701e287c73bc6b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "windy_hill_open_space_preserve",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

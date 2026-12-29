@@ -88,6 +88,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -116,7 +122,7 @@ export function build(out,d){
     }
   }
 
-  const stone=rgb('ae9270'),frame=rgb('dcc8a3'),slate=rgb('434b57'),glass=rgb('394f57');
+  const stone=rgb('ac936d'),frame=rgb('cab996'),slate=rgb('434b57'),glass=rgb('394f57');
   function turret(x,z,r,h){
     const n=[8,10,14,18][d];
     cyl('wall',x,z,0,h,r,stone,n);
@@ -170,6 +176,17 @@ export function build(out,d){
       box('trim',x+s*.53,-2,.48,.71,y-.49,y-.16,frame);
     }
   }
+  function exteriorDetails(){
+  if(!room(24))return;
+ box('wall',5.61,7.2,1.91,1.85,0,16.33,stone);
+ box('trim',5.61,7.2,2.14,2.09,15.54,16.38,frame);
+ if(d)for(let [F] of walls(5.61,7.2,1.91,1.85))if(room(60)){
+   for(let j=-1;j<2;j++)band('wall',F,j*1.43,.37,16.31,17.34,stone,.22,-.47);
+   for(let y of [9.33,12.75])band('window',F,0,.21,y,y+1.67,glass,.11,-.16);
+ }
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,197 @@
+{
+  "id": "domfelsen",
+  "title": "Domfelsen",
+  "assetId": "molen.worldgen.structure.domfelsen",
+  "quallaRank": 1008,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.6367,
+    "latitude": 52.1227
+  },
+  "visualBrief": "A dry-season view of the Domfelsen sandstone ledge projecting east from the Magdeburg bank into the Elbe.",
+  "referencePages": [
+    "https://qualla.com/a/domfelsen-wp",
+    "https://www.openstreetmap.org/#map=15/52.1227/11.6367",
+    "https://qualla.com/domfelsen/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17443/10805.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8721/5402.png",
+    "https://commons.wikimedia.org/wiki/File:Domfelsen_Magdeburg.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.29,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u3/u32/domfelsen/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.29,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore exposure at an estimated dry-season water level of 41 m. Individual sandstone blocks and the lateral reach of the shelf are illustrative. The cathedral is outside the excerpt.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -102,
+      -8,
+      -111
+    ],
+    "max": [
+      102,
+      15.038661003112793,
+      111
+    ]
+  },
+  "size": [
+    204,
+    23.038661003112793,
+    222
+  ],
+  "mesh": {
+    "triangles": 56550,
+    "vertices": 169650,
+    "materials": 2,
+    "bytes": 6787940,
+    "sha256": "sha256:3420e4d9b6f4894fa13e3f86b0ff340aac3a06e1dcfd27deacbd2cded2abe567"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        248.62330016320323,
+        87.8793305015564,
+        -58.00469477514514
+      ],
+      "lookAt": [
+        0,
+        3.5193305015563965,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        268.59712594252267,
+        59.0193305015564,
+        60.288160822972465
+      ],
+      "lookAt": [
+        0,
+        3.5193305015563965,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        57.1283892926167,
+        318.7593305015564,
+        -29.683859870832762
+      ],
+      "lookAt": [
+        0,
+        3.5193305015563965,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -8,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        3.5193305015563965,
+        0
+      ]
+    },
+    "cameraYaw": 1.35
+  }
+}

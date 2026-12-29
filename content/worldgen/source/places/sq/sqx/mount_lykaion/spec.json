@@ -1,0 +1,171 @@
+{
+  "id": "mount_lykaion",
+  "title": "Mount Lykaion",
+  "assetId": "molen.worldgen.structure.mount_lykaion",
+  "quallaRank": 2639,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.975,
+    "latitude": 37.4569
+  },
+  "visualBrief": "Mount Lykaion. A low circular ash altar at the crest above eroded Arcadian ridges.",
+  "referencePages": [
+    "https://qualla.com/a/mount-lykaion-wp",
+    "https://www.openstreetmap.org/#map=15/37.4569/21.975",
+    "https://qualla.com/mount-lykaion/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9191/6350.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9192/6350.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9191/6351.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9192/6351.png",
+    "https://commons.wikimedia.org/wiki/File:Lykaion_looking_East.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sq/sqx/mount_lykaion/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A local triangular filter smooths the quantized elevation grid.",
+    "Ash mound diameter and height from the story, with approximately graded hilltop and estimated ash texture.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1005,
+      -558,
+      -1010
+    ],
+    "max": [
+      1005,
+      27,
+      1010
+    ]
+  },
+  "size": [
+    2010,
+    585,
+    2020
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:44e0089d95df45ac35f9a1eb9bd353a2e99d783275a49740cfa769a25724547a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1942.088348289009,
+        360.70000000000005,
+        1274.6065461310277
+      ],
+      "lookAt": [
+        0,
+        -265.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1287.8078318927178,
+        239.5,
+        2148.388705080107
+      ],
+      "lookAt": [
+        0,
+        -265.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        554.0402668775399,
+        2602.8999999999996,
+        190.2656634242351
+      ],
+      "lookAt": [
+        0,
+        -265.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -558,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        -265.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.54
+  }
+}

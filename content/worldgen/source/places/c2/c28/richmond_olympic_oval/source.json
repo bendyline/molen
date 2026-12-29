@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.richmond_olympic_oval",
+  "kind": "static-structure",
+  "title": "Richmond Olympic Oval",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.richmond_olympic_oval",
+        "output": "assets/places/c2/c28/richmond_olympic_oval/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52fa7ad0e7a91666f6aa76484fbaf4232e2d15da62440a81a0d023570afad4ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "richmond_olympic_oval",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

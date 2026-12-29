@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.twr_mawr_lighthouse",
+  "kind": "static-structure",
+  "title": "Tŵr Mawr Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.twr_mawr_lighthouse",
+        "output": "assets/places/gc/gck/twr_mawr_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95631e4c8ce6c01d8ca2bc547b1cc264bc0ba6c62712c83435f7eec408435ed2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "twr_mawr_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

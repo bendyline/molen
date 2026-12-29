@@ -72,12 +72,27 @@ export const site={
 };
 const form={};
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('b47b5f'),Q=C('9a624b');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 b(0,-.91,0,44,1.24,44,P);for(let s of sides){b(s*19,0,0,4.6,5.48,40,Q);b(0,0,s*19,40,5.28,4.6,Q);for(let u of sides){l(20*s,20*u,[[-.47,11.49],[5.59,9.47]],Q,'stone',5,Math.atan2(u,s));l(20*s,20*u,[[5.53,9.57],[6.08,9.54]],P,'stone',5,Math.atan2(u,s));if(d)for(let j=0;j<5;j++)b(20*s+7.85*cos(j*tau/5),6.05,20*u+7.85*sin(j*tau/5),1.85,.76,1.63,A)}}b(0,0,21.27,4,4.53,.56,I);b(0,.14,-12,26,4.21,8,Q);roof(out,0,4.33,-12,26,8,2.01,B,3);if(d)for(let j=-4;j<=4;j++)b(j*2.73,0,-7.99,1.47,3.4,.41,K);if(d>1)for(let s of sides)for(let j=0;j<18;j++)b(j*1.63-14,5.26,s*20,1.32,.62,1.26,P)
+  function exteriorDetails(){
+    if(room(24)){
+ b(-17.73,4.62,-18.1,3.1,5.89,3.19,Q,'stone');
+ b(-17.73,10.25,-18.1,3.44,.41,3.54,P,'stone');
+ if(d)for(let s of sides)for(let v of sides)b(-17.73+s*1.27,10.64,-18.1+v*1.32,.64,.92,.61,P,'stone');
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

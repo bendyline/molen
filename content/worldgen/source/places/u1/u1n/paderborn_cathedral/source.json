@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paderborn_cathedral",
+  "kind": "static-structure",
+  "title": "Paderborn Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paderborn_cathedral",
+        "output": "assets/places/u1/u1n/paderborn_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3cfb89159732d0e5dc5fdc6d34a351d5de6e71c168feac65ff3686387a725668"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paderborn_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

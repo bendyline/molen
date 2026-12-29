@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.longwangtang_reservoir",
+  "kind": "static-structure",
+  "title": "Longwangtang Reservoir",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.longwangtang_reservoir",
+        "output": "assets/places/ww/wwy/longwangtang_reservoir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b2bef8ee949e191e677961b3560e23d6077d545d02185db5431c7df37be6dd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "longwangtang_reservoir",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rowallan_castle",
+  "kind": "static-structure",
+  "title": "Rowallan Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rowallan_castle",
+        "output": "assets/places/gc/gcu/rowallan_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:128ca96ebd108f46127f4563d49e33202fe12908c96addffd459812685839744"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rowallan_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

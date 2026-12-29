@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heraion_of_argos",
+  "kind": "static-structure",
+  "title": "Heraion of Argos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heraion_of_argos",
+        "output": "assets/places/sw/sw8/heraion_of_argos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d379bf7b814cc5e1686143361ced7aa24dd2a63e1e11a8119d36732e9b8f1fb5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heraion_of_argos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

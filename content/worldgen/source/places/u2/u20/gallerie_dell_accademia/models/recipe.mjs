@@ -2,8 +2,13 @@
 import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 const site = { "id": "gallerie_dell_accademia", "title": "Gallerie dell'Accademia", "anchor": [12.32812413, 45.43102493], "heading": -60.255, "description": "Gallerie dell'Accademia — 3-level study with ridge, portico.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 12 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/gallerie-dell-accademia-wp", "license": "Qualla story overlay, textual facts", "facts": "Venice's supreme art museum occupies a medieval charity house, a Palladian convent, and a Gothic church, holding Venetian masterpieces from Bellini to Titian -- and Leonardo's Vitruvian Man, which almost no one is allowed to see." }, { "url": "https://www.openstreetmap.org/relation/2080489", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 81 × 65 metres." }], "footprint": [80.623, 64.87] };
 const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = { "rank": 217, "rings": [[[-39.815, -23.132], [-25.055, -23.505], [-25.799, -28.838], [-6.078, -28.59], [-6.202, -30.823], [39.443, -31.567], [38.947, -32.435], [40.311, -32.063], [40.187, -26.233], [38.823, -26.605], [38.575, -23.008], [39.939, -22.636], [37.583, -16.683], [36.962, -11.721], [33.861, -11.101], [32.249, 32.435], [-40.311, 32.435]], [[-25.303, -11.845], [-25.179, 22.636], [-19.349, 22.76], [-19.846, 21.892], [-14.884, 22.512], [-15.38, 21.644], [-1.488, 21.768], [-0.992, 22.636], [6.574, 21.768], [7.07, 22.636], [11.039, 21.52], [11.535, 22.388], [12.403, 21.892], [12.652, 2.171], [-3.473, 2.171], [-3.349, -3.659], [-2.481, -4.155], [-5.706, -5.768], [-6.45, -11.101]], [[7.07, -17.675], [6.822, -6.016], [28.776, -5.892], [28.528, -18.419]], [[21.334, 5.271], [20.714, 18.295], [28.776, 18.295], [28.528, 5.768]]], "faces": [29, 41, 42, 40, 41, 29, 40, 29, 30, 30, 31, 32, 30, 32, 33, 30, 33, 34, 17, 16, 0, 17, 0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 5, 7, 8, 5, 8, 9, 10, 11, 12, 12, 13, 14, 16, 17, 18, 16, 18, 19, 19, 20, 21, 21, 22, 23, 21, 23, 24, 24, 25, 26, 26, 27, 28, 28, 29, 42, 43, 40, 30, 43, 30, 34, 35, 17, 1, 35, 1, 3, 3, 5, 9, 3, 9, 10, 3, 10, 12, 15, 16, 19, 15, 19, 21, 15, 21, 24, 15, 24, 26, 15, 26, 28, 15, 28, 42, 15, 42, 43, 43, 34, 35, 43, 35, 37, 43, 37, 38, 36, 37, 35, 36, 35, 3, 14, 15, 43, 14, 43, 38, 14, 38, 39, 39, 36, 3, 39, 3, 12, 39, 12, 14], "w": 80.623, "d": 64.87, "h": 12, "floors": 3, "pitch": 0, "bays": 3.56, "features": ["ridge", "portico"], "palette": ["e5c3a2", "a7563c", "946949", "344953", "ebdfca"] };
+const layout = {"rank":217,"rings":[[[-39.815,-23.132],[-25.055,-23.505],[-25.799,-28.838],[-6.078,-28.59],[-6.202,-30.823],[39.443,-31.567],[38.947,-32.435],[40.311,-32.063],[40.187,-26.233],[38.823,-26.605],[38.575,-23.008],[39.939,-22.636],[37.583,-16.683],[36.962,-11.721],[33.861,-11.101],[32.249,32.435],[-40.311,32.435]],[[-25.303,-11.845],[-25.179,22.636],[-19.349,22.76],[-19.846,21.892],[-14.884,22.512],[-15.38,21.644],[-1.488,21.768],[-0.992,22.636],[6.574,21.768],[7.07,22.636],[11.039,21.52],[11.535,22.388],[12.403,21.892],[12.652,2.171],[-3.473,2.171],[-3.349,-3.659],[-2.481,-4.155],[-5.706,-5.768],[-6.45,-11.101]],[[7.07,-17.675],[6.822,-6.016],[28.776,-5.892],[28.528,-18.419]],[[21.334,5.271],[20.714,18.295],[28.776,18.295],[28.528,5.768]]],"faces":[29,41,42,40,41,29,40,29,30,30,31,32,30,32,33,30,33,34,17,16,0,17,0,1,1,2,3,3,4,5,5,6,7,5,7,8,5,8,9,10,11,12,12,13,14,16,17,18,16,18,19,19,20,21,21,22,23,21,23,24,24,25,26,26,27,28,28,29,42,43,40,30,43,30,34,35,17,1,35,1,3,3,5,9,3,9,10,3,10,12,15,16,19,15,19,21,15,21,24,15,24,26,15,26,28,15,28,42,15,42,43,43,34,35,43,35,37,43,37,38,36,37,35,36,35,3,14,15,43,14,43,38,14,38,39,39,36,3,39,3,12,39,12,14],"w":80.623,"d":64.87,"h":12,"floors":2,"pitch":0,"bays":4.6,"features":["portico"],"palette":["c79278","786258","946949","344953","d3c2a7"]};
 function build(out, level) {
+  const sink=out;let made=0;
+  function room(n=12){return made+n<=[998,3994,15994,63994][level]}
+  const counted=k=>(s,m,a,...rest)=>{made+=a.length-2;sink[k](s,m,a,...rest)};
+  out={addTriangle:counted('addTriangle'),addQuad:counted('addQuad'),addConvexPolygon:counted('addConvexPolygon')};
+
   const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
   const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
   function box(x, y, z, w2, h2, d2, c, slot = "stone") {
@@ -85,7 +90,7 @@ function build(out, level) {
     mass(h, h + eave, roof, "roof");
   }
   if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const links = [];
+  const panes=[], links=[];
   for (const ring of rings) for (let i = 0; i < ring.length; i++) {
     const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
     if (length < 1.4) continue;
@@ -126,7 +131,7 @@ function build(out, level) {
           panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
           panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
         }
-        budget -= price;
+        panes.push({side,center,y,width,ph}); budget -= price;
       }
     }
   }
@@ -164,6 +169,99 @@ function build(out, level) {
       box(j * w * 0.153, h + 0.26, d * 0.368, w * 0.048, pitch * 0.43, 0.08, glass);
     }
   }
+  {
+  // The visible facade follows the original exterior wall. All offsets are local metres.
+  const tagged=k=>["arch","pier"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
+  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
+  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
+  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
+  const gable=(u,y,b,r,D,C)=>{
+    const n=S(4,8,18,32);
+    if(room(12*n+48)){
+      for(let i=0;i<n;i++){
+        const q=(i+.5)/n;
+        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
+      }
+      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
+      slab(u,y-.172,b+.27,.191,D+.157,trim)
+    }
+  };
+  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
+    if(!room(N*16))return
+    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
+    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
+  };
+  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
+
+
+
+  if(L>0){
+    for(const side of links){
+      if(!room(48))break
+      line(side,h-.235,.149,.234,trim)
+      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
+        for(let i=1;i<floors&&room(36);i++){
+          const y=unit*i;
+          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
+          if(tagged("balcony")){
+            line(side,y+.743,.085,.824,trim)
+            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
+          }
+        }
+      }
+      if(tagged('cornice')){
+        line(side,h-.48,.12,.35,trim)
+        line(side,h-.724,.082,.219,body)
+      }
+      if(tagged('pier')){
+        const n=Math.max(2,Math.round(side.length/bays));
+        for(let k=0;k<=n&&room(36);k++){
+          const u=.36+(side.length-.72)*k/n
+          panel(side,u,.182,.41,h-.581,.346,-.089,body)
+          if(L>1){
+            panel(side,u,.16,.584,.476,.482,-.052,trim)
+            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
+          }
+        }
+      }
+    }
+  }
+  if(L>1){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(60))break
+      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
+      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
+      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
+    }
+  }
+  if(L===3){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(192))break
+      if(tagged('arch')){
+        const ry=Math.min(B*.46,H*.34)
+        for(let i=0;i<9;i++){
+          const t=Math.PI*(i+.5)/9
+          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
+        }
+      }else if(tagged('artdeco')){
+        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
+      }else if(tagged('sash')||tagged('ribbon')){
+        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
+        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
+      }
+      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
+    }
+    if(tagged('boards')||tagged('slats'))for(const side of links){
+      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
+    }
+    if(tagged('cornice'))for(const side of links){
+      const n=Math.floor(side.length/.438)
+      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
+    }
+  }
+
+  }
+
 }
 export {
   build,

@@ -1,0 +1,201 @@
+{
+  "id": "yellala_falls",
+  "title": "Yellala Falls",
+  "assetId": "molen.worldgen.structure.yellala_falls",
+  "quallaRank": 1349,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.544083333333,
+    "latitude": -5.7256527777778
+  },
+  "visualBrief": "Yellala. Lower Congo gorge and broad broken water of the rapids above Matadi.",
+  "referencePages": [
+    "https://qualla.com/a/yellala-falls-wp",
+    "https://www.openstreetmap.org/#map=15/-5.7256527777778/13.544083333333",
+    "https://qualla.com/yellala-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8807/8452.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8808/8452.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8807/8453.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8808/8453.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=13.5278146,-5.7418403,13.5603521,-5.7094652"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kq/kqc/yellala_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    [
+      "High-flow rapids on a broad watercourse. Negative terrain artifacts suppressed near the banks. Channel width, shoals and water are estimates."
+    ],
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1325,
+      -31,
+      -1165
+    ],
+    "max": [
+      1325,
+      436.0574035644531,
+      1165
+    ]
+  },
+  "size": [
+    2650,
+    467.0574035644531,
+    2330
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:56553e0f6555d24e1f7dfa2126a1a3845aa8892a77fbf6c602da029f79b5ef44"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3043.569163765589,
+        1474.5287017822266,
+        154.73524283508254
+      ],
+      "lookAt": [
+        0,
+        202.52870178222656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2882.480857046604,
+        865.0287017822266,
+        1577.688216587763
+      ],
+      "lookAt": [
+        0,
+        202.52870178222656,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        753.3025073376128,
+        3965.5287017822266,
+        -152.07755402710026
+      ],
+      "lookAt": [
+        0,
+        202.52870178222656,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -31,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        202.52870178222656,
+        0
+      ]
+    },
+    "cameraYaw": 1.07
+  }
+}

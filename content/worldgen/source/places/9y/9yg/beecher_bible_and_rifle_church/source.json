@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beecher_bible_and_rifle_church",
+  "kind": "static-structure",
+  "title": "Beecher Bible and Rifle Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beecher_bible_and_rifle_church",
+        "output": "assets/places/9y/9yg/beecher_bible_and_rifle_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:772ee78739099c37f294691e86f60d9cb42fb18b9178d72f41569e32d383b042"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beecher_bible_and_rifle_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

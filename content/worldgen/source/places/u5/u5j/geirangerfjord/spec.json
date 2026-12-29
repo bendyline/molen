@@ -19,7 +19,8 @@
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2129/1139.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1140.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2129/1140.png",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8514/4559.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8514/4559.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=7.0432814,62.0801768,7.1451186,62.1278232"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -123,7 +124,8 @@
   },
   "limitations": [
     "The model covers the waterfall reach of the 15 km fjord. It is centred slightly north of the broad story marker at the bend defined by the DEM.",
-    "The Seven Sisters cluster is placed near the published waterfall position. Individual tracks, widths, plunge offsets and the opposing cascade are schematic and follow the measured wall. Waterfalls are static."
+    "The Seven Sisters cluster is placed near the published waterfall position. Individual tracks, widths, plunge offsets and the opposing cascade are schematic and follow the measured wall. Waterfalls are static.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "importOptions": {
     "optimize": false
@@ -146,11 +148,11 @@
     3200
   ],
   "mesh": {
-    "triangles": 45808,
-    "vertices": 137424,
+    "triangles": 64000,
+    "vertices": 192000,
     "materials": 3,
-    "bytes": 5499344,
-    "sha256": "sha256:d4a2595f049f01a54e817f6af406760f9cd297f69db4550c04c5bc2889c13128"
+    "bytes": 7682384,
+    "sha256": "sha256:4d756bc360beb2f865a354942a22e02d3d25f8c2e98c18d5cab449a1c139e87f"
   },
   "sharedSurfaces": [
     {

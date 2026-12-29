@@ -1,0 +1,203 @@
+{
+  "id": "cap_de_la_nau",
+  "title": "Cap de la Nau",
+  "assetId": "molen.worldgen.structure.cap_de_la_nau",
+  "quallaRank": 1260,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.2301113352,
+    "latitude": 38.733059625
+  },
+  "visualBrief": "Cap de la Nau. Octagonal light rising over the limestone headland at the Valencian coast.",
+  "referencePages": [
+    "https://qualla.com/a/cap-de-la-nau-wp",
+    "https://www.openstreetmap.org/#map=15/38.733059625/0.2301113352",
+    "https://qualla.com/cap-de-la-nau/",
+    "https://es.wikipedia.org/wiki/Faro_del_Cabo_de_la_Nao",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8201/6276.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8202/6276.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8201/6277.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8202/6277.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=0.2158594,38.7219421,0.2443633,38.7441771"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sn/snb/cap_de_la_nau/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Anchor corrected from inland settlement to lighthouse coordinates. Adjacent house, cliff breaks and base height interpreted from the light’s focal height.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -910,
+      -7,
+      -770
+    ],
+    "max": [
+      910,
+      166.4034423828125,
+      770
+    ]
+  },
+  "size": [
+    1820,
+    173.4034423828125,
+    1540
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:3aac4a776e7d483348b2d655e6a34234e8adb18c89ffa46de36182514ae946c0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1690.219104147904,
+        662.1017211914062,
+        1234.4263363900886
+      ],
+      "lookAt": [
+        0,
+        79.70172119140625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1062.1085044246693,
+        534.7017211914062,
+        1991.2487953113223
+      ],
+      "lookAt": [
+        0,
+        79.70172119140625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        489.9931409141101,
+        2664.1017211914063,
+        196.1620805791093
+      ],
+      "lookAt": [
+        0,
+        79.70172119140625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        79.70172119140625,
+        0
+      ]
+    },
+    "cameraYaw": 0.48999999999999994
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

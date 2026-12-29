@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.creevykeel_court_tomb",
+  "kind": "static-structure",
+  "title": "Creevykeel Court Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.creevykeel_court_tomb",
+        "output": "assets/places/gc/gcd/creevykeel_court_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91dd95984817c78af19f099e0fd8dcf981193a5da2268e5c59eaccf831ff0a48"
+      }
+    ],
+    "generators": [
+      {
+        "id": "creevykeel_court_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "mount_oeta",
+  "title": "Mount Oeta",
+  "assetId": "molen.worldgen.structure.mount_oeta",
+  "quallaRank": 2500,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 22.283333333333,
+    "latitude": 38.816666666667
+  },
+  "visualBrief": "Mount Oeta high country in central Greece, its forest broken by cliffs and upper meadows.",
+  "referencePages": [
+    "https://qualla.com/a/mount-oeta-wp",
+    "https://qualla.com/mount-oeta/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1150/783.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1151/783.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1150/784.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1151/784.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9206/6272.png",
+    "https://commons.wikimedia.org/wiki/File:Plateau_of_mount_Oeta.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sq/sqz/mount_oeta/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2152 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6350,
+      -1745,
+      -5230
+    ],
+    "max": [
+      6350,
+      382.9998779296875,
+      5230
+    ]
+  },
+  "size": [
+    12700,
+    2127.9998779296875,
+    10460
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:19ab62adb403469c7be0438ff420a046cdd4ada39787f52dd1b807eb4f678290"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -8604.459189746845,
+        3890.9999389648438,
+        11801.241758898977
+      ],
+      "lookAt": [
+        0,
+        -681.0000610351562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -13889.071542824153,
+        2493.9999389648438,
+        7422.479079008057
+      ],
+      "lookAt": [
+        0,
+        -681.0000610351562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1366.100088848015,
+        17352.999938964844,
+        3420.2718528282867
+      ],
+      "lookAt": [
+        0,
+        -681.0000610351562,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1745,
+    "scale": 88,
+    "focus": {
+      "center": [
+        0,
+        -681.0000610351562,
+        0
+      ]
+    },
+    "cameraYaw": -1.08
+  }
+}

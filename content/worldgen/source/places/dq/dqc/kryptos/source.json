@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kryptos",
+  "kind": "static-structure",
+  "title": "Kryptos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kryptos",
+        "output": "assets/places/dq/dqc/kryptos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ccfa69fcfe080a23d997e692501cfe23ebd748c3cd07a4ef06976896301ea95a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kryptos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

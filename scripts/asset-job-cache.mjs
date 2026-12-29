@@ -18,13 +18,22 @@ const read = readFileSync,
   realpath = realpathSync.native;
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 const derivedSidecar = (path) => /(?:^|\/)assets\/.*\/asset\.json$/.test(path);
-const metadataBytes = async (root, paths) =>
-  Promise.all(
-    paths.map(async (path) => ({
-      path,
-      bytes: (await readFile(join(root, path))).toString('base64'),
-    })),
-  );
+// One LOD job can produce tens of thousands of files. Bound both raw metadata reads
+// and output hashing (also used without a file cache), preserving deterministic order.
+async function mapFiles(paths, readOne) {
+  const results = [];
+  const batchSize = 64;
+  for (let i = 0; i < paths.length; i += batchSize) {
+    results.push(...(await Promise.all(paths.slice(i, i + batchSize).map(readOne))));
+  }
+  return results;
+}
+
+const metadataBytes = (root, paths) =>
+  mapFiles(paths, async (path) => ({
+    path,
+    bytes: (await readFile(join(root, path))).toString('base64'),
+  }));
 
 const realRoots = new Map();
 function realRoot(root) {
@@ -224,7 +233,7 @@ export async function createJobCache(
           format: FORMAT,
           key: identity(job),
           dependencies,
-          outputs: await Promise.all(outputs.map((path) => outputInfo(root, path, fileCache))),
+          outputs: await mapFiles(outputs, (path) => outputInfo(root, path, fileCache)),
           replay: await metadataBytes(root, metadata),
           productPaths: [],
         });
@@ -289,7 +298,7 @@ export async function createJobCache(
           format: FORMAT,
           key: identity(job),
           dependencies: inputs,
-          outputs: await Promise.all(outputs.map((path) => outputInfo(root, path, fileCache))),
+          outputs: await mapFiles(outputs, (path) => outputInfo(root, path, fileCache)),
           replay: await metadataBytes(root, [...writes].filter(derivedSidecar)),
           productPaths: [...writes].filter(
             (path) => !outputs.includes(path) && !derivedSidecar(path),

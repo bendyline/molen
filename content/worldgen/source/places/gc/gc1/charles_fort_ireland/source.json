@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charles_fort_ireland",
+  "kind": "static-structure",
+  "title": "Charles Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charles_fort_ireland",
+        "output": "assets/places/gc/gc1/charles_fort_ireland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47704de9e47a7b209e5eadada7d78495f335d8204823488c45b7c6ad42f6fad4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charles_fort_ireland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

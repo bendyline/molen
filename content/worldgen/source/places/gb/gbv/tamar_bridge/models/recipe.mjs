@@ -103,8 +103,12 @@ export const site={
   ],
   "elevation": 36
 };
-const form={"style":"suspension","span":335,"tower":31,"pierCount":2,"shade":"8f9998","h":36,"fork":0,"girder":1.49};
+const form={"style":"suspension","span":335,"tower":31,"pierCount":2,"shade":"8d8882","h":36,"fork":0,"girder":1.49};
 export function build(out,d){
+ const target=out,budget=[995,3980,15970,63950][d];let triangles=0;
+ const wrap=name=>(slot,material,pts,...args)=>{triangles+=pts.length-2;target[name](slot,material,pts,...args)};
+ out={addTriangle:wrap('addTriangle'),addQuad:wrap('addQuad'),addConvexPolygon:wrap('addConvexPolygon')};
+ 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -170,6 +174,37 @@ export function build(out,d){
  }
  }
 for(let s of sides){line(p,2.1,s*v,-2.15,2.19,P);if(d)for(let x=-half;x<half-14;x+=14)bar(at(x,-3.6,s*(v-4)),at(x+6,-1,s*v),.43,I)}
+ // Photo-referenced detailing relative to the mapped deck alignment.
+ {
+ const flange=C('545654'),primary=C0,depth0=girder;
+ const submit=(min,units,put)=>{if(d>=min) {if(triangles+units*12<=budget)put()}};
+ const beamAt=(a,c,width,color=primary,height=width,slot='steel')=>bar(at(...a),at(...c),width,color,slot,height);
+ const block=(x,y,z,dx,dy,dz,color=primary,slot='steel')=>b(...at(x,y,z),dx,dy,dz,color,slot);
+ const edgeStrip=(stage,offset,y,width,height,color,slot='steel')=>{
+   submit(stage,Math.ceil((p.length*8-4)*2/12),()=>{for(const s of sides)ribbon(out,p,slot,width,s*offset,y,y+height,color)})
+ };
+ 
+   edgeStrip(1,v,.854,.252,.124,flange)
+   for(const s of sides){
+    const x=span*.5*s
+    submit(1,3,()=>{
+      block(x,-girder-1.21,0,4.46,1.35,w*1.094,primary,'base')
+      block(x,-girder-1.66,0,4.74,.457,w*1.127,flange,'base')
+      block(x,tower-.54,0,w*.211,.858,w*1.062,primary,'base')
+    })
+    const n=d===2?38:72
+    for(let j=0;j<n;j++){
+     const a=span*(j/n-.5),b=a+span/n
+     submit(2,3,()=>{
+       beamAt([a,-5.21,s*(v-1.59)],[b,-5.21,s*(v-1.59)],.44,flange)
+       beamAt([a,-5.21,s*(v-1.59)],[b,-1.86,s*(v-1.59)],.396,flange)
+       beamAt([b,-5.21,s*(v-1.59)],[a,-1.86,s*(v-1.59)],.396,flange)
+     })
+    }
+   }
+  
+ }
+ 
 }
 
 export const skyline = (out)=>build(out,0);

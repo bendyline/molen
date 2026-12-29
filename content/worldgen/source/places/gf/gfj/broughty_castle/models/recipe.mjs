@@ -77,7 +77,13 @@ export const surfaces = {
 
 
 export function build(out,d) {
-  const wall=rgb('a99177'), stone=rgb('897a66'), buff=rgb('c7ad8b'), glass=rgb('344249'), lead=rgb('485361');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+  const wall=rgb('c28e60'), stone=rgb('897a66'), buff=rgb('e1bc84'), glass=rgb('344249'), lead=rgb('485361');
   const keep=facade([-16,-8],[.956,-.294]);
   const block=(slot,F,a,b,u,v,y,h,c)=>fbox(out,slot,F,a,b,y,h,u,v,c,{bottom:true});
   block('foundation',keep,-9.65,9.65,-8.08,8.08,0,2.21,stone);
@@ -144,6 +150,17 @@ export function build(out,d) {
     const F=wallFace(corners[i],corners[(i+1)%4]);
     block('trim',F,.09,.88,-.08,.17,2.26+j*1.1,2.97+j*1.1,buff);
   }
+  function exteriorDetails(){
+  if(!d)return;
+ const [x,,z]=keep.P(-8.75,0,7.18);
+ if(room(32))lathe(out,'trim',[x,z],[[27.37,.083,.083],[31.32,.061,.061]],7,lead,{capBottom:true});
+ for(let i=-7;i<=7&&room(24);i++){
+   block('trim',keep,i*1.1-.22,i*1.1+.22,7.61,7.93,15.53,16.87,buff);
+   block('trim',keep,i*1.1-.29,i*1.1+.29,7.57,8.08,16.23,16.77,buff);
+ }
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = outward((out)=>build(out,0),{maxTriangles:1000});

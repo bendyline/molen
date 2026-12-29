@@ -1,0 +1,201 @@
+{
+  "id": "wasson_bluff",
+  "title": "Wasson Bluff",
+  "assetId": "molen.worldgen.structure.wasson_bluff",
+  "quallaRank": 1841,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.2422,
+    "latitude": 45.3917
+  },
+  "visualBrief": "Wasson Bluff. Reddish faulted sediment and dark volcanic strata exposed by the tides of the Minas Basin.",
+  "referencePages": [
+    "https://qualla.com/a/wasson-bluff-wp",
+    "https://www.openstreetmap.org/#map=15/45.3917/-64.2422",
+    "https://qualla.com/wasson-bluff/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10536/11736.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10536/11737.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5268/5868.png",
+    "https://commons.wikimedia.org/wiki/File:Wasson_Bluff,_Nova_Scotia.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f8/f84/wasson_bluff/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -258,
+      -3,
+      -260
+    ],
+    "max": [
+      258,
+      63.0656623840332,
+      260
+    ]
+  },
+  "size": [
+    516,
+    66.0656623840332,
+    520
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:f9ae2c509fcc070ea442f3b9678b0ce0da145fd72a96267f0a931d55d6a51cee"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        281.43428112635246,
+        180.83283119201658,
+        527.6350494488526
+      ],
+      "lookAt": [
+        0,
+        30.0328311920166,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        25.785122683541694,
+        160.0328311920166,
+        644.2842287749986
+      ],
+      "lookAt": [
+        0,
+        30.0328311920166,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        101.68261707352427,
+        768.4328311920166,
+        111.36105865642185
+      ],
+      "lookAt": [
+        0,
+        30.0328311920166,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        30.0328311920166,
+        0
+      ]
+    },
+    "cameraYaw": 0.03999999999999998
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -259,6 +259,30 @@ test('a file edited during hashing is checked again on the next read', async () 
   assert.equal(forced.stats.hashed, 1);
 });
 
+test('recording more than 8192 LOD sidecars preserves replay order on Windows', async () => {
+  const root = await fixture();
+  const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
+  const job = plan.generators[0];
+  const cache = await createJobCache(root, plan);
+  await mkdir(join(root, '.artifacts/asset-build/jobs'), { recursive: true });
+  // Reuse two files to exercise the full read count without creating a large fixture.
+  await put(root, 'assets/a/asset.json', 'a');
+  await put(root, 'assets/b/asset.json', 'b');
+  await put(root, 'assets/a/model.glb', 'mesh');
+  const paths = Array.from({ length: 9321 }, (_, i) =>
+    i % 2 ? 'assets/b/asset.json' : 'assets/a/asset.json',
+  );
+  await cache.record(job, [], ['assets/a/model.glb'], paths)();
+  await cache.save();
+  const file = join(root, '.artifacts/asset-build/jobs', `${job.id}.json`);
+  const record = JSON.parse(await readFile(file, 'utf8'));
+  assert.deepEqual(
+    record.replay.map(({ path }) => path),
+    paths,
+  );
+  assert.equal(Buffer.from(record.replay.at(-1).bytes, 'base64').toString(), 'a');
+});
+
 test('hashing thousands of outputs at once keeps only a few files open', async () => {
   const root = await fixture();
   const paths = [];

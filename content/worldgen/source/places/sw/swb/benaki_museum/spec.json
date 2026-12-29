@@ -1,0 +1,224 @@
+{
+  "id": "benaki_museum",
+  "title": "Benaki Museum",
+  "assetId": "molen.worldgen.structure.benaki_museum",
+  "quallaRank": 2487,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.74034057,
+    "latitude": 37.97601816
+  },
+  "visualBrief": "Benaki Museum — Warm stone townhouse with grouped tall pale-framed sash windows, projecting cornices, light parapet and a deep central canopy on posts.",
+  "referencePages": [
+    "https://qualla.com/a/benaki-museum-wp",
+    "https://www.openstreetmap.org/way/23183030",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9272/6321.png",
+    "https://commons.wikimedia.org/wiki/File:Benaki_Museum_on_August_3,_2020.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sw/swb/benaki_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 12 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/23183030 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.838329315185547,
+      -0.7440000176429749,
+      -14.825511932373047
+    ],
+    "max": [
+      19.84000015258789,
+      12.399999618530273,
+      14.82800006866455
+    ]
+  },
+  "size": [
+    39.67832946777344,
+    13.143999636173248,
+    29.653512001037598
+  ],
+  "mesh": {
+    "triangles": 20276,
+    "vertices": 40576,
+    "materials": 3,
+    "bytes": 1706492,
+    "sha256": "sha256:2b75ec28011afe51d1342f301cfd565044b23b7027e390dcf4f86a20d2742767"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        23.85109490852562,
+        28.047864302396775,
+        38.90100533610312
+      ],
+      "lookAt": [
+        0.000835418701171875,
+        5.827999800443649,
+        0.000244140625
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4.912752183733041,
+        15.747582167387009,
+        48.955571974343414
+      ],
+      "lookAt": [
+        0.000835418701171875,
+        5.827999800443649,
+        0.000244140625
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        8.255247901624507,
+        62.17122764468193,
+        8.017050063831677
+      ],
+      "lookAt": [
+        0.000835418701171875,
+        5.827999800443649,
+        0.000244140625
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.7440000176429749,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.000835418701171875,
+        5.827999800443649,
+        0.000244140625
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

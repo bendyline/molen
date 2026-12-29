@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.samye",
+  "kind": "static-structure",
+  "title": "Samye Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.samye",
+        "output": "assets/places/wj/wj1/samye/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:deb7d692ff36613e56eb3c03cec87daebb9677b26bb4293c20ba8e2860a555e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "samye",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

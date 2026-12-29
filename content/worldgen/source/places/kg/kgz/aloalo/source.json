@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aloalo",
+  "kind": "static-structure",
+  "title": "Aloalo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aloalo",
+        "output": "assets/places/kg/kgz/aloalo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c371b8c51c2da5958509a0613301862d324a2e8ab26a9d23fd58664f3a0291fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aloalo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

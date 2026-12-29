@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yanmen_pass",
+  "kind": "static-structure",
+  "title": "Yanmen Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yanmen_pass",
+        "output": "assets/places/ww/wwb/yanmen_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:949f5bc306f0cf33acd057d23d1e603a360bb3165871876af5f6243f7dcaff83"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yanmen_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

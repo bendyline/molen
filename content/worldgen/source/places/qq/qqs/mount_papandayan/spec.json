@@ -1,0 +1,168 @@
+{
+  "id": "mount_papandayan",
+  "title": "Mount Papandayan",
+  "assetId": "molen.worldgen.structure.mount_papandayan",
+  "quallaRank": 2501,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 107.71570277778,
+    "latitude": -7.3289694444444
+  },
+  "visualBrief": "Twin Papandayan summits around the open flank of the volcano.",
+  "referencePages": [
+    "https://qualla.com/a/mount-papandayan-wp",
+    "https://qualla.com/mount-papandayan/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3273/2131.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13094/8526.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=107.6718519,-7.3724621,107.7595537,-7.2854768"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qq/qqs/mount_papandayan/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2665 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3560,
+      -1388,
+      -2985
+    ],
+    "max": [
+      3560,
+      -1,
+      2985
+    ]
+  },
+  "size": [
+    7120,
+    1387,
+    5970
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:6b0f887ffde305bd19dac4f121078e42364898f500922528c458d6f9fcd01114"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        8068.862389145511,
+        2580.7000000000003,
+        1391.6909660671736
+      ],
+      "lookAt": [
+        0,
+        -694.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7181.482808684423,
+        1085.5,
+        5135.563660258735
+      ],
+      "lookAt": [
+        0,
+        -694.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2058.3269107516517,
+        9415.9,
+        -163.36881120814405
+      ],
+      "lookAt": [
+        0,
+        -694.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1388,
+    "scale": 50,
+    "focus": {
+      "center": [
+        0,
+        -694.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.95
+  }
+}

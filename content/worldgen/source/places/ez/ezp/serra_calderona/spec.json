@@ -1,0 +1,168 @@
+{
+  "id": "serra_calderona",
+  "title": "Serra Calderona",
+  "assetId": "molen.worldgen.structure.serra_calderona",
+  "quallaRank": 1601,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.49277778,
+    "latitude": 39.72916667
+  },
+  "visualBrief": "Serra Calderona, a district of woodland and rocky ridges above the Valencian plain.",
+  "referencePages": [
+    "https://qualla.com/a/serra-calderona-wp",
+    "https://qualla.com/serra-calderona/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1020/777.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1021/777.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8169/6218.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-0.5753817,39.6656381,-0.4101738,39.7926952"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ez/ezp/serra_calderona/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5200,
+      -502,
+      -4575
+    ],
+    "max": [
+      5200,
+      198.3399200439453,
+      4575
+    ]
+  },
+  "size": [
+    10400,
+    700.3399200439453,
+    9150
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:18fcf21efd5fc785faefb41350e04e26ddb348d2985d5a41d8c75e9ed88e5b76"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3875.5546196026253,
+        3800.1699600219727,
+        11314.666428599507
+      ],
+      "lookAt": [
+        0,
+        -151.83003997802734,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1543.8086251979041,
+        2448.1699600219727,
+        12803.260167971459
+      ],
+      "lookAt": [
+        0,
+        -151.83003997802734,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1652.8401933642906,
+        14616.169960021973,
+        2522.771352144204
+      ],
+      "lookAt": [
+        0,
+        -151.83003997802734,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -502,
+    "scale": 72,
+    "focus": {
+      "center": [
+        0,
+        -151.83003997802734,
+        0
+      ]
+    },
+    "cameraYaw": -0.12
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "id": "minack_theatre",
+  "title": "Minack Theatre",
+  "assetId": "molen.worldgen.structure.minack_theatre",
+  "quallaRank": 1362,
+  "category": "venue",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.650833,
+    "latitude": 50.040556
+  },
+  "visualBrief": "Minack Theatre — Small broken stone walls and stairs around the steep tiers above the broad stage.",
+  "referencePages": [
+    "https://qualla.com/a/minack-theatre-wp",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7934/5553.png",
+    "https://commons.wikimedia.org/wiki/File:Minack_Theatre_2.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gb/gbg/minack_theatre/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Estimated play area, risers, structural supports, lighting, seating and colors. Outer edge and its bearing follow the principal field where available.",
+    "Visible stand finishes and profiles follow the photograph, including its historical period where applicable. Structural depths, spacing, secondary elevations and colors are approximate. Field center and heading retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.451725006103516,
+      -0.9300000071525574,
+      -14.592939376831055
+    ],
+    "max": [
+      18.2934627532959,
+      8.350000381469727,
+      5.440000057220459
+    ]
+  },
+  "size": [
+    36.745187759399414,
+    9.280000388622284,
+    20.032939434051514
+  ],
+  "mesh": {
+    "triangles": 14196,
+    "vertices": 30456,
+    "materials": 1,
+    "bytes": 1268292,
+    "sha256": "sha256:3a5b3189b5b1ed98be8723fb1b6d5d73bc4644250c5f5d986543356191be8c1e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        16.559339815592747,
+        38.462949234247205,
+        33.74497956107216
+      ],
+      "lookAt": [
+        0,
+        4.145000129938126,
+        -4.354769468307495
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1.791280420854556,
+        13.1760393679142,
+        40.40335476612455
+      ],
+      "lookAt": [
+        0,
+        4.145000129938126,
+        -4.354769468307495
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        6.423015523258279,
+        55.441303001642225,
+        3.9211935064973247
+      ],
+      "lookAt": [
+        0,
+        4.145000129938126,
+        -4.354769468307495
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9300000071525574,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.145000129938126,
+        -4.354769468307495
+      ]
+    },
+    "cameraYaw": -0.040000000000000036
+  }
+}

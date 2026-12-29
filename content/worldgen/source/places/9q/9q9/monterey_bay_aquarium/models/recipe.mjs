@@ -89,7 +89,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d) {
-  const zinc=rgb('929d9f'), blue=rgb('3a6676'), bright=rgb('bdd0d1'), tile=rgb('677d87'), red=rgb('ab6249'), base=rgb('8e867a'), glass=rgb('275563');
+  const zinc=rgb('bdc0bd'), blue=rgb('3a6676'), bright=rgb('bdd0d1'), tile=rgb('555f66'), red=rgb('ab6249'), base=rgb('8e867a'), glass=rgb('275563');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   // Bay floors are held above the waterline. The long spine sits on concrete.
   const sheds=[
@@ -149,6 +149,7 @@ export function build(out,d) {
     box('window',35,3,6.5,7.8,0,9.27,glass);
     box('roof',35,3,6.85,8,9.2,9.68,bright);
   }
+  for(let j=0;j<2;j++){const x=1+j*4.27,H=22+j*8;lathe(out,'trim',[x,14.6],[[9.77,.972,.972],[H,.778,.778]],d?16:7,bright,{capBottom:true});if(d)for(let k=0;k<5;k++)lathe(out,'trim',[x,14.6],[[H-1.2-k*1.73,.899,.899],[H-.96-k*1.73,.899,.899]],16,tile,{capBottom:true})}
 }
 
 export const skyline = (out)=>build(out,0);

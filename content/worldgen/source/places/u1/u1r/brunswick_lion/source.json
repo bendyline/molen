@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brunswick_lion",
+  "kind": "static-structure",
+  "title": "Brunswick Lion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brunswick_lion",
+        "output": "assets/places/u1/u1r/brunswick_lion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a2080f6db9e0f0c33d2a6e404593314809dddba611ad51b9d674b7333dff60d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brunswick_lion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

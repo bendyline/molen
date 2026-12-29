@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cervantine_library",
+  "kind": "static-structure",
+  "title": "Cervantine Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cervantine_library",
+        "output": "assets/places/9u/9u8/cervantine_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b495e518eb5cc66418203c00a8c54d21c71a94dfe3602470b7cb8b7d050faca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cervantine_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

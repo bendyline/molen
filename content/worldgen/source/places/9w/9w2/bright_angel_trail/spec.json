@@ -1,0 +1,171 @@
+{
+  "id": "bright_angel_trail",
+  "title": "Bright Angel Trail",
+  "assetId": "molen.worldgen.structure.bright_angel_trail",
+  "quallaRank": 1558,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -112.14284,
+    "latitude": 36.05743
+  },
+  "visualBrief": "Bright Angel Trail from the South Rim. Tight descending switchbacks cross the red and pale strata.",
+  "referencePages": [
+    "https://qualla.com/a/bright-angel-trail-wp",
+    "https://www.openstreetmap.org/#map=15/36.05743/-112.14284",
+    "https://qualla.com/bright-angel-trail/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1543/3214.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1544/3214.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1543/3215.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1544/3215.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3088/6430.png",
+    "https://commons.wikimedia.org/wiki/File:Ba-trail.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9w2/bright_angel_trail/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Southern switchbacks shown at increased width for readability. Lithological bands and fine erosion are illustrative.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2155,
+      -939,
+      -2155
+    ],
+    "max": [
+      2155,
+      68.81159210205078,
+      2155
+    ]
+  },
+  "size": [
+    4310,
+    1007.8115921020508,
+    4310
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:5e799398586485b1481f15625e865adcce268fb0743196a9bb97494bebeccf3d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1472.2854577523146,
+        2237.105796051025,
+        -4732.786471085617
+      ],
+      "lookAt": [
+        0,
+        -435.0942039489746,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3649.1735392861124,
+        642.4057960510254,
+        -3904.6310760651986
+      ],
+      "lookAt": [
+        0,
+        -435.0942039489746,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        64.45705352132843,
+        5685.105796051025,
+        -1248.236875857843
+      ],
+      "lookAt": [
+        0,
+        -435.0942039489746,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -939,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -435.0942039489746,
+        0
+      ]
+    },
+    "cameraYaw": 2.3899999999999997
+  }
+}

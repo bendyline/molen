@@ -93,7 +93,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d) {
-  const stone=rgb('9b5945'),pale=rgb('c38769'),glass=rgb('343e46'),slate=rgb('52616e');
+  const stone=rgb('85493c'),pale=rgb('c38769'),glass=rgb('343e46'),slate=rgb('52616e');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const lancet=(F,u,y,w,h,n=1,head='pointed')=>opening(out,F,u,y,w,h,{
@@ -149,11 +149,18 @@ export function build(out,d) {
       if(d===3)band('trim',F,u+2.34,.57,9.66,10.34,pale,1.21);
     }
     const transept=facade([-1.19+s*12.91,21.7],[0,-s]);
-    for(let j=-2;j<=2;j++)lancet(transept,5.34*j,2.38,3.13,6.94);
+    for(let j=-2;j<=2;j++)lancet(transept,5.34*j,2.38,3.48,7.43,3);
     if(d>=2){
       const F=facade([-25+s*12.98,-31],[0,s]);
       for(let j=-4;j<=4;j++)lancet(F,j*2.61,.15,1.66,3,0,'round');
     }
+  }
+
+
+if(d>=2)for(let s of [-1,1])for(let j=-4;j<4;j++){
+    const x=-10+4.681*(j+.5);
+    box('trim',x,-.91+s*12.717,.31,.521,.292,10.371,stone);
+    for(let y of [3.041,7.262,9.411])box('trim',x,-.91+s*12.717,.426,.619,y,y+.173,pale);
   }
 }
 

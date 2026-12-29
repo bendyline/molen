@@ -98,7 +98,7 @@ export const surfaces={
 const block=(out,slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z+b/2],c);
 
 export function build(out,d){
- const white=rgb('f4efe2'),silver=rgb('cbc9c3'),dark=rgb('30363f'),blue=rgb('43536b'),base=rgb('9c9488');
+ const white=rgb('f3f4ef'),silver=rgb('cbc9c3'),dark=rgb('30363f'),blue=rgb('2e3e4c'),base=rgb('9c9488');
  const b=(...a)=>block(out,...a);
  b('base',0,-.58,10,29.36,.88,19.14,base);
  b('glazing',0,.21,10.3,26.34,4.08,15.94,dark);
@@ -112,7 +112,7 @@ export function build(out,d){
   }
   quad4(out,slot,...layers.at(-1),c);quad4(out,slot,...layers[0].reverse(),c);
  };
- const profile=[[.24,3,17.5],[6.8,-7,19.3],[11.9,-15.7,23],[17.79,-21.7,13.2]];
+ const profile=[[.24,3,17.5],[6.8,-7,19.3],[11.9,-15.7,23],[14.45,-18.2,19.8],[16.61,-20.47,16.33],[17.79,-21.7,13.2]];
  loft(3.61,21.04,profile,'stone',white);
  loft(-10.45,7,[[.24,3.2,17.5],[6.8,1.5,19.3],[11.9,-4.2,23],[17.79,-9.6,13.2]],'stone',white);
  loft(3.6,21.51,[[17.76,-22.15,13.44],[18.24,-22.4,13.43]],'roof',silver);
@@ -144,6 +144,15 @@ export function build(out,d){
  }
  if(d>1)for(let j=1;j<6;j++)b('base',-40+j*4.35,-.35,10,.61,j*.58,3.65,silver);
  if(d===3)for(let j=1;j<50;j++)b('trim',-40+j*.51,.069*j+.13,10,.061,.041,3.82,silver);
+  function exteriorDetails(){
+    if(d>1)for(let j=0;j<8;j++){
+ let y=8.01+j*1.21;
+ let a=-(7+1.68*(Math.min(11.9,y)-6.8)+Math.max(0,y-11.9)),end=y<11.9?19.3+.723*(y-6.8):23-1.62*(y-11.9);
+ b('trim',14.128,y,(a+end)/2,.074,.04,end-a,silver);
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

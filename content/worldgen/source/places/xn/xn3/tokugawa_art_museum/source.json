@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tokugawa_art_museum",
+  "kind": "static-structure",
+  "title": "Tokugawa Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tokugawa_art_museum",
+        "output": "assets/places/xn/xn3/tokugawa_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:166317f3a632dcebee14a1153a15a7e42012b019889b6a809c0acb11ac8304e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tokugawa_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

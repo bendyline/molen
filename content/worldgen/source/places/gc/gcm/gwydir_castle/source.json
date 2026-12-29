@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gwydir_castle",
+  "kind": "static-structure",
+  "title": "Gwydir Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gwydir_castle",
+        "output": "assets/places/gc/gcm/gwydir_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2bae6aef9ed3276a9e59e911b68014025f289c2d32ddf971f1c93e44265ac3d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gwydir_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

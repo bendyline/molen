@@ -2,8 +2,13 @@
 import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 const site = { "id": "grand_sierra_resort", "title": "Grand Sierra Resort", "anchor": [-119.77884002, 39.52360268], "heading": -3.814, "description": "Grand Sierra Resort — 3-level study with highrise, glass, hotel, palm.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 14 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/grand-sierra-resort-wp", "license": "Qualla story overlay, textual facts", "facts": "A 27-story casino resort that has cycled through five names and six owners since 1978, surviving bankruptcies, foreclosures, and a jai alai experiment gone wrong." }, { "url": "https://www.openstreetmap.org/way/31711600", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 313 × 280 metres." }], "footprint": [312.839, 279.912] };
 const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = { "rank": 189, "rings": [[[-156.286, -123.326], [-138.193, -124.124], [-138.526, -134.169], [-92.229, -137.096], [-91.829, -128.049], [-45.532, -130.976], [-46.064, -138.027], [0.166, -139.956], [1.563, -115.81], [42.805, -118.071], [42.938, -120.067], [73.138, -122.062], [76.464, -51.685], [82.45, -51.286], [83.249, -48.226], [116.442, -50.022], [115.843, -56.076], [129.945, -57.14], [129.945, -42.107], [135.998, -42.705], [138.526, -5.455], [155.621, -6.319], [156.419, 11.774], [142.317, 12.838], [144.646, 68.115], [109.457, 69.778], [110.255, 87.872], [128.348, 87.073], [130.876, 124.324], [112.783, 125.122], [112.983, 137.162], [75.798, 138.692], [75.532, 127.65], [57.439, 128.448], [55.843, 92.262], [38.747, 93.127], [38.614, 95.122], [21.519, 95.987], [21.652, 93.991], [-19.59, 96.253], [-18.792, 99.313], [-80.122, 102.24], [-78.393, 136.43], [-75.399, 136.63], [-75.532, 138.626], [-100.677, 139.956], [-100.543, 137.96], [-98.481, 137.096], [-98.947, 114.014], [-153.227, 116.408], [-156.419, 59.069], [-146.375, 58.736]]], "faces": [51, 0, 1, 1, 2, 3, 1, 3, 4, 1, 4, 5, 5, 6, 7, 5, 7, 8, 9, 10, 11, 9, 11, 12, 12, 13, 14, 15, 16, 17, 15, 17, 18, 18, 19, 20, 20, 21, 22, 20, 22, 23, 20, 23, 24, 20, 24, 25, 26, 27, 28, 26, 28, 29, 26, 29, 30, 26, 30, 31, 26, 31, 32, 26, 32, 33, 26, 33, 34, 26, 34, 35, 35, 36, 37, 35, 37, 38, 39, 40, 41, 42, 43, 44, 42, 44, 45, 42, 45, 46, 42, 46, 47, 42, 47, 48, 48, 49, 50, 48, 50, 51, 48, 51, 1, 48, 1, 5, 48, 5, 8, 48, 8, 9, 48, 9, 12, 48, 12, 14, 48, 14, 15, 48, 15, 18, 18, 20, 25, 25, 26, 35, 25, 35, 38, 25, 38, 39, 25, 39, 41, 41, 42, 48, 41, 48, 18, 41, 18, 25], "w": 312.839, "d": 279.912, "h": 14, "floors": 3, "pitch": 0, "bays": 3.56, "features": ["highrise", "glass", "hotel", "palm"], "palette": ["eedbb0", "9b5942", "b37850", "414955", "fef1d4"] };
+const layout = {"rank":189,"rings":[[[-156.286,-123.326],[-138.193,-124.124],[-138.526,-134.169],[-92.229,-137.096],[-91.829,-128.049],[-45.532,-130.976],[-46.064,-138.027],[0.166,-139.956],[1.563,-115.81],[42.805,-118.071],[42.938,-120.067],[73.138,-122.062],[76.464,-51.685],[82.45,-51.286],[83.249,-48.226],[116.442,-50.022],[115.843,-56.076],[129.945,-57.14],[129.945,-42.107],[135.998,-42.705],[138.526,-5.455],[155.621,-6.319],[156.419,11.774],[142.317,12.838],[144.646,68.115],[109.457,69.778],[110.255,87.872],[128.348,87.073],[130.876,124.324],[112.783,125.122],[112.983,137.162],[75.798,138.692],[75.532,127.65],[57.439,128.448],[55.843,92.262],[38.747,93.127],[38.614,95.122],[21.519,95.987],[21.652,93.991],[-19.59,96.253],[-18.792,99.313],[-80.122,102.24],[-78.393,136.43],[-75.399,136.63],[-75.532,138.626],[-100.677,139.956],[-100.543,137.96],[-98.481,137.096],[-98.947,114.014],[-153.227,116.408],[-156.419,59.069],[-146.375,58.736]]],"faces":[51,0,1,1,2,3,1,3,4,1,4,5,5,6,7,5,7,8,9,10,11,9,11,12,12,13,14,15,16,17,15,17,18,18,19,20,20,21,22,20,22,23,20,23,24,20,24,25,26,27,28,26,28,29,26,29,30,26,30,31,26,31,32,26,32,33,26,33,34,26,34,35,35,36,37,35,37,38,39,40,41,42,43,44,42,44,45,42,45,46,42,46,47,42,47,48,48,49,50,48,50,51,48,51,1,48,1,5,48,5,8,48,8,9,48,9,12,48,12,14,48,14,15,48,15,18,18,20,25,25,26,35,25,35,38,25,38,39,25,39,41,41,42,48,41,48,18,41,18,25],"w":312.839,"d":279.912,"h":14,"floors":3,"pitch":0,"bays":7.31,"features":["highrise","hotel"],"palette":["e6e4df","aaa6a3","b37850","414955","eceae6"]};
 function build(out, level) {
+  const sink=out;let made=0;
+  function room(n=12){return made+n<=[998,3994,15994,63994][level]}
+  const counted=k=>(s,m,a,...rest)=>{made+=a.length-2;sink[k](s,m,a,...rest)};
+  out={addTriangle:counted('addTriangle'),addQuad:counted('addQuad'),addConvexPolygon:counted('addConvexPolygon')};
+
   const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
   const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
   function box(x, y, z, w2, h2, d2, c, slot = "stone") {
@@ -85,7 +90,7 @@ function build(out, level) {
     mass(h, h + eave, roof, "roof");
   }
   if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const links = [];
+  const panes=[], links=[];
   for (const ring of rings) for (let i = 0; i < ring.length; i++) {
     const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
     if (length < 1.4) continue;
@@ -108,7 +113,7 @@ function build(out, level) {
   }
   const fill = linked ? 0.89 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
   const frontWidth = front?.length ?? w;
-  let budget = S(0, 122, 620, 2380);
+  let budget=S(0,45,312,492);
   if (L) for (const side of links) {
     const { length } = side;
     if (length < 1.65 || budget < floors) continue;
@@ -126,7 +131,7 @@ function build(out, level) {
           panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
           panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
         }
-        budget -= price;
+        panes.push({side,center,y,width,ph}); budget -= price;
       }
     }
   }
@@ -159,8 +164,8 @@ function build(out, level) {
     box(0, h - 0.1, -d * 0.07, W, H, D, body);
     box(0, h + H - 0.12, -d * 0.07, W + 1, 0.52, D + 1, accent);
     const n = Math.max(2, Math.min(25, Math.round(H / 3.56)));
-    if (!has("fly")) for (let k = 0; k < n; k++) {
-      box(0, h + (k + 0.29) * H / n, -d * 0.07, W + 0.12, H / n * 0.5, D + 0.16, glass);
+    if (L) for (let k = 0; k < n; k++) {
+      box(0, h + (k + 0.29) * H / n, -d * 0.07, W + 0.12, H / n * 0.5, D + 0.16, "673733");
     }
   }
   if (has("palm")) {
@@ -170,6 +175,106 @@ function build(out, level) {
       for (let k = 0; k < 6; k++) beam([x + 0.67, 6, z], [x + 2.5 * cos(k), 5.53, z + 2.5 * sin(k)], 0.37, "4e6a37");
     }
   }
+  {
+  // The visible facade follows the original exterior wall. All offsets are local metres.
+  const tagged=k=>["fins"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
+  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
+  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
+  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
+  const gable=(u,y,b,r,D,C)=>{
+    const n=S(4,8,18,32);
+    if(room(12*n+48)){
+      for(let i=0;i<n;i++){
+        const q=(i+.5)/n;
+        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
+      }
+      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
+      slab(u,y-.172,b+.27,.191,D+.157,trim)
+    }
+  };
+  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
+    if(!room(N*16))return
+    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
+    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
+  };
+  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
+
+  {
+    const H=layout.rank===189?3.45*h:1.55*h,N=S(4,34,34,34),B=w*.62
+    for(let j=0;j<N&&room(48);j++)for(const s of sides){
+      const z=d*(.175*s-.07)
+      box(B*((j+.5)/N-.5),h+.21,z,B*.694/N,H-1.39,.433,layout.rank===189?"713c3b":"58585a")
+      box(B*(j/N-.5),h+.09,z,B*.257/N,H+.39,.797,trim)
+    }
+  }
+
+  if(L>0){
+    for(const side of links){
+      if(!room(48))break
+      line(side,h-.235,.149,.234,trim)
+      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
+        for(let i=1;i<floors&&room(36);i++){
+          const y=unit*i;
+          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
+          if(tagged("balcony")){
+            line(side,y+.743,.085,.824,trim)
+            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
+          }
+        }
+      }
+      if(tagged('cornice')){
+        line(side,h-.48,.12,.35,trim)
+        line(side,h-.724,.082,.219,body)
+      }
+      if(tagged('pier')){
+        const n=Math.max(2,Math.round(side.length/bays));
+        for(let k=0;k<=n&&room(36);k++){
+          const u=.36+(side.length-.72)*k/n
+          panel(side,u,.182,.41,h-.581,.346,-.089,body)
+          if(L>1){
+            panel(side,u,.16,.584,.476,.482,-.052,trim)
+            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
+          }
+        }
+      }
+    }
+  }
+  if(L>1){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(60))break
+      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
+      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
+      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
+    }
+  }
+  if(L===3){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(192))break
+      if(tagged('arch')){
+        const ry=Math.min(B*.46,H*.34)
+        for(let i=0;i<9;i++){
+          const t=Math.PI*(i+.5)/9
+          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
+        }
+      }else if(tagged('artdeco')){
+        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
+      }else if(tagged('sash')||tagged('ribbon')){
+        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
+        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
+      }
+      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
+    }
+    if(tagged('boards')||tagged('slats'))for(const side of links){
+      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
+    }
+    if(tagged('cornice'))for(const side of links){
+      const n=Math.floor(side.length/.438)
+      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
+    }
+  }
+
+  }
+
 }
 export {
   build,

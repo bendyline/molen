@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_moreton_light",
+  "kind": "static-structure",
+  "title": "Cape Moreton Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_moreton_light",
+        "output": "assets/places/r7/r7j/cape_moreton_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d10d025acef52fcffb1c0ea1299d70483cf627c744ab7172e9b1b9e995049d77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_moreton_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

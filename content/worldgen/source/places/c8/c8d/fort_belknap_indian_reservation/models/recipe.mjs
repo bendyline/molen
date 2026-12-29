@@ -237,12 +237,14 @@ export function build(out,d){
     const broad=cover(x,z,width*.101),fine=cover(z,x,width*.026);
     const band=.49+.42*broad+.35*fine+.21*((y-769)/222-.5);
     const index=clamp(.52+.32*broad+.25*fine+.36*cover(x,z,width*.055));
-    const grass=mix('5b5d2d','d9b265',band);
+    const grass=mix('647543','b19c65',clamp(.78*band+.09*cover(x,z,width*.043)));
     const cliff=mix('744e36','c99463',index);
     const bare=clamp((slope-0.42)*3.6+.29*fine+.22*broad);
     let col=mix(grass,cliff,bare);
     
-    col=mix(col,'506735',clamp((height(x+275,z)+height(x-275,z)-2*y)/11)*.75);
+    const valley=height(x+275,z)+height(x-275,z)+height(x,z+220)+height(x,z-220)-4*y;
+    const woodland=clamp(valley/15+.18*fine);
+    col=mix(col,'384d32',woodland*.83);
     return ['rock',col];
   });
   

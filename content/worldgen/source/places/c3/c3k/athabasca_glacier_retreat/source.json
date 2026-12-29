@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.athabasca_glacier_retreat",
+  "kind": "static-structure",
+  "title": "Athabasca Glacier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.athabasca_glacier_retreat",
+        "output": "assets/places/c3/c3k/athabasca_glacier_retreat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6394f888e8a1c9ce3728e09688dc0249a13fc94a79f5ad654273f14d23f6790b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "athabasca_glacier_retreat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png",
+      "medium-fi-report.json"
+    ]
+  }
+}

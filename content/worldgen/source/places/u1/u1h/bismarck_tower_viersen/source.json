@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bismarck_tower_viersen",
+  "kind": "static-structure",
+  "title": "Bismarck Tower (Viersen)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bismarck_tower_viersen",
+        "output": "assets/places/u1/u1h/bismarck_tower_viersen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d439a67cea6886ea499a38b585f60c40baf75648458545d9ad2b5f4c36bbe497"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bismarck_tower_viersen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

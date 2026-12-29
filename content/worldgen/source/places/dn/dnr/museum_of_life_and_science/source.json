@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_life_and_science",
+  "kind": "static-structure",
+  "title": "Museum of Life and Science",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_life_and_science",
+        "output": "assets/places/dn/dnr/museum_of_life_and_science/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c5faea72f892f976e7ace43e9b4211277a3d623beb38bebf24801a7ee43bd08"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_life_and_science",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

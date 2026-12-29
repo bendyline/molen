@@ -1,0 +1,225 @@
+{
+  "id": "bellingrath_gardens_and_home",
+  "title": "Bellingrath Gardens and Home",
+  "assetId": "molen.worldgen.structure.bellingrath_gardens_and_home",
+  "quallaRank": 906,
+  "category": "residence",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -88.14010236,
+    "latitude": 30.43035863
+  },
+  "visualBrief": "Bellingrath Gardens and Home — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.",
+  "referencePages": [
+    "https://qualla.com/a/bellingrath-gardens-and-home-wp",
+    "https://www.openstreetmap.org/way/176533247",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4180/6736.png",
+    "https://en.wikipedia.org/?curid=2155373",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-88.1431653,30.4277176,-88.1370394,30.4329997"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dj/dj3/bellingrath_gardens_and_home/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 6 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.986499786376953,
+      -0.6899999976158142,
+      -5.942299842834473
+    ],
+    "max": [
+      17.2455997467041,
+      9.5,
+      6.997000217437744
+    ]
+  },
+  "size": [
+    34.232099533081055,
+    10.189999997615814,
+    12.939300060272217
+  ],
+  "mesh": {
+    "triangles": 10686,
+    "vertices": 21450,
+    "materials": 3,
+    "bytes": 902860,
+    "sha256": "sha256:a7f79d7b71a81bd4917e96ecb904f1e4b3a0b5d138bb36a772bf46302f11d314"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        20.845812247650755,
+        23.95080017209053,
+        34.63888326317698
+      ],
+      "lookAt": [
+        0,
+        4.530000001192093,
+        0.6384999752044678
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4.293156420525641,
+        13.200000077486038,
+        43.42686347201592
+      ],
+      "lookAt": [
+        0,
+        4.530000001192093,
+        0.6384999752044678
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        7.214593740881394,
+        53.7756004345417,
+        7.645418754110003
+      ],
+      "lookAt": [
+        0,
+        4.530000001192093,
+        0.6384999752044678
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.530000001192093,
+        0.6384999752044678
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

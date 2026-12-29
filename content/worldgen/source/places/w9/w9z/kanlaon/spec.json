@@ -1,0 +1,172 @@
+{
+  "id": "kanlaon",
+  "title": "Kanlaon Volcano",
+  "assetId": "molen.worldgen.structure.kanlaon",
+  "quallaRank": 2339,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.13194444444,
+    "latitude": 10.411944444444
+  },
+  "visualBrief": "Kanlaon cone and summit vent rising above the Negros cloud forest.",
+  "referencePages": [
+    "https://qualla.com/a/kanlaon-wp",
+    "https://qualla.com/kanlaon/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3448/1928.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3449/1928.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3448/1929.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3449/1929.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13795/7715.png",
+    "https://commons.wikimedia.org/wiki/File:Drone_Shot_of_Mt._Kanlaon.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w9/w9z/kanlaon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2465 m. The outline and sub-grid crags are approximate.",
+    "Vent radius and depth estimated for the static summit profile at this resolution.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6050,
+      -2039,
+      -5580
+    ],
+    "max": [
+      6050,
+      162.34959411621094,
+      5580
+    ]
+  },
+  "size": [
+    12100,
+    2201.349594116211,
+    11160
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:c14dd17bcabb91459b6726d7b9471383f296a887432efb163948acb4f3e50281"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        13908.40193287524,
+        2446.1981735229497,
+        428.463153132516
+      ],
+      "lookAt": [
+        0,
+        -941.8018264770508,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        13302.950224400107,
+        2083.198173522949,
+        6939.130444597013
+      ],
+      "lookAt": [
+        0,
+        -941.8018264770508,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3425.0328652366775,
+        16240.19817352295,
+        -763.0405441709084
+      ],
+      "lookAt": [
+        0,
+        -941.8018264770508,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2039,
+    "scale": 84,
+    "focus": {
+      "center": [
+        0,
+        -941.8018264770508,
+        0
+      ]
+    },
+    "cameraYaw": 1.09
+  }
+}

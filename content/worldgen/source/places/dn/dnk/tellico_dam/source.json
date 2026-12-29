@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tellico_dam",
+  "kind": "static-structure",
+  "title": "Tellico Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tellico_dam",
+        "output": "assets/places/dn/dnk/tellico_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:865ee87a111b6163a1a9eb3bf6a6f4944f86d03cda55a778dcc0beeb4d66e5be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tellico_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

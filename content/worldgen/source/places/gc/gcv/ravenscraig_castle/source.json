@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ravenscraig_castle",
+  "kind": "static-structure",
+  "title": "Ravenscraig Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ravenscraig_castle",
+        "output": "assets/places/gc/gcv/ravenscraig_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d19b4d76f9e70e6f54825af9f8180c25bedc322a7d4619a1897483c6bacb901f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ravenscraig_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

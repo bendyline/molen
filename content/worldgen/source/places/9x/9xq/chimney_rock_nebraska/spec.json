@@ -1,0 +1,171 @@
+{
+  "id": "chimney_rock_nebraska",
+  "title": "Chimney Rock",
+  "assetId": "molen.worldgen.structure.chimney_rock_nebraska",
+  "quallaRank": 2280,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -103.3495,
+    "latitude": 41.7039
+  },
+  "visualBrief": "Chimney Rock. Pale, irregular rock needle rising out of a deeply fluted cone above the North Platte valley.",
+  "referencePages": [
+    "https://qualla.com/a/chimney-rock-nebraska-wk",
+    "https://www.openstreetmap.org/#map=15/41.7039/-103.3495",
+    "https://qualla.com/chimney-rock-nebraska/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6976/12199.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6977/12199.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6976/12200.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/6977/12200.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3488/6100.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-103.359607,41.6963542,-103.339393,41.7114458"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9x/9xq/chimney_rock_nebraska/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The DEM crest is recast as an eroded shaft. Its top follows the measured local crest, while the pedestal width and rock strata are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -479,
+      -60,
+      -470
+    ],
+    "max": [
+      479,
+      83,
+      470
+    ]
+  },
+  "size": [
+    958,
+    143,
+    940
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681460,
+    "sha256": "sha256:3c3e897c530075fe883149b8edffcca2f26ae3b10eabce0fd509205ecfcb4b70"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1055.446073280639,
+        212.67999999999998,
+        315.8741464515254
+      ],
+      "lookAt": [
+        0,
+        11.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        876.603434368947,
+        251,
+        801.6984129038594
+      ],
+      "lookAt": [
+        0,
+        11.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        277.58883855532144,
+        1371.86,
+        11.33089182313882
+      ],
+      "lookAt": [
+        0,
+        11.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -60,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        11.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.8300000000000001
+  }
+}

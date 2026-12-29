@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.crater_of_diamonds",
+  "kind": "static-structure",
+  "title": "Crater of Diamonds",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.crater_of_diamonds",
+        "output": "assets/places/9y/9yj/crater_of_diamonds/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8418b3bb9d40074587f528e6c980f5fe45f7aec2b365b7021ead3056206647c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "crater_of_diamonds",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

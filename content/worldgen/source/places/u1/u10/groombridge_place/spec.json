@@ -1,0 +1,224 @@
+{
+  "id": "groombridge_place",
+  "title": "Groombridge Place",
+  "assetId": "molen.worldgen.structure.groombridge_place",
+  "quallaRank": 1895,
+  "category": "residence",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.18951733,
+    "latitude": 51.11735399
+  },
+  "visualBrief": "Groombridge Place — Repeated pale window surrounds beneath dormers set along a dark low pitched roof with high chimneys.",
+  "referencePages": [
+    "https://qualla.com/a/groombridge-place-wp",
+    "https://www.openstreetmap.org/way/129919840",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8200/5476.png",
+    "https://commons.wikimedia.org/wiki/File:Groombridge_Place_from_the_west_-_geograph.org.uk_-_4185394.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u10/groombridge_place/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 9 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/129919840 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.916500091552734,
+      -0.6899999976158142,
+      -9.298500061035156
+    ],
+    "max": [
+      12.916500091552734,
+      12.9399995803833,
+      10.57574462890625
+    ]
+  },
+  "size": [
+    25.83300018310547,
+    13.629999577999115,
+    19.874244689941406
+  ],
+  "mesh": {
+    "triangles": 7280,
+    "vertices": 14568,
+    "materials": 3,
+    "bytes": 614248,
+    "sha256": "sha256:e9deee1200d486ddc4aab33d9f1e83a371923963c9799c6bfbfc270ebafb3415"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        15.527966172773501,
+        21.186480160951618,
+        25.965378338570424
+      ],
+      "lookAt": [
+        0,
+        6.720000058412552,
+        0.6386222839355469
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3.1979558714417706,
+        13.178250104188919,
+        32.5115113358698
+      ],
+      "lookAt": [
+        0,
+        6.720000058412552,
+        0.6386222839355469
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5.374123407992166,
+        43.40286031842231,
+        5.858049403475024
+      ],
+      "lookAt": [
+        0,
+        6.720000058412552,
+        0.6386222839355469
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        6.720000058412552,
+        0.6386222839355469
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

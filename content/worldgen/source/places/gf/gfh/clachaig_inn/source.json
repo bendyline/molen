@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clachaig_inn",
+  "kind": "static-structure",
+  "title": "Clachaig Inn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clachaig_inn",
+        "output": "assets/places/gf/gfh/clachaig_inn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8c67b233e594b761d522e22156da89f69a4fe7195f01d2ac5a02ad80663f8d72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clachaig_inn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kvernes_stave_church",
+  "kind": "static-structure",
+  "title": "Kvernes Stave Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kvernes_stave_church",
+        "output": "assets/places/u5/u5j/kvernes_stave_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68d271701b33ddb60ed43223ce5bc5dd5d60b76ea883c382b5c368edc9a2f984"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kvernes_stave_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

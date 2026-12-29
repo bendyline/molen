@@ -116,7 +116,7 @@ export function build(out,d){
     }
   }
 
-  const frame=rgb('f6ead6'),buff=rgb('dcc6a9'),glass=rgb('3b535e'),roof=rgb('53635f');
+  const frame=rgb('f6ead6'),buff=rgb('d1c4b2'),glass=rgb('3b535e'),roof=rgb('53635f');
   for(const [x,z,w,b,h,mask] of [[-2,-8.76,31.02,8.22,8.08,[1,2,3]],[-20.42,-.36,12.49,4.07,7.58,[0]],[-3,10.19,11.92,11.87,8.66,[0,2,3]],[15,1,6.78,5,7.19,[0]]]){
     box('wall',x,z,w,b,0,h,buff);
     box('foundation',x,z,w+.12,b+.12,0,.82,frame);
@@ -146,6 +146,7 @@ export function build(out,d){
     }
   }
   if(d)for(let i=0;i<4;i++)box('foundation',-3,22.34+i*.31,2.31,.17,0,.64-i*.15,frame);
+  if(d){box('trim',-3,22.731,2.464,1.224,3.92,4.218,frame);for(let s of [-1,1]){box('trim',-3+2.09*s,23.41,.178,.182,.382,4.006,frame);box('foundation',-3+2.09*s,23.41,.246,.251,.147,1.058,rgb('73584f'))}}
 }
 
 export const skyline = (out)=>build(out,0);

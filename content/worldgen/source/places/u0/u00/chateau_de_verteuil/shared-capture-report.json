@@ -1,9 +1,9 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.chateau_de_verteuil",
-  "inputHash": "sha256:ab53d5bb84bbdd704fc994d227e71ba324d790e1199d68a889cc1766e14d6cf7",
-  "sourceHash": "sha256:34c4e8e1b3e5b330f637343d18f72385022408545551172465eec5fbffff7a95",
-  "runtimeHash": "sha256:b63a80592c734cd1e43791df3de72788b590dcb126fdaa21b9fb8ade462f8a55",
+  "inputHash": "sha256:41d1d2642fe3acffbdac1e1e66777abb8b62cb48f468bb08d7da29fc8c33a72a",
+  "sourceHash": "sha256:c08ac3d7866ba2c2bd11441e66e6eb1bbf528249eb18ba04678c13320fa2d2ec",
+  "runtimeHash": "sha256:ce0421d244c4aa425dacf4fa2e9c9ea00833984cca3aeec852f5d28db09ab12b",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
@@ -24,6 +24,10 @@
       "path": "materials/stone_limestone.matgraph.json",
       "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
     },
+    "matgraph:molen.worldgen.material.stone_granite": {
+      "path": "materials/stone_granite.matgraph.json",
+      "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
+    },
     "matgraph:molen.worldgen.material.window_grid": {
       "path": "materials/window_grid.matgraph.json",
       "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
@@ -36,7 +40,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:eb2152c0085b0ec621ad65842b1bf2c48bdead458de019883ce89e5fab093522",
+      "hash": "sha256:faea2bc19d837e3e7ad634acefb7bd6020d315ab75cd909588cb50e4a9733916",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -51,8 +55,8 @@
           -63.81195384636521
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10236,
+        "meshes": 6,
+        "triangles": 18584,
         "bounds": {
           "min": [
             -32.50676422986726,
@@ -79,11 +83,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_verteuil"
@@ -115,21 +120,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10238
+        "draws": 7,
+        "renderedTriangles": 18586
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:37bcfed8c9ea6bf3011063a0d542bae04a58fccd9130b5b0f631d8a659edeb3c",
+      "hash": "sha256:113e19694e66ab1facc002a77a00d89dfe510079ddd5022af3fe48689316896e",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -144,8 +150,8 @@
           -63.81195384636521
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10236,
+        "meshes": 6,
+        "triangles": 18584,
         "bounds": {
           "min": [
             -32.50676422986726,
@@ -172,11 +178,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_verteuil"
@@ -208,21 +215,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10238
+        "draws": 7,
+        "renderedTriangles": 18586
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:d9b0bd3cdc0d319d17a93b8492e479a3e682c40cca3c606c7e9d1d803fce28f3",
+      "hash": "sha256:30b2c8ed99532d67fccc19843e42f583dfb295edc0929f03e3b75456dd0c3343",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -237,8 +245,8 @@
           -63.81195384636521
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10236,
+        "meshes": 6,
+        "triangles": 18584,
         "bounds": {
           "min": [
             -32.50676422986726,
@@ -265,11 +273,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_verteuil"
@@ -301,21 +310,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10238
+        "draws": 7,
+        "renderedTriangles": 18586
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:63f79d534530fc5a0e2e867a2d9adc900a9a22ecea17d92e2ca10263a3f1d38c",
+      "hash": "sha256:753c3a3f0fd751273dbfd6f6e80dee42afc635a32ada359cab78697ff94601c6",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -330,8 +340,8 @@
           -63.81195384636521
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10236,
+        "meshes": 6,
+        "triangles": 18584,
         "bounds": {
           "min": [
             -32.50676422986726,
@@ -358,11 +368,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_verteuil"
@@ -394,21 +405,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10238
+        "draws": 7,
+        "renderedTriangles": 18586
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:70bcfb62450b0f023993a6201db550645ac32f4e6d5fac895320edf7a5dac872",
+      "hash": "sha256:e64fa455f5210278d41539f38c3ac25bebb2768319e8a8c6fb3e41f8f9b3e7ee",
       "camera": {
         "name": "overview",
         "position": [
@@ -433,8 +445,8 @@
           -63.81195384636521
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10236,
+        "meshes": 6,
+        "triangles": 18584,
         "bounds": {
           "min": [
             -32.50676422986726,
@@ -461,11 +473,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_verteuil"
@@ -497,21 +510,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10238
+        "draws": 7,
+        "renderedTriangles": 18586
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:61ef59390844004ce49844357fecd45ff5543802d57cf3c8231ce3f1cdd5e0f3",
+      "hash": "sha256:3237501a3b55016bf5fa60d99ffbc01e5bfe74b6f1836239c776a6c722116b66",
       "camera": {
         "name": "profile",
         "position": [
@@ -536,8 +550,8 @@
           -63.81195384636521
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10236,
+        "meshes": 6,
+        "triangles": 18584,
         "bounds": {
           "min": [
             -32.50676422986726,
@@ -564,11 +578,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_verteuil"
@@ -600,21 +615,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10238
+        "draws": 7,
+        "renderedTriangles": 18586
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:e045e9dee4bc7b109e1867ad3359fddb8d25c4930b6b8447d7ca80ca8810be42",
+      "hash": "sha256:b05c45f17226b5d66f4777d2f3dae71ccb1a6cc6196c3d561aa1a487a080a681",
       "camera": {
         "name": "above",
         "position": [
@@ -639,8 +655,8 @@
           -63.81195384636521
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10236,
+        "meshes": 6,
+        "triangles": 18584,
         "bounds": {
           "min": [
             -32.50676422986726,
@@ -667,11 +683,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_verteuil"
@@ -703,21 +720,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10238
+        "draws": 7,
+        "renderedTriangles": 18586
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:0477993c0a8e43f32f187278e399e29f1f1ee89aa5b810c62c768a51b2029250",
+      "hash": "sha256:601f8f4ce0377f266e9876964e43edc17299c48f49b6bffc7e9a0070918b69e5",
       "camera": {
         "name": "placement",
         "placement": true
@@ -732,8 +750,8 @@
           -63.81195384636521
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10236,
+        "meshes": 6,
+        "triangles": 18584,
         "bounds": {
           "min": [
             -32.50676422986726,
@@ -760,11 +778,12 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.slate": "93c3e413-d7a0-4a24-bb7a-6dd6f23d6a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "6e296ac3-01b6-4d12-9247-f117e4a35204",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "f90d338a-0a16-4bd2-867e-ce46be9dcf79",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "8efda18a-cf00-492b-a2c6-0b5aeb927816"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.slate": "30a98f0c-c4f5-4400-bed6-da5ce6bc56ba",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.chateau_de_verteuil"
@@ -796,16 +815,17 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10238
+        "draws": 7,
+        "renderedTriangles": 18586
       }
     }
   ],

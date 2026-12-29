@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.broad_eye_windmill",
+  "kind": "static-structure",
+  "title": "Broad Eye Windmill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.broad_eye_windmill",
+        "output": "assets/places/gc/gcq/broad_eye_windmill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:26258da3266d54083c5098b5fd2bedb6d35aaff103509aa860f3379d8d3fdc11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "broad_eye_windmill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

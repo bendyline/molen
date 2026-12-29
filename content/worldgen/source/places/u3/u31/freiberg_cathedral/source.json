@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.freiberg_cathedral",
+  "kind": "static-structure",
+  "title": "Freiberg Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.freiberg_cathedral",
+        "output": "assets/places/u3/u31/freiberg_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:35f55fee5610a6d9a3a6b737297ea359d1668e1d438c84ce3cd2d0a425ccd6af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "freiberg_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.malapa_fossil_site_cradle_of_humankind",
+  "kind": "static-structure",
+  "title": "Malapa Fossil Site, Cradle of Humankind",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.malapa_fossil_site_cradle_of_humankind",
+        "output": "assets/places/ke/ke7/malapa_fossil_site_cradle_of_humankind/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c10e4c42ad2a8fd70224a9efd8b605bdab59c38b44ce51710b408a415ce2dde3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "malapa_fossil_site_cradle_of_humankind",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

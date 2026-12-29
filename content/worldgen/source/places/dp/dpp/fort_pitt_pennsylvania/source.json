@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_pitt_pennsylvania",
+  "kind": "static-structure",
+  "title": "Fort Pitt (Pennsylvania)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_pitt_pennsylvania",
+        "output": "assets/places/dp/dpp/fort_pitt_pennsylvania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6936fb96056a8beedcc80eb7ee03cc82660624528fe41b3d066fdc178f87d4fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_pitt_pennsylvania",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

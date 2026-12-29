@@ -18,7 +18,8 @@
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2431/2151.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2430/2152.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2431/2152.png",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9724/8609.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9724/8609.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=33.5999987,-9.2021937,33.7361124,-9.0678063"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -74,7 +75,8 @@
   },
   "limitations": [
     "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
-    "Crest height adjusted locally to the story summit at 2981 m. The outline and sub-grid crags are approximate."
+    "Crest height adjusted locally to the story summit at 2981 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "importOptions": {
     "optimize": false
@@ -97,11 +99,11 @@
     9000
   ],
   "mesh": {
-    "triangles": 43200,
-    "vertices": 129600,
+    "triangles": 64000,
+    "vertices": 192000,
     "materials": 1,
-    "bytes": 5185468,
-    "sha256": "sha256:f5019203e951fabcd82615a1f72b263ae0bde841b2dc3d40134c109cfae5062a"
+    "bytes": 7681468,
+    "sha256": "sha256:407f28df186a33c40d5a3e83f61a94acc242e953476c6b3552eefbf766ff41e7"
   },
   "sharedSurfaces": [
     {

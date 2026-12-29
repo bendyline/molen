@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boden_fortress",
+  "kind": "static-structure",
+  "title": "Boden Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boden_fortress",
+        "output": "assets/places/u7/u7x/boden_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c130fa0d2675479ad1f16faca1ac6a6ae8a23f18e3b8b57cd29f14d91691548"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boden_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

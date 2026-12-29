@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hsuehshan_tunnel",
+  "kind": "static-structure",
+  "title": "Hsuehshan Tunnel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hsuehshan_tunnel",
+        "output": "assets/places/ws/wsq/hsuehshan_tunnel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:134ee21a3873068dc6dcf15b96287d788b95db5efe714ff138248db9c6c1f3e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hsuehshan_tunnel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

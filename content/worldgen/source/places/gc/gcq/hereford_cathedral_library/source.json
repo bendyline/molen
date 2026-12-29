@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hereford_cathedral_library",
+  "kind": "static-structure",
+  "title": "Hereford Cathedral Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hereford_cathedral_library",
+        "output": "assets/places/gc/gcq/hereford_cathedral_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:930f2958e3f133ebba8a79507caf82daa5f08f349397ff6edc66777664b7e69f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hereford_cathedral_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

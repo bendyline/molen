@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wentworth_castle",
+  "kind": "static-structure",
+  "title": "Wentworth Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wentworth_castle",
+        "output": "assets/places/gc/gcw/wentworth_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39080cd1ef05f86bdf411c55657d2171cc8f831fe0795d9359acb40cc1b5041f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wentworth_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

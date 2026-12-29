@@ -1,0 +1,171 @@
+{
+  "id": "south_kaibab_trail",
+  "title": "South Kaibab Trail",
+  "assetId": "molen.worldgen.structure.south_kaibab_trail",
+  "quallaRank": 936,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -112.08304,
+    "latitude": 36.0529
+  },
+  "visualBrief": "South Kaibab Trail from the rim down the long ridge into the Grand Canyon, across alternating ledges of red sandstone and pale limestone.",
+  "referencePages": [
+    "https://qualla.com/a/south-kaibab-trail-wp",
+    "https://www.openstreetmap.org/#map=15/36.0529/-112.08304",
+    "https://qualla.com/south-kaibab-trail/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/772/1607.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/773/1607.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/772/1608.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/773/1608.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3090/6430.png",
+    "https://commons.wikimedia.org/wiki/File:Grand_Canyon_Panoramic_View.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9w2/south_kaibab_trail/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Excerpt around the story location. Width enlarged at coarse detail. Ground cover, bank texture and small-scale grading are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2925,
+      -1278,
+      -3230
+    ],
+    "max": [
+      2925,
+      46.82228469848633,
+      3230
+    ]
+  },
+  "size": [
+    5850,
+    1324.8222846984863,
+    6460
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:df04871cec7aefd25eff0d69dcaca175f787cca88405b5ba1f34fb2f7f025919"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3506.7148912425378,
+        3001.8692298889164,
+        -6549.274133179785
+      ],
+      "lookAt": [
+        0,
+        -615.730770111084,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -333.0777383556301,
+        999.269229888916,
+        -8003.472207749077
+      ],
+      "lookAt": [
+        0,
+        -615.730770111084,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1265.4127224445263,
+        8557.469229888915,
+        -1381.4333866949692
+      ],
+      "lookAt": [
+        0,
+        -615.730770111084,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1278,
+    "scale": 45,
+    "focus": {
+      "center": [
+        0,
+        -615.730770111084,
+        0
+      ]
+    },
+    "cameraYaw": -3.1
+  }
+}

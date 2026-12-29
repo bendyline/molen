@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bents_fort",
+  "kind": "static-structure",
+  "title": "Bent's Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bents_fort",
+        "output": "assets/places/9w/9wy/bents_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c329bb69c55457218af430c24c62d146a6835033212ae75713e22f24ef9974d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bents_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.green_bank_observatory",
+  "kind": "static-structure",
+  "title": "Green Bank Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.green_bank_observatory",
+        "output": "assets/places/dn/dnz/green_bank_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8c57e103fc4386cb39a6360f0db38e85fdc887d5e7621f1f0f49bd6492c51c4e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "green_bank_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

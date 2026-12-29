@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_bartle_frere",
+  "kind": "static-structure",
+  "title": "Mount Bartle Frere",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_bartle_frere",
+        "output": "assets/places/rh/rhz/mount_bartle_frere/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21bf1b8ec113b7b8c4dcd6128f83c7a2b31173ec23e32d7855e4f8252d60efb1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_bartle_frere",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

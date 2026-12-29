@@ -1,0 +1,200 @@
+{
+  "id": "cape_romain_national_wildlife_refuge",
+  "title": "Cape Romain National Wildlife Refuge",
+  "assetId": "molen.worldgen.structure.cape_romain_national_wildlife_refuge",
+  "quallaRank": 911,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.56388888888888,
+    "latitude": 32.9925
+  },
+  "visualBrief": "Cape Romain excerpt with tidal marsh, low barrier shores and darker wooded uplands.",
+  "referencePages": [
+    "https://qualla.com/a/cape-romain-national-wildlife-refuge-wp",
+    "https://qualla.com/cape-romain-national-wildlife-refuge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/285/412.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/286/412.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4570/6599.png",
+    "https://commons.wikimedia.org/wiki/File:Boneyard_beach_bulls_island.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dj/djz/cape_romain_national_wildlife_refuge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13650,
+      -55,
+      -12050
+    ],
+    "max": [
+      13650,
+      24.703704833984375,
+      12050
+    ]
+  },
+  "size": [
+    27300,
+    79.70370483398438,
+    24100
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185948,
+    "sha256": "sha256:8b3b33c308850e5dee2608e9cceed6fffdfae75620ef8a3d5558df2053aa1949"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        20936.372190941092,
+        18275.851852416992,
+        23394.750361617207
+      ],
+      "lookAt": [
+        0,
+        -15.148147583007812,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        9355.191415192377,
+        6809.851852416992,
+        32533.64869769622
+      ],
+      "lookAt": [
+        0,
+        -15.148147583007812,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        6575.04768218493,
+        38750.85185241699,
+        4409.947502748142
+      ],
+      "lookAt": [
+        0,
+        -15.148147583007812,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -327.6,
+    "scale": 189,
+    "focus": {
+      "center": [
+        0,
+        -15.148147583007812,
+        0
+      ]
+    },
+    "cameraYaw": 0.27999999999999997
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

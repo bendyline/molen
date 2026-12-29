@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quiver_tree_forest",
+  "kind": "static-structure",
+  "title": "Quiver Tree Forest",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quiver_tree_forest",
+        "output": "assets/places/k7/k7k/quiver_tree_forest/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf50622394aa0071904aa989dba95a28db00daad6c3b524e250d1854f0cfc72a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quiver_tree_forest",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

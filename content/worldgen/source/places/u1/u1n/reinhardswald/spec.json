@@ -1,0 +1,168 @@
+{
+  "id": "reinhardswald",
+  "title": "Reinhardswald",
+  "assetId": "molen.worldgen.structure.reinhardswald",
+  "quallaRank": 791,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.5166666666667,
+    "latitude": 51.516666666667
+  },
+  "visualBrief": "A section of the Reinhardswald’s broad dark forest canopy over the rolling uplands of Hesse.",
+  "referencePages": [
+    "https://qualla.com/a/reinhardswald-wp",
+    "https://qualla.com/reinhardswald/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/538/340.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/539/340.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8625/5447.png",
+    "https://commons.wikimedia.org/wiki/File:SababUrw1180473.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1n/reinhardswald/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7830,
+      -301,
+      -9070
+    ],
+    "max": [
+      7830,
+      95.14616394042969,
+      9070
+    ]
+  },
+  "size": [
+    15660,
+    396.1461639404297,
+    18140
+  ],
+  "mesh": {
+    "triangles": 51636,
+    "vertices": 154908,
+    "materials": 1,
+    "bytes": 6197800,
+    "sha256": "sha256:bbed56b5f03fd440d39a55e3982058b3fe1deade616430503c875d688d29f05e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        10903.778282722482,
+        10055.473081970216,
+        17784.514054683346
+      ],
+      "lookAt": [
+        0,
+        -102.92691802978516,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2245.6129406870946,
+        4432.073081970215,
+        22381.2256920978
+      ],
+      "lookAt": [
+        0,
+        -102.92691802978516,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3773.7234517860293,
+        25655.873081970214,
+        3665.095315191698
+      ],
+      "lookAt": [
+        0,
+        -102.92691802978516,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -301,
+    "scale": 126,
+    "focus": {
+      "center": [
+        0,
+        -102.92691802978516,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

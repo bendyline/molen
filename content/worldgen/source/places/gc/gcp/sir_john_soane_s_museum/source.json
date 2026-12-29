@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sir_john_soane_s_museum",
+  "kind": "static-structure",
+  "title": "Sir John Soane's Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sir_john_soane_s_museum",
+        "output": "assets/places/gc/gcp/sir_john_soane_s_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21ee934d08fe524e82affb4c53d9aa1f51fa3977817fd86e9fba116e21cd57fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sir_john_soane_s_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

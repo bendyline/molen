@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.transfer_house_decatur_illinois",
+  "kind": "static-structure",
+  "title": "Transfer House (Decatur, Illinois)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.transfer_house_decatur_illinois",
+        "output": "assets/places/dp/dp0/transfer_house_decatur_illinois/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e77b9a8dee8ccdae86cd670564791811131b8fbaeffa37345a12d5637b9be6a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "transfer_house_decatur_illinois",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

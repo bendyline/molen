@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cave_of_the_apocalypse",
+  "kind": "static-structure",
+  "title": "Cave of the Apocalypse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cave_of_the_apocalypse",
+        "output": "assets/places/sw/swd/cave_of_the_apocalypse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39f4c688a5681e58d28b448cea7ac116927e33e040be459e5bee4f8fcdf15837"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cave_of_the_apocalypse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dunfermline_abbey",
+  "kind": "static-structure",
+  "title": "Dunfermline Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dunfermline_abbey",
+        "output": "assets/places/gc/gcv/dunfermline_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c1799a7978e8917fed3b4f68c8b1f76f22c8797d46b3bd581cfc2275c17b1cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dunfermline_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

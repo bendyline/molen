@@ -63,10 +63,16 @@ export const site={
 };
 const form={};
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('967353'),B=C('875243'),U=C('697656'),P=C('b38e69'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const stone=(x,z,w,h,t,a,c=P,y=0)=>{
@@ -78,6 +84,12 @@ export function build(out,d){
  stone(x+Rx*cos(a),z+Rz*sin(a),scale*1.32,scale,scale,a,i%3?A:Q,y)
  }};
 l(0,0,[[-.61,14.75,12.6],[1.7,13.95,11.4]],T,'base',d?24:14);let n=d?28:14;for(let i=0;i<n;i++){let a=tau*i/n,c=tau*(i+1)/n;f(13.6*cos(a),2.03,11.03*sin(a),13.6*cos(c),2.03,11.03*sin(c),1.17,1.31+.41*cos(i),P,'stone')}for(let s of sides){b(s*4,1.63,0,1,1.31,20,A);b(0,1.51,s*4,25,1.31,1,A)}b(-7,1.51,0,12,1.31,.94,T);if(d)boulders(0,0,13.71,11.09,39,.76,2.39);if(d>1)boulders(0,0,14.24,12.25,92,.63,1.43)
+  function exteriorDetails(){
+    l(0,0,[[1.56,13.41,11.36],[2.51,11.71,9.14],[3.21,6.55,4.39],[3.51,2.41,2.11]],T,'stone',d?24:12);
+ if(d>1)for(let i=0;i<3&&room(1550);i++)boulders(0,0,3.38+i*3,2.72+i*3,27,.63,3.39-.31*i);
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

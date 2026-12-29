@@ -61,18 +61,26 @@ export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c6a574'),Q=C('ddbd8c');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const stone=(x,z,w,h,t,a,c=P,y=0)=>{
  const r=w*.5,v=t*.5;
- l(x,z,[[y-h*.12,r*1.04,v],[y+h*.59,r,v*.86],[y+h*.9,r*.8,v*.84],[y+h,r*.47,v*.63]],c,'stone',d?7:5,a);
+ l(x,z,[[y-h*.12,r*1.04,v],[y+h*.59,r,v*.86],[y+h*.9,r*.8,v*.84],[y+h,r*.81,v*.76]],c,'stone',d?7:5,a);
  };
  const boulders=(x,z,Rx,Rz,count,h,y=0)=>{for(let i=0;i<count;i++){
  let a=tau*i/count,scale=h*(.85+.37*sin(i*4.31));
  stone(x+Rx*cos(a),z+Rz*sin(a),scale*1.32,scale,scale,a,i%3?A:Q,y)
  }};
-for(let [x,z,w,h]of [[-11,0,10,18],[-1,1,7,16],[7,-2,7,20.9],[14,-3,4,12],[21,3,5.3,14]]){stone(x,z,w,h,w*.97,.7,Q);if(d)for(let j=1;j<12;j++){let a=j/12,r=w*(.485-.06*a-.21*a**6);l(x,z,[[h*a,r],[h*a+.22,r*.99]],j%3?P:W,'stone',7,.7)}}f(-11,12,0,-1,12.6,1,6,5.25,P,'stone');if(d)boulders(0,0,19,8,d===1?24:61,d===1?1.51:1.37)
+for(let [x,z,w,h]of [[-11,0,10,18],[-1,1,7,16],[7,-2,7,20.9],[14,-3,4,12],[21,3,5.3,14]]){stone(x,z,w,h,w*.97,.7,Q);if(d)for(let j=1;j<12;j++){let a=j/12,r=w*(.485-.06*a-.092*a**7);l(x,z,[[h*a,r],[h*a+.22,r*.99]],j%3?P:W,'stone',7,.7)}}f(-11,12,0,-1,12.6,1,6,5.25,P,'stone');if(d)boulders(0,0,19,8,d===1?24:61,d===1?1.51:1.37)
+  function exteriorDetails(){
+    if(d>1)for(let [x,z,w,h] of [[-11,0,10,18],[-1,1,7,16],[7,-2,7,20.9],[14,-3,4,12],[21,3,5.3,14]]){
+ let r=w*.412;
+ l(x,z,[[h-.61,r],[h+.068,r*1.01],[h+.37,r*.89]],W,'stone',9,.69);
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

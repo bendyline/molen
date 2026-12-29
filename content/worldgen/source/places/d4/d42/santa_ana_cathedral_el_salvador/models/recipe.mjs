@@ -89,15 +89,23 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  // Retain major openings before secondary moldings when reducing detail.
+  const source=out,limit=[1000,4000,16000,64000][d]; let tris=0;
+  const fits=n=>tris+n<=limit;
+  out={addTriangle(...p){tris++;source.addTriangle(...p)},addQuad(...p){tris+=2;source.addQuad(...p)},
+    addConvexPolygon(...p){tris+=p[2].length-2;source.addConvexPolygon(...p)}};
+  const reveals=[],belfries=[];
+  const pointed=true,small=false;
+
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
   // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
+  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(1.45*w,h*.58)){
     const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
     for(let j=0;j<=n;j++){
       const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
+      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.pow(Math.max(0,1-Math.abs(Math.cos(a))),.61)]);
     }
     const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
     fan(out,slot,a,c);
@@ -120,7 +128,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('f1e4cd'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('32434b'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -133,6 +141,8 @@ export function build(out,d){
     lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
   }
   function windowBay(F,u,y,w,h,arched=true,c=light){
+    if(small){y+=h*.135;h*=.73;w*=.61}
+    reveals.push([F,u,y,w,h,arched,c]);
     if(arched)arch(F,u,y,w,h,glass);
     else band('window',F,u,w,y,y+h,glass);
     if(d>=2){
@@ -143,7 +153,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=21.5, b=44.5, H=23,pitch=6,style="twin flat rose aisle",bays=8, T=40, tw=4.83, domes=0, masonry=rgb("efe2cb"),topColor=slate;
+  const w=21.5, b=44.5, H=23,pitch=6,style="twin spire rose aisle",bays=8, T=40, tw=4.83, domes=0, masonry=rgb("e6d5b7"),topColor=rgb("8f8375");
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -184,7 +194,8 @@ export function build(out,d){
     if(has('stripe'))for(let j=1;j<=6;j++)box('trim',0,0,a+.06,b+.06,e*j/7,e*j/7+.3,light);
   }
   function bell(x,z,h,t){
-    const tower=has('spire')?h*.65:h*.94,oct=has('oct');
+    const tower=has('spire')?h*.815:h*.94,oct=has('oct');
+    belfries.push([x,z,h,t,tower]);
     if(oct)cyl('wall',x,z,0,tower,t*1.08,masonry,8);
     else box('wall',x,z,t,t,0,tower,masonry);
     if(d){
@@ -236,6 +247,133 @@ export function build(out,d){
       if(domes>=7)for(let x of [-1,1])lantern(x*.81*a,0,e+pitch*.45,r*.39,r*.68);
     }
   }
+
+  // Exterior treatment. Dimensions refer to wall planes of the existing local plan.
+  const seam=rgb('51453a'),trimColor=light;
+  const jamb=(F,u,y,W,h,z=.24,C=light)=>{
+    const t=Math.min(.175,W*.24)
+    for(const s of [-1,1])band('trim',F,u+s*W,t*.57,y-.09,y+h,C,z+.02,-.038)
+    band('trim',F,u,W+t,y-.146,y-.038,C,z+.084,-.095)
+  }
+  function lancet(F,u,y,W,h,depth=.29,col=glass){
+    arch(F,u,y,W,h,col,'window',depth)
+    if(d>=2){
+      arch(F,u,y-.036,W*1.14,h+.22,light,'trim',depth-.077)
+      band('trim',F,u,Math.min(.06,W*.115),y,y+h-.22,light,depth+.074)
+    }
+  }
+  function group(F,N,W,y,h,z){
+    for(let j=0;j<N;j++)lancet(F,(j-(N-1)*.5)*W*2.45,y,W,h,z)
+  }
+  function gate(F,u,Y,W,height,depth,base){
+    for(let i=0;i<(d===3?5:d===2?3:1);i++){
+      const v=i*(d===3?.105:.16)
+      arch(F,u,Y,W+v+.17,height+v+.18,i%2?masonry:light,'trim',depth-.045*i)
+    }
+    arch(F,u,Y,W,height,base,'door',depth+.041)
+    if(d>=2){
+      band('trim',F,u,.042,Y,Y+height*.77,seam,depth+.09)
+      for(const s of [-1,1])for(let j=0;j<3;j++){
+        const x=u+s*(W+.11+.15*j)
+        band('trim',F,x,.064,Y,Y+height*.68,light,depth+.09-.041*j)
+        band('trim',F,x,.104,Y+height*.66,Y+height*.695,light,depth+.13-.041*j)
+      }
+      if(d===3)for(let j=-7;j<=7;j++)band('trim',F,u+j*.124*W,.012,Y+.04,Y+height*.718,seam,depth+.06)
+    }
+  }
+  const frontActual=has('west')?walls(0,b-tw*.65,tw,tw)[0][0]:front;
+
+  if(d){
+    const W=Math.min(2.03,has('west')?tw*.57:a*.28)
+    gate(frontActual,0,.12,W,Math.min(H*.54,W*3.41),.73,wood)
+    
+    
+    
+  }
+
+  const useTimber=false,useStave=false,useGothic=true,useClassical=false;
+
+  // Projecting cornices and ridge flashing remain legible at district range.
+  if(d && fits(44)){
+    box('trim',0,0,a+.184,b+.184,e-.245,e-.109,light)
+    if(aisle)box('trim',0,0,c+.122,b-.267,H-.242,H-.113,light)
+    box('roof',0,0,.157,b-.125,H+pitch-.125,H+pitch+.115,topColor)
+  }
+  if(d>=2){
+    for(const [x,z,h,t,Y] of belfries){
+      if(!fits(1012))break
+      if(has('oct')){
+        for(const j of [.675,.932])cyl('trim',x,z,Y*j,Y*j+.135,t*1.163,light,8)
+        continue
+      }
+      for(const [F] of walls(x,z,t,t)){
+        for(const s of [-1,1]){
+          band('trim',F,s*t*.886,t*.081,.21,Y*.68,useTimber?light:masonry,.163)
+          if(!small)band('trim',F,s*t*.41,t*.049,.725*Y,.87*Y,light,.295)
+        }
+        if(!small)arch(F,0,.721*Y,t*.456,.23*Y,light,'trim',.163)
+      }
+      for(const p of [.65,.945])box('trim',x,z,t+.096,t+.096,Y*p,Y*p+.151,light)
+      if(useGothic && has('spire'))for(const i of [-1,1])for(const j of [-1,1]){
+        box('wall',x+i*.88*t,z+j*.88*t,.13*t,.13*t,Y-.18,Y+t*.31,masonry)
+        hip(out,'roof',x+i*.88*t,z+j*.88*t,Y+t*.31,t*.82,.15*t,.15*t,.028,.028,light)
+      }
+    }
+    // A shallow backing follows the window arch, with deeper jambs and a sill at its foot.
+    for(const [F,u,y,W,h,arched,C] of reveals){
+      if(!fits(124))break
+      const m=Math.min(.17,W*.24)
+      const rise=arched?(pointed?Math.min(1.45*W,h*.58):Math.min(W,h*.45)):0
+      if(arched)arch(F,u,y-.028,W+m,h+m+.028,C,'trim',.087)
+      else band('trim',F,u,W+m,y+h,y+h+m,C,.161)
+      for(const s of [-1,1])band('trim',F,u+s*(W+m*.41),m*.52,y,y+h-rise,C,.179)
+      if(useClassical&&arched)band('trim',F,u,m*.79,y+h-.09,y+h+m+.16,C,.222)
+    }
+    if(useGothic)for(const [F] of walls(0,0,a,b).slice(2)){
+      for(let i=0;i<=bays;i++){
+        if(!fits(72))break
+        const u=(i*2/bays-1)*(b-.39),m=Math.min(.425,b/bays*.15)
+        for(let j=0;j<3;j++){
+          const y=.15+j*.286*e,h=y+.286*e,depth=.58+(2-j)*.26
+          band('wall',F,u,m,y,h,masonry,depth)
+          band('trim',F,u,m+.036,h-.115,h+.02,light,depth+.081)
+        }
+      }
+    }
+  }
+  if(d===3){
+    for(const [F,u,y,W,h,arched,C] of reveals){
+      if(!fits(454))break
+      const m=Math.min(W*.077,.043),rise=arched?Math.min(W*1.45,h*.56):0
+      const top=y+h-rise*.68
+      if(useGothic && arched && W>.58){
+        for(const s of [-1,1]){
+          arch(F,u+s*W*.48,y+.074,W*.446,h*.797,C,'trim',.148)
+          arch(F,u+s*W*.48,y+.078,W*.384,h*.758,glass,'window',.165)
+        }
+        const R=Math.min(W*.243,h*.071)
+        roundel(F,u,y+h*.877,R,.213,C)
+        roundel(F,u,y+h*.877,.7*R,.232,glass,'window')
+      }else if(!small&&W>.312){
+        if(W>.46)for(const s of [-1,1])band('trim',F,u+s*W*.496,m*.67,y,top,C,.211)
+        for(let t of [.207,.691])if(y+h*t<top-.042)band('trim',F,u,W,y+h*t,y+h*t+m*1.56,C,.224)
+      }
+      band('trim',F,u,W+.141,y-.195,y-.144,C,.274)
+    }
+    if(useTimber)for(const [F,B] of walls(0,0,a,b)){
+      for(let s of [-1,1])band('trim',F,s*(B-.101),.098,.18,e,light,.185)
+      if(useStave){
+        for(let u=-B+.25;u<B-.18;u+=.235)if(fits(12))band('trim',F,u,.023,.219,e-.28,seam,.047)
+      }else{
+        for(let y=.314;y<e-.27;y+=.178)if(fits(12))band('wall',F,0,B,y,y+.031,masonry,.052)
+      }
+    }
+    if(useClassical)for(const [F,B] of walls(0,0,a,b)){
+      const count=Math.ceil(B*3)
+      for(let i=0;i<count;i++)if(fits(12))band('trim',F,B*((2*i+1)/count-1),.114,e-.387,e-.223,light,.149)
+    }
+  }
+
 
 }
 

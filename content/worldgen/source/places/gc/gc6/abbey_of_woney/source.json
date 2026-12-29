@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abbey_of_woney",
+  "kind": "static-structure",
+  "title": "Abbey of Woney",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abbey_of_woney",
+        "output": "assets/places/gc/gc6/abbey_of_woney/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a7ef1b659e9e0966f2ec98594db20bbd3ed3fa7f8a036aa48202ee27bce72e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abbey_of_woney",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_st_joseph_ontario",
+  "kind": "static-structure",
+  "title": "Fort St. Joseph (Ontario)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_st_joseph_ontario",
+        "output": "assets/places/f0/f0h/fort_st_joseph_ontario/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:739e55eb7dbf3eaaa5051872d39feed2e85e2877732c1dc15e2e870ff308f440"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_st_joseph_ontario",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

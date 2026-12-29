@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.escondido_public_library",
+  "kind": "static-structure",
+  "title": "Escondido Public Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.escondido_public_library",
+        "output": "assets/places/9m/9mu/escondido_public_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9fa1cb822044b2d6f84fae3501a1b1d244868629671604380a1222c7127e3533"
+      }
+    ],
+    "generators": [
+      {
+        "id": "escondido_public_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

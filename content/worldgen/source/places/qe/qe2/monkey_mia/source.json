@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monkey_mia",
+  "kind": "static-structure",
+  "title": "Monkey Mia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monkey_mia",
+        "output": "assets/places/qe/qe2/monkey_mia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c9c7329407f73873a415d0cde42d9da29fec4668c6796ceaa20795536edc612"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monkey_mia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

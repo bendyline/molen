@@ -88,7 +88,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const stone=rgb('bf8057'),pale=rgb('e3c58d'),glass=rgb('354048'),tile=rgb('9d4e36'),green=rgb('347763');
+  const stone=rgb('cc955c'),pale=rgb('e3c58d'),glass=rgb('354048'),tile=rgb('9d4e36'),green=rgb('96855b');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const lancet=(F,u,y,w,h,n=1,head='pointed')=>opening(out,F,u,y,w,h,{
@@ -136,7 +136,7 @@ export function build(out,d){
   opening(out,facade([-4,22.86],[1,0]),0,0,5.3,8.37,{head:'round',glassSlot:'door',glass:rgb('593723'),frame:pale,frameWidth:d?.63:0,frameDepth:.61,d:.12});
   if(!d)return;
   for(const [F,a] of walls(tx,tz,4.24,4.17)){
-    for(const u of [-1.29,1.29])lancet(F,u,19.86,1.68,3.01,1,'round');
+    for(const u of [-1.859,0,1.859])lancet(F,u,19.72,1.328,3.121,0,'round');
     for(const y of [8.24,12.08,15.24,17.89,23.23])band('trim',F,0,a-.18,y,y+.34,green,.19);
     if(d>=2)for(let j=-4;j<=4;j++)for(let k=0;k<4;k++){
       const x=j*.78,y=9.21+k*.73+(Math.abs(j)%2)*.33;
@@ -151,6 +151,11 @@ export function build(out,d){
       lancet(facade([2.38,18+s*4.18],[s,0]),j*6.69,2.17,2.11,4.25,1,'round');
     }
   }
+
+
+if(d>=2)for(let [F,u] of walls(tx,tz,4.24,4.17)){
+      for(let i=-5;i<=5;i++)for(let j of [15.737,17.121,22.96])band('trim',F,i*.666,.197,j,j+.418,(i%2)?pale:tile,.319);
+    }
 }
 
 export const skyline = (out)=>build(out,0);

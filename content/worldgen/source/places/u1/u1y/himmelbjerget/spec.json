@@ -1,0 +1,173 @@
+{
+  "id": "himmelbjerget",
+  "title": "Himmelbjerget",
+  "assetId": "molen.worldgen.structure.himmelbjerget",
+  "quallaRank": 2671,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.68504722,
+    "latitude": 56.10516944
+  },
+  "visualBrief": "Himmelbjerget. A 25 m brick lookout above the wooded lakeside summit.",
+  "referencePages": [
+    "https://qualla.com/a/himmelbjerget-wp",
+    "https://www.openstreetmap.org/#map=15/56.10516944/9.68504722",
+    "https://qualla.com/himmelbjerget/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17264/10186.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17265/10186.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17266/10186.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17264/10187.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17265/10187.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17266/10187.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8632/5093.png",
+    "https://commons.wikimedia.org/wiki/File:Lake_Juls%C3%B8_from_Himmelbjerget_2017-08-19_1.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1y/himmelbjerget/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story dimensions with estimated brickwork, apertures and cornice profile.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -426,
+      -96,
+      -370
+    ],
+    "max": [
+      426,
+      50,
+      370
+    ]
+  },
+  "size": [
+    852,
+    146,
+    740
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681460,
+    "sha256": "sha256:f2075ffd007579edeb0ee092bc38bb82f18f0709ff6c1c105dd109185768e5cc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        553.2366954324556,
+        249.64,
+        808.6638354885027
+      ],
+      "lookAt": [
+        0,
+        -23,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        157.8783981957081,
+        190,
+        1044.61686841787
+      ],
+      "lookAt": [
+        0,
+        -23,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        185.6263625020635,
+        1186.84,
+        163.0686356852614
+      ],
+      "lookAt": [
+        0,
+        -23,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -96,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -23,
+        0
+      ]
+    },
+    "cameraYaw": 0.14999999999999997
+  }
+}

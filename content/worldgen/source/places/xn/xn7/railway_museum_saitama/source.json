@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.railway_museum_saitama",
+  "kind": "static-structure",
+  "title": "Railway Museum (Saitama)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.railway_museum_saitama",
+        "output": "assets/places/xn/xn7/railway_museum_saitama/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00962f38632261db4a79765b8b10504aac4801315429c62b202341cb68f8882c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "railway_museum_saitama",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

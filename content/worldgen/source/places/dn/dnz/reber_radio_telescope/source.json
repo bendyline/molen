@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.reber_radio_telescope",
+  "kind": "static-structure",
+  "title": "Reber Radio Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.reber_radio_telescope",
+        "output": "assets/places/dn/dnz/reber_radio_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e78af4c954d93a108fb998b981be096b9d325d9f0a92181a779082dafe0c59eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "reber_radio_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

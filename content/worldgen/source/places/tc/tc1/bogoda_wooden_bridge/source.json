@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bogoda_wooden_bridge",
+  "kind": "static-structure",
+  "title": "Bogoda Wooden Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bogoda_wooden_bridge",
+        "output": "assets/places/tc/tc1/bogoda_wooden_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd7ba4aee51da678f909cb52385796a80889b6937c5eef8c68f8a251d8a0f403"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bogoda_wooden_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

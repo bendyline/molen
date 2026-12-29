@@ -99,7 +99,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d) {
-  const buff=rgb('d1a069'),terra=rgb('9a4a37'),frame=rgb('f1dbc0'),glass=rgb('42565d'),slate=rgb('4c545b');
+  const buff=rgb('c19a77'),terra=rgb('9a4a37'),frame=rgb('f1dbc0'),glass=rgb('42565d'),slate=rgb('4c545b');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
@@ -147,7 +147,7 @@ export function build(out,d) {
     box('wall',x,-13.21,.41,.42,3.28,4.44,terra);
     if(d)box('trim',x,-13.21,.53,.51,3.12,3.44,frame);
     if(j===2)continue;
-    const count=[3,5,9,17][d];
+    const count=[3,7,17,39][d];
     for(let i=0;i<count;i++){
       const u=3.82*((i+.5)/count-.5), y=3.14+1.13*Math.sqrt(Math.max(0,1-u*u/3));
       box('wall',x+1.91+u,-13.21,1.91/count,.4,y,4.63,terra);
@@ -168,6 +168,7 @@ export function build(out,d) {
   }
   for(let j=0;j<6;j++)box('foundation',-1,-13.93-j*.33,1.97,.17,0,.78-j*.127,frame);
   if(d===3)for(let j=0;j<39;j++)box('trim',-8.6+j*.395,-13.43,.063,.065,5.56,6.28,frame);
+  if(d){box('trim',-1,-13.376,7.747,.188,6.385,6.533,terra);for(let j=-13;j<=13;j++)box('trim',-1+.592*j,-13.376,.093,.12,5.522,6.481,frame)}
 }
 
 export const skyline = (out)=>build(out,0);

@@ -10,11 +10,12 @@
     "longitude": 151.22479234,
     "latitude": -33.89166251
   },
-  "visualBrief": "Sydney Cricket Ground with a grass oval and cricket strip.",
+  "visualBrief": "Sydney Cricket Ground — Double tiers of pale columns under a green pavilion roof with a small triangular central pediment and a flagpole.",
   "referencePages": [
     "https://qualla.com/a/sydney-cricket-ground-wp",
     "https://www.openstreetmap.org/way/4000006",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15074/9833.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15074/9833.png",
+    "https://commons.wikimedia.org/wiki/File:SCG_members.jpg"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -117,39 +118,45 @@
     }
   },
   "limitations": [
-    "Schematic sports or performance site. Field dimensions, seats, roof depth, structural rhythm and elevation are estimated. Plan proportions are illustrative."
+    "Schematic sports or performance site. Field dimensions, seats, roof depth, structural rhythm and elevation are estimated. Plan proportions are illustrative.",
+    "Visible stand finishes and profiles follow the photograph, including its historical period where applicable. Structural depths, spacing, secondary elevations and colors are approximate. Field center and heading retained."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -109.62000274658203,
+      -109,
       -0.9300000071525574,
-      -99.12000274658203
+      -98.5
     ],
     "max": [
-      109.62000274658203,
-      46.7599983215332,
-      99.12000274658203
+      109,
+      41.70800018310547,
+      104.06999969482422
     ]
   },
   "size": [
-    219.24000549316406,
-    47.68999832868576,
-    198.24000549316406
+    218,
+    42.638000190258026,
+    202.56999969482422
   ],
   "mesh": {
-    "triangles": 14384,
-    "vertices": 29244,
-    "materials": 1,
-    "bytes": 1226916,
-    "sha256": "sha256:ab0b6d7869a44dfe1ad7fc62e2da3f305ee6670719381168d210f5a76abd7227"
+    "triangles": 63988,
+    "vertices": 128452,
+    "materials": 2,
+    "bytes": 5394084,
+    "sha256": "sha256:605aee2bf8edd868824adbf76c7fd4812b64e04a85fb6e291cbb147bad70b880"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
       "uv": "repeats"
     }
   ],

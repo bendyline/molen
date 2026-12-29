@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.asuka_historical_museum",
+  "kind": "static-structure",
+  "title": "Asuka Historical Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.asuka_historical_museum",
+        "output": "assets/places/xn/xn0/asuka_historical_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52692da51496147cef003e881258da3ee2c806d1832dc0a80181b574bca55f6c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "asuka_historical_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

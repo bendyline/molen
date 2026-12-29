@@ -1,0 +1,224 @@
+{
+  "id": "duluth_depot",
+  "title": "Duluth Depot",
+  "assetId": "molen.worldgen.structure.duluth_depot",
+  "quallaRank": 1010,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -92.10394556,
+    "latitude": 46.78104804
+  },
+  "visualBrief": "Duluth Depot — Two steep silver-gray conical roofs cap projecting tower bays.",
+  "referencePages": [
+    "https://qualla.com/a/duluth-depot-wp",
+    "https://www.openstreetmap.org/way/1245663009",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4000/5777.png",
+    "https://commons.wikimedia.org/wiki/File:DuluthDepot.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/cb/cbq/duluth_depot/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 11 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/1245663009 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -58.332000732421875,
+      -0.6899999976158142,
+      -18.777999877929688
+    ],
+    "max": [
+      58.332000732421875,
+      25.672042846679688,
+      20.701078414916992
+    ]
+  },
+  "size": [
+    116.66400146484375,
+    26.3620428442955,
+    39.47907829284668
+  ],
+  "mesh": {
+    "triangles": 27700,
+    "vertices": 55752,
+    "materials": 3,
+    "bytes": 2341924,
+    "sha256": "sha256:13357dee9cc9e597ab6b2283908f14609559c85569f0a761700fdc2951a1f1cb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        70.12560118786477,
+        78.73286304593087,
+        115.0162997181902
+      ],
+      "lookAt": [
+        0,
+        13.401022225618362,
+        0.6385393142700195
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        14.44223767374814,
+        42.5670225918293,
+        144.57918688471634
+      ],
+      "lookAt": [
+        0,
+        13.401022225618362,
+        0.6385393142700195
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        24.269993291459787,
+        179.06390430569647,
+        24.209911156624827
+      ],
+      "lookAt": [
+        0,
+        13.401022225618362,
+        0.6385393142700195
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        13.401022225618362,
+        0.6385393142700195
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

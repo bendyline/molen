@@ -35,12 +35,20 @@
       "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16113/10139.png",
       "license": "Mapzen Terrain Tiles, open data (USGS, SRTM and other sources). https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "facts": "Terrarium elevations at model control points, metres. See terrainSamples."
+    },
+    {
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=173.9396124,-39.3932089,174.189832,-39.1995689",
+      "license": "CC BY 4.0",
+      "creator": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+      "date": "2026-12-28",
+      "facts": "An unusually clear circular forest margin surrounds the pale central cone."
     }
   ],
   "estimates": [
     "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
     "Crest height adjusted locally to the story summit at 2518 m. The outline and sub-grid crags are approximate.",
-    "Vent radius and depth estimated for the static summit profile at this resolution."
+    "Vent radius and depth estimated for the static summit profile at this resolution.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "terrainSamples": [
     {

@@ -90,7 +90,7 @@ const block=(out,slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z
 const turn=(out,slot,x,z,rows,n,c)=>lathe(out,slot,[x,z],rows.map(([y,r,s=r])=>[y,r,s]),n,c,{capBottom:true});
 
 export function build(out,d){
- const gray=rgb('abaead'),roof=rgb('d3d2c9'),base=rgb('999992'),dark=rgb('3b464d'),orange=rgb('e97627'),navy=rgb('203d53'),glass=rgb('48646d'),steel=rgb('737c82'),safety=rgb('df9c39');
+ const gray=rgb('abaead'),roof=rgb('d3d2c9'),base=rgb('999992'),dark=rgb('3b464d'),orange=rgb('de672f'),navy=rgb('2d343e'),glass=rgb('48646d'),steel=rgb('737c82'),safety=rgb('df9c39');
  const b=(...args)=>block(out,...args);
  const hall=(x,z,w,l,y)=>{
   b('base',x,-.58,z,w+.21,.97,l+.21,base);
@@ -163,6 +163,7 @@ export function build(out,d){
   for(let i=0;i<48;i++)b('roof',-17.64+i*.75,7.644,4.98,.073,.063,13.98,gray);
   for(let i=0;i<24;i++)b('roof',-1.6+i*.69,9.353,-10.88,.062,.057,17.89,gray);
  }
+  if(d>1)for(let k=-8;k<=8;k++)entry('iron',k*.664,.317,.196,.072,3.771,.097,steel)
 }
 
 export const skyline = (out)=>build(out,0);

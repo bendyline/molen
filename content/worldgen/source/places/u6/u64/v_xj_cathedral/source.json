@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.v_xj_cathedral",
+  "kind": "static-structure",
+  "title": "Växjö Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.v_xj_cathedral",
+        "output": "assets/places/u6/u64/v_xj_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0510d1b0da9294f5d5c324d4019188912d1659c6436be55ecf453ce41d5485d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "v_xj_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

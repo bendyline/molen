@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kurumbera_fort",
+  "kind": "static-structure",
+  "title": "Kurumbera Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kurumbera_fort",
+        "output": "assets/places/tg/tgy/kurumbera_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0776b4636dc86eaef9906d5809c09ae1fe2b496ed5383306b021f9823118e9fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kurumbera_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

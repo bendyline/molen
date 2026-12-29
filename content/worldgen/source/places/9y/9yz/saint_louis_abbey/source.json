@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_louis_abbey",
+  "kind": "static-structure",
+  "title": "Saint Louis Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_louis_abbey",
+        "output": "assets/places/9y/9yz/saint_louis_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10db27cdd7a2fa27d682e4d24dffc4dd1d0e65a30f9eb67f10abd68c216eb8c3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_louis_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

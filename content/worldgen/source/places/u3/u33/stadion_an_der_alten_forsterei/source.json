@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stadion_an_der_alten_forsterei",
+  "kind": "static-structure",
+  "title": "Stadion An der Alten Försterei",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stadion_an_der_alten_forsterei",
+        "output": "assets/places/u3/u33/stadion_an_der_alten_forsterei/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d0b17d1928d39794fa1290ea57edd7552f55dffaa1156d3b678ca18f81f5be8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stadion_an_der_alten_forsterei",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

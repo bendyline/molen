@@ -1,0 +1,170 @@
+{
+  "id": "franklin_dam_controversy",
+  "title": "Franklin Dam Controversy",
+  "assetId": "molen.worldgen.structure.franklin_dam_controversy",
+  "quallaRank": 1155,
+  "category": "dam",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 145.76055556,
+    "latitude": -42.3775
+  },
+  "visualBrief": "Wild forest and the unimpounded Franklin River sweeping under steep slopes in southwestern Tasmania.",
+  "referencePages": [
+    "https://qualla.com/a/franklin-dam-controversy-wp",
+    "https://www.openstreetmap.org/#map=15/-42.3775/145.76055556",
+    "https://qualla.com/franklin-dam-controversy/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14825/10324.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14826/10324.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14825/10325.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14826/10325.png",
+    "https://commons.wikimedia.org/wiki/File:Franklin_meets_Gordon_River_Tasmania_1.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r0/r0r/franklin_dam_controversy/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The local river reach follows the recorded bends, with estimated water level and width. The proposed dam was never built. No dam is represented.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -825,
+      -280,
+      -790
+    ],
+    "max": [
+      825,
+      165,
+      790
+    ]
+  },
+  "size": [
+    1650,
+    445,
+    1580
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:ae69287d40ef004d73f35f5023745c5dc559f9ba8aae56273a86a6c570fc40e5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -578.8487626514341,
+        1097.5,
+        1807.0529488581412
+      ],
+      "lookAt": [
+        0,
+        -57.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1409.533276696188,
+        355,
+        1483.014477975892
+      ],
+      "lookAt": [
+        0,
+        -57.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -28.692777100414233,
+        2285.5,
+        477.6389583589951
+      ],
+      "lookAt": [
+        0,
+        -57.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -280,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        -57.5,
+        0
+      ]
+    },
+    "cameraYaw": -0.76
+  }
+}

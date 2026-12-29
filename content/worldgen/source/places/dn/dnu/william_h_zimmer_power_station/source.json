@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.william_h_zimmer_power_station",
+  "kind": "static-structure",
+  "title": "William H. Zimmer Power Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.william_h_zimmer_power_station",
+        "output": "assets/places/dn/dnu/william_h_zimmer_power_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e0f9e5e78549e9b34d22920a891ba7b148b1cfe21589c6f49e76cf691433def"
+      }
+    ],
+    "generators": [
+      {
+        "id": "william_h_zimmer_power_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

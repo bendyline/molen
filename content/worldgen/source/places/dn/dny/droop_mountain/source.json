@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.droop_mountain",
+  "kind": "static-structure",
+  "title": "Droop Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.droop_mountain",
+        "output": "assets/places/dn/dny/droop_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd70afa1b235cc4b484bc2e33df210ffff68b08e6f1ad4186f699a9b4fc872bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "droop_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

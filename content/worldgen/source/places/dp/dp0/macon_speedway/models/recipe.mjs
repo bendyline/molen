@@ -98,8 +98,8 @@ function build(out, level) {
   const track = ["track", "dirt", "bank"].includes(layoutType);
   const X = track ? px + (R - px) * 0.55 : px, Z = track ? pz + (T - pz) * 0.55 : pz;
   if (track) {
-    strip(px - 0.19, pz - 0.19, -0.39, X, Z, -0.39, rank === 642 ? 4.38 : 0.64, 0.62, rank === 642 ? "a09c96" : rank === 484 ? "ae6a39" : "bb613e");
-    if (L) for (let k = 1; k < 6; k++) {
+    strip(px - 0.19, pz - 0.19, -0.39, X, Z, -0.39, rank === 642 ? 4.38 : 1.264, 0.62, rank === 642 ? "a09c96" : rank === 484 ? "71472d" : "bb613e");
+    if (L && rank !== 484) for (let k = 1; k < 6; k++) {
       const u = k / 6, a = px + (X - px) * u, b = pz + (Z - pz) * u;
       const floor = 0.23 + (rank === 642 ? 3.76 : 0.02) * u;
       strip(a, b, floor, a + 0.22, b + 0.22, floor, 0.038, 0.042, "efdecb");

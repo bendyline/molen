@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.altena_castle",
+  "kind": "static-structure",
+  "title": "Altena Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.altena_castle",
+        "output": "assets/places/u1/u1j/altena_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97105aa6ee5a640d0f7b39677c262735b1354f53c6f6e7972d8b02633a58a003"
+      }
+    ],
+    "generators": [
+      {
+        "id": "altena_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

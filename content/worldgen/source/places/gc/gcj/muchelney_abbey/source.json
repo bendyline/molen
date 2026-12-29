@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.muchelney_abbey",
+  "kind": "static-structure",
+  "title": "Muchelney Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.muchelney_abbey",
+        "output": "assets/places/gc/gcj/muchelney_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97dd06233feaac61b85070d71997ebcb12b6cb18f972e9a266a4198e2f941359"
+      }
+    ],
+    "generators": [
+      {
+        "id": "muchelney_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

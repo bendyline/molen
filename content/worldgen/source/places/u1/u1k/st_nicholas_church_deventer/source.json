@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_nicholas_church_deventer",
+  "kind": "static-structure",
+  "title": "St Nicholas Church, Deventer",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_nicholas_church_deventer",
+        "output": "assets/places/u1/u1k/st_nicholas_church_deventer/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1fc19b47bae037e7bf4e560b11402606d157a05422cdadfe1756c18f4d13e3e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_nicholas_church_deventer",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

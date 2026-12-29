@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_magnus_cathedral",
+  "kind": "static-structure",
+  "title": "St Magnus Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_magnus_cathedral",
+        "output": "assets/places/gf/gfm/st_magnus_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c8eb7adecc789ca7abb19b2ad82a9b097349ca899c717f7470a8d47a0e4e30a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_magnus_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "apsley_falls",
+  "title": "Apsley Falls",
+  "assetId": "molen.worldgen.structure.apsley_falls",
+  "quallaRank": 1331,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 151.76955833333,
+    "latitude": -31.050213888889
+  },
+  "visualBrief": "Apsley Falls. Two drops cut from the grassy highlands into the deep river bend below.",
+  "referencePages": [
+    "https://qualla.com/a/apsley-falls-wp",
+    "https://www.openstreetmap.org/#map=15/-31.050213888889/151.76955833333",
+    "https://qualla.com/apsley-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30198/19359.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30198/19360.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15099/9679.png",
+    "https://commons.wikimedia.org/wiki/File:Apsley_Falls_2.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r6/r67/apsley_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -420,
+      -166,
+      -385
+    ],
+    "max": [
+      420,
+      61.25205993652344,
+      385
+    ]
+  },
+  "size": [
+    840,
+    227.25205993652344,
+    770
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:4580ffac0c7f8ee9a84aad2a703d7f4abe686fa2c381fe5530628161036d399c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -869.497027142504,
+        451.6260299682617,
+        420.86924310330386
+      ],
+      "lookAt": [
+        0,
+        -52.37397003173828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1041.5996697417988,
+        157.62602996826172,
+        0.8294539018997671
+      ],
+      "lookAt": [
+        0,
+        -52.37397003173828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -186.19052905941302,
+        1140.4260299682617,
+        157.07974690766426
+      ],
+      "lookAt": [
+        0,
+        -52.37397003173828,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -166,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -52.37397003173828,
+        0
+      ]
+    },
+    "cameraYaw": -1.57
+  }
+}

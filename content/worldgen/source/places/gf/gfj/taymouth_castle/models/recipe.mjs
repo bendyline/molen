@@ -121,11 +121,12 @@ export function build(out,d){
     }
   }
 
-  const stone=rgb('808991'),frame=rgb('c4beb0'),slate=rgb('424955'),glass=rgb('32424a');
+  const stone=rgb('86796f'),frame=rgb('b8a998'),slate=rgb('424955'),glass=rgb('32424a');
   function turret(x,z,r,h){
-    const n=[8,10,14,18][d];
+    const n=8;
     cyl('wall',x,z,0,h,r,stone,n);
     cyl('trim',x,z,h-.89,h+.26,r+.22,frame,n);
+    if(d>1)for(let y of [.68,h*.31,h-1.34])cyl('trim',x,z,y,y+.26,r+.14,frame,n);
     cyl('roof',x,z,h+.21,h+.42,r-.34,slate,n);
     if(!d)return;
     for(let i=0;i<8;i++){

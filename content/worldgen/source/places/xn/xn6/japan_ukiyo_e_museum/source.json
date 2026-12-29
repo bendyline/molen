@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.japan_ukiyo_e_museum",
+  "kind": "static-structure",
+  "title": "Japan Ukiyo-e Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.japan_ukiyo_e_museum",
+        "output": "assets/places/xn/xn6/japan_ukiyo_e_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f44080752dfeb6121470974765c268cf5e829ce42d488a6ff6f5c1ebb23e6ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "japan_ukiyo_e_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

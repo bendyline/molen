@@ -1,0 +1,200 @@
+{
+  "id": "hierve_el_agua",
+  "title": "Hierve el Agua",
+  "assetId": "molen.worldgen.structure.hierve_el_agua",
+  "quallaRank": 764,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -96.276004,
+    "latitude": 16.865519
+  },
+  "visualBrief": "Travertine curtains of Hierve el Agua descend beneath turquoise spring pools, with 12 m and 30 m drops.",
+  "referencePages": [
+    "https://qualla.com/a/hierve-el-agua-wp",
+    "https://www.openstreetmap.org/#map=15/16.865519/-96.276004",
+    "https://qualla.com/hierve-el-agua/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7620/14825.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7621/14825.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7620/14826.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7621/14826.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3810/7413.png",
+    "https://commons.wikimedia.org/wiki/File:LowerPoolsHierve.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "pools": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9f/9fg/hierve_el_agua/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "pools": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "pools": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "pools": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Travertine aprons and spring terraces interpreted at the reported drop scale. Pool count, widths and water level are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -377.5,
+      -212,
+      -345
+    ],
+    "max": [
+      377.5,
+      67.20777130126953,
+      345
+    ]
+  },
+  "size": [
+    755,
+    279.20777130126953,
+    690
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:ed7ad85800a27d27c66831fad217bfcc65a0d510b8edf709f1ac27bb351b301d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        273.1224162549442,
+        259.80388565063475,
+        824.1736517500792
+      ],
+      "lookAt": [
+        0,
+        -72.39611434936523,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -121.36348432055833,
+        116.35388565063477,
+        928.3002448957847
+      ],
+      "lookAt": [
+        0,
+        -72.39611434936523,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        118.15243707030258,
+        999.7038856506347,
+        184.33421851177872
+      ],
+      "lookAt": [
+        0,
+        -72.39611434936523,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -212,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -72.39611434936523,
+        0
+      ]
+    },
+    "cameraYaw": -0.13
+  }
+}

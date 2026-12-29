@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.post_office_tree",
+  "kind": "static-structure",
+  "title": "Post Office Tree",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.post_office_tree",
+        "output": "assets/places/k3/k3z/post_office_tree/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8eb1c1ca568769dd760a3b393fa274a1220d103c5619aa9c67a86f7ff649b68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "post_office_tree",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

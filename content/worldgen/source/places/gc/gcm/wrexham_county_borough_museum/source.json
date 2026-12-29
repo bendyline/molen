@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wrexham_county_borough_museum",
+  "kind": "static-structure",
+  "title": "Wrexham County Borough Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wrexham_county_borough_museum",
+        "output": "assets/places/gc/gcm/wrexham_county_borough_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8f56cf2d2e45ac9d9376a3cafbce0db7bf37ef10d5ac414c4db10b4fd387fc3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wrexham_county_borough_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

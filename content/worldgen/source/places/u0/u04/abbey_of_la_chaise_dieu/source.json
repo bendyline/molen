@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abbey_of_la_chaise_dieu",
+  "kind": "static-structure",
+  "title": "Abbey of La Chaise-Dieu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abbey_of_la_chaise_dieu",
+        "output": "assets/places/u0/u04/abbey_of_la_chaise_dieu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d83634965851a16e1e6bd3c2cb65ba3f4d6b94aea59d53eb75521abaa5dd86d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abbey_of_la_chaise_dieu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

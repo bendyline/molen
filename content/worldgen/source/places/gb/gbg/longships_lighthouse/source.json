@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.longships_lighthouse",
+  "kind": "static-structure",
+  "title": "Longships Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.longships_lighthouse",
+        "output": "assets/places/gb/gbg/longships_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4262f0213feeba91f665d6f832ee627604fa9f506d65d5254ea4b228ae205fa2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "longships_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

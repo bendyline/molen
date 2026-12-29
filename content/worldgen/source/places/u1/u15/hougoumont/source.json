@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hougoumont",
+  "kind": "static-structure",
+  "title": "Hougoumont",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hougoumont",
+        "output": "assets/places/u1/u15/hougoumont/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fdf8d992398081bbda48dc14e2349768f43dc901dab448385121f0e5bd65f073"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hougoumont",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

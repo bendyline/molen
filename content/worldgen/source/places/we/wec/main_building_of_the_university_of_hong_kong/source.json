@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.main_building_of_the_university_of_hong_kong",
+  "kind": "static-structure",
+  "title": "Main Building of the University of Hong Kong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.main_building_of_the_university_of_hong_kong",
+        "output": "assets/places/we/wec/main_building_of_the_university_of_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ddc239978fa21c1a6e466db9ebd3bef49a75ded9be1aadd5541203a9a37655b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "main_building_of_the_university_of_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

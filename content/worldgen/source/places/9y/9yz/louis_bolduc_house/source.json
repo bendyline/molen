@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.louis_bolduc_house",
+  "kind": "static-structure",
+  "title": "Louis Bolduc House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.louis_bolduc_house",
+        "output": "assets/places/9y/9yz/louis_bolduc_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b505cab399ff1d28835e8d1bf515eb0c8f5aafa18fa6fe44c6b175b446f6391"
+      }
+    ],
+    "generators": [
+      {
+        "id": "louis_bolduc_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

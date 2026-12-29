@@ -1,0 +1,224 @@
+{
+  "id": "manchester_museum",
+  "title": "Manchester Museum",
+  "assetId": "molen.worldgen.structure.manchester_museum",
+  "quallaRank": 2674,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.23519245,
+    "latitude": 53.46603078
+  },
+  "visualBrief": "Manchester Museum — Tall tan and red stone wings divided into broad gabled bays with grouped arch lights and projecting mullions.",
+  "referencePages": [
+    "https://qualla.com/a/manchester-museum-wp",
+    "https://www.openstreetmap.org/way/79819877",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8090/5301.png",
+    "https://commons.wikimedia.org/wiki/File:Manchester_Museum_exterior_001.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcw/manchester_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 15 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/79819877 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -81.13600158691406,
+      -0.9300000071525574,
+      -33.10214614868164
+    ],
+    "max": [
+      81.13500213623047,
+      54.17326736450195,
+      33.100250244140625
+    ]
+  },
+  "size": [
+    162.27100372314453,
+    55.10326737165451,
+    66.20239639282227
+  ],
+  "mesh": {
+    "triangles": 63898,
+    "vertices": 128214,
+    "materials": 3,
+    "bytes": 5384936,
+    "sha256": "sha256:549f85c4db03a0d2227fed14ea7446609a14e5c6ff93176e1be18fe16ac87fa5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        97.21451906532454,
+        116.30154273629189,
+        158.56248341918186
+      ],
+      "lookAt": [
+        -0.001007080078125,
+        25.73163428902626,
+        -0.0000667572021484375
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        20.020350461072557,
+        66.16462913155556,
+        199.5456847263865
+      ],
+      "lookAt": [
+        -0.001007080078125,
+        25.73163428902626,
+        -0.0000667572021484375
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        33.64462486329484,
+        255.39104499459265,
+        32.67706223431366
+      ],
+      "lookAt": [
+        -0.001007080078125,
+        25.73163428902626,
+        -0.0000667572021484375
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9300000071525574,
+    "scale": 2,
+    "focus": {
+      "center": [
+        -0.001007080078125,
+        25.73163428902626,
+        -0.0000667572021484375
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

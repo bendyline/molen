@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palazzo_labia",
+  "kind": "static-structure",
+  "title": "Palazzo Labia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palazzo_labia",
+        "output": "assets/places/u2/u20/palazzo_labia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:079b92077bf14b7233bde33e244df75063149bb35a9f5ee501cfb2065e7f8aad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palazzo_labia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

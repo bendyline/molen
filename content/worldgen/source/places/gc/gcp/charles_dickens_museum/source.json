@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charles_dickens_museum",
+  "kind": "static-structure",
+  "title": "Charles Dickens Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charles_dickens_museum",
+        "output": "assets/places/gc/gcp/charles_dickens_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65de04459528e29f593a0630d3360330db5954e8eed51f30b2b473492236626c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charles_dickens_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -176,7 +176,7 @@ const block=(out,slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z
 const turn=(out,slot,x,z,rows,n,c)=>lathe(out,slot,[x,z],rows.map(([y,r,s=r])=>[y,r,s]),n,c,{capBottom:true});
 
 export function build(out,d){
- const cream=rgb('e1dbcb'),iron=rgb('43494c'),gray=rgb('7c8588'),wood=rgb('ad8561'),blue=rgb('3f7180'),red=rgb('a84f3e'),slate=rgb('566775');
+ const cream=rgb('e1dbcb'),iron=rgb('43494c'),gray=rgb('7c8588'),wood=rgb('ad8561'),blue=rgb('29507f'),red=rgb('a84f3e'),slate=rgb('b83e35');
  const b=(...a)=>block(out,...a),bar=(a,c,w,color=iron)=>beam(out,'iron',a,c,w,w,color);
  b('deck',-17.47,7.23,0,198.21,.57,8.91,wood);
  b('deck',98.22,7.16,-1.12,36,.651,23.83,wood);
@@ -202,7 +202,7 @@ export function build(out,d){
   const f=i/([6,12,21,32][d]-1);
   return [-8.93+17.86*f,.31+2.91*Math.sin(Math.PI*f)];
  });
- sweep(out,[[82.17,15.79,-3.49],[110.5,15.79,-3.49]],[[8.93,0],[-8.93,0],...arc],'roof',[gray]);
+ sweep(out,[[82.17,15.79,-3.49],[110.5,15.79,-3.49]],[[8.93,0],[-8.93,0],...arc],'roof',[rgb("4d5459")]);
  b('glass',110.02,7.74,-3.49,.27,7.84,8.39,blue);
  b('wall',14.4,7.73,-68.17,17.92,5.57,8.81,cream);
  roof(out,14.4,13.19,-68.17,18.11,9.02,2.68,slate);
@@ -235,6 +235,17 @@ export function build(out,d){
   const num=d===2?82:311;
   for(let i=0;i<num;i++)b('deck',-116.16+196.1*i/num,7.791,0,.084,.024,8.74,rgb('8c6d55'));
  }
+  function exteriorDetails(){
+    if(d>1)for(let j=0;j<8;j++){
+      let x=83.31+3.641*j
+      for(let k=0;k<12;k++){
+        let p=i=>[x,16.12+2.91*Math.sin(Math.PI*i/12),-12.42+17.86*i/12]
+        bar(p(k),p(k+1),.113,gray)
+      }
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

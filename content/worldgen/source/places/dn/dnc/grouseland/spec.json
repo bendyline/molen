@@ -1,0 +1,224 @@
+{
+  "id": "grouseland",
+  "title": "Grouseland",
+  "assetId": "molen.worldgen.structure.grouseland",
+  "quallaRank": 964,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -87.5258738,
+    "latitude": 38.68558234
+  },
+  "visualBrief": "Grouseland — 2-level study with ridge, portico.",
+  "referencePages": [
+    "https://qualla.com/a/grouseland-wp",
+    "https://www.openstreetmap.org/way/734769068",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4208/6279.png",
+    "https://commons.wikimedia.org/wiki/File:Grouseland_front_and_southern_side.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnc/grouseland/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 7.5 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.087553024291992,
+      -0.6899999976158142,
+      -10.901121139526367
+    ],
+    "max": [
+      13.087553024291992,
+      12.329999923706055,
+      13.527120590209961
+    ]
+  },
+  "size": [
+    26.175106048583984,
+    13.019999921321869,
+    24.428241729736328
+  ],
+  "mesh": {
+    "triangles": 9440,
+    "vertices": 18888,
+    "materials": 3,
+    "bytes": 795696,
+    "sha256": "sha256:13d731efe8e2f2abaeac1ee33438f27602d6422258862a45e1d199b6971ac8c1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        15.053104274975379,
+        19.84407955288887,
+        26.148797106968328
+      ],
+      "lookAt": [
+        0,
+        5.81999996304512,
+        1.5965604782104492
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3.1001589431582617,
+        12.080749779939651,
+        32.49474232025598
+      ],
+      "lookAt": [
+        0,
+        5.81999996304512,
+        1.5965604782104492
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5.209776937106942,
+        41.38105892300606,
+        6.656371905660818
+      ],
+      "lookAt": [
+        0,
+        5.81999996304512,
+        1.5965604782104492
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.81999996304512,
+        1.5965604782104492
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

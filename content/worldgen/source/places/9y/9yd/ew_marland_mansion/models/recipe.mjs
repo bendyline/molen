@@ -116,7 +116,7 @@ export function build(out,d){
     }
   }
 
-  const stone=rgb('dabf9b'),frame=rgb('f4dbb6'),glass=rgb('364651'),tile=rgb('b45639'),wood=rgb('5f4738');
+  const stone=rgb('a48762'),frame=rgb('ddc9a1'),glass=rgb('364651'),tile=rgb('9f543c'),wood=rgb('5f4738');
   for(const [x,z,w,b,h,dirs] of [[-10.81,.14,7.84,13.94,12.85,[0,1,3]],[17.04,2.53,6.82,11.38,11.78,[0,1,2]],[3.51,3.51,6.83,8.07,13.41,[0,1]]]){
     box('wall',x,z,w,b,0,h,stone);
     box('foundation',x,z,w+.23,b+.19,0,1.57,frame);
@@ -129,7 +129,7 @@ export function build(out,d){
         const u=a*((i+.5)*2/n-1);
         if(k===3&&Math.abs(u)<4.91)continue;
         for(const y of [1.82,5.69,9.34])sash(F,u,y,.89,y>9?1.88:2.86,y<3);
-        if(d>=2)band('trim',F,u,1.17,8.51,8.88,frame,.32);
+        if(d>=2){band('trim',F,u,1.17,8.51,8.88,frame,.32);if(d===3){band('trim',F,u,1.071,9.759,9.857,frame,.481);for(let j=-3;j<=3;j++)band('trim',F,u+j*.308,.052,8.79,9.789,frame,.446,.251)}}
       }
     }
   }

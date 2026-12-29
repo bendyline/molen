@@ -178,8 +178,12 @@ export const site={
   ],
   "elevation": 5.4
 };
-const form={"style":"loop","span":0,"tower":0,"pierCount":0,"shade":"d2d3cd","h":5.4,"fork":0,"girder":0.62};
+const form={"style":"loop","span":0,"tower":0,"pierCount":0,"shade":"b6b7aa","h":5.4,"fork":0,"girder":0.62};
 export function build(out,d){
+ const target=out,budget=[995,3980,15970,63950][d];let triangles=0;
+ const wrap=name=>(slot,material,pts,...args)=>{triangles+=pts.length-2;target[name](slot,material,pts,...args)};
+ out={addTriangle:wrap('addTriangle'),addQuad:wrap('addQuad'),addConvexPolygon:wrap('addConvexPolygon')};
+ 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -227,6 +231,23 @@ export function build(out,d){
  for(let i=0;i<N;i++)pier(-half+.95+(L-1.9)*i/Math.max(1,N-1));
  if(d>1&&w>5&&style!=='water'&&style!=='rail')for(let i=0;i<L-6;i+=Math.max(7,L/90))bar(at(i-half,.018),at(i+3-half,.018),.13,W,'steel',.026);
 const other=p.slice(1,-1).map(([x,y,z])=>[x,y+.06,-z]);posts(other,w);for(const s of sides)for(let i=1;i<p.length-1;i+=d?2:4){let [x,y,z]=p[i];l(x,s*z,[[-h,1.2],[-.51,1.17]],A,'base',d?10:5)}
+ // Photo-referenced detailing relative to the mapped deck alignment.
+ {
+ const flange=C('e0ddcc'),primary=C0,depth0=girder;
+ const submit=(min,units,put)=>{if(d>=min) {if(triangles+units*12<=budget)put()}};
+ const beamAt=(a,c,width,color=primary,height=width,slot='steel')=>bar(at(...a),at(...c),width,color,slot,height);
+ const block=(x,y,z,dx,dy,dz,color=primary,slot='steel')=>b(...at(x,y,z),dx,dy,dz,color,slot);
+ const edgeStrip=(stage,offset,y,width,height,color,slot='steel')=>{
+   submit(stage,Math.ceil((p.length*8-4)*2/12),()=>{for(const s of sides)ribbon(out,p,slot,width,s*offset,y,y+height,color)})
+ };
+ 
+ for(const path of [p,other])for(let s of sides)submit(1,p.length*2,()=>{
+   ribbon(out,path,'stone',.19,s*w*.484,-.318,.071,flange)
+   ribbon(out,path,'steel',.109,s*w*.487,.956,1.031,primary)
+ })
+
+ }
+ 
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,171 @@
+{
+  "id": "mount_daibosatsu",
+  "title": "Mount Daibosatsu",
+  "assetId": "molen.worldgen.structure.mount_daibosatsu",
+  "quallaRank": 796,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.8455,
+    "latitude": 35.7487
+  },
+  "visualBrief": "A high forested ridge in Yamanashi, reaching 2,057 m at Mount Daibosatsu.",
+  "referencePages": [
+    "https://qualla.com/a/mount-daibosatsu-wp",
+    "https://qualla.com/mount-daibosatsu/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3627/1611.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3628/1611.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3627/1612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3628/1612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14511/6447.png",
+    "https://commons.wikimedia.org/wiki/File:Mount_Daibosatsurei.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn6/mount_daibosatsu/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2057 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2710,
+      -1096,
+      -2650
+    ],
+    "max": [
+      2710,
+      11.999944686889648,
+      2650
+    ]
+  },
+  "size": [
+    5420,
+    1107.9999446868896,
+    5300
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:b1ac322bcf5375a570ad65ec4de2b9625242e3e3e262c26ac26e719662e4db6b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6022.230803402171,
+        2601.5999723434447,
+        1607.1792527761293
+      ],
+      "lookAt": [
+        0,
+        -542.0000276565552,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        5093.308296706578,
+        812.9999723434448,
+        4384.901736036959
+      ],
+      "lookAt": [
+        0,
+        -542.0000276565552,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1571.708395857461,
+        7154.3999723434445,
+        16.969336792184688
+      ],
+      "lookAt": [
+        0,
+        -542.0000276565552,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1096,
+    "scale": 38,
+    "focus": {
+      "center": [
+        0,
+        -542.0000276565552,
+        0
+      ]
+    },
+    "cameraYaw": 0.8600000000000001
+  }
+}

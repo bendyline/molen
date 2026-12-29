@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meerkat",
+  "kind": "static-structure",
+  "title": "MeerKAT",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meerkat",
+        "output": "assets/places/k6/k6x/meerkat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ce79251a7b00f953f48d7549dd312074e465d618ec9d21b7d3869cdc7f62af5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meerkat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

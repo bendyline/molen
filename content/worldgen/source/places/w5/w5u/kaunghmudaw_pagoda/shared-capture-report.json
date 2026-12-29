@@ -1,30 +1,42 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.kaunghmudaw_pagoda",
-  "inputHash": "sha256:fd6667e2c41d7ca34d8f6b92654c9e2a6c85bc537fb0606714fcac8bcf51d3ae",
-  "sourceHash": "sha256:4310f1c6999d56048fa071ab6b5bdf16a93d232c38d026e424169c683c3c6205",
-  "runtimeHash": "sha256:82c6b60e1abc4b598c6bb06f9dbb3d8006bb4676850047918ecd5560a9e67d7b",
+  "inputHash": "sha256:4fc8b063c2f9d168c9ad29b0262924d9ba2ea31676342da0bca48b21f31ea07b",
+  "sourceHash": "sha256:1ca9953815d905167f291f34ba5abae1d89c54f4cbfd2a4d4767697aa0353c83",
+  "runtimeHash": "sha256:d8e60ea95d36a0e2e4edbae587b28ae5691a68b6c917dff1b24f54ecfc91f42f",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:48f6f08db62dbd65628d9212effe10bb3351fe10d4dd84cb4bf761c18aebc688",
+  "placementHash": "sha256:1a4c8de0ba8e036b3a3ff064069d6cd07f6ac4c83784b62457fba6c1d2d606d5",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
       "hash": "sha256:6fd11cfb3e828b576e578676b086ac725efde3e690d3ad77276d5b2d6a56867b"
     },
+    "matgraph:molen.worldgen.material.slate": {
+      "path": "materials/slate.matgraph.json",
+      "hash": "sha256:415a755f4462877200571fa4137b0c5b877310fdd3d4e6e986ff361bbcceebd1"
+    },
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    },
+    "matgraph:molen.worldgen.material.window_grid": {
+      "path": "materials/window_grid.matgraph.json",
+      "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
+    },
+    "matgraph:molen.worldgen.material.wood_vertical": {
+      "path": "materials/wood_vertical.matgraph.json",
+      "hash": "sha256:032b10ff6bed9e1af8e5f3fce2a7c51d02dbb169c203c94353a0bdcbdbadfb19"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:7d0f5147528dd4ced1bf4084dfbd6ad4b2f6c03e50d9eb273d2aeff3bd53f5c7",
+      "hash": "sha256:71685fe731387d9f17139b4ff455f2843047c690cada40ebb3655963a75df0ea",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -36,21 +48,21 @@
         "position": [
           -64,
           0,
-          -64.00006175180897
+          -63.04556864220649
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 4292,
+        "meshes": 5,
+        "triangles": 4628,
         "bounds": {
           "min": [
             -44.22999954223633,
             0,
-            -44.23000025888905
+            -44.229999718256295
           ],
           "max": [
             44.22999572753906,
             46.400001525878906,
-            44.23000264028087
+            46.13900167029351
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -62,22 +74,25 @@
           "max": [
             44.22999954223633,
             46.400001525878906,
-            44.22999954223633
+            46.138999938964844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ea896b75-d23a-4322-963a-42b3f90bc43f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "862ba03f-f8fc-48d9-b10b-ad569d44e7f9"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "8b54c3b8-b15c-438f-b298-fab0159fbc83",
+          "worldgen:matgraph:molen.worldgen.material.slate": "482e0a35-cbf3-4b0e-a409-3276a3985792",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "23bde2e0-a3ca-41be-9a04-9bcf7f39019f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "2f3b3c83-593a-45ec-8086-ddd0c6464e15",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "61657b2d-e15f-4810-87e4-623024df7f2e"
         },
         "loads": [
           "molen.worldgen.structure.kaunghmudaw_pagoda"
         ],
         "selectionBounds": [
           95.9373717200705,
-          21.932243477611426,
+          21.932234903219047,
           95.93861127992948,
-          21.933393321175075
+          21.933384746851978
         ],
         "terrainSamples": [
           {
@@ -100,23 +115,30 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.plaster_lime": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 3,
-        "renderedTriangles": 4294
+        "draws": 6,
+        "renderedTriangles": 4630
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:3a98f3b6880b5ba7a49e062eca40a7711b1e0299dc3e5597f0eb9dcb89630d4b",
+      "hash": "sha256:ad69eda711151678cfb543f2fdf8a2e6577aeae69593632da8d4c0b1e9844fe3",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -128,21 +150,21 @@
         "position": [
           -64,
           0,
-          -64.00006175180897
+          -63.04556864220649
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 4292,
+        "meshes": 5,
+        "triangles": 4628,
         "bounds": {
           "min": [
             -44.22999954223633,
             0,
-            -44.23000025888905
+            -44.229999718256295
           ],
           "max": [
             44.22999572753906,
             46.400001525878906,
-            44.23000264028087
+            46.13900167029351
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -154,22 +176,25 @@
           "max": [
             44.22999954223633,
             46.400001525878906,
-            44.22999954223633
+            46.138999938964844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ea896b75-d23a-4322-963a-42b3f90bc43f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "862ba03f-f8fc-48d9-b10b-ad569d44e7f9"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "8b54c3b8-b15c-438f-b298-fab0159fbc83",
+          "worldgen:matgraph:molen.worldgen.material.slate": "482e0a35-cbf3-4b0e-a409-3276a3985792",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "23bde2e0-a3ca-41be-9a04-9bcf7f39019f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "2f3b3c83-593a-45ec-8086-ddd0c6464e15",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "61657b2d-e15f-4810-87e4-623024df7f2e"
         },
         "loads": [
           "molen.worldgen.structure.kaunghmudaw_pagoda"
         ],
         "selectionBounds": [
           95.9373717200705,
-          21.932243477611426,
+          21.932234903219047,
           95.93861127992948,
-          21.933393321175075
+          21.933384746851978
         ],
         "terrainSamples": [
           {
@@ -192,23 +217,30 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.plaster_lime": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 3,
-        "renderedTriangles": 4294
+        "draws": 6,
+        "renderedTriangles": 4630
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:2c456cbb43a50ab93c27fc5da915dba87c5bb2445b43507600d032e44a608af0",
+      "hash": "sha256:3b8fc5ead1a943ac1f2116e56b8beec807a8d11ba7a4b82bb24960275b418674",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -220,21 +252,21 @@
         "position": [
           -64,
           0,
-          -64.00006175180897
+          -63.04556864220649
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 4292,
+        "meshes": 5,
+        "triangles": 4628,
         "bounds": {
           "min": [
             -44.22999954223633,
             0,
-            -44.23000025888905
+            -44.229999718256295
           ],
           "max": [
             44.22999572753906,
             46.400001525878906,
-            44.23000264028087
+            46.13900167029351
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -246,22 +278,25 @@
           "max": [
             44.22999954223633,
             46.400001525878906,
-            44.22999954223633
+            46.138999938964844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ea896b75-d23a-4322-963a-42b3f90bc43f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "862ba03f-f8fc-48d9-b10b-ad569d44e7f9"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "8b54c3b8-b15c-438f-b298-fab0159fbc83",
+          "worldgen:matgraph:molen.worldgen.material.slate": "482e0a35-cbf3-4b0e-a409-3276a3985792",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "23bde2e0-a3ca-41be-9a04-9bcf7f39019f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "2f3b3c83-593a-45ec-8086-ddd0c6464e15",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "61657b2d-e15f-4810-87e4-623024df7f2e"
         },
         "loads": [
           "molen.worldgen.structure.kaunghmudaw_pagoda"
         ],
         "selectionBounds": [
           95.9373717200705,
-          21.932243477611426,
+          21.932234903219047,
           95.93861127992948,
-          21.933393321175075
+          21.933384746851978
         ],
         "terrainSamples": [
           {
@@ -284,23 +319,30 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.plaster_lime": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 3,
-        "renderedTriangles": 4294
+        "draws": 6,
+        "renderedTriangles": 4630
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:f68f7fdd5499e91b4fe94d8101a3e99e24f4e64ff148dad9a3d7b1bf004133fb",
+      "hash": "sha256:29f0bc16cbe7fcf89a45ba0d9acd70fb79be90d751b387eb85860c174e5d7873",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -312,21 +354,21 @@
         "position": [
           -64,
           0,
-          -64.00006175180897
+          -63.04556864220649
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 4292,
+        "meshes": 5,
+        "triangles": 4628,
         "bounds": {
           "min": [
             -44.22999954223633,
             0,
-            -44.23000025888905
+            -44.229999718256295
           ],
           "max": [
             44.22999572753906,
             46.400001525878906,
-            44.23000264028087
+            46.13900167029351
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -338,22 +380,25 @@
           "max": [
             44.22999954223633,
             46.400001525878906,
-            44.22999954223633
+            46.138999938964844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ea896b75-d23a-4322-963a-42b3f90bc43f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "862ba03f-f8fc-48d9-b10b-ad569d44e7f9"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "8b54c3b8-b15c-438f-b298-fab0159fbc83",
+          "worldgen:matgraph:molen.worldgen.material.slate": "482e0a35-cbf3-4b0e-a409-3276a3985792",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "23bde2e0-a3ca-41be-9a04-9bcf7f39019f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "2f3b3c83-593a-45ec-8086-ddd0c6464e15",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "61657b2d-e15f-4810-87e4-623024df7f2e"
         },
         "loads": [
           "molen.worldgen.structure.kaunghmudaw_pagoda"
         ],
         "selectionBounds": [
           95.9373717200705,
-          21.932243477611426,
+          21.932234903219047,
           95.93861127992948,
-          21.933393321175075
+          21.933384746851978
         ],
         "terrainSamples": [
           {
@@ -376,23 +421,30 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.plaster_lime": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 3,
-        "renderedTriangles": 4294
+        "draws": 6,
+        "renderedTriangles": 4630
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:f5ec6d02c14c221cb2a232145b5f08284590c4a4b33d80d3f8562c7ede5bb317",
+      "hash": "sha256:14ea78bab0912527725a43795e6a940eb158de5db577160727deb83bcb4051af",
       "camera": {
         "name": "overview",
         "position": [
@@ -414,21 +466,21 @@
         "position": [
           -64,
           0,
-          -64.00006175180897
+          -63.04556864220649
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 4292,
+        "meshes": 5,
+        "triangles": 4628,
         "bounds": {
           "min": [
             -44.22999954223633,
             0,
-            -44.23000025888905
+            -44.229999718256295
           ],
           "max": [
             44.22999572753906,
             46.400001525878906,
-            44.23000264028087
+            46.13900167029351
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -440,22 +492,25 @@
           "max": [
             44.22999954223633,
             46.400001525878906,
-            44.22999954223633
+            46.138999938964844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ea896b75-d23a-4322-963a-42b3f90bc43f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "862ba03f-f8fc-48d9-b10b-ad569d44e7f9"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "8b54c3b8-b15c-438f-b298-fab0159fbc83",
+          "worldgen:matgraph:molen.worldgen.material.slate": "482e0a35-cbf3-4b0e-a409-3276a3985792",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "23bde2e0-a3ca-41be-9a04-9bcf7f39019f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "2f3b3c83-593a-45ec-8086-ddd0c6464e15",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "61657b2d-e15f-4810-87e4-623024df7f2e"
         },
         "loads": [
           "molen.worldgen.structure.kaunghmudaw_pagoda"
         ],
         "selectionBounds": [
           95.9373717200705,
-          21.932243477611426,
+          21.932234903219047,
           95.93861127992948,
-          21.933393321175075
+          21.933384746851978
         ],
         "terrainSamples": [
           {
@@ -478,23 +533,30 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.plaster_lime": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 3,
-        "renderedTriangles": 4294
+        "draws": 6,
+        "renderedTriangles": 4630
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:e1e55b058724e156af3dbd616fd26e5ccffedd54917a4671a1a46f93b191788f",
+      "hash": "sha256:6cffab2edfef5c65b51fe9686eae3530366a204e98f9b1b5304880fea75bc3a1",
       "camera": {
         "name": "profile",
         "position": [
@@ -516,21 +578,21 @@
         "position": [
           -64,
           0,
-          -64.00006175180897
+          -63.04556864220649
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 4292,
+        "meshes": 5,
+        "triangles": 4628,
         "bounds": {
           "min": [
             -44.22999954223633,
             0,
-            -44.23000025888905
+            -44.229999718256295
           ],
           "max": [
             44.22999572753906,
             46.400001525878906,
-            44.23000264028087
+            46.13900167029351
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -542,22 +604,25 @@
           "max": [
             44.22999954223633,
             46.400001525878906,
-            44.22999954223633
+            46.138999938964844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ea896b75-d23a-4322-963a-42b3f90bc43f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "862ba03f-f8fc-48d9-b10b-ad569d44e7f9"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "8b54c3b8-b15c-438f-b298-fab0159fbc83",
+          "worldgen:matgraph:molen.worldgen.material.slate": "482e0a35-cbf3-4b0e-a409-3276a3985792",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "23bde2e0-a3ca-41be-9a04-9bcf7f39019f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "2f3b3c83-593a-45ec-8086-ddd0c6464e15",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "61657b2d-e15f-4810-87e4-623024df7f2e"
         },
         "loads": [
           "molen.worldgen.structure.kaunghmudaw_pagoda"
         ],
         "selectionBounds": [
           95.9373717200705,
-          21.932243477611426,
+          21.932234903219047,
           95.93861127992948,
-          21.933393321175075
+          21.933384746851978
         ],
         "terrainSamples": [
           {
@@ -580,23 +645,30 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.plaster_lime": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 3,
-        "renderedTriangles": 4294
+        "draws": 6,
+        "renderedTriangles": 4630
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:715764d75f0c332fe7661799cfa73a3ce0332b770e66ee12d23562555880cfaf",
+      "hash": "sha256:69d7d3f419ad7e6847499ada9abd0e3af97893c873aca05d1406e7305f064b55",
       "camera": {
         "name": "above",
         "position": [
@@ -618,21 +690,21 @@
         "position": [
           -64,
           0,
-          -64.00006175180897
+          -63.04556864220649
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 4292,
+        "meshes": 5,
+        "triangles": 4628,
         "bounds": {
           "min": [
             -44.22999954223633,
             0,
-            -44.23000025888905
+            -44.229999718256295
           ],
           "max": [
             44.22999572753906,
             46.400001525878906,
-            44.23000264028087
+            46.13900167029351
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -644,22 +716,25 @@
           "max": [
             44.22999954223633,
             46.400001525878906,
-            44.22999954223633
+            46.138999938964844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ea896b75-d23a-4322-963a-42b3f90bc43f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "862ba03f-f8fc-48d9-b10b-ad569d44e7f9"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "8b54c3b8-b15c-438f-b298-fab0159fbc83",
+          "worldgen:matgraph:molen.worldgen.material.slate": "482e0a35-cbf3-4b0e-a409-3276a3985792",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "23bde2e0-a3ca-41be-9a04-9bcf7f39019f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "2f3b3c83-593a-45ec-8086-ddd0c6464e15",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "61657b2d-e15f-4810-87e4-623024df7f2e"
         },
         "loads": [
           "molen.worldgen.structure.kaunghmudaw_pagoda"
         ],
         "selectionBounds": [
           95.9373717200705,
-          21.932243477611426,
+          21.932234903219047,
           95.93861127992948,
-          21.933393321175075
+          21.933384746851978
         ],
         "terrainSamples": [
           {
@@ -682,23 +757,30 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.plaster_lime": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 3,
-        "renderedTriangles": 4294
+        "draws": 6,
+        "renderedTriangles": 4630
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:f618fb4ffed8dc655fb139e884353406d0e1927d922be443546f13e4f81f7146",
+      "hash": "sha256:d6b8be02f8883332f0d5b0da65a9649d770028117a00832bd8524fb1d9871968",
       "camera": {
         "name": "placement",
         "placement": true
@@ -710,21 +792,21 @@
         "position": [
           -64,
           0,
-          -64.00006175180897
+          -63.04556864220649
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 4292,
+        "meshes": 5,
+        "triangles": 4628,
         "bounds": {
           "min": [
             -44.22999954223633,
             0,
-            -44.23000025888905
+            -44.229999718256295
           ],
           "max": [
             44.22999572753906,
             46.400001525878906,
-            44.23000264028087
+            46.13900167029351
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -736,22 +818,25 @@
           "max": [
             44.22999954223633,
             46.400001525878906,
-            44.22999954223633
+            46.138999938964844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "ea896b75-d23a-4322-963a-42b3f90bc43f",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "862ba03f-f8fc-48d9-b10b-ad569d44e7f9"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "8b54c3b8-b15c-438f-b298-fab0159fbc83",
+          "worldgen:matgraph:molen.worldgen.material.slate": "482e0a35-cbf3-4b0e-a409-3276a3985792",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "23bde2e0-a3ca-41be-9a04-9bcf7f39019f",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "2f3b3c83-593a-45ec-8086-ddd0c6464e15",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "61657b2d-e15f-4810-87e4-623024df7f2e"
         },
         "loads": [
           "molen.worldgen.structure.kaunghmudaw_pagoda"
         ],
         "selectionBounds": [
           95.9373717200705,
-          21.932243477611426,
+          21.932234903219047,
           95.93861127992948,
-          21.933393321175075
+          21.933384746851978
         ],
         "terrainSamples": [
           {
@@ -774,18 +859,25 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.earth_rammed": 1,
+          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.plaster_lime": 1
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
-        "draws": 3,
-        "renderedTriangles": 4294
+        "draws": 6,
+        "renderedTriangles": 4630
       }
     }
   ],

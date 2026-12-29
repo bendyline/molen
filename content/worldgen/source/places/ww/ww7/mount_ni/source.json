@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_ni",
+  "kind": "static-structure",
+  "title": "Mount Ni",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_ni",
+        "output": "assets/places/ww/ww7/mount_ni/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:131a2d67ce512dbecd191464c0a2600cde220e56ece69214aeb86066630c28b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_ni",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

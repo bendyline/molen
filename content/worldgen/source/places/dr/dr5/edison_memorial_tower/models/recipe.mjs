@@ -97,9 +97,9 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const pale=rgb('d9ccae'),cream=rgb('ede4ce'),stone=rgb('aca48f'),smoke=rgb('4b4741'),bronze=rgb('977c50'),gold=rgb('f6dc9a'),glass=rgb('fff4cc');
+ const pale=rgb('dedfda'),cream=rgb('efeee9'),stone=rgb('c0c2bd'),smoke=rgb('4b4741'),bronze=rgb('977c50'),gold=rgb('f6dc9a'),glass=rgb('fff4cc');
  const cone=(slot,bands,c,n=8)=>lathe(out,slot,[0,0],bands.map(([y,r])=>[y,r,r]),n,c,{rotation:Math.PI/8,capBottom:true});
- cone('base',[[-.47,8.4],[1.15,8.4],[1.31,8.22]],stone);
+ cone('base',[[-.47,8.4],[1.15,8.4],[1.31,8.22]],stone,[8,16,30,54][d]);
  cone('stone',[[1.29,4.27],[1.88,4.27],[2.09,4.03],[5.76,3.71]],pale);
  cone('shaft',[[5.54,3.41],[29.78,1.98],[34.69,1.72],[36.33,1.37]],stone);
  cone('dark',[[35.96,1.43],[36.34,1.48],[36.6,.91],[37.17,.87]],bronze);
@@ -138,6 +138,18 @@ export function build(out,d){
   const a=j*2*Math.PI/(d===2?12:32),rows=[[37.75,.89],[38.76,1.59],[39.41,1.76],[40.13,1.62],[40.83,1.13],[41.2,.56]];
   for(let k=1;k<rows.length;k++)beam(out,'glass',p(a,...rows[k-1]),p(a,...rows[k]),.031,.041,gold);
  }
+  function exteriorDetails(){
+    {
+      cone('base',[[-.161,12.22],[.05,12.219]],rgb('b8bdc2'),[8,20,48,88][d])
+      cone('base',[[.024,11.67],[.073,11.67]],rgb('929ca1'),[8,20,48,88][d])
+      if(d>1)for(let i=0;i<36;i++){
+        let t=i*Math.PI/18
+        beam(out,'stone',p(t,.079,8.33),p(t,.079,11.93),.037,.042,pale)
+      }
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

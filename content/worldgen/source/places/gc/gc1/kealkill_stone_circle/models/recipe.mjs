@@ -66,18 +66,18 @@ export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('867b62'),S=C('646052'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const stone=(x,z,w,h,t,a,c=P,y=0)=>{
  const r=w*.5,v=t*.5;
- l(x,z,[[y-h*.12,r*1.04,v],[y+h*.59,r,v*.86],[y+h*.9,r*.8,v*.84],[y+h,r*.47,v*.63]],c,'stone',5+Math.min(2,d),a);
+ l(x,z,[[y-h*.12,r*1.04,v],[y+h*.59,r,v*.86],[y+h*.9,r*.8,v*.84],[y+h,r*.66,v*.78]],c,'stone',5+Math.min(2,d),a);
  };
  const boulders=(x,z,Rx,Rz,count,h,y=0)=>{for(let i=0;i<count;i++){
  let a=tau*i/count,scale=h*(.85+.37*sin(i*4.31));
  stone(x+Rx*cos(a),z+Rz*sin(a),scale*1.32,scale,scale,a,i%3?A:Q,y)
  }};
-for(let i=0;i<5;i++){let a=tau*i/5+2.36;stone(1.55*cos(a),1.55*sin(a),[1.45,.9,.51,1,.82][i],[.76,1.08,1.19,1.24,1.43][i],.41,a,A)}stone(3,-1,.96,3.52,.65,.24,I);stone(3.97,-.11,.78,2.19,.51,-.43,A);l(7,-1,[[-.11,3.4],[.51,2.6]],U);if(d)boulders(7,-1,3.13,3.13,18,.52);if(d>1)boulders(7,-1,2.49,2.49,35,.31,.32)
+for(let i=0;i<5;i++){let a=tau*i/5+2.36;stone(1.55*cos(a),1.55*sin(a),[1.45,.9,.51,1,.82][i],[.76,1.06,1.49,1.13,1.54][i],.41,a,A)}stone(3,-1,.96,3.52,.65,.24,I);stone(3.97,-.11,.78,2.19,.51,-.43,A);l(7,-1,[[-.11,3.4],[.51,2.6]],U);if(d)boulders(7,-1,3.13,3.13,18,.52);if(d>1)boulders(7,-1,2.49,2.49,35,.31,.32)
 }
 
 export const skyline = (out)=>build(out,0);

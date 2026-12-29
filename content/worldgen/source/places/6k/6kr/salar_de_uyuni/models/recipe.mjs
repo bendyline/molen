@@ -11,25 +11,25 @@ export const surfaces={
 };
 
 export function build(out,d){
- const n=[6,12,16,20][d],side=27/n;
- const tint=['e8e6d9','eeeae0','e4e0cf','f1eee5'].map(c=>rgb(c));
+ const n=[9,19,25,38][d],side=27/n;
+ const tint=['e8e6d9','eeeae0','ede9de','f1eee5'].map(c=>rgb(c));
  const pool=['aacbd7','adcddd','c0d9e1','cde1e8'].map(c=>rgb(c));
- const high=rgb('fffdf3'),shadow=rgb('d2cbb7'),scale=Math.sqrt(3)*side/2;
+ const high=rgb('fffdf3'),shadow=rgb('c7bfb4'),scale=Math.sqrt(3)*side/2;
  const near=(x,z)=>Math.hypot(x,z)<27+1.6*Math.sin(.35*x)+.94*Math.cos(.5*z);
  const offsets=[[1,1],[0,2],[-1,1],[-1,-1],[0,-2],[1,-1]];
  const noise=(x,z)=>Math.sin(13.87*x+11.91*z);
  for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){
   const u=2*i+j,v=3*j,x=u*scale,z=v*side/2;
   if(!near(x,z))continue;
-  const wet=Math.abs(z-5*Math.sin(.18*x)-7)<4+.8*noise(u,v);
+  const wet=Math.abs(z-5*Math.sin(.18*x)-7)<1.1+.8*noise(u,v);
   const f=wet?.068:.059+.017*Math.sin(x+z),k=Math.abs(3*j+i)%4;
   const color=wet?pool[k]:tint[k],slot=wet?'brine':'salt';
   const point=(index,rise,ratio)=>{
    const [a,b]=offsets[index%6],s=u+a,t=v+b;
-   return [x+ratio*(a*scale+.11*side*noise(s,t)),rise,z+ratio*(b*.5*side+.11*side*noise(t,s))];
+   return [x+ratio*(a*scale+.148*side*noise(s,t)),rise,z+ratio*(b*.5*side+.148*side*noise(t,s))];
   };
   for(let m=0;m<6;m++){
-   const y=.19;
+   const y=.103;
    const Y=d<2?.085:y;
    const A=point(m,Y,1),B=point(m+1,Y,1);
    if(d<2)tri(out,slot,[x,f,z],B,A,color);
@@ -38,8 +38,8 @@ export function build(out,d){
     tri(out,slot,[x,f,z],Q,P,color);
     if(d<3||wet)quad4(out,'ridge',P,Q,B,A,m<3?high:shadow);
     if(d===3&&!wet){
-     const C=point(m,y+.029,.969),D=point(m+1,y+.029,.969);
-     quad4(out,'ridge',C,D,B,A,high);
+     const C=point(m,y+.014,.969),D=point(m+1,y+.014,.969);
+     quad4(out,'ridge',C,D,B,A,shadow);
      quad4(out,'ridge',P,Q,D,C,high);
     }
    }

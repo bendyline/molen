@@ -120,7 +120,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('282321'),ivory=rgb('e8e4d6');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -153,14 +153,17 @@ export function build(out,d){
   }
   for(let i of [0,1]){
     const X=i?w*.77:w,Z=i?b*.79:b,y=i?H*.64:0,E=i?H:H*.64;
-    box('trim',0,0,X+.28,Z+.28,E-1.6,E+.05,rgb('792023'));
+    box('trim',0,0,X+.28,Z+.28,E-.663,E+.05,rgb('702628'));
+    box('trim',0,0,X+.35,Z+.34,E+.032,E+.462,ivory);
+    box('trim',0,0,X+.401,Z+.366,E+.422,E+.536,wood);
     if(d)for(const [F,U] of walls(0,0,X,Z)){
       for(let j=0;j<bays;j++){
         const u=(j*2+1-bays)*U/bays;
         for(let k=0;k<(i?1:2);k++){
           band('door',F,u,.95,y+k*5.1+1.8,y+k*5.1+4.67,shade);
           if(d>=2){
-            band('trim',F,u,.13,y+k*5.1+1.8,y+k*5.1+4.67,light,.22);
+          for(let side of [-1,1])band('trim',F,u+side*1.032,.094,y+k*5.1+1.686,y+k*5.1+4.686,wood,.27);
+          band('trim',F,u,.13,y+k*5.1+1.8,y+k*5.1+4.67,light,.22);
             band('trim',F,u,1.19,y+k*5.1+4.62,y+k*5.1+5.07,wood,.32);
           }
         }

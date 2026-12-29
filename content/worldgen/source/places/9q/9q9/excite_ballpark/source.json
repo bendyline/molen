@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.excite_ballpark",
+  "kind": "static-structure",
+  "title": "Excite Ballpark",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.excite_ballpark",
+        "output": "assets/places/9q/9q9/excite_ballpark/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0036f26f445814c33752ccb09e80e4b6aaf7a414c830e0e8f34e054d90cd1ea9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "excite_ballpark",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

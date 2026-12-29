@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haji_ali_dargah",
+  "kind": "static-structure",
+  "title": "Haji Ali Dargah",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haji_ali_dargah",
+        "output": "assets/places/te/te7/haji_ali_dargah/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40441362ce55d547be0f9e70087d84ec2ba777b533aa6262f8856812f3ce2301"
+      }
+    ],
+    "generators": [
+      {
+        "id": "haji_ali_dargah",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

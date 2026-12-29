@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.benaki_museum",
+  "kind": "static-structure",
+  "title": "Benaki Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.benaki_museum",
+        "output": "assets/places/sw/swb/benaki_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b75ec28011afe51d1342f301cfd565044b23b7027e390dcf4f86a20d2742767"
+      }
+    ],
+    "generators": [
+      {
+        "id": "benaki_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

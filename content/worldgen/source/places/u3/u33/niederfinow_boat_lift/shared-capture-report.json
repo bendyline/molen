@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.niederfinow_boat_lift",
-  "inputHash": "sha256:c430987abf946e766e8a0fb544d89c7c31c3aede1721828dee3dd5655c78a657",
-  "sourceHash": "sha256:5af1f27adbebc9b5cb3df7f12ed580bf092476a1f843f5e866030a952172e365",
-  "runtimeHash": "sha256:0a53218f37f3b098de8432d12d510ad51feac93768c0b682ea61754d9fb38b6a",
+  "inputHash": "sha256:cfc922b5d8fcef8b930d0ce2c7b2dc855092e07123883cac485f68f0bc39085c",
+  "sourceHash": "sha256:d16e29bf1a61f07d67cbf43ba90190d82210c8b32c4b95f893ccab3ec22ae739",
+  "runtimeHash": "sha256:b14abef7110710cfaed3a3f69b299f7ff7992f16479c35d1b92a41500ab47213",
   "reviewGroundY": -1,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:a2732b91ba17db0754a7d3255abc6048b5e44479ccb78ad007fdaeae2272d3ff",
+  "placementHash": "sha256:ffd77f98876fa45df1f593bb0919d60d699525b968a859f233491df01f29ada1",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -19,12 +19,16 @@
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    },
+    "matgraph:molen.worldgen.material.window_grid": {
+      "path": "materials/window_grid.matgraph.json",
+      "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:bac549643cf6497fa21bd45235441a8c74c8d6b1cd74d93c3ac20b013dcab7e1",
+      "hash": "sha256:aed836d420c0e61213d13a40a84c80f2c715531ea2e103befc620145cb377c02",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -34,50 +38,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "niederfinow-boat-lift",
         "position": [
-          -64,
+          -63.999999999883585,
           0,
-          -64.0000721635297
+          -64.00007936824113
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 5040,
+        "meshes": 3,
+        "triangles": 15324,
         "bounds": {
           "min": [
-            -49.35368824005127,
+            -49.9193649290828,
             -1,
-            -26.409911793656647
+            -27.624537681229413
           ],
           "max": [
-            49.35369110107422,
-            59,
-            26.40991623979062
+            49.919364929315634,
+            63.47700119018555,
+            27.624539162032306
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -49.35368851676668,
+            -49.919364897721394,
             -1,
-            -26.409912850462327
+            -27.624539464485682
           ],
           "max": [
-            49.35368851676668,
-            59,
-            26.409912850462327
+            49.919364897721394,
+            63.47700119018555,
+            27.624539464485682
           ]
         },
         "reviewGroundY": -1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5bbb00ef-fc13-43ad-bb4a-6490099b90e5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "235e86ec-eae8-4c45-b18d-59c2b987b00f"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d863cbe4-c0f1-4601-ba83-153ac9e82258",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39dc5791-1024-4054-963d-b020c9de9e84",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "163448ca-5bc4-4cce-a97a-7b0deddcd42c"
         },
         "loads": [
           "molen.worldgen.structure.niederfinow_boat_lift"
         ],
         "selectionBounds": [
           13.940700880679438,
-          52.848531685059505,
-          13.942604859320559,
-          52.84968152862318
+          52.848531685124236,
+          13.942604859320562,
+          52.84968152868791
         ],
         "terrainSamples": [
           {
@@ -96,28 +101,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
         },
-        "draws": 3,
-        "renderedTriangles": 5042
+        "draws": 4,
+        "renderedTriangles": 15326
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:d4b49d00f104ac70c31281395b1d737f6483641abae8835f3e2b18bd5b76f613",
+      "hash": "sha256:49214d58840e75e2ac447ef1999328840476f1dfa7a724c3c884c4e77ddba771",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -127,50 +131,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "niederfinow-boat-lift",
         "position": [
-          -64,
+          -63.999999999883585,
           0,
-          -64.0000721635297
+          -64.00007936824113
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 5040,
+        "meshes": 3,
+        "triangles": 15324,
         "bounds": {
           "min": [
-            -49.35368824005127,
+            -49.9193649290828,
             -1,
-            -26.409911793656647
+            -27.624537681229413
           ],
           "max": [
-            49.35369110107422,
-            59,
-            26.40991623979062
+            49.919364929315634,
+            63.47700119018555,
+            27.624539162032306
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -49.35368851676668,
+            -49.919364897721394,
             -1,
-            -26.409912850462327
+            -27.624539464485682
           ],
           "max": [
-            49.35368851676668,
-            59,
-            26.409912850462327
+            49.919364897721394,
+            63.47700119018555,
+            27.624539464485682
           ]
         },
         "reviewGroundY": -1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5bbb00ef-fc13-43ad-bb4a-6490099b90e5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "235e86ec-eae8-4c45-b18d-59c2b987b00f"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d863cbe4-c0f1-4601-ba83-153ac9e82258",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39dc5791-1024-4054-963d-b020c9de9e84",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "163448ca-5bc4-4cce-a97a-7b0deddcd42c"
         },
         "loads": [
           "molen.worldgen.structure.niederfinow_boat_lift"
         ],
         "selectionBounds": [
           13.940700880679438,
-          52.848531685059505,
-          13.942604859320559,
-          52.84968152862318
+          52.848531685124236,
+          13.942604859320562,
+          52.84968152868791
         ],
         "terrainSamples": [
           {
@@ -189,28 +194,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
         },
-        "draws": 3,
-        "renderedTriangles": 5042
+        "draws": 4,
+        "renderedTriangles": 15326
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:7b638d7646b5c960a0e76e0452699fb4c499a61b0cd545092b6485c2a5355887",
+      "hash": "sha256:b52caff5ae143105fc9e996c26d7589addc91e157b6da4bdabe1dc252934065c",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -220,50 +224,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "niederfinow-boat-lift",
         "position": [
-          -64,
+          -63.999999999883585,
           0,
-          -64.0000721635297
+          -64.00007936824113
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 5040,
+        "meshes": 3,
+        "triangles": 15324,
         "bounds": {
           "min": [
-            -49.35368824005127,
+            -49.9193649290828,
             -1,
-            -26.409911793656647
+            -27.624537681229413
           ],
           "max": [
-            49.35369110107422,
-            59,
-            26.40991623979062
+            49.919364929315634,
+            63.47700119018555,
+            27.624539162032306
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -49.35368851676668,
+            -49.919364897721394,
             -1,
-            -26.409912850462327
+            -27.624539464485682
           ],
           "max": [
-            49.35368851676668,
-            59,
-            26.409912850462327
+            49.919364897721394,
+            63.47700119018555,
+            27.624539464485682
           ]
         },
         "reviewGroundY": -1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5bbb00ef-fc13-43ad-bb4a-6490099b90e5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "235e86ec-eae8-4c45-b18d-59c2b987b00f"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d863cbe4-c0f1-4601-ba83-153ac9e82258",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39dc5791-1024-4054-963d-b020c9de9e84",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "163448ca-5bc4-4cce-a97a-7b0deddcd42c"
         },
         "loads": [
           "molen.worldgen.structure.niederfinow_boat_lift"
         ],
         "selectionBounds": [
           13.940700880679438,
-          52.848531685059505,
-          13.942604859320559,
-          52.84968152862318
+          52.848531685124236,
+          13.942604859320562,
+          52.84968152868791
         ],
         "terrainSamples": [
           {
@@ -282,28 +287,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
         },
-        "draws": 3,
-        "renderedTriangles": 5042
+        "draws": 4,
+        "renderedTriangles": 15326
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:090f34aa7d1543ba79ebccfa85352cb2e2a581c359c7c8127978b11b4acb24fa",
+      "hash": "sha256:8c6684d3c8a1b7da33609fde88d020c53aeff221db88779e76c5d2dec09d99b1",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -313,50 +317,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "niederfinow-boat-lift",
         "position": [
-          -64,
+          -63.999999999883585,
           0,
-          -64.0000721635297
+          -64.00007936824113
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 5040,
+        "meshes": 3,
+        "triangles": 15324,
         "bounds": {
           "min": [
-            -49.35368824005127,
+            -49.9193649290828,
             -1,
-            -26.409911793656647
+            -27.624537681229413
           ],
           "max": [
-            49.35369110107422,
-            59,
-            26.40991623979062
+            49.919364929315634,
+            63.47700119018555,
+            27.624539162032306
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -49.35368851676668,
+            -49.919364897721394,
             -1,
-            -26.409912850462327
+            -27.624539464485682
           ],
           "max": [
-            49.35368851676668,
-            59,
-            26.409912850462327
+            49.919364897721394,
+            63.47700119018555,
+            27.624539464485682
           ]
         },
         "reviewGroundY": -1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5bbb00ef-fc13-43ad-bb4a-6490099b90e5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "235e86ec-eae8-4c45-b18d-59c2b987b00f"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d863cbe4-c0f1-4601-ba83-153ac9e82258",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39dc5791-1024-4054-963d-b020c9de9e84",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "163448ca-5bc4-4cce-a97a-7b0deddcd42c"
         },
         "loads": [
           "molen.worldgen.structure.niederfinow_boat_lift"
         ],
         "selectionBounds": [
           13.940700880679438,
-          52.848531685059505,
-          13.942604859320559,
-          52.84968152862318
+          52.848531685124236,
+          13.942604859320562,
+          52.84968152868791
         ],
         "terrainSamples": [
           {
@@ -375,28 +380,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
         },
-        "draws": 3,
-        "renderedTriangles": 5042
+        "draws": 4,
+        "renderedTriangles": 15326
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:9f871bcae90aba5a92e6835b1b80d25e794276ae6ecb49749247746b06a701aa",
+      "hash": "sha256:7e3f8d2e9a07ac5d7e7331237e41a2ba119d29de298d02da64cdc428d630eb92",
       "camera": {
         "name": "overview",
         "position": [
@@ -416,50 +420,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "niederfinow-boat-lift",
         "position": [
-          -64,
+          -63.999999999883585,
           0,
-          -64.0000721635297
+          -64.00007936824113
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 5040,
+        "meshes": 3,
+        "triangles": 15324,
         "bounds": {
           "min": [
-            -49.35368824005127,
+            -49.9193649290828,
             -1,
-            -26.409911793656647
+            -27.624537681229413
           ],
           "max": [
-            49.35369110107422,
-            59,
-            26.40991623979062
+            49.919364929315634,
+            63.47700119018555,
+            27.624539162032306
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -49.35368851676668,
+            -49.919364897721394,
             -1,
-            -26.409912850462327
+            -27.624539464485682
           ],
           "max": [
-            49.35368851676668,
-            59,
-            26.409912850462327
+            49.919364897721394,
+            63.47700119018555,
+            27.624539464485682
           ]
         },
         "reviewGroundY": -1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5bbb00ef-fc13-43ad-bb4a-6490099b90e5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "235e86ec-eae8-4c45-b18d-59c2b987b00f"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d863cbe4-c0f1-4601-ba83-153ac9e82258",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39dc5791-1024-4054-963d-b020c9de9e84",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "163448ca-5bc4-4cce-a97a-7b0deddcd42c"
         },
         "loads": [
           "molen.worldgen.structure.niederfinow_boat_lift"
         ],
         "selectionBounds": [
           13.940700880679438,
-          52.848531685059505,
-          13.942604859320559,
-          52.84968152862318
+          52.848531685124236,
+          13.942604859320562,
+          52.84968152868791
         ],
         "terrainSamples": [
           {
@@ -478,28 +483,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
         },
-        "draws": 3,
-        "renderedTriangles": 5042
+        "draws": 4,
+        "renderedTriangles": 15326
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:3967fe55c9ed289742f842754a15d272ef8b9038a1c841fba4257b326d72a95f",
+      "hash": "sha256:7515d1f449d889e13094ac9db387d1802d68081b363723d6840f5e87daf9de0d",
       "camera": {
         "name": "profile",
         "position": [
@@ -519,50 +523,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "niederfinow-boat-lift",
         "position": [
-          -64,
+          -63.999999999883585,
           0,
-          -64.0000721635297
+          -64.00007936824113
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 5040,
+        "meshes": 3,
+        "triangles": 15324,
         "bounds": {
           "min": [
-            -49.35368824005127,
+            -49.9193649290828,
             -1,
-            -26.409911793656647
+            -27.624537681229413
           ],
           "max": [
-            49.35369110107422,
-            59,
-            26.40991623979062
+            49.919364929315634,
+            63.47700119018555,
+            27.624539162032306
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -49.35368851676668,
+            -49.919364897721394,
             -1,
-            -26.409912850462327
+            -27.624539464485682
           ],
           "max": [
-            49.35368851676668,
-            59,
-            26.409912850462327
+            49.919364897721394,
+            63.47700119018555,
+            27.624539464485682
           ]
         },
         "reviewGroundY": -1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5bbb00ef-fc13-43ad-bb4a-6490099b90e5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "235e86ec-eae8-4c45-b18d-59c2b987b00f"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d863cbe4-c0f1-4601-ba83-153ac9e82258",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39dc5791-1024-4054-963d-b020c9de9e84",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "163448ca-5bc4-4cce-a97a-7b0deddcd42c"
         },
         "loads": [
           "molen.worldgen.structure.niederfinow_boat_lift"
         ],
         "selectionBounds": [
           13.940700880679438,
-          52.848531685059505,
-          13.942604859320559,
-          52.84968152862318
+          52.848531685124236,
+          13.942604859320562,
+          52.84968152868791
         ],
         "terrainSamples": [
           {
@@ -581,28 +586,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
         },
-        "draws": 3,
-        "renderedTriangles": 5042
+        "draws": 4,
+        "renderedTriangles": 15326
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:fe57922b3feb54037975e0a4f0b976c31cb4990f48a8b3e5a275be234e087d78",
+      "hash": "sha256:276a608584567bdc0c0b9f0670074133b313d24beaff5358495ba9731bc83668",
       "camera": {
         "name": "above",
         "position": [
@@ -622,50 +626,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "niederfinow-boat-lift",
         "position": [
-          -64,
+          -63.999999999883585,
           0,
-          -64.0000721635297
+          -64.00007936824113
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 5040,
+        "meshes": 3,
+        "triangles": 15324,
         "bounds": {
           "min": [
-            -49.35368824005127,
+            -49.9193649290828,
             -1,
-            -26.409911793656647
+            -27.624537681229413
           ],
           "max": [
-            49.35369110107422,
-            59,
-            26.40991623979062
+            49.919364929315634,
+            63.47700119018555,
+            27.624539162032306
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -49.35368851676668,
+            -49.919364897721394,
             -1,
-            -26.409912850462327
+            -27.624539464485682
           ],
           "max": [
-            49.35368851676668,
-            59,
-            26.409912850462327
+            49.919364897721394,
+            63.47700119018555,
+            27.624539464485682
           ]
         },
         "reviewGroundY": -1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5bbb00ef-fc13-43ad-bb4a-6490099b90e5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "235e86ec-eae8-4c45-b18d-59c2b987b00f"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d863cbe4-c0f1-4601-ba83-153ac9e82258",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39dc5791-1024-4054-963d-b020c9de9e84",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "163448ca-5bc4-4cce-a97a-7b0deddcd42c"
         },
         "loads": [
           "molen.worldgen.structure.niederfinow_boat_lift"
         ],
         "selectionBounds": [
           13.940700880679438,
-          52.848531685059505,
-          13.942604859320559,
-          52.84968152862318
+          52.848531685124236,
+          13.942604859320562,
+          52.84968152868791
         ],
         "terrainSamples": [
           {
@@ -684,28 +689,27 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
         },
-        "draws": 3,
-        "renderedTriangles": 5042
+        "draws": 4,
+        "renderedTriangles": 15326
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:17011998406c784c023a3bcee7e9bc00c8a020b08c4afa39a71de78e0a11ae50",
+      "hash": "sha256:db724d4479790bdd0698185c20450660e55a2f288ee25f048cce8b64c1e4057e",
       "camera": {
         "name": "placement",
         "placement": true
@@ -715,50 +719,51 @@
         "mode": "geographic-flat-terrain",
         "placementId": "niederfinow-boat-lift",
         "position": [
-          -64,
+          -63.999999999883585,
           0,
-          -64.0000721635297
+          -64.00007936824113
         ],
         "heading": 0,
-        "meshes": 2,
-        "triangles": 5040,
+        "meshes": 3,
+        "triangles": 15324,
         "bounds": {
           "min": [
-            -49.35368824005127,
+            -49.9193649290828,
             -1,
-            -26.409911793656647
+            -27.624537681229413
           ],
           "max": [
-            49.35369110107422,
-            59,
-            26.40991623979062
+            49.919364929315634,
+            63.47700119018555,
+            27.624539162032306
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -49.35368851676668,
+            -49.919364897721394,
             -1,
-            -26.409912850462327
+            -27.624539464485682
           ],
           "max": [
-            49.35368851676668,
-            59,
-            26.409912850462327
+            49.919364897721394,
+            63.47700119018555,
+            27.624539464485682
           ]
         },
         "reviewGroundY": -1,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "5bbb00ef-fc13-43ad-bb4a-6490099b90e5",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "235e86ec-eae8-4c45-b18d-59c2b987b00f"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "d863cbe4-c0f1-4601-ba83-153ac9e82258",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39dc5791-1024-4054-963d-b020c9de9e84",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "163448ca-5bc4-4cce-a97a-7b0deddcd42c"
         },
         "loads": [
           "molen.worldgen.structure.niederfinow_boat_lift"
         ],
         "selectionBounds": [
           13.940700880679438,
-          52.848531685059505,
-          13.942604859320559,
-          52.84968152862318
+          52.848531685124236,
+          13.942604859320562,
+          52.84968152868791
         ],
         "terrainSamples": [
           {
@@ -777,23 +782,22 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.brick": 1,
-          "molen.worldgen.material.stone_marble": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.gravel": 1
         },
-        "draws": 3,
-        "renderedTriangles": 5042
+        "draws": 4,
+        "renderedTriangles": 15326
       }
     }
   ],

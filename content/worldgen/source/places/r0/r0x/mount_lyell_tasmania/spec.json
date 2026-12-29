@@ -1,0 +1,176 @@
+{
+  "id": "mount_lyell_tasmania",
+  "title": "Mount Lyell (Tasmania)",
+  "assetId": "molen.worldgen.structure.mount_lyell_tasmania",
+  "quallaRank": 1642,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 145.613,
+    "latitude": -42.0506
+  },
+  "visualBrief": "Scarred slopes of Mount Lyell above the Tasmanian copper workings.",
+  "referencePages": [
+    "https://qualla.com/a/mount-lyell-tasmania-wp",
+    "https://qualla.com/mount-lyell-tasmania/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7408/5151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7409/5151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7410/5151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7408/5152.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7409/5152.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7410/5152.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7408/5153.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7409/5153.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7410/5153.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14819/10305.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=145.5741716,-42.0794322,145.6518284,-42.0217678"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r0/r0x/mount_lyell_tasmania/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 917 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2360,
+      -692,
+      -2045
+    ],
+    "max": [
+      2360,
+      21.999868392944336,
+      2045
+    ]
+  },
+  "size": [
+    4720,
+    713.9998683929443,
+    4090
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:7b4140f089dde5097d132c26c406902d6e647983ff6bedeef575973d20cb0808"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -4537.949011843625,
+        1647.399934196472,
+        2978.288563236857
+      ],
+      "lookAt": [
+        0,
+        -335.00006580352783,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5802.807420296303,
+        844.9999341964722,
+        763.3438825026182
+      ],
+      "lookAt": [
+        0,
+        -335.00006580352783,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -922.965293436605,
+        6367.399934196472,
+        1010.8157631890599
+      ],
+      "lookAt": [
+        0,
+        -335.00006580352783,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -692,
+    "scale": 33,
+    "focus": {
+      "center": [
+        0,
+        -335.00006580352783,
+        0
+      ]
+    },
+    "cameraYaw": -1.44
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gerleve_abbey",
+  "kind": "static-structure",
+  "title": "Gerleve Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gerleve_abbey",
+        "output": "assets/places/u1/u1j/gerleve_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d4222878c51eb8228ce9b522924e7101f7a0f03b5fce3aab3be8d1d81ca48939"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gerleve_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

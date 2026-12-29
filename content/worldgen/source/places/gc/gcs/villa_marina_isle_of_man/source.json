@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_marina_isle_of_man",
+  "kind": "static-structure",
+  "title": "Villa Marina, Isle of Man",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_marina_isle_of_man",
+        "output": "assets/places/gc/gcs/villa_marina_isle_of_man/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74fd63c0a607b81101397e827e850db0eb654d7e630b7ec2ce3036764ee2496c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_marina_isle_of_man",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

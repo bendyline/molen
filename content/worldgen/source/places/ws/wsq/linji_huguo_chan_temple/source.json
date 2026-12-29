@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.linji_huguo_chan_temple",
+  "kind": "static-structure",
+  "title": "Linji Huguo Chan Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.linji_huguo_chan_temple",
+        "output": "assets/places/ws/wsq/linji_huguo_chan_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2527cd8f5cc9473a75787fba538dceea4600e0e5cb8bd2234cf060db8d5f211"
+      }
+    ],
+    "generators": [
+      {
+        "id": "linji_huguo_chan_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

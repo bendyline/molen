@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kansas_aviation_museum",
+  "kind": "static-structure",
+  "title": "Kansas Aviation Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kansas_aviation_museum",
+        "output": "assets/places/9y/9yd/kansas_aviation_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3d237b636a3e9d5c41405dd9d193c33fe69a2e0ea4929b358005f9682c64c6a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kansas_aviation_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

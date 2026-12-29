@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spandau_citadel",
+  "kind": "static-structure",
+  "title": "Spandau Citadel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spandau_citadel",
+        "output": "assets/places/u3/u33/spandau_citadel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4023645b894bb7a8e635c559d4ae2ec4d2cabbfa3e2ed8cd9c6d81954737b027"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spandau_citadel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

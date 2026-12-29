@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cold_mountain_north_carolina",
+  "kind": "static-structure",
+  "title": "Cold Mountain (North Carolina)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cold_mountain_north_carolina",
+        "output": "assets/places/dn/dnm/cold_mountain_north_carolina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9c095a0b42edb9fa53ccc8cbacd71ad947b8c10e41047833bb77ff1cc7e0a20f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cold_mountain_north_carolina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

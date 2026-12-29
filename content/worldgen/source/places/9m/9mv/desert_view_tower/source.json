@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.desert_view_tower",
+  "kind": "static-structure",
+  "title": "Desert View Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.desert_view_tower",
+        "output": "assets/places/9m/9mv/desert_view_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a97062ae01dbd55b7ed39f3edfe309485128958f7c502833739204311a7e60c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "desert_view_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

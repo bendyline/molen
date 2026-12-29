@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.west_stow_anglo_saxon_village",
+  "kind": "static-structure",
+  "title": "West Stow Anglo-Saxon Village",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.west_stow_anglo_saxon_village",
+        "output": "assets/places/u1/u12/west_stow_anglo_saxon_village/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d311931da335ff1f4214a6d1fc4f776c802b2f4480bb10221933642d482d086"
+      }
+    ],
+    "generators": [
+      {
+        "id": "west_stow_anglo_saxon_village",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

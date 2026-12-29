@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.verlaine_message_museum",
+  "kind": "static-structure",
+  "title": "Verlaine Message Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.verlaine_message_museum",
+        "output": "assets/places/u1/u14/verlaine_message_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2cd9a5a4520ca74553550f9d6a22b4fc089d2b76984a0e61312fd4e30584639a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "verlaine_message_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

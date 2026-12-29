@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dolbadarn_castle",
+  "kind": "static-structure",
+  "title": "Dolbadarn Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dolbadarn_castle",
+        "output": "assets/places/gc/gcm/dolbadarn_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:520d9d79fcc73b83d779fe9b5e11583d8f217168d75c0c5941459bb422c43707"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dolbadarn_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

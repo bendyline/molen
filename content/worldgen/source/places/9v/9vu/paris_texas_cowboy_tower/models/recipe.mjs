@@ -95,10 +95,10 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const iron=rgb('535851'),dark=rgb('393f3c'),silver=rgb('898d85'),brick=rgb('ac785c'),base=rgb('b2a997'),red=rgb('cc2624'),shade=rgb('a21e21'),edge=rgb('e43e32');
+ const iron=rgb('47535d'),dark=rgb('393f3c'),silver=rgb('77838c'),brick=rgb('8b8475'),base=rgb('b2a997'),red=rgb('cc2624'),shade=rgb('a21e21'),edge=rgb('e43e32');
  const b=(...a)=>block(out,...a),beamAt=(a,b,w,c=iron)=>beam(out,'frame',a,b,w,w,c);
  turn(out,'apron',0,0,[[-.39,6.01],[.096,5.99]],[8,20,35,56][d],brick);
- const levels=[[.18,3.82],[4.91,2.36],[8.54,1.44],[12.18,.92],[17.82,.46]];
+ const levels=[[.18,3.82],[4.91,2.36],[8.54,1.44],[12.18,.92],[16.62,.46]];
  const faces=[(x,y,r)=>[x,y,r],(x,y,r)=>[-r,y,x],(x,y,r)=>[-x,y,-r],(x,y,r)=>[r,y,-x]];
  for(const side of faces){
   const [x,,z]=side(3.82,0,3.82);
@@ -152,6 +152,19 @@ export function build(out,d){
   tri(out,'hat',[0,19.34,0],b[6],a[6],red);
  }
  if(d)turn(out,'iron',0,0,[[18.47,.964,1.139],[18.68,.957,1.129]],count,dark);
+  function exteriorDetails(){
+    b('iron',0,16.534,0,.469,1.562,.464,dark)
+    if(d>1)for(let [y,r] of [levels[1],levels[2],levels[4]])for(let side of faces){
+      beamAt(side(-r-.28,y+.789,r+.28),side(r+.28,y+.789,r+.28),.071,silver)
+      let n=Math.round(r*5)
+      for(let j=0;j<n;j++){
+        let x=(r+.28)*(j*2/n-1)
+        beamAt(side(x,y+.171,r+.28),side(x,y+.818,r+.28),.062,iron)
+      }
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

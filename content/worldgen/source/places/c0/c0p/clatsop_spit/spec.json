@@ -1,0 +1,203 @@
+{
+  "id": "clatsop_spit",
+  "title": "Clatsop Spit",
+  "assetId": "molen.worldgen.structure.clatsop_spit",
+  "quallaRank": 2282,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.014,
+    "latitude": 46.2289
+  },
+  "visualBrief": "Clatsop Spit. Sandy, low dune belt reaching into the mouth of the Columbia River.",
+  "referencePages": [
+    "https://qualla.com/a/clatsop-spit-wp",
+    "https://www.openstreetmap.org/#map=15/46.2289/-124.014",
+    "https://qualla.com/clatsop-spit/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/636/1452.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/637/1452.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/636/1453.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/637/1453.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2547/5813.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-124.0677756,46.1916991,-123.9602244,46.2661009"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0p/clatsop_spit/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3025,
+      -12,
+      -3045
+    ],
+    "max": [
+      3025,
+      13.163790702819824,
+      3045
+    ]
+  },
+  "size": [
+    6050,
+    25.163790702819824,
+    6090
+  ],
+  "mesh": {
+    "triangles": 63466,
+    "vertices": 190398,
+    "materials": 2,
+    "bytes": 7617868,
+    "sha256": "sha256:b10f7e59457ca231a61bfe2b2c798b21dde3132e0e284cc2a56be82227da2696"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -6627.412664118807,
+        3715.48189535141,
+        -2264.1584815285455
+      ],
+      "lookAt": [
+        0,
+        0.5818953514099121,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5372.76217093534,
+        1523.08189535141,
+        -5306.608070563169
+      ],
+      "lookAt": [
+        0,
+        0.5818953514099121,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1760.5633267524659,
+        8648.38189535141,
+        -139.73540172157266
+      ],
+      "lookAt": [
+        0,
+        0.5818953514099121,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -12,
+    "scale": 42,
+    "focus": {
+      "center": [
+        0,
+        0.5818953514099121,
+        0
+      ]
+    },
+    "cameraYaw": -2.35
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

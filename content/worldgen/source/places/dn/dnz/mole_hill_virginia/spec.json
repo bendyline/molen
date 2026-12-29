@@ -1,0 +1,170 @@
+{
+  "id": "mole_hill_virginia",
+  "title": "Mole Hill",
+  "assetId": "molen.worldgen.structure.mole_hill_virginia",
+  "quallaRank": 2365,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -78.9533,
+    "latitude": 38.4486
+  },
+  "visualBrief": "Mole Hill, a small eroded volcanic knob isolated in farmland near Harrisonburg.",
+  "referencePages": [
+    "https://qualla.com/a/mole-hill-virginia-wp",
+    "https://qualla.com/mole-hill-virginia/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4598/6293.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4599/6293.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4598/6294.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4599/6294.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-78.9675736,38.4374214,-78.9390264,38.4597786"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnz/mole_hill_virginia/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 577 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -915,
+      -188,
+      -910
+    ],
+    "max": [
+      915,
+      11.999954223632812,
+      910
+    ]
+  },
+  "size": [
+    1830,
+    199.9999542236328,
+    1820
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:ec88294151712d9cb3ea3f12b5e85427ee035cafdf19bb49704188a20f149481"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1937.7196329356973,
+        442.69997711181634,
+        821.0742196266706
+      ],
+      "lookAt": [
+        0,
+        -88.0000228881836,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1496.2756976376668,
+        369.4999771118164,
+        1705.997560566519
+      ],
+      "lookAt": [
+        0,
+        -88.0000228881836,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        524.6774905454076,
+        2510.5999771118163,
+        79.72465688213167
+      ],
+      "lookAt": [
+        0,
+        -88.0000228881836,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -188,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -88.0000228881836,
+        0
+      ]
+    },
+    "cameraYaw": 0.72
+  }
+}

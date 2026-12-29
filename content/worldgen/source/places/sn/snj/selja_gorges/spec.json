@@ -1,0 +1,170 @@
+{
+  "id": "selja_gorges",
+  "title": "Selja Gorges",
+  "assetId": "molen.worldgen.structure.selja_gorges",
+  "quallaRank": 1506,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.344889362440597,
+    "latitude": 34.361698708729584
+  },
+  "visualBrief": "Selja Gorges. A winding oued breaching the folded ridges of southern Tunisia.",
+  "referencePages": [
+    "https://qualla.com/a/selja-gorges-wp",
+    "https://www.openstreetmap.org/#map=15/34.361698708729584/8.344889362440597",
+    "https://qualla.com/selja-gorges/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8571/6524.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8572/6524.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8571/6525.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8572/6525.png",
+    "https://commons.wikimedia.org/wiki/File:Selja02(js).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sn/snj/selja_gorges/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel width, erosion, geology and ground cover interpolated from the terrain controls. The channel is wider at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1235,
+      -73,
+      -1260
+    ],
+    "max": [
+      1235,
+      318,
+      1260
+    ]
+  },
+  "size": [
+    2470,
+    391,
+    2520
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:b4bd93c9875f56bbc505cb283526165ed642445a4bd1b86e3d09501995c710fc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2017.3999215420797,
+        1785.7,
+        2080.505120532514
+      ],
+      "lookAt": [
+        0,
+        122.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        982.9575886132448,
+        752.5,
+        2966.170834424011
+      ],
+      "lookAt": [
+        0,
+        122.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        622.7205424405944,
+        3700.8999999999996,
+        382.4758371747055
+      ],
+      "lookAt": [
+        0,
+        122.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -73,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        122.5,
+        0
+      ]
+    },
+    "cameraYaw": 0.32
+  }
+}

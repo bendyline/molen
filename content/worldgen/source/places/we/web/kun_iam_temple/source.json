@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kun_iam_temple",
+  "kind": "static-structure",
+  "title": "Kun Iam Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kun_iam_temple",
+        "output": "assets/places/we/web/kun_iam_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47c9955f0c26e24867453b80a4d5f67e087a504337997eb31fc9b0db1cfd3aa7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kun_iam_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

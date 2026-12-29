@@ -1,0 +1,171 @@
+{
+  "id": "moel_famau",
+  "title": "Moel Famau",
+  "assetId": "molen.worldgen.structure.moel_famau",
+  "quallaRank": 928,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.2559,
+    "latitude": 53.1545
+  },
+  "visualBrief": "Moel Famau and the truncated stone base of Jubilee Tower on the crest.",
+  "referencePages": [
+    "https://qualla.com/a/moel-famau-wp",
+    "https://www.openstreetmap.org/#map=15/53.1545/-3.2559",
+    "https://qualla.com/moel-famau/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4021/2662.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2662.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4021/2663.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2663.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8043/5325.png",
+    "https://commons.wikimedia.org/wiki/File:Moel_Famau_gyda_dron_-_Moel_Famau,_Clwydian_Hills,_Wales_(Area_of_Outstanding_Beauty)_22.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcm/moel_famau/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Crest adjusted to 554 m. The weathered tower base is reduced to stepped masonry masses with estimated dimensions.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1190,
+      -343,
+      -1065
+    ],
+    "max": [
+      1190,
+      14.022003173828125,
+      1065
+    ]
+  },
+  "size": [
+    2380,
+    357.0220031738281,
+    2130
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:1f2bfa3ee045b4abf6ff3e390c547ee53ff4621195f725c98b287da3ba4aa1f5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2400.8977801998035,
+        597.1110015869141,
+        1314.1000148510977
+      ],
+      "lookAt": [
+        0,
+        -164.48899841308594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2947.393376900741,
+        430.51100158691406,
+        149.8456599359789
+      ],
+      "lookAt": [
+        0,
+        -164.48899841308594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -504.6368516775035,
+        3215.111001586914,
+        470.8690772699108
+      ],
+      "lookAt": [
+        0,
+        -164.48899841308594,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -343,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        -164.48899841308594,
+        0
+      ]
+    },
+    "cameraYaw": -1.52
+  }
+}

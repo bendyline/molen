@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.christ_the_king_cathedral_nha_trang",
+  "kind": "static-structure",
+  "title": "Christ the King Cathedral, Nha Trang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.christ_the_king_cathedral_nha_trang",
+        "output": "assets/places/w6/w6j/christ_the_king_cathedral_nha_trang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a183c3af2b1567dbac70ac84d126d72541e999070d9a0e0c15908a286f47e2b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "christ_the_king_cathedral_nha_trang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

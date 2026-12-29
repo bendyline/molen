@@ -1,0 +1,200 @@
+{
+  "id": "linville_falls",
+  "title": "Linville Falls",
+  "assetId": "molen.worldgen.structure.linville_falls",
+  "quallaRank": 1637,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.926777777778,
+    "latitude": 35.949572222222
+  },
+  "visualBrief": "Linville Falls. A tight twisting chute precedes the 45 ft lower plunge into the Blue Ridge gorge.",
+  "referencePages": [
+    "https://qualla.com/a/linville-falls-wp",
+    "https://www.openstreetmap.org/#map=15/35.949572222222/-81.926777777778",
+    "https://qualla.com/linville-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8926/12872.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8927/12872.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8926/12873.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8927/12873.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4463/6436.png",
+    "https://commons.wikimedia.org/wiki/File:Linville_Falls_Pano-27527.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnm/linville_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -310.5,
+      -56,
+      -340
+    ],
+    "max": [
+      310.5,
+      73.19389343261719,
+      340
+    ]
+  },
+  "size": [
+    621,
+    129.1938934326172,
+    680
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:2352de475da693ee3128abb4fb116776da88720132d79d48776a8227326aa6b2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        527.2931468932094,
+        402.99694671630857,
+        577.4824129265377
+      ],
+      "lookAt": [
+        0,
+        8.596946716308594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        241.11491620839732,
+        178.5969467163086,
+        807.9912358323062
+      ],
+      "lookAt": [
+        0,
+        8.596946716308594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        164.86432298002262,
+        974.1969467163085,
+        108.20164050668906
+      ],
+      "lookAt": [
+        0,
+        8.596946716308594,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -56,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        8.596946716308594,
+        0
+      ]
+    },
+    "cameraYaw": 0.29
+  }
+}

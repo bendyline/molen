@@ -96,8 +96,12 @@ export const site={
   ],
   "elevation": 13
 };
-const form={"style":"rail","span":170,"tower":52.53,"pierCount":2,"shade":"747a72","h":13,"fork":0,"girder":1.2};
+const form={"style":"rail","span":170,"tower":52.53,"pierCount":2,"shade":"506078","h":13,"fork":0,"girder":1.2};
 export function build(out,d){
+ const target=out,budget=[995,3980,15970,63950][d];let triangles=0;
+ const wrap=name=>(slot,material,pts,...args)=>{triangles+=pts.length-2;target[name](slot,material,pts,...args)};
+ out={addTriangle:wrap('addTriangle'),addQuad:wrap('addQuad'),addConvexPolygon:wrap('addConvexPolygon')};
+ 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -152,7 +156,7 @@ export function build(out,d){
  if(style!=='lift'){
  for(const s of sides){
  let n=[6,12,23,35][d],z=v*s;
- const pt=i=>at((2*i/n-1)*a,hh*(style==='swing'?1.11-.53*Math.abs(2*i/n-1):1),z);
+ const pt=i=>at((2*i/n-1)*a,hh*(1.13-.59*(2*i/n-1)**2),z);
  for(let i=0;i<n;i++){
  const p0=pt(i),p1=pt(i+1);
  bar(p0,p1,.47,C0);bar(i%2?p0:p1,at(i%2?p1[0]:p0[0],0,z),.36,C0);
@@ -168,6 +172,49 @@ export function build(out,d){
  if(d>1)for(let i=-half;i<half;i+=Math.max(.89,L/220))b(...at(i,height+.018),.26,.17,w*.86,T);
  }
 
+ // Photo-referenced detailing relative to the mapped deck alignment.
+ {
+ const flange=C('8897ac'),primary=C0,depth0=girder;
+ const submit=(min,units,put)=>{if(d>=min) {if(triangles+units*12<=budget)put()}};
+ const beamAt=(a,c,width,color=primary,height=width,slot='steel')=>bar(at(...a),at(...c),width,color,slot,height);
+ const block=(x,y,z,dx,dy,dz,color=primary,slot='steel')=>b(...at(x,y,z),dx,dy,dz,color,slot);
+ const edgeStrip=(stage,offset,y,width,height,color,slot='steel')=>{
+   submit(stage,Math.ceil((p.length*8-4)*2/12),()=>{for(const s of sides)ribbon(out,p,slot,width,s*offset,y,y+height,color)})
+ };
+ 
+  
+  for(const s of sides){
+    const x=s*span*.5
+    submit(1,4,()=>{
+      block(x,tower+.86,0,8.76,1.976,w+1.78,flange)
+      block(x,tower+2.81,0,9.42,.58,w+2.526,primary)
+      block(x,-girder-2.72,0,w*.889,2.81,w*1.31,A,'base')
+      block(x,-girder-3.17,0,w*.911,.512,w*1.358,flange,'base')
+    })
+    for(const k of sides){
+      for(let j=1;j<7;j++)submit(2,2,()=>{
+        block(x,tower*j/7,v*k,7.54,.366,2.067,flange)
+        block(x,tower*j/7-.23,v*k,7.14,.249,2.05,primary)
+      })
+      for(let j=0;j<5;j++)submit(2,1,()=>block(x+(j-2)*1.5,tower+1.19,k*(w*.5+.917),1.08,1.29,.138,G,'glass'))
+    }
+  }
+  
+  edgeStrip(1,v,.051,.44,.39,flange)
+  const n=[6,12,23,35][d]
+  for(let j=0;j<=n;j++){
+    const u=2*j/n-1,x=span*u/2,H=hh*(1.13-.59*u*u)
+    submit(2,4,()=>{for(const s of sides)for(const y of [H,0])block(x,y-.41,v*s,.876,.861,.658,primary)})
+    if(j<n)submit(2,2,()=>{for(const s of sides)
+      beamAt([x,H,v*s],[x+span/n,H,v*-s],.192,flange)})
+    submit(3,32,()=>{for(const s of sides)for(const y of [H,0])for(let k=0;k<8;k++)
+      block(x+.336*cos(k*tau/8),y+.324*sin(k*tau/8)-.038,s*(v+.342),.084,.078,.083,flange)})
+  }
+  
+  
+ 
+ }
+ 
 }
 
 export const skyline = (out)=>build(out,0);

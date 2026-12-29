@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chung_li_ho_museum",
+  "kind": "static-structure",
+  "title": "Chung Li-ho Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chung_li_ho_museum",
+        "output": "assets/places/ws/wsj/chung_li_ho_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67190856a4b2160ced8609ab8b3aee0143edc49a479b20ae9825537337137e5f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chung_li_ho_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

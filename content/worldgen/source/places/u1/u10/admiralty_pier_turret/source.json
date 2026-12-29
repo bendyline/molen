@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.admiralty_pier_turret",
+  "kind": "static-structure",
+  "title": "Admiralty Pier Turret",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.admiralty_pier_turret",
+        "output": "assets/places/u1/u10/admiralty_pier_turret/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24d62783a3c94354840ba5f8170240fe17956325cf07a1ebf5edd19bfc0f1243"
+      }
+    ],
+    "generators": [
+      {
+        "id": "admiralty_pier_turret",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.usga_museum",
+  "kind": "static-structure",
+  "title": "USGA Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.usga_museum",
+        "output": "assets/places/dr/dr4/usga_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8a70d235d5ce85c831ca9f192ab7a39d0c7dffde91584fd79f48c979106c35d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "usga_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

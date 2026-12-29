@@ -2,7 +2,10 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { readStructurePlacements } from '../../worldgen-earth/scripts/placement-sources.mjs';
+import {
+  readStructurePlacements,
+  readSymbolicLandmarks,
+} from '../../worldgen-earth/scripts/placement-sources.mjs';
 import {
   assertSourceRegistryCurrent,
   content,
@@ -14,7 +17,17 @@ import {
 import { knownSourceEntries, structureSourceDirectory } from './structure-source-paths.mjs';
 
 /** A model approval stands through rebuilds. A placement approval covers only the reviewed record. */
-export function placeReviewLabel({ asset, reusable, reviewed, heritage, sidecar, qa, placement }) {
+export function placeReviewLabel({
+  asset,
+  reusable,
+  reviewed,
+  heritage,
+  sidecar,
+  qa,
+  placement,
+  symbolic,
+}) {
+  if (symbolic) return symbolic.label;
   const pending = 'Imported model · review pending';
   if (reviewed && reviewed.readiness !== 'ready')
     return reviewed.geographic?.activePlacement
@@ -93,7 +106,7 @@ function addOptions(select, values){for(const value of [...new Set(values)].sort
 const region=e=>e.geohash2||(e.reusable?'reusable':'unlocated'), cell=e=>e.geohash3||(e.reusable?'reusable':'unlocated');
 addOptions(gh2,entries.map(region));addOptions(bucket,entries.map(e=>e.bucket));
 function cells(){const prior=gh3.value;gh3.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='All geohash cells';gh3.append(all);addOptions(gh3,entries.filter(e=>!gh2.value||region(e)===gh2.value).map(cell));if([...gh3.options].some(o=>o.value===prior))gh3.value=prior;}
-function render(){const q=search.value.trim().toLowerCase();const matches=entries.filter(e=>(!gh2.value||region(e)===gh2.value)&&(!gh3.value||cell(e)===gh3.value)&&(!bucket.value||e.bucket===bucket.value)&&(!q||[e.id,e.asset,e.title,...(e.anchor||[])].join(' ').toLowerCase().includes(q)));count.textContent=\`\${matches.length} / \${entries.length} models\`;gallery.replaceChildren();for(const e of matches){const card=document.createElement('article'),imageLink=document.createElement('a'),image=document.createElement('img');imageLink.href=e.preview;image.src=e.preview;image.alt=e.title;image.loading='lazy';imageLink.append(image);const body=document.createElement('div'),title=document.createElement('h2');title.textContent=e.title;body.append(title);for(const text of [\`\${e.id} · \${cell(e)} · \${e.bucket}\`,e.review,e.anchor?\`Lon \${e.anchor[0].toFixed(5)} · Lat \${e.anchor[1].toFixed(5)}\`:'Geographic anchor pending']){const p=document.createElement('p');p.textContent=text;body.append(p);}const links=document.createElement('p');links.className='links';for(const [label,url] of [['Source notes',e.readme],['GLB master',e.model]]){const a=document.createElement('a');a.href=url;a.textContent=label;links.append(a);}body.append(links);card.append(imageLink,body);gallery.append(card);}}
+function render(){const q=search.value.trim().toLowerCase();const matches=entries.filter(e=>(!gh2.value||region(e)===gh2.value)&&(!gh3.value||cell(e)===gh3.value)&&(!bucket.value||e.bucket===bucket.value)&&(!q||[e.id,e.asset,e.title,...(e.anchor||[])].join(' ').toLowerCase().includes(q)));count.textContent=\`\${matches.length} / \${entries.length} models\`;gallery.replaceChildren();for(const e of matches){const card=document.createElement('article'),imageLink=document.createElement('a'),image=document.createElement('img');imageLink.href=e.preview;image.src=e.preview;image.alt=e.title;image.loading='lazy';imageLink.append(image);const body=document.createElement('div'),title=document.createElement('h2');title.textContent=e.title;body.append(title);for(const text of [\`\${e.id} · \${cell(e)} · \${e.bucket}\`,e.review,e.anchor?\`Lon \${e.anchor[0].toFixed(5)} · Lat \${e.anchor[1].toFixed(5)}\`:e.bucket==='Symbolic'?'No world placement':'Geographic anchor pending']){const p=document.createElement('p');p.textContent=text;body.append(p);}const links=document.createElement('p');links.className='links';for(const [label,url] of [['Source notes',e.readme],['GLB master',e.model]]){const a=document.createElement('a');a.href=url;a.textContent=label;links.append(a);}body.append(links);card.append(imageLink,body);gallery.append(card);}}
 gh2.addEventListener('change',()=>{cells();render();});for(const control of [gh3,bucket])control.addEventListener('change',render);search.addEventListener('input',render);cells();render();
 </script></html>
 `;
@@ -117,6 +130,9 @@ export async function buildPlaceGallery() {
     for (const model of record.collection?.members ?? [record]) reviews.set(model.asset, model);
   }
   // Match the review queue's first authored placement per asset, including historical records.
+  const symbolic = new Map(
+    readSymbolicLandmarks().map(([, record]) => [record.formerPlacement.asset, record]),
+  );
   const placements = new Map();
   for (const placement of (await readStructurePlacements()).entries)
     if (!placements.has(placement.asset)) placements.set(placement.asset, placement);
@@ -140,14 +156,16 @@ export async function buildPlaceGallery() {
       title: spec.title,
       collection: entry.collection,
       reusable: entry.role === 'reusable',
-      bucket: entry.sourcePath.includes('/source/reusable/')
-        ? `Reusable ${entry.sourcePath.split('/source/reusable/')[1].split('/')[0]}`
-        : entry.role === 'reusable'
-          ? 'Reusable map structures'
-          : entry.geohash2
-            ? 'Place'
-            : 'Unlocated place',
-      anchor: entry.anchor,
+      bucket: symbolic.has(asset)
+        ? 'Symbolic'
+        : entry.sourcePath.includes('/source/reusable/')
+          ? `Reusable ${entry.sourcePath.split('/source/reusable/')[1].split('/')[0]}`
+          : entry.role === 'reusable'
+            ? 'Reusable map structures'
+            : entry.geohash2
+              ? 'Place'
+              : 'Unlocated place',
+      anchor: symbolic.has(asset) ? undefined : entry.anchor,
       geohash2: entry.geohash2,
       geohash3: entry.geohash3,
       review: placeReviewLabel({
@@ -158,6 +176,7 @@ export async function buildPlaceGallery() {
         sidecar,
         qa,
         placement: placements.get(asset),
+        symbolic: symbolic.get(asset),
       }),
       preview: link(
         reviewed?.geographic?.placementKind === 'native-water'

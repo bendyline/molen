@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lingfeng_temple",
+  "kind": "static-structure",
+  "title": "Lingfeng Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lingfeng_temple",
+        "output": "assets/places/ww/wwb/lingfeng_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eb4ac4bc32ad5181c722cdbc3adfff49bf4f7bc6645bd23a977771572534e885"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lingfeng_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

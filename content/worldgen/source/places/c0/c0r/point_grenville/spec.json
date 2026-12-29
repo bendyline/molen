@@ -1,0 +1,203 @@
+{
+  "id": "point_grenville",
+  "title": "Point Grenville",
+  "assetId": "molen.worldgen.structure.point_grenville",
+  "quallaRank": 1932,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.27861111,
+    "latitude": 47.30416667
+  },
+  "visualBrief": "Point Grenville. Evergreen bluff projecting into the Pacific with shore stacks and offshore rocks.",
+  "referencePages": [
+    "https://qualla.com/a/point-grenville-wp",
+    "https://www.openstreetmap.org/#map=15/47.30416667/-124.27861111",
+    "https://qualla.com/point-grenville/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1267/2870.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1268/2870.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1267/2871.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1268/2871.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2535/5742.png",
+    "https://commons.wikimedia.org/wiki/File:Point_Grenville,_1905_-_DPLA_-_42b429dfca8a556e2e3264dd1c443f9b_(cropped).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0r/point_grenville/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped stacks and the 120 ft headland are represented with interpolated ledges and estimated stack heights. Tide and vegetation are illustrative.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1445,
+      -6,
+      -1170
+    ],
+    "max": [
+      1445,
+      48.97199630737305,
+      1170
+    ]
+  },
+  "size": [
+    2890,
+    54.97199630737305,
+    2340
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:2d571e4faf9f8607861ef52a5005b9a67b243ca39ec4656ef4e7dd850e1d9ad6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3219.524635243054,
+        1148.5859981536867,
+        824.8111135666613
+      ],
+      "lookAt": [
+        0,
+        21.485998153686523,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3512.7324206832395,
+        743.9859981536865,
+        -709.154356033203
+      ],
+      "lookAt": [
+        0,
+        21.485998153686523,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -735.1817426326106,
+        4125.285998153687,
+        402.3921163488144
+      ],
+      "lookAt": [
+        0,
+        21.485998153686523,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -6,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        21.485998153686523,
+        0
+      ]
+    },
+    "cameraYaw": -1.77
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

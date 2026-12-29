@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_congress",
+  "kind": "static-structure",
+  "title": "Hotel Congress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_congress",
+        "output": "assets/places/9t/9t9/hotel_congress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0233a5ec9f83223ac8bdbb99274ecfed6bb7abb33ae54fef10a1ad28c41807a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_congress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.asheville_city_hall",
+  "kind": "static-structure",
+  "title": "Asheville City Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.asheville_city_hall",
+        "output": "assets/places/dn/dnm/asheville_city_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0adc92b939764cd5ddf0e68757fb029f37071e03768f639449edbb360deeb763"
+      }
+    ],
+    "generators": [
+      {
+        "id": "asheville_city_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

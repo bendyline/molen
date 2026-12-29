@@ -145,7 +145,7 @@ export function build(out,d){
   for(const x of [35.48,39.13,42.71,46.16])box('trim',x,37.56,.11,.11,0,3.44,frame);
   // Log studio
   box('door',7.44,33.53,7.41,5.41,0,4.37,wood);
-  hip(out,'roof',7.44,33.53,4.33,3.11,7.84,5.81,7.72,.09,green);
+  hip(out,'roof',7.44,33.53,4.33,3.11,7.84,5.81,7.72,.09,rgb('5b4942'));
   box('window',7.44,31.04,3.61,1.66,5.15,7.1,glass);
   if(!d)return;
   for(const [F,a]of walls(40.86,27.58,5.69,8.36))for(let i=-1;i<=1;i++)for(const y of [1.24,4.32])sash(F,a*i*.64,y,.76,1.82);
@@ -153,6 +153,7 @@ export function build(out,d){
   band('door',front,0,1.04,.15,3.36,rgb('452e23'));
   for(const u of [-4.4,4.4])sash(front,u,1.34,1.47,1.67);
   if(d>=2)for(let i=0;i<14;i++)for(const s of [-1,1])box('door',7.44,33.53+s*5.42,7.55,.07,.25+i*.28,.33+i*.28,rgb('583924'));
+  if(d){box('roof',7.44,40.19,7.749,1.533,3.621,3.878,wood);for(let j=-2;j<=2;j++)box('door',7.44+j*3.44,41.393,.132,.128,0,3.729,wood);if(d>1)for(let k=0;k<14;k++)for(let s of [-1,1])box('door',7.44+s*7.409,33.53,.128,5.615,.317*k,.317*k+.287,k%2?wood:rgb('593d34'))}
 }
 
 export const skyline = (out)=>build(out,0);

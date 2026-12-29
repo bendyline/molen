@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mary_todd_lincoln_house",
+  "kind": "static-structure",
+  "title": "Mary Todd Lincoln House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mary_todd_lincoln_house",
+        "output": "assets/places/dn/dng/mary_todd_lincoln_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12dea6600314ef84ffeeae42890d97cea1035d7fc60b1805cd3ebeaa5bb20d6c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mary_todd_lincoln_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

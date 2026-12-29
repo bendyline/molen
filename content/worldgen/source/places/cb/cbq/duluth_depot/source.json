@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.duluth_depot",
+  "kind": "static-structure",
+  "title": "Duluth Depot",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.duluth_depot",
+        "output": "assets/places/cb/cbq/duluth_depot/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13357dee9cc9e597ab6b2283908f14609559c85569f0a761700fdc2951a1f1cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "duluth_depot",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

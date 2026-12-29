@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gwennap_head",
+  "kind": "static-structure",
+  "title": "Gwennap Head",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gwennap_head",
+        "output": "assets/places/gb/gbg/gwennap_head/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4019d4372b68a624273062ca5d6cc365bf28a0d443faaa972bd54c3ea426edd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gwennap_head",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

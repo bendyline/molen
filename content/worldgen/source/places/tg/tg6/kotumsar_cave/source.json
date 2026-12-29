@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kotumsar_cave",
+  "kind": "static-structure",
+  "title": "Kotumsar Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kotumsar_cave",
+        "output": "assets/places/tg/tg6/kotumsar_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3666da57c7c3b95171489a7b248b1df686ea5770708bf30daf8e93c30c563356"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kotumsar_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

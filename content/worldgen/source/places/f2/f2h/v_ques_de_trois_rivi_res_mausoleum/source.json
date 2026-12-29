@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.v_ques_de_trois_rivi_res_mausoleum",
+  "kind": "static-structure",
+  "title": "Évêques-de-Trois-Rivières Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.v_ques_de_trois_rivi_res_mausoleum",
+        "output": "assets/places/f2/f2h/v_ques_de_trois_rivi_res_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9119a94ca4c46d877c2f54c17b070cbeb0972cc64a3ce05b42a887e7603e9c1d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "v_ques_de_trois_rivi_res_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "id": "waterfall_country_wales",
+  "title": "Waterfall Country",
+  "assetId": "molen.worldgen.structure.waterfall_country_wales",
+  "quallaRank": 1212,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.59,
+    "latitude": 51.75
+  },
+  "visualBrief": "Waterfall Country. Woodland ravine and stepped headwater descending into the upper Vale of Neath.",
+  "referencePages": [
+    "https://qualla.com/a/waterfall-country-wales-wp",
+    "https://www.openstreetmap.org/#map=15/51.75/-3.59",
+    "https://qualla.com/waterfall-country-wales/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4013/2714.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4014/2714.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4013/2715.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4014/2715.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8028/5430.png",
+    "https://commons.wikimedia.org/wiki/File:Sgwd_y_Pannwr_falls.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcj/waterfall_country_wales/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    [
+      "A representative tributary and gorge reach within the larger district. Small ledges and pools are inferred from the measured elevation profile."
+    ],
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1125,
+      -136,
+      -1150
+    ],
+    "max": [
+      1125,
+      53.85314178466797,
+      1150
+    ]
+  },
+  "size": [
+    2250,
+    189.85314178466797,
+    2300
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:3afa6e2be1e7187e1148e6db025c39d7aac9a8988b14824ee211e31b6089a365"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2380.7656695568558,
+        1430.926570892334,
+        1152.3800704019034
+      ],
+      "lookAt": [
+        0,
+        -41.073429107666016,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2851.9990957215923,
+        533.926570892334,
+        2.271123779011267
+      ],
+      "lookAt": [
+        0,
+        -41.073429107666016,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -509.80740099601184,
+        3224.926570892334,
+        430.09930700908075
+      ],
+      "lookAt": [
+        0,
+        -41.073429107666016,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -136,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        -41.073429107666016,
+        0
+      ]
+    },
+    "cameraYaw": -1.57
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "mount_ni",
+  "title": "Mount Ni",
+  "assetId": "molen.worldgen.structure.mount_ni",
+  "quallaRank": 818,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.21736111,
+    "latitude": 35.503025
+  },
+  "visualBrief": "Mount Ni rises gently behind the Confucian academy. A cluster of dark tiled roofs marks the historic precinct.",
+  "referencePages": [
+    "https://qualla.com/a/mount-ni-wp",
+    "https://www.openstreetmap.org/#map=15/35.503025/117.21736111",
+    "https://qualla.com/mount-ni/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13526/6461.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13527/6461.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13526/6462.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13527/6462.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=117.1993526,35.4883646,117.2353696,35.5176854"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/ww7/mount_ni/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The location of the academy follows the map point. Hall dimensions and courtyard layout are schematic. Vegetation and the exposed stone above the site are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1200,
+      -48,
+      -910
+    ],
+    "max": [
+      1200,
+      191.41744995117188,
+      910
+    ]
+  },
+  "size": [
+    2400,
+    239.41744995117188,
+    1820
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:131a2d67ce512dbecd191464c0a2600cde220e56ece69214aeb86066630c28b2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1395.2720217253775,
+        1079.708724975586,
+        2381.34751462074
+      ],
+      "lookAt": [
+        0,
+        71.70872497558594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        237.826129252258,
+        671.7087249755859,
+        2966.481877956595
+      ],
+      "lookAt": [
+        0,
+        71.70872497558594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        489.4824757634854,
+        3479.708724975586,
+        494.79582245654495
+      ],
+      "lookAt": [
+        0,
+        71.70872497558594,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -48,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        71.70872497558594,
+        0
+      ]
+    },
+    "cameraYaw": 0.08000000000000002
+  }
+}

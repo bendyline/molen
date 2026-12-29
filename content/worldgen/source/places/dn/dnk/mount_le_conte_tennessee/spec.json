@@ -1,0 +1,171 @@
+{
+  "id": "mount_le_conte_tennessee",
+  "title": "Mount Le Conte (Tennessee)",
+  "assetId": "molen.worldgen.structure.mount_le_conte_tennessee",
+  "quallaRank": 1722,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.4367,
+    "latitude": 35.6542
+  },
+  "visualBrief": "The spurs of Mount Le Conte climb to the dark spruce and fir cap at High Top.",
+  "referencePages": [
+    "https://qualla.com/a/mount-le-conte-tennessee-wp",
+    "https://qualla.com/mount-le-conte-tennessee/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2196/3226.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2197/3226.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2196/3227.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2197/3227.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4394/6453.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-83.4691013,35.6278723,-83.4042987,35.6805277"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnk/mount_le_conte_tennessee/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 2010 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2155,
+      -965,
+      -1745
+    ],
+    "max": [
+      2155,
+      1,
+      1745
+    ]
+  },
+  "size": [
+    4310,
+    966,
+    3490
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:0a86263a15659fd6619aabc62ffb0a99f38de22ea2071736c04b78862d67dfc6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1799.70439266746,
+        1069.6,
+        -4618.220041207807
+      ],
+      "lookAt": [
+        0,
+        -482,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3913.3377294752754,
+        595.5,
+        -3639.835047782426
+      ],
+      "lookAt": [
+        0,
+        -482,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        151.60443946278411,
+        5638.2,
+        -1240.6716342107509
+      ],
+      "lookAt": [
+        0,
+        -482,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -965,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        -482,
+        0
+      ]
+    },
+    "cameraYaw": 2.32
+  }
+}

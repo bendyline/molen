@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jalaur_dam",
+  "kind": "static-structure",
+  "title": "Jalaur Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jalaur_dam",
+        "output": "assets/places/w9/w9z/jalaur_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f07e8b1995e55e84b8a5235d4d913f91db355517d798f767113b73ea9ba11252"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jalaur_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

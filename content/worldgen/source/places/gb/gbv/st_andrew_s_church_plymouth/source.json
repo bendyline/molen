@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_andrew_s_church_plymouth",
+  "kind": "static-structure",
+  "title": "St Andrew's Church, Plymouth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_andrew_s_church_plymouth",
+        "output": "assets/places/gb/gbv/st_andrew_s_church_plymouth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba78412182abd241d7caa154286948a495828bc8f380979ce2125de2389c5863"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_andrew_s_church_plymouth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

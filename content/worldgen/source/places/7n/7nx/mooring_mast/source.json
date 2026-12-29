@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mooring_mast",
+  "kind": "static-structure",
+  "title": "Zeppelin Mooring Mast, Recife",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mooring_mast",
+        "output": "assets/places/7n/7nx/mooring_mast/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:899ca54c4ddc44222802b5941c11789eea85e50fb6eaf6340ee83f5caebdc092"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mooring_mast",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

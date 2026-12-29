@@ -1,0 +1,198 @@
+{
+  "id": "boti_falls",
+  "title": "Boti Falls",
+  "assetId": "molen.worldgen.structure.boti_falls",
+  "quallaRank": 1351,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.2013889,
+    "latitude": 6.16472197
+  },
+  "visualBrief": "Boti Falls. A pair of 30 m cascades split by a narrow ridge above the pool.",
+  "referencePages": [
+    "https://qualla.com/a/boti-falls-wp",
+    "https://qualla.com/boti-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16365/15821.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8182/7910.png",
+    "https://commons.wikimedia.org/wiki/File:Boti_Falls,_Eastern_Region.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ec/ecp/boti_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    [
+      "Twin 30 m channels positioned at the story coordinates. Orientation inferred from local descent. Spacing, shelf and plunge pool estimated."
+    ],
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -196.5,
+      -92,
+      -180
+    ],
+    "max": [
+      196.5,
+      98.3636703491211,
+      180
+    ]
+  },
+  "size": [
+    393,
+    190.3636703491211,
+    360
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:1b2c4fc6cda8f254e9575c3949e9a1bb4e5f11e1f309b8e765b905508e5c96b6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -284.74234322664347,
+        191.82183517456053,
+        -350.97093964287177
+      ],
+      "lookAt": [
+        0,
+        3.181835174560547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -111.85355914240247,
+        101.43183517456055,
+        -474.30956527059107
+      ],
+      "lookAt": [
+        0,
+        3.181835174560547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -91.46902442014178,
+        561.2418351745605,
+        -67.9895467820422
+      ],
+      "lookAt": [
+        0,
+        3.181835174560547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -92,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        3.181835174560547,
+        0
+      ]
+    },
+    "cameraYaw": -2.91
+  }
+}

@@ -58,7 +58,7 @@ export const surfaces = {
 
 
 export function build(out, d) {
-  const shell = rgb('f0f0e9'), rib = rgb('fcfcf7'), edge = rgb('c0c7c8');
+  const shell = rgb('f9f8f5'), rib = rgb('fcfcf7'), edge = rgb('c8cfd2');
   const plinth = rgb('b6aaa0'), width = 110 * .3048, height = 190 * .3048;
   const bottom = 38.6, top = 43, half = 2.2;
   for (let i = 0; i < 3; i++) {
@@ -96,6 +96,15 @@ export function build(out, d) {
       abox(out,'trim',[x1-.03,bottom+.04,-2],[x1+.03,top-.04,2],i%10===0?edge:rib);
     }
   }
+  function exteriorDetails(){
+    if(d)for(let s of [-1,1]){
+ abox(out,'trim',[s*16.42-.17,38.45,-2.09],[s*16.42+.17,43.21,2.09],rib);
+ abox(out,'trim',[s*8.95-6.71,38.44,-2.02],[s*8.95+6.71,38.67,2.02],edge);
+}
+lathe(out,'trim',[0,0],[[height-.04,2.98,2.89],[height+.71,.22,.21]],4,rib,{rotation:Math.PI/4});
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

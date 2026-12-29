@@ -99,7 +99,7 @@ export function build(out,d){
       const a=j*Math.PI/n;
       loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
     }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
+    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.143-offset*.673);
     fan(out,slot,a,c);
     for(let i=0;i<a.length;i++){
       const j=(i+1)%a.length;
@@ -112,7 +112,7 @@ export function build(out,d){
       const a=i*2*Math.PI/n;
       return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
     });
-    const front=ring(depth),back=ring(-.04);
+    const front=ring(depth),back=ring(-.057-depth*.918);
     fan(out,slot,front,c);
     for(let i=0;i<n;i++){
       const j=(i+1)%n;
@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=7.5, b=14, H=10,pitch=3,style="stripe",bays=5, T=0, tw=0, domes=1, masonry=rgb("c7b499"),topColor=tile;
+  const w=7.5, b=14, H=10,pitch=3,style="stripe",bays=5, T=0, tw=0, domes=1, masonry=rgb('b29077'),topColor=rgb('a25e43');
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -236,6 +236,18 @@ export function build(out,d){
       if(domes>=7)for(let x of [-1,1])lantern(x*.81*a,0,e+pitch*.45,r*.39,r*.68);
     }
   }
+
+
+if(d){
+      for(let j=-1;j<=1;j++){
+        const x=4.641*j,h=j?9.476:11.23;
+        arch(front,x,.314,2.296,h,masonry,'trim',.48);
+        arch(front,x,.421,1.974,h-.457,rgb('926547'),'trim',.613);
+        for(let s of [-1,1])arch(front,x+s*.716,j?2.286:6.428,.487,j?5.714:3.683,shade,'window',.703);
+      }
+      arch(front,0,.089,1.314,5.388,wood,'door',.811);
+      for(let i of [-1.5,-.5,.5,1.5])band('wall',front,i*4.611,.287,.04,9.048,masonry,.853);
+    }
 
 }
 

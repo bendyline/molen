@@ -93,7 +93,7 @@ function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
 
 
 export function build(out,d){
-  const wall=rgb('b6a693'),frame=rgb('ebdbc4'),glass=rgb('42636f'),blue=rgb('74a6b2'),roof=rgb('9d9d97'),base=rgb('69635c');
+  const wall=rgb('b6a693'),frame=rgb('dcd5c8'),glass=rgb('526769'),blue=rgb('74a6b2'),roof=rgb('9d9d97'),base=rgb('69635c');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
 // Closed positive-order plan, optional inset crown.
@@ -155,6 +155,7 @@ export function build(out,d){
       box('roof',x,-84+12.94*i,18.67,3.83,69.82,71.35,base);
     }
   }
+  box('trim',163,-22,14.422,95.825,146.263,150.272,rgb('465d57'));if(d>1)for(let j=-33;j<=33;j++)for(let s of [-1,1])box('trim',163+s*14.372,-22+j*2.741,.163,.122,68.141,146.29,frame)
 }
 
 export const skyline = (out)=>build(out,0);

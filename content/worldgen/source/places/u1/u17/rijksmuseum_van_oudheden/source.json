@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rijksmuseum_van_oudheden",
+  "kind": "static-structure",
+  "title": "Rijksmuseum van Oudheden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rijksmuseum_van_oudheden",
+        "output": "assets/places/u1/u17/rijksmuseum_van_oudheden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:38197b6ec13c180071e5054cec755c0087f730cba12376d5c013be8187d8206a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rijksmuseum_van_oudheden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

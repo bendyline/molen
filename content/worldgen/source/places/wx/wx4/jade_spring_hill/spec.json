@@ -1,0 +1,170 @@
+{
+  "id": "jade_spring_hill",
+  "title": "Jade Spring Hill",
+  "assetId": "molen.worldgen.structure.jade_spring_hill",
+  "quallaRank": 817,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.24213,
+    "latitude": 39.99268
+  },
+  "visualBrief": "Wooded Jade Spring Hill with the historic octagonal Yufeng Pagoda rising above its crest.",
+  "referencePages": [
+    "https://qualla.com/a/jade-spring-hill-wp",
+    "https://qualla.com/jade-spring-hill/",
+    "https://en.wikipedia.org/wiki/Jade_Peak_Pagoda",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13481/6202.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13482/6202.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13481/6203.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13482/6203.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=116.2282566,39.9820512,116.2560034,40.0033088"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/wx/wx4/jade_spring_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Only the general wooded landform and an interpretation of the historic pagoda at the crest are represented. Tower width, detail and exact position are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -780,
+      -97,
+      -870
+    ],
+    "max": [
+      780,
+      41.75341796875,
+      870
+    ]
+  },
+  "size": [
+    1560,
+    138.75341796875,
+    1740
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681472,
+    "sha256": "sha256:1a8923b5f2cbd5c429904326dfa96ee79acb366600fb9087175721697cff383b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1992.7575699198176,
+        563.976708984375,
+        181.43392055308365
+      ],
+      "lookAt": [
+        0,
+        -27.623291015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1849.7082990733304,
+        407.376708984375,
+        1110.7731399071756
+      ],
+      "lookAt": [
+        0,
+        -27.623291015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        498.2187475129815,
+        2443.1767089843747,
+        -79.99524752506218
+      ],
+      "lookAt": [
+        0,
+        -27.623291015625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -97,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        -27.623291015625,
+        0
+      ]
+    },
+    "cameraYaw": 1.03
+  }
+}

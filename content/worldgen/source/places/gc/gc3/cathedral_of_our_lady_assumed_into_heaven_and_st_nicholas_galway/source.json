@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_our_lady_assumed_into_heaven_and_st_nicholas_galway",
+  "kind": "static-structure",
+  "title": "Galway Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_our_lady_assumed_into_heaven_and_st_nicholas_galway",
+        "output": "assets/places/gc/gc3/cathedral_of_our_lady_assumed_into_heaven_and_st_nicholas_galway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef6aa05b138713318062ac75cb99f5febf95cb7ee52124d5774396cff3c6b63c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_our_lady_assumed_into_heaven_and_st_nicholas_galway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

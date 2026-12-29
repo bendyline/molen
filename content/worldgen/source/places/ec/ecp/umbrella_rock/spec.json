@@ -1,0 +1,168 @@
+{
+  "id": "umbrella_rock",
+  "title": "Umbrella Rock",
+  "assetId": "molen.worldgen.structure.umbrella_rock",
+  "quallaRank": 2068,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.2218281621013333,
+    "latitude": 6.182334161775861
+  },
+  "visualBrief": "Umbrella Rock. A broad flat sandstone canopy balanced above narrow, perforated supports.",
+  "referencePages": [
+    "https://qualla.com/a/umbrella-rock-wp",
+    "https://www.openstreetmap.org/#map=15/6.182334161775861/-0.2218281621013333",
+    "https://qualla.com/umbrella-rock/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16363/15820.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8181/7910.png",
+    "https://commons.wikimedia.org/wiki/File:Umbrella_rock,_Koforidua,_Ghana.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ec/ecp/umbrella_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The one-metre DEM quantization is softened with a weighted local interpolation. Rock height and cap radius estimated to illustrate the pierced stem and balancing slab.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -66,
+      -36,
+      -70
+    ],
+    "max": [
+      66,
+      15.916666984558105,
+      70
+    ]
+  },
+  "size": [
+    132,
+    51.916666984558105,
+    140
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681472,
+    "sha256": "sha256:38554249f54da679f204ef81cccb08497eb99dd901b970ba16c128a9991f8ad6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -103.71904764526825,
+        43.158333492279056,
+        123.13959215280265
+      ],
+      "lookAt": [
+        0,
+        -10.041666507720947,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -158.45582002922646,
+        24.958333492279053,
+        70.91341973748972
+      ],
+      "lookAt": [
+        0,
+        -10.041666507720947,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -17.659600684915944,
+        188.75833349227904,
+        36.558152355518686
+      ],
+      "lookAt": [
+        0,
+        -10.041666507720947,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -36,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        -10.041666507720947,
+        0
+      ]
+    },
+    "cameraYaw": -1.15
+  }
+}

@@ -16,7 +16,8 @@
     "https://en.wikipedia.org/?curid=30181105",
     "https://www.openstreetmap.org/way/43106888",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12959/8328.png",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12960/8328.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12960/8328.png",
+    "https://commons.wikimedia.org/wiki/File:Ampera_Bridge_at_Night,_Palembang.jpg"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -193,7 +194,8 @@
   "limitations": [
     "Offset from the story by 79.5 m east and 36 m south using the mapped reference. Local X heads 56.24819 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
-    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate.",
+    "The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry."
   ],
   "importOptions": {
     "optimize": false
@@ -202,25 +204,25 @@
     "min": [
       -389.49560546875,
       -12.149999618530273,
-      -12
+      -14.937999725341797
     ],
     "max": [
       389.49560546875,
-      50,
-      12
+      52.38999938964844,
+      14.937999725341797
     ]
   },
   "size": [
     778.9912109375,
-    62.14999961853027,
-    24
+    64.53999900817871,
+    29.875999450683594
   ],
   "mesh": {
-    "triangles": 12060,
-    "vertices": 24176,
-    "materials": 3,
-    "bytes": 1017460,
-    "sha256": "sha256:9fc3ded098829f95ebcf255468f7e62fb9111c912c8a80c4b54c22cd281caf09"
+    "triangles": 13572,
+    "vertices": 27216,
+    "materials": 4,
+    "bytes": 1145556,
+    "sha256": "sha256:d32c04bd86309e6568cf33aafddf366e8bd9a4a1f049fb158c525b8ae596fb9d"
   },
   "sharedSurfaces": [
     {
@@ -236,6 +238,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
       "uv": "repeats"
     }
   ],

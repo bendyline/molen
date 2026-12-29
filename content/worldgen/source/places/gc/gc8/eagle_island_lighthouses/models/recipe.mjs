@@ -70,7 +70,7 @@ export const site={
     6.88
   ]
 };
-const form={"height":11,"radius":2.94,"neck":2.46,"paint":"w","lantern":"k","facets":0,"k":"storm","house":null,"annex":null,"platform":0};
+const form={"height":11,"radius":2.94,"neck":2.46,"paint":"w","lantern":"k","facets":0,"k":"storm","house":null,"annex":null,"platform":0,"gallery":"k"};
 export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
@@ -79,8 +79,8 @@ export function build(out,d){
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const {height:H,radius:r,neck:q,paint,lantern,facets,k,house,annex,platform}=form;
- const colors={w:W,k:K,g:S,s:A,r:R,b:B,t:T,y:Y};
- const cap=colors[lantern],n=facets||[9,18,32,48][d],start=house?house[2]-.5:0;
+ const colors={m:C('82968f'),a:C('645e54'),w:W,k:K,g:S,s:A,r:R,b:B,t:T,y:Y};
+ const curb=colors[form.gallery],cap=colors[lantern],n=facets||[8,16,32,56][d],start=house?house[2]-.5:0;
  const h=H-Math.min(H*.25,5.8), y0=start-.48, R0=Math.min(2.06,q*.86),R1=q+.54;
  const a=(h-y0)/paint.length, radius=y=>r+(q-r)*(y-y0)/(h-y0);
  const ring=(y,r1,t,c,slot='steel')=>l(0,0,[[y,r1],[y+t,r1]],c,slot,n);
@@ -115,11 +115,11 @@ export function build(out,d){
  }else{
  l(0,0,[[h-.61,q-.07],[h,R1],[h+.21,R1]],k==='black'?R:cap,'steel',n);
  const span=H-h;
- ring(h+.12,R0,span*.28,cap);ring(h+.26*span,R0*.94,.42*span,C('678792'),'glass');
+ ring(h+.12,R0,span*.28,curb);ring(h+.26*span,R0*.94,.42*span,C('678792'),'glass');
  l(0,0,[[h+span*.67,R0*1.11],[h+span*.73,R0*1.13],[h+span*.89,R0*.51],[H-.04,R0*.11]],cap,'roof',d?20:9);
  b(0,H-.13,0,.12,.39,.12,cap,'steel');
  if(d){
- const m=d===1?10:20;
+ const m=d===1?10:d===2?18:30;
  for(let i=0;i<m;i++){
  let t=tau*i/m,v=t+tau/m,x=cos(t),z=sin(t);
  b(x*R0*.92,h+.25*span,z*R0*.92,.097,span*.44,.097,cap,'steel');
@@ -146,14 +146,55 @@ export function build(out,d){
  }
  }
  if(!house)b(0,.24,r*.97,1.09,2.14,.33,k==='black'?R:T);
- if(d===3)for(let j=1;j<(h-start)/1.12;j++){let y=start+j*1.12;ring(y,radius(y)+.024,.039,colors[paint[Math.min(paint.length-1,Math.floor((y-y0)/a))]])}
+
  }
  if(k==='storm')for(const s of sides)b(s*4.4,-.4,0,.83,3.44,10.93,W,'stone');
- if(k==='hook'){ring(h*.67,radius(h*.67)+.45,.71,K,'stone');ring(h-.35,q+.79,.41,W)}
- if(k==='flared')l(0,0,[[-.4,r*1.24],[1,r*1.18],[4,r*.97]],A,'base',n);
+ if(k==='hook')ring(h-.35,q+.79,.41,W)
+ if(k==='flared')l(0,0,[[-.4,r*1.24],[1,r*1.18],[4,r*.97]],R,'base',n);
+
+ // Struts under the balcony, a raised curb around the glass and a stepped roof vent.
+ if(d>=2){
+  const height=H-h;
+  const posts=d===2?12:20;
+  for(let i=0;i<posts;i++){
+   const t=i*tau/posts,x=cos(t),z=sin(t),v=t+tau/posts;
+   f(x*(q-.08),h-1.21,z*(q-.08),x*(R1-.06),h-.04,z*(R1-.06),.115,.127,curb);
+   f(x*R0*1.09,h+height*.72,z*R0*1.09,x*R0*.12,H-.018,z*R0*.12,.057,.05,cap);
+   for(const dy of [.28,.645])f(x*R0*.99,h+height*dy,z*R0*.99,cos(v)*R0*.99,h+height*dy,sin(v)*R0*.99,.062,.066,cap);
+   if(d===3){
+    l(x*R1*.955,z*R1*.955,[[h+.198,.106],[h+.237,.116],[h+.31,.063]],curb,'steel',9);
+    f(x*(q-.05),h-.88,z*(q-.05),x*R1*.91,h-.11,z*R1*.91,.084,.093,curb);
+   }
+  }
+  l(0,0,[[H-.12,.19],[H+.04,.21],[H+.19,.122],[H+.35,.045]],cap,'steel',d===2?10:20);
+  ring(h-.66,q+.108,.142,curb);
+  ring(h+.008,R1+.061,.081,curb);
+  ring(h+.245*height,R0*1.053,.074,curb);
+  // Reveals, divided lights and a header follow the taper exactly.
+  for(let j=0;j<Math.floor((h-start)/3.3);j++){
+   const y=start+1.22+j*3.24,v=radius(y+.55)*cos(Math.PI/n);
+   if(j===0&&!house)continue;
+   for(const s of sides){
+    const trim=(u,dy,w,ht,offset,color)=>j%2?b(s*(v+offset),y+dy,u,.104,ht,w,color,'steel'):b(u,y+dy,s*(v+offset),w,ht,.104,color,'steel');
+    const tone=colors[paint[Math.min(paint.length-1,Math.floor((y-y0)/a))]]
+    for(let m of sides)trim(m*.406,-.02,.093,1.21,.136,tone);
+    trim(0,1.13,1.035,.136,.135,tone);
+    for(let dy of [.35,.74])trim(0,dy,.728,.058,.184,K);
+    if(d===3)for(const u of [-.19,.19])trim(u,.04,.027,1.04,.143,K);
+   }
+  }
+  if(d===3){
+   for(let i=0;i<paint.length;i++){
+    const y=y0+i*a;
+    for(let j=1;j<Math.floor(a/.59);j++){
+     const Y=y+j*a/Math.floor(a/.59);
+     l(0,0,[[Y-.012,radius(Y)+.009],[Y+.012,radius(Y)+.006]],colors[paint[i]].map(c=>c*.92),'wall',n,Math.PI/n);
+    }
+   }
+  }
+ }
 
 }
-
 export const skyline = (out)=>build(out,0);
 export const district = (out)=>build(out,1);
 export const street = (out)=>build(out,2);

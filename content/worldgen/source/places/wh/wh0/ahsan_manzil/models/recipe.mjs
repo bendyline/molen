@@ -81,7 +81,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const pink=rgb('dd8f8b'),frame=rgb('f7c5af'),deep=rgb('bd6f70'),glass=rgb('523939'),wood=rgb('764635');
+  const pink=rgb('d98279'),frame=rgb('f7c5af'),deep=rgb('bd6f70'),glass=rgb('523939'),wood=rgb('764635');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -130,6 +130,7 @@ export function build(out,d){
         const u=span*(2*j/m-1);
         
         band('wall',terrace,u,.52,1,h,pink,.16,-.91);
+      if(d>=2&&j<m){band('trim',terrace,u+span/m,span/m+.045,h+.674,h+.837,deep,.178,-.379);for(let k=0;k<8;k++)band('trim',terrace,u+(k+.5)*span/(4*m),.105,h-.08,h+.761,pink,.132,-.204)}
         if(!d||j===m)continue;
         if(d>=2)for(const y of [1.04,6.69,8.03,14.13])band('trim',terrace,u,.76,y,y+.51,frame,.32,-1.1);
         for(const y of [1.24,8.18])arch(rear,u+span/m,y,1.24,5.11,glass);

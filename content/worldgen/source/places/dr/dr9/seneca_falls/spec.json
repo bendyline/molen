@@ -1,0 +1,173 @@
+{
+  "id": "seneca_falls",
+  "title": "Seneca Falls",
+  "assetId": "molen.worldgen.structure.seneca_falls",
+  "quallaRank": 2417,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.7997,
+    "latitude": 42.9087
+  },
+  "visualBrief": "Seneca Falls. Wesleyan Chapel and the brick mill beside the Seneca River.",
+  "referencePages": [
+    "https://qualla.com/a/seneca-falls-wk",
+    "https://www.openstreetmap.org/#map=15/42.9087/-76.7997",
+    "https://qualla.com/seneca-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9392/12051.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9393/12051.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9394/12051.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9392/12052.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9393/12052.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9394/12052.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4696/6025.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-76.8100023,42.9011542,-76.7893977,42.9162458"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dr/dr9/seneca_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Site interpretation focused on the convention venue. Walls, roof and scale of surviving structures are estimated from present outlines, not a full 1848 reconstruction.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -560,
+      -7,
+      -470
+    ],
+    "max": [
+      560,
+      17.5,
+      470
+    ]
+  },
+  "size": [
+    1120,
+    24.5,
+    940
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:fd2cfaf7978e3aba6a3530abe3b72f6191dcd3dfd7ac2bfada7813b9fc49448c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        477.74556460392165,
+        363.65000000000003,
+        1196.120050622545
+      ],
+      "lookAt": [
+        0,
+        5.25,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -97.1366263823655,
+        285.25,
+        1385.3988291517546
+      ],
+      "lookAt": [
+        0,
+        5.25,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        191.35421737964913,
+        1595.6499999999999,
+        262.4473346997869
+      ],
+      "lookAt": [
+        0,
+        5.25,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        5.25,
+        0
+      ]
+    },
+    "cameraYaw": -0.07
+  }
+}

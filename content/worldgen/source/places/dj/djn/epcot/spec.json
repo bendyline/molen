@@ -1,0 +1,219 @@
+{
+  "id": "epcot",
+  "title": "Epcot",
+  "assetId": "molen.worldgen.structure.epcot",
+  "quallaRank": 2488,
+  "category": "building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.54939765,
+    "latitude": 28.37528494
+  },
+  "visualBrief": "Raised faceted sphere over raking supports at the park entrance.",
+  "referencePages": [
+    "https://qualla.com/a/epcot-wp",
+    "https://www.openstreetmap.org/way/146221550",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4480/6844.png",
+    "https://commons.wikimedia.org/wiki/File:Spaceship_Earth,_Epcot_en_janvier_2022_(4).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dj/djn/epcot/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Selected exterior, section or symbolic exhibit. Original geometric study with estimated dimensions, colors, headings and details. ",
+    "Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.444107055664062,
+      -0.8906960487365723,
+      -25.444107055664062
+    ],
+    "max": [
+      25.444107055664062,
+      56.44410705566406,
+      25.444107055664062
+    ]
+  },
+  "size": [
+    50.888214111328125,
+    57.334803104400635,
+    50.888214111328125
+  ],
+  "mesh": {
+    "triangles": 61512,
+    "vertices": 184464,
+    "materials": 2,
+    "bytes": 7380844,
+    "sha256": "sha256:d2c5bbe6a69676932c9767194c52a54dcada041b8438bb98bdd939e646f65ae6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        42.72370878286282,
+        59.69873648643494,
+        69.68413880177582
+      ],
+      "lookAt": [
+        0,
+        27.6892249584198,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        8.160241122292915,
+        41.979185461997986,
+        81.33022167395136
+      ],
+      "lookAt": [
+        0,
+        27.6892249584198,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        11.89114863890829,
+        108.8562006187439,
+        11.548857176612746
+      ],
+      "lookAt": [
+        0,
+        27.6892249584198,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.8906960487365723,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        27.6892249584198,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

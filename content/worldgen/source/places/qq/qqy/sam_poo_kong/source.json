@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sam_poo_kong",
+  "kind": "static-structure",
+  "title": "The Admiral's Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sam_poo_kong",
+        "output": "assets/places/qq/qqy/sam_poo_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33be477dfbf9cdb434a5da16f76d4b992d39970076d76c7c3711592dd6fdc015"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sam_poo_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

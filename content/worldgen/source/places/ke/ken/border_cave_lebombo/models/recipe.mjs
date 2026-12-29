@@ -76,7 +76,7 @@ export function build(out, level) {
    quad4(out,slot,...A.reverse(),rgb(c));quad4(out,slot,...B,rgb(c))
  }
 
-const [w,h,d,exponent,lean,seed,pale,tone,deep]=[20,6,14,.48,.13,3,'a5785b','744e3a','513d32']
+const [w,h,d,exponent,lean,seed,pale,tone,deep]=[20,6,14,.48,.13,3,'886d53','645043','3d332c']
  // A vaulted shell with a continuous soffit, shoulders, outer brow and buried returns.
  const n=S(12,24,48,80),rows=S(3,5,9,16)
  const vertex=(i,j,outer)=>{
@@ -116,16 +116,16 @@ const [w,h,d,exponent,lean,seed,pale,tone,deep]=[20,6,14,.48,.13,3,'a5785b','744
 
  for(let j=0;j<S(2,5,10,18);j++){
    const t=j/S(2,5,10,18)
-   rock(0,7.32+t*4,-6,34-4*t,1.8,13-t*2,j%2?pale:'905f45',S(6,12,32,68),.11)
+   rock(0,7.32+t*4,-6,34-4*t,1.8,13-t*2,j%2?pale:'634f44',S(6,12,32,68),.11)
  }
- for(let i=-1;i<=1;i++){
-   box(i*6,.23,3+i,4.89,.27,3.76,'736c62')
-   box(i*6,.48,3+i,4.65,.17,3.52,'be9a62')
-   if(L)for(let k=0;k<S(0,11,47,118);k++){
-     const x=i*6+2.1*cos(k*4),z=3+i+sin(13*k)
-     beam([x,.65,z-.6],[x+.12*cos(k),.68,z+.5],.03,k%2?'cfa85d':'ae7636')
-   }
+ // A guarded viewing walk runs along the exposed floor of the shelter.
+ box(0,.15,2.7,25,.37,2.38,'65594b')
+ if(L)for(let s of [-1,1]){
+   for(let k=-7;k<=7;k++)box(k*1.75,.48,2.7+s*1.12,.08,1.12,.08,'302f2c')
+   for(let y of [.62,1.57])box(0,y,2.7+s*1.12,24.69,.064,.091,'423c36')
+   if(L>1)for(let i=-91;i<=91;i++)if(i%13)box(i*1.75/13,.67,2.7+s*1.12,.022,.914,.024,'413c33')
  }
+ if(L>1)for(let k=-62;k<=62;k++)box(k*.2,.51,2.7,.192,.061,2.36,k%3?'6d5e4e':'78664f')
 
 
 

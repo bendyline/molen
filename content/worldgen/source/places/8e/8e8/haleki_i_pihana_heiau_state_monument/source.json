@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haleki_i_pihana_heiau_state_monument",
+  "kind": "static-structure",
+  "title": "Halekiʻi-Pihana Heiau State Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haleki_i_pihana_heiau_state_monument",
+        "output": "assets/places/8e/8e8/haleki_i_pihana_heiau_state_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d233cbd5232d1005a22a80ef3591c9a4f90799d84b6a353f38a4325efda878ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "haleki_i_pihana_heiau_state_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

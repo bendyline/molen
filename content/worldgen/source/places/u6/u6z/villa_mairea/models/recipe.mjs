@@ -65,7 +65,7 @@ export const surfaces = {
 
 
 export function build(out,d) {
-  const plaster=rgb('f4ebdc'),wood=rgb('a06b43'),glass=rgb('3c555d'),frame=rgb('382f2a'),cap=rgb('676c66');
+  const plaster=rgb('f4ebdc'),wood=rgb('9d5734'),glass=rgb('3c555d'),frame=rgb('382f2a'),cap=rgb('676c66');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   function ribbon(F,u,w,y,h,n){
@@ -115,6 +115,7 @@ export function build(out,d) {
   for(let i=0;i<8;i++)box('trim',17.41+i*.124,3.53+.27*Math.sin(i),.049,.052,.03,3.41,i%2?wood:frame);
   if(d>=2)for(let i=0;i<47;i++)
     box('trim',-10.1+i*.248,5.39,.036,.088,4.33,7.71,rgb('734828'));
+  if(d>1)for(let i=0;i<112;i++){let t=i*Math.PI/56;box('trim',5.3+4.04*Math.cos(t),14.86+4.59*Math.sin(t),.044,.041,4.178,7.723,i%4?wood:frame)}
 }
 
 export const skyline = (out)=>build(out,0);

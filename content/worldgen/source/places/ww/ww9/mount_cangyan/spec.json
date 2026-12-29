@@ -1,0 +1,171 @@
+{
+  "id": "mount_cangyan",
+  "title": "Mount Cangyan",
+  "assetId": "molen.worldgen.structure.mount_cangyan",
+  "quallaRank": 1583,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.13655555556,
+    "latitude": 37.829427777778
+  },
+  "visualBrief": "Cangyan. Bridge-Tower Hall on a stone arch between sheer ridges above a narrow mountain cleft.",
+  "referencePages": [
+    "https://qualla.com/a/mount-cangyan-wp",
+    "https://www.openstreetmap.org/#map=15/37.829427777778/114.13655555556",
+    "https://qualla.com/mount-cangyan/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26772/12658.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26773/12658.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26772/12659.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26773/12659.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13386/6329.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.127002,37.821882,114.1461092,37.8369736"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/ww9/mount_cangyan/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The 15 m span and approximately 52 m gap depth follow the account. Arch profile, orientation, roof tiers and ravine are interpreted.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -267,
+      -137,
+      -245
+    ],
+    "max": [
+      267,
+      64.83333587646484,
+      245
+    ]
+  },
+  "size": [
+    534,
+    201.83333587646484,
+    490
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:00a6651d440bb52ca184677bc868d6d8af7fb3795300e4066d6ce3f153d8f468"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        315.7309124741768,
+        375.09666793823243,
+        526.7189012255244
+      ],
+      "lookAt": [
+        0,
+        -36.08333206176758,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        59.51398013695501,
+        97.41666793823242,
+        659.4800616912221
+      ],
+      "lookAt": [
+        0,
+        -36.08333206176758,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        110.00530776659075,
+        722.1966679382324,
+        108.99748558190527
+      ],
+      "lookAt": [
+        0,
+        -36.08333206176758,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -137,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -36.08333206176758,
+        0
+      ]
+    },
+    "cameraYaw": 0.09000000000000002
+  }
+}

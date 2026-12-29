@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wonderhouse",
+  "kind": "static-structure",
+  "title": "The Wonder House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wonderhouse",
+        "output": "assets/places/dh/dhv/wonderhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1aeed466eb0d81b11e16f992f46f917a805c0ed3bf2769d2d04a49bc1a98483d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wonderhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

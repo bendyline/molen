@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.desert_sunlight_solar_farm",
+  "kind": "static-structure",
+  "title": "Desert Sunlight Solar Farm",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.desert_sunlight_solar_farm",
+        "output": "assets/places/9q/9qj/desert_sunlight_solar_farm/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd8d116a0a575d1649e3bf5b77d0125fa9e892b9456eaab8c0991ce70617c7db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "desert_sunlight_solar_farm",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

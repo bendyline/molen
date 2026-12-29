@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.napa_state_hospital",
+  "kind": "static-structure",
+  "title": "Napa State Hospital",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.napa_state_hospital",
+        "output": "assets/places/9q/9qc/napa_state_hospital/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53099cff6c954ad155f9cf4d1faf7f11b3f02522523d889df98e49b862c096f5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "napa_state_hospital",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

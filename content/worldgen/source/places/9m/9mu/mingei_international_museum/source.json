@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mingei_international_museum",
+  "kind": "static-structure",
+  "title": "Mingei International Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mingei_international_museum",
+        "output": "assets/places/9m/9mu/mingei_international_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74674079f44ec9d64cf8977c01497c58170aa8c5850fa52a96054d69ed75a6ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mingei_international_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

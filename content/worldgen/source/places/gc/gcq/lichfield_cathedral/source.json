@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lichfield_cathedral",
+  "kind": "static-structure",
+  "title": "Lichfield Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lichfield_cathedral",
+        "output": "assets/places/gc/gcq/lichfield_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:78c95ed9ca46c8153ba3e1780306864dc2d4bd3d2d78b154c029917b81eded86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lichfield_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roy_s_motel_and_cafe",
+  "kind": "static-structure",
+  "title": "Roy's Motel and Café",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roy_s_motel_and_cafe",
+        "output": "assets/places/9q/9qj/roy_s_motel_and_cafe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:98cebf0da1172b6cc6b35bce116b0a1d4db3d4b7b63f53f4a0d4cc43c00f66f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roy_s_motel_and_cafe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

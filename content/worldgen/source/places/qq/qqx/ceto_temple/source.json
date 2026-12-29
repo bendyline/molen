@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ceto_temple",
+  "kind": "static-structure",
+  "title": "Ceto Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ceto_temple",
+        "output": "assets/places/qq/qqx/ceto_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:85a38746fcc0c5248f1a38446e096c02a4ae04a397877dc9417bc9944acac94b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ceto_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

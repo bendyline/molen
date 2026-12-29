@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lauren_rogers_museum_of_art",
+  "kind": "static-structure",
+  "title": "Lauren Rogers Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lauren_rogers_museum_of_art",
+        "output": "assets/places/dj/dj8/lauren_rogers_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0cb2948a5575a408fb07da5b76382f6a6b86ebce87c36e618f25bfda0597fc13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lauren_rogers_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

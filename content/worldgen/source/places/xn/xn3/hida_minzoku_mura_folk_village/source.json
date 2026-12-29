@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hida_minzoku_mura_folk_village",
+  "kind": "static-structure",
+  "title": "Hida Minzoku Mura Folk Village",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hida_minzoku_mura_folk_village",
+        "output": "assets/places/xn/xn3/hida_minzoku_mura_folk_village/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:198404970ca7c167f5098085505930b5332a1cbf5afe479eae8fb7e5bf3c76aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hida_minzoku_mura_folk_village",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

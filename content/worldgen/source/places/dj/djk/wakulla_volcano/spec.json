@@ -1,0 +1,170 @@
+{
+  "id": "wakulla_volcano",
+  "title": "Wakulla Volcano",
+  "assetId": "molen.worldgen.structure.wakulla_volcano",
+  "quallaRank": 2458,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.0853,
+    "latitude": 30.1875
+  },
+  "visualBrief": "Low Wakulla swampland where historic reports placed a mysterious column of smoke.",
+  "referencePages": [
+    "https://qualla.com/a/wakulla-volcano-wp",
+    "https://qualla.com/wakulla-volcano/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1090/1686.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1091/1686.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1090/1687.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1091/1687.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4365/6749.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-84.1610571,30.1220167,-84.0095429,30.2529833"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dj/djk/wakulla_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Wetland forest and low depressions are represented without adding a volcanic edifice or a speculative smoke source.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5360,
+      -10,
+      -4415
+    ],
+    "max": [
+      5360,
+      3.0230391025543213,
+      4415
+    ]
+  },
+  "size": [
+    10720,
+    13.023039102554321,
+    8830
+  ],
+  "mesh": {
+    "triangles": 63154,
+    "vertices": 189462,
+    "materials": 1,
+    "bytes": 7579960,
+    "sha256": "sha256:ca799238393a8610924dbaf1229c014b9773326828b48fd2f2deae32bef1b17f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3760.7628700747714,
+        6106.911519551277,
+        11740.368249551075
+      ],
+      "lookAt": [
+        0,
+        -3.4884804487228394,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1854.918714342907,
+        2676.511519551277,
+        13162.743194455343
+      ],
+      "lookAt": [
+        0,
+        -3.4884804487228394,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1651.3516520964422,
+        15218.911519551277,
+        2633.9466891185075
+      ],
+      "lookAt": [
+        0,
+        -3.4884804487228394,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -10,
+    "scale": 74,
+    "focus": {
+      "center": [
+        0,
+        -3.4884804487228394,
+        0
+      ]
+    },
+    "cameraYaw": -0.14
+  }
+}

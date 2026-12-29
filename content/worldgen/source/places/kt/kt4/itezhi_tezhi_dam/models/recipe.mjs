@@ -138,10 +138,10 @@ function ribbon(out,path,slot,w,z,lo,hi,c){
 }
 
 export function build(out,d){
- const rock=rgb('9c876f'),dark=rgb('665b52'),dust=rgb('b29570'),stone=rgb('b7ada1'),pale=rgb('dad4c3'),gray=rgb('8b817a'),steel=rgb('395362'),road=rgb('68696b'),ochre=rgb('d58f40');
+ const rock=rgb('986e59'),dark=rgb('665b52'),dust=rgb('b78166'),stone=rgb('b7ada1'),pale=rgb('dad4c3'),gray=rgb('8b817a'),steel=rgb('395362'),road=rgb('68696b'),ochre=rgb('d58f40');
  const b=(...a)=>block(out,...a);
  for(const s of [-1,1]){
-  const path=s<0?[[-137,0,-37],[-80,0,-11],[-28.4,0,0]]:[[28.4,0,0],[89,0,-1],[147,0,-8]];
+  const path=s<0?[[-137,0,-43],[-80,0,-9],[-28.4,0,0]]:[[28.4,0,0],[89,0,-6],[147,0,-18]];
   sweep(out,path,[[85,-64],[-57,-64],[-5.92,-.29],[6.22,-.29],[39,-24.37]],'fill',[dark,rock,dust,dust,rock]);
   ribbon(out,path,'road',8.54,0,-.4,.12,road);
   b('dam',s*29.72,-63,20,4.57,64.11,57.1,stone);
@@ -181,6 +181,15 @@ export function build(out,d){
  }
  if(d>1)for(let i=0;i<50;i++)for(const s of [-1,1])b('steel',i*1.08-26.47,.02,4.1*s,.16,1.03,.13,steel);
  if(d>1)for(const s of [-1,1])b('steel',0,.94,s*4.1,56.47,.19,.15,steel);
+  function exteriorDetails(){
+    if(d>1)for(let s of [-1,1]){
+      const shoulder=s<0?[[-137,0,-43],[-80,0,-9],[-28.4,0,0]]:[[28.4,0,0],[89,0,-6],[147,0,-18]]
+      ribbon(out,shoulder,'fill',1.57,5.277,-.417,.14,dust)
+      ribbon(out,shoulder,'fill',1.653,-5.388,-.419,.123,dust)
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

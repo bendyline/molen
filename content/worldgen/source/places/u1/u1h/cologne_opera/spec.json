@@ -1,0 +1,224 @@
+{
+  "id": "cologne_opera",
+  "title": "Cologne Opera",
+  "assetId": "molen.worldgen.structure.cologne_opera",
+  "quallaRank": 1482,
+  "category": "building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.95126098,
+    "latitude": 50.93797372
+  },
+  "visualBrief": "Cologne Opera — High gray fly loft with a raked side rising behind lower rectangular service volumes.",
+  "referencePages": [
+    "https://qualla.com/a/cologne-opera-wp",
+    "https://www.openstreetmap.org/way/23566809",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8508/5489.png",
+    "https://commons.wikimedia.org/wiki/File:Cologne_Opera_2023_a.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1h/cologne_opera/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 16 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/23566809 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -59.76049041748047,
+      -0.9919999837875366,
+      -38.513771057128906
+    ],
+    "max": [
+      59.73481750488281,
+      31.336143493652344,
+      45.0620002746582
+    ]
+  },
+  "size": [
+    119.49530792236328,
+    32.32814347743988,
+    83.57577133178711
+  ],
+  "mesh": {
+    "triangles": 14500,
+    "vertices": 29040,
+    "materials": 3,
+    "bytes": 1221888,
+    "sha256": "sha256:3009844334b69bbc9d3b55a58538e3dc660dbc9e3a1faf770a52c598638155fb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        71.80788394286739,
+        79.78608367204667,
+        119.22043190843132
+      ],
+      "lookAt": [
+        0.018289566040039062,
+        12.903999626636505,
+        2.128629684448242
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        14.803223554905895,
+        42.76207286119461,
+        149.48480957283402
+      ],
+      "lookAt": [
+        0.018289566040039062,
+        12.903999626636505,
+        2.128629684448242
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        24.864179574947794,
+        182.49785559892655,
+        26.259320827255195
+      ],
+      "lookAt": [
+        0.018289566040039062,
+        12.903999626636505,
+        2.128629684448242
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9919999837875366,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.018289566040039062,
+        12.903999626636505,
+        2.128629684448242
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.johnston_felton_hay_house",
+  "kind": "static-structure",
+  "title": "Johnston–Felton–Hay House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.johnston_felton_hay_house",
+        "output": "assets/places/dj/dju/johnston_felton_hay_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21abde5e76c3c5282c953b185401f21ac15bf812e96ff5f8bd9b536077ecfbdf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "johnston_felton_hay_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

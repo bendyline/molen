@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.weston_and_gauley_bridge_turnpike",
+  "kind": "static-structure",
+  "title": "Weston and Gauley Bridge Turnpike",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.weston_and_gauley_bridge_turnpike",
+        "output": "assets/places/dn/dny/weston_and_gauley_bridge_turnpike/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0682d4f65e6943d7f244d948c5e678069408937dfc52db1c74f3c44cfc342caa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "weston_and_gauley_bridge_turnpike",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

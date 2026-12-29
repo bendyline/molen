@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sjellebro_stone",
+  "kind": "static-structure",
+  "title": "Sjellebro Stone",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sjellebro_stone",
+        "output": "assets/places/u4/u4p/sjellebro_stone/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:934d3586bf53cfcd9095a15b84a4d3852748dbdf2639f7bbad77807f07124929"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sjellebro_stone",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

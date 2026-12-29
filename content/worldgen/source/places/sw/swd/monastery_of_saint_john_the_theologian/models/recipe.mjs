@@ -75,7 +75,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d) {
-  const stone=rgb('68584b'),cap=rgb('857666'),dark=rgb('282729'),plaster=rgb('d8c9ad'),chalk=rgb('ece1c8');
+  const stone=rgb('93857a'),cap=rgb('aa9c90'),dark=rgb('282729'),plaster=rgb('d8c9ad'),chalk=rgb('ece1c8');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const arc=(F,u,y,w,h,c)=>fbox(out,'window',F,u-w,u+w,y,y+h,-.13,.13,c,{bottom:true});
@@ -150,6 +150,12 @@ export function build(out,d) {
   box('trim',-4,-11.3,.1,.13,23.1,24.93,stone);
   box('trim',-4,-11.3,.54,.16,24.14,24.32,stone);
   box('door',-3,-14.68,1.38,1.14,0,4.3,dark);
+
+
+if(d)for(let j=0;j<15;j++){
+       const a=(j+.5)*Math.PI/15;
+       box('trim',-3+1.443*Math.cos(a),-15.953,.163,.305,3.146+1.412*Math.sin(a),3.569+1.417*Math.sin(a),cap);
+    }
 }
 
 export const skyline = (out)=>build(out,0);

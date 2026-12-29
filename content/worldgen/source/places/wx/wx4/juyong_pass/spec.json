@@ -1,0 +1,171 @@
+{
+  "id": "juyong_pass",
+  "title": "Juyong Pass",
+  "assetId": "molen.worldgen.structure.juyong_pass",
+  "quallaRank": 2497,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.06861111111,
+    "latitude": 40.287777777778
+  },
+  "visualBrief": "Juyong Pass. Wall, southern gate tower and pale marble Cloud Platform at the eastern passage through the mountains.",
+  "referencePages": [
+    "https://qualla.com/a/juyong-pass-wp",
+    "https://www.openstreetmap.org/#map=15/40.287777777778/116.06861111111",
+    "https://qualla.com/juyong-pass/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26948/12370.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26949/12370.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26948/12371.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26949/12371.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13474/6185.png",
+    "https://commons.wikimedia.org/wiki/File:Juyongguanfromnorth.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/wx/wx4/juyong_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative circuit segments follow mapped wall paths. The 9.5 m marble platform is interpreted at the mapped site. Other heights, crenellation spacing, roof colours and decorations are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -575,
+      -59,
+      -620
+    ],
+    "max": [
+      575,
+      227.05555725097656,
+      620
+    ]
+  },
+  "size": [
+    1150,
+    286.05555725097656,
+    1240
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:8eaa83fd1c18d77c5ca84714556d056a65ee6ded1b0c44b9065f312c01d2a081"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        475.5525933928013,
+        666.8277786254882,
+        1344.3681530434217
+      ],
+      "lookAt": [
+        0,
+        84.02777862548828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -168.79511536723996,
+        394.0277786254883,
+        1528.3068962182172
+      ],
+      "lookAt": [
+        0,
+        84.02777862548828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        200.06742383943708,
+        1844.8277786254882,
+        298.80626820441876
+      ],
+      "lookAt": [
+        0,
+        84.02777862548828,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -59,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        84.02777862548828,
+        0
+      ]
+    },
+    "cameraYaw": -0.10999999999999999
+  }
+}

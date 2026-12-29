@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.verdon_gorge",
+  "kind": "static-structure",
+  "title": "Verdon Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.verdon_gorge",
+        "output": "assets/places/sp/spu/verdon_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:59d344b115f6ce23791805246dd0919a8d1fa1900144c04c9b33485ad9d62952"
+      }
+    ],
+    "generators": [
+      {
+        "id": "verdon_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

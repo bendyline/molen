@@ -124,7 +124,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const cream=rgb('e6dec1'),iron=rgb('a9aaa1'),wood=rgb('634638'),red=rgb('9c4533'),green=rgb('3d6650'),glass=rgb('4a6065'),gray=rgb('888778');
+ const cream=rgb('d8d4be'),iron=rgb('c7c6bf'),wood=rgb('634638'),red=rgb('9c4533'),green=rgb('3d6650'),glass=rgb('4a6065'),gray=rgb('888778');
  const b=(...a)=>block(out,...a);
  b('base',0,-.31,-.19,14.08,.47,19.82,gray);
  b('wall',0,.11,-3.65,11.95,2.57,11.28,iron);
@@ -166,6 +166,7 @@ export function build(out,d){
    for(const s of [-1,1])beam(out,'roof',[x,6.143,s*10.746],[x,9.43-3.29*v,s*(3.43+7.31*v)],.049,.054,gray);
   }
  }
+  if(d>1)for(let j=0;j<12;j++)b('window',-6.35+j*1.15,4.122,10.051,.992,1.452,.093,rgb('414440'))
 }
 
 export const skyline = (out)=>build(out,0);

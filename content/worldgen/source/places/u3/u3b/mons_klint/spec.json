@@ -15,7 +15,8 @@
     "https://qualla.com/a/m-ns-klint-wp",
     "https://qualla.com/m-ns-klint/",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4381/2592.png",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8763/5185.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8763/5185.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=12.524557,54.9482849,12.579887,54.9800491"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -119,7 +120,8 @@
   },
   "limitations": [
     "The 2.6 km section is centred near the story position. The first seaward 22 m DEM crossing sets the cliff foot. Inland samples constrain a sharpened crest capped at 128 m.",
-    "The chalk fissures, dark internal seams, beach width and woodland boundary are estimated. Nearshore positive DEM artefacts are removed beyond the inferred beach."
+    "The chalk fissures, dark internal seams, beach width and woodland boundary are estimated. Nearshore positive DEM artefacts are removed beyond the inferred beach.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "importOptions": {
     "optimize": false
@@ -142,11 +144,11 @@
     2600
   ],
   "mesh": {
-    "triangles": 43200,
-    "vertices": 129600,
+    "triangles": 49204,
+    "vertices": 147612,
     "materials": 3,
-    "bytes": 5186396,
-    "sha256": "sha256:3fd70679178499509f0357f810a978a27f4933ec0132f07f67df0106ba63fb90"
+    "bytes": 5906876,
+    "sha256": "sha256:3676216bd75db9ba5d4dcf82f290900588713b98b86bbe5124dd05f3beafd65d"
   },
   "sharedSurfaces": [
     {

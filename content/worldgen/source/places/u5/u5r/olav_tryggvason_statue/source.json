@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.olav_tryggvason_statue",
+  "kind": "static-structure",
+  "title": "Olav Tryggvason (statue)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.olav_tryggvason_statue",
+        "output": "assets/places/u5/u5r/olav_tryggvason_statue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd909314c5506d4933e6d075ea3aebade56cbb4568f12e362d68fd55beddf27d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "olav_tryggvason_statue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

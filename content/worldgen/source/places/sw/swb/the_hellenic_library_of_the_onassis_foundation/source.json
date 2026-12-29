@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_hellenic_library_of_the_onassis_foundation",
+  "kind": "static-structure",
+  "title": "The Hellenic Library of the Onassis Foundation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_hellenic_library_of_the_onassis_foundation",
+        "output": "assets/places/sw/swb/the_hellenic_library_of_the_onassis_foundation/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab373eb72d829d3273b77d7511a41c9ce0da3a1988104a3b18f3e67dc2058b17"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_hellenic_library_of_the_onassis_foundation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

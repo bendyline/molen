@@ -1,20 +1,24 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.craignethan_castle",
-  "inputHash": "sha256:dd7d4282ebc90ee5b24de53f0ba6634e172fed06598017434c9cff415fd7bd09",
-  "sourceHash": "sha256:db334d0cc29d393ae083c1eea1e9580b8b9d464b9c3adb21117376d9bc9c2ae0",
-  "runtimeHash": "sha256:19c86f066e705536183290542ccedc7baf0837f24eecf3806da6b6f092df9570",
+  "inputHash": "sha256:1b223e40c4e1f75f88f6736fa9c6bd13a6da25a90b0a82b5bc6daca9ec2b0f9e",
+  "sourceHash": "sha256:5a88c654bacd3b18d451d13e9e893688fd8c07a925abaa3aaa16b6698b3b9db5",
+  "runtimeHash": "sha256:97abb956419449e342b8bbe4f4f45f14dd5479ba1337e9d794c9d56a67b41e5a",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:4329495668491ce6c46d3e99060f2fbfcfb67eec1898841d79bd22d71489f887",
+  "placementHash": "sha256:bc3058be9feed0707513dd76f6b14a188e5d3251945eb12d9874bf6d42e9d885",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_ashlar": {
       "path": "materials/stone_ashlar.matgraph.json",
       "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
+    },
+    "matgraph:molen.worldgen.material.tile_ceramic": {
+      "path": "materials/tile_ceramic.matgraph.json",
+      "hash": "sha256:67f822c99e4585bf4c19fc42e5015f9a2a8ac056e8b581a6ee4b7caad394515e"
     },
     "matgraph:molen.worldgen.material.stone_limestone": {
       "path": "materials/stone_limestone.matgraph.json",
@@ -32,7 +36,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:70f11c8b0be1b50d1b7913b75bc0782dd090530a47637c9eb836d4da7d2392f5",
+      "hash": "sha256:8b4db87218048288f0a6f99b3b26e525e29f8fc6fbd961468cd2d98372054c04",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -42,52 +46,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "craignethan-castle",
         "position": [
-          -64.00016656328808,
+          -64.00181808703928,
           0,
-          -64.00316313654184
+          -63.99825484491885
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 3736,
+        "meshes": 5,
+        "triangles": 42912,
         "bounds": {
           "min": [
-            -20.94046273638378,
+            -21.03604355090647,
             0,
-            -32.728018559515476
+            -32.81876570917666
           ],
           "max": [
-            20.85253271649708,
+            20.94508895641775,
             14.141870498657227,
-            32.201419077813625
+            32.30213730596006
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -20.940462204494338,
+            -21.03604532268117,
             0,
-            -32.72801930508618
+            -32.81876479183109
           ],
           "max": [
-            20.852530770639206,
+            20.945086206902598,
             14.141870498657227,
-            32.201420300848916
+            32.3021407021233
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "e856823d-b27d-40c1-a6b7-3c17c1af45ac",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "26a66d45-fd44-45c4-a131-6a7375bc1630",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "9f8a33b3-5fff-42e1-a101-425e8bd0b40c",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ef49f6f9-ceb9-41af-b697-bd5dac2cac05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "1979867b-0ce5-4c66-9194-3c6d408b607d",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "368c7c70-ebab-41aa-bc79-145569101f9c"
         },
         "loads": [
           "molen.worldgen.structure.craignethan_castle"
         ],
         "selectionBounds": [
-          -3.8872003243095645,
-          55.695573002405666,
-          -3.885160081000272,
-          55.69672284596852
+          -3.887200350633864,
+          55.69557295831308,
+          -3.885160107324571,
+          55.696722801877236
         ],
         "terrainSamples": [
           {
@@ -106,25 +111,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 5,
-        "renderedTriangles": 3738
+        "draws": 6,
+        "renderedTriangles": 42914
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:7222e74e4fe01b3987406002c1c393d4ac837ce17aa0e1cc5f3b3427b998e9cd",
+      "hash": "sha256:ea5bdb8c2fdcc99f392193ca73e77d35044967140cf4e16d3cad1d9319f133f4",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -134,52 +138,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "craignethan-castle",
         "position": [
-          -64.00016656328808,
+          -64.00181808703928,
           0,
-          -64.00316313654184
+          -63.99825484491885
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 3736,
+        "meshes": 5,
+        "triangles": 42912,
         "bounds": {
           "min": [
-            -20.94046273638378,
+            -21.03604355090647,
             0,
-            -32.728018559515476
+            -32.81876570917666
           ],
           "max": [
-            20.85253271649708,
+            20.94508895641775,
             14.141870498657227,
-            32.201419077813625
+            32.30213730596006
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -20.940462204494338,
+            -21.03604532268117,
             0,
-            -32.72801930508618
+            -32.81876479183109
           ],
           "max": [
-            20.852530770639206,
+            20.945086206902598,
             14.141870498657227,
-            32.201420300848916
+            32.3021407021233
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "e856823d-b27d-40c1-a6b7-3c17c1af45ac",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "26a66d45-fd44-45c4-a131-6a7375bc1630",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "9f8a33b3-5fff-42e1-a101-425e8bd0b40c",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ef49f6f9-ceb9-41af-b697-bd5dac2cac05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "1979867b-0ce5-4c66-9194-3c6d408b607d",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "368c7c70-ebab-41aa-bc79-145569101f9c"
         },
         "loads": [
           "molen.worldgen.structure.craignethan_castle"
         ],
         "selectionBounds": [
-          -3.8872003243095645,
-          55.695573002405666,
-          -3.885160081000272,
-          55.69672284596852
+          -3.887200350633864,
+          55.69557295831308,
+          -3.885160107324571,
+          55.696722801877236
         ],
         "terrainSamples": [
           {
@@ -198,25 +203,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 5,
-        "renderedTriangles": 3738
+        "draws": 6,
+        "renderedTriangles": 42914
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:03d83e72605006777b8cd4b7e0ae150d104ec635af06ecdb6c436f8e35fbeb4a",
+      "hash": "sha256:df276888166d58248d021c0ca174f5f42feccefa9fad436cf2daa404c3afb430",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -226,52 +230,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "craignethan-castle",
         "position": [
-          -64.00016656328808,
+          -64.00181808703928,
           0,
-          -64.00316313654184
+          -63.99825484491885
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 3736,
+        "meshes": 5,
+        "triangles": 42912,
         "bounds": {
           "min": [
-            -20.94046273638378,
+            -21.03604355090647,
             0,
-            -32.728018559515476
+            -32.81876570917666
           ],
           "max": [
-            20.85253271649708,
+            20.94508895641775,
             14.141870498657227,
-            32.201419077813625
+            32.30213730596006
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -20.940462204494338,
+            -21.03604532268117,
             0,
-            -32.72801930508618
+            -32.81876479183109
           ],
           "max": [
-            20.852530770639206,
+            20.945086206902598,
             14.141870498657227,
-            32.201420300848916
+            32.3021407021233
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "e856823d-b27d-40c1-a6b7-3c17c1af45ac",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "26a66d45-fd44-45c4-a131-6a7375bc1630",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "9f8a33b3-5fff-42e1-a101-425e8bd0b40c",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ef49f6f9-ceb9-41af-b697-bd5dac2cac05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "1979867b-0ce5-4c66-9194-3c6d408b607d",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "368c7c70-ebab-41aa-bc79-145569101f9c"
         },
         "loads": [
           "molen.worldgen.structure.craignethan_castle"
         ],
         "selectionBounds": [
-          -3.8872003243095645,
-          55.695573002405666,
-          -3.885160081000272,
-          55.69672284596852
+          -3.887200350633864,
+          55.69557295831308,
+          -3.885160107324571,
+          55.696722801877236
         ],
         "terrainSamples": [
           {
@@ -290,25 +295,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 5,
-        "renderedTriangles": 3738
+        "draws": 6,
+        "renderedTriangles": 42914
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:6760c3958504003fc1da8a0b3126429ed2ef3b68df1500d4a75d2cdc5cbe686f",
+      "hash": "sha256:af84e5f58989f9410a862e11fbdb8f03fe956548fba5a0ed879fae7173cca9d3",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -318,52 +322,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "craignethan-castle",
         "position": [
-          -64.00016656328808,
+          -64.00181808703928,
           0,
-          -64.00316313654184
+          -63.99825484491885
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 3736,
+        "meshes": 5,
+        "triangles": 42912,
         "bounds": {
           "min": [
-            -20.94046273638378,
+            -21.03604355090647,
             0,
-            -32.728018559515476
+            -32.81876570917666
           ],
           "max": [
-            20.85253271649708,
+            20.94508895641775,
             14.141870498657227,
-            32.201419077813625
+            32.30213730596006
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -20.940462204494338,
+            -21.03604532268117,
             0,
-            -32.72801930508618
+            -32.81876479183109
           ],
           "max": [
-            20.852530770639206,
+            20.945086206902598,
             14.141870498657227,
-            32.201420300848916
+            32.3021407021233
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "e856823d-b27d-40c1-a6b7-3c17c1af45ac",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "26a66d45-fd44-45c4-a131-6a7375bc1630",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "9f8a33b3-5fff-42e1-a101-425e8bd0b40c",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ef49f6f9-ceb9-41af-b697-bd5dac2cac05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "1979867b-0ce5-4c66-9194-3c6d408b607d",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "368c7c70-ebab-41aa-bc79-145569101f9c"
         },
         "loads": [
           "molen.worldgen.structure.craignethan_castle"
         ],
         "selectionBounds": [
-          -3.8872003243095645,
-          55.695573002405666,
-          -3.885160081000272,
-          55.69672284596852
+          -3.887200350633864,
+          55.69557295831308,
+          -3.885160107324571,
+          55.696722801877236
         ],
         "terrainSamples": [
           {
@@ -382,25 +387,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 5,
-        "renderedTriangles": 3738
+        "draws": 6,
+        "renderedTriangles": 42914
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:2129f3861d7f435855192ea751715a5c177779501ec3ea2f51c3ef6be4f71411",
+      "hash": "sha256:7edbf28165248935b5edbe6b6aec35efcb34bfa64ecec898525aa01552326943",
       "camera": {
         "name": "overview",
         "position": [
@@ -420,52 +424,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "craignethan-castle",
         "position": [
-          -64.00016656328808,
+          -64.00181808703928,
           0,
-          -64.00316313654184
+          -63.99825484491885
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 3736,
+        "meshes": 5,
+        "triangles": 42912,
         "bounds": {
           "min": [
-            -20.94046273638378,
+            -21.03604355090647,
             0,
-            -32.728018559515476
+            -32.81876570917666
           ],
           "max": [
-            20.85253271649708,
+            20.94508895641775,
             14.141870498657227,
-            32.201419077813625
+            32.30213730596006
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -20.940462204494338,
+            -21.03604532268117,
             0,
-            -32.72801930508618
+            -32.81876479183109
           ],
           "max": [
-            20.852530770639206,
+            20.945086206902598,
             14.141870498657227,
-            32.201420300848916
+            32.3021407021233
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "e856823d-b27d-40c1-a6b7-3c17c1af45ac",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "26a66d45-fd44-45c4-a131-6a7375bc1630",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "9f8a33b3-5fff-42e1-a101-425e8bd0b40c",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ef49f6f9-ceb9-41af-b697-bd5dac2cac05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "1979867b-0ce5-4c66-9194-3c6d408b607d",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "368c7c70-ebab-41aa-bc79-145569101f9c"
         },
         "loads": [
           "molen.worldgen.structure.craignethan_castle"
         ],
         "selectionBounds": [
-          -3.8872003243095645,
-          55.695573002405666,
-          -3.885160081000272,
-          55.69672284596852
+          -3.887200350633864,
+          55.69557295831308,
+          -3.885160107324571,
+          55.696722801877236
         ],
         "terrainSamples": [
           {
@@ -484,25 +489,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 5,
-        "renderedTriangles": 3738
+        "draws": 6,
+        "renderedTriangles": 42914
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:bcc244e28e3978d0c488e267752f774b78c28edc7f96a7f8e66207c2418e13bb",
+      "hash": "sha256:7d267b40afefd7ce88ca8694dcb696b731273257d397a487731ddf9700ca2387",
       "camera": {
         "name": "profile",
         "position": [
@@ -522,52 +526,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "craignethan-castle",
         "position": [
-          -64.00016656328808,
+          -64.00181808703928,
           0,
-          -64.00316313654184
+          -63.99825484491885
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 3736,
+        "meshes": 5,
+        "triangles": 42912,
         "bounds": {
           "min": [
-            -20.94046273638378,
+            -21.03604355090647,
             0,
-            -32.728018559515476
+            -32.81876570917666
           ],
           "max": [
-            20.85253271649708,
+            20.94508895641775,
             14.141870498657227,
-            32.201419077813625
+            32.30213730596006
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -20.940462204494338,
+            -21.03604532268117,
             0,
-            -32.72801930508618
+            -32.81876479183109
           ],
           "max": [
-            20.852530770639206,
+            20.945086206902598,
             14.141870498657227,
-            32.201420300848916
+            32.3021407021233
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "e856823d-b27d-40c1-a6b7-3c17c1af45ac",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "26a66d45-fd44-45c4-a131-6a7375bc1630",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "9f8a33b3-5fff-42e1-a101-425e8bd0b40c",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ef49f6f9-ceb9-41af-b697-bd5dac2cac05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "1979867b-0ce5-4c66-9194-3c6d408b607d",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "368c7c70-ebab-41aa-bc79-145569101f9c"
         },
         "loads": [
           "molen.worldgen.structure.craignethan_castle"
         ],
         "selectionBounds": [
-          -3.8872003243095645,
-          55.695573002405666,
-          -3.885160081000272,
-          55.69672284596852
+          -3.887200350633864,
+          55.69557295831308,
+          -3.885160107324571,
+          55.696722801877236
         ],
         "terrainSamples": [
           {
@@ -586,25 +591,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 5,
-        "renderedTriangles": 3738
+        "draws": 6,
+        "renderedTriangles": 42914
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:9afa5f5f76c0c59c9888b7ed7fb9ff6acaefa8c26d8d807f02f6a0833415f058",
+      "hash": "sha256:720311a50783d47aea4b39e06783f02b31aa439e04ec4e07918aca0f5cdd0496",
       "camera": {
         "name": "above",
         "position": [
@@ -624,52 +628,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "craignethan-castle",
         "position": [
-          -64.00016656328808,
+          -64.00181808703928,
           0,
-          -64.00316313654184
+          -63.99825484491885
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 3736,
+        "meshes": 5,
+        "triangles": 42912,
         "bounds": {
           "min": [
-            -20.94046273638378,
+            -21.03604355090647,
             0,
-            -32.728018559515476
+            -32.81876570917666
           ],
           "max": [
-            20.85253271649708,
+            20.94508895641775,
             14.141870498657227,
-            32.201419077813625
+            32.30213730596006
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -20.940462204494338,
+            -21.03604532268117,
             0,
-            -32.72801930508618
+            -32.81876479183109
           ],
           "max": [
-            20.852530770639206,
+            20.945086206902598,
             14.141870498657227,
-            32.201420300848916
+            32.3021407021233
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "e856823d-b27d-40c1-a6b7-3c17c1af45ac",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "26a66d45-fd44-45c4-a131-6a7375bc1630",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "9f8a33b3-5fff-42e1-a101-425e8bd0b40c",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ef49f6f9-ceb9-41af-b697-bd5dac2cac05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "1979867b-0ce5-4c66-9194-3c6d408b607d",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "368c7c70-ebab-41aa-bc79-145569101f9c"
         },
         "loads": [
           "molen.worldgen.structure.craignethan_castle"
         ],
         "selectionBounds": [
-          -3.8872003243095645,
-          55.695573002405666,
-          -3.885160081000272,
-          55.69672284596852
+          -3.887200350633864,
+          55.69557295831308,
+          -3.885160107324571,
+          55.696722801877236
         ],
         "terrainSamples": [
           {
@@ -688,25 +693,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 5,
-        "renderedTriangles": 3738
+        "draws": 6,
+        "renderedTriangles": 42914
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:ef45daa5a219b62073c81a5024cb667f2b28cd3ee6e13a02c9fcf66e70459d82",
+      "hash": "sha256:8c91efab581b0c4f10b2b1542b12a9530b48c6d3a714018e4ff4dc7a963edd12",
       "camera": {
         "name": "placement",
         "placement": true
@@ -716,52 +720,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "craignethan-castle",
         "position": [
-          -64.00016656328808,
+          -64.00181808703928,
           0,
-          -64.00316313654184
+          -63.99825484491885
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 3736,
+        "meshes": 5,
+        "triangles": 42912,
         "bounds": {
           "min": [
-            -20.94046273638378,
+            -21.03604355090647,
             0,
-            -32.728018559515476
+            -32.81876570917666
           ],
           "max": [
-            20.85253271649708,
+            20.94508895641775,
             14.141870498657227,
-            32.201419077813625
+            32.30213730596006
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -20.940462204494338,
+            -21.03604532268117,
             0,
-            -32.72801930508618
+            -32.81876479183109
           ],
           "max": [
-            20.852530770639206,
+            20.945086206902598,
             14.141870498657227,
-            32.201420300848916
+            32.3021407021233
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "e856823d-b27d-40c1-a6b7-3c17c1af45ac",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "26a66d45-fd44-45c4-a131-6a7375bc1630",
+          "worldgen:matgraph:molen.worldgen.material.tile_ceramic": "9f8a33b3-5fff-42e1-a101-425e8bd0b40c",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "ef49f6f9-ceb9-41af-b697-bd5dac2cac05",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "1979867b-0ce5-4c66-9194-3c6d408b607d",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "368c7c70-ebab-41aa-bc79-145569101f9c"
         },
         "loads": [
           "molen.worldgen.structure.craignethan_castle"
         ],
         "selectionBounds": [
-          -3.8872003243095645,
-          55.695573002405666,
-          -3.885160081000272,
-          55.69672284596852
+          -3.887200350633864,
+          55.69557295831308,
+          -3.885160107324571,
+          55.696722801877236
         ],
         "terrainSamples": [
           {
@@ -780,20 +785,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_granite": 1
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 5,
-        "renderedTriangles": 3738
+        "draws": 6,
+        "renderedTriangles": 42914
       }
     }
   ],

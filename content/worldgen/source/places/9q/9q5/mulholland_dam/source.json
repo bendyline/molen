@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mulholland_dam",
+  "kind": "static-structure",
+  "title": "Mulholland Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mulholland_dam",
+        "output": "assets/places/9q/9q5/mulholland_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a99404ae158175b102e41d49d66beb68a8a81b60bee9d07bfd53f80a562edd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mulholland_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

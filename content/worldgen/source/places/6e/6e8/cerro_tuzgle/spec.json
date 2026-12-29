@@ -1,0 +1,172 @@
+{
+  "id": "cerro_tuzgle",
+  "title": "Cerro Tuzgle",
+  "assetId": "molen.worldgen.structure.cerro_tuzgle",
+  "quallaRank": 1332,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -66.479,
+    "latitude": -24.056
+  },
+  "visualBrief": "Isolated cone of Cerro Tuzgle above the high Argentine Puna.",
+  "referencePages": [
+    "https://qualla.com/a/cerro-tuzgle-wp",
+    "https://qualla.com/cerro-tuzgle/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/645/1164.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/646/1164.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/645/1165.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/646/1165.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5166/9320.png",
+    "https://commons.wikimedia.org/wiki/File:Ancienne_mine_de_soufre_sur_le_Tuzgle,_Argentine.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/6e/6e8/cerro_tuzgle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 5486 m. The outline and sub-grid crags are approximate.",
+    "Vent radius and depth estimated for the static summit profile at this resolution.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7000,
+      -1482,
+      -6550
+    ],
+    "max": [
+      7000,
+      -24.585956573486328,
+      6550
+    ]
+  },
+  "size": [
+    14000,
+    1457.4140434265137,
+    13100
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:4e91ec633a602b61aa90550ebfc13ca20492f244a0cbcfea8820f8d902f658e8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        14044.92326575428,
+        4143.4453592300415,
+        7870.840517954492
+      ],
+      "lookAt": [
+        0,
+        -756.5546407699585,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        9944.979107344356,
+        2743.4453592300415,
+        14229.089589797524
+      ],
+      "lookAt": [
+        0,
+        -756.5546407699585,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3922.710903547699,
+        19123.44535923004,
+        1046.8711320826383
+      ],
+      "lookAt": [
+        0,
+        -756.5546407699585,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1482,
+    "scale": 97,
+    "focus": {
+      "center": [
+        0,
+        -756.5546407699585,
+        0
+      ]
+    },
+    "cameraYaw": 0.6100000000000001
+  }
+}

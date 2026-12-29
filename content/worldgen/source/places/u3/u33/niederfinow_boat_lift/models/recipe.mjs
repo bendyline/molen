@@ -75,7 +75,7 @@ export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('495362'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
@@ -101,7 +101,27 @@ export function build(out,d){
  };
  const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
  const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-b(0,-1,0,94,2,31,A);b(0,14,0,91,4,15,C('5f7f8e'));for(let s of sides){b(0,54,s*12,94,5,6,G);b(0,17,s*8,94,3,1.62,G);for(let i=-4;i<=4;i++){let x=i*11;b(x,0,s*12,2.1,55,5,G);if(s>0)b(x,56,0,2,2,25,G);if(d&&i<4)for(let j=0;j<5;j++)for(let t of sides)f(x,j*10+2,s*12+t*1.5,x+11,j*10+12,s*12+t*1.5,.59,.61,S);if(d>1)for(let j=0;j<12;j++)b(x,1+4.5*j,s*12,3,.58,6,I)}}if(d)for(let i=-5;i<=5;i++)b(i*8,17,0,.37,40,.4,K)
+b(0,-1,0,94,2,31,A);b(0,14,0,91,4,15,C('5f7f8e'));for(let s of sides){b(0,54,s*12,94,5,6,G);b(0,17,s*8,94,3,1.62,G);for(let i=-4;i<=4;i++){let x=i*11;b(x,0,s*12,2.1,55,5,G);if(s>0)b(x,56,0,2,2,25,G);if(d&&i<4)for(let j=0;j<5;j++)for(let t of sides)f(x,j*10+2,s*12+t*1.5,x+11,j*10+12,s*12+t*1.5,.631,.67,A);if(d>1)for(let j=0;j<12;j++)b(x,1+4.5*j,s*12,3,.58,6,I)}}if(d)for(let i=-5;i<=5;i++)b(i*8,17,0,.37,40,.4,K)
+  function exteriorDetails(){
+    {
+      b(0,59.021,0,95.16,.719,31.024,S)
+      b(33.34,59.636,-10.27,8.87,3.841,5.122,A)
+      b(33.34,61.411,-7.711,7.914,1.51,.201,G,'glass')
+      for(let s of sides){
+        b(0,58.432,15.016*s,94.6,.316,.638,A)
+        if(d>1)for(let y of [43.36,58.67]){
+          b(0,y,15.826*s,94.56,.188,1.712,S)
+          b(0,y+1.123,16.59*s,94.44,.074,.091,A)
+          let m=d===3?189:52
+          for(let j=0;j<m;j++)b((j/(m-1)-.5)*94,y+.166,16.578*s,.065,.984,.065,A)
+        }
+        if(d>1)for(let i=0;i<28;i++)b(3.304*i-44.61,54.5,15.019*s,.18,4,.23,S)
+        if(d)for(let i=-4;i<4;i++)for(let t of sides)f((i+.5)*11,54.2,s*14.371,(i+.5+.5*t)*11,43.51,s*14.371,.714,.747,W)
+      }
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

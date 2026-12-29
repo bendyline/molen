@@ -1,0 +1,203 @@
+{
+  "id": "ayu_dag",
+  "title": "Ayu-Dag",
+  "assetId": "molen.worldgen.structure.ayu_dag",
+  "quallaRank": 1227,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 34.3267832,
+    "latitude": 44.5607202
+  },
+  "visualBrief": "Ayu-Dag. A bear-shaped rounded headland projecting south into the Black Sea between Gurzuf and Partenit.",
+  "referencePages": [
+    "https://qualla.com/a/ayu-dag-wp",
+    "https://www.openstreetmap.org/#map=15/44.5607202/34.3267832",
+    "https://qualla.com/ayu-dag/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4876/2960.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4877/2960.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4876/2961.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4877/2961.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9754/5921.png",
+    "https://commons.wikimedia.org/wiki/File:Artek001.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sz/szb/ayu_dag/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Shore and inland relief sampled on one lattice. Heights along the waterline, shoal colours and erosion between controls are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2210,
+      -9,
+      -2070
+    ],
+    "max": [
+      2210,
+      576.4918823242188,
+      2070
+    ]
+  },
+  "size": [
+    4420,
+    585.4918823242188,
+    4140
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:3bfb3a2d00f803996c0cd63d2dd161a4973e7ec76b639f98db03c2b3e96f9c1c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3351.6522876309973,
+        2228.5459411621096,
+        3821.4285212231694
+      ],
+      "lookAt": [
+        0,
+        283.7459411621094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1461.9016582041454,
+        1388.7459411621094,
+        5282.235528802173
+      ],
+      "lookAt": [
+        0,
+        283.7459411621094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1057.3385073572251,
+        6560.145941162109,
+        724.6009390413423
+      ],
+      "lookAt": [
+        0,
+        283.7459411621094,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -9,
+    "scale": 31,
+    "focus": {
+      "center": [
+        0,
+        283.7459411621094,
+        0
+      ]
+    },
+    "cameraYaw": 0.26999999999999996
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

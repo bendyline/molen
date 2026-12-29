@@ -131,7 +131,7 @@ export function build(out,d){
     }
   }
 
-  const brick=rgb('ba8060'),frame=rgb('e6d6b7'),glass=rgb('417180'),roof=rgb('737876');
+  const brick=rgb('b49173'),frame=rgb('e6d6b7'),glass=rgb('417180'),roof=rgb('737876');
   for(const [x,z,w,b,h]of [[-15.38,-12.51,12.43,31.64,15.78],[-6.76,-35.58,7.27,13.22,18.11],[6.14,-4.72,12.73,20.14,18.96],[34.43,3.07,19.51,18.81,11.58],[8.63,18.81,36.49,3.66,7.61]]){
     box('wall',x,z,w,b,0,h,brick);
     box('foundation',x,z,w+.16,b+.13,0,1.81,frame);
@@ -157,6 +157,7 @@ export function build(out,d){
   arch(F,0,.05,6.72,9.31,glass);
   hip(out,'roof',8.63,19.89,10.13,2.77,10.55,5.17,.11,5.14,roof);
   if(d)for(let i=-3;i<=3;i++)band('trim',F,i*1.72,.12,0,9.32-i*i*.36,frame,.29);
+  if(d>1)for(let i=-3;i<=3;i++){const x=8.63+i*2.615;box('wall',x,23.94,.917,.574,10.289,11.723,brick);box('window',x,24.533,.617,.098,10.537,11.58,glass);hip(out,'roof',x,23.94,11.676,.79,1.031,.729,.139,.57,roof)}
 }
 
 export const skyline = (out)=>build(out,0);

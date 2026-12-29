@@ -83,6 +83,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -137,7 +143,9 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=15.5,b=9.5,c=ivory;
+  const bodyHue=rgb("e5ddc8"),edgeHue=rgb("624a32");
+
+  const w=15.5,b=9.5,c=bodyHue;
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
@@ -184,7 +192,18 @@ export function build(out,d){
       hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
     }
   }
-  range(0,-2,13,6.4,7.4,4.34,slate);hip(out,'roof',0,6,3.73,1.62,14,2.4,12,.13,slate);for(let j=-4;j<=4;j++)box('trim',j*3.1,7,.16,.16,0,3.87,wood);for(let s of [-1,1]){box('foundation',s*6,10,.88,1.16,0,.68,stone);box('trim',s*6,10,.32,1.72,.62,1.11,shade)}
+  range(0,-2,13,6.4,7.4,4.34,edgeHue);hip(out,'roof',0,6,3.73,1.62,14,2.4,12,.13,edgeHue);for(let j=-4;j<=4;j++)box('trim',j*3.1,7,.16,.16,0,3.87,wood);for(let s of [-1,1]){box('foundation',s*6,10,.88,1.16,0,.68,stone);box('trim',s*6,10,.32,1.72,.62,1.11,shade)}
+  function exteriorDetails(){
+  if(room(32)){
+    box('wall',0,6,3.61,2.13,0,6.61,c);hip(out,'roof',0,6,6.57,2.84,4.28,3.01,.27,.34,edgeHue);
+  }
+  for(let j=0;j<9&&room(36);j++){
+    box('trim',0,8.31+j*.36,2.14,.2,0,1.81-j*.19,wood);
+    for(let s of [-1,1])box('trim',s*2.06,8.31+j*.36,.061,.19,.21,2.61-j*.19,edgeHue);
+  }
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

@@ -66,7 +66,7 @@ export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('ecece7'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const human=(x,y,z,H,c,pose)=>{
@@ -88,7 +88,7 @@ export function build(out,d){
  }
  for(let s of sides){
  let shoulder=[s*.106,.793,0],elbow=[s*.164,.626,.019],hand=[s*.129,.489,.069];
- if(cape){elbow=[s*.303,.789,.021];hand=[s*.475,.798,.027]}
+ if(cape){elbow=[s*.303,.772,.021];hand=[s*.511,.801,.028]}
  if(pose==='rust'){elbow=[s*.273,.847,.01];hand=[s*.372,1,.026]}
  if(pose==='helmet'){elbow=s===1?[.227,.631,.018]:[-.242,.706,.004];hand=s===1?[.118,.55,.056]:[-.382,.717,.049]}
  if(pose==='robe'){elbow=[s*.13,.565,.053];hand=s===1?[.059,.514,.133]:[-.09,.723,.154]}
@@ -96,7 +96,7 @@ export function build(out,d){
  rod(shoulder,elbow,.084,mystic?.127:.079);
  rod(elbow,hand,.066,cape?.093:.065);
  if(d||!coat){sphere(...elbow,.047,.049,.049);sphere(...hand,cape?.041:.033,.038,.034)}
- if(cape)rod([s*.315,.74,.012],[s*.083,.53,.016],.061,.116)
+ if(cape)rod([s*.315,.74,.012],[s*.083,.53,.016],.077,.154)
  if(mystic&&d)for(let i=1;i<=3;i++)rod([i*.038*s,.021,.119-i*.008],[i*.027*s,.719,.09-i*.009],.019);
  if(d>1&&mystic)for(let i=1;i<=3;i++)rod([i*.032*s,.025,-.113+i*.008],[i*.024*s,.726,-.09+i*.009],.015)
  }
@@ -108,6 +108,13 @@ export function build(out,d){
  if(coat&&d)for(let i=0;i<5;i++)sphere(0,.484+.045*i,.077,.008,.008,.009)
  };
 l(0,0,[[-1,5],[.58,4.8]],P);human(0,.57,0,19.96,W,'cross');if(d)l(0,-.11,[[16.85,1.19],[18.94,1.51],[20.32,.98]],W,'wall',12)
+  function exteriorDetails(){
+    if(d>1)for(let s of sides)for(let k=0;k<5;k++){
+ f(1.89*s,9.76+.41*k,1.53,6.01*s,15.83+.07*k,1.08,.149,.24,W,'stone');
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

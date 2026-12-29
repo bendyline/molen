@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_hunstanton_lighthouse",
+  "kind": "static-structure",
+  "title": "Old Hunstanton Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_hunstanton_lighthouse",
+        "output": "assets/places/u1/u12/old_hunstanton_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d44d155b0e17d0b0c476949a6646259039d34c89cdbcc77dce461aa71c8bbec0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_hunstanton_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

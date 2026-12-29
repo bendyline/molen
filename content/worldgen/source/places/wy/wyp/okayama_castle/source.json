@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.okayama_castle",
+  "kind": "static-structure",
+  "title": "Okayama Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.okayama_castle",
+        "output": "assets/places/wy/wyp/okayama_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:48aff0cb1ebd2e75538e06f4d581726aba9b5add66b1227ed43f8313ed8eda77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "okayama_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

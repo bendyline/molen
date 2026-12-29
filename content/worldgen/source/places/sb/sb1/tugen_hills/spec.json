@@ -1,0 +1,170 @@
+{
+  "id": "tugen_hills",
+  "title": "Tugen Hills",
+  "assetId": "molen.worldgen.structure.tugen_hills",
+  "quallaRank": 1122,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.8749,
+    "latitude": 0.7529
+  },
+  "visualBrief": "Rift Valley hills with broken sediment layers and shallow terraces expressed in the escarpment.",
+  "referencePages": [
+    "https://qualla.com/a/tugen-hills-wp",
+    "https://qualla.com/tugen-hills/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1227/1019.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1228/1019.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1227/1020.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1228/1020.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9824/8157.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=35.7337811,0.6117933,36.0160189,0.8940067"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sb/sb1/tugen_hills/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9100,
+      -339,
+      -11550
+    ],
+    "max": [
+      9100,
+      1335.6851806640625,
+      11550
+    ]
+  },
+  "size": [
+    18200,
+    1674.6851806640625,
+    23100
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:6ffd7b9e44c1170f32d22b7a6f8588b8a75684aba22eab0dab68996c4f23e21a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        25124.751945377,
+        9738.342590332031,
+        8628.21329611609
+      ],
+      "lookAt": [
+        0,
+        498.34259033203125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        20347.35913512996,
+        6273.342590332031,
+        20160.94522154265
+      ],
+      "lookAt": [
+        0,
+        498.34259033203125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        6677.146200937017,
+        33300.34259033203,
+        540.6658961987093
+      ],
+      "lookAt": [
+        0,
+        498.34259033203125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -339,
+    "scale": 160,
+    "focus": {
+      "center": [
+        0,
+        498.34259033203125,
+        0
+      ]
+    },
+    "cameraYaw": 0.79
+  }
+}

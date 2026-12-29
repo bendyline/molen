@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pura_lingsar",
+  "kind": "static-structure",
+  "title": "Pura Lingsar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pura_lingsar",
+        "output": "assets/places/qw/qw6/pura_lingsar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e7a3617e9c3089e3cc42e807e1bbf2099f726d5087e7f758fee6166e9a3378a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pura_lingsar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

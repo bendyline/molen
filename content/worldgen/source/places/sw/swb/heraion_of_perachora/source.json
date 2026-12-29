@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heraion_of_perachora",
+  "kind": "static-structure",
+  "title": "Heraion of Perachora",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heraion_of_perachora",
+        "output": "assets/places/sw/swb/heraion_of_perachora/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6520e2201b1839a6c80f1cc59996c1089d7c2fdaefa6785a1a5ff9f06e416570"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heraion_of_perachora",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

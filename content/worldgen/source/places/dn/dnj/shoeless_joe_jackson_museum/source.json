@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shoeless_joe_jackson_museum",
+  "kind": "static-structure",
+  "title": "Shoeless Joe Jackson Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shoeless_joe_jackson_museum",
+        "output": "assets/places/dn/dnj/shoeless_joe_jackson_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ffda52625f434b6c490529514d9d7761030383ab0a9024b588aa483626c0ffac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shoeless_joe_jackson_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kinloch_castle",
+  "kind": "static-structure",
+  "title": "Kinloch Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kinloch_castle",
+        "output": "assets/places/gf/gf5/kinloch_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:42ec5cd0924dba7ce50d940e4e49c8ebc912eac903e28172af3e3423acfa7aa7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kinloch_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

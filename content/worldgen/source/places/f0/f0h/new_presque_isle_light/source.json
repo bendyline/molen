@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_presque_isle_light",
+  "kind": "static-structure",
+  "title": "New Presque Isle Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_presque_isle_light",
+        "output": "assets/places/f0/f0h/new_presque_isle_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d06ce2af688448400e97fd551343dbd822e7f14cc2754720dc51dc3c5d6fe49"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_presque_isle_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

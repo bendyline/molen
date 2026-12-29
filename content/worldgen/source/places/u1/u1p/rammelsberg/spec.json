@@ -1,0 +1,172 @@
+{
+  "id": "rammelsberg",
+  "title": "Rammelsberg",
+  "assetId": "molen.worldgen.structure.rammelsberg",
+  "quallaRank": 1596,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.425702678539057,
+    "latitude": 51.888577973409994
+  },
+  "visualBrief": "Rammelsberg. A wooded Harz crest and the stepped mining complex against its western flank.",
+  "referencePages": [
+    "https://qualla.com/a/rammelsberg-wp",
+    "https://www.openstreetmap.org/#map=15/51.888577973409994/10.425702678539057",
+    "https://qualla.com/rammelsberg/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8665/5419.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8666/5419.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8667/5419.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8665/5420.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8666/5420.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8667/5420.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=10.4093722,51.8784989,10.4420332,51.898657"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1p/rammelsberg/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative building profiles on the local terrain. Roofs, facade details, heights, grading and vegetation are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -825,
+      -216,
+      -645
+    ],
+    "max": [
+      825,
+      118.73101806640625,
+      645
+    ]
+  },
+  "size": [
+    1650,
+    334.73101806640625,
+    1290
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:41c58b0327991054f1fb056194eb13c7db79376621eaba811d720d1c6826e5f7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1812.3038734719535,
+        413.3655090332032,
+        562.1929563757923
+      ],
+      "lookAt": [
+        0,
+        -48.634490966796875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2023.268461245619,
+        363.8655090332031,
+        -304.13933275521003
+      ],
+      "lookAt": [
+        0,
+        -48.634490966796875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -407.7336885027702,
+        2294.365509033203,
+        250.4306076739143
+      ],
+      "lookAt": [
+        0,
+        -48.634490966796875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -216,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        -48.634490966796875,
+        0
+      ]
+    },
+    "cameraYaw": -1.72
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.samuel_hydroelectric_dam",
+  "kind": "static-structure",
+  "title": "Samuel Hydroelectric Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.samuel_hydroelectric_dam",
+        "output": "assets/places/6w/6w6/samuel_hydroelectric_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7750bc93c069df9f42022d8342a43fd033b1af0bb406318f8546971039e4ebe1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "samuel_hydroelectric_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

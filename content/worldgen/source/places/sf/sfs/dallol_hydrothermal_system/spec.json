@@ -17,7 +17,8 @@
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10025/7536.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10026/7536.png",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10025/7537.png",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10026/7537.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10026/7537.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=40.2841184,14.2262732,40.3158816,14.2570601"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -96,7 +97,8 @@
     }
   },
   "limitations": [
-    "Terrarium controls fix the local relief. Vent sites, transient pools, minerals, mound geometry and colours are illustrative."
+    "Terrarium controls fix the local relief. Vent sites, transient pools, minerals, mound geometry and colours are illustrative.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
   ],
   "importOptions": {
     "optimize": false
@@ -119,11 +121,11 @@
     2120
   ],
   "mesh": {
-    "triangles": 52820,
-    "vertices": 158460,
+    "triangles": 58546,
+    "vertices": 175638,
     "materials": 2,
-    "bytes": 6340348,
-    "sha256": "sha256:3a8141d2c7c2d2deea0b40588a1b195d15904e64ef13d729a0393183eebf8329"
+    "bytes": 7027468,
+    "sha256": "sha256:2a2efdb2f131fa433fd3c40d32afde52c3b9450bf7d17b4d207137a5e3e3ca45"
   },
   "sharedSurfaces": [
     {

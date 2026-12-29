@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_to_the_founders_of_kyiv",
+  "kind": "static-structure",
+  "title": "Monument to the Founders of Kyiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_to_the_founders_of_kyiv",
+        "output": "assets/places/u8/u8v/monument_to_the_founders_of_kyiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b1720615dafcb9f7e923cdb0cb02ef92aa35dcc1d28bd29dd0bccc2b7f82dd9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monument_to_the_founders_of_kyiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

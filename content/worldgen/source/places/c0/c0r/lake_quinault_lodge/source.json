@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_quinault_lodge",
+  "kind": "static-structure",
+  "title": "Lake Quinault Lodge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_quinault_lodge",
+        "output": "assets/places/c0/c0r/lake_quinault_lodge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f6e075c980d8d6b422863129b40872828897ca17289268bd1da2c904dfd7a53"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lake_quinault_lodge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baptismal_font_at_st_bartholomew_s_church_liege",
+  "kind": "static-structure",
+  "title": "Baptismal font at St Bartholomew's Church, Liège",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baptismal_font_at_st_bartholomew_s_church_liege",
+        "output": "assets/places/u1/u15/baptismal_font_at_st_bartholomew_s_church_liege/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5085751ac17685b5d6bdeb4c32b208dae5b1a9e072e478df6bc6bc2c01852e14"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baptismal_font_at_st_bartholomew_s_church_liege",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

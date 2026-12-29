@@ -1,0 +1,168 @@
+{
+  "id": "flynn_creek_crater",
+  "title": "Flynn Creek crater",
+  "assetId": "molen.worldgen.structure.flynn_creek_crater",
+  "quallaRank": 2000,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -85.6667,
+    "latitude": 36.2833
+  },
+  "visualBrief": "Flynn Creek, erosion dissecting the remains of a deeply weathered impact structure in Tennessee.",
+  "referencePages": [
+    "https://qualla.com/a/flynn-creek-crater-wp",
+    "https://qualla.com/flynn-creek-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1072/1604.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1073/1604.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4293/6417.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-85.7242159,36.2369364,-85.6091841,36.3296636"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dn7/flynn_creek_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3795,
+      -55,
+      -3340
+    ],
+    "max": [
+      3795,
+      119.00627136230469,
+      3340
+    ]
+  },
+  "size": [
+    7590,
+    174.0062713623047,
+    6680
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:3f2d35c839c682e15ef4419e442d804224961462b527bab2dfa7851626b017b4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3156.3602979061707,
+        3978.8031356811525,
+        8137.819236122271
+      ],
+      "lookAt": [
+        0,
+        32.003135681152344,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -6881.252091057653,
+        1929.5031356811523,
+        6420.793114508103
+      ],
+      "lookAt": [
+        0,
+        32.003135681152344,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -263.4985394636404,
+        10809.803135681152,
+        2185.2710883779446
+      ],
+      "lookAt": [
+        0,
+        32.003135681152344,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -55,
+    "scale": 53,
+    "focus": {
+      "center": [
+        0,
+        32.003135681152344,
+        0
+      ]
+    },
+    "cameraYaw": -0.8200000000000001
+  }
+}

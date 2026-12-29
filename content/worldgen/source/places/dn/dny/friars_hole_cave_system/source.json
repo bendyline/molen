@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.friars_hole_cave_system",
+  "kind": "static-structure",
+  "title": "Friars Hole Cave System",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.friars_hole_cave_system",
+        "output": "assets/places/dn/dny/friars_hole_cave_system/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32f2572e4d1f529560e0dbf7f9665e658f3da16f0fb7f066c8694bab9b8f6bea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "friars_hole_cave_system",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaunas_cathedral_basilica",
+  "kind": "static-structure",
+  "title": "Kaunas Cathedral Basilica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaunas_cathedral_basilica",
+        "output": "assets/places/u9/u9b/kaunas_cathedral_basilica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:27ea54546cac60c30f90303c5d4737a4c5a1d90215105177a65c0195f5c5fb39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaunas_cathedral_basilica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_macdara_s_island",
+  "kind": "static-structure",
+  "title": "Saint Macdara's Island",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_macdara_s_island",
+        "output": "assets/places/gc/gc2/saint_macdara_s_island/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7ee94736e6af037f8e325edf6ee285b8b1bcdf7266d24704c73d4fd4a137c43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_macdara_s_island",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

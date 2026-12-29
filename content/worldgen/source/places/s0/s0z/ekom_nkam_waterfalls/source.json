@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ekom_nkam_waterfalls",
+  "kind": "static-structure",
+  "title": "Ekom-Nkam Waterfalls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ekom_nkam_waterfalls",
+        "output": "assets/places/s0/s0z/ekom_nkam_waterfalls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c67949b13be21b39e5488a19ff157e79ffbee444fcd273209c8d37ec3f6249ba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ekom_nkam_waterfalls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abba_the_museum",
+  "kind": "static-structure",
+  "title": "ABBA The Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abba_the_museum",
+        "output": "assets/places/u6/u6s/abba_the_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8fe424539657c5370c68297e140d309e0707d32114d937ca0105ebfb24738496"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abba_the_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

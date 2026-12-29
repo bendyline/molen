@@ -64,7 +64,7 @@ export const surfaces = {
 
 
 export function build(out,d){
-  const concrete=rgb('ada598'),glass=rgb('374a54'),red=rgb('b03836'),edge=rgb('d5cfbe'),base=rgb('888683');
+  const concrete=rgb('afb1b3'),glass=rgb('374a54'),red=rgb('b03836'),edge=rgb('c0c1c1'),base=rgb('888683');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
 
@@ -91,7 +91,7 @@ export function build(out,d){
   const n=[12,13,48,64][d],outer=[[0,21.78,'foundation',base]];
   if(d)for(let i=0;i<54;i++){
     const y=i*3.03;
-    outer.push([y+1,21.78,'wall',concrete],[y+3.03,21.78,'window',glass]);
+    outer.push([y+1.37,21.78,'wall',concrete],[y+3.03,21.78,'window',glass]);
   }
   else {
     // Combine six adjacent floors into one ribbon in distant views.
@@ -108,10 +108,10 @@ export function build(out,d){
   if(d){
     for(const s of [-1,1])for(let j=0;j<9;j++)
       box('window',-20.96,31.18+s*9.26,20.63,.12,j*3+.17,j*3+1.81,glass);
-    for(let i=0;i<16;i++){
-      const t=i*Math.PI/8,side=facade([21.78*Math.sin(t),-21.78*Math.cos(t)],[-Math.cos(t),-Math.sin(t)]);
-      band('wall',side,0,i%4===0?.49:.133,0,163.91,edge,.29,-.87);
-      if(i%4===0)band('trim',side,0,.37,165.3,170.73,edge,.69);
+    for(let i=0;i<(d===3?64:16);i++){
+      const t=i*Math.PI/(d===3?32:8),side=facade([21.78*Math.sin(t),-21.78*Math.cos(t)],[-Math.cos(t),-Math.sin(t)]);
+      band('wall',side,0,i%4===0?.374:.145,0,163.91,edge,.29,-.87);
+      if(i%(d===3?16:4)===0)band('trim',side,0,.37,165.3,170.73,edge,.69);
     }
     if(d===3){
       for(let i=0;i<54;i++)for(let j=0;j<n;j++){

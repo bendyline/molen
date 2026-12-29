@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tarkhankut_lighthouse",
+  "kind": "static-structure",
+  "title": "Tarkhankut Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tarkhankut_lighthouse",
+        "output": "assets/places/u8/u8p/tarkhankut_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5f4d512211e904e40c4f1c7897cad4f7e9817b80dd218a8f6fa0e1de41d4bbd2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tarkhankut_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

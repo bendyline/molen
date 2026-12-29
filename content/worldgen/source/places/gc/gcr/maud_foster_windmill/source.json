@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maud_foster_windmill",
+  "kind": "static-structure",
+  "title": "Maud Foster Windmill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maud_foster_windmill",
+        "output": "assets/places/gc/gcr/maud_foster_windmill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b015354de52c9ca27e1bcb7036510893989058c6ac6fe8270defe2d050ef1d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maud_foster_windmill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

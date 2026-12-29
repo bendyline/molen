@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.theodore_roosevelt_s_maltese_cross_cabin",
+  "kind": "static-structure",
+  "title": "Theodore Roosevelt's Maltese Cross Cabin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.theodore_roosevelt_s_maltese_cross_cabin",
+        "output": "assets/places/c8/c8q/theodore_roosevelt_s_maltese_cross_cabin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aab7118c9fc81a702c9ac0b0df7ae068739c3dbd8a1e771e0b5f7c3419d12c11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "theodore_roosevelt_s_maltese_cross_cabin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

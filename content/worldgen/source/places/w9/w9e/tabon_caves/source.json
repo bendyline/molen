@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tabon_caves",
+  "kind": "static-structure",
+  "title": "Tabon Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tabon_caves",
+        "output": "assets/places/w9/w9e/tabon_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e8ee7f5e7199df6c9e7fcfc8998ae4f332be1b3933b3319787a1ae7efc1d24b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tabon_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

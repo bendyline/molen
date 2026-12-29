@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stavrovouni_monastery",
+  "kind": "static-structure",
+  "title": "Stavrovouni Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stavrovouni_monastery",
+        "output": "assets/places/sw/swp/stavrovouni_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c11ffc04434189cb1e1406ddb877c5536f616a695e9d9eae581388bf94161627"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stavrovouni_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

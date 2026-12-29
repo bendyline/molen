@@ -1,0 +1,204 @@
+{
+  "id": "kara_dag_mountain",
+  "title": "Kara Dag Mountain",
+  "assetId": "molen.worldgen.structure.kara_dag_mountain",
+  "quallaRank": 2595,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.2228,
+    "latitude": 44.9314
+  },
+  "visualBrief": "Kara Dag. Dark volcanic rock rising sharply from the Crimean coast south of pale, undulating hills.",
+  "referencePages": [
+    "https://qualla.com/a/kara-dag-mountain-wp",
+    "https://qualla.com/kara-dag-mountain/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2448/1473.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2449/1473.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2448/1474.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2449/1474.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2448/1475.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2449/1475.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9795/5898.png",
+    "https://commons.wikimedia.org/wiki/File:Rock_formations_by_the_sea_2,_Karadag,_Crimea.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sz/szc/kara_dag_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3865,
+      -15,
+      -3780
+    ],
+    "max": [
+      3865,
+      579.9296264648438,
+      3780
+    ]
+  },
+  "size": [
+    7730,
+    594.9296264648438,
+    7560
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:011fd9465639380f021f8a46bd42543271ac0156e8819cab59b78f62050109c2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6619.505014980953,
+        4147.464813232422,
+        5933.4107903163085
+      ],
+      "lookAt": [
+        0,
+        282.4648132324219,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3644.1819966385265,
+        2214.964813232422,
+        8865.438320544317
+      ],
+      "lookAt": [
+        0,
+        282.4648132324219,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1987.5515541214154,
+        11259.06481323242,
+        1036.7534469243622
+      ],
+      "lookAt": [
+        0,
+        282.4648132324219,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -15,
+    "scale": 54,
+    "focus": {
+      "center": [
+        0,
+        282.4648132324219,
+        0
+      ]
+    },
+    "cameraYaw": 0.38999999999999996
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

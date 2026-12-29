@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cave_of_la_pasiega",
+  "kind": "static-structure",
+  "title": "Cave of La Pasiega",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cave_of_la_pasiega",
+        "output": "assets/places/ez/ezt/cave_of_la_pasiega/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e388939c8cc125086157d2ac68994c26b14d935510855af1c24c852d8257336"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cave_of_la_pasiega",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

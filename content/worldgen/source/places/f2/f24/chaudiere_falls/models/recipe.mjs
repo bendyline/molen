@@ -240,7 +240,7 @@ export function build(out, level) {
  }
 
 
- const n=S(13,29,55,92)
+ const n=S(13,29,87,154)
  const node=(i,r,h)=>[93-r*cos(-.84+1.99*i/n),h,9+r*sin(-.84+1.99*i/n)]
  function band(i,r,y,R,Y,c){
   const radius=(k,u)=>u===149?149+4*sin(k):u
@@ -256,19 +256,20 @@ export function build(out, level) {
   if(i===n-1)wall(b,e)
  }
  for(let i=0;i<n;i++){
-   band(i,194,10,175,10,'3f777c')
+   band(i,194,10,175,10,'395a62')
    band(i,175,10,166,.18,i%4?'78b8bb':'a5d5d0')
    band(i,166,.18,149,.04,'d6e5d8')
-   band(i,149,.04,102,-.03,'477c80')
+   band(i,149,.04,102,-.03,'345560')
    beam(node(i,177,12.1),node(i+1,177,12.1),1.26,'62686b')
+   if(L>1)beam(node(i,177,12.1),node(i,177,13.63),.186,'737573')
    if(L)beam(node(i,177,13.6),node(i+1,177,13.6),.23,'afb7b5')
  }
  for(let i=0;i<=S(13,29,29,29);i++){
    const [x,,z]=node(i*n/S(13,29,29,29),174,0)
    profile(x,z,[[-4,3.1,3.4],[11.9,2.3,2.54],[14.8,1.6,1.82]],'a39480',S(5,7,11,21))
  }
- if(L>1)for(let i=0;i<S(0,0,100,390);i++){
-   const [x,,z]=node(n*(i+.5)/S(0,0,100,390),161+5*cos(i),0)
+ if(L>1)for(let i=0;i<S(0,0,149,612);i++){
+   const [x,,z]=node(n*(i+.5)/S(0,0,149,612),161+5*cos(i),0)
    rock(x,-.37,z,1.9,1.4+sin(i),1.96,'e6eee4',S(0,0,5,8))
  }
 

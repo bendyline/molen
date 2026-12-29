@@ -1,0 +1,171 @@
+{
+  "id": "field_of_the_cloth_of_gold",
+  "title": "Field of the Cloth of Gold",
+  "assetId": "molen.worldgen.structure.field_of_the_cloth_of_gold",
+  "quallaRank": 2541,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 1.9229,
+    "latitude": 50.8523
+  },
+  "visualBrief": "Field of the Cloth of Gold. Low valley between Guînes and Ardres beneath the story’s meeting point.",
+  "referencePages": [
+    "https://qualla.com/a/field-of-the-cloth-of-gold-wp",
+    "https://www.openstreetmap.org/#map=15/50.8523/1.9229",
+    "https://qualla.com/field-of-the-cloth-of-gold/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4139/2747.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4140/2747.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4139/2748.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4140/2748.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8279/5495.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=1.8912603,50.8323252,1.9545397,50.8722748"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u11/field_of_the_cloth_of_gold/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Present-day underlying relief and interpreted arable fields, without temporary 1520 structures.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1635,
+      -29,
+      -1325
+    ],
+    "max": [
+      1635,
+      27,
+      1325
+    ]
+  },
+  "size": [
+    3270,
+    56,
+    2650
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:ef89d0844a6b9bbff8dae65707b86573ce0a5ed1884be75e0852fc085cfc6a62"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2215.478862241904,
+        1666.7,
+        3038.587445007847
+      ],
+      "lookAt": [
+        0,
+        -1,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3576.162515357085,
+        816.5,
+        1911.142251051681
+      ],
+      "lookAt": [
+        0,
+        -1,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -351.74388114433145,
+        4642.4,
+        880.6526739172045
+      ],
+      "lookAt": [
+        0,
+        -1,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -29,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "cameraYaw": -1.08
+  }
+}

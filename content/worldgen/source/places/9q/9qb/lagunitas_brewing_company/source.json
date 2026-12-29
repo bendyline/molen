@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lagunitas_brewing_company",
+  "kind": "static-structure",
+  "title": "The Brewery That Couldn't Behave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lagunitas_brewing_company",
+        "output": "assets/places/9q/9qb/lagunitas_brewing_company/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11e08177ae564c4d1dc1360a977bf9d9e2e9265306293b584619cf5c8f8d8cdb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lagunitas_brewing_company",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

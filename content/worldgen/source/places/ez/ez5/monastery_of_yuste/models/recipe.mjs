@@ -115,7 +115,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('8e5140'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -138,7 +138,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=8.5, b=20, H=14,pitch=5,style="",bays=6, T=0, tw=0, domes=0, masonry=rgb("c7b499"),topColor=tile;
+  const w=8.5, b=20, H=14,pitch=5,style="",bays=6, T=0, tw=0, domes=0, masonry=rgb('a68471'),topColor=tile;
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -232,6 +232,15 @@ export function build(out,d){
     }
   }
 box('wall',14,-8,6.4,10,0,8,stone);hip(out,'roof',14,-8,8,3,7,10.5,.15,5,tile);if(d)for(let j=-2;j<=2;j++)windowBay(walls(14,-8,6.4,10)[2][0],j*3.6,4,.77,2.6,false);
+
+
+if(d){
+    const F=walls(14,-8,6.4,10)[2][0];
+    for(let j=-1;j<=1;j++)arch(F,j*5.67,.114,2.038,3.855,shade,'window',.252);
+    for(let j=-3;j<=3;j+=2)box('trim',20.692,-8+2.834*j,.354,.342,.082,7.314,light);
+    box('trim',20.643,-8,.518,10.148,3.711,4.181,stone);
+    box('roof',20.777,-8,.719,10.382,7.482,7.792,tile);
+  }
 }
 
 export const skyline = (out)=>build(out,0);

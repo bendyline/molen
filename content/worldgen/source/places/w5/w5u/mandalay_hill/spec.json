@@ -1,0 +1,168 @@
+{
+  "id": "mandalay_hill",
+  "title": "Mandalay Hill",
+  "assetId": "molen.worldgen.structure.mandalay_hill",
+  "quallaRank": 1539,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 96.10821667,
+    "latitude": 22.01363611
+  },
+  "visualBrief": "Mandalay Hill. White sanctuaries and gilded pagoda roofs climbing to the 240 m summit.",
+  "referencePages": [
+    "https://qualla.com/a/mandalay-hill-wp",
+    "https://www.openstreetmap.org/#map=15/22.01363611/96.10821667",
+    "https://qualla.com/mandalay-hill/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12565/7164.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12566/7164.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=96.0976745,22.0038625,96.1187589,22.0234097"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w5/w5u/mandalay_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "White and gold forms and open roofs represent the shrine groups at reduced scale. Stupa counts, roof sections and platform dimensions are illustrative.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -800,
+      -153,
+      -715
+    ],
+    "max": [
+      800,
+      66.41400146484375,
+      715
+    ]
+  },
+  "size": [
+    1600,
+    219.41400146484375,
+    1430
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:3cdb21cdb0df62ac929ab86fb965bc31fd22d853606268f2f4f5247b16c3cd06"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        699.546683826617,
+        484.7070007324219,
+        1701.8326701374558
+      ],
+      "lookAt": [
+        0,
+        -43.292999267578125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -118.96858885521809,
+        356.7070007324219,
+        1980.4298712314453
+      ],
+      "lookAt": [
+        0,
+        -43.292999267578125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        277.0986847921499,
+        2228.707000732422,
+        372.1724316583118
+      ],
+      "lookAt": [
+        0,
+        -43.292999267578125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -153,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        -43.292999267578125,
+        0
+      ]
+    },
+    "cameraYaw": -0.06
+  }
+}

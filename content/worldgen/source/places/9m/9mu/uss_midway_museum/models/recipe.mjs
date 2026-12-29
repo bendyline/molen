@@ -136,7 +136,7 @@ function aircraft(out,d,x,z,heading,c){
  }
 }
 export function build(out,d){
- const grey=rgb('868f95'),steel=rgb('717c83'),light=rgb('bfc4c3'),deck=rgb('475159'),glass=rgb('273941'),dark=rgb('30373a'),white=rgb('e6e6d8'),ochre=rgb('ebc25b');
+ const grey=rgb('787b7c'),steel=rgb('717c83'),light=rgb('bfc4c3'),deck=rgb('475159'),glass=rgb('273941'),dark=rgb('30373a'),white=rgb('e6e6d8'),ochre=rgb('ebc25b');
  const b=(...a)=>block(out,...a);
  hull(out,[[-149,.41,14.77],[-140,6.11,14.68],[-119,12.37,14.56],[-84,16.91,14.54],[-41,18.26,14.55],[26,18.39,14.62],[87,17.88,14.51],[137,15.26,14.68],[148,12.37,14.63]],grey,steel,grey);
  // The deck is wider than the waterline hull. Piecewise edge offsets
@@ -188,6 +188,7 @@ export function build(out,d){
   for(const x of [-38,40,88])b('base',x,16.31,-16,11,.048,7,steel);
  }
  if(d===3)for(let i=0;i<150;i++)for(const s of [-1,1])b('trim',i*1.71-126,16.32,6*s,.17,.05,.17,ochre);
+  if(d){b('trim',148.18,9.44,0,.61,4.54,19.83,dark);b('trim',148.55,8.93,0,1.46,.62,22.14,grey);b('trim',149.32,6.65,2,.578,8.42,.778,ochre);if(d>=2)for(let j=0;j<16;j++)b('trim',149.71,6.89+j*.494,2,.29,.108,1.21,ochre)}
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,171 @@
+{
+  "id": "glyder_fach",
+  "title": "Glyder Fach",
+  "assetId": "molen.worldgen.structure.glyder_fach",
+  "quallaRank": 1630,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.00841,
+    "latitude": 53.10482
+  },
+  "visualBrief": "Glyder Fach, 994 m. Angular volcanic blocks at the crest and the balancing Cantilever Stone east of the summit.",
+  "referencePages": [
+    "https://qualla.com/a/glyder-fach-wp",
+    "https://www.openstreetmap.org/#map=15/53.10482/-4.00841",
+    "https://qualla.com/glyder-fach/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4004/2664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4005/2664.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4004/2665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4005/2665.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8009/5329.png",
+    "https://commons.wikimedia.org/wiki/File:Glyder_Fach_from_Gallt_yr_Ogof.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcm/glyder_fach/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Position of cantilever follows the mapped stone. Profiles of individual outcrops and the shape and balance of the slab are illustrative.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1735,
+      -724,
+      -1720
+    ],
+    "max": [
+      1735,
+      0,
+      1720
+    ]
+  },
+  "size": [
+    3470,
+    724,
+    3440
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:c9914d3322dfb7831bb21acfb0805058a08ae9fa824aa19a9b2e53f11ac37ae5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        681.3851734295454,
+        1164.8,
+        -3931.8957889840353
+      ],
+      "lookAt": [
+        0,
+        -362,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2505.652318772219,
+        505.5,
+        -3497.9700252334064
+      ],
+      "lookAt": [
+        0,
+        -362,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -78.82049378173174,
+        4565.4,
+        -1003.2083630831652
+      ],
+      "lookAt": [
+        0,
+        -362,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -724,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -362,
+        0
+      ]
+    },
+    "cameraYaw": 2.52
+  }
+}

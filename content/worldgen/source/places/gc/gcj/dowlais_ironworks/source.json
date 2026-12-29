@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dowlais_ironworks",
+  "kind": "static-structure",
+  "title": "Dowlais Ironworks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dowlais_ironworks",
+        "output": "assets/places/gc/gcj/dowlais_ironworks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8175721843d1aa10565c383338806079f363070912f2fa2aa47a74771d26c1cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dowlais_ironworks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

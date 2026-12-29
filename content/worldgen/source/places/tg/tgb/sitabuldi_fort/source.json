@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sitabuldi_fort",
+  "kind": "static-structure",
+  "title": "Sitabuldi Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sitabuldi_fort",
+        "output": "assets/places/tg/tgb/sitabuldi_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bb6a4f26eb6312010557055a32cd3892162636936e4effdfa2fd07ad4457def"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sitabuldi_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

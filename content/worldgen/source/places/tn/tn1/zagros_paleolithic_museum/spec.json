@@ -1,0 +1,224 @@
+{
+  "id": "zagros_paleolithic_museum",
+  "title": "Zagros Paleolithic Museum",
+  "assetId": "molen.worldgen.structure.zagros_paleolithic_museum",
+  "quallaRank": 1427,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.0718878,
+    "latitude": 34.31878289
+  },
+  "visualBrief": "Zagros Paleolithic Museum — Close-packed pale roofs surround a dark central court.",
+  "referencePages": [
+    "https://qualla.com/a/zagros-paleolithic-museum-wp",
+    "https://www.openstreetmap.org/relation/6860431",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10334/6527.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=47.0686901,34.3161419,47.0750855,34.3214239"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tn/tn1/zagros_paleolithic_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 9 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The 2016 Sentinel mosaic supplies setting only. Use the mapped perimeter and preserve the surrounding ground. Vertical scale, finishes, openings and fine details estimated. "
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.251468658447266,
+      -0.6899999976158142,
+      -23.562374114990234
+    ],
+    "max": [
+      25.398099899291992,
+      9.399999618530273,
+      23.917943954467773
+    ]
+  },
+  "size": [
+    50.64956855773926,
+    10.089999616146088,
+    47.48031806945801
+  ],
+  "mesh": {
+    "triangles": 39132,
+    "vertices": 78360,
+    "materials": 3,
+    "bytes": 3292996,
+    "sha256": "sha256:b5ac2453bc7f33e328d20a46089eb8b17a60985fabb7c3a878bc2955ca874088"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        30.212747201731172,
+        32.497142449617385,
+        49.27520990912788
+      ],
+      "lookAt": [
+        0.0056591033935546875,
+        4.35499981045723,
+        0.006197929382324219
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        6.226752945845132,
+        16.918456345796585,
+        62.009628180824706
+      ],
+      "lookAt": [
+        0.0056591033935546875,
+        4.35499981045723,
+        0.006197929382324219
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        10.460126702710992,
+        75.71543293118476,
+        10.159729503866732
+      ],
+      "lookAt": [
+        0.0056591033935546875,
+        4.35499981045723,
+        0.006197929382324219
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.0056591033935546875,
+        4.35499981045723,
+        0.006197929382324219
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

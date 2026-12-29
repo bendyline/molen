@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meadow_garden_augusta_georgia",
+  "kind": "static-structure",
+  "title": "Meadow Garden (Augusta, Georgia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meadow_garden_augusta_georgia",
+        "output": "assets/places/dj/djv/meadow_garden_augusta_georgia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6bc2122bb8183f241fee3bac48d0914d7bfb05d93167407000b3428b0310bd2e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meadow_garden_augusta_georgia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

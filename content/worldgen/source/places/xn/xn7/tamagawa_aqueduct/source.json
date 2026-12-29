@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tamagawa_aqueduct",
+  "kind": "static-structure",
+  "title": "Tamagawa Aqueduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tamagawa_aqueduct",
+        "output": "assets/places/xn/xn7/tamagawa_aqueduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76e8a637d4302504553f7bff2ae349cf1c1fa0d727167470fca47d59c2523156"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tamagawa_aqueduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

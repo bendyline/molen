@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.affligem_abbey",
+  "kind": "static-structure",
+  "title": "Affligem Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.affligem_abbey",
+        "output": "assets/places/u1/u14/affligem_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f19afd2dc347dd35f7c1f663913de88a9c2813f549d0990a9cb5f5e6d1c8bfda"
+      }
+    ],
+    "generators": [
+      {
+        "id": "affligem_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

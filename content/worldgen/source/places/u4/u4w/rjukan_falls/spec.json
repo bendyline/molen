@@ -1,0 +1,202 @@
+{
+  "id": "rjukan_falls",
+  "title": "Rjukan Falls",
+  "assetId": "molen.worldgen.structure.rjukan_falls",
+  "quallaRank": 1372,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.479167,
+    "latitude": 59.866944
+  },
+  "visualBrief": "Rjukanfossen. 104 m cataract shown in flow through the narrow Måna ravine.",
+  "referencePages": [
+    "https://qualla.com/a/rjukan-falls-wp",
+    "https://www.openstreetmap.org/#map=15/59.866944/8.479167",
+    "https://qualla.com/rjukan-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17155/9539.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17156/9539.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17155/9540.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17156/9540.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8577/4769.png",
+    "https://commons.wikimedia.org/wiki/File:35._Rjukanfos,_Thelemarken_-stereofotografi_-_no-nb_digifoto_20140813_00112_bldsa_stereo_0515.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u4/u4w/rjukan_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    [
+      "Interpretive high-flow view of the drop, which can run dry after diversion. Width and rock colour are estimates."
+    ],
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -367.5,
+      -112,
+      -335
+    ],
+    "max": [
+      367.5,
+      366.5555419921875,
+      335
+    ]
+  },
+  "size": [
+    735,
+    478.5555419921875,
+    670
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681948,
+    "sha256": "sha256:344c73731677dc6e72a47d280efc83ec55c2161cff585da31cc27b59c1282883"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        450.1251306113888,
+        480.07777099609376,
+        -715.4263968376343
+      ],
+      "lookAt": [
+        0,
+        127.27777099609375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        772.5735834977355,
+        311.02777099609375,
+        -483.50803310955183
+      ],
+      "lookAt": [
+        0,
+        127.27777099609375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        65.34645834764791,
+        1170.9777709960938,
+        -202.88608350850268
+      ],
+      "lookAt": [
+        0,
+        127.27777099609375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -112,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        127.27777099609375,
+        0
+      ]
+    },
+    "cameraYaw": 2.13
+  }
+}

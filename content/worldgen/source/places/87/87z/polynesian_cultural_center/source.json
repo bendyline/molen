@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.polynesian_cultural_center",
+  "kind": "static-structure",
+  "title": "Polynesian Cultural Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.polynesian_cultural_center",
+        "output": "assets/places/87/87z/polynesian_cultural_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cbdbbce1e35b013213209ad411f868c2cfa5202219b2dae204d769b6155053b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "polynesian_cultural_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

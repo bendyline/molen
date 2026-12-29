@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rotterdam_centraal_station",
+  "kind": "static-structure",
+  "title": "Rotterdam Centraal station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rotterdam_centraal_station",
+        "output": "assets/places/u1/u15/rotterdam_centraal_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8a863c4a5215a7350dbc36d7c6f036c518d9aa8448c187a665f6894ea2b7e6c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rotterdam_centraal_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

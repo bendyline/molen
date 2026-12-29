@@ -237,6 +237,20 @@ export function build(out,d){
     }
   }
 
+
+
+if(d>1){
+    const F=walls(0,b-tw*.65,tw,tw)[0][0],r0=tw*.469,Y=Math.min(T*.94*.32,2.4*tw)+.398-r0;
+    for(let j=1;j<=4;j++){
+      let R=r0+j*.181;
+      for(let s of [-1,1])band('trim',F,s*R,.088,.29,Y,rgb('b28c69'),.996-.128*j);
+      const m=d===3?42:16;
+      for(let i=0;i<m;i++){
+        let t=(i+.5)*Math.PI/m;
+        band('trim',F,R*Math.cos(t),Math.max(.096,R*1.6/m),Y+R*Math.sin(t)-.073,Y+R*Math.sin(t)+.098,i%2?rgb('b69878'):rgb('9f775f'),1.01-.13*j);
+      }
+    }
+  }
 }
 
 export const skyline = (out)=>build(out,0);

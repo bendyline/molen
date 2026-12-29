@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.koopvaarders_lock",
+  "kind": "static-structure",
+  "title": "Koopvaarders Lock",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.koopvaarders_lock",
+        "output": "assets/places/u1/u17/koopvaarders_lock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ee735c495b4a943e92d955c848433b498a593340173e078c6df53d2cdea1436"
+      }
+    ],
+    "generators": [
+      {
+        "id": "koopvaarders_lock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

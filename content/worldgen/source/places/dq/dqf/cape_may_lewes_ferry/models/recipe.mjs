@@ -304,17 +304,37 @@ export function build(out,d){
   plate(0,0,3.5,7.95,3,23,'e4e1d1');
   for(let t of [-1,1]){
     plate(0,t*8.7,3.45,8.5,.53,29,'f1eee6');
-    plate(t*14,t*4,11,16.7,1.73,2.25,'29486b');
+    // Lower deck glazing and the shadow below the passenger promenade.
+    plate(0,t*9.24,6.11,7.68,.073,25,'233540');
   }
   plate(0,0,8,8.69,9.63,35,'eaedf0');
   plate(0,0,8.56,11.7,8,26,'fcf5e8');
   plate(0,0,11.6,12,8.78,28,'205076');
   plate(-18,0,11.95,14.4,6.43,4,'efe5de');
+  block(out,'vessel',12*c,12*s,a,[[11.84,5.73,4.45],[19,3.5,3.52,2.23]],'eeeade')
+  plate(14.23,0,18.93,19.62,3.6,3.63,'27384e')
   plate(-18,0,14.36,15,6.89,4.32,'254667');
   if(d>0){
     for(let j=-6;j<=6;j++)for(let side of [-1,1])plate(j*3.74,side*8,9.34,10.98,.089,1.3,'234353');
     for(let side of [-1,1])for(let j=0;j<4;j++)plate(side*(26+j*4.31),side*4,3.57,5,.95,1.93,j%2?'be3b25':'e1d8ca');
-    plate(-18,0,14.8,20,.18,.18,'d6d3c6');
+    plate(-18,0,14.8,20,.18,.18,'d6d3c6')
+    for(let t of [-1,1]){
+     plate(-18,t*6.44,12.83,14.15,.12,3.62,'193549')
+     for(let j=-6;j<=6;j++)plate(j*3.85,t*9.35,6.06,7.81,.08,.21,'f5efe6')
+     if(d>1){
+      for(let j=-4;j<=4;j++)plate(-18+j*.81,t*6.57,12.82,14.21,.046,.052,'d4dee3')
+      for(let j=-33;j<=33;j++){
+       plate(j,t*9.33,8.62,9.66,.036,.035,'dddcd2')
+       if(d===3)plate(j*.77,t*8.41,11.94,12.95,.035,.04,'dddcd2')
+      }
+      for(let y of [9.14,9.66])plate(0,t*9.33,y,y+.064,.046,33.42,'f7f3ed')
+      if(d===3){
+       for(let y of [12.38,12.93])plate(0,t*8.41,y,y+.062,.046,25.5,'f7f3ed')
+       for(let j=-44;j<=44;j++)plate(j*.72,t*9.72,3.22,5.22,.038,.038,'cacdce')
+       for(let y of [4.13,4.62,5.18])plate(0,t*9.72,y,y+.073,.039,31.81,'dedcd3')
+      }
+     }
+    }
   }
 }
 

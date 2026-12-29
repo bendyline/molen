@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kjosfossen",
+  "kind": "static-structure",
+  "title": "Kjosfossen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kjosfossen",
+        "output": "assets/places/u4/u4v/kjosfossen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b28836ec689db3a7eac0d082d9b9a997c9c43e7dc6e9ab1ea181616d70bfe388"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kjosfossen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boulevard_of_sabana_grande",
+  "kind": "static-structure",
+  "title": "Boulevard of Sabana Grande",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boulevard_of_sabana_grande",
+        "output": "assets/places/d9/d9b/boulevard_of_sabana_grande/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95a757558db994ff74315013e1eab6e5d2311f4f3885e0b22219d55244644489"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boulevard_of_sabana_grande",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

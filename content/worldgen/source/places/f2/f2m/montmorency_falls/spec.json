@@ -1,0 +1,201 @@
+{
+  "id": "montmorency_falls",
+  "title": "Montmorency Falls",
+  "assetId": "molen.worldgen.structure.montmorency_falls",
+  "quallaRank": 744,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.14750000000001,
+    "latitude": 46.89083333333333
+  },
+  "visualBrief": "The 83 m Montmorency cataract drops over a limestone rim beneath a pedestrian bridge.",
+  "referencePages": [
+    "https://qualla.com/a/montmorency-falls-wp",
+    "https://www.openstreetmap.org/#map=15/46.89083333333333/-71.14750000000001",
+    "https://qualla.com/montmorency-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9907/11539.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9908/11539.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9907/11540.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9908/11540.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4953/5769.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-71.1585417,46.8832875,-71.1364583,46.8983791"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f2/f2m/montmorency_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Approaches are tapered to estimated ground levels on either bank. Footbridge profile and construction details are schematic.",
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -340,
+      -93,
+      -390
+    ],
+    "max": [
+      340,
+      35.099998474121094,
+      390
+    ]
+  },
+  "size": [
+    680,
+    128.0999984741211,
+    780
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:1a803961caeb54d590543ea3213bbc6525fd4b23bc2ae6ec03564a6f47a0fab9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        753.8286620837135,
+        400.0499992370606,
+        486.15979700205395
+      ],
+      "lookAt": [
+        0,
+        -28.950000762939453,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        503.89295439983846,
+        166.04999923706055,
+        825.5711541146544
+      ],
+      "lookAt": [
+        0,
+        -28.950000762939453,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        214.51723983608846,
+        1078.6499992370605,
+        71.75509607760333
+      ],
+      "lookAt": [
+        0,
+        -28.950000762939453,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -93,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -28.950000762939453,
+        0
+      ]
+    },
+    "cameraYaw": 0.548
+  }
+}

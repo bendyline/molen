@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ban_hin_kiong_temple",
+  "kind": "static-structure",
+  "title": "Ban Hin Kiong Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ban_hin_kiong_temple",
+        "output": "assets/places/wb/wb2/ban_hin_kiong_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96d3f78669003e9a1bc9bd4fd915180c6cc293866c2fa3c86f49ff5b054f9d22"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ban_hin_kiong_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

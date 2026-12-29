@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wolfe_creek_crater",
+  "kind": "static-structure",
+  "title": "Wolfe Creek Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wolfe_creek_crater",
+        "output": "assets/places/qu/qud/wolfe_creek_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0576841c1470ecf64038388534624c3ee1c3aa92144133c0e26cb6a694ea1e6a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wolfe_creek_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

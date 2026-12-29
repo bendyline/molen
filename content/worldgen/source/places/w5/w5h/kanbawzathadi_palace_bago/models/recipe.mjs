@@ -116,7 +116,7 @@ export function build(out,d){
     }
   }
 
-  const gold=rgb('eab54b'),frame=rgb('fed67a'),shade=rgb('99501e'),red=rgb('883521'),glass=rgb('593d2b');
+  const gold=rgb('8b6635'),frame=rgb('c59a4b'),shade=rgb('99501e'),red=rgb('883521'),glass=rgb('593d2b');
   for(const [x,z,w,b,h,levels]of [[-18.7,-1.24,17.89,17.51,10.48,3],[2,-19.66,28.91,10.82,8.76,3],[1.59,17.65,28.26,10.86,8.39,3],[28.74,-18.71,7.81,6.23,7.76,2],[28.71,19.11,7.89,6.42,7.67,2]]){
     box('foundation',x,z,w,b,0,1.27,shade);
     box('wall',x,z,w-2.46,b-2.31,1.21,h,red);
@@ -150,6 +150,7 @@ export function build(out,d){
     const y=18.16+j*2.84,r=8.61-j*1.16;
     box('wall',-18.7,-1.24,r-.84,r-.84,y-1.16,y+.48,shade);
     hip(out,'roof',-18.7,-1.24,y,2.43,r,r,r-.93,r-.93,gold);
+    if(d>1)for(let s of [-1,1])for(let v of [-1,1])cyl('trim',-18.7+s*r,-1.24+v*r,y-.17,y+1.52,.12,frame,6,.028);
     if(d)box('trim',-18.7,-1.24,r+.21,r+.21,y-.32,y+.08,frame);
   }
   cyl('trim',-18.7,-1.24,37.43,43.61,1.12,gold,8,.03);

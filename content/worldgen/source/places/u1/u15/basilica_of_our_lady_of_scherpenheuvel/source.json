@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_our_lady_of_scherpenheuvel",
+  "kind": "static-structure",
+  "title": "Basilica of Our Lady of Scherpenheuvel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_our_lady_of_scherpenheuvel",
+        "output": "assets/places/u1/u15/basilica_of_our_lady_of_scherpenheuvel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e768c3fcc1a1fa929599c48ebb0aebcac6f40b3cb57eb0154d7d1abb5ad5156"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_our_lady_of_scherpenheuvel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

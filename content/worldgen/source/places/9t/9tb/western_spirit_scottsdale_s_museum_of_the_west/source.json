@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.western_spirit_scottsdale_s_museum_of_the_west",
+  "kind": "static-structure",
+  "title": "Western Spirit",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.western_spirit_scottsdale_s_museum_of_the_west",
+        "output": "assets/places/9t/9tb/western_spirit_scottsdale_s_museum_of_the_west/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f94d866e1c61a783272f4389ed88f45d54e0625ad9e49a4d4dcec0bcc66f248"
+      }
+    ],
+    "generators": [
+      {
+        "id": "western_spirit_scottsdale_s_museum_of_the_west",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "capture-report.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

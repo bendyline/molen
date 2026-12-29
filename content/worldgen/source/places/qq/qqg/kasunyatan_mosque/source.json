@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kasunyatan_mosque",
+  "kind": "static-structure",
+  "title": "The Scholar's Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kasunyatan_mosque",
+        "output": "assets/places/qq/qqg/kasunyatan_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e3da94b563ce8f4cb84d6fe324af0cd9b5cd6919e49f86aaa039d8d5af80b10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kasunyatan_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_bedford_whaling_museum",
+  "kind": "static-structure",
+  "title": "New Bedford Whaling Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_bedford_whaling_museum",
+        "output": "assets/places/dr/drm/new_bedford_whaling_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0a16f7eddacf1de82a990173ff94f16b876cb6addcbf02612f1739fcfbaa6df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_bedford_whaling_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

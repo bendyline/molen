@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.moffett_field_museum",
+  "kind": "static-structure",
+  "title": "Moffett Field Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.moffett_field_museum",
+        "output": "assets/places/9q/9q9/moffett_field_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21b4e33d9e089f121edf6994385ea1b757cbf079c4b280b40a69b190645c5819"
+      }
+    ],
+    "generators": [
+      {
+        "id": "moffett_field_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

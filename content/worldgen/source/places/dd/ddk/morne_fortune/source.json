@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.morne_fortune",
+  "kind": "static-structure",
+  "title": "Morne Fortune",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.morne_fortune",
+        "output": "assets/places/dd/ddk/morne_fortune/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f01f8888cdf8f762e8062cda9405045c4f96b3c0909134a383509cb03bdb6964"
+      }
+    ],
+    "generators": [
+      {
+        "id": "morne_fortune",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_byzantine_culture",
+  "kind": "static-structure",
+  "title": "Museum of Byzantine Culture",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_byzantine_culture",
+        "output": "assets/places/sx/sx0/museum_of_byzantine_culture/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:005eb4e2b04b310aca4b4485c74607d0fe7356eb5cb15167e265b3dc4890322d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_byzantine_culture",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

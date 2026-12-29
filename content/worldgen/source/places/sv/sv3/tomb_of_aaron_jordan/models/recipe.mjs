@@ -77,7 +77,16 @@ export function build(out,d){
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
  const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-b(0,-.64,0,10,5.22,10,Q,'stone');b(0,4.51,0,10.32,.37,10.32,P);l(0,0,[[4.8,3.76],[5.54,3.76],[6.82,3.38],[7.77,2.64],[8.52,1.41],[8.78,.22]],W,'roof');b(0,.1,4.98,1.46,2.57,.33,T);for(let s of sides){b(s*.98,0,5,.5,2.86,.37,P);b(s*3.56,2.42,5,.56,.98,.24,I)}b(0,2.61,5,2.51,.41,.51,P);if(d)for(let i=0;i<13;i++)for(let s of sides){b(s*4.99,.39*i,0,.12,.067,9.9,A);b(0,.39*i,s*4.99,9.9,.067,.12,A)}const n=d?73:36;for(let i=0;i<n;i++){let a=tau*i/n;l(7*cos(a),7*sin(a),[[-.5,1.17],[.4+.24*sin(i),.69]],i%2?P:Q,'stone',d?6:5)}
+b(0,-.64,0,10,5.22,10,C('a78f73'),'stone');b(0,4.51,0,10.32,.37,10.32,P);l(0,0,[[4.8,3.76],[5.54,3.76],[6.82,3.38],[7.77,2.64],[8.52,1.41],[8.78,.22]],W,'roof');b(0,.1,4.98,1.46,2.57,.33,T);for(let s of sides){b(s*.98,0,5,.5,2.86,.37,P);b(s*3.56,2.42,5,.56,.98,.24,I)}b(0,2.61,5,2.51,.41,.51,P);if(d)for(let i=0;i<13;i++)for(let s of sides){b(s*4.99,.39*i,0,.12,.067,9.9,A);b(0,.39*i,s*4.99,9.9,.067,.12,A)}const n=d?73:36;for(let i=0;i<n;i++){let a=tau*i/n;l(7*cos(a),7*sin(a),[[-.5,1.17],[.4+.24*sin(i),.69]],i%2?P:Q,'stone',d?6:5)}
+  function exteriorDetails(){
+    if(d>1)for(let s of sides)for(let y=0;y<11;y++)for(let j=-4;j<=4;j++){
+      let x=j*1.014+.192*(y%2)
+      if(s>0&&(Math.abs(x)<1.58||y>5&&Math.abs(x)>2.89))continue
+      b(x,.39*y+.044,s*5.027,.97,.345,.113+.018*sin(y+j),y<3&&cos(j*11+y)<.52?W:(j+y)%2?C('a99882'):C('b39e85'),'stone')
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

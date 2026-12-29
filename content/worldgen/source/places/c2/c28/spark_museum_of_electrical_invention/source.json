@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spark_museum_of_electrical_invention",
+  "kind": "static-structure",
+  "title": "SPARK Museum of Electrical Invention",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spark_museum_of_electrical_invention",
+        "output": "assets/places/c2/c28/spark_museum_of_electrical_invention/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45133835cd913096043a5d9c6df3717b681be2ba2335c17b6a6bdcab84b35d73"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spark_museum_of_electrical_invention",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

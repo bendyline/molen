@@ -1,0 +1,197 @@
+{
+  "id": "gouina_falls",
+  "title": "Gouina Falls",
+  "assetId": "molen.worldgen.structure.gouina_falls",
+  "quallaRank": 754,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -11.1025,
+    "latitude": 14.015
+  },
+  "visualBrief": "The Sénégal River spreads across a 500 m ledge at Gouina before a 16 m drop into the gorge.",
+  "referencePages": [
+    "https://qualla.com/a/gouina-falls-wp",
+    "https://www.openstreetmap.org/#map=15/14.015/-11.1025",
+    "https://qualla.com/gouina-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3843/3773.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7686/7547.png",
+    "https://commons.wikimedia.org/wiki/File:Chutes_Gouina1.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ef/ef2/gouina_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -805,
+      -27,
+      -695
+    ],
+    "max": [
+      805,
+      107,
+      695
+    ]
+  },
+  "size": [
+    1610,
+    134,
+    1390
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681928,
+    "sha256": "sha256:634c5705da838618fa12bee8c2de5a6b789b8a8d1cfd324abce7ab2feda8028b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1851.487928730557,
+        925.5000000000001,
+        6.6857882878771875
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1800.7765518657186,
+        442.5,
+        -861.8681861228043
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -451.96514179769184,
+        2326.2,
+        117.14572377936939
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -27,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        40,
+        0
+      ]
+    },
+    "cameraYaw": 4.266
+  }
+}

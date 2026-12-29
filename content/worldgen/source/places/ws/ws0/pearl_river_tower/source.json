@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pearl_river_tower",
+  "kind": "static-structure",
+  "title": "Pearl River Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pearl_river_tower",
+        "output": "assets/places/ws/ws0/pearl_river_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:881670d3160d782f15c81fe9d96cfa82705f85debad2f3218f8af786e5ff9356"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pearl_river_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

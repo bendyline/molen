@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.swan_house_atlanta",
+  "kind": "static-structure",
+  "title": "Swan House (Atlanta)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.swan_house_atlanta",
+        "output": "assets/places/dn/dn5/swan_house_atlanta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df088e8f8b34ea89f7b86bcb724187535f2869e7a65ec67ea60e84399042c84e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "swan_house_atlanta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

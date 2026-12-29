@@ -99,7 +99,7 @@ export function build(out,d){
     fan(out,s,hi.reverse(),c);
   }
 
-  const frame=rgb('f3eadd'),aqua=rgb('63b4b3'),glass=rgb('39707d'),tile=rgb('ac7757'),sand=rgb('d6bd97');
+  const frame=rgb('f3eadd'),aqua=rgb('62969a'),glass=rgb('406676'),tile=rgb('ac7757'),sand=rgb('d6bd97');
   const slab=[[-66,-5],[-24,-31],[22,-40],[53,-38],[64,-21],[64,23],[-66,23]];
   plan('foundation',slab,0,7.28,sand);
   plan('trim',slab,7.22,7.89,frame);
@@ -114,10 +114,10 @@ export function build(out,d){
     if(!d)continue;
     for(let j=0;j<18;j++){
       const y=8.1+lift+j*2.45;
-      band('trim',F,0,L/2+.08,y,y+.47,frame,w+.97,-w-.97);
+      band('trim',F,0,L/2+.08,y,y+.353,frame,w+1.128,-w-1.128);
       if(d>=2)for(const s of [-1,1]){
         const v=s*(w+.82);
-        band('trim',F,0,L/2-.24,y+1.12,y+1.26,frame,v+.07,v-.07);
+        band('trim',F,0,L/2-.24,y+1.044,y+1.21,frame,v+.153,v-.153);
       }
     }
 

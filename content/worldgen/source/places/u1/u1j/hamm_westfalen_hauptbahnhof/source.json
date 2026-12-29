@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hamm_westfalen_hauptbahnhof",
+  "kind": "static-structure",
+  "title": "Hamm (Westfalen) Hauptbahnhof",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hamm_westfalen_hauptbahnhof",
+        "output": "assets/places/u1/u1j/hamm_westfalen_hauptbahnhof/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02e24e6998c5128d7316eacaf8f2a2224507929f8aa2330e2da93df926643548"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hamm_westfalen_hauptbahnhof",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nakore_mosque",
+  "kind": "static-structure",
+  "title": "Nakore Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nakore_mosque",
+        "output": "assets/places/ec/ecy/nakore_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:35a2716fb67ab1d685dfdf2dd6d4a4ecaed29e14c33b97cc4ac5b49bad36cd71"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nakore_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

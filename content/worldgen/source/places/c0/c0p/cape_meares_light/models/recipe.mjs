@@ -102,8 +102,8 @@ function lantern(out,d,x,y,z,R,h,trim,roof){
  const n=8;
  const spin=(slot,p,c)=>lathe(out,slot,[x,z],p.map(([v,r])=>[y+v*h,r*R,r*R]),n,c,{capBottom:true});
  spin('trim',[[0,1.48],[.09,1.48],[.14,1.06],[.26,1.06]],trim);
- spin('glazing',[[.25,1],[.73,1]],rgb('477185'));
- spin('roof',[[.71,1.12],[.76,1.12],[.865,.62],[.94,.24],[.96,.17],[1,.17]],roof);
+ spin('glazing',[[.25,1],[.73,1]],rgb('555e63'));
+ spin('roof',[[.71,1.12],[.76,1.12],[.865,.62],[.94,.24],[.96,.17],[1,.14]],roof);
  if(d>0){
   for(let i=0;i<8;i++){
    const a=i*Math.PI/4;
@@ -126,18 +126,18 @@ function gallery(out,d,x,y,z,r,c){
 }
 
 export function build(out,d){
- const chalk=rgb('f2f0df'),iron=rgb('272e30'),glass=rgb('485858'),grey=rgb('9d9c90'),red=rgb('923e37');
+ const chalk=rgb('f2f0df'),iron=rgb('272e30'),glass=rgb('485858'),grey=rgb('9d9c90'),red=rgb('4e4540');
  const spin=(slot,y,h,r,t,c)=>lathe(out,slot,[0,0],[[y,r,r],[h,t,t]],8,c,{rotation:Math.PI/8,capBottom:slot==='trim'});
  const b=(...a)=>brick(out,...a);
  spin('base',-.95,.15,3.52,3.52,grey);
  spin('base',.13,.52,3.34,3.34,chalk);
  spin('stone',.5,7.19,3.25,2.43,chalk);
  spin('trim',7.16,7.5,2.46,2.72,iron);
- spin('stone',7.48,7.93,2.72,3.14,chalk);
+ spin('trim',7.48,7.93,2.72,3.14,iron);
  lantern(out,d,0,7.9,0,2.18,4.05,iron,iron);
  b('base',5,-.74,.74,5.63,1.04,5.67,grey);
  b('stone',5,.24,.74,5.37,3.49,5.4,chalk);
- hip(out,5,3.7,.74,5.95,5.94,1.25,5.95,.16,red);
+ hip(out,5,3.7,.74,5.95,5.94,1.25,5.94,.17,red);
  b('glazing',7.66,.33,.74,.21,2.47,1.28,iron);
  if(d>0){
   gallery(out,d,0,8.24,0,3,iron);
@@ -160,6 +160,27 @@ export function build(out,d){
    b('trim',x,1.22,.74+s*2.76,1.16,.13,.22,grey);
    b('trim',x,1.3,.74+s*2.82,.058,.99,.076,chalk);
   }
+ }
+
+
+ lathe(out,'trim',[0,0],[[11.88,.16,.16],[12.12,.15,.15],[12.24,.266,.266],[12.39,.33,.33],[12.58,.25,.25],[12.67,.091,.091],[12.96,.043,.043]],d?18:8,iron,{capBottom:true})
+ if(d){
+   b('trim',7.96,3.71,.74,.163,.12,5.91,chalk)
+   b('trim',7.97,3.73,.74,.151,1.19,.134,chalk)
+   for(let z of [-1,1]){
+    b('trim',5,3.66,.74+z*2.91,5.93,.21,.19,chalk)
+    for(let t of [-1,1])b('trim',5+t*2.6,.25,.74+z*2.66,.23,3.48,.23,chalk)
+   }
+ }
+ if(d>1){
+   for(let i=0;i<8;i++){
+    const t=i*Math.PI/4
+    b('trim',2.204*Math.cos(t),8.73,2.204*Math.sin(t),.044,2.14,.044,rgb('c6ad71'))
+   }
+   for(let j=0;j<14;j++){
+    const y=8.98+j*.124
+    lathe(out,'glazing',[0,0],[[y,1.33,1.33],[y+.055,1.43,1.43],[y+.103,1.31,1.31]],d===3?32:16,rgb(j%3?'9d443e':'bf6c44'),{capBottom:true})
+   }
  }
 }
 

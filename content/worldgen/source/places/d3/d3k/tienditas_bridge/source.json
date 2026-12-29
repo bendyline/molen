@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tienditas_bridge",
+  "kind": "static-structure",
+  "title": "Tienditas Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tienditas_bridge",
+        "output": "assets/places/d3/d3k/tienditas_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b3637dc0717cfa73473916572b408074c7b7523f6ac7f45a344ed56a03cd3f5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tienditas_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

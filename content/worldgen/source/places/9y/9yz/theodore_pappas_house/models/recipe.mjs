@@ -64,14 +64,14 @@ export function build(out, level) {
  }
 
 
- const adobe='ac5c40',cap='b96d4c',glass='314344',shadow='75402e'
+ const adobe='ac5c40',cap='95584a',glass='314344',shadow='75402e'
  box(0,-.42,0,30.5,.62,20.22,'a16b52')
  const wings=[[-4,-4,21,11,3.16],[-7,4.7,15.1,6.5,4.19],[6,3,10.72,7.2,3.19]]
  for(let [x,z,w,d,h] of wings){
     box(x,.19,z,w,h-.18,d,adobe)
     box(x,h-.68,z,w+.08,.56,d+.09,glass)
     box(x,h-.06,z,w+1.73,.47,d+1.65,cap)
-    box(x,h+.4,z,w+1.44,.1,d+1.41,shadow)
+    box(x,h+.4,z,w+1.44,.1,d+1.41,'b59c87')
     for(let i=-2;i<=2;i++)box(x+.15*i*w,.28,z+d/2,w*.13,h-1.22,.23,glass)
     if(L)for(let s of [-1,1]){
       for(let j=1;j<h/.36-2;j++){
@@ -91,6 +91,7 @@ export function build(out, level) {
 
 
 
+  for(let s of [-1,1]){box(-2+.924*s,5.646,1,.889,1.133,.966,adobe);box(-2+.924*s,6.698,1,1.096,.178,1.084,'826c5c')}
 }
 
 export const skyline = (out)=>build(out,0);

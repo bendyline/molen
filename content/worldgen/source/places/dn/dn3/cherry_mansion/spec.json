@@ -1,0 +1,224 @@
+{
+  "id": "cherry_mansion",
+  "title": "Cherry Mansion",
+  "assetId": "molen.worldgen.structure.cherry_mansion",
+  "quallaRank": 1058,
+  "category": "residence",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -88.25687458,
+    "latitude": 35.22560754
+  },
+  "visualBrief": "Cherry Mansion — Historical monochrome facade shows a single dormer over a broad upper gallery, a long porch on slender posts and high end chimneys.",
+  "referencePages": [
+    "https://qualla.com/a/cherry-mansion-wp",
+    "https://www.openstreetmap.org/way/1314014487",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4175/6477.png",
+    "https://commons.wikimedia.org/wiki/File:Cherry_Mansion,_101_Main_Street,_Savannah_(Hardin_County,_Tennessee).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dn3/cherry_mansion/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 7 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/1314014487 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.932000160217285,
+      -0.6899999976158142,
+      -8.946000099182129
+    ],
+    "max": [
+      11.932000160217285,
+      11.736000061035156,
+      10.530871391296387
+    ]
+  },
+  "size": [
+    23.86400032043457,
+    12.42600005865097,
+    19.476871490478516
+  ],
+  "mesh": {
+    "triangles": 7784,
+    "vertices": 15576,
+    "materials": 3,
+    "bytes": 656588,
+    "sha256": "sha256:1570b4d3d98dd9651ff35e7ddb46886a12c65e8be5fa9d4e38c82c3c44003e29"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        14.344419428491555,
+        20.303840028047563,
+        24.889478216854993
+      ],
+      "lookAt": [
+        0,
+        6.939999848604202,
+        1.493135929107666
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2.9542066116939822,
+        12.905999928712845,
+        30.936662780703053
+      ],
+      "lookAt": [
+        0,
+        6.939999848604202,
+        1.493135929107666
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.964505935096652,
+        40.82688030362129,
+        6.3147365782894695
+      ],
+      "lookAt": [
+        0,
+        6.939999848604202,
+        1.493135929107666
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        6.939999848604202,
+        1.493135929107666
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

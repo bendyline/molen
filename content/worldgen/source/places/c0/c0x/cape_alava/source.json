@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_alava",
+  "kind": "static-structure",
+  "title": "Cape Alava",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_alava",
+        "output": "assets/places/c0/c0x/cape_alava/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99f7aa7c87b0634965bf210d64038ac980a49953a104153ea166c7f7d1432c11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_alava",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

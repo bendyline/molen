@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ocean_park_aquarium",
+  "kind": "static-structure",
+  "title": "Ocean Park Aquarium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ocean_park_aquarium",
+        "output": "assets/places/qe/qe2/ocean_park_aquarium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9b1e98378304c0bc75f076ae50f8aa96787f3ade199601cfa5c4ba2496e731d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ocean_park_aquarium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

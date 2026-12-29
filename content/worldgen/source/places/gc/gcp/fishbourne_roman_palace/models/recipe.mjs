@@ -132,7 +132,13 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const red=rgb('a8684e'),roof=rgb('828887'),glass=rgb('516169'),cream=rgb('e9dbbe'),gravel=rgb('c8b48b'),leaf=rgb('3e6036'),grass=rgb('849c50'),timber=rgb('755840');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+ const red=rgb('a8684e'),roof=rgb('b0afab'),glass=rgb('516169'),cream=rgb('e5dec4'),gravel=rgb('c8b48b'),leaf=rgb('3e6036'),grass=rgb('849c50'),timber=rgb('755840');
  const b=(...a)=>block(out,...a);
  b('base',3,-.51,-16.5,81.45,1.02,24.56,cream);
  b('wall',3,.48,-16.5,81,2.37,24,red);
@@ -176,6 +182,12 @@ export function build(out,d){
    beam(out,'roof',[x,5.59,z],[x+7.7,7.812,z],.095,.069,cream);
   }
  }
+  function exteriorDetails(){
+  if(room(12))b('trim',3,5.06,-4.34,81.41,.36,.57,cream);
+ if(d>1)for(let i=0;i<54&&room(12);i++)b('trim',-37.03+i*1.5,2.73,-4.52,.109,2.46,.26,cream);
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

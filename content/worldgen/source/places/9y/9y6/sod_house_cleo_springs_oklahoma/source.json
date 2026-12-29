@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sod_house_cleo_springs_oklahoma",
+  "kind": "static-structure",
+  "title": "Sod House (Cleo Springs, Oklahoma)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sod_house_cleo_springs_oklahoma",
+        "output": "assets/places/9y/9y6/sod_house_cleo_springs_oklahoma/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e03d37d07c92d0e4eb4519e3146ef77b2242714d841533768db00c4f95bf601"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sod_house_cleo_springs_oklahoma",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

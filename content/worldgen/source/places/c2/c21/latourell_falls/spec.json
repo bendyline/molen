@@ -1,0 +1,198 @@
+{
+  "id": "latourell_falls",
+  "title": "Latourell Falls",
+  "assetId": "molen.worldgen.structure.latourell_falls",
+  "quallaRank": 1580,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.21686,
+    "latitude": 45.5371
+  },
+  "visualBrief": "Latourell Falls. Slender 76 m plume against a dark columnar basalt face.",
+  "referencePages": [
+    "https://qualla.com/a/latourell-falls-wp",
+    "https://www.openstreetmap.org/#map=15/45.5371/-122.21686",
+    "https://qualla.com/latourell-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5259/11717.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5259/11718.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2629/5859.png",
+    "https://commons.wikimedia.org/wiki/File:Latourell_Falls,_Oregon.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c2/c21/latourell_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -227.5,
+      -75,
+      -200
+    ],
+    "max": [
+      227.5,
+      212.9166717529297,
+      200
+    ]
+  },
+  "size": [
+    455,
+    287.9166717529297,
+    400
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:94bc57c62df62abd8e88a198f34d97b7b64a63d362cb2a633b60acc59a066ad2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        189.99199504958105,
+        228.20833587646484,
+        -487.53831061474534
+      ],
+      "lookAt": [
+        0,
+        68.95833587646484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        413.1249807218678,
+        182.70833587646484,
+        -384.25172778213545
+      ],
+      "lookAt": [
+        0,
+        68.95833587646484,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        16.004645001291593,
+        715.0583358764649,
+        -130.97577576934842
+      ],
+      "lookAt": [
+        0,
+        68.95833587646484,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -75,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        68.95833587646484,
+        0
+      ]
+    },
+    "cameraYaw": 2.32
+  }
+}

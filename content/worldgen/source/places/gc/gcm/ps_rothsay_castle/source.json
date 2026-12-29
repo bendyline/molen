@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ps_rothsay_castle",
+  "kind": "static-structure",
+  "title": "PS Rothsay Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ps_rothsay_castle",
+        "output": "assets/places/gc/gcm/ps_rothsay_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c622d9cf28a9c5c7780ccb7a9028bc2391f769b050a52d32b6ecea95c971bd6f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ps_rothsay_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

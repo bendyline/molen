@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lumber_exchange_building_south_bend_washington",
+  "kind": "static-structure",
+  "title": "Lumber Exchange Building (South Bend, Washington)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lumber_exchange_building_south_bend_washington",
+        "output": "assets/places/c0/c0r/lumber_exchange_building_south_bend_washington/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fbc95b8708586a133a55074d3c2150e17bf01820c4d14bdbaac13502f1e325d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lumber_exchange_building_south_bend_washington",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

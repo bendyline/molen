@@ -77,7 +77,15 @@ export function build(out,d){
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
  const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-for(let i=0;i<3;i++){let w=19-2.5*i,t=30-5*i,y=5.4*i;b(0,y-.37,0,w,5.45,t,W);b(0,y+4.86,0,w+1.39,.62,t+1.63,P);for(let s of sides){b(0,y+1,s*t*.5,w*.82,3.25,.25,G);if(d)for(let j=-3;j<=3;j++){let x=w*j/7;b(x,y+.41,s*t*.51,.54,4.57,.62,W);if(d>1)b(x,y+4.13,s*t*.51,.86,.62,.96,Y)}}}for(let i=0;i<4;i++){let w=16-i*3.5,y=16.5+i*2.75;l(0,0,[[y,w*.73],[y+.39,w*.74],[y+4,w*.29]],Y,'roof',4,.7854);for(let s of sides)for(let z of sides)f(w*.46*s,y,w*.46*z,w*.59*s,y+2.67,w*.59*z,.22,.22,Y)}l(0,0,[[27,1.47],[31,.71],[37,.12]],Y,'roof');if(d>1)for(let i=0;i<12;i++)b(0,.13,15+i*.27,6.4,3.2-.26*i,.32,P)
+for(let i=0;i<3;i++){let w=19-2.5*i,t=30-5*i,y=5.4*i;b(0,y-.37,0,w,5.45,t,W);b(0,y+4.86,0,w+1.39,.62,t+1.63,P);for(let s of sides){b(0,y+1,s*t*.5,w*.82,3.25,.25,G);if(d)for(let j=-3;j<=3;j++){let x=w*j/7;b(x,y+.41,s*t*.51,.54,4.57,.62,W);if(d>1)b(x,y+4.13,s*t*.51,.86,.62,.96,Y)}}}for(let i=0;i<4;i++){let w=16-i*3.5,y=16.5+i*2.75;l(0,0,[[y,w*.73],[y+.39,w*.74],[y+4,w*.29]],Y,'roof',4,.7854);for(let s of sides)for(let z of sides)f(w*.46*s,y,w*.46*z,w*.59*s,y+2.67,w*.59*z,.22,.22,Y)}l(0,0,[[27,1.47],[31,.63],[37,.12]],Y,'roof');if(d>1)for(let i=0;i<12;i++)b(0,.13,15+i*.27,6.4,3.2-.26*i,.32,P)
+  function exteriorDetails(){
+    if(d)for(let i=0;i<9;i++){
+      let y=27.41+.91*i,r=y<=31?1.47-(y-27)*.21:.63-.085*(y-31)
+      l(0,0,[[y,r*1.13],[y+.103,r*1.19],[y+.29,r*1.03]],i%2?Y:C('b78130'),'roof')
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

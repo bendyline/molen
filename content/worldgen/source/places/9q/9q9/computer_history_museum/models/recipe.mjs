@@ -90,7 +90,7 @@ export function build(out, level) {
       tri(out,slot,p(i,a),p(j,a),p(l,a),color)
     }
  }
- const ivory='dedcd0',glass='385969'
+ const ivory='e4e6e3',glass='52717e'
  const layer=(y,h,c)=>solid(out,'wall',outline,y,y+h,rgb(c),{bottom:true})
  layer(-.86,12.96,ivory)
  for(let i=0;i<outline.length;i++){
@@ -114,6 +114,7 @@ export function build(out, level) {
  if(L)for(let k=0;k<7;k++)box(-9+k*3.08,12.06,-2,1.73,.64,16,'7197a4')
 
 
+  if(L){for(let x=-6;x<=6;x++)box(17+x*1.812,-.074,3.686,.112,14.513,.167,ivory);for(let j=0;j<=7;j++)box(17,1.714+j*1.794,3.639,22.71,.132,.199,ivory);box(17,.117,3.756,15.251,1.471,.473,'b82522')}
 }
 
 export const skyline = (out)=>build(out,0);

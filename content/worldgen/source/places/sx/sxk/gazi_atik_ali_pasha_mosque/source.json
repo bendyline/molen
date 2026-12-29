@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gazi_atik_ali_pasha_mosque",
+  "kind": "static-structure",
+  "title": "Gazi Atik Ali Pasha Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gazi_atik_ali_pasha_mosque",
+        "output": "assets/places/sx/sxk/gazi_atik_ali_pasha_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a25e913b21862df9d8af79b7dae7e5bb9c1bc7fae0b9bc3a3f50ebd98b4c11ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gazi_atik_ali_pasha_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

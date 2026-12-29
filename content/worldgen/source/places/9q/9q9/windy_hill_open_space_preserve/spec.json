@@ -1,0 +1,170 @@
+{
+  "id": "windy_hill_open_space_preserve",
+  "title": "Windy Hill Open Space Preserve",
+  "assetId": "molen.worldgen.structure.windy_hill_open_space_preserve",
+  "quallaRank": 2185,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.224,
+    "latitude": 37.3627
+  },
+  "visualBrief": "Windy Hill preserve. Open grassland occupies the upper peninsula crest above the dark wooded ravines.",
+  "referencePages": [
+    "https://qualla.com/a/windy-hill-open-space-preserve-wp",
+    "https://qualla.com/windy-hill-open-space-preserve/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1314/3177.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1315/3177.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1314/3178.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1315/3178.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2629/6356.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.2559717,37.3372886,-122.1920283,37.3881114"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q9/windy_hill_open_space_preserve/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2080,
+      -95,
+      -1715
+    ],
+    "max": [
+      2080,
+      409.65594482421875,
+      1715
+    ]
+  },
+  "size": [
+    4160,
+    504.65594482421875,
+    3430
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:95ca9f469bacac18fd44e491c73b1ffe21c097ec12266dd8d3701e287c73bc6b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3330.3109815932744,
+        1405.3279724121094,
+        3434.484643418753
+      ],
+      "lookAt": [
+        0,
+        157.32797241210938,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1622.6601462821818,
+        1197.3279724121094,
+        4896.535980636462
+      ],
+      "lookAt": [
+        0,
+        157.32797241210938,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1027.9831176797113,
+        6064.527972412109,
+        631.38868358999
+      ],
+      "lookAt": [
+        0,
+        157.32797241210938,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -95,
+    "scale": 29,
+    "focus": {
+      "center": [
+        0,
+        157.32797241210938,
+        0
+      ]
+    },
+    "cameraYaw": 0.32
+  }
+}

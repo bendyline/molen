@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_belmonte_cuenca",
+  "kind": "static-structure",
+  "title": "Castle of Belmonte (Cuenca)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_belmonte_cuenca",
+        "output": "assets/places/ez/ezn/castle_of_belmonte_cuenca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ba62a549649be060f0dbe3f55ab75b3160cf651d917246a817108955d2e82bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_belmonte_cuenca",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

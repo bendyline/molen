@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.andrews_geyser",
+  "kind": "static-structure",
+  "title": "Andrews Geyser",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.andrews_geyser",
+        "output": "assets/places/dn/dnm/andrews_geyser/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3117abdba94f3a275e5a2977d9ae384310663132d1972a7fbfe7bf53eab6c96f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "andrews_geyser",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

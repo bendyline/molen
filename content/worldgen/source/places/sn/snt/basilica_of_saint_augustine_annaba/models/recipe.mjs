@@ -104,7 +104,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const stone=rgb('d0b58b'),frame=rgb('f3e5cb'),marble=rgb('a96350'),glass=rgb('384d60'),wood=rgb('513629'),blue=rgb('438191');
+  const stone=rgb('d0b58b'),frame=rgb('f3e5cb'),marble=rgb('e4b188'),glass=rgb('384d60'),wood=rgb('513629'),blue=rgb('438191');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -205,6 +205,15 @@ export function build(out,d){
       cyl('wall',s*3.73,23.04,0,5.19,.39,marble,8);
       cyl('trim',s*3.73,23.04,5.12,5.76,.57,frame,8);
     }
+  }
+
+
+if(d){
+    for(let s of [-1,1]){
+      for(let y of [10.72,14.23,18.471,22.713])box('trim',7.94*s,19,2.548,2.524,y,y+.246,frame);
+      for(let i of [-1,1])box('trim',7.94*s+i*2.246,21.337,.194,.227,.265,22.952,frame);
+    }
+    if(d>=2)for(let j=0;j<16;j++)roundel(main,1.343*Math.cos(j*Math.PI/8),12.26+1.343*Math.sin(j*Math.PI/8),.164,.861,frame);
   }
 }
 

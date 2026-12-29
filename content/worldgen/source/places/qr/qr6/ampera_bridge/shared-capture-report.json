@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.ampera_bridge",
-  "inputHash": "sha256:1757a5274ea3e3325ee34b7ac6295ebb82852a7096b90e9008b3f1f18f97cb3a",
-  "sourceHash": "sha256:9fc3ded098829f95ebcf255468f7e62fb9111c912c8a80c4b54c22cd281caf09",
-  "runtimeHash": "sha256:e30474a453c9720b56d108d5407cd4918fce65c5e70c0f6c257d7094eba6565f",
+  "inputHash": "sha256:6ee97a1658d9a948843c8ec0d966fa6ca647706edbcdfd3dc50b03fe0d64ba91",
+  "sourceHash": "sha256:d32c04bd86309e6568cf33aafddf366e8bd9a4a1f049fb158c525b8ae596fb9d",
+  "runtimeHash": "sha256:40e1db06259a1fd174d6c53007aa6717d247b912fc8802bb0b4e62a2cfab4a7c",
   "reviewGroundY": -12.149999618530273,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:8f33dd977cc55c40d89dee253e2eb832a3705dfc3216a9c8f1345e3fda241dd8",
+  "placementHash": "sha256:bfd15d3cb45f681039df3ae710dcda4720025003069590bf2323c65b4f95e727",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_ashlar": {
       "path": "materials/stone_ashlar.matgraph.json",
@@ -23,12 +23,16 @@
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
+    },
+    "matgraph:molen.worldgen.material.window_grid": {
+      "path": "materials/window_grid.matgraph.json",
+      "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:65bd67806c7e4fdeca7ff029cb325dae629c5529713fcd2120e676de6487708a",
+      "hash": "sha256:5874aa161caff8e9d300370b59e8b81114f915f6bdaf49724e10ccbd994a2eb7",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -38,23 +42,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "ampera-bridge",
         "position": [
-          -338.5125702675432,
+          -340.1449051629752,
           0,
-          -338.512122665823
+          -340.14445313083706
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 12060,
+        "meshes": 4,
+        "triangles": 13572,
         "bounds": {
           "min": [
-            -224.96007240377367,
+            -224.96007545106113,
             -2.3499996662139893,
-            -329.38111737865256
+            -329.38111790287076
           ],
           "max": [
-            224.9600859824568,
-            59.79999923706055,
-            329.3811268458958
+            224.9600753057748,
+            62.189998626708984,
+            329.3811205996317
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -65,24 +69,25 @@
           ],
           "max": [
             224.96007335673738,
-            59.8,
+            62.189999389648435,
             329.38111763794103
           ]
         },
         "reviewGroundY": -12.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "27867f80-1c21-499d-9181-5351e598a901",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d25764e-d381-41bd-b846-bd45b67b94a2"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "733010db-9485-43b8-bd2d-a5b32977ffb0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76024c49-9b5e-47b0-9167-978b59d257ac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "de0b5b06-d463-421e-ab44-000527d6b400",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "87a62b5c-e02d-4ced-9dae-ab45ac560a49"
         },
         "loads": [
           "molen.worldgen.structure.ampera_bridge"
         ],
         "selectionBounds": [
-          104.76067006884934,
-          -2.9950642999589165,
-          104.76676019115064,
-          -2.9889824796470728
+          104.76065538531905,
+          -2.9950789634718116,
+          104.76677487468093,
+          -2.9889678161322566
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -92,23 +97,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 4,
-        "renderedTriangles": 12062
+        "draws": 5,
+        "renderedTriangles": 13574
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:05a2b6ea7fee38f29930f57357d355f6f8ed0ad20727fa1976819201cc7fdcfb",
+      "hash": "sha256:9171543a0905f9b75ad37a5f9167a61611ab0c51ff58f49acdc0980a8a04d04f",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -118,23 +124,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "ampera-bridge",
         "position": [
-          -338.5125702675432,
+          -340.1449051629752,
           0,
-          -338.512122665823
+          -340.14445313083706
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 12060,
+        "meshes": 4,
+        "triangles": 13572,
         "bounds": {
           "min": [
-            -224.96007240377367,
+            -224.96007545106113,
             -2.3499996662139893,
-            -329.38111737865256
+            -329.38111790287076
           ],
           "max": [
-            224.9600859824568,
-            59.79999923706055,
-            329.3811268458958
+            224.9600753057748,
+            62.189998626708984,
+            329.3811205996317
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -145,24 +151,25 @@
           ],
           "max": [
             224.96007335673738,
-            59.8,
+            62.189999389648435,
             329.38111763794103
           ]
         },
         "reviewGroundY": -12.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "27867f80-1c21-499d-9181-5351e598a901",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d25764e-d381-41bd-b846-bd45b67b94a2"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "733010db-9485-43b8-bd2d-a5b32977ffb0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76024c49-9b5e-47b0-9167-978b59d257ac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "de0b5b06-d463-421e-ab44-000527d6b400",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "87a62b5c-e02d-4ced-9dae-ab45ac560a49"
         },
         "loads": [
           "molen.worldgen.structure.ampera_bridge"
         ],
         "selectionBounds": [
-          104.76067006884934,
-          -2.9950642999589165,
-          104.76676019115064,
-          -2.9889824796470728
+          104.76065538531905,
+          -2.9950789634718116,
+          104.76677487468093,
+          -2.9889678161322566
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -172,23 +179,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 4,
-        "renderedTriangles": 12062
+        "draws": 5,
+        "renderedTriangles": 13574
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:c21fc7b0db6450a56b089f34ab0dc90b2c8f71c13d85088454ebbe5051edc580",
+      "hash": "sha256:6a77db43aa8713bb4162313e52719f290b5f59edbfe99ce858593b29700eec85",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -198,23 +206,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "ampera-bridge",
         "position": [
-          -338.5125702675432,
+          -340.1449051629752,
           0,
-          -338.512122665823
+          -340.14445313083706
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 12060,
+        "meshes": 4,
+        "triangles": 13572,
         "bounds": {
           "min": [
-            -224.96007240377367,
+            -224.96007545106113,
             -2.3499996662139893,
-            -329.38111737865256
+            -329.38111790287076
           ],
           "max": [
-            224.9600859824568,
-            59.79999923706055,
-            329.3811268458958
+            224.9600753057748,
+            62.189998626708984,
+            329.3811205996317
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -225,24 +233,25 @@
           ],
           "max": [
             224.96007335673738,
-            59.8,
+            62.189999389648435,
             329.38111763794103
           ]
         },
         "reviewGroundY": -12.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "27867f80-1c21-499d-9181-5351e598a901",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d25764e-d381-41bd-b846-bd45b67b94a2"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "733010db-9485-43b8-bd2d-a5b32977ffb0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76024c49-9b5e-47b0-9167-978b59d257ac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "de0b5b06-d463-421e-ab44-000527d6b400",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "87a62b5c-e02d-4ced-9dae-ab45ac560a49"
         },
         "loads": [
           "molen.worldgen.structure.ampera_bridge"
         ],
         "selectionBounds": [
-          104.76067006884934,
-          -2.9950642999589165,
-          104.76676019115064,
-          -2.9889824796470728
+          104.76065538531905,
+          -2.9950789634718116,
+          104.76677487468093,
+          -2.9889678161322566
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -252,23 +261,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 4,
-        "renderedTriangles": 12062
+        "draws": 5,
+        "renderedTriangles": 13574
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:9c0e9a9cc62c4111457bcb42bb20052986afb4f2f1b2b070c0355faec6b8a04d",
+      "hash": "sha256:31205cd308fa82f630a6ef0a46465ccacd4ec1972238c6fb056fe4ce4846b99c",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -278,23 +288,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "ampera-bridge",
         "position": [
-          -338.5125702675432,
+          -340.1449051629752,
           0,
-          -338.512122665823
+          -340.14445313083706
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 12060,
+        "meshes": 4,
+        "triangles": 13572,
         "bounds": {
           "min": [
-            -224.96007240377367,
+            -224.96007545106113,
             -2.3499996662139893,
-            -329.38111737865256
+            -329.38111790287076
           ],
           "max": [
-            224.9600859824568,
-            59.79999923706055,
-            329.3811268458958
+            224.9600753057748,
+            62.189998626708984,
+            329.3811205996317
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -305,24 +315,25 @@
           ],
           "max": [
             224.96007335673738,
-            59.8,
+            62.189999389648435,
             329.38111763794103
           ]
         },
         "reviewGroundY": -12.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "27867f80-1c21-499d-9181-5351e598a901",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d25764e-d381-41bd-b846-bd45b67b94a2"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "733010db-9485-43b8-bd2d-a5b32977ffb0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76024c49-9b5e-47b0-9167-978b59d257ac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "de0b5b06-d463-421e-ab44-000527d6b400",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "87a62b5c-e02d-4ced-9dae-ab45ac560a49"
         },
         "loads": [
           "molen.worldgen.structure.ampera_bridge"
         ],
         "selectionBounds": [
-          104.76067006884934,
-          -2.9950642999589165,
-          104.76676019115064,
-          -2.9889824796470728
+          104.76065538531905,
+          -2.9950789634718116,
+          104.76677487468093,
+          -2.9889678161322566
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -332,23 +343,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 4,
-        "renderedTriangles": 12062
+        "draws": 5,
+        "renderedTriangles": 13574
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:b66b13b2ee9f9262c5c48e37b744c8fe008fb2566bb897b81e169de5d9832916",
+      "hash": "sha256:4bada6fe1f449ddac937ca5e1da1ce4106d1c5932a4ab5120d7f0f075a0d4898",
       "camera": {
         "name": "overview",
         "position": [
@@ -368,23 +380,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "ampera-bridge",
         "position": [
-          -338.5125702675432,
+          -340.1449051629752,
           0,
-          -338.512122665823
+          -340.14445313083706
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 12060,
+        "meshes": 4,
+        "triangles": 13572,
         "bounds": {
           "min": [
-            -224.96007240377367,
+            -224.96007545106113,
             -2.3499996662139893,
-            -329.38111737865256
+            -329.38111790287076
           ],
           "max": [
-            224.9600859824568,
-            59.79999923706055,
-            329.3811268458958
+            224.9600753057748,
+            62.189998626708984,
+            329.3811205996317
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -395,24 +407,25 @@
           ],
           "max": [
             224.96007335673738,
-            59.8,
+            62.189999389648435,
             329.38111763794103
           ]
         },
         "reviewGroundY": -12.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "27867f80-1c21-499d-9181-5351e598a901",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d25764e-d381-41bd-b846-bd45b67b94a2"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "733010db-9485-43b8-bd2d-a5b32977ffb0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76024c49-9b5e-47b0-9167-978b59d257ac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "de0b5b06-d463-421e-ab44-000527d6b400",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "87a62b5c-e02d-4ced-9dae-ab45ac560a49"
         },
         "loads": [
           "molen.worldgen.structure.ampera_bridge"
         ],
         "selectionBounds": [
-          104.76067006884934,
-          -2.9950642999589165,
-          104.76676019115064,
-          -2.9889824796470728
+          104.76065538531905,
+          -2.9950789634718116,
+          104.76677487468093,
+          -2.9889678161322566
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -422,23 +435,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 4,
-        "renderedTriangles": 12062
+        "draws": 5,
+        "renderedTriangles": 13574
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:aaa628c7e10f74dd1525f45bda08844c7211fb51858fb171feb9535f5511feff",
+      "hash": "sha256:dac2298396ad308025ce212ad7ee7e30cd1f05d5af76a43194635e46f056e43f",
       "camera": {
         "name": "profile",
         "position": [
@@ -458,23 +472,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "ampera-bridge",
         "position": [
-          -338.5125702675432,
+          -340.1449051629752,
           0,
-          -338.512122665823
+          -340.14445313083706
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 12060,
+        "meshes": 4,
+        "triangles": 13572,
         "bounds": {
           "min": [
-            -224.96007240377367,
+            -224.96007545106113,
             -2.3499996662139893,
-            -329.38111737865256
+            -329.38111790287076
           ],
           "max": [
-            224.9600859824568,
-            59.79999923706055,
-            329.3811268458958
+            224.9600753057748,
+            62.189998626708984,
+            329.3811205996317
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -485,24 +499,25 @@
           ],
           "max": [
             224.96007335673738,
-            59.8,
+            62.189999389648435,
             329.38111763794103
           ]
         },
         "reviewGroundY": -12.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "27867f80-1c21-499d-9181-5351e598a901",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d25764e-d381-41bd-b846-bd45b67b94a2"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "733010db-9485-43b8-bd2d-a5b32977ffb0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76024c49-9b5e-47b0-9167-978b59d257ac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "de0b5b06-d463-421e-ab44-000527d6b400",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "87a62b5c-e02d-4ced-9dae-ab45ac560a49"
         },
         "loads": [
           "molen.worldgen.structure.ampera_bridge"
         ],
         "selectionBounds": [
-          104.76067006884934,
-          -2.9950642999589165,
-          104.76676019115064,
-          -2.9889824796470728
+          104.76065538531905,
+          -2.9950789634718116,
+          104.76677487468093,
+          -2.9889678161322566
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -512,23 +527,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 4,
-        "renderedTriangles": 12062
+        "draws": 5,
+        "renderedTriangles": 13574
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:86eba16fa36fa79af86f6d75b61cd3f9893b12de89090c8cf3f5ee90df701495",
+      "hash": "sha256:01e3a98b11a00a54a02a5593dddfef73d6dd9ce52e10b6e38d1cf33a241323a3",
       "camera": {
         "name": "above",
         "position": [
@@ -548,23 +564,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "ampera-bridge",
         "position": [
-          -338.5125702675432,
+          -340.1449051629752,
           0,
-          -338.512122665823
+          -340.14445313083706
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 12060,
+        "meshes": 4,
+        "triangles": 13572,
         "bounds": {
           "min": [
-            -224.96007240377367,
+            -224.96007545106113,
             -2.3499996662139893,
-            -329.38111737865256
+            -329.38111790287076
           ],
           "max": [
-            224.9600859824568,
-            59.79999923706055,
-            329.3811268458958
+            224.9600753057748,
+            62.189998626708984,
+            329.3811205996317
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -575,24 +591,25 @@
           ],
           "max": [
             224.96007335673738,
-            59.8,
+            62.189999389648435,
             329.38111763794103
           ]
         },
         "reviewGroundY": -12.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "27867f80-1c21-499d-9181-5351e598a901",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d25764e-d381-41bd-b846-bd45b67b94a2"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "733010db-9485-43b8-bd2d-a5b32977ffb0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76024c49-9b5e-47b0-9167-978b59d257ac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "de0b5b06-d463-421e-ab44-000527d6b400",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "87a62b5c-e02d-4ced-9dae-ab45ac560a49"
         },
         "loads": [
           "molen.worldgen.structure.ampera_bridge"
         ],
         "selectionBounds": [
-          104.76067006884934,
-          -2.9950642999589165,
-          104.76676019115064,
-          -2.9889824796470728
+          104.76065538531905,
+          -2.9950789634718116,
+          104.76677487468093,
+          -2.9889678161322566
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -602,23 +619,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 4,
-        "renderedTriangles": 12062
+        "draws": 5,
+        "renderedTriangles": 13574
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:2fd7dd2c62d30274959ac79990f037795f7c69baf4f4e4b0695730b099203c66",
+      "hash": "sha256:8fb96a3d3c64e9a184fc45cc3ef6a7aa6ad59aac23fc0ff319b9eadefeb78d19",
       "camera": {
         "name": "placement",
         "placement": true
@@ -628,23 +646,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "ampera-bridge",
         "position": [
-          -338.5125702675432,
+          -340.1449051629752,
           0,
-          -338.512122665823
+          -340.14445313083706
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 12060,
+        "meshes": 4,
+        "triangles": 13572,
         "bounds": {
           "min": [
-            -224.96007240377367,
+            -224.96007545106113,
             -2.3499996662139893,
-            -329.38111737865256
+            -329.38111790287076
           ],
           "max": [
-            224.9600859824568,
-            59.79999923706055,
-            329.3811268458958
+            224.9600753057748,
+            62.189998626708984,
+            329.3811205996317
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -655,24 +673,25 @@
           ],
           "max": [
             224.96007335673738,
-            59.8,
+            62.189999389648435,
             329.38111763794103
           ]
         },
         "reviewGroundY": -12.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81256ca0-41df-4809-be72-47a8c8543e3e",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "27867f80-1c21-499d-9181-5351e598a901",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "6d25764e-d381-41bd-b846-bd45b67b94a2"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "733010db-9485-43b8-bd2d-a5b32977ffb0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "76024c49-9b5e-47b0-9167-978b59d257ac",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "de0b5b06-d463-421e-ab44-000527d6b400",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "87a62b5c-e02d-4ced-9dae-ab45ac560a49"
         },
         "loads": [
           "molen.worldgen.structure.ampera_bridge"
         ],
         "selectionBounds": [
-          104.76067006884934,
-          -2.9950642999589165,
-          104.76676019115064,
-          -2.9889824796470728
+          104.76065538531905,
+          -2.9950789634718116,
+          104.76677487468093,
+          -2.9889678161322566
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -682,18 +701,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
-          "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.tile_ceramic": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1
         },
-        "draws": 4,
-        "renderedTriangles": 12062
+        "draws": 5,
+        "renderedTriangles": 13574
       }
     }
   ],

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isle_of_raasay_distillery",
+  "kind": "static-structure",
+  "title": "Isle of Raasay Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isle_of_raasay_distillery",
+        "output": "assets/places/gf/gf5/isle_of_raasay_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70b5f210724ea930fbeea69d9d6c9394ae60a59583f5cb41b157f6a3049cd273"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isle_of_raasay_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -15,7 +15,8 @@
     "https://qualla.com/a/white-rock-pier-wp",
     "https://en.wikipedia.org/?curid=60656282",
     "https://www.openstreetmap.org/relation/9969900",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2602/5625.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2602/5625.png",
+    "https://commons.wikimedia.org/wiki/File:White_Rock,_BC_-_Pier_01.jpg"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -191,7 +192,8 @@
   },
   "limitations": [
     "Offset from the story by 0 m east and 27 m south using the mapped reference. Local X heads 90 degrees clockwise from east. Origin height 0 m above sea datum.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
+    "Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading."
   ],
   "importOptions": {
     "optimize": false
@@ -199,31 +201,36 @@
   "actualBounds": {
     "min": [
       -235,
-      -1,
+      -1.2100000381469727,
       -5.900000095367432
     ],
     "max": [
       235,
-      9.890000343322754,
+      18.229999542236328,
       5.900000095367432
     ]
   },
   "size": [
     470,
-    10.890000343322754,
+    19.4399995803833,
     11.800000190734863
   ],
   "mesh": {
-    "triangles": 11796,
-    "vertices": 23592,
-    "materials": 2,
-    "bytes": 992808,
-    "sha256": "sha256:71b56c5896710cca23387d1c0586e477975cc7ec58e0dc49594b970c109365ac"
+    "triangles": 12432,
+    "vertices": 24864,
+    "materials": 3,
+    "bytes": 1046716,
+    "sha256": "sha256:6b81018da1e7417c3060a18aeef677e590fd8584caee02f64677f6a291927b5d"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
       "uv": "repeats"
     },
     {

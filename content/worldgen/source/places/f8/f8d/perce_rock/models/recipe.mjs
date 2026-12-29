@@ -221,7 +221,7 @@ function mix(a,b,t) {
 
 // The cap and skirt meet the same boundary vertices as the relief.
 function relief(out,d,base,ground,surface) {
-  const n = [12,32,72,144][d];
+  const n = [9,17,30,54][d];
   const face = (a,b,c) => {
     const x=(a[0]+b[0]+c[0])/3, y=(a[1]+b[1]+c[1])/3+site.elevation, z=(a[2]+b[2]+c[2])/3;
     const dx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]);
@@ -274,62 +274,84 @@ function solid(out,slot,rings,pigment) {
 }
 
 // Profile tuples are [height, half width, half depth, local x, local z].
-function block(out,slot,x,z,angle,profile,col){
-  const c=Math.cos(angle),s=Math.sin(angle);
-  const rings=profile.map(([y,w,h,l=0,t=0])=>[[-w,-h],[w,-h],[w,h],[-w,h]].map(([a,b])=>[x+c*(a+l)-s*(b+t),y,z+s*(a+l)+c*(b+t)]));
-  solid(out,slot,rings,col);
-}
-
-function pillar(out,slot,x,z,n,profile,col,rot=0) {
-  solid(out,slot,profile.map(([y,rx,rz=rx,dx=0,dz=0])=>Array.from({length:n},(_,k)=>{
-    const a=Math.PI*2*k/n+rot;
-    return [x+dx+rx*Math.cos(a),y,z+dz+rz*Math.sin(a)];
-  })),col);
-}
-
-// Successive cross-sections run from one end of the outcrop to the
-// other. A raised lower edge creates the sea passage through the rock.
-function arch(out,x,z,angle,profiles,d,warm) {
-  const c=Math.cos(angle),s=Math.sin(angle);
-  const sections=[];
-  for(let k=0;k<profiles.length;k++){
-    const a=profiles[k],b=profiles[k+1];
-    const n=b?[1,2,4,7][d]:1;
-    for(let r=0;r<n;r++){
-      const [u,low,high,w]=a.map((v,j)=>v+((b?.[j]??v)-v)*r/n);
-      const undulation=cover(u,z,9),roof=high+1.23*undulation;
-      const side=w*(1+.092*cover(-u,77,11));
-      sections.push([[-side,low],[side,low],[side*1.04,low+(roof-low)*.29],[side*.86,roof-1],[side*.6,roof],[-side*.72,roof],[-side*.94,roof-1.7]].map(([v,y])=>[x+u*c-v*s,y,z+u*s+v*c]));
+// Traverse the bluff along its long axis. All levels retain the same crown,
+// sea arch and undercut. Extra sections pick out fracture lines on the walls.
+function bluff(out,d) {
+  const profile=[[-216,-3,16,12],[-212,-3,53,21],[-207,-3,85,25],[-198,-3,88,29],[-177,-3,83,37],[-155,-3,77,38],[-115,-3,76,41],[-74,-3,73,43],[-48,-3,76,40],[-7,-3,71,38],[39,-3,69,37],[75,-3,69,32],[98,-3,61,30],[119,-3,55,25],[130,-3,52,24],[143,-3,52,20],[144,9,51,20],[146,13,52,19],[151,15,54,18],[155,13,55,19],[158,9,56,17],[159,-3,56,17],[170,-3,57,16],[193,-3,52,14],[213,-3,49,14],[217,-3,35,15]];
+  const c=Math.cos(.493),s=Math.sin(.493);
+  const slices=[],stations=[],rise=[3,6,12,25][d];
+  const place=(u,y,v)=>[12+u*c-v*s,y,-7+u*s+v*c];
+  const groove=(u,h,face)=>cover(u-4.6*h,31*face,7.3)*.7+grain((u+1.4*h)/2.4,h*1.9)*.3;
+  for(let i=0;i<profile.length;i++){
+    const a=profile[i],b=profile[i+1];
+    const steps=b?Math.max(1,Math.ceil((b[0]-a[0])/[48,9,2.48,.89][d])):1;
+    for(let j=0;j<steps;j++){
+      const [u,floor,top,w]=a.map((x,k)=>x+((b?.[k]??x)-x)*j/steps);
+      const crest=Math.min(88,top+cover(u,5,5.6)*2.13);
+      const section=[];
+      for(const face of [1,-1])for(let k=0;k<=rise;k++){
+        const f=face>0?k/rise:1-k/rise;
+        const exposed=f*(1-f);
+        const phase=u*.071+face*5.34;
+        const lines=groove(u,f,face);
+        const crack=Math.pow(Math.max(0,Math.cos(.317*u+f*1.77+phase*.2)),12);
+        const ledge=Math.sin(f*17+phase*.2)*exposed*2.73-crack*(1+exposed*11);
+        const widthAt=w*(1.06-f*.218+.069*Math.sin(phase)+.154*lines)+ledge;
+        const y=floor+f*(crest-floor)+1.56*exposed*lines-f*f*(.58+1.3*lines);
+        section.push(place(u,y,face*widthAt))
+      }
+      slices.push(section);stations.push(u);
     }
   }
-  solid(out,'rock',sections,(k,j)=>mix(warm?'74462f':'423c36',warm?'cf986f':'a59477',.52+.32*grain(j,k)+.12*grain(j,1)));
-}
-
-function ground(x,z,h) {
-  const f=fade(x,z);
-  const furrows=cover(x+width*5.252,z,width*.034)+.42*cover(z,x,width*.011);
-  let y=h+f*furrows*1.82;
-  y=0;
-  return y;
-}
-
-export function build(out,d){
-  relief(out,d,-7,ground,(x,y,z,slope)=>{
-    const broad=cover(x,z,width*.101),fine=cover(z,x,width*.026);
-    const band=.49+.42*broad+.35*fine+.21*((y-(0))/52-.5);
-    const index=clamp(.52+.32*broad+.25*fine+.36*cover(x,z,width*.055));
-    const grass=mix('694638','a67f45',band);
-    const cliff=mix('85391e','da6941',index);
-    const bare=clamp((slope-0.42)*3.6+.29*fine+.22*broad);
-    let col=mix(grass,cliff,bare);
-    
-    return ['sea',mix('164463','447b82',.48+.26*broad+.18*fine)];
-
+  // Low pale limestone at the foot of the cliff. Keep the arch navigable.
+  if(d>=2)for(let i=0;i<slices.length-1;i+=d===2?4:2){
+    const u=stations[i];
+    if((u>138&&u<165)||grain(u*.31,1)<-.16)continue;
+    for(const face of [1,-1]){
+      const [X,,Z]=slices[i][face===1?0:slices[i].length-1];
+      const size=.75+1.67*Math.abs(grain(.14*u,face));
+      const toe=[[X-size*c,-.4,Z-size*s],[X-size*s*face*1.55,-.4,Z+size*c*face*1.55],[X+size*c,-.4,Z+size*s]];
+      if(face===-1)toe.reverse();
+      const tip=[X-size*s*face*.45,size*.67,Z+size*c*face*.45];
+      const color=mix('907564','d3b891',.58+grain(.07*u,5)*.42);
+      for(let t=0;t<3;t++)tri(out,'rock',toe[t],toe[(t+1)%3],tip,color);
+      tri(out,'rock',toe[2],toe[1],toe[0],color)
+    }
+  }
+  solid(out,'rock',slices,(k,j)=>{
+    const u=stations[Math.max(0,j)],f=(k<=rise?k:2*rise+1-k)/rise;
+    if(k===rise&&j>=0&&j<slices.length-1)return mix('5e6d2c','a2a358',.49+.45*grain(u*.09,4));
+    if(j<0||j>=slices.length-1)return mix('965e46','d3a780',.56+.2*grain(k,3));
+    const wall=k<rise?1:-1;
+    const lines=groove(u,f,wall);
+    const layer=Math.cos(f*27+u*.029+.42*lines);
+    const shade=.47+.72*lines+.16*layer-.37*Math.pow(Math.max(0,Math.cos(.317*u+f*1.77+.0142*u+wall*1.068)),12)+.12*Math.sin(u*.061+wall)+.29*cover(u,27*f,3);
+    const rock=mix('613e34','e5b987',shade);
+    return k===2*rise+1||f<.01?mix(rock,'674b40',.41):rock;
   });
-  arch(out,12,-7,.493,[[-216,-3,6,7],[-202,-3,27,18],[-181,-3,56,28],[-149,-3,79,32],[-116,-3,85,41],[-76,-3,88,43],[-46,-3,82,40],[-7,-3,77,38],[42,-3,66,41],[72,-3,62,31],[99,-3,51,28],[133,-3,46,21],[143,-3,44,20],[144,9,43,20],[146,13,42,19],[151,15,43,18],[155,13,42,19],[158,9,41,17],[159,-3,40,17],[171,-3,41,16],[197,-3,29,14],[217,-3,8,6]],d,true);
-  pillar(out,'rock',264,132,[6,8,14,20][d],[[-3,18,12],[6,14,12],[24,10,7,2,-1],[37,5,4,5,-2]],'916347');
 }
-
+// The offshore remnant is undercut at the tide line and narrows toward
+// a pale upper ledge. Vary its section along the bedding planes.
+function stack(out,d){
+  const n=[7,13,23,42][d],levels=[4,8,15,28][d],rings=[];
+  for(let i=0;i<=levels;i++){
+    const f=i/levels,y=-3+47*f;
+    rings.push(Array.from({length:n},(_,j)=>{
+      const a=j*2*Math.PI/n;
+      const r=16-10.8*f+1.25*Math.cos(3*a+.68*f)+.77*Math.cos(5*a)+.54*Math.sin(21*f+2*a);
+      return [238-4.3*f+r*Math.cos(a),y,115+f*2+r*.86*Math.sin(a)];
+    }));
+  }
+  solid(out,'rock',rings,(k,j)=>mix('896045','efd1a1',.53+grain(k*6/n,j/levels)*.49+.14*Math.sin(j*7/levels)));
+}
+export function build(out,d){
+  relief(out,d,-7,()=>0,(x,_y,z)=>{
+    const broad=cover(x,z,81),fleck=cover(x,z,19);
+    return ['sea',mix('256781','77adc1',.45+.25*broad+.17*fleck)];
+  });
+  bluff(out,d);
+  stack(out,d);
+}
 
 export const skyline = (out)=>build(out,0);
 export const district = (out)=>build(out,1);

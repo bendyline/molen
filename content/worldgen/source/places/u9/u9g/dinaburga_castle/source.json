@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dinaburga_castle",
+  "kind": "static-structure",
+  "title": "Dinaburga Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dinaburga_castle",
+        "output": "assets/places/u9/u9g/dinaburga_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02ceb868e3ac266f1a2c0c67e0c42666d5014a26d6623e6fc9cf737daf52058d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dinaburga_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

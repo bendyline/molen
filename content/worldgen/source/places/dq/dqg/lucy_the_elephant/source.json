@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lucy_the_elephant",
+  "kind": "static-structure",
+  "title": "Lucy the Elephant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lucy_the_elephant",
+        "output": "assets/places/dq/dqg/lucy_the_elephant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ede2d1bb3eee105dcd77a6fb15649abebe3d160c0460f40fca55f63c3637f617"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lucy_the_elephant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

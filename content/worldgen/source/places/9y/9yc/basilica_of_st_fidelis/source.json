@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_st_fidelis",
+  "kind": "static-structure",
+  "title": "Basilica of St. Fidelis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_st_fidelis",
+        "output": "assets/places/9y/9yc/basilica_of_st_fidelis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e388f9d99c32e09d34a8951b08d50bd8fc9e6e6846affb57f61306d7e2701730"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_st_fidelis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

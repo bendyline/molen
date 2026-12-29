@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cranston_geary_house",
+  "kind": "static-structure",
+  "title": "The State Architect's Only House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cranston_geary_house",
+        "output": "assets/places/9q/9qc/cranston_geary_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe59ed1c92820cf242c428991c6536c62d4ccac8d5c021f5290300855c3c0097"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cranston_geary_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png",
+      "capture-report.json"
+    ]
+  }
+}

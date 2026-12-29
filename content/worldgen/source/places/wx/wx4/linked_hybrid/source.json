@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.linked_hybrid",
+  "kind": "static-structure",
+  "title": "Linked Hybrid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.linked_hybrid",
+        "output": "assets/places/wx/wx4/linked_hybrid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fa03372c6e0f15b3723dbafa029e02f11802e632b2ee4332387a39f012289e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "linked_hybrid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

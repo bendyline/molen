@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_gay_rum",
+  "kind": "static-structure",
+  "title": "Mount Gay Rum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_gay_rum",
+        "output": "assets/places/dd/ddm/mount_gay_rum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5c39520a0a5e1538712d5c1f2bdb646adcf68ef8681d645635d6b3e346d2190"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_gay_rum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

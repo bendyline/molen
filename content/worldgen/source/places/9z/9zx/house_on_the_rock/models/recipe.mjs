@@ -117,17 +117,17 @@ function bay(out,d,x,y,z,w,h,s,c,t){
 }
 
 export function build(out,d){
- const rust=rgb('773c2a'),wood=rgb('77533a'),glass=rgb('567b78'),dark=rgb('392d24'),tile=rgb('63352c');
+ const rust=rgb('773c2a'),wood=rgb('77533a'),glass=rgb('567b78'),dark=rgb('392d24'),tile=rgb('544e49');
  const b=(...a)=>block(out,...a),colors=['8f6c52','ab7f5c','9a765a','b99573'].map(c=>rgb(c));
  outcrop(out,-5,10,13,16,-25,25,[10,15,26,38][d],4,colors,.06);
  outcrop(out,-8,18,10,11,-22,22,[8,13,20,24][d],7,colors);
  b('base',-4,-6,11,13,6.31,20,colors[2]);
  for(const [x,z,w,a,y] of [[-2,4,14,9,5],[-6,12,15,11,6.6],[-9,20,13,7,4.4]]){
   b('stone',x,-.35,z,w,y+.36,a,wood);
-  hip(out,x,y,z,w+2.2,a+2.1,1.23,w*.47,1.35,tile);
+  hip(out,x,y,z,w+2.68,a+2.45,1.38,w*.43,1.35,tile);
   if(d>0)for(const s of [-1,1]){
    b('glazing',x+s*w/2,y-2,z,.17,1.46,a*.82,glass);
-   for(let j=-2;j<=2;j++)b('trim',x+s*(w/2+.09),y-2,z+j*a*.16,.11,1.51,.12,dark);
+   for(let j=-3;j<=3;j++)b('trim',x+s*(w/2+.09),y-2,z+j*a*.123,.11,1.51,.12,dark);
   }
  }
  b('base',-11,4.4,11,2.35,4.42,2.6,colors[2]);

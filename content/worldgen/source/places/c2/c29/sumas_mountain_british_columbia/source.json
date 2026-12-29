@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sumas_mountain_british_columbia",
+  "kind": "static-structure",
+  "title": "Sumas Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sumas_mountain_british_columbia",
+        "output": "assets/places/c2/c29/sumas_mountain_british_columbia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2a690c09d3897bca4ca164b3d811662985dd0ce4807f08f7a130eca0d2013b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sumas_mountain_british_columbia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

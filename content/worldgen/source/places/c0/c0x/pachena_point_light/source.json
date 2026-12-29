@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pachena_point_light",
+  "kind": "static-structure",
+  "title": "Pachena Point Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pachena_point_light",
+        "output": "assets/places/c0/c0x/pachena_point_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea00dc80133bbc5d4db39b27db82b3b556edf3aae4c143e149fccfa84f67cc39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pachena_point_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

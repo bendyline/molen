@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tin_how_temple",
+  "kind": "static-structure",
+  "title": "Tin How Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tin_how_temple",
+        "output": "assets/places/9q/9q8/tin_how_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5af4c2f8ec7c79dec31e557097c66306cc98f91577b527b27659695f7f782640"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tin_how_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_saint_louis_martinique",
+  "kind": "static-structure",
+  "title": "Fort Saint Louis (Martinique)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_saint_louis_martinique",
+        "output": "assets/places/dd/dds/fort_saint_louis_martinique/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed4f425d89220cc97153685ae1c86844f4b6e676b1b3c188baab3f086f089976"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_saint_louis_martinique",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

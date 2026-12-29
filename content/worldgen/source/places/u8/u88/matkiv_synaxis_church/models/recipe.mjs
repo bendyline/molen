@@ -100,7 +100,7 @@ function bay(out,d,x,y,z,w,h,s,c,t){
 }
 
 export function build(out,d){
- const timber=rgb('86593b'),roof=rgb('677673'),rust=rgb('69442d'),light=rgb('cab089'),glass=rgb('334542');
+ const timber=rgb('b36a34'),roof=rgb('666368'),rust=rgb('69442d'),light=rgb('cab089'),glass=rgb('334542');
  const b=(...a)=>block(out,...a);
  b('base',0,-.84,0,22.1,1.34,8.3,rgb('958674'));
  b('stone',0,.47,0,21.91,4.9,8.18,timber);
@@ -117,7 +117,7 @@ export function build(out,d){
    if(d>1)stack('trim',[[y+.05,r+.04],[y+.13,r+.04]],rust);
   }
   const top=5.24+N*H;
-  stack('roof',[[top-.15,.53],[top+.29,.72],[top+.58,.66],[top+1.36,.105]],roof);
+  stack('roof',[[top-.15,.53],[top+.29,.72],[top+.58,.66],[top+1.36,.105]],rgb("c3bdad"));
   b('trim',x,top+1.19,0,.094,1.37,.094,light);
   b('trim',x,top+2.04,0,.74,.09,.1,light);
   if(d>0)for(const s of [-1,1])for(const u of [-1.32,1.32]){
@@ -128,7 +128,7 @@ export function build(out,d){
  if(d>1)for(const s of [-1,1])for(let i=0;i<36;i++){
   const x=-10.6+i*.605;
   b('trim',x,4.39,s*4.11,.084,.99,.094,rust);
-  if(i%4===0)b('trim',x,.37,s*4.69,.17,2.78,.17,rust);
+  if(i%2===0)b('trim',x,.37,s*4.69,.17,2.78,.17,rust);
  }
  if(d===3)for(const s of [-1,1])for(let i=0;i<16;i++)b('trim',10.94*s,.55+.15*i,0,.15,.065,8.42,rust);
 }

@@ -1,9 +1,9 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.monumental_clock_of_pachuca",
-  "inputHash": "sha256:b6b41b7e362a965525bb9409b0510c2d5207930411b41a07c92b47fb46ee252a",
-  "sourceHash": "sha256:0df9c8e780495480b33b845cb69079361023f3755d0a1eeb4f8e44fb60b20c49",
-  "runtimeHash": "sha256:919ffcf9bffb9b390b9c1e47da7226d53dd11abe9312a481950d5b0b87095faf",
+  "inputHash": "sha256:75481b73dddebda480437d49134aa201603bb9ace2f263b5d3d32c5ce1c05c77",
+  "sourceHash": "sha256:1b66b126faf392a14fd6d17a25428b06ba49b5e4f048bbb6b67c10bac8d45c56",
+  "runtimeHash": "sha256:838f97becd9d33e4a41d3dcebea0d08439aeb7e03c0819e1315e3929cd13dc67",
   "reviewGroundY": -0.38999998569488525,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
@@ -16,6 +16,10 @@
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     },
+    "matgraph:molen.worldgen.material.stone_ashlar": {
+      "path": "materials/stone_ashlar.matgraph.json",
+      "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
+    },
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
@@ -24,7 +28,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:57440b1c2ddf6e29b3a4f1bcbe5b1c2673d38eda933fcd5113b0997c3c8f30e9",
+      "hash": "sha256:95b58269af6f01eb5e9814a27ea4d7eaa53ebb6996385173e1a0f2bd27a4da99",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -39,8 +43,8 @@
           -64.00000132992864
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2476,
+        "meshes": 4,
+        "triangles": 2724,
         "bounds": {
           "min": [
             -6.805000305175781,
@@ -67,8 +71,9 @@
         },
         "reviewGroundY": -0.38999998569488525,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4de3ebc2-7b94-4675-a668-df543ea1e629",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f31e0a35-cff8-48b4-8d3a-2205dfd874d9"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "59cddbc7-5911-48d3-acf8-b4f89aeb6bd8",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "00cef2ce-314c-4a84-bfd3-7fb7cb37118b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f67fdcec-699f-4f53-8beb-e9620358dc53"
         },
         "loads": [
           "molen.worldgen.structure.monumental_clock_of_pachuca"
@@ -97,16 +102,24 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2478
+        "draws": 5,
+        "renderedTriangles": 2726
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:014238b25f9205de7c527f7c6f228ed2ad663af7b3b08772566f03f82131e132",
+      "hash": "sha256:e7775a7881bd2beccb49710892997cd66e02e1da666a7df9410e82475944f63a",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -121,8 +134,8 @@
           -64.00000132992864
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2476,
+        "meshes": 4,
+        "triangles": 2724,
         "bounds": {
           "min": [
             -6.805000305175781,
@@ -149,8 +162,9 @@
         },
         "reviewGroundY": -0.38999998569488525,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4de3ebc2-7b94-4675-a668-df543ea1e629",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f31e0a35-cff8-48b4-8d3a-2205dfd874d9"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "59cddbc7-5911-48d3-acf8-b4f89aeb6bd8",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "00cef2ce-314c-4a84-bfd3-7fb7cb37118b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f67fdcec-699f-4f53-8beb-e9620358dc53"
         },
         "loads": [
           "molen.worldgen.structure.monumental_clock_of_pachuca"
@@ -179,16 +193,24 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2478
+        "draws": 5,
+        "renderedTriangles": 2726
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:33e9314df949574870575d6fb05b2e74de48374053f0e03d180577ef0d2b8194",
+      "hash": "sha256:7fe6f1913e9de27be409d8a378a44f42f27a632e9c3e208fe530f91cbaccd31b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -203,8 +225,8 @@
           -64.00000132992864
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2476,
+        "meshes": 4,
+        "triangles": 2724,
         "bounds": {
           "min": [
             -6.805000305175781,
@@ -231,8 +253,9 @@
         },
         "reviewGroundY": -0.38999998569488525,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4de3ebc2-7b94-4675-a668-df543ea1e629",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f31e0a35-cff8-48b4-8d3a-2205dfd874d9"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "59cddbc7-5911-48d3-acf8-b4f89aeb6bd8",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "00cef2ce-314c-4a84-bfd3-7fb7cb37118b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f67fdcec-699f-4f53-8beb-e9620358dc53"
         },
         "loads": [
           "molen.worldgen.structure.monumental_clock_of_pachuca"
@@ -261,16 +284,24 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2478
+        "draws": 5,
+        "renderedTriangles": 2726
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:c46c862625a2bcb9ee1c4be90c03c6a7e47a982283c82504d84fb515f19b4ef0",
+      "hash": "sha256:3ecc3bfd69bcd5b2a5e9f0c320e92260d40d1330b2bea608cac86f906170e505",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -285,8 +316,8 @@
           -64.00000132992864
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2476,
+        "meshes": 4,
+        "triangles": 2724,
         "bounds": {
           "min": [
             -6.805000305175781,
@@ -313,8 +344,9 @@
         },
         "reviewGroundY": -0.38999998569488525,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4de3ebc2-7b94-4675-a668-df543ea1e629",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f31e0a35-cff8-48b4-8d3a-2205dfd874d9"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "59cddbc7-5911-48d3-acf8-b4f89aeb6bd8",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "00cef2ce-314c-4a84-bfd3-7fb7cb37118b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f67fdcec-699f-4f53-8beb-e9620358dc53"
         },
         "loads": [
           "molen.worldgen.structure.monumental_clock_of_pachuca"
@@ -343,16 +375,24 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2478
+        "draws": 5,
+        "renderedTriangles": 2726
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:280c55b614b5f033df6e6f8fe70f528d27002b36317cd3ff9ed23d95e8f9341d",
+      "hash": "sha256:e8bb7997694850716ca7ea501d2bb99ac3611d130ec7f220f23171ded9130e19",
       "camera": {
         "name": "overview",
         "position": [
@@ -377,8 +417,8 @@
           -64.00000132992864
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2476,
+        "meshes": 4,
+        "triangles": 2724,
         "bounds": {
           "min": [
             -6.805000305175781,
@@ -405,8 +445,9 @@
         },
         "reviewGroundY": -0.38999998569488525,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4de3ebc2-7b94-4675-a668-df543ea1e629",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f31e0a35-cff8-48b4-8d3a-2205dfd874d9"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "59cddbc7-5911-48d3-acf8-b4f89aeb6bd8",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "00cef2ce-314c-4a84-bfd3-7fb7cb37118b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f67fdcec-699f-4f53-8beb-e9620358dc53"
         },
         "loads": [
           "molen.worldgen.structure.monumental_clock_of_pachuca"
@@ -435,16 +476,24 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2478
+        "draws": 5,
+        "renderedTriangles": 2726
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:998a85e745a294037861641d1b2098d608d694607470f5039774e60395347b39",
+      "hash": "sha256:0977a43b5735d34681febec79c58697a1ad80607d346503cbe164ef6101ed572",
       "camera": {
         "name": "profile",
         "position": [
@@ -469,8 +518,8 @@
           -64.00000132992864
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2476,
+        "meshes": 4,
+        "triangles": 2724,
         "bounds": {
           "min": [
             -6.805000305175781,
@@ -497,8 +546,9 @@
         },
         "reviewGroundY": -0.38999998569488525,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4de3ebc2-7b94-4675-a668-df543ea1e629",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f31e0a35-cff8-48b4-8d3a-2205dfd874d9"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "59cddbc7-5911-48d3-acf8-b4f89aeb6bd8",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "00cef2ce-314c-4a84-bfd3-7fb7cb37118b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f67fdcec-699f-4f53-8beb-e9620358dc53"
         },
         "loads": [
           "molen.worldgen.structure.monumental_clock_of_pachuca"
@@ -527,16 +577,24 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2478
+        "draws": 5,
+        "renderedTriangles": 2726
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:e0fb86b86a713932f1aa451483c96b46de5fda7cef5306209077cae64ec308e3",
+      "hash": "sha256:1b8e5dd87a135b041e981aa8529350794579fd5ae00b60cf0bb0797a144eab52",
       "camera": {
         "name": "above",
         "position": [
@@ -561,8 +619,8 @@
           -64.00000132992864
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2476,
+        "meshes": 4,
+        "triangles": 2724,
         "bounds": {
           "min": [
             -6.805000305175781,
@@ -589,8 +647,9 @@
         },
         "reviewGroundY": -0.38999998569488525,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4de3ebc2-7b94-4675-a668-df543ea1e629",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f31e0a35-cff8-48b4-8d3a-2205dfd874d9"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "59cddbc7-5911-48d3-acf8-b4f89aeb6bd8",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "00cef2ce-314c-4a84-bfd3-7fb7cb37118b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f67fdcec-699f-4f53-8beb-e9620358dc53"
         },
         "loads": [
           "molen.worldgen.structure.monumental_clock_of_pachuca"
@@ -619,16 +678,24 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2478
+        "draws": 5,
+        "renderedTriangles": 2726
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:98f9d371e7b045670aae32f201be39e074367b2093c593f99d6510533b8041a0",
+      "hash": "sha256:ede7bfb76b64ae4f0332ab9d19864d209d53ac8641089af5bf218185a79406cb",
       "camera": {
         "name": "placement",
         "placement": true
@@ -643,8 +710,8 @@
           -64.00000132992864
         ],
         "heading": 0,
-        "meshes": 3,
-        "triangles": 2476,
+        "meshes": 4,
+        "triangles": 2724,
         "bounds": {
           "min": [
             -6.805000305175781,
@@ -671,8 +738,9 @@
         },
         "reviewGroundY": -0.38999998569488525,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4de3ebc2-7b94-4675-a668-df543ea1e629",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f31e0a35-cff8-48b4-8d3a-2205dfd874d9"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "59cddbc7-5911-48d3-acf8-b4f89aeb6bd8",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "00cef2ce-314c-4a84-bfd3-7fb7cb37118b",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "f67fdcec-699f-4f53-8beb-e9620358dc53"
         },
         "loads": [
           "molen.worldgen.structure.monumental_clock_of_pachuca"
@@ -701,11 +769,19 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.glass_frit_triangular": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
-        "draws": 4,
-        "renderedTriangles": 2478
+        "draws": 5,
+        "renderedTriangles": 2726
       }
     }
   ],

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cynthus",
+  "kind": "static-structure",
+  "title": "Mount Cynthus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cynthus",
+        "output": "assets/places/sw/sw9/cynthus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed683476b82debcd040d16df46f3ce13833fcf0fd7b317c899e7dbe07f80201d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cynthus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

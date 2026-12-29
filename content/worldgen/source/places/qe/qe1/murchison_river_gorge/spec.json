@@ -1,0 +1,170 @@
+{
+  "id": "murchison_river_gorge",
+  "title": "Murchison River Gorge",
+  "assetId": "molen.worldgen.structure.murchison_river_gorge",
+  "quallaRank": 1082,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.455,
+    "latitude": -27.5872
+  },
+  "visualBrief": "A rust-coloured Murchison River gorge incised into the sandstone of Western Australia.",
+  "referencePages": [
+    "https://qualla.com/a/murchison-river-gorge-wp",
+    "https://www.openstreetmap.org/#map=15/-27.5872/114.455",
+    "https://qualla.com/murchison-river-gorge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13400/9498.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13401/9498.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13400/9499.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13401/9499.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.4374251,-27.6027767,114.4725749,-27.5716233"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qe/qe1/murchison_river_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel and local slopes estimated between elevation controls. The watercourse follows the sampled stream segments with extensions into the terrain edge. Channel width enlarged for distant tiers.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1275,
+      -53,
+      -1180
+    ],
+    "max": [
+      1275,
+      158,
+      1180
+    ]
+  },
+  "size": [
+    2550,
+    211,
+    2360
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:aa1cc2960f151a77f4c30b004249be89fdae2e41aa1241ffe61ee8faa5739e24"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1275.5364287811826,
+        1837.5,
+        2640.561127649225
+      ],
+      "lookAt": [
+        0,
+        52.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        0,
+        690,
+        3162
+      ],
+      "lookAt": [
+        0,
+        52.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        476.3989797122725,
+        3673.5,
+        565.6007974968792
+      ],
+      "lookAt": [
+        0,
+        52.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -53,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        52.5,
+        0
+      ]
+    },
+    "cameraYaw": 0
+  }
+}

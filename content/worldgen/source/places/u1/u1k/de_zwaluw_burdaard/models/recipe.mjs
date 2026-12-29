@@ -96,7 +96,22 @@ export function build(out,d){
  };
  const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
  const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-l(0,0,[[-.55,6.15],[12.5,5.41]],B,'stone',8);l(0,0,[[12.32,5.33],[23,3.24],[24,3.88],[26,1.19]],I,'roof',8);l(0,0,[[12.18,8.44],[12.53,8.44]],T,'wall',8);for(let i=0;i<4;i++){let t=i*tau/4+.45,pt=(r,u)=>[r*cos(t)-u*sin(t),22+r*sin(t)+u*cos(t),6];beam(out,'steel',pt(0,0),pt(11.8,0),.36,.4,W);beam(out,'wall',pt(2,.84),pt(11.63,.84),.16,1.6,Q);if(d)for(let j=0;j<15;j++)beam(out,'steel',pt(2+.64*j,0),pt(2+.64*j,1.78),.22,.083,K)}b(0,21.59,4.44,.86,.91,3.82,R);if(d)for(let i=0;i<16;i++){let a=i*tau/16,c=a+tau/16;f(7.85*cos(a),13.54,7.85*sin(a),7.85*cos(c),13.54,7.85*sin(c),.12,.12,W);f(5*cos(a),8,5*sin(a),7.85*cos(a),12.54,7.85*sin(a),.21,.21,T);b(7.85*cos(a),12.48,7.85*sin(a),.14,1.1,.14,W)}if(d>1)for(let i=0;i<4;i++)b(0,2+i*4,5.55-i*.2,1.32,1.76,.69,W)
+l(0,0,[[-.55,6.15],[12.5,5.41]],C('9d674e'),'stone',8);l(0,0,[[12.32,5.33],[23,3.24],[24,3.88],[26,1.19]],I,'roof',8);l(0,0,[[12.18,8.44],[12.53,8.44]],T,'wall',8);for(let i=0;i<4;i++){let t=i*tau/4+.45,pt=(r,u)=>[r*cos(t)-u*sin(t),22+r*sin(t)+u*cos(t),6];beam(out,'steel',pt(0,0),pt(11.8,0),.36,.4,W);
+ for(let k=1;k<= (d?5:1);k++)beam(out,'wall',pt(2,.347*k),pt(11.63,.347*k),d?.082:.16,d?.08:1.6,W);
+ if(d>=2)for(let j=0;j<15;j++)for(let k=0;k<5;k++){
+ const a=pt(2+j*.64,k*.347),v=[a[0],a[1],6.18];
+ beam(out,'steel',a,v,.072,.072,I);
+ }
+ if(d)for(let j=0;j<15;j++)beam(out,'steel',pt(2+.64*j,0),pt(2+.64*j,1.78),.22,.083,K)}b(0,21.59,4.44,.86,.91,3.82,R);if(d)for(let i=0;i<16;i++){let a=i*tau/16,c=a+tau/16;f(7.85*cos(a),13.54,7.85*sin(a),7.85*cos(c),13.54,7.85*sin(c),.12,.12,W);f(5*cos(a),8,5*sin(a),7.85*cos(a),12.54,7.85*sin(a),.21,.21,T);b(7.85*cos(a),12.48,7.85*sin(a),.14,1.1,.14,W)}if(d>1)for(let i=0;i<4;i++)b(0,2+i*4,5.55-i*.2,1.32,1.76,.69,W)
+ const seg=2*Math.PI/8;
+ if(d>=2)for(let i=0;i<8;i++){
+ const p=(Y,u)=>{let a=(i+.5)*seg,r=(6.15-(Y+.55)*.74/13.05);return [r*(.925*cos(a)-.382*u*sin(a)),Y,r*(.925*sin(a)+.382*u*cos(a))]};
+ const n=d===3?48:14,m=d===3?6:2;
+ for(let j=0;j<n;j++)for(let k=0;k<m;k++){
+ const y=.16+11.81*(j+.5)/n;
+ beam(out,'wall',p(y,(k+.012)*2/m-1),p(y,(k+.986)*2/m-1),.052,11.51/n,C(['955944','a36450','a76956'][(j*7+k+i)%3]));
+ }
+ }
 }
 
 export const skyline = (out)=>build(out,0);

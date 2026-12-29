@@ -135,7 +135,7 @@ export function build(out,d){
   for(const s of [-1,1]){
     const z=Z+s*4.68;
     cyl('wall',X,z,9.08,10.14,4.64,frame,n);
-    lathe(out,'roof',[X,z],[[10,4.6,4.6],[12.46,4.38,4.38],[14.43,3.52,3.52],[16.24,1.89,1.89],[17.61,.44,.44]],n,gold,{capBottom:true});
+    lathe(out,'roof',[X,z],[[10,4.6,4.6],[12.46,4.79,4.79],[14.43,3.52,3.52],[16.24,1.89,1.89],[17.61,.44,.44]],n,gold,{capBottom:true});
     cyl('trim',X,z,17.34,17.91,1.28,frame,n);
     cyl('roof',X,z,17.78,19.26,.73,gold,n,.09);
     box('trim',X,z,.052,.052,18.75,20.86,frame);
@@ -167,6 +167,13 @@ export function build(out,d){
     if(d>=2)band('trim',F,i*3.12-1.43,.21,1.38,8.32,stone,.34);
   }
   for(let j=0;j<7;j++)box('foundation',X+9+j*.36,Z,.19,6.87,.1,1.29-j*.155,stone);
+
+
+if(d)for(let j=-3;j<=3;j++){
+    cyl('trim',X+8.694,Z+j*2.78,1.233,8.863,.213,frame,n);
+    box('trim',X+8.694,Z+j*2.78,.393,.401,8.443,8.936,frame);
+  }
+  if(d>=2)for(let j=-13;j<=13;j++)box('trim',X+8.177,Z+j*.62,.193,.144,9.451,10.131,frame);
 }
 
 export const skyline = (out)=>build(out,0);

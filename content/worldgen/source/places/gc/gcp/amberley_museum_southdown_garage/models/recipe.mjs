@@ -131,7 +131,7 @@ const block=(out,slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z
 const turn=(out,slot,x,z,rows,n,c)=>lathe(out,slot,[x,z],rows.map(([y,r,s=r])=>[y,r,s]),n,c,{capBottom:true});
 
 export function build(out,d){
- const green=rgb('327155'),cream=rgb('e9dcad'),roofColor=rgb('83847b'),dark=rgb('343937'),blue=rgb('394c54'),brick=rgb('97624e'),yard=rgb('aea591');
+ const green=rgb('507a39'),cream=rgb('eee0b2'),roofColor=rgb('83847b'),dark=rgb('343937'),blue=rgb('394c54'),brick=rgb('97624e'),yard=rgb('aea591');
  const b=(...a)=>block(out,...a);
  b('base',0,-.42,2.31,18.92,.51,22.16,yard);
  b('wall',0,.04,-8.12,18.33,5.4,.46,brick);
@@ -151,6 +151,7 @@ export function build(out,d){
   item('glass',1.71,0,2.42,1.19,8.01,blue);
   item('coach',2.87,0,2.48,.24,8.18,cream);
   item('coach',3.09,-.04,2.09,.151,7.82,cream);
+     if(d>1){item('coach',.396,4.087,.741,1.519,.148,dark);for(let j=-4;j<=4;j++)b('coach',x+j*.073,.464,z+4.163,.022,1.381,.038,cream)}
   for(const s of [-1,1])for(const t of [-2.39,2.29]){
    const u=x+s*1.11;
    if(!d)b('coach',u,.081,z+t,.33,.84,.78,dark);

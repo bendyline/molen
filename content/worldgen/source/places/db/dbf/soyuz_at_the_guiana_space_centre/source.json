@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.soyuz_at_the_guiana_space_centre",
+  "kind": "static-structure",
+  "title": "Soyuz at the Guiana Space Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.soyuz_at_the_guiana_space_centre",
+        "output": "assets/places/db/dbf/soyuz_at_the_guiana_space_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88e6352bf44c8b66918f9de3c70443695f1584286b045ca3487ec555e37664d4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "soyuz_at_the_guiana_space_centre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

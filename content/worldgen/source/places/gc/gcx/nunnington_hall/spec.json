@@ -1,0 +1,224 @@
+{
+  "id": "nunnington_hall",
+  "title": "Nunnington Hall",
+  "assetId": "molen.worldgen.structure.nunnington_hall",
+  "quallaRank": 1085,
+  "category": "civic building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.97376703,
+    "latitude": 54.20683744
+  },
+  "visualBrief": "Nunnington Hall — 3-level study with ridge.",
+  "referencePages": [
+    "https://qualla.com/a/nunnington-hall-wp",
+    "https://www.openstreetmap.org/way/25516222",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8147/5244.png",
+    "https://commons.wikimedia.org/wiki/File:Nunnington_Hall_South.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcx/nunnington_hall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 10 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.1697940826416,
+      -0.6899999976158142,
+      -16.62351417541504
+    ],
+    "max": [
+      20.1697940826416,
+      15.770000457763672,
+      17.87945556640625
+    ]
+  },
+  "size": [
+    40.3395881652832,
+    16.460000455379486,
+    34.50296974182129
+  ],
+  "mesh": {
+    "triangles": 24600,
+    "vertices": 49208,
+    "materials": 3,
+    "bytes": 2069136,
+    "sha256": "sha256:6e34545f9f2d36d4e0e177507ac1cc994782adf3bc2a63c6f1cdec0525ddcb9d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        24.210715564524172,
+        30.095680161714554,
+        40.12715731020101
+      ],
+      "lookAt": [
+        0,
+        7.540000230073929,
+        0.6384773254394531
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4.986152025957669,
+        17.60950019955635,
+        50.333681608473185
+      ],
+      "lookAt": [
+        0,
+        7.540000230073929,
+        0.6384773254394531
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        8.379163877088097,
+        64.73476005673407,
+        8.776443624110449
+      ],
+      "lookAt": [
+        0,
+        7.540000230073929,
+        0.6384773254394531
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7.540000230073929,
+        0.6384773254394531
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

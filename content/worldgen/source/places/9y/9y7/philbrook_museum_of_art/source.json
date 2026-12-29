@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.philbrook_museum_of_art",
+  "kind": "static-structure",
+  "title": "Philbrook Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.philbrook_museum_of_art",
+        "output": "assets/places/9y/9y7/philbrook_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3c70e32ab83ef3b9b24bfa764623fe0c186ea29d3bf01697657ca8871569af3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "philbrook_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

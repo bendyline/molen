@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quanah_parker_star_house",
+  "kind": "static-structure",
+  "title": "Quanah Parker Star House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quanah_parker_star_house",
+        "output": "assets/places/9y/9y1/quanah_parker_star_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a89c7a7d455bfff64108117b3f31a568abed8a2fd75f98721d559fb23533fae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quanah_parker_star_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

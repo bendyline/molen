@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ebor_falls",
+  "kind": "static-structure",
+  "title": "Ebor Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ebor_falls",
+        "output": "assets/places/r6/r6s/ebor_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ff32d165bfa54aaf3062328e3c36ad5ed1f9facf4eb033bce5958279f6615bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ebor_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

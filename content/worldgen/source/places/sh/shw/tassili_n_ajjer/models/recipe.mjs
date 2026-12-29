@@ -108,21 +108,27 @@ export function build(out, level) {
 
  for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++){
    const theta=3.12*sin(i*11.19+j*13.03+1)
-   const x=i*142+53*sin(1.83*i+3.93*j)+j*42,z=j*207+57*cos(i*4.8+j*1.21)-i*11,y=height(x,z)-11,h=72+29*sin(3.8*j+i*5.1)
+   const x=i*142+53*sin(1.83*i+3.93*j)+j*42,z=j*207+57*cos(i*4.8+j*1.21)-i*11,y=height(x,z)-11,h=61+34*sin(3.8*j+i*5.1)
    const stacks=S(1,2,4,8)
    for(let k=0;k<stacks;k++){
      const t=theta+2.39*k
      const u=x+(k?60+23*cos(k*7+theta):0)*cos(t),v=z+(k?68+32*sin(k+theta):0)*sin(t)
      const a=k?24+11*cos(t):48+13*sin(theta),b=k?29+15*sin(t*3):56+17*cos(theta),H=h*(k?.73+.32*cos(k+theta):1)
-     profile(u,v,[[y,a,b],[y+H*.36,a*.85,b*.82],[y+H*.91,a*.69,b*.75],[y+H,a*.62,b*.66]],['af6137','99482a','d9995a'],S(4,7,11,19),.13)
+     profile(u,v,[[y,a,b],[y+H*.36,a*.85,b*.82],[y+H*.91,a*.66,b*.69],[y+H,a*.49,b*.54]],['7c6051','68504a','8d7260'],S(4,7,11,19),.22)
    }
  }
  for(let i of [-1,1]){
    let x=i*186,z=337,y=height(x,z)
-   for(let s of [-1,1])rock(x+35*s,y-9,z,24,85,31,'a9502b',S(5,9,14,26))
-   rock(x,y+48,z,46,27,18,'c37745',S(5,9,14,26))
+   for(let s of [-1,1])rock(x+35*s,y-9,z,24,85,31,'6b5950',S(5,9,14,26))
+   rock(x,y+48,z,46,27,18,'806358',S(5,9,14,26))
  }
 
+
+
+ if(L>1)for(let j=0;j<S(0,0,18,110);j++){
+  let x=278*cos(7*j),z=309*sin(j*4),y=height(x,z),r=11+6*sin(j*2)
+  rock(x,y-r*.32,z,r,r*.99,r*.87,j%2?'705c4d':'887366',S(5,5,7,11))
+ }
 }
 
 export const skyline = (out)=>build(out,0);

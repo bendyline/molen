@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castillo_de_jagua",
+  "kind": "static-structure",
+  "title": "Castillo de Jagua",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castillo_de_jagua",
+        "output": "assets/places/d5/d5y/castillo_de_jagua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0601de12b1142d1dbe8d32ca560c37b441d39a6a98a2abe2d9b5430ccf59b279"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castillo_de_jagua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ducal_palace_of_vila_vicosa",
+  "kind": "static-structure",
+  "title": "Ducal Palace of Vila Viçosa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ducal_palace_of_vila_vicosa",
+        "output": "assets/places/ey/eyf/ducal_palace_of_vila_vicosa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88009031cdea02a48c6d5af716f5d15918031b1d11338f320aaa5c89ebfcae0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ducal_palace_of_vila_vicosa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

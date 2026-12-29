@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.takiyama_castle_tokyo",
+  "kind": "static-structure",
+  "title": "Takiyama Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.takiyama_castle_tokyo",
+        "output": "assets/places/xn/xn7/takiyama_castle_tokyo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0e30040202dee06e903b28e56946caace9c7e7b3a4229ce562fe1c6b53ed0cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "takiyama_castle_tokyo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

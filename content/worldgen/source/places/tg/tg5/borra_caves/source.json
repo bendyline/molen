@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.borra_caves",
+  "kind": "static-structure",
+  "title": "Borra Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.borra_caves",
+        "output": "assets/places/tg/tg5/borra_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:439d5f1c5cbb8aee78051778a381f490fae09230ddedfbe3b34686911f545161"
+      }
+    ],
+    "generators": [
+      {
+        "id": "borra_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

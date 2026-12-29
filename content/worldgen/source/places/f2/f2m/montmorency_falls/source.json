@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.montmorency_falls",
+  "kind": "static-structure",
+  "title": "Montmorency Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.montmorency_falls",
+        "output": "assets/places/f2/f2m/montmorency_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a803961caeb54d590543ea3213bbc6525fd4b23bc2ae6ec03564a6f47a0fab9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "montmorency_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

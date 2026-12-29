@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_mosque_of_niono",
+  "kind": "static-structure",
+  "title": "Great Mosque of Niono",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_mosque_of_niono",
+        "output": "assets/places/ef/efe/great_mosque_of_niono/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb123b95a3cfd7ede465a5265566132d9a321f3505684b6244b62632ac0ba072"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_mosque_of_niono",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

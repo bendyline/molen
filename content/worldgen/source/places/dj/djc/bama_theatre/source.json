@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bama_theatre",
+  "kind": "static-structure",
+  "title": "Bama Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bama_theatre",
+        "output": "assets/places/dj/djc/bama_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f72ecf9d8742b1c90f1c7ba5141f36f45c8c95fcca4f99962663a1f88f2f6d4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bama_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

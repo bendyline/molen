@@ -1,0 +1,203 @@
+{
+  "id": "cape_cod_canal_shortcut",
+  "title": "The Cape Cod Canal",
+  "assetId": "molen.worldgen.structure.cape_cod_canal_shortcut",
+  "quallaRank": 2266,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.5,
+    "latitude": 41.77
+  },
+  "visualBrief": "Cape Cod Canal. A wide channel cutting through the low wooded neck of the peninsula between Buzzards Bay and Cape Cod Bay.",
+  "referencePages": [
+    "https://qualla.com/a/cape-cod-canal-shortcut-wk",
+    "https://www.openstreetmap.org/#map=15/41.77/-70.5",
+    "https://qualla.com/cape-cod-canal-shortcut/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/622/761.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/623/761.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/622/762.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/623/762.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4983/6096.png",
+    "https://commons.wikimedia.org/wiki/File:USA_Cape_Cod_3_MA.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dr/drm/cape_cod_canal_shortcut/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Canal width from the 480 ft figure, widened on coarse meshes. Bank grading and forest cover approximate. Focus on the waterway.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7950,
+      -32,
+      -8555
+    ],
+    "max": [
+      7950,
+      93.7596435546875,
+      8555
+    ]
+  },
+  "size": [
+    15900,
+    125.7596435546875,
+    17110
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:c730369409d43d88b4b4e0455593ecdcdd787a635c640d0e41681eb538ff256d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        8380.997884371141,
+        12521.179821777343,
+        17802.346101347608
+      ],
+      "lookAt": [
+        0,
+        30.87982177734375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -212.16046395101378,
+        4308.379821777344,
+        21215.33918884014
+      ],
+      "lookAt": [
+        0,
+        30.87982177734375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3158.433844467182,
+        24327.07982177734,
+        3826.8456018141433
+      ],
+      "lookAt": [
+        0,
+        30.87982177734375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -32,
+    "scale": 118,
+    "focus": {
+      "center": [
+        0,
+        30.87982177734375,
+        0
+      ]
+    },
+    "cameraYaw": -0.010000000000000009
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

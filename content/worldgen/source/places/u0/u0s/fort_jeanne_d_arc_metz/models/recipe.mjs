@@ -145,7 +145,7 @@ function sweep(out,path,section,slot,colors){
 }
 
 export function build(out,d){
- const stone=rgb('a8a28f'),dark=rgb('40443d'),concrete=rgb('8e8c81'),light=rgb('c1b99f'),grass=rgb('72834f'),wood=rgb('5b5040');
+ const stone=rgb('918b7e'),dark=rgb('40443d'),concrete=rgb('8e8c81'),light=rgb('b4aba1'),grass=rgb('72834f'),wood=rgb('5b5040');
  const b=(...a)=>block(out,...a);
  b('wall',0,-1.31,0,48,8.43,13.44,stone);
  b('wall',0,-.83,14.78,15.48,7.8,16.95,stone);
@@ -174,6 +174,8 @@ export function build(out,d){
    }
   }
   b('door',s*3.6,.12,23.32,2.46,2.91,.22,wood);
+ if(d>1)for(let j=0;j<9;j++)for(let side of [-1,1])
+   b('trim',s*3.6+side*1.36,.1+j*.34,23.29,.36,.304,.38,j%3?stone:light);
   b('cut',s*3.6,4.25,23.29,2.21,1.43,.19,dark);
   if(d)for(let j=0;j<4;j++)b('trim',s*3.6,-.13,24.73-j*.36,3.02,.26+j*.14,.39,stone);
  }

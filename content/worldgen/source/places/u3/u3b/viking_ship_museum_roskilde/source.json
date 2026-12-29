@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.viking_ship_museum_roskilde",
+  "kind": "static-structure",
+  "title": "Viking Ship Museum (Roskilde)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.viking_ship_museum_roskilde",
+        "output": "assets/places/u3/u3b/viking_ship_museum_roskilde/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65c17f110b96995b5221b4cb853b603d18e9d3b9aa1df849321a98d73613196a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "viking_ship_museum_roskilde",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chaoyang_north_tower",
+  "kind": "static-structure",
+  "title": "Chaoyang North Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chaoyang_north_tower",
+        "output": "assets/places/wx/wxm/chaoyang_north_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f148931b8a1ea1f5ccdc4023ef47f15fb2df82aac668a9a674a5bb7374fe4bb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chaoyang_north_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

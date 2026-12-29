@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sandbach_crosses",
+  "kind": "static-structure",
+  "title": "Sandbach Crosses",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sandbach_crosses",
+        "output": "assets/places/gc/gcq/sandbach_crosses/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:019dfb75a402e5e63c0bed6944b6ceb77d974459fd4f06ef64399f7fde5616a0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sandbach_crosses",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

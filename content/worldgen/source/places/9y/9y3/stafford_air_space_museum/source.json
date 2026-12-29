@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stafford_air_space_museum",
+  "kind": "static-structure",
+  "title": "Stafford Air & Space Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stafford_air_space_museum",
+        "output": "assets/places/9y/9y3/stafford_air_space_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9599afbf330d1ff2a87148e1d8ce8cdda9b234000c8d743269b5d5ffb79f67a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stafford_air_space_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

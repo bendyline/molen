@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tawau_bell_tower",
+  "kind": "static-structure",
+  "title": "Tawau Bell Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tawau_bell_tower",
+        "output": "assets/places/w8/w8g/tawau_bell_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a9074f2c0d456f734d614e779f1946ee6e22167c346a52cea94f36b05e35fa4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tawau_bell_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

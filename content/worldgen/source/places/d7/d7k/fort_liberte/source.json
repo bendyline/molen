@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_liberte",
+  "kind": "static-structure",
+  "title": "Fort Liberte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_liberte",
+        "output": "assets/places/d7/d7k/fort_liberte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7681d5cd9afcdd0850b1f8fd5c0f0b84ebe73cfddca7baec2c14142508f28fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_liberte",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

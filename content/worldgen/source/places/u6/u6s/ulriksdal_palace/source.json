@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ulriksdal_palace",
+  "kind": "static-structure",
+  "title": "Ulriksdal Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ulriksdal_palace",
+        "output": "assets/places/u6/u6s/ulriksdal_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53fab5ddbe560d9b2f4bede7e9d1a669eacf123446e988426a1e046c242d0c0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ulriksdal_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sutherland_falls",
+  "kind": "static-structure",
+  "title": "Sutherland Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sutherland_falls",
+        "output": "assets/places/r8/r8p/sutherland_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:906a5ce02e429e26014a2dd984edc6a7884a18a490e4a056577a25da01174986"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sutherland_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

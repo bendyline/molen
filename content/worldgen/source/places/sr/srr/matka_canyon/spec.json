@@ -1,0 +1,171 @@
+{
+  "id": "matka_canyon",
+  "title": "Matka Canyon",
+  "assetId": "molen.worldgen.structure.matka_canyon",
+  "quallaRank": 2477,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.3,
+    "latitude": 41.94
+  },
+  "visualBrief": "Matka. The long finger of the Treska reservoir winding around narrow limestone spurs.",
+  "referencePages": [
+    "https://qualla.com/a/matka-canyon-wp",
+    "https://www.openstreetmap.org/#map=15/41.94/21.3",
+    "https://qualla.com/matka-canyon/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4580/3042.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4581/3042.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4580/3043.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4581/3043.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9161/6085.png",
+    "https://commons.wikimedia.org/wiki/File:Matka_Canyon_01.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sr/srr/matka_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel width, erosion, geology and ground cover interpolated from the terrain controls. The channel is wider at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1325,
+      -282,
+      -1445
+    ],
+    "max": [
+      1325,
+      420.6035461425781,
+      1445
+    ]
+  },
+  "size": [
+    2650,
+    702.6035461425781,
+    2890
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:19e05e40d1af4ef692c7953cf5ec7a64fe8be4efa3c0f475bdea923518acf096"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1475.4615334999048,
+        1976.7017730712892,
+        2978.0304755260827
+      ],
+      "lookAt": [
+        0,
+        69.30177307128906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        35.835402736319686,
+        791.8017730712891,
+        3583.420821493162
+      ],
+      "lookAt": [
+        0,
+        69.30177307128906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        546.3018834931498,
+        4173.101773071289,
+        635.5830882676448
+      ],
+      "lookAt": [
+        0,
+        69.30177307128906,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -282,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        69.30177307128906,
+        0
+      ]
+    },
+    "cameraYaw": 0.010000000000000009
+  }
+}

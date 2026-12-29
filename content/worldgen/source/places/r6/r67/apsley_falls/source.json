@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.apsley_falls",
+  "kind": "static-structure",
+  "title": "Apsley Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.apsley_falls",
+        "output": "assets/places/r6/r67/apsley_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4580ffac0c7f8ee9a84aad2a703d7f4abe686fa2c381fe5530628161036d399c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "apsley_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

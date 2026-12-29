@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hudson_volcano",
+  "kind": "static-structure",
+  "title": "Hudson Volcano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hudson_volcano",
+        "output": "assets/places/4r/4ru/hudson_volcano/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b20d319498be35253e2bbe2b69768249765952e67600d58b311d7ea0f0ec349d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hudson_volcano",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

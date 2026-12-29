@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_shaw",
+  "kind": "static-structure",
+  "title": "Fort Shaw",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_shaw",
+        "output": "assets/places/c8/c82/fort_shaw/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad483c80c71b7850d851316f06327d3c7f3975261e9cfbd480cf0b1a790b7e96"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_shaw",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

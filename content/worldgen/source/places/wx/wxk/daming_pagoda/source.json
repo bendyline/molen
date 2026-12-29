@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.daming_pagoda",
+  "kind": "static-structure",
+  "title": "Daming Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.daming_pagoda",
+        "output": "assets/places/wx/wxk/daming_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2bb379e88bc694bc956f9103a29702d43b00cc1b6b60fc0ea1ddbd28476b9f9b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "daming_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

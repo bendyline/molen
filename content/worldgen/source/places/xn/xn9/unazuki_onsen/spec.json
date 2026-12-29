@@ -1,0 +1,224 @@
+{
+  "id": "unazuki_onsen",
+  "title": "Unazuki Onsen",
+  "assetId": "molen.worldgen.structure.unazuki_onsen",
+  "quallaRank": 1962,
+  "category": "building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 137.5816211,
+    "latitude": 36.81710448
+  },
+  "visualBrief": "Unazuki Onsen — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.",
+  "referencePages": [
+    "https://qualla.com/a/unazuki-onsen-wp",
+    "https://www.openstreetmap.org/way/592044808",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14453/6387.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=137.5783221,36.8144634,137.5849201,36.8197455"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn9/unazuki_onsen/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 6 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The 2016 Sentinel mosaic supplies setting only. Use the mapped perimeter and preserve the surrounding ground. Vertical scale, finishes, openings and fine details estimated. "
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.786172866821289,
+      -0.6899999976158142,
+      -6.127481937408447
+    ],
+    "max": [
+      8.480462074279785,
+      8.199999809265137,
+      8.045135498046875
+    ]
+  },
+  "size": [
+    17.266634941101074,
+    8.889999806880951,
+    14.172617435455322
+  ],
+  "mesh": {
+    "triangles": 2454,
+    "vertices": 4922,
+    "materials": 3,
+    "bytes": 209068,
+    "sha256": "sha256:c20864bc2d3a2d21fc601ae4a14360fbb9736c01720f9c36313fdbaa07b6c805"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        12.066925185137137,
+        16.40403457760811,
+        19.902920627293746
+      ],
+      "lookAt": [
+        0,
+        5.161999970674515,
+        0.2212657928466797
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2.485160890788139,
+        10.18076542019844,
+        24.989980725922237
+      ],
+      "lookAt": [
+        0,
+        5.161999970674515,
+        0.2212657928466797
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.176280678254001,
+        33.66858772397041,
+        4.2773305639814305
+      ],
+      "lookAt": [
+        0,
+        5.161999970674515,
+        0.2212657928466797
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.161999970674515,
+        0.2212657928466797
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

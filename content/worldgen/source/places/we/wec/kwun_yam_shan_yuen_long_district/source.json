@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kwun_yam_shan_yuen_long_district",
+  "kind": "static-structure",
+  "title": "Kwun Yam Shan (Yuen Long District)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kwun_yam_shan_yuen_long_district",
+        "output": "assets/places/we/wec/kwun_yam_shan_yuen_long_district/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57448c1e413a18d7116416d1656fa4276f5086d075a85682b67e40d0b2a1b7a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kwun_yam_shan_yuen_long_district",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

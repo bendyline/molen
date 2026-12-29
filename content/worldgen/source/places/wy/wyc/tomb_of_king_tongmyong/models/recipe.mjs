@@ -81,7 +81,24 @@ export function build(out,d){
  let a=tau*i/count,scale=h*(.85+.37*sin(i*4.31));
  stone(x+Rx*cos(a),z+Rz*sin(a),scale*1.32,scale,scale,a,i%3?A:Q,y)
  }};
-const square=(y1,y2,a,e,c)=>l(0,0,[[y1,a*Math.SQRT2],[y2,e*Math.SQRT2]],c,'stone',4,Math.PI/4);square(-.67,2.1,17,17,A);square(2,11.51,16.91,3.58,U);b(0,0,17,4.2,2.3,.56,K);for(let s of sides)for(let i=0;i<4;i++)stone(s*12,21+i*5,1.17,2.32,1,.57,P);if(d)for(let j=0;j<16;j++)for(let s of sides){b(s*17.1,.54,j*2-15,.34,1.65,1.92,P);b(j*2-15,.54,s*17.1,1.92,1.65,.34,P)}if(d>1)boulders(0,0,23,23,28,.8)
+const square=(y1,y2,a,e,c)=>l(0,0,[[y1,a*Math.SQRT2],[y2,e*Math.SQRT2]],c,'stone',4,Math.PI/4);square(-.67,2.1,17,17,A);square(2,11.51,16.91,3.58,U);b(0,0,17,4.2,2.3,.56,K);for(let s of sides)for(let i=0;i<4;i++)stone(s*12,21+i*5,1.07,1.91,.79,.57,P);if(d)for(let j=0;j<16;j++)for(let s of sides){b(s*17.1,.54,j*2-15,.34,1.65,1.92,P);b(j*2-15,.54,s*17.1,1.92,1.65,.34,P)}if(d>1)boulders(0,0,23,23,28,.8)
+  function exteriorDetails(){
+    if(d)for(let s of sides){
+      for(let j=0;j<4;j++){
+        let x=12*s,z=21+j*5
+        l(x,z,[[1.74,.22],[1.968,.24],[2.172,.189],[2.423,.197]],P,'stone',d>1?11:6)
+        b(x,2.101,z,.519,.112,.478,P,'stone')
+        b(x,1.292,z,1.069,.417,.744,P,'stone')
+      }
+      let x=12*s,z=23.47
+      for(let i of sides)for(let j of sides)b(x+.224*i,-.058,z+.636*j,.204,1.226,.26,P,'stone')
+      l(x,z,[[.887,.251,.682],[1.295,.436,1.119],[1.584,.321,.912]],P,'stone',9)
+      f(x,1.278,z+.703,x,2.092,z+.971,.365,.485,P,'stone')
+      f(x,2.073,z+.935,x,1.86,z+1.52,.332,.342,P,'stone')
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tenoumer_crater",
+  "kind": "static-structure",
+  "title": "Tenoumer Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tenoumer_crater",
+        "output": "assets/places/eu/eu0/tenoumer_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a20dba43cfb903cf40bca101a7dd360c53582c21973c8916d0e13d0ac4812bbc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tenoumer_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

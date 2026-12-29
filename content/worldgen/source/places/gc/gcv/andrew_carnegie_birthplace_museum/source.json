@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.andrew_carnegie_birthplace_museum",
+  "kind": "static-structure",
+  "title": "Andrew Carnegie Birthplace Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.andrew_carnegie_birthplace_museum",
+        "output": "assets/places/gc/gcv/andrew_carnegie_birthplace_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aca25a797da3148b1a7c0757856a1da22021e87f71f5482d78169e009186b7ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "andrew_carnegie_birthplace_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -89,6 +89,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -143,7 +149,9 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=34,b=16.5,c=stone;
+  const bodyHue=rgb("9f7e60"),edgeHue=rgb("b89e7f");
+
+  const w=34,b=16.5,c=bodyHue;
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
@@ -190,7 +198,17 @@ export function build(out,d){
       hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
     }
   }
-  section(-31,7,31,7,2.57,13,0,true);for(let s of [-1,1]){cyl('wall',s*19,7,0,15,8.2,c,n*2,7.2);cyl('trim',s*19,7,14.9,15.7,7.6,stone,n*2)}keep(0,1,8,9,17,.04);
+  section(-31,7,31,7,2.57,13,0,true);for(let s of [-1,1]){cyl('wall',s*19,7,0,15,8.2,c,n*2,5.61);cyl('trim',s*19,7,14.9,15.32,5.52,c,n*2)}keep(0,1,8,9,17,.04);
+  {
+  if(d)for(let x of [-19,19]){
+    for(let j=0;j<26&&room(12);j++)band('wall',radial(x,7,5.21,j*Math.PI/13),0,.53,14.91,15.82+.39*Math.sin(j*4),c,.43,-.64);
+    for(let k=0;k<12;k++)for(let j=0;j<36&&room(12);j++){
+      const F=radial(x,7,8.09-.19*k,j*Math.PI/18+.083*(k%2));
+      band('wall',F,0,.55-.012*k,k*1.19,k*1.19+1.12,(j+k)%7?c:edgeHue,.23,-.24);
+    }
+  }
+  }
+
 }
 
 export const skyline = (out)=>build(out,0);

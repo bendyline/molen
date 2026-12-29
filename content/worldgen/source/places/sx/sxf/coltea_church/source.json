@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.coltea_church",
+  "kind": "static-structure",
+  "title": "Colțea Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.coltea_church",
+        "output": "assets/places/sx/sxf/coltea_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45cf0acb801eb86983afccfe95f912b7b8d2638cbb52e0984f2ffdc15c16f0c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "coltea_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

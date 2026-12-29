@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mel_s_cathedral",
+  "kind": "static-structure",
+  "title": "St Mel's Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mel_s_cathedral",
+        "output": "assets/places/gc/gcd/st_mel_s_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb805e7e96f89f67cd1030ffe80521c1114aee70e5a7d1833ed2b0ffd9ee4fb0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mel_s_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

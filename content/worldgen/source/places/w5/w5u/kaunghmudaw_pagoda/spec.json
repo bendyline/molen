@@ -14,7 +14,8 @@
   "referencePages": [
     "https://qualla.com/a/kaunghmudaw-pagoda-wp",
     "https://www.openstreetmap.org/node/486472221",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12558/7168.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12558/7168.png",
+    "https://commons.wikimedia.org/wiki/File:Kaunghmudaw_Pagoda.jpg"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -189,7 +190,8 @@
     }
   },
   "limitations": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Point-based placement. Plan size and heading are estimates unless described above."
+    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Point-based placement. Plan size and heading are estimates unless described above.",
+    "Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained."
   ],
   "importOptions": {
     "optimize": false
@@ -203,20 +205,20 @@
     "max": [
       44.22999954223633,
       46.400001525878906,
-      44.22999954223633
+      46.138999938964844
     ]
   },
   "size": [
     88.45999908447266,
     46.400001525878906,
-    88.45999908447266
+    90.36899948120117
   ],
   "mesh": {
-    "triangles": 4292,
-    "vertices": 7488,
-    "materials": 2,
-    "bytes": 323028,
-    "sha256": "sha256:4310f1c6999d56048fa071ab6b5bdf16a93d232c38d026e424169c683c3c6205"
+    "triangles": 4628,
+    "vertices": 8070,
+    "materials": 5,
+    "bytes": 349376,
+    "sha256": "sha256:1ca9953815d905167f291f34ba5abae1d89c54f4cbfd2a4d4767697aa0353c83"
   },
   "sharedSurfaces": [
     {
@@ -225,8 +227,23 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
       "uv": "repeats"
     }
   ],

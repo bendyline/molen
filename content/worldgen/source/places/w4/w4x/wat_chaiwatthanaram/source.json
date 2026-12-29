@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_chaiwatthanaram",
+  "kind": "static-structure",
+  "title": "Wat Chaiwatthanaram",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_chaiwatthanaram",
+        "output": "assets/places/w4/w4x/wat_chaiwatthanaram/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71d38929671a5a6cf8aa0b1ac2b74f452a66727fc96917606d11061e23be9194"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_chaiwatthanaram",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

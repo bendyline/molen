@@ -1,0 +1,221 @@
+{
+  "id": "asheville_city_hall",
+  "title": "Asheville City Hall",
+  "assetId": "molen.worldgen.structure.asheville_city_hall",
+  "quallaRank": 996,
+  "category": "civic building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -82.54842872,
+    "latitude": 35.59547066
+  },
+  "visualBrief": "Pink masonry civic tower with a triple arcade, vertical stepped bays, geometric tile bands and an octagonal open lantern.",
+  "referencePages": [
+    "https://qualla.com/a/asheville-city-hall-wp",
+    "https://www.openstreetmap.org/way/380236113",
+    "https://commons.wikimedia.org/wiki/File:Asheville_City_Hall_-_Hi-Res.jpg",
+    "https://commons.wikimedia.org/wiki/File:Asheville_City_Hall,_Asheville,_NC_(46744658301).jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4435/6456.png",
+    "https://commons.wikimedia.org/wiki/File:Asheville_City_Hall_(February_2023).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnm/asheville_city_hall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped footprint. Story and open photographs control the roof, bay rhythm and entrance. Heights, tile colors, relief and rear windows estimated.",
+    "Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.693500518798828,
+      -0.9200000166893005,
+      -17.993499755859375
+    ],
+    "max": [
+      19.693500518798828,
+      50.41999816894531,
+      17.993499755859375
+    ]
+  },
+  "size": [
+    39.387001037597656,
+    51.33999818563461,
+    35.98699951171875
+  ],
+  "mesh": {
+    "triangles": 63996,
+    "vertices": 128232,
+    "materials": 2,
+    "bytes": 5386304,
+    "sha256": "sha256:0adc92b939764cd5ddf0e68757fb029f37071e03768f639449edbb360deeb763"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        34.389939787409595,
+        50.93339815080166,
+        71.19258700561141
+      ],
+      "lookAt": [
+        0,
+        24.749999076128006,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        0,
+        37.58499862253666,
+        79.0635972058773
+      ],
+      "lookAt": [
+        0,
+        24.749999076128006,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        9.591499119241666,
+        97.65279649972915,
+        11.38742898716991
+      ],
+      "lookAt": [
+        0,
+        24.749999076128006,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9200000166893005,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        24.749999076128006,
+        0
+      ]
+    },
+    "cameraYaw": 0
+  }
+}

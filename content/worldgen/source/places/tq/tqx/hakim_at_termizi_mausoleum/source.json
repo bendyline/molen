@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hakim_at_termizi_mausoleum",
+  "kind": "static-structure",
+  "title": "Hakim at-Termizi Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hakim_at_termizi_mausoleum",
+        "output": "assets/places/tq/tqx/hakim_at_termizi_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d2d043e6c6a13970d061ef2218efe1cf68862e2b2c2333faae1db848110ebcec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hakim_at_termizi_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

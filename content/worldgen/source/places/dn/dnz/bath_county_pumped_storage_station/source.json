@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bath_county_pumped_storage_station",
+  "kind": "static-structure",
+  "title": "Bath County Pumped Storage Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bath_county_pumped_storage_station",
+        "output": "assets/places/dn/dnz/bath_county_pumped_storage_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a938e7e3278904ab31478c7d3ce8b113dbd486ffbf20f95e844c30024311b175"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bath_county_pumped_storage_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -120,7 +120,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('cab89e'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=27, b=44, H=22,pitch=6,style="side oct aisle",bays=8, T=54, tw=6, domes=1, masonry=rgb("c7b499"),topColor=tile;
+  const w=27, b=44, H=22,pitch=6,style="side oct aisle",bays=8, T=54, tw=6, domes=1, masonry=rgb('ac9882'),topColor=rgb('8b6949');
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -183,8 +183,10 @@ export function build(out,d){
     }
     if(has('stripe'))for(let j=1;j<=6;j++)box('trim',0,0,a+.06,b+.06,e*j/7,e*j/7+.3,light);
   }
+  const belfries=[];
   function bell(x,z,h,t){
     const tower=has('spire')?h*.65:h*.94,oct=has('oct');
+    belfries.push({x,z,h,t,tower});
     if(oct)cyl('wall',x,z,0,tower,t*1.08,masonry,8);
     else box('wall',x,z,t,t,0,tower,masonry);
     if(d){
@@ -237,6 +239,31 @@ export function build(out,d){
     }
   }
 
+
+const room=()=>true;
+if(d){
+     const F=front;
+     const W=3.242,Y=7.357;
+     const count=d===1?1:d===2?3:5;
+     for(let i=0;i<count;i++)if(room(148)){
+       const w=W*(1.461-i*.429/count),t=.437+.092*i;
+       arch(F,0,.012+i*.037,w,Y+w-W,i%2?masonry:light,'trim',t);
+     }
+     arch(F,0,.24,W*.992,Y-.208,shade,'door',.954);
+     for(let j of [-1,1]){
+       band('trim',F,j*W*1.612,W*.109,.036,Y*.885,light,.766);
+       band('trim',F,j*W*1.612,W*.163,Y*.834,Y*.913,light,.829);
+     }
+   }
+if(d&&room(323)){
+     const F=front,y=14.481,R=2.884;
+     roundel(F,0,y,R*1.211,.497,light);
+     roundel(F,0,y,R,.579,rgb('374968'),'window');
+     if(d>=2)for(let j=0;j<12;j++){
+       let t=j*Math.PI/6;
+       roundel(F,R*.719*Math.sin(t),y+R*.719*Math.cos(t),R*.187,.664,j%2?masonry:light);
+     }
+   }
 }
 
 export const skyline = (out)=>build(out,0);

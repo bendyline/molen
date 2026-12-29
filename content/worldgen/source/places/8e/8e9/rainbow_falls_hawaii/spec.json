@@ -1,0 +1,197 @@
+{
+  "id": "rainbow_falls_hawaii",
+  "title": "Rainbow Falls",
+  "assetId": "molen.worldgen.structure.rainbow_falls_hawaii",
+  "quallaRank": 1193,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -155.10944,
+    "latitude": 19.71917
+  },
+  "visualBrief": "Hilo’s Rainbow Falls. Wide 24 m sheet over a basalt lip and emerald pool below.",
+  "referencePages": [
+    "https://qualla.com/a/rainbow-falls-hawaii-wp",
+    "https://www.openstreetmap.org/#map=15/19.71917/-155.10944",
+    "https://qualla.com/rainbow-falls-hawaii/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2265/14552.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1132/7276.png",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Rainbow_Falls_in_Hawaii_showing_public_viewing_area_and_falls.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/8e/8e9/rainbow_falls_hawaii/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -133,
+      -47,
+      -140
+    ],
+    "max": [
+      133,
+      22.559999465942383,
+      140
+    ]
+  },
+  "size": [
+    266,
+    69.55999946594238,
+    280
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:ffd073d06db22d9378ce3c52f50da184fee42c27af056373b67c57df74bf8090"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        297.91810969379014,
+        96.9799997329712,
+        -122.18346826178573
+      ],
+      "lookAt": [
+        0,
+        -12.220000267028809,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        346.5585384511487,
+        57.77999973297119,
+        21.095483559370784
+      ],
+      "lookAt": [
+        0,
+        -12.220000267028809,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        65.16877057923587,
+        385.37999973297116,
+        -48.44038956481378
+      ],
+      "lookAt": [
+        0,
+        -12.220000267028809,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -47,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -12.220000267028809,
+        0
+      ]
+    },
+    "cameraYaw": 1.51
+  }
+}

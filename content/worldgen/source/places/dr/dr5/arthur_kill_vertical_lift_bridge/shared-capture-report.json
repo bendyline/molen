@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.arthur_kill_vertical_lift_bridge",
-  "inputHash": "sha256:cd24e87adffdd4732ac3abf43dcadeed72511d2bffaa871ab34d0a84400d1449",
-  "sourceHash": "sha256:fae48dbc93cd9ee6b6c292ff0df0fc0d7f4af8009d34de40bd4667ad7bcd46ca",
-  "runtimeHash": "sha256:d925fed1931bc32bbba9683f11b06c0c219d6f7bda738ca805dfb425ee22d636",
+  "inputHash": "sha256:5e65222ace58de50c2152f81477e6df1320197dd54765676a41df4175d4a54a9",
+  "sourceHash": "sha256:00dfdcefced7c21aa8806568ba6afe937a68278fedcaec21ca96145792838d09",
+  "runtimeHash": "sha256:6431d5f19cca040bd03fbbf7c9fcc2af7afb6282b74c00bdf24b4b7f84031b42",
   "reviewGroundY": -13.149999618530273,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:4c2a7fa86d974f24d2dbb762a50d60421d8edfc8d522e98d14a5b4f8eafa0cd6",
+  "placementHash": "sha256:402bd09585cfb4a2cc15f0447201861bd6a92c9f1d81a7a740c475bef47eacf4",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -23,12 +23,16 @@
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    },
+    "matgraph:molen.worldgen.material.window_grid": {
+      "path": "materials/window_grid.matgraph.json",
+      "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:5c3dd3557276b8493490f0e4627fa22728eac1c938a7a5815b777f58954e4172",
+      "hash": "sha256:fb399b68ffc3d7558b733d19c2c05b749ef7e9621bc8d511bda92fafd23302ae",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -38,23 +42,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arthur-kill-vertical-lift-bridge",
         "position": [
-          -145.647396504879,
+          -145.8363193962723,
           0,
-          -145.64765526773408
+          -145.83658190770075
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 10584,
+        "meshes": 5,
+        "triangles": 27912,
         "bounds": {
           "min": [
-            -137.05531924962997,
+            -137.0553192589432,
             -0.14999961853027344,
-            -60.88375451089814
+            -60.883754454087466
           ],
           "max": [
-            137.05533176660538,
-            66.52999877929688,
-            60.883747320156544
+            137.05531268380582,
+            68.91999816894531,
+            60.88375500636175
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -65,24 +69,25 @@
           ],
           "max": [
             137.0553189157811,
-            66.52999877929688,
+            68.91999816894531,
             60.883752193104655
           ]
         },
         "reviewGroundY": -13.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7f0969d2-613e-416f-b53a-85dca8bb897c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f738c0a7-938f-4c56-a2eb-1e236a30cf98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39a07b9f-7a0a-4970-b5b1-e1f388a0f7bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cfc99d8d-e1bf-414e-ad9e-88e8809fa177",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "e5a9d248-a71c-4da3-931c-08a87810bfdf",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94cfb1c5-4141-4c84-a416-b7f91d89d4d7",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "97acfbbc-bd82-4456-895a-4584fba18ece"
         },
         "loads": [
           "molen.worldgen.structure.arthur_kill_vertical_lift_bridge"
         ],
         "selectionBounds": [
-          -74.1976363269226,
-          40.63634436667988,
-          -74.19418799307742,
-          40.63896111232717
+          -74.19763856338277,
+          40.636342669557045,
+          -74.19418575661723,
+          40.63896280945077
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -92,26 +97,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 10586
+        "draws": 6,
+        "renderedTriangles": 27914
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:b0204d9d3a35c38d3ee518a9df89885b0c87b8a7d58d1ee8837f416180776ad6",
+      "hash": "sha256:05ac122c2aeeb6d420275a7723d5859ef8ea476da6f8560e2606d5099c6f469f",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -121,23 +124,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arthur-kill-vertical-lift-bridge",
         "position": [
-          -145.647396504879,
+          -145.8363193962723,
           0,
-          -145.64765526773408
+          -145.83658190770075
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 10584,
+        "meshes": 5,
+        "triangles": 27912,
         "bounds": {
           "min": [
-            -137.05531924962997,
+            -137.0553192589432,
             -0.14999961853027344,
-            -60.88375451089814
+            -60.883754454087466
           ],
           "max": [
-            137.05533176660538,
-            66.52999877929688,
-            60.883747320156544
+            137.05531268380582,
+            68.91999816894531,
+            60.88375500636175
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -148,24 +151,25 @@
           ],
           "max": [
             137.0553189157811,
-            66.52999877929688,
+            68.91999816894531,
             60.883752193104655
           ]
         },
         "reviewGroundY": -13.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7f0969d2-613e-416f-b53a-85dca8bb897c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f738c0a7-938f-4c56-a2eb-1e236a30cf98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39a07b9f-7a0a-4970-b5b1-e1f388a0f7bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cfc99d8d-e1bf-414e-ad9e-88e8809fa177",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "e5a9d248-a71c-4da3-931c-08a87810bfdf",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94cfb1c5-4141-4c84-a416-b7f91d89d4d7",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "97acfbbc-bd82-4456-895a-4584fba18ece"
         },
         "loads": [
           "molen.worldgen.structure.arthur_kill_vertical_lift_bridge"
         ],
         "selectionBounds": [
-          -74.1976363269226,
-          40.63634436667988,
-          -74.19418799307742,
-          40.63896111232717
+          -74.19763856338277,
+          40.636342669557045,
+          -74.19418575661723,
+          40.63896280945077
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -175,26 +179,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 10586
+        "draws": 6,
+        "renderedTriangles": 27914
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:3ea4d0af3070ec31e2e3f4a3ca36f96f44e3bef650cf46b4e24edbcb2c635198",
+      "hash": "sha256:887884028a780b84d9211db2306cda7793441faca785d42c2e6a34c92c1c1717",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -204,23 +206,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arthur-kill-vertical-lift-bridge",
         "position": [
-          -145.647396504879,
+          -145.8363193962723,
           0,
-          -145.64765526773408
+          -145.83658190770075
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 10584,
+        "meshes": 5,
+        "triangles": 27912,
         "bounds": {
           "min": [
-            -137.05531924962997,
+            -137.0553192589432,
             -0.14999961853027344,
-            -60.88375451089814
+            -60.883754454087466
           ],
           "max": [
-            137.05533176660538,
-            66.52999877929688,
-            60.883747320156544
+            137.05531268380582,
+            68.91999816894531,
+            60.88375500636175
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -231,24 +233,25 @@
           ],
           "max": [
             137.0553189157811,
-            66.52999877929688,
+            68.91999816894531,
             60.883752193104655
           ]
         },
         "reviewGroundY": -13.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7f0969d2-613e-416f-b53a-85dca8bb897c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f738c0a7-938f-4c56-a2eb-1e236a30cf98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39a07b9f-7a0a-4970-b5b1-e1f388a0f7bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cfc99d8d-e1bf-414e-ad9e-88e8809fa177",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "e5a9d248-a71c-4da3-931c-08a87810bfdf",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94cfb1c5-4141-4c84-a416-b7f91d89d4d7",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "97acfbbc-bd82-4456-895a-4584fba18ece"
         },
         "loads": [
           "molen.worldgen.structure.arthur_kill_vertical_lift_bridge"
         ],
         "selectionBounds": [
-          -74.1976363269226,
-          40.63634436667988,
-          -74.19418799307742,
-          40.63896111232717
+          -74.19763856338277,
+          40.636342669557045,
+          -74.19418575661723,
+          40.63896280945077
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -258,26 +261,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 10586
+        "draws": 6,
+        "renderedTriangles": 27914
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:0f05084207d5d389907175a527da99c84feb8528913c69e72c02d8c798c82c1e",
+      "hash": "sha256:2e0a77e085140bf6b339d1b294463efccb5956c3d4af63bc28440b5bf3fc7b55",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -287,23 +288,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arthur-kill-vertical-lift-bridge",
         "position": [
-          -145.647396504879,
+          -145.8363193962723,
           0,
-          -145.64765526773408
+          -145.83658190770075
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 10584,
+        "meshes": 5,
+        "triangles": 27912,
         "bounds": {
           "min": [
-            -137.05531924962997,
+            -137.0553192589432,
             -0.14999961853027344,
-            -60.88375451089814
+            -60.883754454087466
           ],
           "max": [
-            137.05533176660538,
-            66.52999877929688,
-            60.883747320156544
+            137.05531268380582,
+            68.91999816894531,
+            60.88375500636175
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -314,24 +315,25 @@
           ],
           "max": [
             137.0553189157811,
-            66.52999877929688,
+            68.91999816894531,
             60.883752193104655
           ]
         },
         "reviewGroundY": -13.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7f0969d2-613e-416f-b53a-85dca8bb897c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f738c0a7-938f-4c56-a2eb-1e236a30cf98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39a07b9f-7a0a-4970-b5b1-e1f388a0f7bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cfc99d8d-e1bf-414e-ad9e-88e8809fa177",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "e5a9d248-a71c-4da3-931c-08a87810bfdf",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94cfb1c5-4141-4c84-a416-b7f91d89d4d7",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "97acfbbc-bd82-4456-895a-4584fba18ece"
         },
         "loads": [
           "molen.worldgen.structure.arthur_kill_vertical_lift_bridge"
         ],
         "selectionBounds": [
-          -74.1976363269226,
-          40.63634436667988,
-          -74.19418799307742,
-          40.63896111232717
+          -74.19763856338277,
+          40.636342669557045,
+          -74.19418575661723,
+          40.63896280945077
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -341,26 +343,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 10586
+        "draws": 6,
+        "renderedTriangles": 27914
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:d7df540f4c47c2d6a9199b99cf11ac4e4f5fd6af735b752dccac91772b344c5f",
+      "hash": "sha256:4c81d44cdedf8439f569095be07e91d90658521f4acc0316ac17d8a21d4ed96c",
       "camera": {
         "name": "overview",
         "position": [
@@ -380,23 +380,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arthur-kill-vertical-lift-bridge",
         "position": [
-          -145.647396504879,
+          -145.8363193962723,
           0,
-          -145.64765526773408
+          -145.83658190770075
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 10584,
+        "meshes": 5,
+        "triangles": 27912,
         "bounds": {
           "min": [
-            -137.05531924962997,
+            -137.0553192589432,
             -0.14999961853027344,
-            -60.88375451089814
+            -60.883754454087466
           ],
           "max": [
-            137.05533176660538,
-            66.52999877929688,
-            60.883747320156544
+            137.05531268380582,
+            68.91999816894531,
+            60.88375500636175
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -407,24 +407,25 @@
           ],
           "max": [
             137.0553189157811,
-            66.52999877929688,
+            68.91999816894531,
             60.883752193104655
           ]
         },
         "reviewGroundY": -13.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7f0969d2-613e-416f-b53a-85dca8bb897c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f738c0a7-938f-4c56-a2eb-1e236a30cf98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39a07b9f-7a0a-4970-b5b1-e1f388a0f7bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cfc99d8d-e1bf-414e-ad9e-88e8809fa177",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "e5a9d248-a71c-4da3-931c-08a87810bfdf",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94cfb1c5-4141-4c84-a416-b7f91d89d4d7",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "97acfbbc-bd82-4456-895a-4584fba18ece"
         },
         "loads": [
           "molen.worldgen.structure.arthur_kill_vertical_lift_bridge"
         ],
         "selectionBounds": [
-          -74.1976363269226,
-          40.63634436667988,
-          -74.19418799307742,
-          40.63896111232717
+          -74.19763856338277,
+          40.636342669557045,
+          -74.19418575661723,
+          40.63896280945077
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -434,26 +435,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 10586
+        "draws": 6,
+        "renderedTriangles": 27914
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:1fa2555c08f195952f2bb4b5549095874b302287e6ab9c4603ba83a4c6ff74f9",
+      "hash": "sha256:4c40bca421dbbd15eaef9f87a4f72e2662176e5d6a672b92357c0074af1c8b8f",
       "camera": {
         "name": "profile",
         "position": [
@@ -473,23 +472,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arthur-kill-vertical-lift-bridge",
         "position": [
-          -145.647396504879,
+          -145.8363193962723,
           0,
-          -145.64765526773408
+          -145.83658190770075
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 10584,
+        "meshes": 5,
+        "triangles": 27912,
         "bounds": {
           "min": [
-            -137.05531924962997,
+            -137.0553192589432,
             -0.14999961853027344,
-            -60.88375451089814
+            -60.883754454087466
           ],
           "max": [
-            137.05533176660538,
-            66.52999877929688,
-            60.883747320156544
+            137.05531268380582,
+            68.91999816894531,
+            60.88375500636175
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -500,24 +499,25 @@
           ],
           "max": [
             137.0553189157811,
-            66.52999877929688,
+            68.91999816894531,
             60.883752193104655
           ]
         },
         "reviewGroundY": -13.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7f0969d2-613e-416f-b53a-85dca8bb897c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f738c0a7-938f-4c56-a2eb-1e236a30cf98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39a07b9f-7a0a-4970-b5b1-e1f388a0f7bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cfc99d8d-e1bf-414e-ad9e-88e8809fa177",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "e5a9d248-a71c-4da3-931c-08a87810bfdf",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94cfb1c5-4141-4c84-a416-b7f91d89d4d7",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "97acfbbc-bd82-4456-895a-4584fba18ece"
         },
         "loads": [
           "molen.worldgen.structure.arthur_kill_vertical_lift_bridge"
         ],
         "selectionBounds": [
-          -74.1976363269226,
-          40.63634436667988,
-          -74.19418799307742,
-          40.63896111232717
+          -74.19763856338277,
+          40.636342669557045,
+          -74.19418575661723,
+          40.63896280945077
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -527,26 +527,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 10586
+        "draws": 6,
+        "renderedTriangles": 27914
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:fbc941daccaddd701bb17fb089d10f7ab4b17ead9ab7d86ab56880debf681102",
+      "hash": "sha256:6fcce13b57060679bab25e7e6b3627ec0b590b6242b25673bf8cec36e13430f0",
       "camera": {
         "name": "above",
         "position": [
@@ -566,23 +564,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arthur-kill-vertical-lift-bridge",
         "position": [
-          -145.647396504879,
+          -145.8363193962723,
           0,
-          -145.64765526773408
+          -145.83658190770075
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 10584,
+        "meshes": 5,
+        "triangles": 27912,
         "bounds": {
           "min": [
-            -137.05531924962997,
+            -137.0553192589432,
             -0.14999961853027344,
-            -60.88375451089814
+            -60.883754454087466
           ],
           "max": [
-            137.05533176660538,
-            66.52999877929688,
-            60.883747320156544
+            137.05531268380582,
+            68.91999816894531,
+            60.88375500636175
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -593,24 +591,25 @@
           ],
           "max": [
             137.0553189157811,
-            66.52999877929688,
+            68.91999816894531,
             60.883752193104655
           ]
         },
         "reviewGroundY": -13.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7f0969d2-613e-416f-b53a-85dca8bb897c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f738c0a7-938f-4c56-a2eb-1e236a30cf98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39a07b9f-7a0a-4970-b5b1-e1f388a0f7bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cfc99d8d-e1bf-414e-ad9e-88e8809fa177",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "e5a9d248-a71c-4da3-931c-08a87810bfdf",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94cfb1c5-4141-4c84-a416-b7f91d89d4d7",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "97acfbbc-bd82-4456-895a-4584fba18ece"
         },
         "loads": [
           "molen.worldgen.structure.arthur_kill_vertical_lift_bridge"
         ],
         "selectionBounds": [
-          -74.1976363269226,
-          40.63634436667988,
-          -74.19418799307742,
-          40.63896111232717
+          -74.19763856338277,
+          40.636342669557045,
+          -74.19418575661723,
+          40.63896280945077
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -620,26 +619,24 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 10586
+        "draws": 6,
+        "renderedTriangles": 27914
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:881f8da2fd27871e26ae01ef91fdb5713733537481bda831a9758cf881f346dd",
+      "hash": "sha256:9722dc4566f185fcc08e38da94452aecb7e9d5894dec9bc93d74b55130bf2b2a",
       "camera": {
         "name": "placement",
         "placement": true
@@ -649,23 +646,23 @@
         "mode": "geographic-flat-terrain",
         "placementId": "arthur-kill-vertical-lift-bridge",
         "position": [
-          -145.647396504879,
+          -145.8363193962723,
           0,
-          -145.64765526773408
+          -145.83658190770075
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 10584,
+        "meshes": 5,
+        "triangles": 27912,
         "bounds": {
           "min": [
-            -137.05531924962997,
+            -137.0553192589432,
             -0.14999961853027344,
-            -60.88375451089814
+            -60.883754454087466
           ],
           "max": [
-            137.05533176660538,
-            66.52999877929688,
-            60.883747320156544
+            137.05531268380582,
+            68.91999816894531,
+            60.88375500636175
           ]
         },
         "expectedBoundedPlacementBounds": {
@@ -676,24 +673,25 @@
           ],
           "max": [
             137.0553189157811,
-            66.52999877929688,
+            68.91999816894531,
             60.883752193104655
           ]
         },
         "reviewGroundY": -13.149999618530273,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7f0969d2-613e-416f-b53a-85dca8bb897c",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f738c0a7-938f-4c56-a2eb-1e236a30cf98",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "39a07b9f-7a0a-4970-b5b1-e1f388a0f7bd"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cfc99d8d-e1bf-414e-ad9e-88e8809fa177",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "e5a9d248-a71c-4da3-931c-08a87810bfdf",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "94cfb1c5-4141-4c84-a416-b7f91d89d4d7",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "97acfbbc-bd82-4456-895a-4584fba18ece"
         },
         "loads": [
           "molen.worldgen.structure.arthur_kill_vertical_lift_bridge"
         ],
         "selectionBounds": [
-          -74.1976363269226,
-          40.63634436667988,
-          -74.19418799307742,
-          40.63896111232717
+          -74.19763856338277,
+          40.636342669557045,
+          -74.19418575661723,
+          40.63896280945077
         ],
         "terrainSamples": [],
         "visibleStructures": [
@@ -703,21 +701,19 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 10586
+        "draws": 6,
+        "renderedTriangles": 27914
       }
     }
   ],

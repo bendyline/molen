@@ -87,7 +87,7 @@ function bank(out,start,end,steps,profile,point,colors){
 }
 
 export function build(out,d){
- const sod=rgb('71854f'),sun=rgb('96a25c'),dark=rgb('62783f'),brown=rgb('8b8157'),stone=rgb('b7ad92');
+ const sod=rgb('71854f'),sun=rgb('96a25c'),dark=rgb('62783f'),brown=rgb('8b8157'),stone=rgb('988a76');
  for(const s of [-1,1]){
   const cx=32.15-.85*s,cz=.5+s*22.5,rx=s>0?14.3:15.1,rz=13.6,h=s>0?3.5:3.84;
   const n=[9,21,33,63][d],m=[4,9,17,35][d];
@@ -112,9 +112,9 @@ export function build(out,d){
   };
   const section=[[-12,-.28],[-8,2.68],[-4,5.43],[-1,5.96],[2,5.82],[6,4.39],[10,1.76],[12,-.27],[12,-1.42],[-12,-1.42]];
   bank(out,s===1?0:-1,s===1?1:0,[10,22,53,94][d],section,pointOnWall,[dark,sod,sun,sun,sun,sod,dark,brown]);
-  if(d)for(let j=0;j<[0,9,28,55][d];j++){
-   const t=s*(.09+.61*j/[0,9,28,55][d]),[x,,z]=pointOnWall(t,11.5+.76*Math.sin(j*4),0);
-   lathe(out,'stone',[x,z],[[-.29,.64,.49],[.23+.13*Math.sin(j),.46,.38]],[0,5,7,9][d],j%3?stone:rgb('a79b82'),{capBottom:true,rotation:j*.7});
+  if(d)for(let j=0;j<[0,10,31,65][d];j++){
+   const t=s*(.09+.61*j/[0,10,31,65][d]),[x,,z]=pointOnWall(t,11.5+.76*Math.sin(j*4),0);
+   lathe(out,'stone',[x,z],[[-.29,.72,.48],[.18+.11*Math.sin(j),.55+.16*Math.cos(j),.33+.14*Math.sin(j*5)]],[0,5,7,9][d],j%3?stone:rgb('a79b82'),{capBottom:true,rotation:j*.7});
   }
  }
 }

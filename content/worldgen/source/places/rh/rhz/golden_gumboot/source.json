@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.golden_gumboot",
+  "kind": "static-structure",
+  "title": "Golden Gumboot",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.golden_gumboot",
+        "output": "assets/places/rh/rhz/golden_gumboot/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5dd4a4f4f06c78ab227b2fc568314af7404722652d88988adef7abf485abc60e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "golden_gumboot",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

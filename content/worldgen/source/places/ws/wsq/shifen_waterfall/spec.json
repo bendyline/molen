@@ -1,0 +1,197 @@
+{
+  "id": "shifen_waterfall",
+  "title": "Shifen Waterfall",
+  "assetId": "molen.worldgen.structure.shifen_waterfall",
+  "quallaRank": 2646,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.78773889,
+    "latitude": 25.04938889
+  },
+  "visualBrief": "Shifen. A broad twenty-metre curtain across a forty-metre-wide lip in the Keelung River.",
+  "referencePages": [
+    "https://qualla.com/a/shifen-waterfall-wp",
+    "https://www.openstreetmap.org/#map=15/25.04938889/121.78773889",
+    "https://qualla.com/shifen-waterfall/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27469/14027.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13734/7013.png",
+    "https://commons.wikimedia.org/wiki/File:ShiFengWaterFall_002.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/wsq/shifen_waterfall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -187,
+      -41,
+      -150
+    ],
+    "max": [
+      187,
+      80.76060485839844,
+      150
+    ]
+  },
+  "size": [
+    374,
+    121.76060485839844,
+    300
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:8f91484687e9a064592fac89d221a7faa411d11a1fe746e2a9536330b683edb8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        369.0764785259313,
+        173.22030242919922,
+        -220.83605457193295
+      ],
+      "lookAt": [
+        0,
+        19.88030242919922,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        461.91608556369306,
+        113.38030242919922,
+        -41.31425295845221
+      ],
+      "lookAt": [
+        0,
+        19.88030242919922,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        76.40039165543331,
+        550.9603024291991,
+        -76.98410066303558
+      ],
+      "lookAt": [
+        0,
+        19.88030242919922,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -41,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        19.88030242919922,
+        0
+      ]
+    },
+    "cameraYaw": 1.66
+  }
+}

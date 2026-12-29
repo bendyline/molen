@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sodium_reactor_experiment",
+  "kind": "static-structure",
+  "title": "Sodium Reactor Experiment",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sodium_reactor_experiment",
+        "output": "assets/places/9q/9q5/sodium_reactor_experiment/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:271e4b26df9c75b33fe62cef1a2ad665df046fc8dec4409c8b5bd1cbdba34602"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sodium_reactor_experiment",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

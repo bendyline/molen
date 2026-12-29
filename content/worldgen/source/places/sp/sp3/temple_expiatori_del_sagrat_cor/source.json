@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_expiatori_del_sagrat_cor",
+  "kind": "static-structure",
+  "title": "Temple Expiatori del Sagrat Cor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_expiatori_del_sagrat_cor",
+        "output": "assets/places/sp/sp3/temple_expiatori_del_sagrat_cor/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd1d7ab139019033c11a357f8ed7ed46aac23320195ca02002a8ecdcff3ba68e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_expiatori_del_sagrat_cor",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

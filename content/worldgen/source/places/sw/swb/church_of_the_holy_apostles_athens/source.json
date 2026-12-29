@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_holy_apostles_athens",
+  "kind": "static-structure",
+  "title": "Church of the Holy Apostles, Athens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_holy_apostles_athens",
+        "output": "assets/places/sw/swb/church_of_the_holy_apostles_athens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd638632ada06d9d8f60d53af7e3e5cc2eea715bd23020570a63caaaa3420cc3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_holy_apostles_athens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

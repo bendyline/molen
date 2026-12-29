@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.serbian_orthodox_church_coober_pedy",
+  "kind": "static-structure",
+  "title": "Serbian Orthodox Church, Coober Pedy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.serbian_orthodox_church_coober_pedy",
+        "output": "assets/places/qf/qfz/serbian_orthodox_church_coober_pedy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73f6fdbfac0f515b36f7cf7f1865b6685d7b990a3a8a67efdfe23c74f6d7ff42"
+      }
+    ],
+    "generators": [
+      {
+        "id": "serbian_orthodox_church_coober_pedy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

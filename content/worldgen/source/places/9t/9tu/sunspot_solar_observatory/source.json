@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sunspot_solar_observatory",
+  "kind": "static-structure",
+  "title": "Sunspot Solar Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sunspot_solar_observatory",
+        "output": "assets/places/9t/9tu/sunspot_solar_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be12b6cea397f84cdf12c8593fcfa27fbf7cad872bafc0ba9190dbee0715eb2c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sunspot_solar_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

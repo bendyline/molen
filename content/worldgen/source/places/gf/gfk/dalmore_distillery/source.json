@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dalmore_distillery",
+  "kind": "static-structure",
+  "title": "Dalmore Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dalmore_distillery",
+        "output": "assets/places/gf/gfk/dalmore_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a7a218db7a31b30ff5d9369abf7e9e16c0d2bc8fe4a598f38fc32fb0fa5356d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dalmore_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.loch_ard_gorge",
+  "kind": "static-structure",
+  "title": "Loch Ard Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.loch_ard_gorge",
+        "output": "assets/places/r1/r1j/loch_ard_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:424c1ebbe37f0e6be7cc555734fbbefd032f15189d00348000b8d8634091e672"
+      }
+    ],
+    "generators": [
+      {
+        "id": "loch_ard_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

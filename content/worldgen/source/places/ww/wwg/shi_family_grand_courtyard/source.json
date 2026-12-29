@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shi_family_grand_courtyard",
+  "kind": "static-structure",
+  "title": "Shi Family Grand Courtyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shi_family_grand_courtyard",
+        "output": "assets/places/ww/wwg/shi_family_grand_courtyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24f943aa52a7d2b9235b4beaa5d36f4e191382630051d78bddafc8b3f9e1f432"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shi_family_grand_courtyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

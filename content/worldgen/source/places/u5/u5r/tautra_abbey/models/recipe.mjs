@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=6.5,b=18,c=stone;
+  const w=6.5,b=18,c=rgb('847561');
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
@@ -191,6 +191,13 @@ export function build(out,d){
     }
   }
   keep(0,0,5.7,16.8,5.84,.67);for(let j=0;j<6;j++)box('wall',0,16.8,5.61-.9*j,.72,5.77+.8*j,6.62+.8*j,c);rubble(0,0,5.7,15,1.2);
+
+
+if(d)for(let s of [-1,1])for(let j=-3;j<=3;j++){
+       let x=s*5.742,z=j*4.682;
+       box('wall',x,z,.871,1.343,.04,3.296+1.128*Math.cos(j*3.48),c);
+       if(d>1)for(let i=0;i<9;i++)box('trim',x+s*.465,z,.466+.186*Math.cos(j+i),1.24+.259*Math.sin(j*3.14-i),.242+i*.343,.556+i*.343,rgb(i%2?'725d45':'8e7459'));
+    }
 }
 
 export const skyline = (out)=>build(out,0);

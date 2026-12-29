@@ -10,11 +10,13 @@
     "longitude": -96.02127204,
     "latitude": 36.1746818
   },
-  "visualBrief": "Gilcrease Museum — 2-level study with glass, skylight.",
+  "visualBrief": "Gilcrease Museum — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.",
   "referencePages": [
     "https://qualla.com/a/gilcrease-museum-wp",
     "https://www.openstreetmap.org/way/395867756",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3821/6423.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3821/6423.png",
+    "https://gilcrease.org/wp-content/uploads/2021/06/Gilcrease-Unveils-Concept-Design-1.pdf#page=2",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-96.0245438,36.1720408,-96.0180003,36.1773228"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -117,34 +119,35 @@
     }
   },
   "limitations": [
-    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 10 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 10 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The 2016 Sentinel mosaic supplies setting only. Use the mapped perimeter and preserve the surrounding ground. Vertical scale, finishes, openings and fine details estimated. The traced site predates the new structure and its extent remains provisional."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -72.5,
+      -72.30210876464844,
       -0.6899999976158142,
-      -52.6609992980957
+      -52.99089813232422
     ],
     "max": [
-      72.5,
-      16.850000381469727,
-      52.5
+      72.3448715209961,
+      10.399999618530273,
+      52.78770446777344
     ]
   },
   "size": [
-    145,
-    17.54000037908554,
-    105.1609992980957
+    144.64698028564453,
+    11.089999616146088,
+    105.77860260009766
   ],
   "mesh": {
-    "triangles": 7004,
-    "vertices": 14200,
+    "triangles": 30316,
+    "vertices": 60912,
     "materials": 3,
-    "bytes": 597652,
-    "sha256": "sha256:9abb177a50c10728468b62fe8eaf2df2a673c22ac117c68264117f5564adfdef"
+    "bytes": 2559072,
+    "sha256": "sha256:d46363385cec167e6265ec3d33c726ea52c6d1f2218b312cffae3235548d80b1"
   },
   "sharedSurfaces": [
     {

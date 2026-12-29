@@ -1,0 +1,168 @@
+{
+  "id": "finnmarksvidda",
+  "title": "Finnmarksvidda",
+  "assetId": "molen.worldgen.structure.finnmarksvidda",
+  "quallaRank": 2526,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.81666667,
+    "latitude": 69.31666667
+  },
+  "visualBrief": "Low Arctic plateau, open tundra and shallow hollows in the Finnmarksvidda.",
+  "referencePages": [
+    "https://qualla.com/a/finnmarksvidda-wp",
+    "https://qualla.com/finnmarksvidda/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/289/117.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/290/117.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9275/3756.png",
+    "https://commons.wikimedia.org/wiki/File:SUC50562.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/us/us2/finnmarksvidda/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10700,
+      -91,
+      -9565
+    ],
+    "max": [
+      10700,
+      173,
+      9565
+    ]
+  },
+  "size": [
+    21400,
+    264,
+    19130
+  ],
+  "mesh": {
+    "triangles": 62720,
+    "vertices": 188160,
+    "materials": 1,
+    "bytes": 7527868,
+    "sha256": "sha256:91f1676b3090236d381d77a2103ab8a4a2cc37105e6eeeaf23342193a88c2658"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        21098.128123931525,
+        11383,
+        12669.6917747106
+      ],
+      "lookAt": [
+        0,
+        41,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        14542.363186709157,
+        5391,
+        22196.3728781494
+      ],
+      "lookAt": [
+        0,
+        41,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5945.44642895493,
+        30429,
+        1779.354590975916
+      ],
+      "lookAt": [
+        0,
+        41,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -91,
+    "scale": 148,
+    "focus": {
+      "center": [
+        0,
+        41,
+        0
+      ]
+    },
+    "cameraYaw": 0.5800000000000001
+  }
+}

@@ -160,8 +160,12 @@ export const site={
   ],
   "elevation": 48
 };
-const form={"style":"stay","span":425,"tower":90,"pierCount":2,"shade":"c9c8bd","h":48,"fork":0,"girder":1.2};
+const form={"style":"stay","span":425,"tower":90,"pierCount":2,"shade":"aaa99f","h":48,"fork":0,"girder":1.2};
 export function build(out,d){
+ const target=out,budget=[995,3980,15970,63950][d];let triangles=0;
+ const wrap=name=>(slot,material,pts,...args)=>{triangles+=pts.length-2;target[name](slot,material,pts,...args)};
+ out={addTriangle:wrap('addTriangle'),addQuad:wrap('addQuad'),addConvexPolygon:wrap('addConvexPolygon')};
+ 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -227,6 +231,35 @@ export function build(out,d){
  }
  }
 for(let s of sides)for(let i=0;i<4;i++)pier(s*(277+i*61))
+ // Photo-referenced detailing relative to the mapped deck alignment.
+ {
+ const flange=C('e8e6d9'),primary=C0,depth0=girder;
+ const submit=(min,units,put)=>{if(d>=min) {if(triangles+units*12<=budget)put()}};
+ const beamAt=(a,c,width,color=primary,height=width,slot='steel')=>bar(at(...a),at(...c),width,color,slot,height);
+ const block=(x,y,z,dx,dy,dz,color=primary,slot='steel')=>b(...at(x,y,z),dx,dy,dz,color,slot);
+ const edgeStrip=(stage,offset,y,width,height,color,slot='steel')=>{
+   submit(stage,Math.ceil((p.length*8-4)*2/12),()=>{for(const s of sides)ribbon(out,p,slot,width,s*offset,y,y+height,color)})
+ };
+ 
+   edgeStrip(1,v,.854,.252,.124,flange)
+   for(const s of sides){
+    const x=span*.5*s
+    submit(1,3,()=>{
+      block(x,-girder-1.21,0,4.46,1.35,w*1.094,primary,'base')
+      block(x,-girder-1.66,0,4.74,.457,w*1.127,flange,'base')
+      block(x,tower-.54,0,w*.211,.858,w*.326,primary,'base')
+    })
+    for(const t of sides)for(const e of sides)for(let i=1;i<=22;i++){
+      const y=i/22,X=x+t*y*(s===t?half-span/2-.64:span/2-1.4)
+      submit(2,2,()=>{
+       block(X,.05,v*e,.816,.621,.668,primary)
+       block(x,tower*(.63+.37*y),v*e*(.23+.77*.37*(1-y)),1.31,.571,1.22,flange)
+      })
+    }
+   }
+  
+ }
+ 
 }
 
 export const skyline = (out)=>build(out,0);

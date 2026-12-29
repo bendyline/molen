@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stephen_schott_stadium",
+  "kind": "static-structure",
+  "title": "Stephen Schott Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stephen_schott_stadium",
+        "output": "assets/places/9q/9q9/stephen_schott_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0eacd94376d763f3945bcd74f565fb2c886ff00975beed60b68016d28d679355"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stephen_schott_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

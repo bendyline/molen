@@ -1,0 +1,170 @@
+{
+  "id": "tai_mo_shan",
+  "title": "Tai Mo Shan",
+  "assetId": "molen.worldgen.structure.tai_mo_shan",
+  "quallaRank": 2481,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.123,
+    "latitude": 22.4118
+  },
+  "visualBrief": "Tai Mo Shan rises to an open high point with steep wooded flanks.",
+  "referencePages": [
+    "https://qualla.com/a/tai-mo-shan-wp",
+    "https://qualla.com/tai-mo-shan/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13385/7144.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13386/7144.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13385/7145.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13386/7145.png",
+    "https://commons.wikimedia.org/wiki/File:Tai_Mo_Shan_1.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/tai_mo_shan/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 956 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -980,
+      -635,
+      -730
+    ],
+    "max": [
+      980,
+      25.999746322631836,
+      730
+    ]
+  },
+  "size": [
+    1960,
+    660.9997463226318,
+    1460
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:ccc478bcd276a2cd0fc1102b4919382e27c13c539c47cf5884c443f47528d169"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1119.9678306997826,
+        322.69987316131596,
+        1956.0644309934225
+      ],
+      "lookAt": [
+        0,
+        -304.5001268386841,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        169.98909616913963,
+        185.49987316131592,
+        2424.4479510155707
+      ],
+      "lookAt": [
+        0,
+        -304.5001268386841,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        395.68326963578954,
+        2478.6998731613157,
+        408.06042460686024
+      ],
+      "lookAt": [
+        0,
+        -304.5001268386841,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -635,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        -304.5001268386841,
+        0
+      ]
+    },
+    "cameraYaw": 0.07
+  }
+}

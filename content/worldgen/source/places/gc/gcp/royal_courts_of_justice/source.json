@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_courts_of_justice",
+  "kind": "static-structure",
+  "title": "Royal Courts of Justice",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_courts_of_justice",
+        "output": "assets/places/gc/gcp/royal_courts_of_justice/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c8c65637dd3775ab57fd8e587d559e4d60d2138f60503f4e35542116b71e6d4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_courts_of_justice",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

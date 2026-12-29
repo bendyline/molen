@@ -1,0 +1,170 @@
+{
+  "id": "jamaican_blue_mountain_coffee",
+  "title": "Jamaican Blue Mountain Coffee",
+  "assetId": "molen.worldgen.structure.jamaican_blue_mountain_coffee",
+  "quallaRank": 2570,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.66666667,
+    "latitude": 18.1
+  },
+  "visualBrief": "Jamaican coffee country. Steep forested ridges and small clearings on middle slopes of the Blue Mountains.",
+  "referencePages": [
+    "https://qualla.com/a/jamaican-blue-mountain-coffee-wp",
+    "https://qualla.com/jamaican-blue-mountain-coffee/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1175/1838.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1176/1838.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1175/1839.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1176/1839.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4702/7354.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-76.7265619,18.0430686,-76.6067714,18.1569314"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/d7/d71/jamaican_blue_mountain_coffee/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4660,
+      -1139,
+      -4295
+    ],
+    "max": [
+      4660,
+      697.734619140625,
+      4295
+    ]
+  },
+  "size": [
+    9320,
+    1836.734619140625,
+    8590
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:dba077aaf625199130ebc3a4de84633a8f5a405df6c5d7c1743d31b227504bf1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9452.823774192868,
+        2854.967309570313,
+        5051.697407214144
+      ],
+      "lookAt": [
+        0,
+        -220.6326904296875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        6808.628138587221,
+        2109.3673095703125,
+        9338.212308061875
+      ],
+      "lookAt": [
+        0,
+        -220.6326904296875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2624.819835844999,
+        13013.767309570312,
+        644.5530772206669
+      ],
+      "lookAt": [
+        0,
+        -220.6326904296875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1139,
+    "scale": 65,
+    "focus": {
+      "center": [
+        0,
+        -220.6326904296875,
+        0
+      ]
+    },
+    "cameraYaw": 0.6300000000000001
+  }
+}

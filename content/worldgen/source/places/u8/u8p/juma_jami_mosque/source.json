@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.juma_jami_mosque",
+  "kind": "static-structure",
+  "title": "Juma-Jami Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.juma_jami_mosque",
+        "output": "assets/places/u8/u8p/juma_jami_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8aa6f7fea293d6e65b3ebd8a249293afcd324ebf3598599ffe3643e3b5d06234"
+      }
+    ],
+    "generators": [
+      {
+        "id": "juma_jami_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

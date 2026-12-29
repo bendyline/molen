@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lissan_house",
+  "kind": "static-structure",
+  "title": "Lissan House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lissan_house",
+        "output": "assets/places/gc/gce/lissan_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45d49e58ac3ea6e9d2589312e8d03a14532b1b6e1334d3e3910561f5ce6dd27a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lissan_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

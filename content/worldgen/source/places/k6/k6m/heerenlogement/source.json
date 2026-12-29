@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heerenlogement",
+  "kind": "static-structure",
+  "title": "Heerenlogement",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heerenlogement",
+        "output": "assets/places/k6/k6m/heerenlogement/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cde7339afdd0d78408c6957e2f3c43fa0380ca8332fac88c67547ae2cdf2b9bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heerenlogement",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

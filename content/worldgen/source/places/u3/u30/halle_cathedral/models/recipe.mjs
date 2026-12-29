@@ -120,7 +120,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('d7cfc1'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=15, b=36, H=20,pitch=5,style="",bays=9, T=0, tw=0, domes=0, masonry=rgb("c7b499"),topColor=tile;
+  const w=15, b=36, H=20,pitch=5,style="",bays=9, T=0, tw=0, domes=0, masonry=rgb('e9e4d8'),topColor=rgb('464745');
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -183,8 +183,10 @@ export function build(out,d){
     }
     if(has('stripe'))for(let j=1;j<=6;j++)box('trim',0,0,a+.06,b+.06,e*j/7,e*j/7+.3,light);
   }
+  const belfries=[];
   function bell(x,z,h,t){
     const tower=has('spire')?h*.65:h*.94,oct=has('oct');
+    belfries.push({x,z,h,t,tower});
     if(oct)cyl('wall',x,z,0,tower,t*1.08,masonry,8);
     else box('wall',x,z,t,t,0,tower,masonry);
     if(d){
@@ -236,7 +238,14 @@ export function build(out,d){
       if(domes>=7)for(let x of [-1,1])lantern(x*.81*a,0,e+pitch*.45,r*.39,r*.68);
     }
   }
-for(let i=-4;i<=4;i++)hip(out,'roof',0,i*7.74,20.12,6,15.77,3.8,15.61,.14,tile);
+for(let i=-4;i<=4;i++)for(let s of [-1,1]){
+      const F=facade([15.11*s,i*7.74],[0,-s]);
+      arch(F,0,19.781,3.714,6.088,masonry,'wall',.37);
+      if(d)arch(F,0,3.256,2.016,12.046,shade,'window',.271,5.391);
+    }
+
+const room=()=>true;
+
 }
 
 export const skyline = (out)=>build(out,0);

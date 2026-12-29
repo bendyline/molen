@@ -120,7 +120,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('e2cfac'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=32, b=58, H=24,pitch=5,style="aisle onion twin spire",bays=10, T=67, tw=3.2, domes=7, masonry=rgb("ac5740"),topColor=slate;
+  const w=32, b=58, H=24,pitch=5,style="aisle onion twin spire",bays=10, T=67, tw=3.2, domes=7, masonry=rgb('a96845'),topColor=rgb('7e786e');
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -183,8 +183,10 @@ export function build(out,d){
     }
     if(has('stripe'))for(let j=1;j<=6;j++)box('trim',0,0,a+.06,b+.06,e*j/7,e*j/7+.3,light);
   }
+  const belfries=[];
   function bell(x,z,h,t){
     const tower=has('spire')?h*.65:h*.94,oct=has('oct');
+    belfries.push({x,z,h,t,tower});
     if(oct)cyl('wall',x,z,0,tower,t*1.08,masonry,8);
     else box('wall',x,z,t,t,0,tower,masonry);
     if(d){
@@ -211,8 +213,10 @@ export function build(out,d){
     bell(s*(a-.64*tw),b-.81*tw,T,tw);
     if(has('four'))bell(s*(a-.67*tw),-b+tw*.96,T*.98,tw);
   }
+  const domed=[];
   function lantern(x,z,y,r,s){
     const high=y+r*.92;
+    domed.push({x,z,y,r,s,high});
     cyl('wall',x,z,y-pitch-1,high,r,masonry,n);
     if(d>1){
       cyl('trim',x,z,high-.26,high+.05,r+.26,light,n);
@@ -237,6 +241,30 @@ export function build(out,d){
     }
   }
 
+
+const room=()=>true;
+if(d)for(let {x,z,y,r,s,high}of domed)if(room(200)){
+     cyl('trim',x,z,high-.476,high-.251,r+.161,light,n);
+     cyl('trim',x,z,y+.013,y+.148,r+.149,light,n);
+     if(d>1)for(let i=0;i<8;i++)if(room(42)){
+       const t=(i+.5)*Math.PI/4;
+       cyl('trim',x+r*Math.sin(t),z+r*Math.cos(t),y+.051,high-.066,r*.052,light,7);
+     }
+     
+   }
+if(d){
+     const F=front,N=9,span=a*.827;
+     const y=e*.692,h=e*.228;
+     for(let j=0;j<N;j++)if(room(182)){
+       const u=span*(2*j+1-N)/N,w0=.581*span/N,H0=h*(j===N>>1?1.131:1);
+       arch(F,u,y-.036,w0*1.24,H0+.181,light,'trim',.429);
+       arch(F,u,y,w0,H0,shade,'window',.513);
+       if(d>1){
+         band('trim',F,u,.044,y,y+H0-.14,light,.581);
+         band('trim',F,u,w0*1.322,y-.177,y,light,.636);
+       }
+     }
+   }
 }
 
 export const skyline = (out)=>build(out,0);

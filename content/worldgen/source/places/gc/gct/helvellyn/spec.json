@@ -1,0 +1,171 @@
+{
+  "id": "helvellyn",
+  "title": "Helvellyn",
+  "assetId": "molen.worldgen.structure.helvellyn",
+  "quallaRank": 2635,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.0160527777778,
+    "latitude": 54.527230555556
+  },
+  "visualBrief": "Helvellyn high crest above steep grassy ridges and eastern corries.",
+  "referencePages": [
+    "https://qualla.com/a/helvellyn-wp",
+    "https://qualla.com/helvellyn/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2013/1304.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2014/1304.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2013/1305.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2014/1305.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8054/5219.png",
+    "https://commons.wikimedia.org/wiki/File:Ascent_of_Helvellyn,_Lake_District_-_June_09.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gct/helvellyn/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A weighted local interpolation reduces stepping between quantized elevation controls while retaining the original outer boundaries.",
+    "Red Tarn and the edge of Thirlmere follow flat DEM zones near 716 m and 179 m. Rocky crags and vegetation are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2650,
+      -712,
+      -2520
+    ],
+    "max": [
+      2650,
+      82.99980926513672,
+      2520
+    ]
+  },
+  "size": [
+    5300,
+    794.9998092651367,
+    5040
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:25bf62b7d97981a8fdcb962fd74a277e2f8b35649892f784e51675b96776dd80"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5856.289716336012,
+        1805.4999046325684,
+        1689.0517334697183
+      ],
+      "lookAt": [
+        0,
+        -314.50009536743164,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4893.794584448488,
+        1010.4999046325684,
+        4386.565691429076
+      ],
+      "lookAt": [
+        0,
+        -314.50009536743164,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1536.2712016406213,
+        7211.499904632568,
+        47.326472609750425
+      ],
+      "lookAt": [
+        0,
+        -314.50009536743164,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -712,
+    "scale": 37,
+    "focus": {
+      "center": [
+        0,
+        -314.50009536743164,
+        0
+      ]
+    },
+    "cameraYaw": 0.8400000000000001
+  }
+}

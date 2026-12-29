@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.byodo_in_hawaii",
+  "kind": "static-structure",
+  "title": "Byodo-In Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.byodo_in_hawaii",
+        "output": "assets/places/87/87z/byodo_in_hawaii/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d5e402f8d4ccb539f5c7b740986c3efd3a65333a6939faed59621a90904fdea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "byodo_in_hawaii",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

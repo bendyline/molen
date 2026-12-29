@@ -1,0 +1,224 @@
+{
+  "id": "creek_national_capitol",
+  "title": "Creek National Capitol",
+  "assetId": "molen.worldgen.structure.creek_national_capitol",
+  "quallaRank": 1005,
+  "category": "civic building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.97223359,
+    "latitude": 35.62286739
+  },
+  "visualBrief": "Creek National Capitol — 2-level study with cupola, portico.",
+  "referencePages": [
+    "https://qualla.com/a/creek-national-capitol-wp",
+    "https://www.openstreetmap.org/way/256869507",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3824/6454.png",
+    "https://commons.wikimedia.org/wiki/File:Muscogee_(Creek)_Nation_Council_House.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9y/9y7/creek_national_capitol/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 9 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.371485710144043,
+      -0.6899999976158142,
+      -10.860374450683594
+    ],
+    "max": [
+      12.371485710144043,
+      19.611839294433594,
+      14.652400016784668
+    ]
+  },
+  "size": [
+    24.742971420288086,
+    20.301839292049408,
+    25.51277446746826
+  ],
+  "mesh": {
+    "triangles": 10812,
+    "vertices": 21804,
+    "materials": 3,
+    "bytes": 917136,
+    "sha256": "sha256:59ced7164bee693c1963c6aee64809b2706469353e9b60083496333836bf9e06"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        15.322633470450038,
+        23.736103516817096,
+        26.898550045768786
+      ],
+      "lookAt": [
+        0,
+        9.46091964840889,
+        1.9067001342773438
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3.1556679817279414,
+        15.833769589662552,
+        33.35812082602385
+      ],
+      "lookAt": [
+        0,
+        9.46091964840889,
+        1.9067001342773438
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5.303059157226497,
+        45.65870731472969,
+        7.057108615888917
+      ],
+      "lookAt": [
+        0,
+        9.46091964840889,
+        1.9067001342773438
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        9.46091964840889,
+        1.9067001342773438
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

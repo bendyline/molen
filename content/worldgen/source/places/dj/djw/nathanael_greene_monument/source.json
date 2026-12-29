@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nathanael_greene_monument",
+  "kind": "static-structure",
+  "title": "Nathanael Greene Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nathanael_greene_monument",
+        "output": "assets/places/dj/djw/nathanael_greene_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0994ed9412d58fbe7c070775a79253d38f7d3272f17ac55dfc9d81003f4a328a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nathanael_greene_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

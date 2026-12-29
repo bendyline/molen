@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saatchi_gallery",
+  "kind": "static-structure",
+  "title": "Saatchi Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saatchi_gallery",
+        "output": "assets/places/gc/gcp/saatchi_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7756d227c1732694050c17c9f9bc79115919c79c9871321a7942e9f3d0cbdbc8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saatchi_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

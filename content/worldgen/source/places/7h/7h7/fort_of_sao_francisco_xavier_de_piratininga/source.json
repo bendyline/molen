@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_of_sao_francisco_xavier_de_piratininga",
+  "kind": "static-structure",
+  "title": "Fort of Sao Francisco Xavier de Piratininga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_of_sao_francisco_xavier_de_piratininga",
+        "output": "assets/places/7h/7h7/fort_of_sao_francisco_xavier_de_piratininga/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:147511e0a9cf93192fdeb167d4727f9f6a93f69d632a85b461661fd365af692d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_of_sao_francisco_xavier_de_piratininga",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

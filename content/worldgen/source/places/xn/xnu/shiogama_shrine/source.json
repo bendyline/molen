@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shiogama_shrine",
+  "kind": "static-structure",
+  "title": "Shiogama shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shiogama_shrine",
+        "output": "assets/places/xn/xnu/shiogama_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a33b25f5002871899f2dba49e58f3b4224a8a633acb6c1c226465603423d70d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shiogama_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

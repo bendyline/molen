@@ -1,0 +1,214 @@
+{
+  "id": "autostadt",
+  "title": "Autostadt",
+  "assetId": "molen.worldgen.structure.autostadt",
+  "quallaRank": 1265,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.79537706,
+    "latitude": 52.43380392
+  },
+  "visualBrief": "Twin 60 m glazed car towers, visible garage decks, radial colored cars and vertical lift tracks.",
+  "referencePages": [
+    "https://qualla.com/a/autostadt-wp",
+    "https://www.openstreetmap.org/relation/19391704",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8683/5379.png",
+    "https://commons.wikimedia.org/wiki/File:Wolfsburg_Jun_2012_010_(Autostadt).JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1r/autostadt/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Selected exterior, section or symbolic exhibit. Original geometric study with estimated dimensions, colors, headings and details. ",
+    "Visible massing and material values read from distant views. Bay spacing, offsets and fine decoration approximated on the existing site anchor."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -36.77000045776367,
+      -0.800000011920929,
+      -15.770000457763672
+    ],
+    "max": [
+      36.77000045776367,
+      60.56999969482422,
+      15.770000457763672
+    ]
+  },
+  "size": [
+    73.54000091552734,
+    61.36999970674515,
+    31.540000915527344
+  ],
+  "mesh": {
+    "triangles": 51192,
+    "vertices": 109752,
+    "materials": 1,
+    "bytes": 4566912,
+    "sha256": "sha256:7d67cf42617c3dfdb16cf67c4884f435fa86e40f319ad57a0d5bf589d18f27d2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        44.739152200143515,
+        71.45579940199852,
+        72.97141050261766
+      ],
+      "lookAt": [
+        0,
+        29.774999231100082,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        9.213945527047802,
+        48.38249930739403,
+        91.83211880336533
+      ],
+      "lookAt": [
+        0,
+        29.774999231100082,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        15.483916078725642,
+        135.46559966444968,
+        15.038205370904983
+      ],
+      "lookAt": [
+        0,
+        29.774999231100082,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.800000011920929,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        29.774999231100082,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

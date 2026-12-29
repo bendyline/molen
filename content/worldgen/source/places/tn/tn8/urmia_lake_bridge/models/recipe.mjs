@@ -103,8 +103,12 @@ export const site={
   ],
   "fitEndpoints": true
 };
-const form={"style":"bow","span":91,"tower":21,"pierCount":25,"shade":"a65b3e","h":20,"fork":0,"girder":1.49};
+const form={"style":"bow","span":91,"tower":21,"pierCount":25,"shade":"805748","h":20,"fork":0,"girder":1.49};
 export function build(out,d){
+ const target=out,budget=[995,3980,15970,63950][d];let triangles=0;
+ const wrap=name=>(slot,material,pts,...args)=>{triangles+=pts.length-2;target[name](slot,material,pts,...args)};
+ out={addTriangle:wrap('addTriangle'),addQuad:wrap('addQuad'),addConvexPolygon:wrap('addConvexPolygon')};
+ 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -154,6 +158,27 @@ export function build(out,d){
  pier(s*span*.5,w*.39)
  }
 
+ // Photo-referenced detailing relative to the mapped deck alignment.
+ {
+ const flange=C('d5c7b3'),primary=C0,depth0=girder;
+ const submit=(min,units,put)=>{if(d>=min) {if(triangles+units*12<=budget)put()}};
+ const beamAt=(a,c,width,color=primary,height=width,slot='steel')=>bar(at(...a),at(...c),width,color,slot,height);
+ const block=(x,y,z,dx,dy,dz,color=primary,slot='steel')=>b(...at(x,y,z),dx,dy,dz,color,slot);
+ const edgeStrip=(stage,offset,y,width,height,color,slot='steel')=>{
+   submit(stage,Math.ceil((p.length*8-4)*2/12),()=>{for(const s of sides)ribbon(out,p,slot,width,s*offset,y,y+height,color)})
+ };
+ 
+ edgeStrip(1,w*.495,-.316,.27,.293,flange)
+ edgeStrip(2,w*.458,-depth0-.094,.422,.173,primary)
+ const joints=Math.max(6,Math.min(168,Math.round(L/5.76)))
+ for(let i=0;i<joints;i++)submit(2,3,()=>{
+  const x=L*((i+.5)/joints-.5)
+  for(let s of sides)beamAt([x,-depth0,s*w*.338],[x,-.257,s*w*.503],.191,primary,.216)
+  beamAt([x,-depth0,-v],[x,-depth0,v],.15,flange,.176)
+ })
+
+ }
+ 
 }
 
 export const skyline = (out)=>build(out,0);

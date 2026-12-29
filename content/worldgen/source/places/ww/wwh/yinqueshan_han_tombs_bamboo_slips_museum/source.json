@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yinqueshan_han_tombs_bamboo_slips_museum",
+  "kind": "static-structure",
+  "title": "Yinqueshan Han Tombs Bamboo Slips Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yinqueshan_han_tombs_bamboo_slips_museum",
+        "output": "assets/places/ww/wwh/yinqueshan_han_tombs_bamboo_slips_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f5da440bcd925a1d0c9e803231f99ea5302fbeef3f7912d6e7ee21f0066868c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yinqueshan_han_tombs_bamboo_slips_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

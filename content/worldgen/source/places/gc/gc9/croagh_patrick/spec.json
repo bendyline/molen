@@ -1,0 +1,171 @@
+{
+  "id": "croagh_patrick",
+  "title": "Croagh Patrick",
+  "assetId": "molen.worldgen.structure.croagh_patrick",
+  "quallaRank": 1220,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -9.6584,
+    "latitude": 53.7595
+  },
+  "visualBrief": "Croagh Patrick. Pilgrimage path climbing a 764 m quartzite pyramid topped with a small white chapel.",
+  "referencePages": [
+    "https://qualla.com/a/croagh-patrick-wp",
+    "https://www.openstreetmap.org/#map=15/53.7595/-9.6584",
+    "https://qualla.com/croagh-patrick/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1937/1319.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1938/1319.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1937/1320.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1938/1320.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7752/5279.png",
+    "https://commons.wikimedia.org/wiki/File:Croagh_Patrick_in_2002.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gc9/croagh_patrick/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Estimated chapel ridge, porch, windows, cross and summit grading. The trail is widened for distant viewing.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2010,
+      -733,
+      -1685
+    ],
+    "max": [
+      2010,
+      8.470000267028809,
+      1685
+    ]
+  },
+  "size": [
+    4020,
+    741.4700002670288,
+    3370
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:3b623fc96ae6a9b4b7aae86a06e47e0a365be8d0a68f160dcebd0b7f97675106"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3190.216648983717,
+        964.3350001335145,
+        -3345.840213241974
+      ],
+      "lookAt": [
+        0,
+        -362.2649998664856,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4666.655370386323,
+        642.7350001335144,
+        -1752.3009713072965
+      ],
+      "lookAt": [
+        0,
+        -362.2649998664856,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        570.7367502384496,
+        5346.135000133514,
+        -1016.5378507105643
+      ],
+      "lookAt": [
+        0,
+        -362.2649998664856,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -733,
+    "scale": 28,
+    "focus": {
+      "center": [
+        0,
+        -362.2649998664856,
+        0
+      ]
+    },
+    "cameraYaw": 1.93
+  }
+}

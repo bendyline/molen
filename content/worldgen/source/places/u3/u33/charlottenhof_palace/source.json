@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charlottenhof_palace",
+  "kind": "static-structure",
+  "title": "Charlottenhof Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charlottenhof_palace",
+        "output": "assets/places/u3/u33/charlottenhof_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5dbeb5733d1271acb2c413c90dd7c45f3415bbdb8034df0c6ede62d9a1cb30ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charlottenhof_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

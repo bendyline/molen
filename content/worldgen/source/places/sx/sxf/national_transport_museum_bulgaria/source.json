@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_transport_museum_bulgaria",
+  "kind": "static-structure",
+  "title": "National Transport Museum, Bulgaria",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_transport_museum_bulgaria",
+        "output": "assets/places/sx/sxf/national_transport_museum_bulgaria/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2195da4119584db38a91ebb94841d9c02ce8c5cdcccb0a0257c2d8e9b088e70"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_transport_museum_bulgaria",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

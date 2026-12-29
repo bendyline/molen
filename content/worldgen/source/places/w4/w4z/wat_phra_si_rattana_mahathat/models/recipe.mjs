@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=10,b=22,H=6,h=6,levels=2,timber=tile,tiles=gold,step=0.78;
+  const w=10,b=22,H=6,h=6,levels=2,timber=rgb("943c2c"),tiles=rgb("675443"),step=0.78;
   box('foundation',0,0,w,b,0,.96,stone);
   for(let i=0;i<levels;i++){
     const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
@@ -177,6 +177,15 @@ export function build(out,d){
   }
   if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
 for(let s of [-1,1])for(let j of [-1,1])cyl('trim',s*(w-.33),j*(b-.5),6.33,10,.28,gold,n,.05);
+
+
+if(d)for(let i=0;i<levels;i++){
+      const X=w*step**i,Z=b*step**i,e=.91+i*(H+h*.56)+H;
+      for(let [F,u] of walls(0,0,X,Z)){
+        band('trim',F,0,u+.083,e-.214,e+.178,gold,.102);
+        for(let s of [-1,1])for(let j=0;j<6;j++)band('trim',F,s*(u-.687+.161*j),.102,e-.165+j*j*.055,e+.347+j*j*.06,gold,.246);
+      }
+    }
 }
 
 export const skyline = (out)=>build(out,0);

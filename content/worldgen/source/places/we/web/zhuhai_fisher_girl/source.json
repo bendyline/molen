@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zhuhai_fisher_girl",
+  "kind": "static-structure",
+  "title": "Zhuhai Fisher Girl",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zhuhai_fisher_girl",
+        "output": "assets/places/we/web/zhuhai_fisher_girl/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9b22631992360d66790520593cbcc65176d6fe45132c4d88c956143dd025cd2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zhuhai_fisher_girl",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

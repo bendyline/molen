@@ -1,0 +1,171 @@
+import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+export const surfaces={
+ stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
+ base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
+ steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
+ glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
+ roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
+ wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
+}
+// Closed rectangular section with its long axis along the line from A to B.
+function beam(out,slot,A,B,w,h,c){
+ const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
+ const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
+ const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
+ const L=loop(A),R=loop(B);
+ for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
+ quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
+}
+
+function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
+ const a=(w+.57)/2,b=(l+.57)/2;
+ const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
+ const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
+ for(let j=0;j<4;j++){
+  const k=(j+1)%4;
+  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
+  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
+ }
+ quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
+}
+
+
+export const site={
+  "id": "sheikh_ahmad_e_jami_mausoleum",
+  "title": "Sheikh Ahmad-e Jami Mausoleum",
+  "description": "Grand blue-tiled pointed iwan, twin rooftop turrets and adjacent ribbed gunbad",
+  "anchor": [
+    60.62894201,
+    35.24712635
+  ],
+  "heading": -111,
+  "estimates": [
+    "Offset from the story by -48 m east and 21 m south using the mapped reference. Local X heads -111 degrees clockwise from east. Fit local zero to terrain at the anchor.",
+    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "sources": [
+    {
+      "url": "https://qualla.com/a/sheikh-ahmad-e-jami-mausoleum-wp",
+      "license": "Qualla local story overlay. Factual references only.",
+      "facts": "Sheikh Ahmad-e Jami Mausoleum article coordinate 60.62947,35.247315. Grand Iwan about 33 m high with two turrets, blue and white tilework, open tomb and 10 m square domed chamber. Main portal faces away from the mapped mosque."
+    },
+    {
+      "url": "https://en.wikipedia.org/?curid=44215852",
+      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
+      "facts": "Reference article identified in the Qualla story for Sheikh Ahmad-e Jami Mausoleum."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/1555879541",
+      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
+      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 17593741923957, مزار شیخ احمد جامی bounds -48, 21, -48, 21 m in local east and south offsets from story."
+    }
+  ]
+};
+const form={};
+export function build(out,d){
+ const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
+ const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
+ const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
+
+ // Measure generated triangles while choosing the number of real fittings at each distance.
+ let used=0;const writer=out;
+ const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
+ out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
+ const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
+ 
+ // House elements keep useful features at a distance. Complete groups of smaller details
+ // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
+ const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
+ const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
+ const shade=(color,a)=>color.map(v=>a*v);
+ const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
+
+ const blocks=(x,z,y,w,t,h,c,rise=.31)=>{
+ let M=Math.max(2,Math.round(h/rise)),H=h/M;
+ for(let q=0;q<M;q++)for(let s of sides)for(let side of [1,0]){
+ const L=side?w:t,l=Math.max(1,Math.round(L/(rise*2.3))),Z=(side?t:w)*.5+.009;
+ defer(7,12*l,()=>{for(let k=0;k<l;k++){
+ let a=k===0?0:(k-(q%2)*.5)*L/l,b1=k===l-1?L:(k+1-(q%2)*.5)*L/l;
+ let X=(a+b1-L)*.5,dy=(b1-a)*.975,cl=shade(c,.87+.113*(1+cos(k*7.73+q*21))),Y=y+H*q;
+ if(side)b(x+X,Y,z+Z*s,dy,H*.957,.069,cl,'stone');else b(x+Z*s,Y,z+X,.068,H*.957,dy,cl,'stone')
+ }})
+ }
+ };
+
+ // Arch opening. Follow one continuous intrados and close the wall up to a horizontal coping.
+ const portal=(x,z,r,y,rise,h,t,c,trim=c,point=.0,n=[10,22,43,75][d])=>{
+ const edge=(j,s,b=0,offset=.0)=>{
+ const a=(j/n-.5)*Math.PI;
+ return [x+r*sin(a),y+rise*cos(a)*(1-point*Math.abs(sin(a)))+offset,z+s*(t*.5+b)]
+ };
+ const profile=j=>[edge(j,1),edge(j,-1),[edge(j,-1)[0],h,z-t*.5],[edge(j,1)[0],h,z+t*.5]];
+ for(let i=0;i<n;i++){
+ let a=profile(i),b=profile(i+1);
+ for(let u=0;u<4;u++){let k=(u+1)%4;tri(out,'stone',a[u],a[k],b[k],c);tri(out,'stone',a[u],b[k],b[u],c)}
+ if(i===0)quad4(out,'stone',...a.reverse(),c);if(i===n-1)quad4(out,'stone',...b,c);
+ for(let s of sides){
+ let D=r*.146;
+ defer(0,12,()=>f(...edge(i,s,.061,D*.5),...edge(i+1,s,.061,D*.5),.23,D,trim,'stone'));
+ for(let k of [1.36,1.71])defer(2,12,()=>f(...edge(i,s,.058,k*D),...edge(i+1,s,.058,k*D),.296,.17*D,trim,'stone'))
+ for(let k=0;k<4;k++)defer(4,12,()=>f(...edge(i+(k+.03)/4,s,.159,D*.54),...edge(i+(k+.97)/4,s,.159,D*.54),.109,.74*D,shade(trim,1+.14*sin(i+k)),'stone'))
+ }
+ let K=Math.ceil(t/.48);
+ for(let k=0;k<K;k++){
+ let U=2*(k+.5)/K-1;
+ defer(6,12,()=>f(...edge(i+.013,U,0,-.012),...edge(i+.987,U,0,-.012),t*.965/K,.069,shade(c,.97+.18*sin(k*11+i)),'stone'))
+ }
+ }
+ };
+
+ const dome=(x,z,y,r,rise,c,flutes=0,n=[10,20,36,70][d])=>{
+ const m=[4,7,12,28][d],profile=Array.from({length:m+1},(_,i)=>{
+ let a=i/m*1.539;return [y+rise*sin(a),r*cos(a)]
+ });
+ l(x,z,profile,c,'roof',n);
+ if(flutes)for(let k=0;k<flutes;k++){
+ let a=k*tau/flutes;
+ for(let i=0;i<m;i++){
+ let point=j=>[x+profile[j][1]*cos(a),profile[j][0],z+profile[j][1]*sin(a)];
+ defer(3,12,()=>f(...point(i),...point(i+1),r*.023,r*.018,shade(c,1.32),'roof'))
+ }
+ }
+ };
+const tile=C('366a9d');
+ portal(0,0,7.45,16,12.3,33,7.8,P,tile,.29);
+ b(0,-.1,-9,10,11.2,10,P,'stone');dome(0,-9,11,5.15,5.4,P,16);
+ b(0,-.23,-3.74,15.3,27.5,.54,C('816c58'),'stone');
+ for(let s of sides){
+ let x=9.43*s;b(x,-.32,0,4.16,33.36,7.83,P,'stone');b(x,-.12,3.934,4.16,33.19,.17,tile,'stone');
+ b(x*1.17,0,4.04,.238,32.74,.14,W,'stone');b(x*.838,0,4.04,.219,32.74,.137,W,'stone');
+ l(x,0,[[32.85,1.31],[36.51,1.19],[36.63,1.42],[37.21,1.42],[37.47,.97]],P,'stone');
+ dome(x,0,37.39,1.03,.76,tile,8);
+ b(s*17.55,-.08,-3,12.37,8.14,13.4,Q,'stone');
+ for(let j=0;j<7;j++)defer(1,12,()=>b(s*(12.51+j*1.71),1,3.72,.88,4,.234,oak,'stone'));
+ blocks(s*17.55,-3,.01,12.37,13.4,7.99,Q,.34);
+ for(let j=0;j<92;j++)for(let a of [-1,0,1]){
+ let r=x+1.095*a,y=.28+j*.351;
+ defer(4,24,()=>{f(r-.29,y,4.09,r,y+.17,4.09,.049,.053,mint,'stone');f(r,y+.17,4.09,r+.31,y+.014,4.09,.049,.047,W,'stone')})
+ }
+ }
+ for(let y of [29.87,31.83,32.54])b(0,y,4.032,23.14,.42,.238,tile,'stone');
+ b(0,-.13,11,2.57,1.16,4.8,W,'stone');
+ for(let i=0;i<72;i++)defer(3,12,()=>b((i-35.5)*.316,31.81,4.159,.21,.295,.063,W,'stone'))
+ 
+  function exteriorDetails(){
+    if(d)for(let j=-10;j<=10;j++)for(let s of sides){
+      let x=j*1.059
+      f(x-.51,30.926,4.109,x,30.926+.418*s,4.109,.147,.118,W,'stone')
+      f(x,30.926+.418*s,4.109,x+.51,30.926,4.109,.147,.118,C('6bb6cf'),'stone')
+    }
+  }
+  exteriorDetails();
+  fill()
+}
+
+export const skyline = (out)=>build(out,0);
+export const district = (out)=>build(out,1);
+export const street = (out)=>build(out,2);
+export const closeup = (out)=>build(out,3);
+export const buildMaster = closeup;

@@ -1,0 +1,169 @@
+{
+  "id": "ma_on_shan_peak",
+  "title": "Ma On Shan Peak",
+  "assetId": "molen.worldgen.structure.ma_on_shan_peak",
+  "quallaRank": 2356,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.252,
+    "latitude": 22.4089
+  },
+  "visualBrief": "The high saddle and twin shoulders of Ma On Shan, above Tolo Harbour.",
+  "referencePages": [
+    "https://qualla.com/a/ma-on-shan-peak-wp",
+    "https://qualla.com/ma-on-shan-peak/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6695/3572.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6696/3572.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13391/7145.png",
+    "https://commons.wikimedia.org/wiki/File:MaOnShan_Racecourse.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/ma_on_shan_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 702 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1730,
+      -687,
+      -1500
+    ],
+    "max": [
+      1730,
+      32.99999237060547,
+      1500
+    ]
+  },
+  "size": [
+    3460,
+    719.9999923706055,
+    3000
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:7bad3d89adb6cac645b93afd1bf462d11bfaf0d413c4426e3737ea750ddb410d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1700.5445434504086,
+        814.7999961853027,
+        -3597.3030530858864
+      ],
+      "lookAt": [
+        0,
+        -327.00000381469727,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        36.070454104016335,
+        537.9999961853027,
+        -4290.248370705445
+      ],
+      "lookAt": [
+        0,
+        -327.00000381469727,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -639.9331021217608,
+        4586.199996185303,
+        -772.8500403110683
+      ],
+      "lookAt": [
+        0,
+        -327.00000381469727,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -687,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -327.00000381469727,
+        0
+      ]
+    },
+    "cameraYaw": -3.1500000000000004
+  }
+}

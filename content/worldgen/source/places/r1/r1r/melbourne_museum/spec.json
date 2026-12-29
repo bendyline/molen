@@ -1,0 +1,224 @@
+{
+  "id": "melbourne_museum",
+  "title": "Melbourne Museum",
+  "assetId": "molen.worldgen.structure.melbourne_museum",
+  "quallaRank": 1274,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 144.97168987,
+    "latitude": -37.8031904
+  },
+  "visualBrief": "Melbourne Museum — Long glass wall sheltered by an oversailing open grid of slender exposed steel beams.",
+  "referencePages": [
+    "https://qualla.com/a/melbourne-museum-wp",
+    "https://www.openstreetmap.org/way/4817074",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14789/10052.png",
+    "https://commons.wikimedia.org/wiki/File:Melbourne_Museum_Building.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r1/r1r/melbourne_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 14 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -123.55414581298828,
+      -0.8679999709129333,
+      -65.53804779052734
+    ],
+    "max": [
+      123.55414581298828,
+      18.93000030517578,
+      76.22705078125
+    ]
+  },
+  "size": [
+    247.10829162597656,
+    19.798000276088715,
+    141.76509857177734
+  ],
+  "mesh": {
+    "triangles": 18000,
+    "vertices": 36008,
+    "materials": 3,
+    "bytes": 1514736,
+    "sha256": "sha256:c64e5270a4fc5b10f851f9952b8a4a4e4d9e252fb4017037625014bae7a91322"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        148.48631209944568,
+        147.3668424522877,
+        244.0289930717747
+      ],
+      "lookAt": [
+        0,
+        9.031000167131424,
+        1.8416671752929688
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        30.580480941525813,
+        70.78807261586189,
+        306.6264470117365
+      ],
+      "lookAt": [
+        0,
+        9.031000167131424,
+        1.8416671752929688
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        51.39010200957509,
+        359.8111716759205,
+        51.75248457590958
+      ],
+      "lookAt": [
+        0,
+        9.031000167131424,
+        1.8416671752929688
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.8679999709129333,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        9.031000167131424,
+        1.8416671752929688
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

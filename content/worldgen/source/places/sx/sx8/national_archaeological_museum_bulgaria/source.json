@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_archaeological_museum_bulgaria",
+  "kind": "static-structure",
+  "title": "National Archaeological Museum, Bulgaria",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_archaeological_museum_bulgaria",
+        "output": "assets/places/sx/sx8/national_archaeological_museum_bulgaria/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca5f6adb81e3129a2abfaeb6b5997bd30e6ff61ebc45453b7cb6a7a36e7655ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_archaeological_museum_bulgaria",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

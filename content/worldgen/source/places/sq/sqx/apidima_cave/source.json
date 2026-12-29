@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.apidima_cave",
+  "kind": "static-structure",
+  "title": "Apidima Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.apidima_cave",
+        "output": "assets/places/sq/sqx/apidima_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d5bc0d79f46507905e60523be8a441fa7d932e793f71eafa70dc6d65ae127e5a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "apidima_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rob_roy_glacier",
+  "kind": "static-structure",
+  "title": "Rob Roy Glacier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rob_roy_glacier",
+        "output": "assets/places/rb/rb0/rob_roy_glacier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2d350231a489022dd886d6b171647e19d412c29b69b8660874b562ed8215f2c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rob_roy_glacier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

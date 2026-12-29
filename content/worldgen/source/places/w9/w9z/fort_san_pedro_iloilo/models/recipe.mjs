@@ -122,7 +122,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const stone=rgb('a28d74'),cap=rgb('ccb994'),dark=rgb('70685c'),cream=rgb('e0d3b5'),green=rgb('377966'),blue=rgb('3d8bae');
+ const stone=rgb('aaa088'),cap=rgb('ccb994'),dark=rgb('70685c'),cream=rgb('e0d3b5'),green=rgb('377966'),blue=rgb('d6d0bd');
  const b=(...a)=>block(out,...a);
  b('yard',0,-.65,0,49,.86,49,rgb('bfab85'));
  for(const [x,z] of [[1,1],[-1,1],[-1,-1],[1,-1]]){
@@ -151,7 +151,14 @@ export function build(out,d){
    if(d)fbox(out,'cap',F,i*w,(i+.989)*w,h-.08,h+.19,-1.44,1.41,i%3?cap:dark,{bottom:true});
   }
  }
- b('stone',-19,2.94,24,3.14,1.35,3.11,cap);
+ 
+ b('stone',-19,2.94,24,3.16,1.35,3.13,cap);
+ b('stone',-19,4.15,24,2.86,.39,2.84,cream);
+ b('cap',-19,4.48,24,2.41,.14,2.37,stone);
+ for(let s of [-1,1]){
+   beam(out,'cap',[-19,7.07,24],[-19+s*1.58,7.38,24],.42,.51,blue);
+   if(d>1)beam(out,'cap',[-19+s*1.47,7.35,24],[-19+s*1.97,7.52,24],.24,.2,cream);
+ }
  turn(out,'metal',-19,24,[[4.13,1.22],[6.41,.54],[7.22,.71],[7.72,.29]],[6,10,16,23][d],blue);
  turn(out,'cap',-19,24.19,[[7.31,.19],[7.86,.423],[8.17,.21]],8,cream);
  b('stone',9,.16,14,8.19,.53,6.8,cap);

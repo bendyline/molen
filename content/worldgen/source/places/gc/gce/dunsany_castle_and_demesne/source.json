@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dunsany_castle_and_demesne",
+  "kind": "static-structure",
+  "title": "Dunsany Castle and Demesne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dunsany_castle_and_demesne",
+        "output": "assets/places/gc/gce/dunsany_castle_and_demesne/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d59b3cb48ec0e9f602064bc81632794f9232665f6c048776035a84718f953073"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dunsany_castle_and_demesne",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rock_of_ages_light",
+  "kind": "static-structure",
+  "title": "Rock of Ages Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rock_of_ages_light",
+        "output": "assets/places/f0/f08/rock_of_ages_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07ec39a6c1a9972e6394b2fa6890dd6de2388aae260dff0e7be609c858be038c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rock_of_ages_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

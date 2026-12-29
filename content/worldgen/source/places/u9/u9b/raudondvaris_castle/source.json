@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.raudondvaris_castle",
+  "kind": "static-structure",
+  "title": "Raudondvaris Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.raudondvaris_castle",
+        "output": "assets/places/u9/u9b/raudondvaris_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d828ac594b2234058d6ce6b16e514dffb3a39e8400e15949c7a09e30fa436bc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "raudondvaris_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

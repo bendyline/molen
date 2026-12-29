@@ -1,0 +1,170 @@
+{
+  "id": "turtle_mountain_indian_reservation",
+  "title": "Turtle Mountain Indian Reservation",
+  "assetId": "molen.worldgen.structure.turtle_mountain_indian_reservation",
+  "quallaRank": 1658,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -99.78361111111111,
+    "latitude": 48.85
+  },
+  "visualBrief": "Rolling Turtle Mountain uplands, grass and scattered woodland among shallow lakes.",
+  "referencePages": [
+    "https://qualla.com/a/turtle-mountain-indian-reservation-wp",
+    "https://qualla.com/turtle-mountain-indian-reservation/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/455/704.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/456/704.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/455/705.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/456/705.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3650/5637.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-99.9089316,48.767535,-99.6582906,48.932465"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/cb/cb9/turtle_mountain_indian_reservation/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative upland excerpt. Several flat lake surfaces are inferred from rounded elevation contours. Land use is approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6750,
+      -109,
+      -6700
+    ],
+    "max": [
+      6750,
+      64.3703842163086,
+      6700
+    ]
+  },
+  "size": [
+    13500,
+    173.3703842163086,
+    13400
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:738ab6fcdd1c5dd5503a9bc4fe38d337335f677740e90a094901bf4f5990a822"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3690.3332752812644,
+        6457.685192108154,
+        15080.022059577761
+      ],
+      "lookAt": [
+        0,
+        -22.314807891845703,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3489.6187234237073,
+        3352.6851921081543,
+        16372.237512482241
+      ],
+      "lookAt": [
+        0,
+        -22.314807891845703,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1842.5003521900835,
+        19147.685192108154,
+        3454.333141458625
+      ],
+      "lookAt": [
+        0,
+        -22.314807891845703,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -109,
+    "scale": 94,
+    "focus": {
+      "center": [
+        0,
+        -22.314807891845703,
+        0
+      ]
+    },
+    "cameraYaw": -0.21000000000000002
+  }
+}

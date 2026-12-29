@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nakkila_church",
+  "kind": "static-structure",
+  "title": "Nakkila Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nakkila_church",
+        "output": "assets/places/u6/u6z/nakkila_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1722bee6f3f16d1823680cd27053d1aaf080f2403d17ebc5b035b59cd633ed5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nakkila_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

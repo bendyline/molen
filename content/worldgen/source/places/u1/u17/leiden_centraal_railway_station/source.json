@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leiden_centraal_railway_station",
+  "kind": "static-structure",
+  "title": "Leiden Centraal railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leiden_centraal_railway_station",
+        "output": "assets/places/u1/u17/leiden_centraal_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:56b4d3c8a817bcdaca19066fd63f3b1e140ba7c4ba76a58f9e8795920f4e8b3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leiden_centraal_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

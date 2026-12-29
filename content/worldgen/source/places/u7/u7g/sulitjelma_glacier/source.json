@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sulitjelma_glacier",
+  "kind": "static-structure",
+  "title": "Sulitjelma Glacier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sulitjelma_glacier",
+        "output": "assets/places/u7/u7g/sulitjelma_glacier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:258fa43c6352c699d2ded1673764650dd7cfe7850ecc0b191b51cb65eb26cb3c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sulitjelma_glacier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "chatterbox_falls",
+  "title": "Chatterbox Falls",
+  "assetId": "molen.worldgen.structure.chatterbox_falls",
+  "quallaRank": 1524,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.770556,
+    "latitude": 50.206111
+  },
+  "visualBrief": "Chatterbox Falls. Wide cascade on Loquilts Creek at the head of Princess Louisa Inlet.",
+  "referencePages": [
+    "https://qualla.com/a/chatterbox-falls-wp",
+    "https://www.openstreetmap.org/#map=15/50.206111/-123.770556",
+    "https://qualla.com/chatterbox-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5117/11083.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5118/11083.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5117/11084.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5118/11084.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2559/5541.png",
+    "https://commons.wikimedia.org/wiki/File:Chatterbox_Falls_from_distance.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0z/chatterbox_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -155,
+      -17,
+      -150
+    ],
+    "max": [
+      155,
+      77.44546508789062,
+      150
+    ]
+  },
+  "size": [
+    310,
+    94.44546508789062,
+    300
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:c912794d74d9f1b9a21e9f7c06f4cb1aa859bbe11ead0ba28600d67a9a1478d4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        81.27398714029465,
+        179.0227325439453,
+        347.1120698194161
+      ],
+      "lookAt": [
+        0,
+        30.222732543945312,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -83.88746711228616,
+        107.72273254394531,
+        375.1349795226847
+      ],
+      "lookAt": [
+        0,
+        30.222732543945312,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        41.513947881179305,
+        470.4227325439453,
+        79.74084355785764
+      ],
+      "lookAt": [
+        0,
+        30.222732543945312,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -17,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        30.222732543945312,
+        0
+      ]
+    },
+    "cameraYaw": -0.22
+  }
+}

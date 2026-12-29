@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ovo_hydro",
+  "kind": "static-structure",
+  "title": "OVO Hydro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ovo_hydro",
+        "output": "assets/places/gc/gcu/ovo_hydro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9877f0f0b0f4260ccf83182f1a5eddda489ef44f03bada6b6851291c03822c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ovo_hydro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

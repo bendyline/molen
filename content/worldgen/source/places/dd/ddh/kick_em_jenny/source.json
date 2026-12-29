@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kick_em_jenny",
+  "kind": "static-structure",
+  "title": "Kick 'em Jenny",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kick_em_jenny",
+        "output": "assets/places/dd/ddh/kick_em_jenny/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54c9e92fcd6bb21a64c0c5374fd036654468ea2194b37f00b737c4b39aaebc9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kick_em_jenny",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

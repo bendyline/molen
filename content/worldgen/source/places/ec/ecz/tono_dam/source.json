@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tono_dam",
+  "kind": "static-structure",
+  "title": "Tono Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tono_dam",
+        "output": "assets/places/ec/ecz/tono_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fc5195ec7cbe7b646734a29ff878c472c06e04493f5391acfd2dc199c578ba5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tono_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

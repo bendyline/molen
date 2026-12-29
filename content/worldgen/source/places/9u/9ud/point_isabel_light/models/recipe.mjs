@@ -112,13 +112,13 @@ function beam(out,slot,A,B,w,h,c){
 
 export function build(out,d){
  const white=rgb('f6f4ec'),black=rgb('2a3033'),gray=rgb('c6c3bb'),bronze=rgb('363431'),glass=rgb('68858e'),gold=rgb('ffd797'),blue=rgb('48595d');
- const b=(...a)=>block(out,...a),N=[11,19,33,57][d],body=(slot,rows,c,n=N)=>turn(out,slot,0,0,rows,n,c);
+ const b=(...a)=>block(out,...a),N=[13,27,51,89][d],body=(slot,rows,c,n=N)=>turn(out,slot,0,0,rows,n,c);
  body('base',[[-.7,3.66],[.54,3.64],[.68,3.47]],gray);
  body('tower',[[.52,3.5],[13.87,1.98],[14.55,1.89]],white);
  body('ledge',[[13.85,1.99],[14.07,2.09],[14.46,2.66],[14.72,2.72],[14.81,2.88],[15.15,2.88]],white);
  body('iron',[[15.07,1.75],[15.43,1.75],[15.51,1.49],[16.42,1.45],[16.52,1.57]],black);
  body('glass',[[16.49,1.481],[18.75,1.481]],d>0?glass:gold,12);
- body('iron',[[18.7,1.58],[18.85,1.83],[19.07,1.81],[19.36,1.46],[20.21,.59],[20.38,.28]],black);
+ body('iron',[[18.7,1.58],[18.85,1.83],[19.07,1.81],[19.36,1.46],[19.74,1.291],[20.08,.951],[20.29,.61],[20.38,.28]],black);
  body('iron',[[20.35,.31],[20.72,.27],[20.87,.12],[21.28,.097],[21.48,.168],[21.95,.047]],bronze);
  b('iron',0,.49,3.38,1.29,2.36,.25,black);
  b('ledge',0,2.84,3.33,1.73,.23,.51,white);
@@ -143,7 +143,7 @@ export function build(out,d){
     beam(out,'iron',P(1.49,17.62,a),P(1.49,17.62,a+Math.PI/6),.058,.048,black);
    }
   }
-  const count=[0,14,24,32][d];
+  const count=[0,18,32,48][d];
   for(let i=0;i<count;i++){
    const a=i*2*Math.PI/count,u=(i+1)*2*Math.PI/count;
    beam(out,'iron',P(2.73,15.08,a),P(2.73,16.23,a),.056,.057,black);
@@ -158,6 +158,20 @@ export function build(out,d){
    if(d>1){panel(0,y+.11,.047,1.21,.128,white);panel(0,y+.699,.61,.058,.138,white)}
   }
   if(d===3)for(let i=0;i<32;i++)beam(out,'iron',P(1.466,19.32,i*Math.PI/16),P(.34,20.383,i*Math.PI/16),.041,.055,bronze);
+ }
+
+
+ if(d>1){
+   for(let [y,r,h] of [[.37,3.69,.118],[14.68,2.76,.117],[15.071,2.92,.097],[16.43,1.64,.093],[18.82,1.87,.071]])
+    body(y>15?'iron':'ledge',[[y,r],[y+h,r]],y>15?black:white)
+   for(let j=0;j<12;j++){
+    const a=Math.PI*j/6
+    for(let y of [16.83,18.37])beam(out,'iron',P(1.522,y,a),P(1.522,y,a+Math.PI/6),.05,.064,black)
+    if(d===3)for(let k=0;k<7;k++){
+     const t=a+k*Math.PI/42
+     beam(out,'iron',P(2.748,15.15,t),P(2.748,15.43,t),.014,.027,black)
+    }
+   }
  }
 }
 

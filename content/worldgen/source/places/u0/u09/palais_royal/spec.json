@@ -14,7 +14,8 @@
   "referencePages": [
     "https://qualla.com/a/palais-royal-wp",
     "https://www.openstreetmap.org/relation/3300400",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8298/5636.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8298/5636.png",
+    "https://commons.wikimedia.org/wiki/File:Conseil_d%27Etat_Paris_WA.jpg"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -189,7 +190,8 @@
     }
   },
   "limitations": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
+    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline.",
+    "Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained."
   ],
   "importOptions": {
     "optimize": false
@@ -202,21 +204,21 @@
     ],
     "max": [
       72.3499984741211,
-      30.030000686645508,
-      69.68000030517578
+      31.420000076293945,
+      71.16100311279297
     ]
   },
   "size": [
     144.6999969482422,
-    30.030000686645508,
-    138.02999877929688
+    31.420000076293945,
+    139.51100158691406
   ],
   "mesh": {
-    "triangles": 13648,
-    "vertices": 27260,
-    "materials": 5,
-    "bytes": 1148464,
-    "sha256": "sha256:864641ec4ba11dc43738e4d11131304ec35b6b76e1a09f8116a0028a1de140e4"
+    "triangles": 38124,
+    "vertices": 75700,
+    "materials": 6,
+    "bytes": 3186488,
+    "sha256": "sha256:f70ed76eae69994e543831bc5b51b7ece44607c806d10de1817a772298668a54"
   },
   "sharedSurfaces": [
     {
@@ -232,6 +234,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {

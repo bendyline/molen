@@ -1,0 +1,224 @@
+{
+  "id": "pera_museum",
+  "title": "Pera Museum",
+  "assetId": "molen.worldgen.structure.pera_museum",
+  "quallaRank": 2578,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.97520635,
+    "latitude": 41.03180106
+  },
+  "visualBrief": "Pera Museum — Lighter vertical stone bays, a small faceted projection and steep dark dormer roof stand behind an ornate light cornice.",
+  "referencePages": [
+    "https://qualla.com/a/pera-museum-wp",
+    "https://www.openstreetmap.org/way/112676117",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9510/6140.png",
+    "https://commons.wikimedia.org/wiki/File:PeraMuseum.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sx/sxk/pera_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 20 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/112676117 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.635982513427734,
+      -1.2400000095367432,
+      -10.413000106811523
+    ],
+    "max": [
+      11.635982513427734,
+      22.1299991607666,
+      11.739999771118164
+    ]
+  },
+  "size": [
+    23.27196502685547,
+    23.369999170303345,
+    22.152999877929688
+  ],
+  "mesh": {
+    "triangles": 23142,
+    "vertices": 46298,
+    "materials": 3,
+    "bytes": 1946876,
+    "sha256": "sha256:199f17b55af9655558bc4acfd787889a82430879a052d727f39a80433cc81ef1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        14.221054942009877,
+        22.82890864849091,
+        23.76312953985677
+      ],
+      "lookAt": [
+        0,
+        9.579999804496765,
+        0.5679998397827148
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2.9287999242062663,
+        15.494691252708435,
+        29.758307271215166
+      ],
+      "lookAt": [
+        0,
+        9.579999804496765,
+        0.5679998397827148
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.921810325952514,
+        43.175447230339046,
+        5.348133889980066
+      ],
+      "lookAt": [
+        0,
+        9.579999804496765,
+        0.5679998397827148
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.2400000095367432,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        9.579999804496765,
+        0.5679998397827148
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

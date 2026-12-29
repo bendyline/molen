@@ -1,0 +1,172 @@
+{
+  "id": "calton_hill",
+  "title": "Calton Hill",
+  "assetId": "molen.worldgen.structure.calton_hill",
+  "quallaRank": 2525,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.182222,
+    "latitude": 55.955278
+  },
+  "visualBrief": "Calton Hill. Twelve columns of the National Monument, Nelson’s tower and an observatory dome.",
+  "referencePages": [
+    "https://qualla.com/a/calton-hill-wp",
+    "https://www.openstreetmap.org/#map=15/55.955278/-3.182222",
+    "https://qualla.com/calton-hill/",
+    "https://en.wikipedia.org/wiki/Nelson_Monument,_Edinburgh",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16093/10210.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16094/10210.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16093/10211.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16094/10211.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8047/5105.png",
+    "https://commons.wikimedia.org/wiki/File:Edinburgh_Calton_Hill.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcv/calton_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Hilltop footprints and documented number of columns. Portico width, drum and dome profiles are schematic.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -273.5,
+      -61,
+      -240
+    ],
+    "max": [
+      273.5,
+      43.02809524536133,
+      240
+    ]
+  },
+  "size": [
+    547,
+    104.02809524536133,
+    480
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:21c7b71d7de3ab96ceaba81c5dbbfb4731b8e40a13aeefd1bc67a4e71d0b5f3f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        437.9038718585387,
+        133.22055503845215,
+        451.6017067187639
+      ],
+      "lookAt": [
+        0,
+        -8.999444961547852,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        213.36420673470036,
+        127.75055503845215,
+        643.8473993769579
+      ],
+      "lookAt": [
+        0,
+        -8.999444961547852,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        135.16989552182744,
+        767.7405550384522,
+        83.02154084704917
+      ],
+      "lookAt": [
+        0,
+        -8.999444961547852,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -61,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -8.999444961547852,
+        0
+      ]
+    },
+    "cameraYaw": 0.32
+  }
+}

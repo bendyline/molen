@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_railway_museum",
+  "kind": "static-structure",
+  "title": "National Railway Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_railway_museum",
+        "output": "assets/places/gc/gcx/national_railway_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df3d6340cf8a76afd73968a53a22fd022b5a038f29d367e854a37992ca48eab3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_railway_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

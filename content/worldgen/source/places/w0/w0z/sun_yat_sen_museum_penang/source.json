@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sun_yat_sen_museum_penang",
+  "kind": "static-structure",
+  "title": "Sun Yat-sen Museum Penang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sun_yat_sen_museum_penang",
+        "output": "assets/places/w0/w0z/sun_yat_sen_museum_penang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a1b37f3b5302478f2a8d972257cb40b9be82ae6ca70d09fedd355b6ce6d3eddc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sun_yat_sen_museum_penang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

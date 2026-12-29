@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.field_of_the_cloth_of_gold",
+  "kind": "static-structure",
+  "title": "Field of the Cloth of Gold",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.field_of_the_cloth_of_gold",
+        "output": "assets/places/u1/u11/field_of_the_cloth_of_gold/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef89d0844a6b9bbff8dae65707b86573ce0a5ed1884be75e0852fc085cfc6a62"
+      }
+    ],
+    "generators": [
+      {
+        "id": "field_of_the_cloth_of_gold",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

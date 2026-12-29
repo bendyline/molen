@@ -72,7 +72,20 @@ export function build(out,d){
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
  const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-const iron=C('454e50');b(0,-.65,0,10,1,8,A);b(0,1,0,6.73,34,4.36,G,'glass');for(let s of sides)for(let u of sides){b(s*3.6,0,u*2.55,.54,40,.54,iron);if(d)for(let i=0;i<8;i++){f(s*3.6,i*4.5,u*2.55,-s*3.6,(i+1)*4.5,u*2.55,.24,.22,iron);f(s*3.6,i*4.5,u*2.55,s*3.6,(i+1)*4.5,-u*2.55,.21,.21,iron)}}for(let i=0;i<=9;i++)b(0,4*i,0,8,.36,5.61,iron);for(let y of [34,37.8,41.6])b(0,y,0,11,.6,8.24,iron);for(let s of sides)for(let j=-2;j<3;j++)b(j*2.49,34,s*3.74,.26,8,.24,iron);roof(out,0,42,0,10,8,2.91,I,2);b(-14,33.9,0,25,.71,3.9,iron);for(let s of sides){b(-14,35.47,s*1.86,25,.15,.18,A);if(d>1)for(let j=0;j<50;j++)b(-26+j*.49,34.53,s*1.86,.073,.97,.072,iron)}
+const iron=C('697171');b(0,-.65,0,10,1,8,A);b(0,1,0,6.73,34,4.36,G,'glass');for(let s of sides)for(let u of sides){b(s*3.6,0,u*2.55,.54,40,.54,iron);if(d)for(let i=0;i<8;i++){f(s*3.6,i*4.5,u*2.55,-s*3.6,(i+1)*4.5,u*2.55,.24,.22,iron);f(s*3.6,i*4.5,u*2.55,s*3.6,(i+1)*4.5,-u*2.55,.21,.21,iron)}}for(let i=0;i<=9;i++)b(0,4*i,0,8,.36,5.61,iron);for(let y of [34,37.8,41.6])b(0,y,0,11,.6,8.24,iron);for(let s of sides)for(let j=-2;j<3;j++)b(j*2.49,34,s*3.74,.26,8,.24,iron);roof(out,0,42,0,10,8,2.91,I,2);b(-14,33.9,0,25,.71,3.9,iron);for(let s of sides){b(-14,35.47,s*1.86,25,.15,.18,A);if(d>1)for(let j=0;j<50;j++)b(-26+j*.49,34.53,s*1.86,.073,.97,.072,iron)}
+  function exteriorDetails(){
+    if(d)for(let s of sides)for(let j=-2;j<2;j++)for(let y of [37.84,41.64]){
+      let x=(j+.5)*2.49,z=3.716*s
+      for(let q of sides){
+        f(x+q*1.22,y-1.68,z,x+q*.87,y-.654,z,.122,.151,iron)
+        f(x+q*.88,y-.679,z,x,y-.051,z,.127,.153,iron)
+        if(d>1)f(x+q*1.179,y-.22,z,x+q*.62,y-1.09,z,.096,.108,iron)
+      }
+      if(d>1)for(let k=-4;k<=4;k++)b(x+.226*k,y-3.23,z,.054,.831,.063,iron)
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

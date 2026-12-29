@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.senator_stephen_benton_elkins_house",
+  "kind": "static-structure",
+  "title": "Senator Stephen Benton Elkins House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.senator_stephen_benton_elkins_house",
+        "output": "assets/places/dn/dnz/senator_stephen_benton_elkins_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efa55c7629968b965424dc73fdd3d49e86b865e1b5b319ad1d87e1f69888a2be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "senator_stephen_benton_elkins_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

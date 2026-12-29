@@ -1,0 +1,225 @@
+{
+  "id": "fantasy_of_flight",
+  "title": "Fantasy of Flight",
+  "assetId": "molen.worldgen.structure.fantasy_of_flight",
+  "quallaRank": 1531,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.80911186,
+    "latitude": 28.16935639
+  },
+  "visualBrief": "Fantasy of Flight — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.",
+  "referencePages": [
+    "https://qualla.com/a/fantasy-of-flight-wp",
+    "https://www.openstreetmap.org/way/295503652",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4468/6854.png",
+    "https://en.wikipedia.org/?curid=1838448",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-81.8121077,28.1667154,-81.806116,28.1719974"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dj/djj/fantasy_of_flight/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 9 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.3159236907959,
+      -0.6899999976158142,
+      -21.477418899536133
+    ],
+    "max": [
+      25.4997501373291,
+      9.399999618530273,
+      22.914520263671875
+    ]
+  },
+  "size": [
+    50.815673828125,
+    10.089999616146088,
+    44.39193916320801
+  ],
+  "mesh": {
+    "triangles": 5916,
+    "vertices": 11840,
+    "materials": 3,
+    "bytes": 499668,
+    "sha256": "sha256:0d325a7ee546369b566a13ed795be713c90eb4066bf055ae818fac261597169d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        36.711826794190316,
+        40.81813598752022,
+        69.05688306268462
+      ],
+      "lookAt": [
+        0.004920005798339844,
+        6.62049987912178,
+        9.186397552490234
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7.564639468108131,
+        21.887301713228226,
+        84.53143337292441
+      ],
+      "lookAt": [
+        0.004920005798339844,
+        6.62049987912178,
+        9.186397552490234
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        12.708930615530965,
+        93.33593429684639,
+        21.524718143481095
+      ],
+      "lookAt": [
+        0.004920005798339844,
+        6.62049987912178,
+        9.186397552490234
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.004920005798339844,
+        6.62049987912178,
+        9.186397552490234
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

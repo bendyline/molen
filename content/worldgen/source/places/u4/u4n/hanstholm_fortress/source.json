@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hanstholm_fortress",
+  "kind": "static-structure",
+  "title": "Hanstholm Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hanstholm_fortress",
+        "output": "assets/places/u4/u4n/hanstholm_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b20a9d74d195e8d5f54c6bd3aa0439169c1f4098f2ef27bc9762906b5c09b5d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hanstholm_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

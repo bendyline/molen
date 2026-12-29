@@ -116,7 +116,7 @@ export function build(out,d){
     }
   }
 
-  const frame=rgb('fff1df'),salmon=rgb('df9e8d'),glass=rgb('356271'),dark=rgb('763d38'),green=rgb('57968b');
+  const frame=rgb('f6f4eb'),salmon=rgb('e1ded0'),glass=rgb('645f55'),dark=rgb('763d38'),green=rgb('57968b');
   for(const [x,z,w,b,h] of [[0,-.86,4.18,13.69,11.33],[.14,-.44,7.35,7.32,11.89]]){
     box('wall',x,z,w,b,0,h,salmon);
     box('foundation',x,z,w+.11,b+.12,0,.89,frame);
@@ -137,7 +137,7 @@ export function build(out,d){
         band('trim',F,u,.27,.72,h+.38,frame,.46);
         if(d>=2)for(const y of [4.73,10.44])band('trim',F,u,.42,y,y+.54,frame,.56);
       }
-      if(d>=2)for(let j=-6;j<=6;j++)band('trim',F,j*a/7,.127,h,h+.69,frame,.14,-.19);
+      if(d>=2)for(let j=-8;j<=8;j++)band('trim',F,j*a/9,.132,h,h+.683,frame,.14,-.19);
     }
   }
 

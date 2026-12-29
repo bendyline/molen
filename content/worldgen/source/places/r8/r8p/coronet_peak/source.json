@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.coronet_peak",
+  "kind": "static-structure",
+  "title": "Coronet Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.coronet_peak",
+        "output": "assets/places/r8/r8p/coronet_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bded38eaf2fad4e353b7092e969d265089a680a345b875c0755919760051c329"
+      }
+    ],
+    "generators": [
+      {
+        "id": "coronet_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

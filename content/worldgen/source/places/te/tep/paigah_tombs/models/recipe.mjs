@@ -75,9 +75,18 @@ export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('d7bd9e'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 b(0,-.68,0,22,.97,12,A);b(0,0,0,19.8,5.29,9.89,G);b(0,5.04,0,22,.55,12,W);for(let s of sides)for(let i=-3;i<=3;i++){let x=i*3.18;b(x,.21,5.46*s,.48,4.95,.57,P);if(d&&i<3){for(let j=0;j<7;j++){let a=j*Math.PI/7,c=a+Math.PI/7;f(x+1.59+1.55*cos(a),3.56+1.35*sin(a),5.37*s,x+1.59+1.55*cos(c),3.56+1.35*sin(c),5.37*s,.61,.29,W,'stone')}if(d>1)for(let j=0;j<10;j++)for(let u of sides)f(x+.37+j*.22,1.85-u,x+.01-x+5.22*s,x+.99+j*.22,1.85+u,5.22*s,.085,.09,P,'stone')}}for(let j=-1;j<=1;j++){let x=7*j;l(x,0,[[5.52,2.53],[6.18,2.62],[7.57,2.91],[8.87,2.14],[10.26,.47],[11.14,.15]],W,'roof')}if(d)for(let j=0;j<19;j++)for(let s of sides)b(j*1.12-10.11,5.52,5.51*s,.28,.79,.26,P)
+  function exteriorDetails(){
+    if(d)for(let s of sides){
+ b(0,4.88,s*5.71,21.6,.22,.44,W,'stone');
+ for(let i=-3;i<=3;i++)l(i*3.18,s*5.46,[[5.43,.15],[6.89,.128],[7.11,.22],[7.44,.095]],P,'stone',8);
+ if(d>1)for(let j=-9;j<=9;j++)b(j*1.071,4.39,5.89*s,.24,.61,.31,W,'stone');
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

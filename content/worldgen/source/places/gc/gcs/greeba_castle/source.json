@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.greeba_castle",
+  "kind": "static-structure",
+  "title": "Greeba Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.greeba_castle",
+        "output": "assets/places/gc/gcs/greeba_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec0b0ab4ba6233a86bfe4afb43a3d9fd88309635b87d2ece26aa0de1cd44b399"
+      }
+    ],
+    "generators": [
+      {
+        "id": "greeba_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

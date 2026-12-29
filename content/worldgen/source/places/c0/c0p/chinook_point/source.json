@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chinook_point",
+  "kind": "static-structure",
+  "title": "Chinook Point",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chinook_point",
+        "output": "assets/places/c0/c0p/chinook_point/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e53293ebcf9a279b87e104ce624d6221b142a11a3599b9fe926e1c9a982de714"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chinook_point",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

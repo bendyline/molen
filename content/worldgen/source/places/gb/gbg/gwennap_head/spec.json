@@ -1,0 +1,200 @@
+{
+  "id": "gwennap_head",
+  "title": "Gwennap Head",
+  "assetId": "molen.worldgen.structure.gwennap_head",
+  "quallaRank": 1790,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.679113,
+    "latitude": 50.035342
+  },
+  "visualBrief": "Gwennap Head. Paired cone daymarks on the rough cliff top above Runnel Stone.",
+  "referencePages": [
+    "https://qualla.com/a/gwennap-head-wp",
+    "https://www.openstreetmap.org/#map=15/50.035342/-5.679113",
+    "https://qualla.com/gwennap-head/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7933/5553.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7933/5554.png",
+    "https://commons.wikimedia.org/wiki/File:Looking_down_to_Porthchapel_beach_and_onto_Gwennap_Head.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gb/gbg/gwennap_head/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Cones are placed illustratively along the descent towards the sea, with approximate size and colouring.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -615,
+      -7,
+      -540
+    ],
+    "max": [
+      615,
+      70.2300033569336,
+      540
+    ]
+  },
+  "size": [
+    1230,
+    77.2300033569336,
+    1080
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:a4019d4372b68a624273062ca5d6cc365bf28a0d443faaa972bd54c3ea426edd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -563.8328944339662,
+        437.51500167846683,
+        1297.267403874088
+      ],
+      "lookAt": [
+        0,
+        31.615001678466797,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1155.8614769278763,
+        339.1150016784668,
+        995.0976264438119
+      ],
+      "lookAt": [
+        0,
+        31.615001678466797,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -56.828804299301524,
+        1778.2150016784667,
+        352.1439719800861
+      ],
+      "lookAt": [
+        0,
+        31.615001678466797,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        31.615001678466797,
+        0
+      ]
+    },
+    "cameraYaw": -0.86
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

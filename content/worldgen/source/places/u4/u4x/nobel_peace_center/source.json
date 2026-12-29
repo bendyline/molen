@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nobel_peace_center",
+  "kind": "static-structure",
+  "title": "Nobel Peace Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nobel_peace_center",
+        "output": "assets/places/u4/u4x/nobel_peace_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:48fb36cded579b858d33fdb51b80f87e272520dac46aceeb406e48c771157f38"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nobel_peace_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

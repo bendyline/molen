@@ -1,0 +1,219 @@
+{
+  "id": "adelaide_oval",
+  "title": "Adelaide Oval",
+  "assetId": "molen.worldgen.structure.adelaide_oval",
+  "quallaRank": 1231,
+  "category": "venue",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.5962684,
+    "latitude": -34.91550449
+  },
+  "visualBrief": "Adelaide Oval — Low red-brick arched building below a line of tall white light towers.",
+  "referencePages": [
+    "https://qualla.com/a/adelaide-oval-wp",
+    "https://www.openstreetmap.org/way/4681536",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14499/9889.png",
+    "https://commons.wikimedia.org/wiki/File:Adelaide_Oval_2006.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r1/r1f/adelaide_oval/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Estimated play area, risers, structural supports, lighting, seating and colors. Outer edge and its bearing follow the principal field where available.",
+    "Visible stand finishes and profiles follow the photograph, including its historical period where applicable. Structural depths, spacing, secondary elevations and colors are approximate. Field center and heading retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -126.30000305175781,
+      -0.9300000071525574,
+      -114.61589813232422
+    ],
+    "max": [
+      132.1024932861328,
+      54.52000045776367,
+      119.12850189208984
+    ]
+  },
+  "size": [
+    258.4024963378906,
+    55.45000046491623,
+    233.74440002441406
+  ],
+  "mesh": {
+    "triangles": 61772,
+    "vertices": 124404,
+    "materials": 2,
+    "bytes": 5221804,
+    "sha256": "sha256:1c77bdec928217e68ee5ae74ea7acdc2780e1789b820f813dc18f5da084dc321"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        121.35313734414295,
+        270.2073720514774,
+        272.53425656816165
+      ],
+      "lookAt": [
+        2.9012451171875,
+        24.72500053048134,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -9.91210117090087,
+        89.325624614954,
+        320.16279435883126
+      ],
+      "lookAt": [
+        2.9012451171875,
+        24.72500053048134,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        48.84621339524912,
+        391.656545330286,
+        59.19942976487338
+      ],
+      "lookAt": [
+        2.9012451171875,
+        24.72500053048134,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.9300000071525574,
+    "scale": 2,
+    "focus": {
+      "center": [
+        2.9012451171875,
+        24.72500053048134,
+        0
+      ]
+    },
+    "cameraYaw": -0.040000000000000036
+  }
+}

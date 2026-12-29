@@ -92,7 +92,15 @@ export function build(out,d){
  };
  const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
  const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-for(let s of sides){b(s*9,0,0,7.48,6,10.64,P,'stone');l(s*13,0,[[-.65,6],[5.9,5.67],[9.72,3.84]],A,'stone',8)}b(0,4.46,0,23,6.72,11,A,'stone');b(0,.04,-4.62,11,5.14,1,K);b(0,-.1,2.12,11,.31,17,C('557a76'),'glass');let n=d?17:8;for(let i=0;i<n;i++){let t=i*Math.PI/n,a=t+Math.PI/n;f(5.45*cos(t),2.85+1.51*sin(t),0,5.45*cos(a),2.85+1.51*sin(a),0,10.7,1.46,P,'stone')}if(d)for(let i=0;i<16;i++)b(0,4.83+.36*i,5.47,20+.7*sin(i),.15,.41,I,'stone');if(d>1)for(let i=0;i<30;i++)l(10*cos(i*4),3*sin(i),[[10,2],[11.6+.61*cos(i),1.33]],i%3?A:U,'stone',8)
+for(let s of sides){b(s*9,0,0,7.48,6,10.64,C("7c7366"),'stone');l(s*13,0,[[-.65,6],[5.9,5.67],[9.72,3.84]],A,'stone',8)}b(0,4.46,0,23,5.02,11,C("756e60"),'stone');b(0,.04,-4.62,11,5.14,1,K);b(0,-.1,2.12,11,.31,17,C('557a76'),'glass');let n=d?17:8;for(let i=0;i<n;i++){let t=i*Math.PI/n,a=t+Math.PI/n;f(5.45*cos(t),2.85+1.789*sin(t),0,5.45*cos(a),2.85+1.789*sin(a),0,10.7,1.327,I,'stone')}if(d)for(let i=0;i<10;i++)b(.79*sin(i),4.85+.457*i,5.47,18.18+1.98*sin(i*4.31),.332,.35+.43*(1+cos(i)),i%2?S:I,'stone');if(d>1)for(let i=0;i<30;i++)l(10*cos(i*4),3*sin(i),[[9.02,2],[10.68+.61*cos(i),1.33]],i%3?A:U,'stone',8)
+  function exteriorDetails(){
+    if(d)for(let s of sides)for(let j=0;j<21;j++){
+      let z=-5+.5*j
+      l(5.71*s,z,[[-.33,.498],[1.17,.643+.21*cos(j*5)],[3.42+.47*sin(j),.813]],j%2?I:C('6a6357'),'stone',6,j)
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

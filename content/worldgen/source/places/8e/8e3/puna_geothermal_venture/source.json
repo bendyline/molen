@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.puna_geothermal_venture",
+  "kind": "static-structure",
+  "title": "Puna Geothermal Venture",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.puna_geothermal_venture",
+        "output": "assets/places/8e/8e3/puna_geothermal_venture/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13e500c3cf61f01e7a7d6aa5176221d8ab48827f3267e10b23096b29fe67c493"
+      }
+    ],
+    "generators": [
+      {
+        "id": "puna_geothermal_venture",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -689,6 +689,66 @@ function facingDirection(ring) {
   return [((b[1] - a[1]) / longest) * Math.sign(area), ((a[0] - b[0]) / longest) * Math.sign(area)];
 }
 
+// The long south-facing return of OSM 605420150 opens to the courtyard.
+// Five cusped openings and pairs of fluted marble shafts follow the Sheesh
+// Mahal photographs credited in reference-observations.json.
+function mirrorArcade(out, len, sign, floor, lod) {
+  const bay = len * 0.147;
+  const mid = -sign * len * 0.5;
+  const y = floor + 0.77;
+  const high = y + 5.46;
+  upright(out, 'marble', mid, 0.27, bay * 5.4, 0.92, y - 0.46, y, colors.albite);
+  upright(out, 'marble', mid, 0.19, bay * 5.27, 0.77, high, high + 0.39, colors.ivory);
+  if (lod === 3) {
+    for (let k = 0; k < 3; k++)
+      upright(out, 'trim', mid, 0.25, bay * 5.28, 0.81 + k * 0.13, high + 0.38 + k * 0.12, high + 0.49 + k * 0.12, k === 1 ? colors.trim : colors.albite);
+  }
+  const arch = (x, radius, z, slot, color) => {
+    const spring = y + 3.26;
+    const m = lod === 3 ? 66 : 22;
+    const p = (j) => {
+      const a = j * Math.PI / m;
+      const r = radius - 0.136 * Math.cos(a * 22);
+      return [x + r * Math.cos(a), spring + r * Math.sin(a) * 0.91, z];
+    };
+    const n = [0, 0, 1];
+    const a = p(0), b = p(m);
+    face(out, slot, [[b[0], y, z], [a[0], y, z], a, b], n, color);
+    for (let j = 0; j < m; j++) face(out, slot, [[x, spring, z], p(j), p(j+1)], n, color);
+  };
+  for (let k = -2; k <= 2; k++) {
+    const x = mid + k * bay;
+    arch(x, bay * 0.431, 0.074, 'marble', colors.ivory);
+    arch(x, bay * 0.393, 0.135, 'shade', colors.shadow);
+    if (lod === 3) {
+      for (let j = 0; j < 11; j++) {
+        const a = (j + 0.5) * Math.PI / 11;
+        const cx = x + bay * 0.436 * Math.cos(a);
+        const cy = y + 3.26 + bay * 0.403 * Math.sin(a);
+        upright(out, 'trim', cx, 0.143, 0.112, 0.084, cy - 0.064, cy + 0.064, colors.trim);
+      }
+    }
+  }
+  for (let k = 0; k <= 5; k++) {
+    for (const sign of [-1, 1]) {
+      const x = mid + (k - 2.5) * bay + 0.224 * sign;
+      const sections = lod === 3 ? 16 : 5;
+      drum(out, 'marble', x, 0.33, [[y, 0.207], [y + 0.32, 0.202], [y + 0.45, 0.151],
+        [y + 2.96, 0.143], [y + 3.24, 0.232], [y + 3.39, 0.238]], sections, colors.ivory);
+      if (lod === 3) {
+        for (let j = 0; j < 7; j++) {
+          const t = j * Math.PI / 6;
+          const X = x + 0.15 * Math.cos(t), Z = 0.33 + 0.15 * Math.sin(t);
+          upright(out, 'trim', X, Z, 0.023, 0.024, y + 0.43, y + 2.98, colors.light);
+          drum(out, 'marble', x + 0.207 * Math.cos(t), 0.33 + 0.207 * Math.sin(t),
+            [[y + 3.04, 0.017], [y + 3.23, 0.054], [y + 3.29, 0.013]], 6, colors.albite);
+        }
+      }
+    }
+  }
+}
+
+
 function shell(
   out,
   ring,
@@ -696,7 +756,7 @@ function shell(
   h,
   slot,
   tint,
-  { holes = [], roof = true, detail = 0, parapet = true, arches = false } = {},
+  { holes = [], roof = true, detail = 0, parapet = true, arches = false, mirrors = false } = {},
 ) {
   const base = y - 1.7,
     hi = y + h;
@@ -741,6 +801,10 @@ function shell(
         );
       if (detail > 1 && arches && len > 5.0) {
         const o = oriented(out, axes([x, z], [n[0], n[2]]));
+        if (mirrors && len > 34 && n[2] > 0.7) {
+          mirrorArcade(o, len, sign, y, detail);
+          continue;
+        }
         const count = Math.max(1, Math.round(len / 4.42));
         for (let j = 0; j < count; j++) {
           const w = Math.min(2.1, (len / count) * 0.61);
@@ -923,6 +987,7 @@ function buildings(out, lod) {
       shell(out, ring, floor, height, slot, tint, {
         roof,
         detail: lod,
+        mirrors: id === 605420150,
         parapet: lod > 1 || [605420150, 604910486, 605805885].includes(id),
         arches:
           id !== 604479624 &&
@@ -953,7 +1018,7 @@ function draw(out, lod) {
 }
 export const skyline = outward((out) => draw(out, 0), { grade: -10, maxTriangles: 1000 });
 export const district = outward((out) => draw(out, 1), { grade: -10, maxTriangles: 4000 });
-export const street = outward((out) => draw(out, 2), { grade: -10, maxTriangles: 16000 });
+export const street = outward((out) => draw(out, 2), { grade: -10, dropUnseen: true, maxTriangles: 16000 });
 export const closeup = outward((out) => draw(out, 3), { grade: -10 });
 
 const id = plan.model;
@@ -1027,3 +1092,4 @@ export const model = {
   sourceLicense:
     'Independent geographic reconstruction with public-domain photographs, ODbL footprint and fortification data, and unchanged Terrarium elevation samples.',
 };
+

@@ -53,10 +53,13 @@ export async function writeModelChecks(root, ledger) {
 export async function structureModels(root) {
   const content = resolve(root, 'content/worldgen');
   const pack = JSON.parse(await readFile(resolve(content, 'stylepack.json'), 'utf8'));
-  const models = await Promise.all(
-    Object.entries(pack.assets)
-      .filter(([assetId]) => assetId.startsWith(PREFIX))
-      .map(async ([assetId, path]) => {
+  // Opening the whole library at once exhausts Windows file handles above 8,192 assets.
+  const entries = Object.entries(pack.assets).filter(([assetId]) => assetId.startsWith(PREFIX));
+  const models = [];
+  const batchSize = 128;
+  for (let start = 0; start < entries.length; start += batchSize) {
+    const batch = await Promise.all(
+      entries.slice(start, start + batchSize).map(async ([assetId, path]) => {
         const sidecar = JSON.parse(await readFile(resolve(content, path), 'utf8'));
         if (!sidecar.runtimeLods?.levels?.length) return undefined;
         return {
@@ -67,7 +70,9 @@ export async function structureModels(root) {
           stamp: modelStamp(sidecar),
         };
       }),
-  );
+    );
+    models.push(...batch);
+  }
   return models.filter(Boolean);
 }
 

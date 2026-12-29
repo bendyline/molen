@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chapelle_du_rosaire_de_vence",
+  "kind": "static-structure",
+  "title": "Chapelle du Rosaire de Vence",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chapelle_du_rosaire_de_vence",
+        "output": "assets/places/sp/spv/chapelle_du_rosaire_de_vence/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:696f4e40fa1cae08d0876d575df147d3b607533a72d8dafa14f8e4c9ef81135a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chapelle_du_rosaire_de_vence",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

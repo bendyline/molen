@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_whitman",
+  "kind": "static-structure",
+  "title": "Fort Whitman",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_whitman",
+        "output": "assets/places/c2/c28/fort_whitman/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a7bb2679c0c282a0a8a5b459a82c9145eb0dbe43428c4119df0b5b77347adb0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_whitman",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

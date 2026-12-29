@@ -1,0 +1,200 @@
+{
+  "id": "falls_of_glomach",
+  "title": "Falls of Glomach",
+  "assetId": "molen.worldgen.structure.falls_of_glomach",
+  "quallaRank": 1486,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.2892,
+    "latitude": 57.2786
+  },
+  "visualBrief": "Falls of Glomach. A 113 m torrent descending through a confined Highland gully.",
+  "referencePages": [
+    "https://qualla.com/a/falls-of-glomach-wp",
+    "https://www.openstreetmap.org/#map=15/57.2786/-5.2892",
+    "https://qualla.com/falls-of-glomach/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15902/9991.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15903/9991.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15902/9992.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15903/9992.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7951/4996.png",
+    "https://commons.wikimedia.org/wiki/File:Scotland_Falls_of_Glomach.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gfh/falls_of_glomach/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -370,
+      -114,
+      -385
+    ],
+    "max": [
+      370,
+      178.14622497558594,
+      385
+    ]
+  },
+  "size": [
+    740,
+    292.14622497558594,
+    770
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:c4ea8921366a9668049623cee7e85c5c0eb8c59caa839758806727c1706d3f3d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -441.21068435568304,
+        401.67311248779293,
+        -767.7521618402579
+      ],
+      "lookAt": [
+        0,
+        32.07311248779297,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -68.29828683727715,
+        224.57311248779297,
+        -952.3541274206212
+      ],
+      "lookAt": [
+        0,
+        32.07311248779297,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -155.70211895344409,
+        1125.4731124877928,
+        -160.061676092085
+      ],
+      "lookAt": [
+        0,
+        32.07311248779297,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -114,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        32.07311248779297,
+        0
+      ]
+    },
+    "cameraYaw": -3.0700000000000003
+  }
+}

@@ -89,6 +89,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -143,7 +149,15 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=16.5, b=12, stoneColor=stone,clad=slate;
+  const bodyHue=rgb("938070"),edgeHue=rgb("bba894");
+  function slots(x,z,r,y,qty,a,h){
+    if(!d)return;
+    for(let i=0;i<qty&&room(12);i++)
+      band('door',radial(x,z,r,i*2*Math.PI/qty),0,a,y,y+h,shade,.16,-.45);
+  }
+
+  const w=16.5, b=12, stoneColor=bodyHue,clad=rgb("53514b");
+  const casings=[];
   function range(x,z,X,Z,H,p,bays=4,rows=2,gate=false){
     box('wall',x,z,X,Z,0,H,stoneColor);
     if(p)hip(out,'roof',x,z,H+.03,p,X+.35,Z+.35,Math.max(.12,X-Z*.76),Math.max(.13,Z-X*.76),clad);
@@ -157,8 +171,9 @@ export function build(out,d){
       }
       if(gate&&idx===0)arch(F,0,.1,Math.min(X*.42,2.42),Math.min(6,H*.68),shade,'door',.38);
       for(let row=0;row<rows;row++)for(let j=0;j<nBay;j++){
-        const pos=u*((2*j+1)/nBay-1),y=H*(row+.23)/rows,r=Math.min(.7,u*.42/nBay),h=H*.47/rows;
+        const pos=u*((2*j+1)/nBay-1),y=H*(row+.23)/rows,r=Math.min(1.08,u*.52/nBay),h=H*.54/rows;
         if(gate&&idx===0&&y<6&&Math.abs(pos)<3)continue;
+        casings.push({F,pos,r,y,h});
         band('window',F,pos,r,y,y+h,glass,.13);
         if(d>1){
           band('trim',F,pos,r+.13,y-.17,y+.05,light,.23);
@@ -188,6 +203,23 @@ export function build(out,d){
     for(let s of [-1,1])range(s*(w-R),open?R:0,R,b-(open?1:2)*R+.38,H-.62+s*.12,p*.93,2,2);
   }
   range(-7,-2,6.4,7.1,16,6.4,2,3,true);range(7,4,8,5,8,0,4,2);turret(-11,5,2.21,17,3.2);
+  {
+  function pediment(x,z,y,r,h,D=.64){
+   if(!room(32))return;
+   hip(out,'wall',x,z,y,h,r,D,.09,D*.91,bodyHue);
+   box('trim',x,z,r+.26,D+.24,y-.36,y+.07,edgeHue);
+   if(d&&room(20))hip(out,'trim',x,z+D,y+.09,h-.23,r-.12,.09,.063,.083,edgeHue);
+   if(d>1&&room(20))hip(out,'wall',x,z+D+.073,y+.41,h-.93,r-.82,.081,.06,.063,bodyHue);
+ }
+  for(let x of [-10,-5])pediment(x,5.25,15.96,2.81,5.26);
+  if(room(64)){cyl('wall',-5,5,8.3,15.41,2.18,bodyHue,8);cyl('trim',-5,5,6.78,8.38,.31,edgeHue,8,2.28);}
+  slots(-5,5,2.14,10.81,8,.37,2.11);
+  if(d>1)for(const {F,pos,r,y,h}of casings)if(room(36)){
+    band('trim',F,pos,r+.17,y+h-.04,y+h+.21,edgeHue,.25);
+    for(const s of [-1,1])band('trim',F,pos+s*(r+.046),.089,y+.015,y+h+.021,edgeHue,.18);
+  }
+  }
+
 }
 
 export const skyline = (out)=>build(out,0);

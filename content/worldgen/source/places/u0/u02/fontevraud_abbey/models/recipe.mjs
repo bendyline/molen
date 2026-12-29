@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=21, b=42.5, H=17,pitch=4,style="cross row",bays=7, T=0, tw=0, domes=4, masonry=rgb("c7b499"),topColor=slate;
+  const w=21, b=42.5, H=17,pitch=8.973,style="cross row",bays=7, T=0, tw=0, domes=0, masonry=rgb("d8cdb6"),topColor=slate;
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -236,6 +236,11 @@ export function build(out,d){
       if(domes>=7)for(let x of [-1,1])lantern(x*.81*a,0,e+pitch*.45,r*.39,r*.68);
     }
   }
+
+
+box('wall',0,xz,5.423,5.338,H+5.311,H+14.673,masonry);
+    hip(out,'roof',0,xz,H+14.617,8.935,5.796,5.79,.077,.081,slate);
+    if(d)for(let [F] of walls(0,xz,5.423,5.338))for(let k of [-1,1])arch(F,k*1.783,H+9.731,1.147,4.243,shade);
 
 }
 

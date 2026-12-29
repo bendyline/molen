@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.makah_museum",
+  "kind": "static-structure",
+  "title": "Makah Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.makah_museum",
+        "output": "assets/places/c0/c0x/makah_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79824aec546b9cf6c3726770994a1507e2c4e2901441d697b44ac814ffbfce4b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "makah_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

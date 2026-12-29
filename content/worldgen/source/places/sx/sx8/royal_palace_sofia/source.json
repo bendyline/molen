@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_palace_sofia",
+  "kind": "static-structure",
+  "title": "Royal Palace (Sofia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_palace_sofia",
+        "output": "assets/places/sx/sx8/royal_palace_sofia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe7330b307a816b36241432336bc58a9c9751eafb2102b9b1d78c337efd3f748"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_palace_sofia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

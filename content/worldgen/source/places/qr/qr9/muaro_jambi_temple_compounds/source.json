@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.muaro_jambi_temple_compounds",
+  "kind": "static-structure",
+  "title": "Muaro Jambi Temple Compounds",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.muaro_jambi_temple_compounds",
+        "output": "assets/places/qr/qr9/muaro_jambi_temple_compounds/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ec9d826cc71c26a533701324b6a67d328455182b4a8d51ea6d6dcd9f08eb64c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "muaro_jambi_temple_compounds",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -114,7 +114,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const field=rgb('8d985c'),turf=rgb('869450'),top=rgb('a1a860'),shade=rgb('687c43'),track=rgb('b6aa7a'),earth=rgb('817956'),oak=rgb('83694e');
+ const field=rgb('8d985c'),turf=rgb('818b4d'),top=rgb('a2a65e'),shade=rgb('687c43'),track=rgb('b6aa7a'),earth=rgb('817956'),oak=rgb('83694e');
  const N=[9,21,47,92][d],stages=[5,8,13,23][d];
  const p=(a,r,y)=>[r*Math.cos(a),y,r*Math.sin(a)];
  lathe(out,'grass',[0,0],[[-1.6,122,122],[-.21,121,121],[.09,119.9,119.9]],4*N,field,{capBottom:true});
@@ -123,10 +123,10 @@ export function build(out,d){
   const gap=.024;
   const profile=Array.from({length:stages+1},(_,i)=>{
    const f=i/stages;
-   return [120+9*f,2.76*Math.sin(Math.PI*f)**.76-.11];
+   return [120+9*f,2.56*Math.sin(Math.PI*f)**.89-.11];
   }).concat([[129,-1.7],[120,-1.7]]);
   const colors=profile.map((_,i)=>i<stages*.35?turf:i<stages*.62?top:shade);
-  const bankPoint=(t,r,y)=>p(t,r,y<0?y:y*(1+.03*Math.cos(7*t)+.014*Math.sin(15*t)));
+  const bankPoint=(t,r,y)=>p(t,r,y<0?y:y*(1+.03*Math.cos(7*t)+.027*Math.sin(15*t)+.023*Math.cos(19*t)));
   bank(out,a+gap,a+Math.PI/2-gap,N,profile,bankPoint,colors);
   if(d){
    beam(out,'path',p(a,2.01,.051),p(a,132,.051),4,.24,track);

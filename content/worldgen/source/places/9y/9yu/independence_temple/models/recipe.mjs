@@ -120,7 +120,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('859199'),gold=rgb('e3ad45'),stone=rgb('74808a'),glass=rgb('3c5362'),slate=rgb('45515a'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('94a2aa');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -150,7 +150,11 @@ export function build(out,d){
   lathe(out,'roof',[12,-6],Array.from({length:m+1},(_,j)=>{let t=j/m,r=.21+35*(1-t)**2.18;return [11.84+t*79.6,r,r]}),n*2,ivory,{capBottom:true});
   for(let i=0;i<m*2;i++){
     const t=i/(m*2),a=t*Math.PI*6.35,r=.15+35*(1-t)**2.18,x=12+r*Math.sin(a),z=-6+r*Math.cos(a);
-    cyl('trim',x,z,11.3+t*79.3,13.42+t*79.4,.17+4.6*(1-t)**2,slate,d?8:5);
+    const ray=u=>{const a=u*Math.PI*6.35,r=.343+35*(1-u)**2.18;return [12+r*Math.sin(a),11.33+u*79.36,-6+r*Math.cos(a)]};
+     const A=ray(t),B=ray((i+1)/(2*m)),above=(a,y)=>[a[0],a[1]+y,a[2]],Y=.247+2.912*(1-t)**1.5;
+     quad4(out,'trim',A,B,above(B,Y),above(A,Y),slate);
+     quad4(out,'trim',above(A,Y),above(B,Y),B,A,slate);
+     if(d)quad4(out,'trim',above(A,Y),above(B,Y),above(B,Y+.31),above(A,Y+.31),rgb('d8dede'));
   }
   if(d)for(let j=0;j<24;j++){
     const F=radial(6,-4,44.92,j*Math.PI/12);

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.staffarda_abbey",
+  "kind": "static-structure",
+  "title": "Staffarda Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.staffarda_abbey",
+        "output": "assets/places/sp/spv/staffarda_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65c7f32004e39aae0095bee7b082ac9a6c855fb87ea6c2cd922f2fc896cd37df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "staffarda_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

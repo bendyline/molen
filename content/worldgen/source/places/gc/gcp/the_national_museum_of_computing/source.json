@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_national_museum_of_computing",
+  "kind": "static-structure",
+  "title": "The National Museum of Computing",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_national_museum_of_computing",
+        "output": "assets/places/gc/gcp/the_national_museum_of_computing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b529f06d3f4b5a2b84c508639299905ebf1e8c6d73e52e34388f173aa12ed85"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_national_museum_of_computing",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

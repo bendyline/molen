@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trinity_monastery_chernihiv",
+  "kind": "static-structure",
+  "title": "Trinity Monastery, Chernihiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trinity_monastery_chernihiv",
+        "output": "assets/places/u9/u9n/trinity_monastery_chernihiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52656b30243d1f40e600881fabfebfa5d907da112c89c705a4f56fbb7eef98b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trinity_monastery_chernihiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

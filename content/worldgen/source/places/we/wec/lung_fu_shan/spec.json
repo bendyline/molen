@@ -1,0 +1,170 @@
+{
+  "id": "lung_fu_shan",
+  "title": "Lung Fu Shan",
+  "assetId": "molen.worldgen.structure.lung_fu_shan",
+  "quallaRank": 1914,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.13504167,
+    "latitude": 22.27993333
+  },
+  "visualBrief": "Green western Hong Kong ridge at Lung Fu Shan, with short rocky spurs.",
+  "referencePages": [
+    "https://qualla.com/a/lung-fu-shan-wp",
+    "https://qualla.com/lung-fu-shan/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26772/14302.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26773/14302.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26772/14303.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26773/14303.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13386/7151.png",
+    "https://commons.wikimedia.org/wiki/File:Lung_Fu_Shan_2.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/lung_fu_shan/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A weighted local interpolation reduces stepping between quantized elevation controls while retaining the original outer boundaries. Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -272.5,
+      -174,
+      -230
+    ],
+    "max": [
+      272.5,
+      62,
+      230
+    ]
+  },
+  "size": [
+    545,
+    236,
+    460
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:948cacd5a55a72bb5fd75a3fec56561f817f5087d5d7e04d85bc0e017a051f40"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -250.7435450810489,
+        156.55,
+        -574.4068567663411
+      ],
+      "lookAt": [
+        0,
+        -56,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        25.94930386463807,
+        80.25,
+        -675.3016167824128
+      ],
+      "lookAt": [
+        0,
+        -56,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -97.10185144619274,
+        717.9,
+        -124.70378079962738
+      ],
+      "lookAt": [
+        0,
+        -56,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -174,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -56,
+        0
+      ]
+    },
+    "cameraYaw": -3.18
+  }
+}

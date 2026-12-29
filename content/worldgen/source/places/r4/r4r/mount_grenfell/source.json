@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_grenfell",
+  "kind": "static-structure",
+  "title": "Mount Grenfell",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_grenfell",
+        "output": "assets/places/r4/r4r/mount_grenfell/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5aed62b7dac0537c81528fafce333e59a1f27413eb7fefe0b2e1c9ab5711310d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_grenfell",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

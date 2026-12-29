@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nathan_cobb_cottage",
+  "kind": "static-structure",
+  "title": "Nathan Cobb Cottage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nathan_cobb_cottage",
+        "output": "assets/places/dj/djn/nathan_cobb_cottage/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e0973bd44729637eeab7fdbacc6954cd21a011ea446335ddb0ee858b3fc07967"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nathan_cobb_cottage",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

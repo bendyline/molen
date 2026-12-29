@@ -89,6 +89,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -143,12 +149,28 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=24.5,b=15,c=stone;
+  const bodyHue=rgb("867f71"),edgeHue=rgb("b8aa91");
+  function blocks(spacing,rows){
+    if(!d)return;
+    for(let {F,L,t,H} of sections){
+      const lanes=d===1?2:d===2?rows:rows*2;
+      const count=Math.max(1,Math.floor(L/(spacing*(d===1?2.7:d===2?1:.71))));
+      for(let j=0;j<lanes;j++)for(let i=0;i<count&&room(12);i++){
+        const q=Math.sin(4.71*i+8.11*j+L),y=(j+.07)*H/lanes;
+        const tint=bodyHue.map(a=>Math.min(1,a*(1+q*.14)));
+        band('wall',F,L*((i+.5+.08*q)/count-.5),.448*L/count,y,y+.89*H/lanes,tint,t+.065+.034*q,t-.093);
+      }
+    }
+  }
+
+  const w=24.5,b=15,c=bodyHue;
+  const sections=[];
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
     for(let j=0;j<k;j++){
       let u=L*((j+.5)/k-.5),h=H*(1-scar*(.46+.46*Math.sin(j*2.8+x*.41+Z*.15)));
+      sections.push({F:facade([F.P(u,0,0)[0],F.P(u,0,0)[2]],[(X-x)/L,(Z-z)/L]),L:L/k,t,H:h});
       band('wall',F,u,L/(2*k),0,h,c,t,-t);
       if(d&&scar)band('trim',F,u+.02,L*.44/k,h-.08,h+.16+Math.abs(Math.sin(j))*.21,c,t*.89,-t*.86);
       if(d>1&&scar)for(let v of [-1,1])band('trim',F,u+v*.22*L/k,L*.14/k,h+.11,h+.37+(j%3)*.11,stone,t*.62,-t*.64);
@@ -190,7 +212,16 @@ export function build(out,d){
       hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
     }
   }
-  ring([[-22,5],[-9,13],[20,7],[23,-5],[4,-13],[-19,-7]],1.2,3.7,.81);ring([[-4,4],[12,4],[12,-4],[-4,-4]],.57,2.4,.5);rubble(-3,0,20,9,2.6);
+  ring([[-22,5],[-9,13],[20,7],[23,-5],[4,-13],[-19,-7]],1.2,1.82,.85);ring([[-4,4],[12,4],[12,-4],[-4,-4]],.56,1.26,.73);rubble(-3,0,20,9,1.42);
+  function exteriorDetails(){
+  for(let [F,L]of walls(0,0,18,9))for(let k=-4;k<=4&&room(20);k+=d?1:2){
+ let q=Math.sin(L+k*4.75),[x,,z]=F.P(k*L/4.8,0,.76*q);
+ hip(out,'foundation',x,z,.18,.61+.39*q,1.93+.58*q,1.34-.35*q,.86,.46,edgeHue,.18);
+}
+blocks(.83,3);
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

@@ -58,8 +58,8 @@ function gallery(out,d,x,y,z,r,c){
 }
 
 export function build(out,d){
- const colors=['3f4144','666560','817d71','4e5150','5b5a57'].map(v=>rgb(v));
- const white=rgb('d6cdb8'),stone=rgb('958f82'),roof=rgb('634f48'),trim=rgb('313638'),glass=rgb('3c4344');
+ const colors=['3f4144','666560','666260','4e5150','5b5a57'].map(v=>rgb(v));
+ const white=rgb('e5e3da'),stone=rgb('84817a'),roof=rgb('4d514d'),trim=rgb('313638'),glass=rgb('3c4344');
  const b=(...a)=>brick(out,...a),n=[8,16,24,32][d];
  outcrop(out,3,1,30,22,-3,29,n+3,5,colors,-.05);
  outcrop(out,31,6,28,17,-3,17,n,2,colors);
@@ -71,7 +71,7 @@ export function build(out,d){
   const a=j*2*Math.PI/11,r=.91+.085*Math.cos(4.74*j);
   outcrop(out,9+33*Math.cos(a),20*Math.sin(a),12*r,9*r,-2,15+6*Math.cos(j*3.52),d===0?7:12,j,colors,-.08);
  }
- for(let j=0;j<[0,4,28,64][d];j++){
+ for(let j=0;j<[0,5,41,101][d];j++){
   const a=2.4*j,r=.68+.3*Math.cos(7.41*j);
   outcrop(out,9+28*Math.cos(a),16*Math.sin(a),10*r,8*r,-2,23*r,n,j,colors,-.1);
  }
@@ -104,6 +104,17 @@ export function build(out,d){
    for(const x of [-13.7,-10.2])b('glazing',x,28.7,4.9*s,1.35,1.97,.12,glass);
    b('glazing',0,36.32,2.445*s,.86,1.39,.16,glass);
    if(d>1)for(const t of [-1,1])for(let j=0;j<13;j++)b('stone',7.07*s,27.75+.52*j,6.62*t,j%2?.66:.82,.46,j%2?.82:.66,stone);
+  }
+  if(d>1)for(let s of [-1,1]){
+   for(let j=0;j<3;j++)b('trim',0,35.87+j*1.28,s*2.467,4.93,.12,.17,white)
+   for(let x of [-5.42,-2,2,5.42])for(let y of [28.42,31.61]){
+    for(let t of [-1,1])b('trim',x+.586*t,y-.033,6.956*s,.092,1.98,.17,white)
+    if(d===3)for(let k=0;k<2;k++)b('trim',x+.36*(k-.5),y,6.969*s,.036,1.86,.13,white)
+   }
+   if(d===3)for(let j=0;j<25;j++){
+    b('trim',-15.48+j*1.05,27.69,s*8.69,.06,.87,.06,trim)
+    for(let y of [28.12,28.54])b('trim',-14.96+j*1.05,y,s*8.69,1.06,.064,.064,trim)
+   }
   }
   if(d===3)for(let j=1;j<13;j++)for(const s of [-1,1])b('stone',0,27.75+.52*j,6.88*s,14.49,.031,.05,rgb('ada693'));
  }

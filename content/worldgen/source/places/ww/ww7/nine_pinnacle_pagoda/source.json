@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nine_pinnacle_pagoda",
+  "kind": "static-structure",
+  "title": "Nine Pinnacle Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nine_pinnacle_pagoda",
+        "output": "assets/places/ww/ww7/nine_pinnacle_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9aa3883cf29175e947f398798ff095850efe20fa4d4dc9a66f987125feb8d3b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nine_pinnacle_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

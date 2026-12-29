@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.samay_huasi",
+  "kind": "static-structure",
+  "title": "Samay Huasi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.samay_huasi",
+        "output": "assets/places/6d/6db/samay_huasi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:293219181fa09aaccf8b23d4b2ad265ed9f4000015f672db3980645a22dbb732"
+      }
+    ],
+    "generators": [
+      {
+        "id": "samay_huasi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blanchard_springs_caverns",
+  "kind": "static-structure",
+  "title": "Blanchard Springs Caverns",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blanchard_springs_caverns",
+        "output": "assets/places/9y/9yq/blanchard_springs_caverns/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76c5e081a06ae46997473d922ddaf555a4c162cb0cd19693e01c6ef6f14c1a76"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blanchard_springs_caverns",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

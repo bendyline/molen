@@ -86,7 +86,7 @@ function walls(x,z,w,b) {
 
 
 export function build(out,d){
-  const buff=rgb('e1bb6a'),red=rgb('be6553'),blue=rgb('5e98a2'),leaf=rgb('628149'),frame=rgb('395651'),glass=rgb('426373'),rust=rgb('994d35');
+  const buff=rgb('e1bd74'),red=rgb('bc7478'),blue=rgb('5e98a2'),leaf=rgb('628149'),frame=rgb('395651'),glass=rgb('426373'),rust=rgb('994d35');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -127,7 +127,7 @@ export function build(out,d){
         const u=a*(2*(i+.5)/n-1);
         if(!x&&((side===0&&(u<-6||u>10))||(side===1&&u<1)))continue;
         sash(F,u,1.23,1.12,3.91,1);
-        sash(F,u,6.27,.96,3.52,1);
+        sash(F,u,6.27,.96,3.52,1);if(d>=2)band('trim',F,u,1.138,9.594,9.723,blue,.353);
         if(d>=2&&h>13)sash(F,u,10.86,.74,2.32,1);
       }
     }

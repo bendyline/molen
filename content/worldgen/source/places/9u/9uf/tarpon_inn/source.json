@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tarpon_inn",
+  "kind": "static-structure",
+  "title": "Tarpon Inn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tarpon_inn",
+        "output": "assets/places/9u/9uf/tarpon_inn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6489b8be6027a2b98f185fb1d1c1a975dd6ef3ce291e7592f9e68e37ca6c4b60"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tarpon_inn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

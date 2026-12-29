@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gainsborough_s_house",
+  "kind": "static-structure",
+  "title": "Gainsborough's House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gainsborough_s_house",
+        "output": "assets/places/u1/u12/gainsborough_s_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad34ee7d1fe831d0256fb413871a192ef9024370a88823d027fec41a523070d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gainsborough_s_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

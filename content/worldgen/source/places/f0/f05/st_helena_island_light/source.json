@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_helena_island_light",
+  "kind": "static-structure",
+  "title": "St. Helena Island Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_helena_island_light",
+        "output": "assets/places/f0/f05/st_helena_island_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc3e80ec75cf8477982d5db2ff63d6f961ae188c559211cac23918a662ea8a9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_helena_island_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

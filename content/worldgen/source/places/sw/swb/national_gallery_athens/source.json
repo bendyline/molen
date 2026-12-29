@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_gallery_athens",
+  "kind": "static-structure",
+  "title": "National Gallery (Athens)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_gallery_athens",
+        "output": "assets/places/sw/swb/national_gallery_athens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a79cf8859bedfce581fb17a3a4c2ea6600a1996f0a054629dcc170d331b86fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_gallery_athens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

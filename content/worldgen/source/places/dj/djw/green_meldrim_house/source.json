@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.green_meldrim_house",
+  "kind": "static-structure",
+  "title": "Green–Meldrim House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.green_meldrim_house",
+        "output": "assets/places/dj/djw/green_meldrim_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a03453abf5b3e9dbd9216972d30fb03bbea7465e3314e86785647f01f406311a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "green_meldrim_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

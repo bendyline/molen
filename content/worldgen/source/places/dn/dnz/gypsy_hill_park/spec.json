@@ -1,0 +1,171 @@
+{
+  "id": "gypsy_hill_park",
+  "title": "Gypsy Hill Park",
+  "assetId": "molen.worldgen.structure.gypsy_hill_park",
+  "quallaRank": 2112,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.086666666667,
+    "latitude": 38.160555555556
+  },
+  "visualBrief": "Gypsy Hill Park. Constitution Drive, central pavilions and western golf greens.",
+  "referencePages": [
+    "https://qualla.com/a/gypsy-hill-park-wp",
+    "https://www.openstreetmap.org/#map=15/38.160555555556/-79.086666666667",
+    "https://qualla.com/gypsy-hill-park/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9184/12620.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9185/12620.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9184/12621.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9185/12621.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4592/6310.png",
+    "https://commons.wikimedia.org/wiki/File:Duck_Pond_at_Gypsy_Hill_Park.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnz/gypsy_hill_park/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative building profiles on the local terrain. Roofs, facade details, heights, grading and vegetation are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -600,
+      -49,
+      -585
+    ],
+    "max": [
+      600,
+      19.375675201416016,
+      585
+    ]
+  },
+  "size": [
+    1200,
+    68.37567520141602,
+    1170
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:1a7ae44a6d324998bfa98175fc1f1e873ac0d11627a5b5bd676d9f74c0a54cdb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -612.6483876124172,
+        621.1458320617676,
+        1236.5524465852247
+      ],
+      "lookAt": [
+        0,
+        -14.854167938232422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1174.7815646586462,
+        285.1458320617676,
+        913.2536752393515
+      ],
+      "lookAt": [
+        0,
+        -14.854167938232422,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -72.54404514644264,
+        1689.1458320617676,
+        340.35475832400357
+      ],
+      "lookAt": [
+        0,
+        -14.854167938232422,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -49,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        -14.854167938232422,
+        0
+      ]
+    },
+    "cameraYaw": -0.91
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edderton_cross_slab",
+  "kind": "static-structure",
+  "title": "Edderton Cross Slab",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edderton_cross_slab",
+        "output": "assets/places/gf/gfm/edderton_cross_slab/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd961d799378773e6651cab9bfbe498d1729f829176b89894335daf2ce123d62"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edderton_cross_slab",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

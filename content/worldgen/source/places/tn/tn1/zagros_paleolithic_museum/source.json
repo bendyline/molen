@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zagros_paleolithic_museum",
+  "kind": "static-structure",
+  "title": "Zagros Paleolithic Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zagros_paleolithic_museum",
+        "output": "assets/places/tn/tn1/zagros_paleolithic_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b5ac2453bc7f33e328d20a46089eb8b17a60985fabb7c3a878bc2955ca874088"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zagros_paleolithic_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

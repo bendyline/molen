@@ -150,7 +150,19 @@ export function build(out,d){
     for(let j=0;j<k;j++){
       let u=L*((j+.5)/k-.5),h=H*(1-scar*(.46+.46*Math.sin(j*2.8+x*.41+Z*.15)));
       band('wall',F,u,L/(2*k),0,h,c,t,-t);
-      if(d&&scar)band('trim',F,u+.02,L*.44/k,h-.08,h+.16+Math.abs(Math.sin(j))*.21,c,t*.89,-t*.86);
+      if(d>1&&scar){
+         const courses=Math.max(1,Math.min(7,Math.ceil(h/.294)));
+         for(let i=0;i<courses;i++){
+           const count=Math.max(1,Math.round(L/k/(d>2?.762:1.667)));
+           for(let j=0;j<count;j++){
+             
+             const x=u+L/(2*k)*((2*j+1)/count-1),a=h*(i+.03)/courses,b=h*(i+.982)/courses;
+             const rng=Math.sin(j*56.12+i*3.617+x);
+             for(let s of [-1,1])band('wall',F,x,L*.479/k/count,a,b,(i+j)%5===2?stone:c,s>0?t+.084+.046*rng:-t+.102,s<0?-t-.076-.047*rng:t-.173);
+           }
+         }
+       }
+       if(d&&scar)band('trim',F,u+.02,L*.44/k,h-.08,h+.16+Math.abs(Math.sin(j))*.21,c,t*.89,-t*.86);
       if(d>1&&scar)for(let v of [-1,1])band('trim',F,u+v*.22*L/k,L*.14/k,h+.11,h+.37+(j%3)*.11,stone,t*.62,-t*.64);
     }
     if(!scar&&d){
@@ -191,6 +203,12 @@ export function build(out,d){
     }
   }
   ring(round(0,0,3.7,12,-1.04),.74,4.2,.24,4);box('wall',0,-2,2.83,1.36,0,4.67,c);arch(walls(0,-2,2.83,1.36)[0][0],0,.6,1.44,3.86,shade,'door');box('trim',0,.12,2,.68,0,.91,ivory);rubble(0,-2.6,4.5,2,2);
+
+
+if(d)for(let j=0;j<(d===1?9:19);j++){
+     const m=d===1?9:19,a=(j+.5)*Math.PI/m,x=1.984*Math.cos(a),y=2.943+1.71*Math.sin(a);
+     lathe(out,'trim',[x,-.462],[[y-.287,.168,.239],[y-.057,.287,.413],[y+.434+.105*Math.sin(j*2.77),.207,.237]],d>1?7:5,stone,{capTop:true,capBottom:true});
+   }
 }
 
 export const skyline = (out)=>build(out,0);

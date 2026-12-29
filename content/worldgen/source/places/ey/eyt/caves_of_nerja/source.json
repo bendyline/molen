@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.caves_of_nerja",
+  "kind": "static-structure",
+  "title": "Caves of Nerja",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.caves_of_nerja",
+        "output": "assets/places/ey/eyt/caves_of_nerja/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52f4ab02af8a5e791094e9c64eb3098666af4e8b1a83cecd665c720e22068a1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "caves_of_nerja",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

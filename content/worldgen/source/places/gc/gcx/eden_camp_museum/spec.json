@@ -1,0 +1,224 @@
+{
+  "id": "eden_camp_museum",
+  "title": "Eden Camp Museum",
+  "assetId": "molen.worldgen.structure.eden_camp_museum",
+  "quallaRank": 2102,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.77968501,
+    "latitude": 54.15137563
+  },
+  "visualBrief": "Eden Camp Museum — Low gray sheds with dark corrugated gables and projecting green entry vestibules flanked by horizontal glazing.",
+  "referencePages": [
+    "https://qualla.com/a/eden-camp-museum-wp",
+    "https://www.openstreetmap.org/way/524366759",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8156/5248.png",
+    "https://commons.wikimedia.org/wiki/File:Eden_Camp_-_WW2_buildings_-_geograph.org.uk_-_1378715.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcx/eden_camp_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 3 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/524366759 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.840000152587891,
+      -0.6899999976158142,
+      -3.684999942779541
+    ],
+    "max": [
+      6.840000152587891,
+      4.170740604400635,
+      4.962153911590576
+    ]
+  },
+  "size": [
+    13.680000305175781,
+    4.860740602016449,
+    8.647153854370117
+  ],
+  "mesh": {
+    "triangles": 2288,
+    "vertices": 4584,
+    "materials": 3,
+    "bytes": 194912,
+    "sha256": "sha256:ebb6de836c3ec23ddf041616a58111fc2449a6bb335819aa9f4b1e4078333292"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        8.222915668975336,
+        9.574870568513871,
+        14.037549796818707
+      ],
+      "lookAt": [
+        0,
+        1.9140703976154327,
+        0.625633716583252
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.6934942510422346,
+        5.334070473909378,
+        17.504088749554914
+      ],
+      "lookAt": [
+        0,
+        1.9140703976154327,
+        0.625633716583252
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2.845895147303301,
+        21.33967083096504,
+        3.3896086355645503
+      ],
+      "lookAt": [
+        0,
+        1.9140703976154327,
+        0.625633716583252
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.9140703976154327,
+        0.625633716583252
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

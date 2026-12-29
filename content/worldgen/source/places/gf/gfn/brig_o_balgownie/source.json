@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brig_o_balgownie",
+  "kind": "static-structure",
+  "title": "Brig o' Balgownie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brig_o_balgownie",
+        "output": "assets/places/gf/gfn/brig_o_balgownie/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ec866a7b9e834c3e8ea7bd935c1f0b723972dcc8de2932e5276d6e59564de80"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brig_o_balgownie",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

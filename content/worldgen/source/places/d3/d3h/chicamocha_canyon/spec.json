@@ -1,0 +1,171 @@
+{
+  "id": "chicamocha_canyon",
+  "title": "Chicamocha Canyon",
+  "assetId": "molen.worldgen.structure.chicamocha_canyon",
+  "quallaRank": 1676,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.01,
+    "latitude": 6.816
+  },
+  "visualBrief": "Chicamocha. A deep sinuous river cut through the broken ridges of Colombia’s Eastern Cordillera.",
+  "referencePages": [
+    "https://qualla.com/a/chicamocha-canyon-wp",
+    "https://www.openstreetmap.org/#map=15/6.816/-73.01",
+    "https://qualla.com/chicamocha-canyon/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1216/1969.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1217/1969.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1216/1970.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1217/1970.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4869/7881.png",
+    "https://commons.wikimedia.org/wiki/File:Panorama_Chicamocha_Canyon,_Santander.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/d3/d3h/chicamocha_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Channel width, erosion, geology and ground cover interpolated from the terrain controls. The channel is wider at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6060,
+      -93,
+      -6350
+    ],
+    "max": [
+      6060,
+      1349,
+      6350
+    ]
+  },
+  "size": [
+    12120,
+    1442,
+    12700
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:c930a638d27d265bc1f1025e0826b88d1b58a78d949d7c138d140992c86091cd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3044.556837252284,
+        9010,
+        14284.141509546183
+      ],
+      "lookAt": [
+        0,
+        628,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -9655.364184877635,
+        3803,
+        12440.797661620505
+      ],
+      "lookAt": [
+        0,
+        628,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        147.2807178093736,
+        18662,
+        3680.0539928323815
+      ],
+      "lookAt": [
+        0,
+        628,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -93,
+    "scale": 88,
+    "focus": {
+      "center": [
+        0,
+        628,
+        0
+      ]
+    },
+    "cameraYaw": -0.66
+  }
+}

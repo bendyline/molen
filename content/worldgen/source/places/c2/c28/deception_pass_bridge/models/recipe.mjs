@@ -224,14 +224,14 @@ function ribbon(out,path,slot,w,z,lo,hi,c){
 }
 
 export function build(out,d){
- const green=rgb('467461'),deep=rgb('2f5c4e'),spring=rgb('658b74'),rock=rgb('777b75'),base=rgb('abae9f'),dark=rgb('616565'),line=rgb('e4b960');
+ const green=rgb('486451'),deep=rgb('2f5c4e'),spring=rgb('859176'),rock=rgb('726654'),base=rgb('abae9f'),dark=rgb('616565'),line=rgb('e4b960');
  const bar=(a,b,w,h=w,c=green)=>beam(out,'steel',a,b,w,h,c);
  const deck=site.deck;
  ribbon(out,deck,'deck',8.91,0,-.83,0,dark);
  if(d)for(const s of [-1,1]){
   ribbon(out,deck,'base',1.13,s*3.9,-.05,.19,base);
   ribbon(out,deck,'rails',.153,s*4.33,.97,1.18,spring);
-  if(d===1)ribbon(out,deck,'rails',.089,s*4.33,.18,1.03,green);
+  if(d===1)ribbon(out,[deck[0],deck[3],deck[8],deck[11]],'rails',.089,s*4.33,.18,1.03,green);
   if(d>1){
    ribbon(out,deck,'rails',.09,s*4.33,.62,.73,green);
    ribbon(out,deck,'rails',.089,s*.11,.009,.026,line);
@@ -245,9 +245,14 @@ export function build(out,d){
    }
   }
  }
- const N=[8,15,28,40][d];
+ const N=[8,19,28,46][d];
+ // Split the two rock faces into uneven flanks around a shared central core.
+ if(d>0)for(let s of [-1,1])for(let i=d===3?0:3;i<17;i+=d===1?6:d===2?4:1){
+  const theta=-1.46+i*.182,u=Math.cos(theta)*s,v=Math.sin(theta),r=8+4*Math.sin(i*4.12+s),top=29+11*Math.cos(i*7.4)
+  turn(out,'stone',15+u*46,-59+v*59,[[-2,r*1.2,r*1.41],[9,r*1.16,r*1.14],[top-2,r*.72,r*.85],[top,r*.47,r*.57]],d===3?7:4,rgb(['80735d','665d4d','8a7b62','736853'][i%4]))
+ }
  turn(out,'stone',15,-59,[[-3,67,74],[9,63,71],[35,43,64],[52,23,52],[54.13,19,49]],N,rock);
- turn(out,'sod',17,-59,[[51.13,24,54],[54.16,19,49]],N,rgb('667947'));
+ turn(out,'sod',17,-59,[[51.13,24,54],[54.16,19,49]],N,rgb('4f6138'));
  for(const north of [true,false]){
   const first=north?0:8,last=north?3:11,span=north?511:976;
   const map=(u,y,z)=>{
@@ -272,7 +277,7 @@ export function build(out,d){
    const v=Math.abs(u-488);
    return v<=100?45.57:v<275?45.57-24.86*((v-100)/175)**1.79:20.71+26.2*(v-275)/175;
   };
-  const sides=d?[-3.46,3.46]:[0];
+  const sides=d===1?[-3.68,3.68]:d?[-3.46,3.46]:[0];
   const chunks=north?[[23,73,1],[73,423,5],[423,473,1]]:[[38,213,2],[213,388,2],[388,588,2],[588,763,2],[763,938,2]];
   let j=0;
   for(const [start,end,panels] of chunks){
@@ -281,12 +286,12 @@ export function build(out,d){
     const x=start+(end-start)*k/m,X=start+(end-start)*(k+1)/m,y=lower(x),Y=lower(X);
     for(const z of sides){
      const a=map(x,y,z),b=map(X,Y,z),c=map(x,d?53.47:54.02,z),e=map(X,d?53.47:54.02,z);
-     bar(a,b,d?.83:6.92,1.27,deep);
-     bar(j%2?a:c,j%2?e:b,d?.45:1.06,d?.49:.98,green);
+     bar(a,b,d===1?1.37:d?.83:6.92,d===1?1.86:1.27,deep);
+     bar(j%2?a:c,j%2?e:b,d===1?1.04:d?.45:1.06,d===1?.97:d?.49:.98,green);
      if(d){bar(c,e,.71,1.42);if(d>1||j%2===0)bar(a,c,.41,.51,spring)}
      if(d>1){
       bar(map(x,1.42+y,z),map(X,1.42+Y,z),.32,.41,spring);
-      for(const t of [0,.5])bar(map(x+t*(X-x),54.93,z*1.25),map(x+t*(X-x),56.02,z*1.25),.121,.118,green);
+      for(const t of d===2?[0]:[0,.5])bar(map(x+t*(X-x),54.93,z*1.25),map(x+t*(X-x),56.02,z*1.25),.121,.118,green);
       if(d===3){
        bar(j%2?c:a,j%2?b:e,.23,.24,deep);
        for(const h of [y+1.86,52.86])bar(map(x-.83,h,z),map(x+.83,h,z),1.01,.64,spring);

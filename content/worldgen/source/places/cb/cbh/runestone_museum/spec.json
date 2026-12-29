@@ -1,0 +1,224 @@
+{
+  "id": "runestone_museum",
+  "title": "Runestone Museum",
+  "assetId": "molen.worldgen.structure.runestone_museum",
+  "quallaRank": 2410,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.37802417,
+    "latitude": 45.89016207
+  },
+  "visualBrief": "Low cream frontage capped by deep red fascia. Several short red awnings project above rectangular dark openings along the street.",
+  "referencePages": [
+    "https://qualla.com/a/runestone-museum-wp",
+    "https://www.openstreetmap.org/way/1102716114",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3851/5835.png",
+    "https://commons.wikimedia.org/wiki/File:Runestone_Museum-00.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/cb/cbh/runestone_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 6 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "Plan and replacement outline follow the cited OSM building from the local Protomaps z15 snapshot (sequence 123645, 2026-10-21, object revision unavailable). Roof ridges are inferred from distance to the nearest eave. Heights, entrance side, rear openings and small trim are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.644258499145508,
+      -0.6899999976158142,
+      -16.311542510986328
+    ],
+    "max": [
+      22.87718963623047,
+      5.1529998779296875,
+      16.823829650878906
+    ]
+  },
+  "size": [
+    46.52144813537598,
+    5.842999875545502,
+    33.135372161865234
+  ],
+  "mesh": {
+    "triangles": 24068,
+    "vertices": 60472,
+    "materials": 3,
+    "bytes": 2468260,
+    "sha256": "sha256:a1eabf3ff9f41e7ba0aee81ec6abee4e421fbfc10aea66114500608a56ee58bc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        27.58042725537116,
+        30.565039521455766,
+        45.62342254913167
+      ],
+      "lookAt": [
+        0,
+        4.8700001537799835,
+        0.6386032104492188
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        5.680137907103193,
+        16.340999871492386,
+        57.25051800562263
+      ],
+      "lookAt": [
+        0,
+        4.8700001537799835,
+        0.6386032104492188
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        9.545398158800928,
+        70.02527855038643,
+        9.909233271298836
+      ],
+      "lookAt": [
+        0,
+        4.8700001537799835,
+        0.6386032104492188
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6899999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.8700001537799835,
+        0.6386032104492188
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

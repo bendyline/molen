@@ -2,8 +2,12 @@
 import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 const site = { "id": "museum_of_the_american_man", "title": "Museum of the American Man", "anchor": [-42.70080277, -9.03256458], "heading": -29.745, "description": "Museum of the American Man — 1-level study with veranda.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 6 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/museum-of-the-american-man-wp", "license": "Qualla story overlay, textual facts", "facts": "A museum in a small sertao town holds fifty years of excavation from Serra da Capivara — and the legacy of the woman who refused to leave until it was built." }, { "url": "https://www.openstreetmap.org/way/556077869", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 76 × 29 metres." }], "footprint": [75.661, 28.652] };
 const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = { "rank": 367, "rings": [[[-37.83059404970858, -14.326011845053575], [37.83059404970858, -14.326011845053575], [37.83059404970858, 14.326011845053575], [-37.83059404970858, 14.326011845053575]]], "faces": [2, 3, 0, 2, 0, 1], "w": 75.661, "d": 28.652, "h": 6, "floors": 1, "pitch": 2, "bays": 3.56, "features": ["veranda"], "palette": ["eee5d4", "66605e", "9b4d46", "374753", "f6f0db"] };
+const layout = {"rank":367,"rings":[[[-38.077,-6.98],[-38.003,-13.052],[-30.213,-13.015],[-30.286,-14.076],[-3.476,-14.039],[-3.659,-13.125],[0.949,-12.869],[1.498,-1.347],[2.961,-1.53],[10.898,-8.882],[10.934,-9.54],[4.46,-9.504],[4.241,-12.686],[37.525,-12.686],[37.524,13.466],[27.357,13.429],[27.539,-8.882],[13.677,-8.992],[23.187,0.518],[12.69,11.161],[9.179,7.797],[9.032,12.807],[1.9,12.807],[2.01,6.077],[7.167,5.968],[1.644,0.774],[-3.842,6.809],[-3.842,13.941],[-30.396,14.051],[-30.286,-6.943]]],"faces":[29,0,1,29,1,2,2,3,4,2,4,5,2,5,6,2,6,7,10,11,12,10,12,13,13,14,15,13,15,16,13,16,17,17,18,19,17,19,20,20,21,22,20,22,23,20,23,24,20,24,25,26,27,28,26,28,29,26,29,2,26,2,7,26,7,8,9,10,13,9,13,17,9,17,20,9,20,25,25,26,8,25,8,9],"w":75.661,"d":28.652,"h":6,"floors":1,"pitch":0,"bays":3.56,"features":["few"],"palette":["ad7659","505258","673e32","334952","d5bcaa"]};
 function build(out, level) {
+  const sink=out;
+  let triangles=0;
+  const canFit=n=>triangles+n<=[1000,4000,16000,64000][level];
+  out={addQuad(...args){triangles+=2;sink.addQuad(...args)},addTriangle(...args){triangles++;sink.addTriangle(...args)}};
   const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
   const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
   function box(x, y, z, w2, h2, d2, c, slot = "stone") {
@@ -84,8 +88,32 @@ function build(out, level) {
   if (L || pts.length < 45) {
     mass(h, h + eave, roof, "roof");
   }
-  if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const links = [];
+  // A continuous roof across the mapped wings. The same edge midpoints
+  // are used by neighboring triangles, including at reentrant corners.
+  const distanceToEave=([x,z])=>{
+    let best=Infinity;
+    for(let i=0;i<pts.length;i++){
+      const [a,b]=pts[i],[u,v]=pts[(i+1)%pts.length];
+      const dx=u-a,dz=v-b;
+      const t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
+      best=Math.min(best,(x-a-t*dx)**2+(z-b-t*dz)**2);
+    }
+    return Math.sqrt(best);
+  };
+  const steps=Math.max(1,Math.floor(Math.log(S(181,740,3380,14700)/(faces.length/3))/Math.log(4)));
+  const m=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5];
+  const rise=p=>[p[0],h+eave+.003+Math.min(pitch,distanceToEave(p)*.78),p[1]];
+  function tile(a,b,c,k){
+    if(k===0){
+      const A=rise(a),B=rise(b),C=rise(c);
+      tri(out,"roof",A,C,B,rgb(roof));return;
+    }
+    const ab=m(a,b),bc=m(b,c),ca=m(c,a);
+    tile(a,ab,ca,k-1);tile(ab,b,bc,k-1);tile(ca,bc,c,k-1);tile(ab,bc,ca,k-1);
+  }
+  for(let j=0;j<faces.length;j+=3)tile(pts[faces[j]],pts[faces[j+1]],pts[faces[j+2]],steps);
+
+  const panes=[], links = [];
   for (const ring of rings) for (let i = 0; i < ring.length; i++) {
     const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
     if (length < 1.4) continue;
@@ -108,7 +136,7 @@ function build(out, level) {
   }
   const fill = linked ? 0.89 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
   const frontWidth = front?.length ?? w;
-  let budget = S(0, 122, 620, 2380);
+  let budget = S(0, 126, 502, 1950);
   if (L) for (const side of links) {
     const { length } = side;
     if (length < 1.65 || budget < floors) continue;
@@ -126,7 +154,7 @@ function build(out, level) {
           panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
           panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
         }
-        budget -= price;
+        panes.push({side,center,y,width,ph}); budget -= price;
       }
     }
   }
@@ -152,14 +180,128 @@ function build(out, level) {
       }
     }
   }
-  const top = h + Math.max(pitch, eave);
+  const treatment="veranda";
+  // Preserve the photographed roof profile and facade rhythm before small trim.
+  if(treatment==="manor"){
+    const u=Math.min(w*.18,d*.8);
+    box(0,h-.15,0,u,4,d*.95,body);
+    hip(0,h+3.73,0,u+.53,4,d+.39,roof,.22);
+    if(L)for(const s of [-1,1])for(let j of [-1,0,1])box(j*u*.31,h+1,s*d*.475,.92,1.79,.19,glass);
+    if(L>1)for(const s of [-1,1])for(let i of [-4,-3,-2,2,3,4]){
+      const x=w*i*.101;
+      box(x,h-.17,s*d*.378,1.61,1.82,1.64,trim);
+      box(x,h+.08,s*(d*.378+.82),1.13,1.31,.097,glass);
+      hip(x,h+1.54,s*d*.378,1.88,.97,1.9,roof,.93);
+    }
+  }
+  if(treatment==="chimney"){
+    const count=w>30?2:1;
+    for(let i=0;i<count;i++){
+      const x=(i===0?.33:-.33)*w;
+      box(x,h-.42,0,1.4,pitch+1.93,1.81,"938777");
+      box(x,h+pitch+1.43,0,1.65,.29,2.07,"aaa094");
+    }
+  }
+  if(front&&treatment==="barn"){
+    panel(front,frontWidth/2,h-.4,frontWidth*.48,2.44,.44,-.09,body);
+    panel(front,frontWidth/2,.02,frontWidth*.47,h-.27,.19,.31,"252427");
+  }
+  if(front&&treatment==="step"){
+    const side=front;
+    for(let i=0;i<4&&canFit(24);i++){
+      const W=side.length*(.92-i*.19),Y=h-.18+i*1.94;
+      panel(side,side.length*.5,Y,W,1.96,.62,-.17,body);
+      panel(side,side.length*.5,Y+1.86,W+.29,.23,.76,-.24,trim);
+    }
+  }
+  if(treatment==="porch"&&layout.rank===194){
+    const radius=Math.min(4.68,w*.18);
+    for(let k=0;k<3;k++){
+      const Y=k*h*.5;
+      profile(0,d*.46,[[Y-.07,radius],[Y+.21,radius]],trim,S(10,16,30,48));
+      if(k<2&&L)for(let j=0;j<=6;j++){
+        const t=j*Math.PI/6;
+        profile(radius*.91*cos(t),d*.46+radius*.91*sin(t),[[Y+.14,.131],[Y+h*.5,.131]],trim,S(4,5,8,12));
+      }
+      if(k===1&&L>1)for(let j=0;j<60;j++){
+        const t=j*Math.PI/60,p=a=>[radius*.938*cos(a),Y+1.02,d*.46+radius*.938*sin(a)];
+        beam(p(t),p(t+Math.PI/60),.049,trim);
+        const [x,y,z]=p(t);box(x,Y+.17,z,.066,.84,.066,trim);
+      }
+    }
+  }
+  if(L)panel(front,front.length*.5,h-1.22,front.length,1.3,.64,-.04,"b17c60");
+  if(!L)return;
+  for(const side of links){
+    if(!canFit(48))break;
+    panel(side,side.length/2,h-.28,side.length+.06,.16,.22,-.06,trim);
+    if(L>1){
+      panel(side,side.length/2,h-.11,side.length+.15,.116,.34,-.043,accent);
+      panel(side,side.length/2,.05,side.length+.05,.32,.16,-.05,accent);
+      panel(side,side.length/2,.36,side.length+.08,.086,.208,-.066,trim);
+    }
+  }
+  if(L>=2)for(const side of links){
+    if(!canFit(24))break;
+    panel(side,side.length/2,h+.012,side.length+.08,eave*.85,.28,-.09,roof);
+    panel(side,side.length/2,h-.39,side.length+.05,.085,.19,-.054,accent);
+    if(treatment==='timber'||treatment==='lodge'||treatment==='mullion'){
+      const n=Math.ceil(side.length/(treatment==='timber'?.61:2.84));
+      for(let i=0;i<n&&canFit(12);i++)panel(side,i*side.length/n,.14,.107,h-.203,.108,-.052,treatment==='mullion'?trim:accent);
+      for(let j=1;j<floors&&canFit(12);j++)panel(side,side.length/2,j*h/floors-.143,side.length,.224,.212,-.066,accent);
+    }
+  }
+
+  if(L>=2)for(const side of links){
+    if(treatment==="balcony"||treatment==="step"||treatment==="cornice")
+      for(let i=1;i<floors&&canFit(12);i++)panel(side,side.length/2,i*unit-.13,side.length+.12,.235,treatment==="balcony"?.98:.24,-.074,trim);
+    if(treatment==="vertical"||treatment==="curtain"){
+      const n=Math.max(2,Math.round(side.length/bays));
+      for(let j=0;j<=n&&canFit(12);j++)panel(side,j*side.length/n,.13,.186,h-.32,.378,-.038,trim);
+    }
+  }
+  // Complete sets of frames take precedence over second-order ornament.
+  if(L>=2)for(const {side,center,y,width,ph} of panes){
+    if(!canFit(36))break;
+    for(const s of [-1,1])panel(side,center+s*width*.5,y-.015,.092,ph+.029,.171,-.027,trim);
+    panel(side,center,y+.7*ph,width,.054,.096,.038,accent);
+  }
+  if(L<3)return;
+  for(const {side,center,y,width,ph} of panes){
+    if(!canFit(72))break;
+    if(treatment==="arcade"||treatment==="step"){
+      const U=Math.min(width*.49,ph*.43);
+      if(canFit(216))for(let i=0;i<9;i++){
+        const t=(i+.5)*Math.PI/9,dx=U*cos(t),dy=U*sin(t);
+        panel(side,center+dx,y+ph-U+dy,.12+U*.31*sin(t),.14+U*.28*Math.abs(cos(t)),.196,-.022,trim);
+      }
+    }else{
+      for(const s of [-1,1]){
+        panel(side,center+s*width*.246,y,.032,ph,.066,.052,accent);
+        panel(side,center+s*width*.5,y,.124,.137,.206,-.023,trim);
+      }
+    }
+    panel(side,center,y+.341*ph,width,.042,.064,.071,accent);
+    panel(side,center,y-.123,width*1.11,.044,.264,-.034,trim);
+  }
+  if(treatment==="cottage"||treatment==="barn"||treatment==="porch"){
+    for(const side of links)for(let j=0;j<Math.floor(h/.214)&&canFit(12);j++)
+      panel(side,side.length/2,j*.214+.018,side.length,.186,.044,-.023,body);
+  }
+  if(treatment==="cornice"||treatment==="pediment"||treatment==="arcade"){
+    for(const side of links){
+      const n=Math.floor(side.length/.44);
+      if(!canFit(n*12))break;
+      for(let j=0;j<n;j++)panel(side,side.length*(j+.5)/n,h-.441,.193,.197,.217,-.016,trim);
+    }
+  }
+
 }
 export {
   build,
   site,
   surfaces
 };
-
 export const skyline = (out)=>build(out,0);
 export const district = (out)=>build(out,1);
 export const street = (out)=>build(out,2);

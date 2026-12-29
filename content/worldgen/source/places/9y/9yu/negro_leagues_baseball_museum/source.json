@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.negro_leagues_baseball_museum",
+  "kind": "static-structure",
+  "title": "Negro Leagues Baseball Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.negro_leagues_baseball_museum",
+        "output": "assets/places/9y/9yu/negro_leagues_baseball_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31768fcfbe1f1319736d9c348e253b8a7ce75a6544fedcb09164843fed996f18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "negro_leagues_baseball_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

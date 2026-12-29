@@ -1,0 +1,198 @@
+{
+  "id": "ekom_nkam_waterfalls",
+  "title": "Ekom-Nkam Waterfalls",
+  "assetId": "molen.worldgen.structure.ekom_nkam_waterfalls",
+  "quallaRank": 1149,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.02976,
+    "latitude": 5.06225
+  },
+  "visualBrief": "The Nkam drops 80 m in twin curtains through the forested gorge.",
+  "referencePages": [
+    "https://qualla.com/a/ekom-nkam-waterfalls-wk",
+    "https://www.openstreetmap.org/#map=15/5.06225/10.02976",
+    "https://qualla.com/ekom-nkam-waterfalls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17296/15922.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17297/15922.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8648/7961.png",
+    "https://commons.wikimedia.org/wiki/File:Chutes_Ekom_Nkam_Melong_04_(banner).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.23,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/s0/s0z/ekom_nkam_waterfalls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.23,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -430,
+      -75,
+      -380
+    ],
+    "max": [
+      430,
+      203,
+      380
+    ]
+  },
+  "size": [
+    860,
+    278,
+    760
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681928,
+    "sha256": "sha256:c67949b13be21b39e5488a19ff157e79ffbee444fcd273209c8d37ec3f6249ba"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        968.1306838742153,
+        537,
+        202.09893354801306
+      ],
+      "lookAt": [
+        0,
+        64,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        845.188742643345,
+        279,
+        650.2806696411648
+      ],
+      "lookAt": [
+        0,
+        64,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        249.15638027138667,
+        1285.2,
+        -11.02080623457954
+      ],
+      "lookAt": [
+        0,
+        64,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -75,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        64,
+        0
+      ]
+    },
+    "cameraYaw": 0.915
+  }
+}

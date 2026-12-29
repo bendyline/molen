@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schloss_oldenburg",
+  "kind": "static-structure",
+  "title": "Schloss Oldenburg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schloss_oldenburg",
+        "output": "assets/places/u1/u1m/schloss_oldenburg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca77b81e751504e99d8357ceb12266b9edc35d5f61ab99e4fdffe0d9d820f317"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schloss_oldenburg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

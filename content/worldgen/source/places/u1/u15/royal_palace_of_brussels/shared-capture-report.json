@@ -1,9 +1,9 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.royal_palace_of_brussels",
-  "inputHash": "sha256:11a02c78936acf48f0a00406a8fc43d4c692587d40c55a48834528db8748265c",
-  "sourceHash": "sha256:7aac37652b4d4a003a116626a39cadff659e86082cb0564eb37fdc0a60036b1a",
-  "runtimeHash": "sha256:fb15f3c845fdc6133757d98d4d19cd7bfceeb8093f6822c65ac0f6d07f88e254",
+  "inputHash": "sha256:c0e82b49a0979971a2127aaf2dba799318d2f5ae55b97ae623e836339e6fdae3",
+  "sourceHash": "sha256:15e84427c0ae08f4fe780bca3593822d27a05f07755fc3f09f323cb817984cc5",
+  "runtimeHash": "sha256:3e5e6f6ed4a8c354da27eedcf40b3d91724aa8cb50b49051e4d460a1e01aee9b",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
@@ -24,6 +24,10 @@
       "path": "materials/stone_limestone.matgraph.json",
       "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
     },
+    "matgraph:molen.worldgen.material.stone_granite": {
+      "path": "materials/stone_granite.matgraph.json",
+      "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
+    },
     "matgraph:molen.worldgen.material.window_grid": {
       "path": "materials/window_grid.matgraph.json",
       "hash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2"
@@ -36,7 +40,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:392c90d1e9815db763a49f9167b1878c7ae229f536f0cd8153017009274ecc0f",
+      "hash": "sha256:4fbf6c780570b4f25a16a05a38ebb5dc5ea84fbb4725727688753fdc656dd090",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -51,8 +55,8 @@
           -130.32741056289524
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 29132,
+        "meshes": 6,
+        "triangles": 49064,
         "bounds": {
           "min": [
             -110.22919976705452,
@@ -61,7 +65,7 @@
           ],
           "max": [
             112.36824667459587,
-            31.030000686645508,
+            42.63999938964844,
             94.63679231796414
           ]
         },
@@ -73,17 +77,18 @@
           ],
           "max": [
             112.36824898322345,
-            31.030000686645508,
+            42.63999938964844,
             94.63679600632925
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81a9f10c-aed0-4bc4-9e3e-cd771fb2090c",
-          "worldgen:matgraph:molen.worldgen.material.slate": "919efc84-28d3-4af7-969e-323b3d05a499",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "7dc2d1f5-64da-483a-9a94-6b0333521197",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "7cb46cd3-d17b-4ddc-ae83-24507251036a",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "287368cd-c701-4604-848c-b399c9d5ed7e"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "dd1b9cee-2d30-4562-a6e5-1543c1ff3249",
+          "worldgen:matgraph:molen.worldgen.material.slate": "312041dd-2b8f-4474-8354-c17ce5eedb59",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "446c402a-fd62-445f-85f5-635255839a6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fde2e793-3633-4809-b028-c4f27ecf4f47",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "048d5f46-0289-4ff2-825d-542e84d7f1bd",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "0f2c9046-ad2a-4d97-b2c3-655999f77f18"
         },
         "loads": [
           "molen.worldgen.structure.royal_palace_of_brussels"
@@ -111,25 +116,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 29134
+        "draws": 7,
+        "renderedTriangles": 49066
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:9ec7bd38411dd5e5320ffe8d41c4ebcbb92ec93d3bde6e8bb2dd1e07d76759b0",
+      "hash": "sha256:69c22476446d42a6d4974a6b434f805c69abf654fc06ab85c65027d089adf050",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -144,8 +150,8 @@
           -130.32741056289524
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 29132,
+        "meshes": 6,
+        "triangles": 49064,
         "bounds": {
           "min": [
             -110.22919976705452,
@@ -154,7 +160,7 @@
           ],
           "max": [
             112.36824667459587,
-            31.030000686645508,
+            42.63999938964844,
             94.63679231796414
           ]
         },
@@ -166,17 +172,18 @@
           ],
           "max": [
             112.36824898322345,
-            31.030000686645508,
+            42.63999938964844,
             94.63679600632925
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81a9f10c-aed0-4bc4-9e3e-cd771fb2090c",
-          "worldgen:matgraph:molen.worldgen.material.slate": "919efc84-28d3-4af7-969e-323b3d05a499",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "7dc2d1f5-64da-483a-9a94-6b0333521197",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "7cb46cd3-d17b-4ddc-ae83-24507251036a",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "287368cd-c701-4604-848c-b399c9d5ed7e"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "dd1b9cee-2d30-4562-a6e5-1543c1ff3249",
+          "worldgen:matgraph:molen.worldgen.material.slate": "312041dd-2b8f-4474-8354-c17ce5eedb59",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "446c402a-fd62-445f-85f5-635255839a6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fde2e793-3633-4809-b028-c4f27ecf4f47",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "048d5f46-0289-4ff2-825d-542e84d7f1bd",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "0f2c9046-ad2a-4d97-b2c3-655999f77f18"
         },
         "loads": [
           "molen.worldgen.structure.royal_palace_of_brussels"
@@ -204,25 +211,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 29134
+        "draws": 7,
+        "renderedTriangles": 49066
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:1323054a85903a6920f4900d9058d3c242fd0cdfaeba461b6edac56990bf435d",
+      "hash": "sha256:f0cc09dc1fb1f4000cc39f8efd615185c747e02e38e7f7369de0321162104287",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -237,8 +245,8 @@
           -130.32741056289524
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 29132,
+        "meshes": 6,
+        "triangles": 49064,
         "bounds": {
           "min": [
             -110.22919976705452,
@@ -247,7 +255,7 @@
           ],
           "max": [
             112.36824667459587,
-            31.030000686645508,
+            42.63999938964844,
             94.63679231796414
           ]
         },
@@ -259,17 +267,18 @@
           ],
           "max": [
             112.36824898322345,
-            31.030000686645508,
+            42.63999938964844,
             94.63679600632925
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81a9f10c-aed0-4bc4-9e3e-cd771fb2090c",
-          "worldgen:matgraph:molen.worldgen.material.slate": "919efc84-28d3-4af7-969e-323b3d05a499",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "7dc2d1f5-64da-483a-9a94-6b0333521197",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "7cb46cd3-d17b-4ddc-ae83-24507251036a",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "287368cd-c701-4604-848c-b399c9d5ed7e"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "dd1b9cee-2d30-4562-a6e5-1543c1ff3249",
+          "worldgen:matgraph:molen.worldgen.material.slate": "312041dd-2b8f-4474-8354-c17ce5eedb59",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "446c402a-fd62-445f-85f5-635255839a6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fde2e793-3633-4809-b028-c4f27ecf4f47",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "048d5f46-0289-4ff2-825d-542e84d7f1bd",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "0f2c9046-ad2a-4d97-b2c3-655999f77f18"
         },
         "loads": [
           "molen.worldgen.structure.royal_palace_of_brussels"
@@ -297,25 +306,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 29134
+        "draws": 7,
+        "renderedTriangles": 49066
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:a9a800dd79f05f26703962accbb71e19168bb966b833e678b453408765692776",
+      "hash": "sha256:b677ffd4acddba9568f1008ce369ba829ca2980309554909060e79eacce0caad",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -330,8 +340,8 @@
           -130.32741056289524
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 29132,
+        "meshes": 6,
+        "triangles": 49064,
         "bounds": {
           "min": [
             -110.22919976705452,
@@ -340,7 +350,7 @@
           ],
           "max": [
             112.36824667459587,
-            31.030000686645508,
+            42.63999938964844,
             94.63679231796414
           ]
         },
@@ -352,17 +362,18 @@
           ],
           "max": [
             112.36824898322345,
-            31.030000686645508,
+            42.63999938964844,
             94.63679600632925
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81a9f10c-aed0-4bc4-9e3e-cd771fb2090c",
-          "worldgen:matgraph:molen.worldgen.material.slate": "919efc84-28d3-4af7-969e-323b3d05a499",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "7dc2d1f5-64da-483a-9a94-6b0333521197",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "7cb46cd3-d17b-4ddc-ae83-24507251036a",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "287368cd-c701-4604-848c-b399c9d5ed7e"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "dd1b9cee-2d30-4562-a6e5-1543c1ff3249",
+          "worldgen:matgraph:molen.worldgen.material.slate": "312041dd-2b8f-4474-8354-c17ce5eedb59",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "446c402a-fd62-445f-85f5-635255839a6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fde2e793-3633-4809-b028-c4f27ecf4f47",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "048d5f46-0289-4ff2-825d-542e84d7f1bd",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "0f2c9046-ad2a-4d97-b2c3-655999f77f18"
         },
         "loads": [
           "molen.worldgen.structure.royal_palace_of_brussels"
@@ -390,25 +401,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 29134
+        "draws": 7,
+        "renderedTriangles": 49066
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:f38461af24d6cb5414602084642bac074ddf2c0b61b213b5fa07686b22e4d2ad",
+      "hash": "sha256:f575c668400dc27e6ab035ef8053927c4d1792e17b0a4df20a27302c8867ae56",
       "camera": {
         "name": "overview",
         "position": [
@@ -433,8 +445,8 @@
           -130.32741056289524
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 29132,
+        "meshes": 6,
+        "triangles": 49064,
         "bounds": {
           "min": [
             -110.22919976705452,
@@ -443,7 +455,7 @@
           ],
           "max": [
             112.36824667459587,
-            31.030000686645508,
+            42.63999938964844,
             94.63679231796414
           ]
         },
@@ -455,17 +467,18 @@
           ],
           "max": [
             112.36824898322345,
-            31.030000686645508,
+            42.63999938964844,
             94.63679600632925
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81a9f10c-aed0-4bc4-9e3e-cd771fb2090c",
-          "worldgen:matgraph:molen.worldgen.material.slate": "919efc84-28d3-4af7-969e-323b3d05a499",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "7dc2d1f5-64da-483a-9a94-6b0333521197",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "7cb46cd3-d17b-4ddc-ae83-24507251036a",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "287368cd-c701-4604-848c-b399c9d5ed7e"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "dd1b9cee-2d30-4562-a6e5-1543c1ff3249",
+          "worldgen:matgraph:molen.worldgen.material.slate": "312041dd-2b8f-4474-8354-c17ce5eedb59",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "446c402a-fd62-445f-85f5-635255839a6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fde2e793-3633-4809-b028-c4f27ecf4f47",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "048d5f46-0289-4ff2-825d-542e84d7f1bd",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "0f2c9046-ad2a-4d97-b2c3-655999f77f18"
         },
         "loads": [
           "molen.worldgen.structure.royal_palace_of_brussels"
@@ -493,25 +506,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 29134
+        "draws": 7,
+        "renderedTriangles": 49066
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:2f6ae97f44c4a286803bef9e90d5df53ac29284cedd922bf09eb1e6299fb701e",
+      "hash": "sha256:00cf5096c0f9ab0b04062f302f78414ce8422bc7a9bffd3c4ad2d9cc458b72a5",
       "camera": {
         "name": "profile",
         "position": [
@@ -536,8 +550,8 @@
           -130.32741056289524
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 29132,
+        "meshes": 6,
+        "triangles": 49064,
         "bounds": {
           "min": [
             -110.22919976705452,
@@ -546,7 +560,7 @@
           ],
           "max": [
             112.36824667459587,
-            31.030000686645508,
+            42.63999938964844,
             94.63679231796414
           ]
         },
@@ -558,17 +572,18 @@
           ],
           "max": [
             112.36824898322345,
-            31.030000686645508,
+            42.63999938964844,
             94.63679600632925
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81a9f10c-aed0-4bc4-9e3e-cd771fb2090c",
-          "worldgen:matgraph:molen.worldgen.material.slate": "919efc84-28d3-4af7-969e-323b3d05a499",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "7dc2d1f5-64da-483a-9a94-6b0333521197",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "7cb46cd3-d17b-4ddc-ae83-24507251036a",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "287368cd-c701-4604-848c-b399c9d5ed7e"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "dd1b9cee-2d30-4562-a6e5-1543c1ff3249",
+          "worldgen:matgraph:molen.worldgen.material.slate": "312041dd-2b8f-4474-8354-c17ce5eedb59",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "446c402a-fd62-445f-85f5-635255839a6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fde2e793-3633-4809-b028-c4f27ecf4f47",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "048d5f46-0289-4ff2-825d-542e84d7f1bd",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "0f2c9046-ad2a-4d97-b2c3-655999f77f18"
         },
         "loads": [
           "molen.worldgen.structure.royal_palace_of_brussels"
@@ -596,25 +611,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 29134
+        "draws": 7,
+        "renderedTriangles": 49066
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:17814daa9e06a8355a60dc0debc8e2fda5bf43589dfa1205b0c950c7ad441dee",
+      "hash": "sha256:79b6e694fcce1c0f9bbe5bd4c4a1caced5bc0866baa0ff55af03055ccdf1f61b",
       "camera": {
         "name": "above",
         "position": [
@@ -639,8 +655,8 @@
           -130.32741056289524
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 29132,
+        "meshes": 6,
+        "triangles": 49064,
         "bounds": {
           "min": [
             -110.22919976705452,
@@ -649,7 +665,7 @@
           ],
           "max": [
             112.36824667459587,
-            31.030000686645508,
+            42.63999938964844,
             94.63679231796414
           ]
         },
@@ -661,17 +677,18 @@
           ],
           "max": [
             112.36824898322345,
-            31.030000686645508,
+            42.63999938964844,
             94.63679600632925
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81a9f10c-aed0-4bc4-9e3e-cd771fb2090c",
-          "worldgen:matgraph:molen.worldgen.material.slate": "919efc84-28d3-4af7-969e-323b3d05a499",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "7dc2d1f5-64da-483a-9a94-6b0333521197",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "7cb46cd3-d17b-4ddc-ae83-24507251036a",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "287368cd-c701-4604-848c-b399c9d5ed7e"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "dd1b9cee-2d30-4562-a6e5-1543c1ff3249",
+          "worldgen:matgraph:molen.worldgen.material.slate": "312041dd-2b8f-4474-8354-c17ce5eedb59",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "446c402a-fd62-445f-85f5-635255839a6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fde2e793-3633-4809-b028-c4f27ecf4f47",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "048d5f46-0289-4ff2-825d-542e84d7f1bd",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "0f2c9046-ad2a-4d97-b2c3-655999f77f18"
         },
         "loads": [
           "molen.worldgen.structure.royal_palace_of_brussels"
@@ -699,25 +716,26 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 29134
+        "draws": 7,
+        "renderedTriangles": 49066
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:13ac857e83f68a067ededdf0726ce8b1056a2aaa6442ad639c033daaa098cfb4",
+      "hash": "sha256:16e030fc9c0dfaca39c4bcdc69a1594605d1fb127e366d642592d08ada869720",
       "camera": {
         "name": "placement",
         "placement": true
@@ -732,8 +750,8 @@
           -130.32741056289524
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 29132,
+        "meshes": 6,
+        "triangles": 49064,
         "bounds": {
           "min": [
             -110.22919976705452,
@@ -742,7 +760,7 @@
           ],
           "max": [
             112.36824667459587,
-            31.030000686645508,
+            42.63999938964844,
             94.63679231796414
           ]
         },
@@ -754,17 +772,18 @@
           ],
           "max": [
             112.36824898322345,
-            31.030000686645508,
+            42.63999938964844,
             94.63679600632925
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "81a9f10c-aed0-4bc4-9e3e-cd771fb2090c",
-          "worldgen:matgraph:molen.worldgen.material.slate": "919efc84-28d3-4af7-969e-323b3d05a499",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "7dc2d1f5-64da-483a-9a94-6b0333521197",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "7cb46cd3-d17b-4ddc-ae83-24507251036a",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "287368cd-c701-4604-848c-b399c9d5ed7e"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "dd1b9cee-2d30-4562-a6e5-1543c1ff3249",
+          "worldgen:matgraph:molen.worldgen.material.slate": "312041dd-2b8f-4474-8354-c17ce5eedb59",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "446c402a-fd62-445f-85f5-635255839a6f",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "fde2e793-3633-4809-b028-c4f27ecf4f47",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "048d5f46-0289-4ff2-825d-542e84d7f1bd",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "0f2c9046-ad2a-4d97-b2c3-655999f77f18"
         },
         "loads": [
           "molen.worldgen.structure.royal_palace_of_brussels"
@@ -792,20 +811,21 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.window_grid": 1,
           "molen.worldgen.material.wood_vertical": 1,
-          "molen.worldgen.material.slate": 1
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 29134
+        "draws": 7,
+        "renderedTriangles": 49066
       }
     }
   ],

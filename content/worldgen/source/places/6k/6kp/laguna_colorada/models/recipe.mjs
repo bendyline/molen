@@ -44,12 +44,12 @@ function flamingo(out,x,z,a,d,body,dark){
 }
 export function build(out,d){
  const white=['eae2d2','fffaf2','f7eadb','ead4be','fef9e7'].map(v=>rgb(v));
- const reds=['9c3e41','af444a','c55852','c65650','c86b62','ce7971','d38b83'].map(v=>rgb(v));
- const n=[18,36,60,100][d],m=[4,8,20,35][d];
+ const reds=['994b4e','ab5659','b6656a','ba6970','c47e79','cd8b88','deada1'].map(v=>rgb(v));
+ const n=[24,42,76,134][d],m=[7,12,30,57][d];
  const p=(i,j)=>{
   i%=n;
   const a=i*2*Math.PI/n,r=j/m*(1+.053*Math.sin(a*5)+.08*Math.cos(3*a+.8));
-  return [190*r*Math.cos(a),j===m?-.09:.11+.019*Math.cos(j+i),115*r*Math.sin(a)];
+  return [190*r*Math.cos(a),j===m?-.09:.11+.031*Math.cos(j+i)+.027*Math.sin(8*r*Math.sin(a)*115),115*r*Math.sin(a)];
  };
  for(let i=0;i<n;i++){
   tri(out,'water',[0,.11,0],p(i+1,1),p(i,1),reds[1]);
@@ -59,7 +59,7 @@ export function build(out,d){
    quad4(out,'water',p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1),reds[index]);
   }
  }
- const count=[6,11,16,24][d];
+ const count=[8,13,19,32][d];
  const banks=[[-45,9,42,19],[-7,19,23,14],[14,21,15,9],[-62,-14,27,15],[53,-28,38,11],[86,-20,17,7],[104,-9,12,4],[59,65,27,7],[35,56,18,8]];
  for(let j=0;j<banks.length;j++){
   const [x,z,r,w]=banks[j];
@@ -69,9 +69,9 @@ export function build(out,d){
    outcrop(out,x+Math.cos(a)*r*.69,z+Math.sin(a)*w*.82,r*.19,w*.28,-.13,1.13+.25*Math.sin(i),count,j+i,white);
   }
  }
- const pink=rgb('ffab9f'),black=rgb('6a4242');
+ const pink=rgb('f59a8d'),black=rgb('6a4242');
  for(let i=0;i<[0,0,22,97][d];i++){
-  const x=49*Math.sin(7.1*i)-22,z=42+5*Math.cos(1.7*i)+4*Math.sin(i);
+  const x=32*Math.sin(7.1*i)-24,z=48+5*Math.cos(1.7*i)+3*Math.sin(i);
   flamingo(out,x,z,i*1.2,d,i%3?pink:white[2],black);
  }
 }

@@ -16,6 +16,7 @@ import {
   earthRoot,
   placementCell,
   readPlacementSources,
+  readSymbolicLandmarks,
   writePlacementFile,
   writePlacementPreview,
 } from './placement-sources.mjs';
@@ -84,6 +85,30 @@ export function checkPlacementSources(entries, describe = (entry) => entry.id) {
   );
   if (failures.length)
     throw new Error(`Invalid placement sources (${failures.length}):\n${failures.join('\n')}`);
+}
+
+/** Archived cross sections and exhibits are for standalone viewing only. Even a draft
+ * placement can change the terrain or appear when the viewer enables draft models. */
+export function checkSymbolicLandmarks(records, entries, sites, assets) {
+  const ids = new Set(entries.map((entry) => entry.id));
+  const placed = new Set(entries.map((entry) => entry.asset));
+  const graded = new Set(sites.map((site) => site.name));
+  for (const [file, record] of records) {
+    const p = record.formerPlacement;
+    if (
+      record.format !== 'molen/symbolic-landmark@1' ||
+      record.representation !== 'symbolic' ||
+      !record.label ||
+      !record.reason ||
+      !p?.id ||
+      file !== p.id + '.json' ||
+      !assets[p.asset]
+    )
+      throw new Error('Invalid symbolic landmark: ' + file);
+    if (ids.has(p.id) || placed.has(p.asset) || graded.has(p.id))
+      throw new Error('Symbolic landmark conflicts with a placement or site grade: ' + file);
+    placed.add(p.asset);
+  }
 }
 
 /** Night sheets live beside placements: `source/night/<gh2>/<gh3>/<placement id>.json`. */
@@ -232,6 +257,8 @@ export async function buildPlacementCatalogs({ check = false } = {}) {
     if (entry.hiddenByProposal && !proposals.has(entry.hiddenByProposal))
       throw new Error(`${entry.id}: unknown proposal ${entry.hiddenByProposal}`);
   }
+  const grades = JSON.parse(await readFile(resolve(earthRoot, 'terrain/site-grades.json'), 'utf8'));
+  checkSymbolicLandmarks(readSymbolicLandmarks(), catalog.entries, grades.sites, project.assets);
   const nights = readNightSheets(catalog);
   const { files, directory } = compilePlacementCatalog(catalog, { nights });
   const cellsRoot = resolve(earthRoot, 'structures/placements/cells');

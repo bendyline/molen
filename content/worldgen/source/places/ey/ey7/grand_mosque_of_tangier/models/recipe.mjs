@@ -143,7 +143,7 @@ export function build(out,d){
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
   const w=19, b=21.5;
-  const green=rgb('37735b');
+  const green=rgb('2f6255');
   for(let s of [-1,1])for(let j=0;j<2;j++){
     let x=s*(9.7+j*6.13);
     box('wall',x,0,3.11,b,0,8,ivory);
@@ -161,6 +161,13 @@ export function build(out,d){
       arch(F,j*1.75,i,.72,6.4,ivory,'trim',.22);
       if(d>1)arch(F,j*1.75,i+.3,.5,5.65,green,'roof',.33);
     }
+  }
+
+
+if(d){
+    for(let y of [11.79,20.16,30.731])box('trim',x,z,3.79,3.79,y,y+.354,ivory);
+    for(const [F]of walls(x,z,1.92,1.92))arch(F,0,31.793,.465,2.948,shade,'window',.291);
+    if(d>1)for(const [F]of walls(x,z,3.6,3.6))for(let s of [-1,1])for(let j=0;j<9;j++)band('trim',F,2.82*s,.104,12.704+1.874*j,13.333+1.874*j,ivory,.218);
   }
 }
 

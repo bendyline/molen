@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.corycian_cave",
+  "kind": "static-structure",
+  "title": "Corycian Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.corycian_cave",
+        "output": "assets/places/sw/swb/corycian_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ebdc2028f1b59f4a329bc9a1e6582e6656b77c60cc48e7d11ebca994989fe53"
+      }
+    ],
+    "generators": [
+      {
+        "id": "corycian_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

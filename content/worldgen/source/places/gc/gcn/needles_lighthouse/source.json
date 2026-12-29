@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.needles_lighthouse",
+  "kind": "static-structure",
+  "title": "Needles Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.needles_lighthouse",
+        "output": "assets/places/gc/gcn/needles_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:361b857906ed9ef300bb85ef1a85995218e2fd5b92c426c75a2177fd3d2196bc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "needles_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

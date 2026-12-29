@@ -177,6 +177,18 @@ export function build(out,d){
   }
   if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
 for(let s of [-1,1])cyl('wall',s*4,b+6,0,9,.35,timber,n);box('wall',0,b+6,6,.31,8.7,9.6,timber);box('roof',0,b+6,6.4,.48,9.51,9.96,slate);box('wall',0,b+6,5,.26,7,7.54,timber);
+
+
+if(d){
+      box('foundation',0,b+4.5,3.278,4.61,.021,.126,stone);
+      for(let s of [-1,1])for(let j=0;j<5;j++){
+        const x=5.402*s,z=b+.674+j*1.947;
+        box('wall',x,z,.173,.183,.062,2.638,wood);
+        box('foundation',x,z,.34,.351,.03,.429,stone);
+        cyl('trim',x,z,1.843,2.594,.349,ivory,d===1?6:12);
+        box('roof',x,z,.396,.411,2.541,2.722,slate);
+      }
+    }
 }
 
 export const skyline = (out)=>build(out,0);

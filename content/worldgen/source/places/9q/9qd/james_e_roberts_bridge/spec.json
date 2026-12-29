@@ -1,0 +1,200 @@
+{
+  "id": "james_e_roberts_bridge",
+  "title": "The Curve Over the Canyon",
+  "assetId": "molen.worldgen.structure.james_e_roberts_bridge",
+  "quallaRank": 1166,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -120.379,
+    "latitude": 37.8394
+  },
+  "visualBrief": "Two-lane curved deck, painted steel girders and tapering piers across Don Pedro Reservoir on the Tuolumne.",
+  "referencePages": [
+    "https://qualla.com/a/james-e-roberts-bridge-wp",
+    "https://www.openstreetmap.org/#map=15/37.8394/-120.379",
+    "https://qualla.com/james-e-roberts-bridge/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5426/12657.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5427/12657.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5426/12658.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5427/12658.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2713/6329.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-120.3885549,37.8318542,-120.3694451,37.8469458"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qd/james_e_roberts_bridge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The road arc uses a 1200 ft radius anchored to both mapped endpoints. Approximate 269 m deck elevation follows both approaches. The reservoir rests at the 241 m level sampled in the terrain. Only the exposed portion of the piers is modeled. Deck width, girder spacing, pier positions and colour are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -530,
+      -14,
+      -423
+    ],
+    "max": [
+      530,
+      265,
+      423
+    ]
+  },
+  "size": [
+    1060,
+    279,
+    846
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681928,
+    "sha256": "sha256:248041dea09cd1789f9617be9cdae772f57a62437729aeaa2fee2ae9d41d1f00"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -530.2229860815896,
+        613.1,
+        1097.645017767913
+      ],
+      "lookAt": [
+        0,
+        125.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1029.6048900143642,
+        390.5,
+        817.0441422949613
+      ],
+      "lookAt": [
+        0,
+        125.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -61.07095228640181,
+        1630.6999999999998,
+        301.2724660283977
+      ],
+      "lookAt": [
+        0,
+        125.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -14,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        125.5,
+        0
+      ]
+    },
+    "cameraYaw": -0.9
+  }
+}

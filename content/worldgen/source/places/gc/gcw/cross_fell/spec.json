@@ -1,0 +1,171 @@
+{
+  "id": "cross_fell",
+  "title": "Cross Fell",
+  "assetId": "molen.worldgen.structure.cross_fell",
+  "quallaRank": 1292,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.4872222222222,
+    "latitude": 54.702777777778
+  },
+  "visualBrief": "The broad Pennine summit of Cross Fell, with exposed upper stones and rough upland moor.",
+  "referencePages": [
+    "https://qualla.com/a/cross-fell-wp",
+    "https://qualla.com/cross-fell/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2019/1300.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2020/1300.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2019/1301.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2020/1301.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8078/5205.png",
+    "https://commons.wikimedia.org/wiki/File:Garethdennisplateau.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcw/cross_fell/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 893 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2790,
+      -669,
+      -2690
+    ],
+    "max": [
+      2790,
+      11.999845504760742,
+      2690
+    ]
+  },
+  "size": [
+    5580,
+    680.9998455047607,
+    5380
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:71a2d1b4648e54b1f314526bea14b19c855b70cf7fc30afb2f68dc78ecb7950d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -4863.075726098992,
+        1066.4999227523804,
+        4186.691233208721
+      ],
+      "lookAt": [
+        0,
+        -328.50007724761963,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -6685.226917198829,
+        1066.4999227523804,
+        1784.1159451000474
+      ],
+      "lookAt": [
+        0,
+        -328.50007724761963,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -927.0141239345987,
+        7595.09992275238,
+        1326.3544224775549
+      ],
+      "lookAt": [
+        0,
+        -328.50007724761963,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -669,
+    "scale": 39,
+    "focus": {
+      "center": [
+        0,
+        -328.50007724761963,
+        0
+      ]
+    },
+    "cameraYaw": -1.31
+  }
+}

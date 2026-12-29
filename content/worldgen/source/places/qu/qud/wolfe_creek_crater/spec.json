@@ -1,0 +1,172 @@
+{
+  "id": "wolfe_creek_crater",
+  "title": "Wolfe Creek Crater",
+  "assetId": "molen.worldgen.structure.wolfe_creek_crater",
+  "quallaRank": 726,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 127.795556,
+    "latitude": -19.171667
+  },
+  "visualBrief": "Wolfe Creek Crater is an 875 m impact ring with a floor about 60 m below the rim.",
+  "referencePages": [
+    "https://qualla.com/a/wolfe-creek-crater-wp",
+    "https://qualla.com/wolfe-creek-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28015/18161.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28016/18161.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28015/18162.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28016/18162.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28015/18163.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28016/18163.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14008/9081.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=127.7863726,-19.1803411,127.8047394,-19.1629929"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qu/qud/wolfe_creek_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -710,
+      -12,
+      -695
+    ],
+    "max": [
+      710,
+      57.423728942871094,
+      695
+    ]
+  },
+  "size": [
+    1420,
+    69.4237289428711,
+    1390
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:0576841c1470ecf64038388534624c3ee1c3aa92144133c0e26cb6a694ea1e6a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -665.8728198462779,
+        1286.5118644714355,
+        1491.0742395299992
+      ],
+      "lookAt": [
+        0,
+        22.711864471435547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1345.8303923145093,
+        377.71186447143555,
+        1135.4105843801942
+      ],
+      "lookAt": [
+        0,
+        22.711864471435547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -69.66929134578895,
+        2039.1118644714354,
+        405.8638070133571
+      ],
+      "lookAt": [
+        0,
+        22.711864471435547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -12,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        22.711864471435547,
+        0
+      ]
+    },
+    "cameraYaw": -0.87
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gaki_castle",
+  "kind": "static-structure",
+  "title": "Ōgaki Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gaki_castle",
+        "output": "assets/places/xn/xn3/gaki_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff4c6e45309ed9fd0a17f4ab059f2ab69e3f01d0dcac1b21314c2ce48e935b98"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gaki_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

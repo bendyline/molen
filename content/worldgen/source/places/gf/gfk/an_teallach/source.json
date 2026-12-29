@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.an_teallach",
+  "kind": "static-structure",
+  "title": "An Teallach",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.an_teallach",
+        "output": "assets/places/gf/gfk/an_teallach/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:971768a52a20e04076e2204bb47226c9d68aa8622b1c55449795ccd8b241aa89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "an_teallach",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

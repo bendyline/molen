@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schokoladenmuseum_koln",
+  "kind": "static-structure",
+  "title": "Schokoladenmuseum Köln",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schokoladenmuseum_koln",
+        "output": "assets/places/u1/u1h/schokoladenmuseum_koln/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36a42cfc6b64be60495d9fc84b6e89d045a36bba74d52169222028fe520eec0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schokoladenmuseum_koln",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

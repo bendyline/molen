@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.billy_graham_library",
+  "kind": "static-structure",
+  "title": "Billy Graham Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.billy_graham_library",
+        "output": "assets/places/dn/dnq/billy_graham_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b5d51889fa5a04d1eec3fc7d2b7c5499db158e016be649f10b7535cc665ee35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "billy_graham_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

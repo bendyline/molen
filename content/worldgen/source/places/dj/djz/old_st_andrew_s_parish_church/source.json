@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_st_andrew_s_parish_church",
+  "kind": "static-structure",
+  "title": "Old St. Andrew's Parish Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_st_andrew_s_parish_church",
+        "output": "assets/places/dj/djz/old_st_andrew_s_parish_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ef6e2872e305652548ec0078c63a0f203d073cb81b48063bd776214430065cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_st_andrew_s_parish_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

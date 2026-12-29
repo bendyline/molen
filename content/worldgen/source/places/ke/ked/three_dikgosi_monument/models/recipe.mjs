@@ -107,7 +107,23 @@ export function build(out,d){
  if(pose==='rust')for(let i=0;i<9;i++)rod([0,.91,.002],[0,.984-.021*i,-.142-.017*i],.024,.045);
  if(coat&&d>1)for(let i=0;i<5;i++)sphere(0,.484+.045*i,.077,.008,.008,.009)
  };
-b(0,-.45,0,9.7,1.52,3.42,P);for(let i=-1;i<=1;i++)human(i*2.44,1.04,.27*cos(i*3),5.4,C('66523a'),'coat');for(let j=0;j<6;j++){let a=j*tau/6;b(6*cos(a),-.1,4.77*sin(a),1,.97,1,A);if(d)b(6*cos(a),.83,4.77*sin(a),.87,.11,.81,I)}
+b(0,-.45,0,9.7,1.52,3.42,P);for(let i=-1;i<=1;i++)human(i*2.44,1.04,.27*cos(i*3),5.4,C('4f3e31'),'coat');for(let j=0;j<6;j++){let a=j*tau/6;b(6*cos(a),-.1,4.77*sin(a),1,.97,1,A);if(d)b(6*cos(a),.83,4.77*sin(a),.87,.11,.81,I)}
+  function exteriorDetails(){
+    if(d){
+      b(0,.006,0,10.03,.238,3.782,Q,'stone')
+      b(0,.898,0,9.91,.162,3.617,W,'stone')
+      for(let j=-1;j<=1;j++){
+        let x=j*2.44,z=.27*cos(j*3)
+        if(j>=0)f(x+.801,3.59,z+.477,x+1.04,1.049,z+.732,.074,.081,C('473328'))
+        for(let s of sides){
+          f(x+s*.424,5.165,z+.339,x+s*.047,4.4,z+.462,.134,.086,C('6b5140'))
+          b(x+1.19*s,.25,1.719,.026,.637,.061,A,'stone')
+        }
+      }
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,168 @@
+{
+  "id": "fly_geyser",
+  "title": "Fly Geyser",
+  "assetId": "molen.worldgen.structure.fly_geyser",
+  "quallaRank": 2514,
+  "category": "hot spring",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -119.33194444444445,
+    "latitude": 40.85944444444445
+  },
+  "visualBrief": "Fly Geyser. Vivid mineral cones above an apron of thin, terraced hot pools.",
+  "referencePages": [
+    "https://qualla.com/a/fly-geyser-wp",
+    "https://www.openstreetmap.org/#map=15/40.85944444444445/-119.33194444444445",
+    "https://qualla.com/fly-geyser/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5522/12302.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2761/6151.png",
+    "https://commons.wikimedia.org/wiki/File:Fly_Geyser,_near_Gerlach,_Nevada.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9r/9r7/fly_geyser/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative modern formation. Cone heights, trickles and travertine pools modeled as a static snapshot of an evolving system.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -47.5,
+      -8,
+      -50
+    ],
+    "max": [
+      47.5,
+      5.429999828338623,
+      50
+    ]
+  },
+  "size": [
+    95,
+    13.429999828338623,
+    100
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681476,
+    "sha256": "sha256:00033a7863bfa2ea86ab609979b1e586a672edc0e0109448d09c9cb811316436"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        80.05555244214602,
+        26.714999914169315,
+        82.55972700525848
+      ],
+      "lookAt": [
+        0,
+        -1.2850000858306885,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        39.0062535163986,
+        23.71499991416931,
+        117.70519184222266
+      ],
+      "lookAt": [
+        0,
+        -1.2850000858306885,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        24.711132636531524,
+        140.7149999141693,
+        15.177612586297837
+      ],
+      "lookAt": [
+        0,
+        -1.2850000858306885,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -8,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        -1.2850000858306885,
+        0
+      ]
+    },
+    "cameraYaw": 0.32
+  }
+}

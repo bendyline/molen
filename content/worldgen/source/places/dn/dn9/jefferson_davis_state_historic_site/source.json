@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jefferson_davis_state_historic_site",
+  "kind": "static-structure",
+  "title": "Jefferson Davis State Historic Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jefferson_davis_state_historic_site",
+        "output": "assets/places/dn/dn9/jefferson_davis_state_historic_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1b2621ed725a470b620671814bb26eef0710d31cae3e561b00a873fa31899e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jefferson_davis_state_historic_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

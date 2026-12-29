@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thotlakonda",
+  "kind": "static-structure",
+  "title": "Thotlakonda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thotlakonda",
+        "output": "assets/places/tg/tg5/thotlakonda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:028ffcb629a28ce7e46ee92915443680c1f8781eb9a240f2dc6dfffd509df1fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thotlakonda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

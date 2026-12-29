@@ -1,0 +1,200 @@
+{
+  "id": "lotus_hill",
+  "title": "Lotus Hill",
+  "assetId": "molen.worldgen.structure.lotus_hill",
+  "quallaRank": 925,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.5005,
+    "latitude": 22.9913
+  },
+  "visualBrief": "Panyu ridge with a gilded standing Guanyin above red sandstone quarry scars and a low estuary bank.",
+  "referencePages": [
+    "https://qualla.com/a/lotus-hill-wp",
+    "https://www.openstreetmap.org/#map=15/22.9913/113.5005",
+    "https://qualla.com/lotus-hill/",
+    "https://zh.wikipedia.org/wiki/%E6%9C%9B%E6%B5%B7%E8%A7%82%E9%9F%B3",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13357/7116.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=113.4901484,22.9817707,113.5108516,23.0008293"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/ws0/lotus_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The mapped artwork corrects the story location near the ferry pier. Stance and finish use the more specific sculpture article. Face, drapery, plinth and quarry cuts are stylised.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -780,
+      -3,
+      -745
+    ],
+    "max": [
+      780,
+      128.8800048828125,
+      745
+    ]
+  },
+  "size": [
+    1560,
+    131.8800048828125,
+    1490
+  ],
+  "mesh": {
+    "triangles": 60294,
+    "vertices": 180882,
+    "materials": 2,
+    "bytes": 7237220,
+    "sha256": "sha256:705eaefce68132075773f32e39f8249c59b223c2fc402d696866f82e06d004a1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1778.6762766558852,
+        764.9400024414062,
+        233.98013347623308
+      ],
+      "lookAt": [
+        0,
+        62.94000244140625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1617.208653004847,
+        452.94000244140625,
+        1061.3856663090228
+      ],
+      "lookAt": [
+        0,
+        62.94000244140625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        449.1896117549792,
+        2278.140002441406,
+        -53.800117949787364
+      ],
+      "lookAt": [
+        0,
+        62.94000244140625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        62.94000244140625,
+        0
+      ]
+    },
+    "cameraYaw": 0.99
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_grace_priory",
+  "kind": "static-structure",
+  "title": "Mount Grace Priory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_grace_priory",
+        "output": "assets/places/gc/gcx/mount_grace_priory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d01b2c7a7a3e23292e489f92d40822db10a4738cf36596ee1f88c76d214ba974"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_grace_priory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

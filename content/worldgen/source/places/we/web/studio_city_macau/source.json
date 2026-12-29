@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.studio_city_macau",
+  "kind": "static-structure",
+  "title": "Studio City (Macau)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.studio_city_macau",
+        "output": "assets/places/we/web/studio_city_macau/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:225e60a56072f83a3959c4bac879f35191928f1a8d968cf6c4600024e8a2b05a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "studio_city_macau",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

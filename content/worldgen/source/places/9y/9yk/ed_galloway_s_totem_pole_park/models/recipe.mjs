@@ -63,12 +63,26 @@ export const site={
 };
 const form={};
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
  const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-l(0,0,[[-.5,6.3,5.4],[1.23,5.52,4.7],[2.3,3.88,3.3]],U);l(0,5,[[0,1.67],[1.49,1.56],[2.07,.71]],U);const cols=[C('418088'),R,Y,W,B];for(let j=0;j<9;j++){let r=4.56-j*.37,y=j*2.8+1.39;l(0,0,[[y,r],[y+2.8,r-.37]],cols[j%5],'stone',d?20:8);if(d)for(let i=0;i<6;i++){let a=tau*i/6;l((r-.14)*cos(a),(r-.14)*sin(a),[[y+.43,.44],[y+1.39,.75],[y+2.33,.19]],cols[(j+i+1)%5],'stone',d>1?9:5)}}l(0,0,[[26.5,1.14],[27.42,.27]],W);if(d>1)for(let i=0;i<8;i++)b(3*cos(i*tau/8),9,3*sin(i*tau/8),.51,.58,.52,K)
+l(0,0,[[-.5,6.3,5.4],[1.23,5.52,4.7],[2.3,3.88,3.3]],U);l(0,5,[[0,1.67],[1.49,1.56],[2.07,.71]],U);const cols=[C('a29473'),C('8d3b32'),W,C('caae84'),C('9e2927')];for(let j=0;j<9;j++){let r=4.56-j*.37,y=j*2.8+1.39;l(0,0,[[y,r],[y+2.8,r-.37]],cols[j%5],'stone',d?20:8);if(d)for(let i=0;i<6;i++){let a=tau*i/6;l((r-.14)*cos(a),(r-.14)*sin(a),[[y+.43,.44],[y+1.39,.75],[y+2.33,.19]],cols[(j+i+1)%5],'stone',d>1?9:5)}}l(0,0,[[26.5,1.14],[27.11,.46],[27.44,.18],[29.82,.063]],W);if(d>1)for(let i=0;i<8;i++)b(3*cos(i*tau/8),9,3*sin(i*tau/8),.51,.58,.52,K)
+  function exteriorDetails(){
+    if(d>1)for(let j=0;j<9;j++)for(let i=0;i<6;i++)if(room(48)){
+ let a=tau*i/6,r=5.03-j*.37;
+ for(let s of sides)l(r*cos(a)+s*.184*sin(a),r*sin(a)-s*.184*cos(a),[[j*2.8+2.75,.131],[j*2.8+2.96,.108]],s<0?Y:W,'stone',7);
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

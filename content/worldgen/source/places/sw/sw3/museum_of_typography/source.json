@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_typography",
+  "kind": "static-structure",
+  "title": "Museum of Typography",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_typography",
+        "output": "assets/places/sw/sw3/museum_of_typography/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:676a56922877237802f0999e37dadfdf1dc483c5a376b4d6c2e36bc33f4b3efd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_typography",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

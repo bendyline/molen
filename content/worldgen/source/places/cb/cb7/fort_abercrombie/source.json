@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_abercrombie",
+  "kind": "static-structure",
+  "title": "Fort Abercrombie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_abercrombie",
+        "output": "assets/places/cb/cb7/fort_abercrombie/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21c29277422ffe1a329a5c2f6a4f1fc02bcfd5bf3ff53aaf8a6ea1e208e33c6b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_abercrombie",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

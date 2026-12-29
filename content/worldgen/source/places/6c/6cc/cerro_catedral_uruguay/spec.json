@@ -1,0 +1,171 @@
+{
+  "id": "cerro_catedral_uruguay",
+  "title": "Cerro Catedral (Uruguay)",
+  "assetId": "molen.worldgen.structure.cerro_catedral_uruguay",
+  "quallaRank": 1250,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -54.673611111111,
+    "latitude": -34.380833333333
+  },
+  "visualBrief": "Cerro Catedral, Uruguay. Low grassy ridges rising to a cluster of weathered granite blocks at 513.66 m.",
+  "referencePages": [
+    "https://qualla.com/a/cerro-catedral-uruguay-wp",
+    "https://www.openstreetmap.org/#map=15/-34.380833333333/-54.673611111111",
+    "https://qualla.com/cerro-catedral-uruguay/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2851/4929.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2852/4929.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2851/4930.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2852/4930.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5703/9860.png",
+    "https://commons.wikimedia.org/wiki/File:Marco_del_Cerro_Catedral.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/6c/6cc/cerro_catedral_uruguay/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Granite arrangement, trail colour and rock dimensions are illustrative with the summit group centred on the mapped point.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1855,
+      -317.6600036621094,
+      -1790
+    ],
+    "max": [
+      1855,
+      -1.1546319456101628e-14,
+      1790
+    ]
+  },
+  "size": [
+    3710,
+    317.6600036621094,
+    3580
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681500,
+    "sha256": "sha256:491ad6ff87f187f0944d92ae18d5b7087baddde0594a23000876413b59e51d61"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4230.937913795457,
+        1102.5699981689454,
+        -549.7150349118558
+      ],
+      "lookAt": [
+        0,
+        -158.8300018310547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4365.708842883439,
+        768.6699981689453,
+        1450.608995963194
+      ],
+      "lookAt": [
+        0,
+        -158.8300018310547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        999.4677573726628,
+        5109.369998168945,
+        -398.2775564508495
+      ],
+      "lookAt": [
+        0,
+        -158.8300018310547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -317.6600036621094,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -158.8300018310547,
+        0
+      ]
+    },
+    "cameraYaw": 1.25
+  }
+}

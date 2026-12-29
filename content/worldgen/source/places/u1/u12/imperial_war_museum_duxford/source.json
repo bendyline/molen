@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.imperial_war_museum_duxford",
+  "kind": "static-structure",
+  "title": "Imperial War Museum Duxford",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.imperial_war_museum_duxford",
+        "output": "assets/places/u1/u12/imperial_war_museum_duxford/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a13a4f9deab48746f5e09bec87cb16d1cdc853083d2fced7857c584c27a99ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "imperial_war_museum_duxford",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

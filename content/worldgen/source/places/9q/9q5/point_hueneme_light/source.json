@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.point_hueneme_light",
+  "kind": "static-structure",
+  "title": "Point Hueneme Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.point_hueneme_light",
+        "output": "assets/places/9q/9q5/point_hueneme_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41335013555573f9d634023ab95226889fac76483c2296db06f0d969f315e59e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "point_hueneme_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

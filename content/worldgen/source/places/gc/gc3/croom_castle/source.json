@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.croom_castle",
+  "kind": "static-structure",
+  "title": "Croom Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.croom_castle",
+        "output": "assets/places/gc/gc3/croom_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e6ad6a45718cf346c6445092760bea6036427f614ebc9aaba921de08da5d4cae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "croom_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

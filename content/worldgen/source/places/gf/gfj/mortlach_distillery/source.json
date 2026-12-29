@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mortlach_distillery",
+  "kind": "static-structure",
+  "title": "Mortlach distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mortlach_distillery",
+        "output": "assets/places/gf/gfj/mortlach_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c583b268c4d67343bef8f40e141e18487f310b5af479c2eac9bc78c5e30825dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mortlach_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

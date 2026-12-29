@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lava_tree_state_monument",
+  "kind": "static-structure",
+  "title": "Lava Tree State Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lava_tree_state_monument",
+        "output": "assets/places/8e/8e3/lava_tree_state_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c032d5e2849b539624a9e46d8abed85abea9a7e7cf8d427cff86511f500f87f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lava_tree_state_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

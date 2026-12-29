@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bohai_shipyard",
+  "kind": "static-structure",
+  "title": "Bohai Shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bohai_shipyard",
+        "output": "assets/places/wx/wxn/bohai_shipyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c558fffbfef29e077d2674a237736d4af4b569f21a3c7b08a314ec44a8cf85b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bohai_shipyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

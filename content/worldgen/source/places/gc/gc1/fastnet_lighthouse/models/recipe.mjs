@@ -60,7 +60,7 @@ function gallery(out,d,x,y,z,r,c){
 export function build(out,d){
  const colors=['424646','686761','79756a','504f4d','60605b'].map(v=>rgb(v));
  const n=[9,16,32,56][d], R=[6,10,14,23][d];
- const white=rgb('e2dfd0'),stone=rgb('b9ad98'),metal=rgb('393d3e'),red=rgb('98382c'),glass=rgb('324449');
+ const white=rgb('e2dfd0'),stone=rgb('a9a89e'),metal=rgb('393d3e'),red=rgb('deddd5'),glass=rgb('324449');
  const spin=(slot,x,z,p,c)=>lathe(out,slot,[x,z],p.map(([v,r])=>[v,r,r]),n,c,{capBottom:slot==='trim',capTop:slot==='trim'||p.length>2});
  outcrop(out,17,0,27,15,-2,20,R+3,2,colors,.04);
  outcrop(out,0,0,15,13,-2,8,R,3,colors);
@@ -71,17 +71,24 @@ export function build(out,d){
   const a=j*2*Math.PI/11,r=.91+.085*Math.cos(4.74*j);
   outcrop(out,15+33*Math.cos(a),15*Math.sin(a),12*r,9.1*r,-1.5,10.3+3.3*Math.cos(j*3.52),d===0?6:12,j,colors,.1);
  }
- for(let j=0;j<[0,5,28,64][d];j++){
+ for(let j=0;j<[0,6,41,88][d];j++){
   const a=2.4*j,r=.68+.3*Math.cos(7.41*j);
   outcrop(out,15+28*Math.cos(a),13*Math.sin(a),8*r,6*r,-1.5,14*r,R,j,colors,.15);
  }
  const radius=y=>3.52+4.18*((45-y)/45)**2;
- const steps=[4,9,20,52][d];
+ const steps=[4,9,29,69][d];
  for(let j=0;j<steps;j++){
   const y=j*45/steps,h=y+45/steps;
-  spin('stone',0,0,[[y,radius(y)],[h,radius(h)]],y<10?stone:(j%3===1?rgb('d5d1c1'):white));
+  spin('stone',0,0,[[y,radius(y)],[h,radius(h)]],y<10?stone:(j%3===1?rgb('ceccc0'):white));
  }
  spin('stone',0,0,[[43.72,3.54],[45,4.36],[45.22,4.37],[45.45,3.5],[47.47,3.24]],white);
+ if(d>1)for(let i=0;i<18;i++){
+   const a=i*Math.PI/9
+   for(let y of [44.85,47.12]){
+    brick(out,'trim',3.76*Math.cos(a),y-.46,3.76*Math.sin(a),.27,.77,.27,white)
+    if(d===3)brick(out,'stone',4.06*Math.cos(a),y-.074,4.06*Math.sin(a),.33,.31,.33,stone)
+   }
+ }
  for(const y of [45.12,47.29]){
   spin('trim',0,0,[[y,4.51],[y+.21,4.51]],metal);
   if(d>0)gallery(out,d,0,y+.21,0,4.38,red);
@@ -106,6 +113,10 @@ export function build(out,d){
   }
   brick(out,'stone',37,.1,12,15,4.7,5,stone);
   for(let j=0;j<23;j++)brick(out,'stone',39-j*.6,3.4,9.7,1,1.5+j*.42,2.5,stone);
+  if(d===3)for(let j=0;j<65;j++){
+   const y=11+j*.504
+   spin('stone',0,0,[[y,radius(y)+.021],[y+.021,radius(y+.021)+.021]],rgb('bcbab0'))
+  }
   if(d>1)for(const x of [23,25])brick(out,'trim',x,15.15,-8,.27,.04,3.5,white);
   if(d>1)brick(out,'trim',24,15.15,-8,1.9,.04,.26,white);
  }

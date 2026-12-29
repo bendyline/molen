@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ma_on_shan_peak",
+  "kind": "static-structure",
+  "title": "Ma On Shan Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ma_on_shan_peak",
+        "output": "assets/places/we/wec/ma_on_shan_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7bad3d89adb6cac645b93afd1bf462d11bfaf0d413c4426e3737ea750ddb410d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ma_on_shan_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

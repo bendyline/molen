@@ -1,0 +1,197 @@
+{
+  "id": "gebel_adda",
+  "title": "Gebel Adda",
+  "assetId": "molen.worldgen.structure.gebel_adda",
+  "quallaRank": 1784,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.636884,
+    "latitude": 22.29709
+  },
+  "visualBrief": "Gebel Adda. Interpretive pre-inundation table hill shown beside present Lake Nasser landforms. The original settlement site was flooded.",
+  "referencePages": [
+    "https://qualla.com/a/gebel-adda-wp",
+    "https://www.openstreetmap.org/#map=15/22.29709/31.636884",
+    "https://qualla.com/gebel-adda/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9631/7150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9632/7150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9631/7151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9632/7151.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/se/sey/gebel_adda/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "A cutaway centered on the story coordinates exposes the steep table hill amidst present terrain. The height and outline of the drowned mesa, water elevation and textures are illustrative. No attempt to recover the buried street plan."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -910,
+      -68,
+      -990
+    ],
+    "max": [
+      910,
+      85.37275695800781,
+      990
+    ]
+  },
+  "size": [
+    1820,
+    153.3727569580078,
+    1980
+  ],
+  "mesh": {
+    "triangles": 62640,
+    "vertices": 187920,
+    "materials": 2,
+    "bytes": 7518740,
+    "sha256": "sha256:d8f1dc283fc560ac71e0e1f56df6342766afebec8e4b4ad22fba6536c102e434"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1396.0670719435086,
+        1077.886378479004,
+        1798.8123111195
+      ],
+      "lookAt": [
+        0,
+        8.686378479003906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        511.81074610214375,
+        503.6863784790039,
+        2401.261501830729
+      ],
+      "lookAt": [
+        0,
+        8.686378479003906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        453.33304732996953,
+        2820.286378479004,
+        352.4128093564756
+      ],
+      "lookAt": [
+        0,
+        8.686378479003906,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -68,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        8.686378479003906,
+        0
+      ]
+    },
+    "cameraYaw": 0.21000000000000002
+  }
+}

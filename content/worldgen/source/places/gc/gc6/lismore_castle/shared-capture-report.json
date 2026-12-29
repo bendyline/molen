@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.lismore_castle",
-  "inputHash": "sha256:77c3708804854287d225188f9354027dd3054ecb400374f2c2677a1e94ec8ece",
-  "sourceHash": "sha256:480f34a1c7d00335bc1e85e18c6212f586ec2bd2ad52f17b0b2b84c53be38324",
-  "runtimeHash": "sha256:b06d1e45cf955394b0d366cf98ec17969a9ff108ddcd19832e127d3eacaeedb5",
+  "inputHash": "sha256:92bc33965556c5c7e5d6202947faea8c3d4dbbb31d85ff9aa12ad8fc67550018",
+  "sourceHash": "sha256:ba1b5c4041de1450e04a704320b3149207a2f986040633070bb78a4f5f92275b",
+  "runtimeHash": "sha256:68aec260354a3e63ac9a6035b6c56008eb85715c7fccbfb7e4cde6383a5bf106",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
   "targetOnly": true,
-  "placementHash": "sha256:43968f22095edddcb450b22828ebd7c07a55fefa9dbe03c8e3221cd42a648252",
+  "placementHash": "sha256:a90466455f7b39f184ab16b5daaa1c6bfee3c2b8b81580e8d022a6a5a86b7490",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_ashlar": {
       "path": "materials/stone_ashlar.matgraph.json",
@@ -19,6 +19,10 @@
     "matgraph:molen.worldgen.material.stone_limestone": {
       "path": "materials/stone_limestone.matgraph.json",
       "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
+    },
+    "matgraph:molen.worldgen.material.stone_granite": {
+      "path": "materials/stone_granite.matgraph.json",
+      "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
     },
     "matgraph:molen.worldgen.material.window_grid": {
       "path": "materials/window_grid.matgraph.json",
@@ -32,7 +36,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:88df8a0d10849ee0533e7ce5b3b651cf27430b3a2cadd0124c2db8b89f7832e1",
+      "hash": "sha256:d373084d56f4172dc034249f4fa9b9839f97a9a9ff03b9d601ca7f5dacd249a0",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -42,52 +46,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "lismore-castle",
         "position": [
-          -64.02312434616033,
+          -64.02242623700295,
           0,
-          -62.67536733252928
+          -62.715362295974046
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 18656,
+        "meshes": 5,
+        "triangles": 47024,
         "bounds": {
           "min": [
-            -45.86124385299627,
+            -45.962976087466814,
             0,
-            -38.493278480600566
+            -38.59501050459221
           ],
           "max": [
-            45.861244550324045,
-            27.940000534057617,
-            40.41608621971682
+            45.96297873125877,
+            33.619998931884766,
+            40.448890938889235
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -45.86124361340435,
+            -45.96297595197887,
             0,
-            -38.493278948011046
+            -38.59501128658556
           ],
           "max": [
-            45.86124361340435,
-            27.940000534057617,
-            40.41608582327738
+            45.96297595197887,
+            33.619998931884766,
+            40.448891469653134
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "d5c21e46-fc18-4737-a6f9-037722a7dfb2",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.lismore_castle"
         ],
         "selectionBounds": [
-          -7.933554214015964,
-          52.14013937497455,
-          -7.931680662931593,
-          52.141289218845436
+          -7.93355420379766,
+          52.14013973426016,
+          -7.931680652713289,
+          52.141289578121786
         ],
         "terrainSamples": [
           {
@@ -110,20 +115,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 18658
+        "draws": 6,
+        "renderedTriangles": 47026
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:1575d967ae2c7bf1f872c51f6396fc5ab7f95fe1c1d7cf99b5e8e5cd3e538a61",
+      "hash": "sha256:0dc1fa859a3826f75f7900f8ecfd4c35ace707939367964d87cc4c8df6e369fd",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -133,52 +140,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "lismore-castle",
         "position": [
-          -64.02312434616033,
+          -64.02242623700295,
           0,
-          -62.67536733252928
+          -62.715362295974046
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 18656,
+        "meshes": 5,
+        "triangles": 47024,
         "bounds": {
           "min": [
-            -45.86124385299627,
+            -45.962976087466814,
             0,
-            -38.493278480600566
+            -38.59501050459221
           ],
           "max": [
-            45.861244550324045,
-            27.940000534057617,
-            40.41608621971682
+            45.96297873125877,
+            33.619998931884766,
+            40.448890938889235
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -45.86124361340435,
+            -45.96297595197887,
             0,
-            -38.493278948011046
+            -38.59501128658556
           ],
           "max": [
-            45.86124361340435,
-            27.940000534057617,
-            40.41608582327738
+            45.96297595197887,
+            33.619998931884766,
+            40.448891469653134
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "d5c21e46-fc18-4737-a6f9-037722a7dfb2",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.lismore_castle"
         ],
         "selectionBounds": [
-          -7.933554214015964,
-          52.14013937497455,
-          -7.931680662931593,
-          52.141289218845436
+          -7.93355420379766,
+          52.14013973426016,
+          -7.931680652713289,
+          52.141289578121786
         ],
         "terrainSamples": [
           {
@@ -201,20 +209,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 18658
+        "draws": 6,
+        "renderedTriangles": 47026
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:78fcea86ea24327faa80cb5a618290a5e64ad95e89a8b5aba74250cd8e75b9fe",
+      "hash": "sha256:2c5a74d7c9e3f884b9ed7609e02b90db2602eebffb69587ac30ea2c041d26f3e",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -224,52 +234,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "lismore-castle",
         "position": [
-          -64.02312434616033,
+          -64.02242623700295,
           0,
-          -62.67536733252928
+          -62.715362295974046
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 18656,
+        "meshes": 5,
+        "triangles": 47024,
         "bounds": {
           "min": [
-            -45.86124385299627,
+            -45.962976087466814,
             0,
-            -38.493278480600566
+            -38.59501050459221
           ],
           "max": [
-            45.861244550324045,
-            27.940000534057617,
-            40.41608621971682
+            45.96297873125877,
+            33.619998931884766,
+            40.448890938889235
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -45.86124361340435,
+            -45.96297595197887,
             0,
-            -38.493278948011046
+            -38.59501128658556
           ],
           "max": [
-            45.86124361340435,
-            27.940000534057617,
-            40.41608582327738
+            45.96297595197887,
+            33.619998931884766,
+            40.448891469653134
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "d5c21e46-fc18-4737-a6f9-037722a7dfb2",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.lismore_castle"
         ],
         "selectionBounds": [
-          -7.933554214015964,
-          52.14013937497455,
-          -7.931680662931593,
-          52.141289218845436
+          -7.93355420379766,
+          52.14013973426016,
+          -7.931680652713289,
+          52.141289578121786
         ],
         "terrainSamples": [
           {
@@ -292,20 +303,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 18658
+        "draws": 6,
+        "renderedTriangles": 47026
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:c74deaf5c9118298b4932c33d75c356cdee5f3253ec620b5b9e1d9a4258bc08b",
+      "hash": "sha256:0c47b79564190bea5b1f798c7784f96ab5ad7fa5fa802b236055016ad14db75c",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -315,52 +328,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "lismore-castle",
         "position": [
-          -64.02312434616033,
+          -64.02242623700295,
           0,
-          -62.67536733252928
+          -62.715362295974046
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 18656,
+        "meshes": 5,
+        "triangles": 47024,
         "bounds": {
           "min": [
-            -45.86124385299627,
+            -45.962976087466814,
             0,
-            -38.493278480600566
+            -38.59501050459221
           ],
           "max": [
-            45.861244550324045,
-            27.940000534057617,
-            40.41608621971682
+            45.96297873125877,
+            33.619998931884766,
+            40.448890938889235
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -45.86124361340435,
+            -45.96297595197887,
             0,
-            -38.493278948011046
+            -38.59501128658556
           ],
           "max": [
-            45.86124361340435,
-            27.940000534057617,
-            40.41608582327738
+            45.96297595197887,
+            33.619998931884766,
+            40.448891469653134
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "d5c21e46-fc18-4737-a6f9-037722a7dfb2",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.lismore_castle"
         ],
         "selectionBounds": [
-          -7.933554214015964,
-          52.14013937497455,
-          -7.931680662931593,
-          52.141289218845436
+          -7.93355420379766,
+          52.14013973426016,
+          -7.931680652713289,
+          52.141289578121786
         ],
         "terrainSamples": [
           {
@@ -383,20 +397,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 18658
+        "draws": 6,
+        "renderedTriangles": 47026
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:b409f17b974078ca8cdab8689df988c43eb3bbd273c5c3264e6e4d2f4db38a0d",
+      "hash": "sha256:fc707acfcde234f465812319ae661917d40e1e15cde1e4aed8476370225f7dda",
       "camera": {
         "name": "overview",
         "position": [
@@ -416,52 +432,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "lismore-castle",
         "position": [
-          -64.02312434616033,
+          -64.02242623700295,
           0,
-          -62.67536733252928
+          -62.715362295974046
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 18656,
+        "meshes": 5,
+        "triangles": 47024,
         "bounds": {
           "min": [
-            -45.86124385299627,
+            -45.962976087466814,
             0,
-            -38.493278480600566
+            -38.59501050459221
           ],
           "max": [
-            45.861244550324045,
-            27.940000534057617,
-            40.41608621971682
+            45.96297873125877,
+            33.619998931884766,
+            40.448890938889235
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -45.86124361340435,
+            -45.96297595197887,
             0,
-            -38.493278948011046
+            -38.59501128658556
           ],
           "max": [
-            45.86124361340435,
-            27.940000534057617,
-            40.41608582327738
+            45.96297595197887,
+            33.619998931884766,
+            40.448891469653134
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "d5c21e46-fc18-4737-a6f9-037722a7dfb2",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.lismore_castle"
         ],
         "selectionBounds": [
-          -7.933554214015964,
-          52.14013937497455,
-          -7.931680662931593,
-          52.141289218845436
+          -7.93355420379766,
+          52.14013973426016,
+          -7.931680652713289,
+          52.141289578121786
         ],
         "terrainSamples": [
           {
@@ -484,20 +501,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 18658
+        "draws": 6,
+        "renderedTriangles": 47026
       }
     },
     {
       "path": "shots/shared/profile.png",
-      "hash": "sha256:352b77d5f58968cf0e85e37368a2bf009b2ffc634170ee249f52814d148ca9eb",
+      "hash": "sha256:e4beff917ce7a044a28ea7cbe8ccc3171583bd116286835ac112eb4782692fa0",
       "camera": {
         "name": "profile",
         "position": [
@@ -517,52 +536,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "lismore-castle",
         "position": [
-          -64.02312434616033,
+          -64.02242623700295,
           0,
-          -62.67536733252928
+          -62.715362295974046
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 18656,
+        "meshes": 5,
+        "triangles": 47024,
         "bounds": {
           "min": [
-            -45.86124385299627,
+            -45.962976087466814,
             0,
-            -38.493278480600566
+            -38.59501050459221
           ],
           "max": [
-            45.861244550324045,
-            27.940000534057617,
-            40.41608621971682
+            45.96297873125877,
+            33.619998931884766,
+            40.448890938889235
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -45.86124361340435,
+            -45.96297595197887,
             0,
-            -38.493278948011046
+            -38.59501128658556
           ],
           "max": [
-            45.86124361340435,
-            27.940000534057617,
-            40.41608582327738
+            45.96297595197887,
+            33.619998931884766,
+            40.448891469653134
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "d5c21e46-fc18-4737-a6f9-037722a7dfb2",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.lismore_castle"
         ],
         "selectionBounds": [
-          -7.933554214015964,
-          52.14013937497455,
-          -7.931680662931593,
-          52.141289218845436
+          -7.93355420379766,
+          52.14013973426016,
+          -7.931680652713289,
+          52.141289578121786
         ],
         "terrainSamples": [
           {
@@ -585,20 +605,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 18658
+        "draws": 6,
+        "renderedTriangles": 47026
       }
     },
     {
       "path": "shots/shared/above.png",
-      "hash": "sha256:506d59ff0ddf8dc1cfa403d821d5a908e6504bc4bd9e9f76165e8a2f3e86cc49",
+      "hash": "sha256:797ea481bfdf20d8a9a6749907be6d579fbc613946e5dcc89a54b3aa3fd9e6d9",
       "camera": {
         "name": "above",
         "position": [
@@ -618,52 +640,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "lismore-castle",
         "position": [
-          -64.02312434616033,
+          -64.02242623700295,
           0,
-          -62.67536733252928
+          -62.715362295974046
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 18656,
+        "meshes": 5,
+        "triangles": 47024,
         "bounds": {
           "min": [
-            -45.86124385299627,
+            -45.962976087466814,
             0,
-            -38.493278480600566
+            -38.59501050459221
           ],
           "max": [
-            45.861244550324045,
-            27.940000534057617,
-            40.41608621971682
+            45.96297873125877,
+            33.619998931884766,
+            40.448890938889235
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -45.86124361340435,
+            -45.96297595197887,
             0,
-            -38.493278948011046
+            -38.59501128658556
           ],
           "max": [
-            45.86124361340435,
-            27.940000534057617,
-            40.41608582327738
+            45.96297595197887,
+            33.619998931884766,
+            40.448891469653134
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "d5c21e46-fc18-4737-a6f9-037722a7dfb2",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.lismore_castle"
         ],
         "selectionBounds": [
-          -7.933554214015964,
-          52.14013937497455,
-          -7.931680662931593,
-          52.141289218845436
+          -7.93355420379766,
+          52.14013973426016,
+          -7.931680652713289,
+          52.141289578121786
         ],
         "terrainSamples": [
           {
@@ -686,20 +709,22 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 18658
+        "draws": 6,
+        "renderedTriangles": 47026
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:922cf20b67fee28e699db192cf361e7ecc4ba867c89be3f04de8006d4563530d",
+      "hash": "sha256:9af41750142814233fce39d234201c63cdb4fa0fa98af10a35b71e65157fa103",
       "camera": {
         "name": "placement",
         "placement": true
@@ -709,52 +734,53 @@
         "mode": "geographic-flat-terrain",
         "placementId": "lismore-castle",
         "position": [
-          -64.02312434616033,
+          -64.02242623700295,
           0,
-          -62.67536733252928
+          -62.715362295974046
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 18656,
+        "meshes": 5,
+        "triangles": 47024,
         "bounds": {
           "min": [
-            -45.86124385299627,
+            -45.962976087466814,
             0,
-            -38.493278480600566
+            -38.59501050459221
           ],
           "max": [
-            45.861244550324045,
-            27.940000534057617,
-            40.41608621971682
+            45.96297873125877,
+            33.619998931884766,
+            40.448890938889235
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -45.86124361340435,
+            -45.96297595197887,
             0,
-            -38.493278948011046
+            -38.59501128658556
           ],
           "max": [
-            45.86124361340435,
-            27.940000534057617,
-            40.41608582327738
+            45.96297595197887,
+            33.619998931884766,
+            40.448891469653134
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "8bb618ba-2367-414f-a1ff-eeef14f3502e",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "dccbcf62-a8e0-411d-9657-fa88e2f093ff",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "d5c21e46-fc18-4737-a6f9-037722a7dfb2",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6c1ed464-4c2a-4377-a59d-2debd153e455"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6c394c56-cfe8-4faa-a1a6-a10a49b2ce07",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "78b6303b-cd58-40bb-ae25-9bbcf2ebdce7",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "4accb18b-e2f0-4e1e-8fc1-4539cca12999",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "93b74898-a8ff-4c44-9154-96fa2a354be2",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "d9420a23-b5c1-4c36-8974-273858680499"
         },
         "loads": [
           "molen.worldgen.structure.lismore_castle"
         ],
         "selectionBounds": [
-          -7.933554214015964,
-          52.14013937497455,
-          -7.931680662931593,
-          52.141289218845436
+          -7.93355420379766,
+          52.14013973426016,
+          -7.931680652713289,
+          52.141289578121786
         ],
         "terrainSamples": [
           {
@@ -777,15 +803,17 @@
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.wood_vertical": 1,
+          "molen.worldgen.material.stone_granite": 1,
           "molen.worldgen.material.window_grid": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.wood_vertical": 1,
           "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.tile_glazed": 1
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.brick": 1
         },
-        "draws": 5,
-        "renderedTriangles": 18658
+        "draws": 6,
+        "renderedTriangles": 47026
       }
     }
   ],

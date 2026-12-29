@@ -1,0 +1,171 @@
+{
+  "id": "masaya_volcano",
+  "title": "Masaya Volcano",
+  "assetId": "molen.worldgen.structure.masaya_volcano",
+  "quallaRank": 1235,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.161944444444,
+    "latitude": 11.982777777778
+  },
+  "visualBrief": "Dark crater complex at Masaya with ochre vents and surrounding green lowlands.",
+  "referencePages": [
+    "https://qualla.com/a/masaya-volcano-wp",
+    "https://qualla.com/masaya-volcano/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2134/3820.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2135/3820.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2134/3821.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/2135/3821.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4270/7642.png",
+    "https://commons.wikimedia.org/wiki/File:Masaya_Volcano_-_crater.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/d4/d44/masaya_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Crest height adjusted locally to the story summit at 630 m. The outline and sub-grid crags are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1935,
+      -375,
+      -2030
+    ],
+    "max": [
+      1935,
+      37.99982833862305,
+      2030
+    ]
+  },
+  "size": [
+    3870,
+    412.99982833862305,
+    4060
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:48dc521fa5db48d8d89a7f832458aaabe1666b1aadda617e53e5f2ac50fefb17"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2238.4378397430237,
+        1820.8999141693114,
+        4097.4329814661505
+      ],
+      "lookAt": [
+        0,
+        -168.50008583068848,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        251.61512977630292,
+        846.4999141693115,
+        5028.108310932418
+      ],
+      "lookAt": [
+        0,
+        -168.50008583068848,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        802.5614760514735,
+        5596.699914169311,
+        861.4904742120367
+      ],
+      "lookAt": [
+        0,
+        -168.50008583068848,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -375,
+    "scale": 28,
+    "focus": {
+      "center": [
+        0,
+        -168.50008583068848,
+        0
+      ]
+    },
+    "cameraYaw": 0.04999999999999999
+  }
+}

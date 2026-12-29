@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hannibal_bridge",
+  "kind": "static-structure",
+  "title": "Hannibal Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hannibal_bridge",
+        "output": "assets/places/9y/9yu/hannibal_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5a2ea3080400ffc0f904ab2b27ab93e67c25a70b10a31b0bad7d2157bdf6e3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hannibal_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

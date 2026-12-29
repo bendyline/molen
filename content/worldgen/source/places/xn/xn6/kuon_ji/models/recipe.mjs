@@ -143,12 +143,12 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=28.5,b=21,H=9.4,h=9,levels=2,timber=wood,tiles=slate,step=0.82;
+  const w=28.5,b=21,H=9.4,h=9,levels=2,timber=rgb('584339'),tiles=rgb('68635e'),step=0.82;
   box('foundation',0,0,w,b,0,.96,stone);
   for(let i=0;i<levels;i++){
     const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
     if(i)box('trim',0,0,X*.962,Z*.939,y-h*.25,y+.05,timber);
-    box('wall',0,0,x,z,y-.24,e,timber);
+    if(!i)box('wall',0,0,x,z,y-.24,e,timber);else box('trim',0,0,x,z,e-.819,e,timber);
     hip(out,'roof',0,0,e+.03,h*.36,X,Z,X*.74,Z*.72,tiles,.22);
     hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(.13,(X-Z)*.69),.17,tiles);
     if(d){
@@ -164,7 +164,7 @@ export function build(out,d){
           }
         }
       }
-      for(let [side,[F,u]] of walls(0,0,x,z).entries()){
+      if(!i)for(let [side,[F,u]] of walls(0,0,x,z).entries()){
         if(side>1&&d<2)continue;
         const count=side<2?bays:3;
         for(let j=0;j<count;j++){
@@ -177,6 +177,15 @@ export function build(out,d){
   }
   if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
 for(let j=0;j<5;j++)box('foundation',0,b+3.2+j,w*.45,.67,0,.22-j*.03,stone);
+
+
+if(d){
+     const Y=H+h*.56+.911;
+     for(let [F,u]of walls(0,0,w*step*.913,b*step*.913)){
+       band('wall',F,0,u+.311,Y+1.581,Y+1.827,timber,.173,-.112);
+       for(let j=-10;j<=10;j++)band('trim',F,j*u*.094,.094,Y,Y+1.761,timber,.143,-.047);
+     }
+   }
 }
 
 export const skyline = (out)=>build(out,0);

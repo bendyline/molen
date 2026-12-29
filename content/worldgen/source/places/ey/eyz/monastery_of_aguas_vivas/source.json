@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monastery_of_aguas_vivas",
+  "kind": "static-structure",
+  "title": "Monastery of Aguas Vivas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monastery_of_aguas_vivas",
+        "output": "assets/places/ey/eyz/monastery_of_aguas_vivas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0e27a194eb69c6825bb2b7cb4b3ad88e38045fafd7137667160c25f84a7aa72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monastery_of_aguas_vivas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

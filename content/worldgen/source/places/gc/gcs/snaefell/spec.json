@@ -1,0 +1,169 @@
+{
+  "id": "snaefell",
+  "title": "Snaefell",
+  "assetId": "molen.worldgen.structure.snaefell",
+  "quallaRank": 2506,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.461618,
+    "latitude": 54.263288
+  },
+  "visualBrief": "Snaefell. Rounded 620.9 m summit with mountain railway, terminal and summit building.",
+  "referencePages": [
+    "https://qualla.com/a/snaefell-wp",
+    "https://www.openstreetmap.org/#map=15/54.263288/-4.461618",
+    "https://qualla.com/snaefell/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3994/2619.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3994/2620.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7988/5240.png",
+    "https://commons.wikimedia.org/wiki/File:IOM_Landscape_of_Snaefell_Mountain_by_Malost.JPG"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcs/snaefell/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative building profiles on the local terrain. Roofs, facade details, heights, grading and vegetation are estimates.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1295,
+      -407,
+      -1175
+    ],
+    "max": [
+      1295,
+      25.7504940032959,
+      1175
+    ]
+  },
+  "size": [
+    2590,
+    432.7504940032959,
+    2350
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:35d1ac9b761c175f9b8c42408364958052b806744bd5c50d8b1165c967fc26cf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1401.759207917794,
+        560.4752470016479,
+        2628.0284193702464
+      ],
+      "lookAt": [
+        0,
+        -190.62475299835205,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2593.5535952610644,
+        456.87524700164795,
+        1894.1632211898752
+      ],
+      "lookAt": [
+        0,
+        -190.62475299835205,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -178.53844270942076,
+        3487.1752470016477,
+        729.5719529113595
+      ],
+      "lookAt": [
+        0,
+        -190.62475299835205,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -407,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -190.62475299835205,
+        0
+      ]
+    },
+    "cameraYaw": -0.94
+  }
+}

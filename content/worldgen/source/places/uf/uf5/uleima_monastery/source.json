@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uleima_monastery",
+  "kind": "static-structure",
+  "title": "Uleima Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uleima_monastery",
+        "output": "assets/places/uf/uf5/uleima_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a89c41c4ab82e4bc9d7f5b6dc6e45383c8c9fba13127c6d26b8822413985f52d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uleima_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "versfeld_pass",
+  "title": "Versfeld Pass",
+  "assetId": "molen.worldgen.structure.versfeld_pass",
+  "quallaRank": 1052,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.740000000000002,
+    "latitude": -32.85611111111111
+  },
+  "visualBrief": "Tight Piketberg switchbacks winding up to the orchards of Versfeld Pass.",
+  "referencePages": [
+    "https://qualla.com/a/versfeld-pass-wp",
+    "https://www.openstreetmap.org/#map=15/-32.85611111111111/18.740000000000002",
+    "https://qualla.com/versfeld-pass/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4521/4887.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4522/4887.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4521/4888.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4522/4888.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9044/9776.png",
+    "https://commons.wikimedia.org/wiki/File:Photo_from_the_top_of_Versfeld_pass.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k6/k6j/versfeld_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Excerpt around the story location. Width enlarged at coarse detail. Ground cover, bank texture and small-scale grading are estimated.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2260,
+      -367,
+      -2060
+    ],
+    "max": [
+      2260,
+      258.4108581542969,
+      2060
+    ]
+  },
+  "size": [
+    4520,
+    625.4108581542969,
+    4120
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:ad68c0ce315740b260a5c3c8fd85fdbb894702ca27ed59fa01b9684c1cdbd87a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4456.24014580236,
+        2793.3054290771483,
+        2676.0283561538276
+      ],
+      "lookAt": [
+        0,
+        -54.29457092285156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3071.5645609310927,
+        1075.7054290771484,
+        4688.20586024464
+      ],
+      "lookAt": [
+        0,
+        -54.29457092285156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1255.767189667116,
+        6364.105429077148,
+        375.82629678556725
+      ],
+      "lookAt": [
+        0,
+        -54.29457092285156,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -367,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        -54.29457092285156,
+        0
+      ]
+    },
+    "cameraYaw": 0.5800000000000001
+  }
+}

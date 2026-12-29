@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.numismatic_museum_of_athens",
+  "kind": "static-structure",
+  "title": "Numismatic Museum of Athens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.numismatic_museum_of_athens",
+        "output": "assets/places/sw/swb/numismatic_museum_of_athens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6de44a3846b36647bea98935f32c22c271b6396e69c66dd222db22d3f497afff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "numismatic_museum_of_athens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

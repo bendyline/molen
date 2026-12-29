@@ -1,0 +1,203 @@
+{
+  "id": "sutherland_falls",
+  "title": "Sutherland Falls",
+  "assetId": "molen.worldgen.structure.sutherland_falls",
+  "quallaRank": 1248,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 167.73027777778,
+    "latitude": -44.800277777778
+  },
+  "visualBrief": "Sutherland Falls. Three high steps draining Lake Quill into the glacial valley below.",
+  "referencePages": [
+    "https://qualla.com/a/sutherland-falls-wp",
+    "https://www.openstreetmap.org/#map=15/-44.800277777778/167.73027777778",
+    "https://qualla.com/sutherland-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15824/10476.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15825/10476.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15826/10476.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15824/10477.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15825/10477.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15826/10477.png",
+    "https://commons.wikimedia.org/wiki/File:Sutherland_Falls_2011.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r8/r8p/sutherland_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    [
+      "Three drops of 229, 248 and 103 m, with the heights of the intervening pools, details of the lake outline and flow width interpolated."
+    ],
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1040,
+      -528,
+      -975
+    ],
+    "max": [
+      1040,
+      951.0380859375,
+      975
+    ]
+  },
+  "size": [
+    2080,
+    1479.0380859375,
+    1950
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:906a5ce02e429e26014a2dd984edc6a7884a18a490e4a056577a25da01174986"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1961.6886427103266,
+        1001.2746337890625,
+        -1368.7372534790288
+      ],
+      "lookAt": [
+        0,
+        210.8746337890625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2546.583023356088,
+        730.8746337890625,
+        -408.88573606151544
+      ],
+      "lookAt": [
+        0,
+        210.8746337890625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        393.9141813483901,
+        3164.4746337890624,
+        -456.8170943962448
+      ],
+      "lookAt": [
+        0,
+        210.8746337890625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -528,
+    "scale": 15,
+    "focus": {
+      "center": [
+        0,
+        210.8746337890625,
+        0
+      ]
+    },
+    "cameraYaw": 1.7300000000000002
+  }
+}

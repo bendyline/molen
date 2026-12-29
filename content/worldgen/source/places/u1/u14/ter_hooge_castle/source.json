@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ter_hooge_castle",
+  "kind": "static-structure",
+  "title": "Ter Hooge Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ter_hooge_castle",
+        "output": "assets/places/u1/u14/ter_hooge_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:16e8c5cf464f8b7c0519eac1da53014ce67f9769c7cac1b262be27ee45777140"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ter_hooge_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

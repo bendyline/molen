@@ -1,0 +1,200 @@
+{
+  "id": "chesapeake_bay_impact_crater",
+  "title": "Chesapeake Bay Impact Crater",
+  "assetId": "molen.worldgen.structure.chesapeake_bay_impact_crater",
+  "quallaRank": 680,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.01666666666667,
+    "latitude": 37.28333333333333
+  },
+  "visualBrief": "Interpretive cutaway of a small part of the inner basin under Chesapeake Bay. Section exposes the shattered impact deposits below younger sediments.",
+  "referencePages": [
+    "https://qualla.com/a/chesapeake-bay-impact-crater-wp",
+    "https://qualla.com/chesapeake-bay-impact-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1182/1589.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1183/1589.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1182/1590.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1183/1590.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4732/6360.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dq/dq9/chesapeake_bay_impact_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The southern half of this local section is opened artificially. In reality the entire crater lies buried below the bay. Approximate 1.3 km impact depth. Layer thicknesses, fracturing and breccia colours are illustrative."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3955,
+      -1780,
+      -3610
+    ],
+    "max": [
+      3955,
+      8,
+      3610
+    ]
+  },
+  "size": [
+    7910,
+    1788,
+    7220
+  ],
+  "mesh": {
+    "triangles": 43200,
+    "vertices": 129600,
+    "materials": 2,
+    "bytes": 5185932,
+    "sha256": "sha256:fa2c7395d9948a3d40797adc19133f1083384a6415ac58d05f88813461bb9ad1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3204.4625629868556,
+        3227.2,
+        8513.385456586333
+      ],
+      "lookAt": [
+        0,
+        -886,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -881.5647619537718,
+        1091.5,
+        9768.702786474845
+      ],
+      "lookAt": [
+        0,
+        -886,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1314.100666724494,
+        10346.199999999999,
+        1880.1905881357452
+      ],
+      "lookAt": [
+        0,
+        -886,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1780,
+    "scale": 55,
+    "focus": {
+      "center": [
+        0,
+        -886,
+        0
+      ]
+    },
+    "cameraYaw": -0.09000000000000002
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

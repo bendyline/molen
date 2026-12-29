@@ -2,8 +2,13 @@
 import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 const site = { "id": "national_museum_of_the_pacific_war", "title": "National Museum of the Pacific War", "anchor": [-98.86764042, 30.27304466], "heading": 38.027, "description": "National Museum of the Pacific War — 2-level study with flag, ship.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 8 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/national-museum-of-the-pacific-war-wp", "license": "Qualla story overlay, textual facts", "facts": "Housed in a frontier hotel shaped like a steamboat, the National Museum of the Pacific War in Fredericksburg, Texas tells the story of the Pacific Theater through the life of the town's native son -- Fleet Admiral Chester W. Nimitz." }, { "url": "https://www.openstreetmap.org/way/649354943", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 100 × 46 metres." }], "footprint": [99.687, 46.223] };
 const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = { "rank": 627, "rings": [[[-49.843, 23.111], [-49.177, -23.111], [49.843, -23.111], [49.177, 23.111]]], "faces": [2, 3, 0, 2, 0, 1], "w": 99.687, "d": 46.223, "h": 8, "floors": 2, "pitch": 0, "bays": 3.56, "features": ["flag", "ship"], "palette": ["cba778", "8a5f48", "8a5434", "2d4654", "f2e0c4"] };
+const layout = {"rank":627,"rings":[[[-49.843,23.111],[-49.177,-23.111],[49.843,-23.111],[49.177,23.111]]],"faces":[2,3,0,2,0,1],"w":99.687,"d":46.223,"h":8,"floors":1,"pitch":0,"bays":6.63,"features":["few"],"palette":["cfbcba","b4aca7","8a5434","2d4654","d6cebf"]};
 function build(out, level) {
+  const sink=out;let made=0;
+  function room(n=12){return made+n<=[998,3994,15994,63994][level]}
+  const counted=k=>(s,m,a,...rest)=>{made+=a.length-2;sink[k](s,m,a,...rest)};
+  out={addTriangle:counted('addTriangle'),addQuad:counted('addQuad'),addConvexPolygon:counted('addConvexPolygon')};
+
   const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
   const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
   function box(x, y, z, w2, h2, d2, c, slot = "stone") {
@@ -85,7 +90,7 @@ function build(out, level) {
     mass(h, h + eave, roof, "roof");
   }
   if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const links = [];
+  const panes=[], links=[];
   for (const ring of rings) for (let i = 0; i < ring.length; i++) {
     const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
     if (length < 1.4) continue;
@@ -126,7 +131,7 @@ function build(out, level) {
           panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
           panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
         }
-        budget -= price;
+        panes.push({side,center,y,width,ph}); budget -= price;
       }
     }
   }
@@ -153,34 +158,113 @@ function build(out, level) {
     }
   }
   const top = h + Math.max(pitch, eave);
-  if (has("flag") || has("sign")) {
-    const x = front.x + front.dx * frontWidth * 0.29, z = front.z + front.dz * frontWidth * 0.29;
-    if (has("flag")) {
-      box(x, h - 0.43, z, 0.13, top - h + 5, 0.13, "77736f");
-      box(x + 1.12, top + 3.18, z, 2.22, 1.14, 0.095, accent);
-    } else {
-      box(x, unit * 0.84, z, 0.82, h * 0.94, 1.66, accent);
-      if (L) for (let k = 0; k < 6; k++) box(x, unit * 0.89 + h * k * 0.134, z, 0.91, h * 0.045, 1.72, trim);
+  {
+  // The visible facade follows the original exterior wall. All offsets are local metres.
+  const tagged=k=>["fan","wallcourses"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
+  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
+  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
+  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
+  const gable=(u,y,b,r,D,C)=>{
+    const n=S(4,8,18,32);
+    if(room(12*n+48)){
+      for(let i=0;i<n;i++){
+        const q=(i+.5)/n;
+        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
+      }
+      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
+      slab(u,y-.172,b+.27,.191,D+.157,trim)
+    }
+  };
+  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
+    if(!room(N*16))return
+    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
+    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
+  };
+  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
+
+  {
+    const R=Math.min(W*.22,h*.35),y=h*.58,D=1.19,n=S(6,12,25,44)
+    for(let i=0;i<n&&room(32);i++)slab(M,y+R*i/n,2*R*Math.sqrt(1-((i+.5)/n)**2),R/n+.013,D,layout.rank===1449?body:glass)
+    for(let j=0;j<2;j++)curve(M,y,R+j*.34,R+j*.34,D+.13,trim,undefined,.26)
+    if(L)for(let j=1;j<11;j++){
+      const a=j*Math.PI/11
+      ridge(M,y,D+.101,M+R*cos(a),y+R*sin(a),D+.101,.088,trim)
+    }
+    slab(M,y-.23,R*2+.67,.336,D+.57,trim)
+  }
+
+  if(L)for(let j=0;j<h/.489&&room();j++){
+    slab(M,.375+j*.489,W,.047,.162,j%4?body:trim)
+    if(L>1)for(let k=.415+(j%2)*.689;k<W&&room();k+=1.476)slab(k,.404+j*.489,.027,.428,.134,body)
+  }
+
+  if(L>0){
+    for(const side of links){
+      if(!room(48))break
+      line(side,h-.235,.149,.234,trim)
+      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
+        for(let i=1;i<floors&&room(36);i++){
+          const y=unit*i;
+          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
+          if(tagged("balcony")){
+            line(side,y+.743,.085,.824,trim)
+            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
+          }
+        }
+      }
+      if(tagged('cornice')){
+        line(side,h-.48,.12,.35,trim)
+        line(side,h-.724,.082,.219,body)
+      }
+      if(tagged('pier')){
+        const n=Math.max(2,Math.round(side.length/bays));
+        for(let k=0;k<=n&&room(36);k++){
+          const u=.36+(side.length-.72)*k/n
+          panel(side,u,.182,.41,h-.581,.346,-.089,body)
+          if(L>1){
+            panel(side,u,.16,.584,.476,.482,-.052,trim)
+            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
+          }
+        }
+      }
     }
   }
-  if (has("train") || has("tank") || has("ship") || has("plane")) {
-    const z = d * 0.5 + 5, u = Math.min(w * 0.5, has("ship") ? 27 : 13), b = has("plane") ? 9 : 2.45;
-    box(0, 0.44, z, u, 1.76, 2.72, accent);
-    if (has("train")) {
-      box(-u * 0.32, 2.18, z, u * 0.31, 1.41, 2.52, body);
-      profile(u * 0.29, z, [[2, 0.29], [3.76, 0.23], [3.97, 0.51]], glass, 7);
-      for (let s of [-1, 1]) box(0, 0.02, z + s * 0.97, u * 1.42, 0.15, 0.12, trim);
-    } else if (has("ship")) {
-      box(0, 2.18, z, u * 0.24, 1.63, 1.78, trim);
-      beam([0, 3, z], [0, 5.82, z], 0.07, accent);
-    } else if (has("plane")) {
-      box(0, 1.34, z, 2.2, 0.39, 16, body);
-      box(-u * 0.4, 1.6, z, 1.85, 2.98, 0.32, body);
-    } else {
-      box(0, 2.14, z, 3, 1.12, 2.1, body);
-      beam([1, 2.65, z], [6, 3.07, z], 0.18, accent);
+  if(L>1){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(60))break
+      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
+      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
+      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
     }
   }
+  if(L===3){
+    for(const {side,center:u,y,width:B,ph:H} of panes){
+      if(!room(192))break
+      if(tagged('arch')){
+        const ry=Math.min(B*.46,H*.34)
+        for(let i=0;i<9;i++){
+          const t=Math.PI*(i+.5)/9
+          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
+        }
+      }else if(tagged('artdeco')){
+        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
+      }else if(tagged('sash')||tagged('ribbon')){
+        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
+        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
+      }
+      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
+    }
+    if(tagged('boards')||tagged('slats'))for(const side of links){
+      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
+    }
+    if(tagged('cornice'))for(const side of links){
+      const n=Math.floor(side.length/.438)
+      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
+    }
+  }
+
+  }
+
 }
 export {
   build,

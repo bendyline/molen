@@ -143,14 +143,27 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=14,b=12,H=6.8,h=5,levels=2,timber=rgb("82412e"),tiles=slate,step=0.87;
+  const w=14,b=12,H=6.8,h=5,levels=2,timber=rgb('754130'),tiles=rgb('98866d'),accent=rgb('bc8852'),step=0.87;
   box('foundation',0,0,w,b,0,.96,stone);
   for(let i=0;i<levels;i++){
     const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
     if(i)box('trim',0,0,X*.962,Z*.939,y-h*.25,y+.05,timber);
     box('wall',0,0,x,z,y-.24,e,timber);
-    hip(out,'roof',0,0,e+.03,h*.36,X,Z,X*.74,Z*.72,tiles,.22);
-    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(.13,(X-Z)*.69),.17,tiles);
+    {
+    const count=[3,6,14,28][d],q=[[1,1],[-1,1],[-1,-1],[1,-1]];
+    for(let i=0;i<4;i++){
+      const [xx,zz]=q[i],[xx1,zz1]=q[(i+1)%4];
+      const P=(u,j,k)=>[(xx+(xx1-xx)*u)*X*(1-.26*j),e+.03+h*(.36*j+0.208*(1-j)*(2*u-1)**4)-k,(zz+(zz1-zz)*u)*Z*(1-.28*j)];
+      for(let j=0;j<count;j++){
+        const t=j/count,v=(j+1)/count;
+        const A=P(t,0,0),B=P(v,0,0),C=P(t,1,0),D=P(v,1,0),a=P(t,0,.218),b=P(v,0,.218),c=P(t,1,.218),dd=P(v,1,.218);
+        quad4(out,'roof',A,C,D,B,tiles);quad4(out,'trim',a,A,B,b,accent);
+        quad4(out,'trim',a,b,dd,c,timber);quad4(out,'trim',c,dd,D,C,timber);
+      }
+    }
+  }
+    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(X*.331,(X-Z)*.69),.17,tiles);
+    box('trim',0,0,Math.max(X*.345,(X-Z)*.705),.22,e+h-.076,e+h+.211,tiles);
     if(d){
       box('trim',0,0,X*.98,Z*.98,e-.45,e-.18,timber);
       const bays=Math.min(11,Math.max(3,Math.round(X/1.8))|1);
@@ -177,6 +190,21 @@ export function build(out,d){
   }
   if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
 
+
+
+if(d>=2)for(let j=0;j<levels;j++){
+    const X=w*step**j,Z=b*step**j,y=.91+j*(H+.56*h)+H;
+    const m=Math.round(X*(d===3?1.3:.68));
+    for(let s of [-1,1]){
+      box('trim',0,s*Z*.917,X*.917,.167,y-1.097,y-.728,accent);
+      for(let i=-m;i<=m;i++){
+        const p=X*.897*i/m;
+        box('trim',p,s*Z*.876,.107,.11*Z,y-.618,y-.421,accent);
+        box('trim',p,s*Z*.898,.223,.126,y-.783,y-.557,timber);
+      }
+    }
+    
+  }
 }
 
 export const skyline = (out)=>build(out,0);

@@ -120,7 +120,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('b5a690'),gold=rgb('e3ad45'),stone=rgb('998976'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -149,11 +149,24 @@ export function build(out,d){
     if(j>0&&j<11&&k>0&&k<5)continue;
     const x=(j-5.5)*2.39,z=(k-2.5)*2.39,fallen=(j===0&&k<4)||(k===0&&j>=1&&j<=3);
     cyl('wall',x,z,.68,fallen?.98+j*.31:5.99,.51,light,d?n:5,.4);
-    if(!fallen)box('trim',x,z,.66,.66,5.84,6.23,stone);
+    if(!fallen){
+       box('trim',x,z,.671,.673,5.84,6.23,stone);
+       if(d)cyl('trim',x,z,5.523,5.919,.43,light,n,.624);
+       if(d>1)for(let j=0;j<12;j++){
+         const a=j*Math.PI/6,F=radial(x,z,.422,a);
+         band('trim',F,0,.039,.762,5.644,light,.059,-.162);
+       }
+     }
   }
   box('trim',5,5.98,8.64,.53,6.18,7.52,light);
   box('trim',13.15,-.31,.54,5.82,6.11,7.46,light);
   for(let s of [-1,1])box('wall',-1,s*3.3,8.56,.41,.68,2.14,stone);
+
+
+if(d)for(let i=0;i<7;i++){
+       box('trim',-2.432+i*2.4,5.972,1.191,.625,7.481,7.858,stone);
+       box('wall',-2.421+i*2.4,6.542,.319,.164,6.672,7.514,light);
+    }
 }
 
 export const skyline = (out)=>build(out,0);

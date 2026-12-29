@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.herbesthal_railway_station",
+  "kind": "static-structure",
+  "title": "Herbesthal railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.herbesthal_railway_station",
+        "output": "assets/places/u1/u1h/herbesthal_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4d4c93205685b1667b20a6cab83f5d3daf9fa578edf0c3f05fef24b376e3591"
+      }
+    ],
+    "generators": [
+      {
+        "id": "herbesthal_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

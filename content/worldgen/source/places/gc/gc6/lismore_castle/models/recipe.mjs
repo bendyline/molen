@@ -89,6 +89,15 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const ranges=[],towers=[],openings=[];
+  const sink=out;
+  let used=0;
+  const room=count=>used+count<=[1000,4000,16000,64000][d];
+  out={
+    addTriangle(...a){used++;sink.addTriangle(...a)},
+    addQuad(...a){used+=2;sink.addQuad(...a)},
+    addConvexPolygon(...a){used+=a[2].length-2;sink.addConvexPolygon(...a)}
+  };
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -120,7 +129,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb("b5ac9a"),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -143,8 +152,9 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=45, b=37.5, stoneColor=stone,clad=slate;
+  const w=45, b=37.5, stoneColor=rgb("9e9889"),clad=rgb("625f59");
   function range(x,z,X,Z,H,p,bays=4,rows=2,gate=false){
+    ranges.push({x,z,X,Z,H,p,rows});
     box('wall',x,z,X,Z,0,H,stoneColor);
     if(p)hip(out,'roof',x,z,H+.03,p,X+.35,Z+.35,Math.max(.12,X-Z*.76),Math.max(.13,Z-X*.76),clad);
     if(!d)return;
@@ -160,6 +170,7 @@ export function build(out,d){
       for(let row=0;row<rows;row++)for(let j=0;j<nBay;j++){
         const pos=u*((2*j+1)/nBay-1),y=H*(row+.23)/rows,r=Math.min(.7,u*.42/nBay),h=H*.47/rows;
         if(gate&&idx===0&&y<6&&Math.abs(pos)<3)continue;
+        openings.push({F,pos,r,y,h});
         band('window',F,pos,r,y,y+h,glass,.13);
         if(d===3||d===2&&idx<2){
           band('trim',F,pos,r+.13,y-.17,y+.05,light,.23);
@@ -170,6 +181,7 @@ export function build(out,d){
     }
   }
   function turret(x,z,r,h,p,sides=n){
+    towers.push({x,z,r,h,p,sides});
     cyl('wall',x,z,0,h,r,stoneColor,sides);
     if(p)cyl('roof',x,z,h-.13,h+p,r+.47,clad,sides,.11);
     if(!d)return;
@@ -189,6 +201,50 @@ export function build(out,d){
     for(let s of [-1,1])range(s*(w-R),open?R:0,R,b-(open?1:2)*R+.38,H-.62+s*.12,p*.93,2,2);
   }
   court(7,15,0);range(0,31,8,9,23,0,3,3,true);range(-35,-26,8,9,27,0,3,4);for(let s of [-1,1])for(let t of [-1,1])turret(s*40,t*32,4.3,21+s*3-t*2,0,8);
+  function stack(x,z,y,h,r){
+    if(!room(12))return;
+    box('wall',x,z,r,r*.82,y,h,stoneColor);
+    if(d&&room(24)){
+      box('trim',x,z,r+.15,r*.82+.15,h-.23,h+.06,light);
+      box('trim',x,z,r+.08,r*.82+.08,h-.66,h-.54,light);
+      if(d>=2&&room(64))for(let s of [-1,1])cyl('trim',x+s*.46*r,z,h+.03,h+.62,r*.32,shade,8);
+    }
+  }
+  function gable(x,z,y,r,h){
+    if(!room(32))return;
+    hip(out,'wall',x,z,y,h,r,1.18,.09,1.07,stoneColor);
+    box('trim',x,z,r+.29,1.36,y-.44,y+.09,light);
+    if(d&&room(20))hip(out,'trim',x,z+1.15,y+.26,h-.54,r-.53,.13,.07,.12,light);
+    if(d>1&&room(20))hip(out,'wall',x,z+1.28,y+.72,h-1.65,r-1.42,.081,.08,.061,stoneColor);
+  }
+  stack(-41,-21,26,33,.87);stack(16,-30,14.6,21,.6);stack(-11,-30,14.6,22,.79);stack(22,-30,14.6,21,.6);
+  if(d>1)for(const {x,z,r,h,p,sides} of towers){
+    if(room(4*sides))cyl('trim',x,z,h-1.19,h-.94,r+.39,light,sides);
+    const count=Math.max(12,Math.round(5.2*r));
+    for(let j=0;j<count&&room(24);j++){
+      const F=radial(x,z,r,j*Math.PI*2/count);
+      band('trim',F,0,.17,h-1.81,h-.85,light,.23,-.38);
+      band('trim',F,0,.22,h-1.28,h-.71,stoneColor,.32,-.2);
+    }
+  }
+  if(d>1)for(const {x,z,X,Z,H,p} of ranges)if(!p){
+    for(let [F,u] of walls(x,z,X,Z)){
+      const count=Math.round(u*1.65);
+      for(let j=0;j<count&&room(24);j++){
+        const pos=u*((j+.5)*2/count-1);
+        band('trim',F,pos,.14,H-1.09,H-.32,stoneColor,.19);
+        band('trim',F,pos,.23,H-.85,H-.51,light,.26);
+      }
+    }
+  }
+  if(d>=1)for(const {x,z,X,Z,H,p} of ranges)if(room(24)){
+    box('trim',x,z,X+.31,Z+.31,H-.24,H-.01,light);
+    box('foundation',x,z,X+.19,Z+.19,.03,Math.min(H*.085,.79),stoneColor);
+  }
+  if(d>1)for(let {F,pos,r,y,h} of openings)if(room(36)){
+    band('trim',F,pos,r+.18,y+h-.04,y+h+.21,light,.25);
+    for(const s of [-1,1])band('trim',F,pos+s*(r+.046),.089,y+.015,y+h+.021,light,.18);
+  }
 }
 
 export const skyline = (out)=>build(out,0);

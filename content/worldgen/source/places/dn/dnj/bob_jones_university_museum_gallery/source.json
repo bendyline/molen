@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bob_jones_university_museum_gallery",
+  "kind": "static-structure",
+  "title": "Bob Jones University Museum & Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bob_jones_university_museum_gallery",
+        "output": "assets/places/dn/dnj/bob_jones_university_museum_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b935ff781e8d494fc8b0dbd9fcd3ef1954492ac43d4a99d7fa23d9cdea16b2eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bob_jones_university_museum_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

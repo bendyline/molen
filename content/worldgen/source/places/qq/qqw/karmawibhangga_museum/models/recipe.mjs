@@ -97,13 +97,13 @@ export function build(out, level) {
  }
 
 
- const brick='9c4e32',tile='b95e40',teak='543824',sand='dfc597'
+ const brick='564137',tile='65473c',teak='543824',sand='dfc597'
  for(const [x,z,w,d,high] of [[0,35,20,16,1],[0,-4,21,19,1],[33,-10,13,41,0],[28,18,18,13,0],[21,-40,25,13,0],[-32,8,18,12,0],[-26,24,10,20,0]]){
  const h=high?5.1:3.84
  box(x,-.39,z,w,.91,d,'a08466')
  box(x,.51,z,w-4,h-.58,d-4,sand)
- hip(x,h-.19,z,w+1.5,high?3.5:3,d+1.4,brick,.61,.32)
- if(high)hip(x,h+2.09,z,w*.78,4.63,d*.58,tile,.52,.28)
+ hip(x,h-.19,z,w+1.5,high?4.217:2.664,d+1.4,brick,.61,.32)
+ if(high)hip(x,h+2.09,z,w*.78,5.813,d*.58,tile,.268,.28)
  for(let k of [-1,1]){
  box(x,.63,z+k*(d/2-2),w*.46,h*.67,.14,teak)
  if(L){

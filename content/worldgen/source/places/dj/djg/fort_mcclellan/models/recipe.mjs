@@ -89,6 +89,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -143,7 +149,9 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=25.5,b=10.5,c=ivory;
+  const bodyHue=rgb("e3d7bc"),edgeHue=rgb("a44e31");
+
+  const w=25.5,b=10.5,c=bodyHue;
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
@@ -191,6 +199,17 @@ export function build(out,d){
     }
   }
   range(0,0,24,7,8,3.6);range(0,3,5,6.4,10.5,3);if(d)for(let j=-1;j<=1;j++)arch(walls(0,3,5,6.4)[0][0],j*3,.31,1.1,4.5,shade,'door',.27);
+  {
+  for(let s of [-1,1])if(room(32)){
+    box('wall',s*14.2,6.8,8.91,1.86,0,4.11,c);
+    hip(out,'roof',s*14.2,6.9,4.11,1.48,9.4,3.42,8.56,.23,tile);
+    if(d)for(let j=-2;j<=2&&room(24);j++){
+      box('window',s*14.2+3.38*j,8.72,1.05,.091,.82,3.43,glass);
+      box('trim',s*14.2+3.38*j,9.78,.134,.15,0,4.26,c);
+    }
+  }
+  }
+
 }
 
 export const skyline = (out)=>build(out,0);

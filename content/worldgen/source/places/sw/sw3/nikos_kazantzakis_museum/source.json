@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nikos_kazantzakis_museum",
+  "kind": "static-structure",
+  "title": "Nikos Kazantzakis Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nikos_kazantzakis_museum",
+        "output": "assets/places/sw/sw3/nikos_kazantzakis_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0917bd9a75feed5f4f95bf5fc91b6ae7401f095a6334ab653b86344c84919997"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nikos_kazantzakis_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

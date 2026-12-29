@@ -152,7 +152,7 @@ export function build(out,d){
   square(35,21,7.72,5.08,18.9);
   hip(out,'roof',35,21,18.81,5.22,7.22,4.59,5.08,.14,slate);
   box('wall',46,22,4,3.44,0,12.06,stone);
-  box('door',50,22,.18,1.77,.04,6.61,dark);
+  box('door',50,22,.18,1.77,.04,6.61,rgb('a8a383'));
   if(d>=2)for(const [F,a] of walls(3.62,6.56,7.25,15.72)){
     for(let y of [13.13,18.22,23.14]){
       band('trim',F,0,a,y-.4,y-.14,cap,.27);
@@ -163,6 +163,7 @@ export function build(out,d){
       }
     }
   }
+  if(d>1)for(let j=0;j<3;j++){const y=.29+j*2.017;box('door',50.231,22,.069,1.689,y,y+.111,dark);for(let s of [-1,1])for(let k=-14;k<=14;k++){box('door',50.244+s*.021,22+s*k*.091,.048,.053,y+.967+k*.051,y+1.11+k*.051,dark);if(k%4===0)box('door',50.308,22+s*k*.091,.064,.071,y+.99+k*.051,y+1.107+k*.051,rgb('6e6152'))}}
 }
 
 export const skyline = (out)=>build(out,0);

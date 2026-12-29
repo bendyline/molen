@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_martin_luther_king_jr_newark",
+  "kind": "static-structure",
+  "title": "Statue of Martin Luther King Jr. (Newark)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_martin_luther_king_jr_newark",
+        "output": "assets/places/dr/dr5/statue_of_martin_luther_king_jr_newark/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8bc0a6bfc0253304ab13354110404033e4028510bc16b3032ac182739f18ab5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_martin_luther_king_jr_newark",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

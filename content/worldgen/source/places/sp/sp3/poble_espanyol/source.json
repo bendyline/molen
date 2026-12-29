@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.poble_espanyol",
+  "kind": "static-structure",
+  "title": "Poble Espanyol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.poble_espanyol",
+        "output": "assets/places/sp/sp3/poble_espanyol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0aafa535e8ef40c1f6b21499db6d85fd723c8876de884ca93be965795980ed9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "poble_espanyol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

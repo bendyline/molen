@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_mackinac_point_light",
+  "kind": "static-structure",
+  "title": "Old Mackinac Point Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_mackinac_point_light",
+        "output": "assets/places/f0/f05/old_mackinac_point_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04241b24f422e1f00215325bdbb2b2c2ceb35e568dc4493c7932a1f7fc783ec5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_mackinac_point_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

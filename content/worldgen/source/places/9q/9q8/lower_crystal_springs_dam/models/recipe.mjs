@@ -194,7 +194,7 @@ function beam(out,slot,A,B,w,h,c){
 }
 
 export function build(out,d){
- const tan=rgb('b8af9e'),stone=rgb('9d9585'),light=rgb('d8d5ca'),dark=rgb('68696a'),blue=rgb('415967'),gray=rgb('c6c1b7'),ochre=rgb('dfaa3b');
+ const tan=rgb('80786e'),stone=rgb('68645d'),light=rgb('a4a199'),dark=rgb('68696a'),blue=rgb('415967'),gray=rgb('c6c1b7'),ochre=rgb('dfaa3b');
  const path=site.deck, wall=path.map(([x,,z])=>[x,0,z]);
  const bar=(slot,r,w,y,h,c)=>ribbon(out,path,slot,w,r,y,h,c);
  sweep(out,wall,[[7.01,-2.16],[-24,-2.16],[-23,.01],[-5,44.2],[6.95,44.2]],'dam',[stone,tan,gray,stone,tan,tan]);
@@ -223,7 +223,7 @@ export function build(out,d){
    for(const r of [-7.62,7.62])pier(u,51.78,.127,.77,r,.142,blue);
    if(d>1){
     const t=(u,v,y)=>f.P(u,y,v);
-    beam(out,'stone',t(u,-5.04,43.92),t(u,-22.91,.45),.126,.189,stone);
+    beam(out,'stone',t(u,-5.04,43.92),t(u,-22.91,.45),.222,.204,k%2?tan:stone);
     pier(u,44.02,.53,.43,6.38,1.21,light);
    }
   }
@@ -241,6 +241,17 @@ export function build(out,d){
   const y=2.29+i*2.44;
   ribbon(out,wall,'stone',.156,-23+18*y/44.2,y,y+.104,stone);
  }
+  function exteriorDetails(){
+    if(d>1)for(let i=1;i<path.length;i++){
+      const a=path[i-1],b=path[i],f=wallFace([a[0],a[2]],[b[0],b[2]])
+      for(let j=1;j<4;j++){
+        let x=f.length*j/4
+        fbox(out,'base',f,x-.337,x+.337,44.019,49.117,2.811,4.717,gray,{bottom:true})
+      }
+    }
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

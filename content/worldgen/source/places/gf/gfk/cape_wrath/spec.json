@@ -1,0 +1,204 @@
+{
+  "id": "cape_wrath",
+  "title": "Cape Wrath",
+  "assetId": "molen.worldgen.structure.cape_wrath",
+  "quallaRank": 2588,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.0015,
+    "latitude": 58.6248
+  },
+  "visualBrief": "Cape Wrath. Wave-cut inlets and offshore stacs below the lighthouse platform on mainland Scotland’s far northwest corner.",
+  "referencePages": [
+    "https://qualla.com/a/cape-wrath-wp",
+    "https://www.openstreetmap.org/#map=15/58.6248/-5.0015",
+    "https://qualla.com/cape-wrath/",
+    "https://qualla.com/cape-wrath-lighthouse/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3981/2439.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3982/2439.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3981/2440.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3982/2440.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7964/4880.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-5.0229708,58.6136214,-4.9800292,58.6359786"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gfk/cape_wrath/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Lighthouse platform provisionally set at 102 m to match the companion model. Coastal ledges, glens and stacks interpolated from the terrain lattice.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -915,
+      -7,
+      -805
+    ],
+    "max": [
+      915,
+      158.43276977539062,
+      805
+    ]
+  },
+  "size": [
+    1830,
+    165.43276977539062,
+    1610
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:e281574d2c2c926e35c5e92669fec1da63010a724b13f2e7ec1d5d790bb81c9b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1292.9506255521203,
+        569.8163848876953,
+        -1660.481535544548
+      ],
+      "lookAt": [
+        0,
+        75.71638488769531,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -476.5712554601404,
+        533.2163848876953,
+        -2218.5915528706823
+      ],
+      "lookAt": [
+        0,
+        75.71638488769531,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -419.5078539969019,
+        2674.316384887695,
+        -325.047151094905
+      ],
+      "lookAt": [
+        0,
+        75.71638488769531,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        75.71638488769531,
+        0
+      ]
+    },
+    "cameraYaw": -2.93
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

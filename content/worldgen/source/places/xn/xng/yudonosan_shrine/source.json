@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yudonosan_shrine",
+  "kind": "static-structure",
+  "title": "Yudonosan Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yudonosan_shrine",
+        "output": "assets/places/xn/xng/yudonosan_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d414848f5452b535e6710f9e605c80acc42853b3477ff45a78081a43fa9dd53"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yudonosan_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

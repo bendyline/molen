@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_des_dunes",
+  "kind": "static-structure",
+  "title": "Fort des Dunes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_des_dunes",
+        "output": "assets/places/u1/u11/fort_des_dunes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9035073ca9935d201c8c421b4c7443e6219ab260d92a20f00b6800675feec97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_des_dunes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

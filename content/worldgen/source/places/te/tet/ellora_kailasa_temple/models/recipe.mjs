@@ -84,11 +84,11 @@ export function build(out, level) {
  }
 
 
- const rockFace='8d725b',carve='b09979',shadow='524537',gold='cfb899'
+ const rockFace='736456',carve='9d8a72',shadow='403933',gold='b5a087'
  box(0,-3,0,65,3,95,'ad9475')
  box(0,-2,-41.78,64,31,10.73,rockFace)
  for(let s of [-1,1]){
-  box(s*28,-1,-1,8.57,25.5,83,'917961')
+  box(s*28,-1,-1,8.57,25.5,83,'71685b')
   box(s*28,24, -5,9,2.2,77,'8a814d')
   if(L)for(let i=0;i<13;i++){
     box(s*23.69,.4,-34+i*5.6,.36,6.1,4.26,shadow)
@@ -104,12 +104,13 @@ export function build(out, level) {
    for(let i=0;i<count;i++){
      const f=1-i*.69/count
      hip(0,h-.21+i*2.28,z,w*f,2.57,d*f,'977c60',.71,.67)
+     if(L)box(0,h+.18+i*2.28,z,w*f+.21,.246,d*f+.21,gold)
      if(L>=2)for(let j=0;j<7;j++)for(let s of [-1,1])
        rock(s*w*f*.44,h+.22+i*2.28,z+(j-3)*d*f*.123,.78,1.44,.75,carve,6)
    }
    if(L)for(let s of [-1,1])for(let k=-3;k<=3;k++){
       box(s*w*.44,7.02,z+k*d*.121,.38,h-7.22,1.18,shadow)
-      profile(s*w*.49,z+k*d*.121,[[6.9,.52],[h-.23,.4]],gold,S(4,4,7,12))
+      profile(s*w*.49,z+k*d*.121,L>1?[[6.94,.56],[7.42,.56],[7.61,.47],[h-1.06,.38],[h-.82,.55],[h-.67,.49],[h-.41,.67],[h-.13,.65]]:[[6.9,.52],[h-.23,.4]],gold,S(4,4,5,15))
    }
    profile(0,z,[[h+count*2.28-.42,2.1],[h+count*2.28+1.7,.55]],carve,S(5,8,13,18))
  }
@@ -122,6 +123,13 @@ export function build(out, level) {
  box(0,8.8,40,20,3.44,8,carve)
 
 
+
+
+if(L>1)for(let s of [-1,1])for(let j=0;j<26;j++){
+  let z=-36+j*2.92
+  rock(24.11*s,7.04,z,.58+.32*cos(j*4),15.6+2.6*sin(5*j),1.8,j%2?'6c6052':'7b6b5b',S(0,0,5,14))
+  if(L===3)for(let k=0;k<3;k++)box(s*23.45,7.45+5.4*k+.46*cos(j),z,.61,.25,2.76,'726451')
+ }
 }
 
 export const skyline = (out)=>build(out,0);

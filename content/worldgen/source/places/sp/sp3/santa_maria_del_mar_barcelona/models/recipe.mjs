@@ -120,7 +120,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('dad1b9'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=17.5, b=41.5, H=27,pitch=3,style="rose twin oct",bays=8, T=38, tw=2.5, domes=0, masonry=rgb("c7b499"),topColor=tile;
+  const w=17.5, b=41.5, H=27,pitch=3,style="rose twin oct",bays=8, T=38, tw=2.5, domes=0, masonry=rgb('c1b49d'),topColor=rgb('877468');
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -183,8 +183,10 @@ export function build(out,d){
     }
     if(has('stripe'))for(let j=1;j<=6;j++)box('trim',0,0,a+.06,b+.06,e*j/7,e*j/7+.3,light);
   }
+  const belfries=[];
   function bell(x,z,h,t){
     const tower=has('spire')?h*.65:h*.94,oct=has('oct');
+    belfries.push({x,z,h,t,tower});
     if(oct)cyl('wall',x,z,0,tower,t*1.08,masonry,8);
     else box('wall',x,z,t,t,0,tower,masonry);
     if(d){
@@ -237,6 +239,22 @@ export function build(out,d){
     }
   }
 
+
+const room=()=>true;
+if(d){
+     const F=front;
+     const W=2.31,Y=8.861;
+     const count=d===1?1:d===2?3:5;
+     for(let i=0;i<count;i++)if(room(148)){
+       const w=W*(1.461-i*.429/count),t=.437+.092*i;
+       arch(F,0,.012+i*.037,w,Y+w-W,i%2?masonry:light,'trim',t);
+     }
+     arch(F,0,.24,W*.992,Y-.208,shade,'door',.954);
+     for(let j of [-1,1]){
+       band('trim',F,j*W*1.612,W*.109,.036,Y*.885,light,.766);
+       band('trim',F,j*W*1.612,W*.163,Y*.834,Y*.913,light,.829);
+     }
+   }
 }
 
 export const skyline = (out)=>build(out,0);

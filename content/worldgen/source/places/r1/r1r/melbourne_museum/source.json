@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.melbourne_museum",
+  "kind": "static-structure",
+  "title": "Melbourne Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.melbourne_museum",
+        "output": "assets/places/r1/r1r/melbourne_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c64e5270a4fc5b10f851f9952b8a4a4e4d9e252fb4017037625014bae7a91322"
+      }
+    ],
+    "generators": [
+      {
+        "id": "melbourne_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

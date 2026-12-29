@@ -165,7 +165,7 @@ export const site={
   ],
   "fitEndpoints": true
 };
-const form={"style":"trail","span":0,"tower":0,"pierCount":18,"shade":"70868e","h":22,"fork":-233.04525591854463,"girder":0.62};
+const form={"style":"trail","span":0,"tower":0,"pierCount":18,"shade":"889390","h":22,"fork":-233.04525591854463,"girder":0.62};
 export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
@@ -191,7 +191,8 @@ export function build(out,d){
  if(d){
  line(path,.33,z,-.21,.4,C0);
  if(d>1)line(path,.08,z,.48,.07,K);
- const step=Math.max(d===1?8:d===2?3.5:1.86,L/[1,41,150,380][d]);
+ if(d===3)for(let j=0;j<5;j++)line(path,.045,z,.263+j*.112,.029,S);
+ const step=Math.max(d===1?8:d===2?3.21:.94,L/[1,41,150,944][d]);
  for(let i=1;i<path.length;i++){
  const a=path[i-1],e=path[i],n=Math.ceil(Math.hypot(e[0]-a[0],e[2]-a[2])/step);
  const edge=j=>{let g=path[Math.max(0,j-1)],q=path[Math.min(j+1,path.length-1)],t=Math.atan2(q[2]-g[2],q[0]-g[0]),[x,y,u]=path[j];return [x-z*sin(t),y,u+z*cos(t)]};
@@ -204,7 +205,16 @@ export function build(out,d){
  posts(p,w);
  const pier=(x,q=w*.28,z=0,width=w)=>{
  let [,y,u]=at(x,0,z);const high=h+y-girder;
- b(x,-h,u,q,high+.08,width*.66,A,'base');
+ const dam=x> -211&&x<78
+ b(x,-h,u,dam?3.6:q,high+.08,dam?4.4:width*.66,A,'base')
+ if(dam){
+   b(x,-h-.08,u,7.77,h+6.51,9.8,P,'base')
+   if(d){
+    b(x,5.88,u,8.12,.92,10.23,A,'base')
+    for(let s of sides)b(x,6.37,u+2.14*s,1.89,y-6.91,1.19,Q,'stone')
+   }
+   if(d>1)for(let j=0;j<9;j++)b(x,-h+2.83*j,u,7.84,.168,9.88,S,'base')
+ }
  if(d){b(x,y-girder-1.42,u,q*1.29,1.46,width*.96,P,'stone');b(x,-h-.15,u,q*1.42,1.81,width*.83,I,'base')}
  if(d>1)for(const s of sides)b(x,-h,u+s*width*.32,q*.49,high,.37,P,'stone')
  };

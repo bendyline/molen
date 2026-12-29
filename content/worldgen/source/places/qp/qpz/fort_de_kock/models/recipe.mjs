@@ -89,6 +89,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -143,7 +149,9 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=14,b=14,c=ivory;
+  const bodyHue=rgb("d3bf91"),edgeHue=rgb("736447");
+
+  const w=14,b=14,c=bodyHue;
   function section(x,z,X,Z,t,H,scar=0,portal=false){
     const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
     let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
@@ -190,7 +198,19 @@ export function build(out,d){
       hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
     }
   }
-  hip(out,'foundation',0,0,.32,1.72,14,14,8,8,rgb('789157'),.32);for(let s of [-1,1])for(let t of [-1,1])box('wall',4*s,4*t,.43,.43,1,19,c);for(let j=0;j<4;j++){let y=4+j*4;box('trim',0,0,4.86,4.86,y,y+.61,rgb('45955b'));if(d)for(let s of [-1,1])for(let t of [-1,1])box('trim',s*3,t*4,.09,.09,y+.5,y+3.97,c)}box('wall',0,0,4.11,4.11,16,20,c);hip(out,'roof',0,0,20,2.9,5.71,5.71,.12,.12,rgb('45955b'));cyl('trim',0,0,21,29,.17,slate,6);
+  hip(out,'foundation',0,0,.32,1.72,14,14,8,8,rgb('789157'),.32);for(let s of [-1,0,1])for(let t of [-1,1])box('wall',s*5.6,4*t,.62,.67,1,6.13,c);box('wall',0,0,6.4,4.6,6.1,12.46,c);box('roof',0,0,7.1,5.48,5.81,6.17,edgeHue);box('roof',0,0,6.61,4.84,12.43,12.72,edgeHue);cyl('trim',5,2,12,19.2,.073,slate,6);
+  {
+  box('wall',-4.44,-1.9,1.74,1.8,12.55,14.41,c);box('roof',-4.44,-1.9,2.17,2.18,14.37,14.61,edgeHue);
+  if(d){
+    for(let j=-6;j<=6;j++)box('window',j*.93,4.64,.34,.063,11.23,11.59,glass);
+    for(let j=0;j<19;j++)box('trim',-.43+j*.39,4.99,.205,.62,5.92+j*.36,6.26+j*.36,edgeHue);
+    for(let [F,u]of walls(0,0,6.37,4.54)){
+      band('trim',F,0,u,13.62,13.71,shade);
+      for(let i=-4;i<=4;i++)band('trim',F,u*i/4,.045,12.65,13.67,shade);
+    }
+  }
+  }
+
 }
 
 export const skyline = (out)=>build(out,0);

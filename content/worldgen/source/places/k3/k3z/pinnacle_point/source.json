@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pinnacle_point",
+  "kind": "static-structure",
+  "title": "Pinnacle Point",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pinnacle_point",
+        "output": "assets/places/k3/k3z/pinnacle_point/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dfeb854d7aa81c5fece9208660842c46da112f10a1d3a5137ccdc06a07283448"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pinnacle_point",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

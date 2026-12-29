@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.odysseas_elytis_theatre",
+  "kind": "static-structure",
+  "title": "Odysseas Elytis Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.odysseas_elytis_theatre",
+        "output": "assets/places/sw/sw9/odysseas_elytis_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d31686a9414fd62ffd2e10f73a6af587932ae8933ee0326db2c8cbbd026b4de6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "odysseas_elytis_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

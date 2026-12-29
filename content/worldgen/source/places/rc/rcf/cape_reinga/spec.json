@@ -1,0 +1,203 @@
+{
+  "id": "cape_reinga",
+  "title": "Cape Reinga",
+  "assetId": "molen.worldgen.structure.cape_reinga",
+  "quallaRank": 2587,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 172.6797222222222,
+    "latitude": -34.42138888888889
+  },
+  "visualBrief": "Cape Reinga. A compact white tower on a steep narrow ridge overlooking the Tasman and Pacific confluence.",
+  "referencePages": [
+    "https://qualla.com/a/cape-reinga-wp",
+    "https://www.openstreetmap.org/#map=15/-34.42138888888889/172.6797222222222",
+    "https://qualla.com/cape-reinga/",
+    "https://en.wikipedia.org/wiki/Cape_Reinga_Lighthouse",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16050/9861.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16051/9861.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16050/9862.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16051/9862.png",
+    "https://commons.wikimedia.org/wiki/File:Cape_Reinga_Lighthouse.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rc/rcf/cape_reinga/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Concrete base, parapet, light and the shallow-water colours are interpreted at relief scale.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -885,
+      -7,
+      -765
+    ],
+    "max": [
+      885,
+      184.6343994140625,
+      765
+    ]
+  },
+  "size": [
+    1770,
+    191.6343994140625,
+    1530
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:9d1d7359604312d06a3f85e3a6227c9376c03798e8d249cd399b19d4dac0db83"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -996.5128281955433,
+        726.0171997070312,
+        -1774.886597290576
+      ],
+      "lookAt": [
+        0,
+        88.81719970703125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -135.09809901517337,
+        531.3171997070312,
+        -2190.638158994426
+      ],
+      "lookAt": [
+        0,
+        88.81719970703125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -354.21548905977545,
+        2602.2171997070313,
+        -371.4946531380284
+      ],
+      "lookAt": [
+        0,
+        88.81719970703125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        88.81719970703125,
+        0
+      ]
+    },
+    "cameraYaw": -3.08
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

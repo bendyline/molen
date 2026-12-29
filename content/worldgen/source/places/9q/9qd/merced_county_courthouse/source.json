@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.merced_county_courthouse",
+  "kind": "static-structure",
+  "title": "The Palazzo on N Street",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.merced_county_courthouse",
+        "output": "assets/places/9q/9qd/merced_county_courthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:684c7853741e88b84fb949b62c2d1006092f8158efc5c9223ff74ea95d41a805"
+      }
+    ],
+    "generators": [
+      {
+        "id": "merced_county_courthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

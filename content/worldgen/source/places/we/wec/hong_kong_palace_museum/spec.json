@@ -1,0 +1,224 @@
+{
+  "id": "hong_kong_palace_museum",
+  "title": "Hong Kong Palace Museum",
+  "assetId": "molen.worldgen.structure.hong_kong_palace_museum",
+  "quallaRank": 868,
+  "category": "museum or library",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.15507569,
+    "latitude": 22.30155652
+  },
+  "visualBrief": "Hong Kong Palace Museum — Deep bronze exterior flares toward the roof.",
+  "referencePages": [
+    "https://qualla.com/a/hong-kong-palace-museum-wp",
+    "https://www.openstreetmap.org/way/791245504",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13387/7150.png",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_Palace_Museum_2022.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.83,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/hong_kong_palace_museum/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 22 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites.",
+    "The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/791245504 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -43.357234954833984,
+      -1.3639999628067017,
+      -38.48161315917969
+    ],
+    "max": [
+      43.357234954833984,
+      41.114891052246094,
+      38.48161315917969
+    ]
+  },
+  "size": [
+    86.71446990966797,
+    42.478891015052795,
+    76.96322631835938
+  ],
+  "mesh": {
+    "triangles": 28648,
+    "vertices": 57336,
+    "materials": 3,
+    "bytes": 2410324,
+    "sha256": "sha256:5a38c49d6339db70474fd93374c45c61c3d8b78a2596600ed6362f9be5ec567d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        52.12322788306669,
+        68.43554869413376,
+        85.01514381769053
+      ],
+      "lookAt": [
+        0,
+        19.875445544719696,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        10.734682236712903,
+        41.55406302213669,
+        106.98876084999462
+      ],
+      "lookAt": [
+        0,
+        19.875445544719696,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        18.039494416058872,
+        143.0099928164482,
+        17.52022036522908
+      ],
+      "lookAt": [
+        0,
+        19.875445544719696,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.3639999628067017,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        19.875445544719696,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chicamocha_canyon",
+  "kind": "static-structure",
+  "title": "Chicamocha Canyon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chicamocha_canyon",
+        "output": "assets/places/d3/d3h/chicamocha_canyon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c930a638d27d265bc1f1025e0826b88d1b58a78d949d7c138d140992c86091cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chicamocha_canyon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

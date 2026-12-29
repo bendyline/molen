@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fortaleza_do_monte",
+  "kind": "static-structure",
+  "title": "Fortaleza do Monte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fortaleza_do_monte",
+        "output": "assets/places/we/web/fortaleza_do_monte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8c197963ff4cace335f9eaa883465c16a1762d59042a3ae733c8ff4d42e07de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fortaleza_do_monte",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

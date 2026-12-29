@@ -93,8 +93,13 @@ export const site={
     0.42
   ]
 };
-const form={"length":329,"height":5.4,"width":20,"curve":26,"toe":0.87,"gates":0,"bay":0,"color":"8e8374"};
+const form={"length":329,"height":5.4,"width":20,"curve":26,"toe":0.87,"gates":0,"bay":0,"color":"c3b89d"};
 export function build(out,d){
+ const writer=out;let used=0;
+ const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
+ out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
+ const limit=[998,3980,15950,63950][d],room=n=>limit-used>=n;
+ 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -131,6 +136,41 @@ export function build(out,d){
  for(let s of sides)ribbon(out,p,'steel',.13,s*w*.47,1.16,1.29,K)
  }
 if(d)for(let i=0;i<[0,47,154,365][d];i++){let x=L*((i*.61539)%1-.5),z=front(x)+toe+sin(i)*1.8;l(x,z,[[-H,2.11,1.89],[-H+1.22+cos(i*.74)*.62,1.47,1.16]],i%3?A:P,'stone',6)}
+ // Crest edging, gate operating frames and the rhythm of the concrete lifts.
+ const railTone=C('708689'),qPoint=(x,y,z)=>{const a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,front(x)+cos(a)*z]};
+ const lower=-.22,pitch=T0;
+ const lay=(cost,phase,build)=>{if(room(cost))build()};
+ const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
+ if(d){
+  for(let side of sides)lay(8*p.length,0,()=>ribbon(out,p,'steel',.163,side*w*.482,.863,.942,railTone));
+  const gateLeft=-m*bay*.5;
+  for(let k=0;k<m;k++){
+   const center=gateLeft+(k+.5)*bay;
+   for(const s of sides)lay(36,1,()=>{
+    const z=w*.47,top=2.43;
+    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
+    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
+    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
+   })
+  }
+  for(let i=0;i<numPosts;i++){
+   const x=L*((i+.5)/numPosts-.5);
+   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
+  }
+  // Vary neighbouring cast panels or bands of exposed fill.
+  const courses=Math.min([0,3,7,27][d],Math.ceil(H/1.16)),bays=Math.min([0,19,58,168][d],Math.ceil(L/3.42));
+  const material=C('c3b89d');
+  for(let j=0;j<courses&&room(12);j++)for(let i=0;i<bays&&room(12);i++){
+   const u=L*((i+.5)/bays-.5);
+   if(m&&Math.abs(u)<(m*bay+L/bays)*.52)continue;
+   const v=(j+.5)/courses,dx=L*.499/bays,y=lower-(H+lower)*v,z=w*.5+pitch*H*v;
+   const factor=.945+.063*sin(j*63+i*22);
+   const thick=Math.min(1.02,(H+lower)*.941/courses);
+   const near=qPoint(u-dx,y,z),far=qPoint(u+dx,y,z)
+   if(Math.hypot(near[0]-far[0],near[2]-far[2])>.16)beam(out,'base',near,far,.31,thick,material.map(x=>x*factor))
+  }
+ }
+
 }
 
 export const skyline = (out)=>build(out,0);

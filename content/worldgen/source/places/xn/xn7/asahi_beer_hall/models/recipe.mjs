@@ -70,7 +70,7 @@ export const surfaces = {
 
 
 export function build(out,d){
-  const charcoal=rgb('211f22'),gold=rgb('f3b82b'),amber=rgb('b37929'),pale=rgb('e1dcc7'),dark=rgb('29313b');
+  const charcoal=rgb('211f22'),gold=rgb('f3b82b'),amber=rgb('c19641'),pale=rgb('cfcdc3'),dark=rgb('29313b');
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
 // Closed positive-order plan, optional inset crown.
@@ -90,7 +90,7 @@ export function build(out,d){
   plan('trim',base(12.27,18.71),29.45,30.21,charcoal);
   // Axial sections follow the flame's swollen root and the sharp upward sweep at its tip.
   const sections=[[-20.5,36,.1],[-19.6,36.4,3.12],[-17.28,36.73,5.55],[-13,37.04,7.06],[-8,36.89,7.17],[-4,36.41,6.63],[1,35.67,5.49],[6,34.93,4.59],[10,34.34,3.36],[14.41,34.4,2.31],[17.79,35.32,1.48],[21.04,36.76,.77],[23.5,39.81,.068]];
-  const n=[8,14,24,36][d],outline=sections.map(([z,y,r])=>Array.from({length:n},(_,i)=>{
+  const n=[8,17,32,62][d],outline=sections.map(([z,y,r])=>Array.from({length:n},(_,i)=>{
     const t=i*2*Math.PI/n;return [Math.cos(t)*r*1.06,y+Math.sin(t)*r,z];
   }));
   fan(out,'roof',[...outline[0]].reverse(),gold);
@@ -107,6 +107,7 @@ export function build(out,d){
   for(let i=0;i<tower.length;i++){
     const [x,z]=tower[i],[a,b]=tower[(i+1)%tower.length],w=Math.hypot(a-x,b-z);
     const F=facade([(a+x)/2,(b+z)/2],[(x-a)/w,(z-b)/w]);
+    if(d>1)for(let i=0;i<Math.floor(w/1.631);i++)band('trim',F,w*((i+.5)/Math.floor(w/1.631)-.5),.127,80.337,94.962,dark,.316);
     for(let j=0;j<23;j++)band('trim',F,0,w/2,3.96*j+1.06,3.96*j+1.61,j>=20?dark:gold,.23);
     if(d>=2)for(let j=0;j<Math.floor(w/2.55);j++)
       band('trim',F,w*((j+.5)/Math.floor(w/2.55)-.5),.096,0,80.37,gold,.27);

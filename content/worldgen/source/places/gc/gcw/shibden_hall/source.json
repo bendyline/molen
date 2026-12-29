@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shibden_hall",
+  "kind": "static-structure",
+  "title": "Shibden Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shibden_hall",
+        "output": "assets/places/gc/gcw/shibden_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:822d06e6198f8ba0adf4487bbaeab9e6994255c3695b12a3b487f657d7aedc39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shibden_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

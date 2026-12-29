@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gent_sint_pieters_railway_station",
+  "kind": "static-structure",
+  "title": "Gent-Sint-Pieters railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gent_sint_pieters_railway_station",
+        "output": "assets/places/u1/u14/gent_sint_pieters_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ecc7d79bbc8e74d5b293de5fe8f46b2fff489d7711044aaa520327e9b0422a2c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gent_sint_pieters_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

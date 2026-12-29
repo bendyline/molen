@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.z_d_ramsdell_house",
+  "kind": "static-structure",
+  "title": "Z. D. Ramsdell House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.z_d_ramsdell_house",
+        "output": "assets/places/dn/dnv/z_d_ramsdell_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b34fa3d2bb92a2c87d4a153fb1d2e0a68e9e7e15d040ec8b232412a6287e49f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "z_d_ramsdell_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -81,11 +81,17 @@ export const surfaces = {
 
 
 export function build(out,d) {
-  const white=rgb('eee9dc'),coal=rgb('28272a'),grey=rgb('968e84'),roof=rgb('423d39');
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
+  const white=rgb('e4e3dc'),coal=rgb('484641'),grey=rgb('968e84'),roof=rgb('423d39');
   const oct=(slot,a,b,r,R,c)=>lathe(out,slot,[0,0],[[a,r,r],[b,R,R]],8,c,{capBottom:true});
   oct('foundation',0,.56,4.04,4.04,grey);
   oct('wall',.51,6.14,3.92,3.92,white);
-  oct('trim',6.06,6.37,4.92,4.92,coal);
+  oct('trim',5.45,6.37,3.92,4.92,white);
   oct('wall',6.33,8.83,4.8,4.8,white);
   oct('trim',8.77,9.02,5.17,5.17,coal);
   oct('roof',8.96,11,5.22,.24,roof);
@@ -123,6 +129,11 @@ export function build(out,d) {
     const f=i/(d===3?12:7),y=8.96+f*2.04,r=5.22-f*4.98;
     oct('roof',y,y+.071,r+.09,r-.11,coal);
   }
+  function exteriorDetails(){
+  if(d&&room(28))oct('trim',8.56,8.8,4.82,5.07,white);
+  }
+  exteriorDetails();
+
 }
 
 export const skyline = (out)=>build(out,0);

@@ -1,0 +1,171 @@
+{
+  "id": "butte",
+  "title": "Butte",
+  "assetId": "molen.worldgen.structure.butte",
+  "quallaRank": 2262,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -112.52094,
+    "latitude": 46.00173
+  },
+  "visualBrief": "Butte. Terraced open mine and dark mineral water of the Berkeley Pit in the valley above the town.",
+  "referencePages": [
+    "https://qualla.com/a/butte-wk",
+    "https://www.openstreetmap.org/#map=15/46.00173/-112.52094",
+    "https://qualla.com/butte/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/767/1456.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/768/1456.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/767/1457.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/768/1457.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3071/5828.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-112.5709769,45.9669725,-112.4709031,46.0364875"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c2/c2p/butte/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Bench spacing, water level and excavation edge are illustrative. The terrain focuses on the mining landform.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2790,
+      -261,
+      -2845
+    ],
+    "max": [
+      2790,
+      246,
+      2845
+    ]
+  },
+  "size": [
+    5580,
+    507,
+    5690
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681468,
+    "sha256": "sha256:28b84c66dc83d62578929a3455fb18d0809a35a118573dd23ed6421645f0fb72"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1042.4986849803186,
+        2780.6,
+        6459.921728768414
+      ],
+      "lookAt": [
+        0,
+        -7.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2017.564519449678,
+        1415,
+        6760.985488067386
+      ],
+      "lookAt": [
+        0,
+        -7.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        657.7452521070962,
+        8072.299999999999,
+        1513.3410697296802
+      ],
+      "lookAt": [
+        0,
+        -7.5,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -261,
+    "scale": 40,
+    "focus": {
+      "center": [
+        0,
+        -7.5,
+        0
+      ]
+    },
+    "cameraYaw": -0.29000000000000004
+  }
+}

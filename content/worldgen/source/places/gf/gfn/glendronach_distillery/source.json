@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glendronach_distillery",
+  "kind": "static-structure",
+  "title": "Glendronach Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glendronach_distillery",
+        "output": "assets/places/gf/gfn/glendronach_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9ba8147aa6852c760c0682cb00517f385998f614a164b9c17eed0c3e716d732"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glendronach_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

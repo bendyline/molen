@@ -1,0 +1,168 @@
+{
+  "id": "mount_wai_ale_ale",
+  "title": "Mount Waialeale",
+  "assetId": "molen.worldgen.structure.mount_wai_ale_ale",
+  "quallaRank": 695,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -159.49861111111,
+    "latitude": 22.073888888889
+  },
+  "visualBrief": "Rain-cut flanks descend below the high wet summit of the Kauai shield volcano.",
+  "referencePages": [
+    "https://qualla.com/a/mount-wai-ale-ale-wp",
+    "https://qualla.com/mount-wai-ale-ale/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/232/1790.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/233/1790.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/933/7161.png",
+    "https://commons.wikimedia.org/wiki/File:Waialeale.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/87/87y/mount_wai_ale_ale/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3525,
+      -1332,
+      -3110
+    ],
+    "max": [
+      3525,
+      54.27006912231445,
+      3110
+    ]
+  },
+  "size": [
+    7050,
+    1386.2700691223145,
+    6220
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:27ba8f419da039b6cc896551027a9906e0b4279a5354644658df3c811551be45"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        7188.327708899218,
+        2533.635034561157,
+        3749.600111941501
+      ],
+      "lookAt": [
+        0,
+        -638.8649654388428,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        5220.682548390031,
+        1123.6350345611572,
+        7011.921115424486
+      ],
+      "lookAt": [
+        0,
+        -638.8649654388428,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1990.2891454960804,
+        9372.135034561157,
+        467.6851155643952
+      ],
+      "lookAt": [
+        0,
+        -638.8649654388428,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1332,
+    "scale": 49,
+    "focus": {
+      "center": [
+        0,
+        -638.8649654388428,
+        0
+      ]
+    },
+    "cameraYaw": 0.6400000000000001
+  }
+}

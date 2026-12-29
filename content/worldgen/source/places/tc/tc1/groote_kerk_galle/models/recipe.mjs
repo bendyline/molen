@@ -120,7 +120,7 @@ export function build(out,d){
     }
     fan(out,slot,back.reverse(),c);
   }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
+  const shade=rgb('363434'),light=rgb('777668'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
   const n=[6,10,16,24][d];
   function column(x,z,y,h,r,c=stone){
     cyl('wall',x,z,y,h,r,c,n,r*.86);
@@ -143,7 +143,7 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=10.5, b=13, H=8,pitch=4,style="cross",bays=4, T=0, tw=0, domes=0, masonry=rgb("efe2cb"),topColor=tile;
+  const w=10.5, b=13, H=8,pitch=4,style="cross",bays=4, T=0, tw=0, domes=0, masonry=rgb('e6e1cf'),topColor=rgb('85573e');
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -183,8 +183,10 @@ export function build(out,d){
     }
     if(has('stripe'))for(let j=1;j<=6;j++)box('trim',0,0,a+.06,b+.06,e*j/7,e*j/7+.3,light);
   }
+  const belfries=[];
   function bell(x,z,h,t){
     const tower=has('spire')?h*.65:h*.94,oct=has('oct');
+    belfries.push({x,z,h,t,tower});
     if(oct)cyl('wall',x,z,0,tower,t*1.08,masonry,8);
     else box('wall',x,z,t,t,0,tower,masonry);
     if(d){
@@ -237,6 +239,14 @@ export function build(out,d){
     }
   }
 for(let s of [-1,1])for(let i=0;i<4;i++)box('wall',0,s*b,a-i*.98,.43,H-.25+i,H+1+i,ivory);
+
+const room=()=>true;
+if(d){
+     roundel(front,0,H+2.19,.917,.552,light);
+     roundel(front,0,H+2.19,.74,.632,ivory);
+     for(let y of [H-.176,H+1.89])band('trim',front,0,y<H?a:a*.713,y,y+.174,light,.768);
+     for(let s of [-1,1])cyl('trim',s*(a-.386),b,H+.956,H+2.374,.224,light,6,.042);
+   }
 }
 
 export const skyline = (out)=>build(out,0);

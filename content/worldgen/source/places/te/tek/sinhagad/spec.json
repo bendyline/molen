@@ -1,0 +1,172 @@
+{
+  "id": "sinhagad",
+  "title": "Sinhagad",
+  "assetId": "molen.worldgen.structure.sinhagad",
+  "quallaRank": 1462,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.75526944,
+    "latitude": 18.36566389
+  },
+  "visualBrief": "Sinhagad. Fortified table hill, stone defensive circuit and gates above the steep Bhuleswar slopes.",
+  "referencePages": [
+    "https://qualla.com/a/sinhagad-wp",
+    "https://www.openstreetmap.org/#map=15/18.36566389/73.75526944",
+    "https://qualla.com/sinhagad/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11548/7340.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11549/7340.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11548/7341.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11549/7341.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11548/7342.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/11549/7342.png",
+    "https://commons.wikimedia.org/wiki/File:Pune_Darwaza_-_Sinhagad_Fort_(2).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/te/tek/sinhagad/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Rampart follows an estimated circuit on the ridge between the two mapped entry sites. Bastion sizes, cliff ledges and wall detail are illustrative.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1280,
+      -637,
+      -1270
+    ],
+    "max": [
+      1280,
+      5,
+      1270
+    ]
+  },
+  "size": [
+    2560,
+    642,
+    2540
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681464,
+    "sha256": "sha256:252262a5268a010bfb8fab030bf3ad1f1d4e336be7a119cbb43922990d33d39e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2878.8333895695705,
+        682.4000000000001,
+        615.9986323843383
+      ],
+      "lookAt": [
+        0,
+        -316,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2506.2006712717784,
+        324,
+        1948.274507177283
+      ],
+      "lookAt": [
+        0,
+        -316,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        741.8295653944402,
+        3319.2,
+        -29.097352228266075
+      ],
+      "lookAt": [
+        0,
+        -316,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -637,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -316,
+        0
+      ]
+    },
+    "cameraYaw": 0.9100000000000001
+  }
+}

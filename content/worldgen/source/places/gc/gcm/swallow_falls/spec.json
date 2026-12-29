@@ -1,0 +1,198 @@
+{
+  "id": "swallow_falls",
+  "title": "Swallow Falls",
+  "assetId": "molen.worldgen.structure.swallow_falls",
+  "quallaRank": 1548,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.8466666666666667,
+    "latitude": 53.1025
+  },
+  "visualBrief": "Swallow Falls. The Llugwy divides across a series of rocky steps among the trees.",
+  "referencePages": [
+    "https://qualla.com/a/swallow-falls-wp",
+    "https://www.openstreetmap.org/#map=15/53.1025/-3.8466666666666667",
+    "https://qualla.com/swallow-falls/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16033/10658.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16034/10658.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8016/5329.png",
+    "https://commons.wikimedia.org/wiki/File:Rhaeadr_Ewynnol_(29492641202).jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "river": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.34,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcm/swallow_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "river": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.34,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -131,
+      -17,
+      -135
+    ],
+    "max": [
+      131,
+      38.83333206176758,
+      135
+    ]
+  },
+  "size": [
+    262,
+    55.83333206176758,
+    270
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681940,
+    "sha256": "sha256:0db7a84ac550361a99cb05553690f3af6be6b037457705392a0b68fc567980ce"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        289.3981361928237,
+        140.51666603088378,
+        112.51208276500715
+      ],
+      "lookAt": [
+        0,
+        10.916666030883789,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        228.21265685581227,
+        78.41666603088379,
+        244.96943329895524
+      ],
+      "lookAt": [
+        0,
+        10.916666030883789,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        77.72942719824317,
+        394.31666603088377,
+        9.435366841464806
+      ],
+      "lookAt": [
+        0,
+        10.916666030883789,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -17,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        10.916666030883789,
+        0
+      ]
+    },
+    "cameraYaw": 0.75
+  }
+}

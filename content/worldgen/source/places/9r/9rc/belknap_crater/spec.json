@@ -1,0 +1,170 @@
+{
+  "id": "belknap_crater",
+  "title": "Belknap Crater",
+  "assetId": "molen.worldgen.structure.belknap_crater",
+  "quallaRank": 1522,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -121.842233094,
+    "latitude": 44.284943458
+  },
+  "visualBrief": "Barren Belknap shield and angular basalt flows spreading across the forested Oregon Cascades.",
+  "referencePages": [
+    "https://qualla.com/a/belknap-crater-wp",
+    "https://qualla.com/belknap-crater/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/661/1484.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/662/1484.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/661/1485.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/662/1485.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2646/5939.png",
+    "https://commons.wikimedia.org/wiki/File:MtWashington_Belknap_BB_150509.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9r/9rc/belknap_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Three summit vents follow the NNW alignment. Radii, offsets, depth and lava extent are approximate.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4705,
+      -748,
+      -4470
+    ],
+    "max": [
+      4705,
+      5.0225677490234375,
+      4470
+    ]
+  },
+  "size": [
+    9410,
+    753.0225677490234,
+    8940
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681484,
+    "sha256": "sha256:8fe0b538f6bb35ae6d9b629cc8c200d74a673e56d7a4b85f395eec805302024e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9877.474979529228,
+        3486.6112838745116,
+        4420.446841527909
+      ],
+      "lookAt": [
+        0,
+        -371.4887161254883,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7516.9896617642735,
+        1981.0112838745117,
+        8924.484578110327
+      ],
+      "lookAt": [
+        0,
+        -371.4887161254883,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2689.1937681655086,
+        12990.71128387451,
+        463.8233362604677
+      ],
+      "lookAt": [
+        0,
+        -371.4887161254883,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -748,
+    "scale": 65,
+    "focus": {
+      "center": [
+        0,
+        -371.4887161254883,
+        0
+      ]
+    },
+    "cameraYaw": 0.7
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.borgholm_castle",
+  "kind": "static-structure",
+  "title": "Borgholm Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.borgholm_castle",
+        "output": "assets/places/u6/u65/borgholm_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c466e77b1553868794b6ad683c4b5a79eac1c216c811f3d5b67fb63b2e991580"
+      }
+    ],
+    "generators": [
+      {
+        "id": "borgholm_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png",
+      "shared-capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_homestead_cave",
+  "kind": "static-structure",
+  "title": "Old Homestead Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_homestead_cave",
+        "output": "assets/places/qf/qf6/old_homestead_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f12d1f2eb9763f8abe6097e30e1ecce0c824003d72fca97f8ef25edc3f49b4bd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_homestead_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "id": "bratan_volcano",
+  "title": "The Sleeping Caldera of a Thousand Temples",
+  "assetId": "molen.worldgen.structure.bratan_volcano",
+  "quallaRank": 1133,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.091,
+    "latitude": -8.261
+  },
+  "visualBrief": "Western Bratan caldera excerpt. Tamblingan and Buyan occupy narrow hollows beneath the high forested rim.",
+  "referencePages": [
+    "https://qualla.com/a/bratan-volcano-wp",
+    "https://qualla.com/bratan-volcano/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1678/1070.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1679/1070.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1678/1071.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1679/1071.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13429/8569.png",
+    "https://commons.wikimedia.org/wiki/File:Pura_ulun_dana_bratan.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.31,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qw/qw9/bratan_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.31,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Water follows the flat zones near 1214 m. The eastern lake and its separately mapped temple are outside this western excerpt.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6700,
+      -920,
+      -6750
+    ],
+    "max": [
+      6700,
+      815.9247436523438,
+      6750
+    ]
+  },
+  "size": [
+    13400,
+    1735.9247436523438,
+    13500
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:8f2c72c4d26b6a5bf01d3dff3c2ddeb353ccafbf50360364e8ec384ba3d98e46"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3108.570512805487,
+        8722.962371826172,
+        -15210.602038279621
+      ],
+      "lookAt": [
+        0,
+        -52.037628173828125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4115.704841724823,
+        3322.962371826172,
+        -16226.169407959564
+      ],
+      "lookAt": [
+        0,
+        -52.037628173828125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1708.5024066568944,
+        19117.962371826172,
+        -3522.53382190258
+      ],
+      "lookAt": [
+        0,
+        -52.037628173828125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -920,
+    "scale": 94,
+    "focus": {
+      "center": [
+        0,
+        -52.037628173828125,
+        0
+      ]
+    },
+    "cameraYaw": -3.39
+  }
+}

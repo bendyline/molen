@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aarhus_cathedral",
+  "kind": "static-structure",
+  "title": "Aarhus Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aarhus_cathedral",
+        "output": "assets/places/u1/u1z/aarhus_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f49265bb00a3d4548a2d3e4104894f0ae85b03df1aea3a14a3bfe671d4c25ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aarhus_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

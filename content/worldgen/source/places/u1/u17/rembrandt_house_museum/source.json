@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rembrandt_house_museum",
+  "kind": "static-structure",
+  "title": "Rembrandt House Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rembrandt_house_museum",
+        "output": "assets/places/u1/u17/rembrandt_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64fcb17fce09e790b0f0d321acb4a9ef3cbf0e60f8b98c6378d0dd42ecbed5ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rembrandt_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

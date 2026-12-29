@@ -1,0 +1,170 @@
+{
+  "id": "sulitjelma_glacier",
+  "title": "Sulitjelma Glacier",
+  "assetId": "molen.worldgen.structure.sulitjelma_glacier",
+  "quallaRank": 1464,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.38,
+    "latitude": 67.12
+  },
+  "visualBrief": "Sulitjelma icefield and glacier tongues below the jagged border ridge.",
+  "referencePages": [
+    "https://qualla.com/a/sulitjelma-glacier-wp",
+    "https://qualla.com/sulitjelma-glacier/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1116/502.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1117/502.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1116/503.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1117/503.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8937/4025.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=16.2368718,67.0643514,16.5231282,67.1756486"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u7/u7g/sulitjelma_glacier/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4465,
+      -514,
+      -4555
+    ],
+    "max": [
+      4465,
+      690.0764770507812,
+      4555
+    ]
+  },
+  "size": [
+    8930,
+    1204.0764770507812,
+    9110
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 1,
+    "bytes": 7681480,
+    "sha256": "sha256:258fa43c6352c699d2ded1673764650dd7cfe7850ecc0b191b51cb65eb26cb3c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -5022.701655186932,
+        4460.838238525391,
+        9193.99370964449
+      ],
+      "lookAt": [
+        0,
+        88.03823852539062,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -9188.66690830268,
+        2365.5382385253906,
+        6570.924851819814
+      ],
+      "lookAt": [
+        0,
+        88.03823852539062,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -653.616519954524,
+        13024.23823852539,
+        2559.7697269173523
+      ],
+      "lookAt": [
+        0,
+        88.03823852539062,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -514,
+    "scale": 63,
+    "focus": {
+      "center": [
+        0,
+        88.03823852539062,
+        0
+      ]
+    },
+    "cameraYaw": -0.95
+  }
+}

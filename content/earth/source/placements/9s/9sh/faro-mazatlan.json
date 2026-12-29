@@ -11,37 +11,53 @@
   "datum": "terrain",
   "elevation": 0,
   "bounds": [
-    -106.42750483555102,
-    23.177593431412017,
-    -106.42746848444898,
-    23.17762684858798
+    -106.4275054316308,
+    23.177592883442294,
+    -106.4274678883692,
+    23.177627396557703
   ],
   "minLevel": 14,
   "status": "preview",
   "replaceFootprint": true,
   "source": "https://www.openstreetmap.org/way/1105927805",
-  "note": "Short white summit beacon on Crestón hill. Offset from the story by -1.5 m east and 8 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
+  "note": "Short white summit beacon on Crestón hill. Offset from the story by -1.5 m east and 8 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor. The replacement boundary follows openstreetmap.org/way/1105927805 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace.",
   "buildingCutout": {
     "outline": [
       [
-        -2.04,
-        -2.04
+        -2.214,
+        0.569
       ],
       [
-        2.04,
-        -2.04
+        -1.939,
+        -0.803
       ],
       [
-        2.04,
-        2.04
+        -0.842,
+        -1.901
       ],
       [
-        -2.04,
-        2.04
+        1.354,
+        -1.352
+      ],
+      [
+        2.178,
+        -0.254
+      ],
+      [
+        1.629,
+        1.942
+      ],
+      [
+        0.256,
+        2.491
+      ],
+      [
+        -1.116,
+        2.216
       ]
     ],
     "minimumCoverage": 0.57,
-    "basis": "Replace only substantially overlapping mapped footprints within the modeled compound."
+    "basis": "Use the traced OSM footprint to retain adjacent map buildings and the open ground between wings."
   },
   "terrainReference": {
     "anchor": [

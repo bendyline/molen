@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ituango_dam",
+  "kind": "static-structure",
+  "title": "Ituango Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ituango_dam",
+        "output": "assets/places/d3/d36/ituango_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5f7d73959d73cb97a8b19c1043acb5938f8cd19a907828230261863619d79dac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ituango_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

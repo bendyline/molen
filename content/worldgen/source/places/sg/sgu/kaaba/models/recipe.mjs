@@ -149,11 +149,11 @@ export function build(out,d){
   box('foundation',0,0,5.56,6.15,0,.39,stone);
   box('roof',0,0,5.18,5.85,14.75,14.88,stone);
   for(const [i,[F,w]]of walls(0,0,5.29,5.96).entries()){
-    band('trim',F,0,w+.04,10.12,10.98,gold,.055);
+    band('trim',F,0,w+.04,10.292,10.841,gold,.055);
     band('wall',F,0,w+.06,14.71,15,black,.09);
     if(d){
-      for(let j=-2;j<=2;j++)band('wall',F,j*1.96,.85,10.26,10.81,black,.12);
-      for(const j of [-1,0,1])roundel(F,j*2.64,9.36,.23,.11,gold);
+      for(let j=-2;j<=2;j++)band('wall',F,j*1.96,.85,10.394,10.736,black,.12);
+      for(const j of [-1,0,1])roundel(F,j*2.64,9.647,.169,.11,gold);
     }
     if(d>=2)for(let j=-10;j<=10;j++)band('trim',F,j*.48,.107,10.41,10.64,gold,.19);
   }
@@ -163,6 +163,15 @@ export function build(out,d){
   roundel(side,-5.64,1.49,.37,.23,ivory);
   roundel(side,-5.64,1.49,.23,.34,black);
 
+
+
+if(d>=2)for(let [F,u] of walls(0,0,5.29,5.96)){
+      for(let y of [10.179,10.913])band('trim',F,0,u+.014,y,y+.045,gold,.093,.017);
+      for(let j=-2;j<=2;j++)for(let k=-4;k<=4;k++){
+        const y=10.496+.046*Math.cos(2.917*k);
+        band('trim',F,j*1.96+k*.151,.038,y,y+.093,gold,.165,.115);
+      }
+    }
 }
 
 export const skyline = (out)=>build(out,0);

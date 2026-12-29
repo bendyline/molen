@@ -63,10 +63,16 @@ export const site={
 };
 const form={};
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
+ const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('849153'),P=C('c5b399'),Q=C('ccbaa1');
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const stone=(x,z,w,h,t,a,c=P,y=0)=>{
@@ -78,6 +84,14 @@ export function build(out,d){
  stone(x+Rx*cos(a),z+Rz*sin(a),scale*1.32,scale,scale,a,i%3?A:Q,y)
  }};
 for(let i=0;i<32;i++){if(i%8===0)continue;let a=i*tau/32,z=a+tau/32;f(188*cos(a),.34,188*sin(a),188*cos(z),.34,188*sin(z),13.6,3.12,U,'base');if(d>1)f(188*cos(a),1.83,188*sin(a),188*cos(z),1.83,188*sin(z),7.66,1.13,U,'base')}for(let [x,z,r,n]of [[0,0,165,d?49:16],[14,-71,48,d?18:6],[-24,72,53,d?21:6]])for(let i=0;i<n;i++){let a=tau*i/n;if(i%7===0)continue;let u=x+r*cos(a),v=z+r*sin(a);if(d)stone(u,v,2.29,3.48+.91*sin(i*3.87),1.67,a,A);else b(u,-.2,v,2.3,3.4,1.7,A)}if(d===3)boulders(0,0,165,165,124,.59)
+  function exteriorDetails(){
+    if(d)for(let i=0;i<32;i++)if(i%8&&room(24)){
+ let a=tau*i/32,v=tau*(i+1)/32;
+ for(let s of sides)f((188+7*s)*cos(a),.11,(188+7*s)*sin(a),(188+7*s)*cos(v),.11,(188+7*s)*sin(v),4.62,1.38,s<0?C('677532'):U,'base');
+}
+  }
+  exteriorDetails();
+  
 }
 
 export const skyline = (out)=>build(out,0);

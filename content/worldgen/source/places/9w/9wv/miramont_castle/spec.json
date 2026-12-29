@@ -14,7 +14,8 @@
   "referencePages": [
     "https://qualla.com/a/miramont-castle-wp",
     "https://www.openstreetmap.org/way/305663013",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3416/6269.png"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3416/6269.png",
+    "https://commons.wikimedia.org/wiki/File:Miramont_Castle_Exterior.JPG"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -189,7 +190,8 @@
     }
   },
   "limitations": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
+    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline.",
+    "Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained."
   ],
   "importOptions": {
     "optimize": false
@@ -203,20 +205,20 @@
     "max": [
       24.350000381469727,
       25,
-      11.770000457763672
+      11.920000076293945
     ]
   },
   "size": [
     48.70000076293945,
     25,
-    20.1200008392334
+    20.270000457763672
   ],
   "mesh": {
-    "triangles": 8620,
-    "vertices": 16790,
-    "materials": 5,
-    "bytes": 711212,
-    "sha256": "sha256:20bff50f40c7ce31b2f4f13fda82427d1299a927f296edcca151f30d38472fb1"
+    "triangles": 21404,
+    "vertices": 42326,
+    "materials": 6,
+    "bytes": 1784388,
+    "sha256": "sha256:a150879e3bbc29dac305f82ea8a1a9ff6f9786f3fbac60969956ff88c2cea8bc"
   },
   "sharedSurfaces": [
     {
@@ -232,6 +234,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {

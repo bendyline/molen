@@ -89,6 +89,12 @@ function walls(x,z,w,b) {
 }
 
 export function build(out,d){
+  const mesh=out;
+  let faces=0;
+  const stockLimit=[1000,4000,16000,64000][d];
+  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
+  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
+  const room=cost=>faces+cost<=stockLimit;
   const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
   const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
   const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
@@ -143,7 +149,9 @@ export function build(out,d){
   }
   const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
 
-  const w=7, b=14.5, H=7,pitch=2.1,style="twin rose",bays=4, T=12, tw=1.45, domes=0, masonry=rgb("efe2cb"),topColor=tile;
+  const bodyHue=rgb("ece5d7"),edgeHue=rgb("d6cab6");
+
+  const w=7, b=14.5, H=7,pitch=2.1,style="plain",bays=4, T=12, tw=1.45, domes=0, masonry=bodyHue,topColor=edgeHue;
   const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
   const a=crossed?w*.53:w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=-b*.34;
   const edge=has('timber')?wood:masonry;
@@ -237,6 +245,20 @@ export function build(out,d){
     }
   }
 box('wall',0,b-.1,4,.44,6,10,ivory);hip(out,'trim',0,b-.1,10,1.6,4.2,.54,.14,.48,ivory);
+  {
+  if(room(84)){
+    box('wall',0,b,1.23,.53,8.65,12.02,bodyHue);
+    hip(out,'wall',0,b,12.01,.89,1.33,.53,.43,.51,bodyHue);
+    box('trim',0,b,.084,.086,12.76,13.96,shade);
+    box('trim',0,b,.42,.089,13.49,13.64,shade);
+    for(let x of [-3,3])box('wall',x,b,.51,.87,.06,6.97,bodyHue);
+  }
+  if(d&&room(84)){
+    arch(facade([0,b+.56],[1,0]),0,10.12,.63,1.58,shade,'door');
+    cyl('trim',0,b+.68,10.38,11.28,.43,edgeHue,8,.18);
+  }
+  }
+
 }
 
 export const skyline = (out)=>build(out,0);

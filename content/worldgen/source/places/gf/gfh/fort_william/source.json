@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_william",
+  "kind": "static-structure",
+  "title": "Fort William",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_william",
+        "output": "assets/places/gf/gfh/fort_william/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:876031f98dc12f42c4915afc192b8f187f1385af6d4945e225753dd25f116f17"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_william",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

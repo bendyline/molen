@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.friendship_fountain",
+  "kind": "static-structure",
+  "title": "Friendship Fountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.friendship_fountain",
+        "output": "assets/places/dj/djm/friendship_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2e2a9d74fd1e2b44ff1d01c2f9230241133a923df22220025067089334f158b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "friendship_fountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bullough_mausoleum",
+  "kind": "static-structure",
+  "title": "Bullough Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bullough_mausoleum",
+        "output": "assets/places/gf/gf5/bullough_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0f21010da8270ce04a465deab885c6863d7cfe46c89aa062f4966f875e7aea3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bullough_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

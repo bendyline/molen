@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tallinn_tv_tower",
+  "kind": "static-structure",
+  "title": "Tallinn TV Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tallinn_tv_tower",
+        "output": "assets/places/ud/ud9/tallinn_tv_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:818547fa72414044770d70c5c11492a6a2fb54b851292a71c9b1ab4e5a6f9450"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tallinn_tv_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

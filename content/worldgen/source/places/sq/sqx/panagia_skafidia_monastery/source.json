@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.panagia_skafidia_monastery",
+  "kind": "static-structure",
+  "title": "Panagia Skafidia Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.panagia_skafidia_monastery",
+        "output": "assets/places/sq/sqx/panagia_skafidia_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1b326b5ce9fce8ccdc9c82baf39b22e16a728a493dac7ceffbb637099f87b20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "panagia_skafidia_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

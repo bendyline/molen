@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dwarfie_stane",
+  "kind": "static-structure",
+  "title": "Dwarfie Stane",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dwarfie_stane",
+        "output": "assets/places/gf/gfm/dwarfie_stane/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:546e5156cf861a4ed326f461c063e8a9157024944d5175d79b262a4a1c0a3879"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dwarfie_stane",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

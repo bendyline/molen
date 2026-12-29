@@ -1,0 +1,203 @@
+{
+  "id": "saikazaki",
+  "title": "Saikazaki",
+  "assetId": "molen.worldgen.structure.saikazaki",
+  "quallaRank": 1941,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.143469,
+    "latitude": 34.190057
+  },
+  "visualBrief": "Saikazaki. Western tip of the hilly fishing village with a white navigation light on Takansu bluff.",
+  "referencePages": [
+    "https://qualla.com/a/saikazaki-wp",
+    "https://www.openstreetmap.org/#map=15/34.190057/135.143469",
+    "https://qualla.com/saikazaki/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28684/13068.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28685/13068.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28684/13069.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28685/13069.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14342/6534.png",
+    "https://commons.wikimedia.org/wiki/File:Saikazaki_Wakaura01bs4272.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.32,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn0/saikazaki/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.32,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Light and adjoining platform interpreted with estimated dimensions and paint. The model concentrates on the cape and beacon.",
+    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -456.5,
+      -7,
+      -425
+    ],
+    "max": [
+      456.5,
+      52.85676574707031,
+      425
+    ]
+  },
+  "size": [
+    913,
+    59.85676574707031,
+    850
+  ],
+  "mesh": {
+    "triangles": 64000,
+    "vertices": 192000,
+    "materials": 2,
+    "bytes": 7681944,
+    "sha256": "sha256:3d24dc409e5b880b037bc41dfeb7eca70a37bd4f67b29dad1cff534c0706b5f7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -652.0042370890359,
+        287.69838287353514,
+        822.9735580915976
+      ],
+      "lookAt": [
+        0,
+        22.928382873535156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1019.0217125968649,
+        251.17838287353516,
+        493.2448110787914
+      ],
+      "lookAt": [
+        0,
+        22.928382873535156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -107.9627351565824,
+        1319.3883828735352,
+        241.7585587264898
+      ],
+      "lookAt": [
+        0,
+        22.928382873535156,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -7,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        22.928382873535156,
+        0
+      ]
+    },
+    "cameraYaw": -1.12
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.canadian_museum_of_flight",
+  "kind": "static-structure",
+  "title": "Canadian Museum of Flight",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.canadian_museum_of_flight",
+        "output": "assets/places/c2/c28/canadian_museum_of_flight/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5aa500671961391779f432e18c6e0311958ad3f0a3a5cd390242bb4edd92fc9c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "canadian_museum_of_flight",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

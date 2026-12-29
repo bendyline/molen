@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_an_dinas_st_columb_major",
+  "kind": "static-structure",
+  "title": "Castle an Dinas, St Columb Major",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_an_dinas_st_columb_major",
+        "output": "assets/places/gb/gbu/castle_an_dinas_st_columb_major/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ac1d3e114b0530c512cbc0a6bd05be4edec2fcff4fe13d78263558a79c39b7e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_an_dinas_st_columb_major",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

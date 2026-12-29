@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hakka_round_house",
+  "kind": "static-structure",
+  "title": "Hakka Round House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hakka_round_house",
+        "output": "assets/places/ws/wsm/hakka_round_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d08a97e14ab2dadcc190ce472324fa49f178485b5f84984625a59a295edbbf2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hakka_round_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}
