@@ -5,7 +5,7 @@
  * kernel.ts builds scripted ones through the kernel root and hands them here too.
  */
 
-import { takeDelta, takeKeyframe } from '@bendyline/molen-kernel/data';
+import { applyKeyframeTo, takeDelta, takeKeyframe } from '@bendyline/molen-kernel/data';
 import { Transform, type World } from '@bendyline/molen-kernel/world';
 import { type SceneManifest, type Vec3, validate } from '@bendyline/molen-schema';
 import { applyDioramaConfig } from './scene-kind';
@@ -52,8 +52,11 @@ export function prepareDiorama(definition: DioramaDefinition): PreparedDiorama {
   return { scene, bounds, budget };
 }
 
-/** Run a built diorama world: clamp origins into its bounds, enforce its budget, step it. */
-export function playDiorama(built: World, prepared: PreparedDiorama): DioramaPlayback {
+/**
+ * Run a diorama's world: clamp origins into its bounds, enforce its budget, step it. `build` makes
+ * the world, once now and again for a seek back that has no keyframe to start from.
+ */
+export function playDiorama(build: () => World, prepared: PreparedDiorama): DioramaPlayback {
   const { bounds, budget } = prepared;
   // Include component-less entities in the budget; all visible origins stay in the local box.
   const guard = (world: World): void => {
@@ -66,8 +69,12 @@ export function playDiorama(built: World, prepared: PreparedDiorama): DioramaPla
         world.set(id, Transform, { ...transform, pos });
     }
   };
-  let world: World | undefined = built;
-  guard(world);
+  const open = (): World => {
+    const built = build();
+    guard(built);
+    return built;
+  };
+  let world: World | undefined = open();
   let accumulator = 0;
   let tick = world.tick;
   const tickRate = world.tickRate;
@@ -95,6 +102,29 @@ export function playDiorama(built: World, prepared: PreparedDiorama): DioramaPla
       }
       tick = world.tick;
       return takeDelta(world, baseTick);
+    },
+    seek(target, from) {
+      if (!world) return undefined;
+      if (!Number.isFinite(target)) throw new Error('A diorama seeks to a finite tick');
+      const wanted = Math.max(0, Math.round(target));
+      const near = from !== undefined && from.tick <= wanted ? from : undefined;
+      accumulator = 0;
+      let jumped = false;
+      if (near !== undefined && (wanted < tick || near.tick > tick)) {
+        applyKeyframeTo(world, near);
+        jumped = true;
+      } else if (wanted < tick) {
+        world = open();
+        jumped = true;
+      }
+      const baseTick = world.tick;
+      while (world.tick < wanted) {
+        world.step();
+        guard(world);
+      }
+      tick = world.tick;
+      if (jumped) return { keyframe: takeKeyframe(world) };
+      return tick > baseTick ? { delta: takeDelta(world, baseTick) } : undefined;
     },
     dispose() {
       world = undefined;

@@ -977,7 +977,7 @@ setInterval(() => {
 }, 1000);
 ```
 
-`view.locate` says where a place is in words, from the map tiles the view streams, with no
+`view.locate` says where a place is in words, from the terrain package's own map tiles, with no
 geocoding service behind it:
 
 - `street`: the nearest road with a name or a route number within `streetRadius` meters of its
@@ -1000,14 +1000,17 @@ geocoding service behind it:
   its extents and 10 km), with `within` saying which. The map labels a settlement with a point, not an
   outline, so `extent` is an estimate from its kind and population (`placeExtent`: 1.2 km for a
   village, about 13 km for a city of 700,000). Inside more than one, the place belongs to the one it
-  is most central to for its size.
+  is most central to for its size. The labels are read around the place, wherever the camera looks:
+  the first lookup in a new area loads the feature tiles at zoom 12 within 3 km, labels only (25-150
+  KB each, one to four of them), and where none of those settlements holds the place, zoom 8 for a
+  city labelled farther off. Until they arrive a place in no settlement known yet has no `locality`,
+  rather than a guess at the one it is near, so ask again a moment later.
 - `district`: the suburb, quarter or neighbourhood whose label the place is within, when the map has
   one.
 
 Labels come with the terrain package's `poi` features (see [Terrain](terrain.md)); a package
-without them gets streets only. Settlement labels seen earlier in the session are remembered after
-their tiles leave, so a city still names its outskirts once only finer tiles, which do not carry
-the city's label, are loaded. A lookup takes well under a millisecond in a dense city, but it reads
+without them gets streets only. The labels of tiles the view draws count too, and are remembered
+after their tiles leave. A lookup takes well under a millisecond in a dense city, but it reads
 map data: call it on a timer or a key press, not every frame. The view's frame changes on a
 re-anchor; the remembered labels start again with it.
 

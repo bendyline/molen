@@ -650,8 +650,12 @@ triangles and the water level; on a beach (sand or beach land cover on the dry s
 a sloped face of sand that runs into the water rather than a wall. The host says what covers them
 (`bankColor`), told whether the face is a `bank`, a `beach` or a `cliff` (4 m or more over the sea,
 12 m inland): the Earth view answers with the region's painted grassland, its `beach` and its
-`bare_rock`, each darker at the water, and a grown bank is lit much as the level ground over it. A
-built-up bank (30% or more by the package's `builtUp` evidence) is not asked for: it stays earth
+`bare_rock`, each darker at the water, and a grown bank is lit much as the level ground over it. An
+inland shore under trees (35% or more of the ground by the tile's `canopy`, else a wood mapped there)
+is `woods` however tall: the Earth view paints it as the forest's floor, and it leans out over the
+water (0.7 of its rise, 5 m at most and a seventh of the water's width) instead of standing as a wall.
+Elevation measured from above has the trees in it, so an Amazon river ran between cliffs 12 m high. The bare strip of silt along a wide river's shore stops where such
+a wood stands. A built-up bank (30% or more by the package's `builtUp` evidence) is not asked for: it stays earth
 and stone, as a quay is. Where the ground is lower (the sea is drawn 1.5 m above its datum, so a
 beach a metre above it is lower), the surface is laid on a grid near the shore and drops to meet the
 ground, up to 6 m, with a short bank closing the rest.
@@ -759,6 +763,11 @@ the whole body:
   elevation cells out.
 - Water at or below `seaLevel` is the sea's, unless its shores lie below sea level too: a basin
   such as the Dead Sea keeps its own level.
+- A reef that overlaps or borders the tile's mapped sea is the sea's, whatever the ground under it
+  reads: drawn at the sea's datum, its ground leveled with the sea's, and where that ground is a
+  fill, the land beside it capped by the reef's own `bank` as a lake's shore is. Staged like lakes,
+  barrier reefs stood in the open sea in pieces at 3 to 20 m. A reef away from the sea (rocks just
+  under a lake's surface) is staged like the lake.
 
 The returned `waterStages.transformHeightfield` goes on the stream before road grading: in tiles
 from the feature tiles' finest level on, it brings the ground under staged water down to its
@@ -1056,6 +1065,11 @@ leave the ground as mapped.
 
 A palette may also color a class its appearance does not show (`landcoverColorLabel`): a golf course
 is grass to walk and drive on, and `golf_course` in a palette keeps it watered in a dry country.
+
+A park lies under the woods mapped on its ground, whatever their sizes (`woodsOverParks`, which
+`orderLandcover` applies and planting reads too): a park says who keeps the land and a wood what
+grows there. A national park's outline is often its forest's as well, and the smaller of two mapped
+areas lies on top, so by a hair Vietnam's Cúc Phương was lawn with a few garden trees.
 
 Steep ground (`steepGround`, on in Earth views) shows rock: past 34 degrees every other land cover
 gives way to the palette's `bare_rock`, and by 48 it is all rock (`TERRAIN_STEEP_GROUND`; 8 degrees

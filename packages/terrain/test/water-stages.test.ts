@@ -225,6 +225,17 @@ describe('water stage rules', () => {
     expect(stage?.bank).toBeCloseTo(10, 1);
   });
 
+  it('stands water at its shores over a hole in the data', () => {
+    // A pond in Cairo, some of whose samples hold no survey at all.
+    const stage = terrainWaterStageFromSamples(
+      { interior: [...ramp(-960, -940), ...ramp(18, 20, 10)], shore: ramp(20, 24) },
+      0,
+    );
+    expect(stage?.sea).toBe(false);
+    expect(stage?.level).toBeGreaterThanOrEqual(20);
+    expect(stage?.level).toBeLessThan(21);
+  });
+
   it('keeps a basin below the sea whose shores lie below it too', () => {
     // The Dead Sea: its surface and its shores some 400 m below sea level.
     const stage = terrainWaterStageFromSamples(
@@ -281,6 +292,23 @@ function canalsFor(): TerrainPackageSemanticSource {
             [u(east), v(north)],
             [u(east), v(south)],
             [u(west), v(south)],
+          ],
+        });
+      }
+      // Where the two meet they are one outline, as a map's tiles hold one water.
+      if (polygons.length === 2) {
+        const [across, down] = polygons.map(({ outer }) => outer) as [
+          [number, number][],
+          [number, number][],
+        ];
+        polygons.splice(0, 2, {
+          outer: [
+            ...across.slice(0, 3),
+            down[1] as [number, number],
+            down[2] as [number, number],
+            down[3] as [number, number],
+            down[0] as [number, number],
+            across[3] as [number, number],
           ],
         });
       }
@@ -500,12 +528,13 @@ describe('createTerrainWaterStages', () => {
         seaLevel: 0,
         ...(levelGround ? { levelGround } : {}),
       });
-    expect(terrainWaterStageOf(await stagedPolygon(stagesIn(), 3))).toBeUndefined();
+    // Outside a town a canal stands at its own level, the ground's.
+    expect(terrainWaterStageOf(await stagedPolygon(stagesIn(), 3))?.level).toBeCloseTo(3.6, 2);
     const town = stagesIn([{ center, radius: 1_000_000, ground: 3.6 }]);
     for (const x of [3, 4])
       expect(terrainWaterStageOf(await stagedPolygon(town, x))).toEqual({ level: 0, sea: true });
     const far = stagesIn([{ center: at(3000, 3000), radius: 1_000_000, ground: 3.6 }]);
-    expect(terrainWaterStageOf(await stagedPolygon(far, 3))).toBeUndefined();
+    expect(terrainWaterStageOf(await stagedPolygon(far, 3))?.level).toBeCloseTo(3.6, 2);
 
     const heights = heightsFor(() => 3.6);
     const ctx = await contextFor(heights, { level: LEVEL, x: 4, z: 3 });
@@ -540,6 +569,183 @@ describe('createTerrainWaterStages', () => {
     await stages.source.load({ level: LEVEL, x: 3, z: 3 }, signal);
     await stages.source.load({ level: LEVEL, x: 4, z: 3 }, signal);
     expect(stages.correctReferenceGround(pyramid, box)).toBeUndefined();
+  });
+
+  /** A reef (feature 12) in tile 3/3 over ground reading 12 m: over the sea, cut out of it, or alone. */
+  const REEF = { west: 930.5, north: 840.5, east: 980.5, south: 900.5 };
+  const reefStage = async (around: 'over' | 'cut' | 'none') => {
+    const features: TerrainPackageSemanticSource = {
+      async load(address) {
+        const tile = createEmptyTerrainSemanticTile();
+        if (address.level !== LEVEL || address.x !== 3 || address.z !== 3) return tile;
+        const [ox, oz] = terrainPyramidTileOrigin(pyramid, address);
+        const at = (x: number, z: number): [number, number] => [(x - ox) / SIZE, (z - oz) / SIZE];
+        const reef: [number, number][] = [
+          at(REEF.west, REEF.north),
+          at(REEF.east, REEF.north),
+          at(REEF.east, REEF.south),
+          at(REEF.west, REEF.south),
+        ];
+        const square: [number, number][] = [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+        ];
+        if (around !== 'none')
+          tile.water.push({
+            id: 9,
+            class: 'ocean',
+            polygons: [
+              around === 'over'
+                ? { outer: square }
+                : { outer: square, holes: [[...reef].reverse()] },
+            ],
+          });
+        tile.water.push({ id: 12, class: 'reef', subclass: 'coral', polygons: [{ outer: reef }] });
+        return tile;
+      },
+    };
+    const ground = (x: number, z: number): number =>
+      x > REEF.west && x < REEF.east && z > REEF.north && z < REEF.south ? 12 : 1;
+    const stages = stagesFor(ground, features, { seaLevel: 0 });
+    const tile = await stages.source.load(
+      { level: LEVEL, x: 3, z: 3 },
+      new AbortController().signal,
+    );
+    const reef = tile?.water.find((feature) => feature.id === 12)?.polygons?.[0];
+    return terrainWaterStageOf(reef as TerrainSemanticPolygon);
+  };
+
+  it('puts a reef in the sea at the sea, whatever the ground under it reads', async () => {
+    // Over the sea (mapped on top of it), and cut out of it (its edge the sea's).
+    expect(await reefStage('over')).toEqual({ level: 0, sea: true });
+    expect(await reefStage('cut')).toEqual({ level: 0, sea: true });
+  });
+
+  it('stages a reef away from the sea like standing water', async () => {
+    // Rocks just under a lake's surface: their own level, not the sea's.
+    const stage = await reefStage('none');
+    expect(stage?.sea).toBe(false);
+    expect(stage?.level).toBeCloseTo(12, 0);
+  });
+
+  it('falls a river along its course, the same in both tiles of a seam', async () => {
+    // The lake's outline as a river, falling 1 in 20 eastward between banks 2 m over it.
+    const falling = (x: number, z: number): number => 60 - (x - 900) / 20 + (inLake(x, z) ? 0 : 2);
+    const stages = stagesFor(falling, featuresFor({ class: 'water', subclass: 'river' }), {
+      seaLevel: 0,
+    });
+    const drawn = async (tile: number, x: number): Promise<number> => {
+      const address = { level: LEVEL, x: tile, z: 3 };
+      const polygon = await stagedPolygon(stages, tile);
+      const context = await contextFor(heightsFor(falling), address);
+      const at: [number, number] = [(x - tile * SIZE) / SIZE, (880 - 3 * SIZE) / SIZE];
+      return terrainWaterSurfaceHeight(polygon, context, 0.65, 0, undefined, 'water', at);
+    };
+    for (const [tile, x] of [
+      [3, 925],
+      [3, 1000],
+      [4, 1050],
+      [4, 1125],
+    ] as const)
+      expect(Math.abs((await drawn(tile, x)) - 0.65 - (60 - (x - 900) / 20))).toBeLessThan(1);
+    expect(Math.abs((await drawn(3, 1023.9)) - (await drawn(4, 1024.1)))).toBeLessThan(0.6);
+    // Its ground is left as it was: a river's bed is not brought to one level.
+    const heights = heightsFor(falling);
+    const ctx = await contextFor(heights, { level: LEVEL, x: 3, z: 3 });
+    expect(await stages.transformHeightfield(ctx, heights)).toBe(ctx.heightfield);
+  });
+
+  it('meets deep water with a shelving bed, and soundings on the land beside the sea', async () => {
+    // A harbour at the sea's level sounded to 25 m, its soundings run 2 units onto the land south.
+    const harbour = (x: number, z: number): number =>
+      inLake(x, z) || (inLake(x, z - 2) && z > LAKE.south) ? -25 : 3;
+    const heights = heightsFor(harbour);
+    const stages = stagesFor(harbour, featuresFor(), { seaLevel: 0 });
+    const ctx = await contextFor(heights, { level: LEVEL, x: 3, z: 3 });
+    // As the data has it, the ground at the shore has fallen half the way to the bed.
+    expect(ctx.heightfield.sampleHeight(960, LAKE.north)).toBeLessThan(-10);
+    const shaped = await stages.transformHeightfield(ctx, heights);
+    for (const z of [LAKE.north, LAKE.south, LAKE.south + 1, LAKE.south + 2])
+      expect(shaped.sampleHeight(960, z)).toBeGreaterThan(-1);
+    // The land is the data's, and the bed goes down from the shore.
+    expect(shaped.sampleHeight(960, LAKE.north - 3.5)).toBeCloseTo(3, 2);
+    expect(shaped.sampleHeight(960, 876)).toBeLessThan(shaped.sampleHeight(960, 810));
+  });
+
+  it('leaves the valley below a dam where it is', async () => {
+    // A reservoir the data holds flat at 300 m, over a valley at 180 m past its south shore.
+    const dammed = (x: number, z: number): number =>
+      inLake(x, z) ? 300 : z > LAKE.south ? 180 : 310;
+    const heights = heightsFor(dammed);
+    const stages = stagesFor(dammed, featuresFor(), { seaLevel: 0 });
+    const ctx = await contextFor(heights, { level: LEVEL, x: 3, z: 3 });
+    expect(await stages.transformHeightfield(ctx, heights)).toBe(ctx.heightfield);
+  });
+
+  it('stands a pond within a metre of its lowest banks', async () => {
+    const pond: TerrainPackageSemanticSource = {
+      async load(address) {
+        const tile = createEmptyTerrainSemanticTile();
+        if (address.level !== LEVEL || address.x !== 3 || address.z !== 3) return tile;
+        const [u, v] = [0.5, 0.5];
+        const w = 1.5 / SIZE;
+        tile.water = [
+          {
+            id: 20,
+            class: 'water',
+            polygons: [
+              {
+                outer: [
+                  [u - w, v - w],
+                  [u + w, v - w],
+                  [u + w, v + w],
+                  [u - w, v + w],
+                ],
+              },
+            ],
+          },
+        ];
+        return tile;
+      },
+    };
+    // On a slope of 1 in 2 the samples in it stand well over its lower edge.
+    const slope = (x: number): number => 40 + (x - 896) / 2;
+    const stages = stagesFor(slope, pond, { seaLevel: 0 });
+    const level = terrainWaterStageOf(await stagedPolygon(stages, 3))?.level as number;
+    expect(level).toBeLessThan(40.5);
+    expect(level).toBeGreaterThan(38);
+  });
+
+  it('is the sea where nothing lies between the two', async () => {
+    // A lagoon 6 m up in the data, open to the sea all along its south side.
+    const open: TerrainPackageSemanticSource = {
+      async load(address) {
+        const tile = await featuresFor().load(address, new AbortController().signal);
+        const lagoon = tile?.water[0]?.polygons?.[0]?.outer;
+        if (tile === undefined || lagoon === undefined) return tile;
+        const south = lagoon[2]?.[1] as number;
+        tile.water.push({
+          id: 9,
+          class: 'ocean',
+          polygons: [
+            {
+              outer: [
+                [-0.01, south],
+                [1.01, south],
+                [1.01, 1.01],
+                [-0.01, 1.01],
+              ],
+            },
+          ],
+        });
+        return tile;
+      },
+    };
+    const ground = (x: number, z: number): number => (inLake(x, z) ? 6 : z > LAKE.south ? 0 : 8);
+    const lagoon = await stagedPolygon(stagesFor(ground, open, { seaLevel: 0 }), 3);
+    expect(terrainWaterStageOf(lagoon)).toMatchObject({ level: 0, sea: true });
   });
 
   it('reads the ground in fields the stream places in a frame of its own', async () => {
@@ -681,9 +887,7 @@ describe('createTerrainWaterStages', () => {
     expect(terrainWaterStageOf(await stagedPolygon(stages, 3))?.level).toBeCloseTo(12, 3);
   });
 
-  it('leaves rivers and water the host stages itself as their tiles have them', async () => {
-    const river = await stagedPolygon(stagesFor(domed, featuresFor({ subclass: 'river' })), 3);
-    expect(terrainWaterStageOf(river)).toBeUndefined();
+  it('leaves water the host stages itself as its tiles have it', async () => {
     const authored = await stagedPolygon(
       stagesFor(domed, featuresFor(), { exclude: (feature) => feature.id === 7 }),
       3,
@@ -705,6 +909,48 @@ describe('createTerrainWaterStages', () => {
       expect(leveled.sampleHeight(1000, 876)).toBeCloseTo(0, 1);
       // The beach beside it, which every ground triangle across the shore climbed from.
       expect(leveled.sampleHeight(850, 876)).toBeCloseTo(1, 1);
+    }
+  });
+
+  it('brings the ground under a reef in the sea down with the sea, in every tile', async () => {
+    // The lake's rectangle as sea, a reef cut out of it, and a fill of 12 m over the reef.
+    // Wider than the sea's spill reaches (SEA_SPILL_CELLS), so only the reef's own leveling reaches its middle.
+    const reef = { west: 920.5, north: 815.5, east: 1110.5, south: 940.5 };
+    const inReef = (x: number, z: number): boolean =>
+      x > reef.west && x < reef.east && z > reef.north && z < reef.south;
+    const ground = (x: number, z: number): number => (inReef(x, z) ? 12 : inLake(x, z) ? 0 : 1);
+    const features: TerrainPackageSemanticSource = {
+      async load(address) {
+        const tile = createEmptyTerrainSemanticTile();
+        const sea = piece(address.x, address.z, address.level);
+        if (!sea) return tile;
+        const size = terrainPyramidTileSize(pyramid, address.level);
+        const [ox, oz] = terrainPyramidTileOrigin(pyramid, address);
+        const at = (x: number, z: number): [number, number] => [(x - ox) / size, (z - oz) / size];
+        const ring: [number, number][] = [
+          at(reef.west, reef.north),
+          at(reef.east, reef.north),
+          at(reef.east, reef.south),
+          at(reef.west, reef.south),
+        ];
+        // Cut out of the sea, so only the reef's own leveling reaches the ground under it.
+        tile.water = [
+          { id: 9, class: 'ocean', polygons: [{ ...sea, holes: [[...ring].reverse()] }] },
+          { id: 12, class: 'reef', polygons: [{ outer: ring }] },
+        ];
+        return tile;
+      },
+    };
+    const heights = heightsFor(ground);
+    const stages = stagesFor(ground, features, { seaLevel: 0 });
+    for (const address of [
+      { level: LEVEL, x: 3, z: 3 },
+      { level: LEVEL - 1, x: 1, z: 1 },
+    ]) {
+      const ctx = await contextFor(heights, address);
+      const leveled = await stages.transformHeightfield(ctx, heights);
+      expect(ctx.heightfield.sampleHeight(1080, 878)).toBeCloseTo(12, 1);
+      expect(leveled.sampleHeight(1080, 878)).toBeCloseTo(0, 1);
     }
   });
 

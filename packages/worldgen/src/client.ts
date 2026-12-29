@@ -118,6 +118,16 @@ export {
   SIGN_LETTER_PIXELS,
   SIGN_PLATE_PIXELS,
 } from './client/sign-object';
+export { STAND_LEVELS, type StandCrownLook, StandGeometries } from './client/stand-geometry';
+export {
+  createStand,
+  isStandObject,
+  prepareStand,
+  StandObject,
+  type StandOptions,
+  type StandParts,
+  type StandPlant,
+} from './client/stands';
 export {
   isOperatingWindModel,
   OperatingStructureClock,

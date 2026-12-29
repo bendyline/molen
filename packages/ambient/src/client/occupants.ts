@@ -167,7 +167,11 @@ export class OccupantBatches {
         delete mesh.userData.admissionOrder;
       };
       void prepared.then(show, show);
-    } else delete mesh.userData.admissionOrder;
+    } else {
+      delete mesh.userData.admissionOrder;
+      // A disposed renderer rejects what waits.
+      prepared?.catch(() => {});
+    }
     return batch;
   }
 

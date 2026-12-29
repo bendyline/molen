@@ -238,6 +238,18 @@ const UNDERGROWTH_RELIEF = 1.6;
 /** What is left of it where a host's own plants stand (nearer than `BRUSH_NEAR`). */
 const UNDERGROWTH_NEAR = 0.35;
 /**
+ * A wood's ground is painted as its crowns look from above, which is right from far off, where that
+ * is what the ground stands for. Close by it is the floor between the trunks, and stayed a lawn in
+ * the sun and black in the shade: fallen leaves, needles and soil are browner than crowns are, and
+ * paler, for crowns shade themselves (`WOOD_LITTER`). Between `WOOD_SHADOWS` meters the trees'
+ * shadows on it give out, and it is painted as dark as they leave it (`WOOD_SHADE`), or each gap
+ * between crowns would light up there. By `WOOD_FLOOR_FADE` it is what the crowns look like again.
+ */
+const WOOD_LITTER: [number, number, number] = [1.6, 1.04, 0.92];
+const WOOD_SHADE: [number, number, number] = [0.85, 0.62, 0.55];
+const WOOD_SHADOWS: [number, number] = [60, 120];
+const WOOD_FLOOR_FADE: [number, number] = [500, 2500];
+/**
  * Rock (`landcoverDetail.x` below zero: minus the share of it showing, as `steepGround` and mapped
  * bare rock carry). One flat color on a cliff read as a bank of dirt, and beds of smooth noise as
  * a hillside with contour lines drawn on it. A cliff is broken faces: each catches the light as one
@@ -482,7 +494,10 @@ const GLSL = /* glsl */ `
       thick += ${weight.toFixed(2)} * layer;${i === 0 ? '\n      mass = layer;' : ''}`;
       }).join('')}
       float leaf = smoothstep(${(0.5 - UNDERGROWTH_EDGE).toFixed(2)}, ${(0.5 + UNDERGROWTH_EDGE).toFixed(2)}, thick);
-      color *= mix(vec3(1.0), mix(${glslVec3(UNDERGROWTH_GAP)}, ${glslVec3(UNDERGROWTH_LEAF)}, leaf), growth);
+      color *= mix(vec3(1.0), mix(${glslVec3(UNDERGROWTH_GAP)}, ${glslVec3(UNDERGROWTH_LEAF)}, leaf), growth) *
+        mix(vec3(1.0), mix(${glslVec3(WOOD_LITTER)}, ${glslVec3(WOOD_SHADE)},
+          smoothstep(${WOOD_SHADOWS[0].toFixed(1)}, ${WOOD_SHADOWS[1].toFixed(1)}, distance)), min(-detail.y, 1.0) *
+          (1.0 - smoothstep(${WOOD_FLOOR_FADE[0].toFixed(1)}, ${WOOD_FLOOR_FADE[1].toFixed(1)}, distance)));
       height = mass * growth * ${UNDERGROWTH_RELIEF.toFixed(2)};
     }
     // With a host's plant reach (x full, y radius, z shrink, w on) each crown is painted where its
@@ -1178,7 +1193,8 @@ async function createTerrainGroundNodeMaterial(
         color.mulAssign(mix(vec3(1), vec3(...BARE), patchShare));
       });
       If(detail.y.lessThan(0), () => {
-        const growth = min(detail.y.negate(), 1)
+        const wood = min(detail.y.negate(), 1).toVar();
+        const growth = wood
           .mul(mix(UNDERGROWTH_NEAR, 1, smoothstep(BRUSH_NEAR[0], BRUSH_NEAR[1], distance)))
           .toVar();
         const turned = vec2(p.x.add(p.y), p.y.sub(p.x));
@@ -1201,6 +1217,11 @@ async function createTerrainGroundNodeMaterial(
         const leaf = smoothstep(0.5 - UNDERGROWTH_EDGE, 0.5 + UNDERGROWTH_EDGE, thick).toVar();
         color.mulAssign(
           mix(vec3(1), mix(vec3(...UNDERGROWTH_GAP), vec3(...UNDERGROWTH_LEAF), leaf), growth),
+        );
+        const floor = smoothstep(WOOD_FLOOR_FADE[0], WOOD_FLOOR_FADE[1], distance).oneMinus();
+        const shaded = smoothstep(WOOD_SHADOWS[0], WOOD_SHADOWS[1], distance);
+        color.mulAssign(
+          mix(vec3(1), mix(vec3(...WOOD_LITTER), vec3(...WOOD_SHADE), shaded), wood.mul(floor)),
         );
         height.assign((layers[0] as (typeof layers)[number]).mul(growth).mul(UNDERGROWTH_RELIEF));
       });

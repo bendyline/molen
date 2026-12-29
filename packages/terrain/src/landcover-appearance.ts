@@ -1,6 +1,6 @@
 import { isTerrainCoverGridFeature } from './cover-grid';
-import { polygonArea } from './polygon';
-import type { TerrainLandcoverFeature } from './semantic-types';
+import { pointInPolygon, polygonArea, polygonBounds } from './polygon';
+import type { TerrainLandcoverFeature, TerrainSemanticPolygon } from './semantic-types';
 
 const USES = new Set([
   'open_ground',
@@ -48,17 +48,72 @@ export function landcoverColorLabel(
     : landcoverAppearance(feature);
 }
 
+/** Vertices of a polygon tried, evenly round it, for whether it lies on another. */
+const OVERLAP_SAMPLES = 48;
+
+/** Whether some of polygon `a`'s outline lies in `b`. */
+function outlineWithin(a: TerrainSemanticPolygon, b: TerrainSemanticPolygon): boolean {
+  const step = Math.max(1, Math.floor(a.outer.length / OVERLAP_SAMPLES));
+  for (let index = 0; index < a.outer.length; index += step) {
+    const point = a.outer[index];
+    if (point !== undefined && pointInPolygon(point, b)) return true;
+  }
+  return false;
+}
+
+function shareGround(a: TerrainLandcoverFeature, b: TerrainLandcoverFeature): boolean {
+  for (const p of a.polygons) {
+    const [u0, v0, u1, v1] = polygonBounds(p);
+    for (const q of b.polygons) {
+      const [s0, t0, s1, t1] = polygonBounds(q);
+      if (u0 >= s1 || s0 >= u1 || v0 >= t1 || t0 >= v1) continue;
+      if (outlineWithin(p, q) || outlineWithin(q, p)) return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * `features`, given bottom to top, with each park under the woods mapped on its ground. A park says
+ * who keeps the land and a wood what grows there, so where both are mapped it is wooded, whichever
+ * is the smaller polygon: a national park's outline and its forest are often the same outline, and
+ * lying on top by a hair the park turned a rainforest into lawn. Only parks move, and only past a
+ * wood they overlap; what the map draws on either (a pitch, a pond, a car park) stays on both.
+ */
+export function woodsOverParks(
+  features: readonly TerrainLandcoverFeature[],
+): TerrainLandcoverFeature[] {
+  const ordered = [...features];
+  const isWood = (feature: TerrainLandcoverFeature): boolean => {
+    const appearance = landcoverAppearance(feature);
+    return feature.evidence !== 'classified' && (appearance === 'wood' || appearance === 'forest');
+  };
+  if (!ordered.some(isWood)) return ordered;
+  for (let index = 1; index < ordered.length; index++) {
+    const park = ordered[index] as TerrainLandcoverFeature;
+    if (park.evidence === 'classified' || landcoverAppearance(park) !== 'park') continue;
+    const under = ordered.findIndex(
+      (feature, at) => at < index && isWood(feature) && shareGround(park, feature),
+    );
+    if (under < 0) continue;
+    ordered.splice(index, 1);
+    ordered.splice(under, 0, park);
+  }
+  return ordered;
+}
+
 /**
  * Broad uses under smaller physical cover, independent of vector source order. Imagery-classified
  * cover (`evidence: 'classified'`) lies under everything mapped, whatever its class: a mapped
  * residential street in a classified forest is the street's ground, not the forest's. A land-cover
  * grid's classes keep the order they come in, each holding the ones after it: a host may divide its
  * farmland into fields, which are smaller than the wood standing among them and still lie under it.
+ * A park lies under the woods mapped on its ground whatever their sizes (`woodsOverParks`).
  */
 export function orderLandcover(
   features: readonly TerrainLandcoverFeature[],
 ): TerrainLandcoverFeature[] {
-  return features
+  const ordered = features
     .map((feature, index) => {
       const seen = isTerrainCoverGridFeature(feature);
       return {
@@ -79,6 +134,7 @@ export function orderLandcover(
     })
     .sort((a, b) => a.use - b.use || b.area - a.area || a.index - b.index)
     .map(({ feature }) => feature);
+  return woodsOverParks(ordered);
 }
 
 export function crispLandcover(feature: TerrainLandcoverFeature): boolean {

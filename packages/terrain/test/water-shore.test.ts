@@ -99,6 +99,79 @@ describe('water that meets its shore', () => {
     expect(builder.lowest[0]).toBeCloseTo(1.18, 4);
   });
 
+  it('falls with a river, and banks it down from its own height at each point', () => {
+    // Ground at 0 m under a river falling from 5 m to 1 m along the tile.
+    const context = tile(0);
+    const fall = (x: number): number => 5 - x / 100;
+    const body: WaterShoreBody = {
+      polygon: {
+        outer: [
+          [-0.01, 0.4],
+          [1.01, 0.4],
+          [1.01, 0.6],
+          [-0.01, 0.6],
+        ],
+      },
+      height: fall(200),
+      heightAt: fall,
+      class: 'water',
+      subclass: 'river',
+    };
+    const { geometry, shore } = surface(context, [body]);
+    const position = geometry.getAttribute('position');
+    let middle = 0;
+    for (let i = 0; i < position.count; i++) {
+      const [x, y, z] = [position.getX(i), position.getY(i), position.getZ(i)];
+      expect(y).toBeLessThanOrEqual(fall(x) + 1e-4);
+      if (Math.abs(z - 200) < 1) {
+        middle++;
+        expect(y).toBeCloseTo(fall(x), 1);
+      }
+    }
+    expect(middle).toBeGreaterThan(4);
+    const banks = buildTerrainWaterBanks([body], context, 0.18, shore)?.getAttribute('position');
+    for (let i = 0; i < (banks?.count ?? 0); i++)
+      expect(banks?.getY(i)).toBeLessThanOrEqual(fall(banks?.getX(i) as number) + 1e-3);
+  });
+
+  it('makes no shore where a river comes level with the lake it flows into', () => {
+    const lake: WaterShoreBody = {
+      polygon: {
+        outer: [
+          [0.5, 0.2],
+          [0.9, 0.2],
+          [0.9, 0.8],
+          [0.5, 0.8],
+          [0.5, 0.6],
+          [0.5, 0.4],
+        ],
+      },
+      height: 3,
+      class: 'water',
+    };
+    const river = (meets: number): WaterShoreBody => ({
+      polygon: {
+        outer: [
+          [0.1, 0.4],
+          [0.5, 0.4],
+          [0.5, 0.6],
+          [0.1, 0.6],
+        ],
+      },
+      height: 4,
+      heightAt: (x) => meets + (200 - x) / 100,
+      class: 'river',
+    });
+    // The shared side is the lake's fifth edge and the river's second.
+    const level = new WaterShore([lake, river(3.1)], tile(0), 0.18);
+    expect(level.shoreEdge(0, 0, 4)).toBeUndefined();
+    expect(level.shoreEdge(1, 0, 1)).toBeUndefined();
+    expect(level.shoreEdge(1, 0, 0)).toBeDefined();
+    // Two meters over it, a step: the river ends in a bank there.
+    const over = new WaterShore([lake, river(5)], tile(0), 0.18);
+    expect(over.shoreEdge(1, 0, 1)).toBeDefined();
+  });
+
   it('covers the water exactly, facing up, with no cracks between cells', () => {
     const { geometry } = surface(tile(1), [{ polygon: SEA, height: 2.15, sea: true }]);
     const p = geometry.getAttribute('position');
@@ -428,6 +501,7 @@ describe('water that meets its shore', () => {
       landcover: TerrainLandcoverFeature[] = [],
       built?: (u: number, v: number) => number,
       context = tile(3.5),
+      wooded?: (x: number, z: number) => boolean,
     ) =>
       new WaterShore(
         [{ polygon: SEA, height: 2.15, ...body }],
@@ -435,7 +509,7 @@ describe('water that meets its shore', () => {
         0.18,
         landcover,
         built,
-      ).bareShore();
+      ).bareShore(undefined, wooded);
     const wood = (name: string): TerrainLandcoverFeature => ({
       ...BEACH,
       class: name,
@@ -485,6 +559,21 @@ describe('water that meets its shore', () => {
       expect(bare({ class: 'lake', span: 200 })).toBeUndefined();
       expect(bare({ class: 'lake', span: 9000 })).toBeDefined();
       expect(bare({ class: 'river' })).toBeDefined();
+    });
+
+    it('leaves a river’s shore to the trees where a wood stands on it, and the sea’s alone', () => {
+      const across = (geometry: THREE.BufferGeometry | undefined): number[] => {
+        const p = geometry?.getAttribute('position');
+        if (!p) throw new Error('Expected a bare strip');
+        return [...Array(p.count).keys()].map((i) => p.getX(i));
+      };
+      const west = (x: number): boolean => x < 200;
+      const along = across(bare({ class: 'river' }, [], undefined, undefined, west));
+      expect(Math.min(...along)).toBeGreaterThanOrEqual(200);
+      expect(Math.max(...along)).toBeGreaterThan(390);
+      expect(bare({ class: 'river' }, [], undefined, undefined, () => true)).toBeUndefined();
+      const sea = bare({ sea: true, class: 'ocean' }, [], undefined, undefined, west);
+      expect(Math.min(...across(sea))).toBeLessThan(10);
     });
 
     it('meets the neighboring tile’s strip: its raggedness is the world’s', () => {

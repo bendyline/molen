@@ -41,6 +41,12 @@ export interface ScatterTint {
 export interface ScatterAltitude {
   min?: number;
   max?: number;
+  /**
+   * Meters of height, centered on each limit, over which plants thin to none: a wood changes its
+   * trees up a hillside, not along a contour. Two rules that meet at one limit with the same fade
+   * hold the stand's density between them.
+   */
+  fade?: number;
 }
 
 export interface ScatterPopulation {
@@ -79,6 +85,26 @@ export interface ScatterClustering {
   detailScale?: number;
 }
 
+/** One kind of crown of a closed wood (`ScatterRule.stand`). */
+export interface ScatterStandCrown {
+  /** Asset id or `builtin:<name>` of the tree under it. */
+  model: string;
+  weight: number;
+  /** Least and greatest width, meters. */
+  width: [number, number];
+  /** Least and greatest height, as shares of the rule's `standHeight`. */
+  height: [number, number];
+}
+
+/** What a closed wood's canopy is made of; see `ScatterRule.stand`. */
+export interface ScatterStand {
+  /** Meters from one crown to the next, about: a hundred meters' square holds 10,000 / its square. */
+  spacing: number;
+  /** Share of the crowns missing, where a tree has fallen. Default none. */
+  gaps?: number;
+  crowns: ScatterStandCrown[];
+}
+
 export interface ScatterRule {
   id: string;
   classes: string[];
@@ -109,6 +135,15 @@ export interface ScatterRule {
    * `densityPerHectare` allows. Omitted, or where nothing was observed, plants keep their size.
    */
   standHeight?: number;
+  /**
+   * Draw the rule's ground as a closed canopy: patches of crowns that meet, the same ones at every
+   * detail tier and distance (`ScatterSample.stands`), in place of `densityPerHectare` single trees
+   * thinned to a budget. Needs `standHeight`, a lattice (`ScatterFrame.cell`) and room for patches
+   * (`ScatterBudget.maxStands`); without them the rule plants its `populations` as ever. A stand has
+   * no clustering, rows or edges: the ground's label, its clearances, slope, altitude, tree line and
+   * observed cover decide where a crown stands.
+   */
+  stand?: ScatterStand;
   /**
    * Gather the rule along the mapped edge of its own ground, as hedgerow trees stand round a field
    * and not in it: within `within` meters of the edge it plants for `gain` times the cover (of a

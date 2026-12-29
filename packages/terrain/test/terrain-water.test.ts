@@ -97,7 +97,7 @@ describe('terrain water rendering backends', () => {
   it('gives still water a color of its own, read live by both backends', async () => {
     const stillColor = new THREE.Color('#5a4e3a');
     const material = createTerrainWaterMaterial({ stillColor });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@12:still:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:still:[]');
     const uniform = shaderUniforms(material).get('terrainWaterStillColor');
     // The host's own object: a change to it is the next frame's color.
     expect(uniform?.value).toBe(stillColor);
@@ -115,7 +115,7 @@ describe('terrain water rendering backends', () => {
     const stillColor = new THREE.Color('#5a4e3a');
     const pondColor = new THREE.Color('#354732');
     const material = createTerrainWaterMaterial({ stillColor, pondColor });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@12:still:pond:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:still:pond:[]');
     expect(shaderUniforms(material).get('terrainWaterPondColor')?.value).toBe(pondColor);
     const node = await createTerrainWaterMaterialAsync({ stillColor, pondColor }, 'webgpu');
     if (!('isMeshPhysicalNodeMaterial' in node)) throw new Error('Expected node water');
@@ -129,7 +129,7 @@ describe('terrain water rendering backends', () => {
   it('shows the sky it is given at a slant, read live by both backends', async () => {
     const sky = { horizon: new THREE.Color(0.4, 0.5, 0.7), zenith: new THREE.Color(0.1, 0.2, 0.5) };
     const material = createTerrainWaterMaterial({ sky });
-    expect(material.customProgramCacheKey()).toBe('terrain-water@12:sky:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:sky:[]');
     const uniforms = shaderUniforms(material);
     expect(uniforms.get('terrainWaterSkyHorizon')?.value).toBe(sky.horizon);
     expect(uniforms.get('terrainWaterSkyZenith')?.value).toBe(sky.zenith);
@@ -180,7 +180,7 @@ describe('terrain water rendering backends', () => {
   it('keeps the asynchronous default on the original WebGL material', async () => {
     const material = await createTerrainWaterMaterialAsync();
     expect(material).toBeInstanceOf(THREE.MeshPhysicalMaterial);
-    expect(material.customProgramCacheKey()).toBe('terrain-water@12:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@13:[]');
     material.dispose();
   });
 

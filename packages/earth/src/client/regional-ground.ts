@@ -62,8 +62,8 @@ export function createRegionalGrass(
 /**
  * What the shores are covered with at a point (terrain's `bankColor`), as the region's ground is
  * painted there: its grassland on a bank, so the bank is the meadow over it carried down to the
- * water (in a desert, the dry ground that stands for one), its beach on a beach's face, and its
- * rock on a cliff. One palette per cell, as `createRegionalGrass`.
+ * water (in a desert, the dry ground that stands for one), its forest floor under woods, its beach
+ * on a beach's face, and its rock on a cliff. One palette per cell, as `createRegionalGrass`.
  */
 export function createRegionalBankColor(
   landColorsAt: (x: number, z: number) => Readonly<Record<string, string>> | undefined,
@@ -80,6 +80,7 @@ export function createRegionalBankColor(
     const colors = cells.get(key);
     if (kind === 'beach') return colors?.beach;
     if (kind === 'cliff') return colors?.bare_rock ?? colors?.barren;
+    if (kind === 'woods') return colors?.forest ?? colors?.wood ?? colors?.grassland;
     return colors?.grassland ?? colors?.open_ground;
   };
 }

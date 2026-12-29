@@ -10,6 +10,9 @@
  * a host to draw around its camera only (the ground's paint carries them farther out). Capped
  * with the rest, they once kept a few thousand of a batch's tens of thousands of crowns, and every
  * other crown faded from a dark disc to bare ground as it was reached.
+ *
+ * `stand` rules do too: a closed wood comes back as patches of crowns (`ScatterSample.stands`), the
+ * same crowns at every tier; `./stands.ts` says how.
  */
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
@@ -19,9 +22,11 @@ import { fbm2 } from './noise';
 import { RasterGrid, rasterizePolygon, rasterizePolyline } from './raster';
 import {
   SCATTER_HEIGHT_FIT,
+  type ScatterAltitude,
   type ScatterDoc,
   type ScatterPopulation,
   type ScatterRule,
+  type ScatterStand,
   SPACING_PER_CELL,
 } from './scatter-types';
 import {
@@ -33,6 +38,20 @@ import {
   sampleRange,
   unit01,
 } from './seed';
+import {
+  STAND_REGIONS,
+  STAND_STRIDE,
+  STAND_TYPES,
+  type StandCrown,
+  type StandSet,
+  standAcross,
+  standBit,
+  standCrownHash,
+  standCrowns,
+  standGround,
+  standPatchAt,
+  standTurned,
+} from './stands';
 import { sampleTurfCover } from './turf';
 import {
   type HeightSampler,
@@ -97,6 +116,8 @@ export interface ScatterBudget {
   maxNearInstances?: number;
   /** Cells the request's turf cover may hold (`ScatterSample.turf`); omitted or zero, none. */
   maxTurfCells?: number;
+  /** Patches of closed wood one `stand` rule may place; omitted or zero, it plants single trees. */
+  maxStands?: number;
 }
 
 export interface ScatterSampleInput {
@@ -496,6 +517,12 @@ function keepFor(rule: ScatterRule, doc: ScatterDoc, tier: number): number {
   return tiers[Math.min(Math.max(0, tier), tiers.length - 1)] ?? 1;
 }
 
+/** Whether ground at `y` is outside a plant's heights, its own draw deciding across the fade. */
+function outsideAltitude({ min, max, fade }: ScatterAltitude, y: number, hash: number): boolean {
+  const height = fade === undefined ? y : y + (unit01(hash, 12) - 0.5) * fade;
+  return (min !== undefined && height < min) || (max !== undefined && height > max);
+}
+
 function tintFor(population: ScatterPopulation, hash: number): [number, number, number] {
   const tint = population.tint;
   if (tint === undefined) return [1, 1, 1];
@@ -524,6 +551,11 @@ export interface ScatterSample {
    * the budget (`maxTurfCells`), or where none grows. No rule places it and no pool bounds it.
    */
   turf?: TurfCover;
+  /**
+   * The closed woods of `stand` rules, as patches of crowns outside every pool (`./stands.ts`).
+   * Absent when none stands here, or without a lattice (`ScatterFrame.cell`) or room (`maxStands`).
+   */
+  stands?: StandSet[];
 }
 
 /** Edge of a `NearPlacements` cell in local meters: a camera's reach spans a few dozen of them. */
@@ -577,6 +609,10 @@ export function* sampleScatterSteps(
   // them, never a layer's pool or a rule's cap.
   const nearCap = input.budget.maxNearInstances ?? Number.POSITIVE_INFINITY;
   const near = new LowestDraws<NearCandidate>(Math.max(0, nearCap));
+  // Closed woods are patches of crowns where the host has a lattice and room for them: one cell
+  // each where the request's fit, else four or sixteen.
+  const stands: StandSet[] = [];
+  const standSpan = spanOfStands(bounds, frame, input.budget.maxStands ?? 0);
   const scatterId = { id: doc.id, version: doc.version };
   let visited = 0;
 
@@ -685,6 +721,44 @@ export function* sampleScatterSteps(
         ? undefined
         : waterWithin(rule.awayFromWater.minDistance, rule.awayFromWater.classes);
     const salt = propSalt(input.pack, scatterId, rule.id);
+    if (rule.stand !== undefined && rule.standHeight !== undefined && standSpan > 0) {
+      const slopeLimit = rule.slopeMax ?? doc.defaults.slopeMax;
+      const set = yield* sampleStand(input, rule, rule.stand, rule.standHeight, {
+        // One lattice for all of a document's woods. Where one gives way to another (the valley's
+        // broadleaves to the hill's conifers, over an altitude's `fade`) each place is asked by the
+        // same draw, so it has a tree of the one or the other: never both, and never neither.
+        salt: propSalt(input.pack, scatterId, 'stand'),
+        span: standSpan,
+        visit,
+        // As the loop below decides, for a wood that is closed wherever it stands: no clustering,
+        // and nothing thinned for the tier.
+        accepts: (x, z, hash) => {
+          const polygonIndex = labels.get(x, z) - 1;
+          if (polygonIndex < 0 || matches[polygonIndex] !== true) return false;
+          const polygon = request.polygons[polygonIndex];
+          if (polygon === undefined) return false;
+          if (polygon.seed !== undefined && !pointInPolygon([x, z], polygon.ring, polygon.holes))
+            return false;
+          if (exclusion.get(x, z) !== 0) return false;
+          if (nearWater !== undefined && nearWater.get(x, z) === 0) return false;
+          if (waterTooNear !== undefined && waterTooNear.get(x, z) !== 0) return false;
+          const observed = rule.canopy !== undefined ? input.canopyAt?.(x, z) : undefined;
+          const limit =
+            (polygon.density ?? 1) * (polygon.layers?.[layer] ?? 1) * coverShare(rule, observed, 1);
+          if (unit01(hash, 2) >= limit) return false;
+          if (input.acceptsRule !== undefined && !input.acceptsRule(rule, x, z)) return false;
+          if (ground.slopeAt(x, z) > slopeLimit) return false;
+          if (rule.altitude === undefined && input.treeline === undefined) return true;
+          const y = ground.sampleHeight(x, z);
+          if (rule.altitude !== undefined && outsideAltitude(rule.altitude, y, hash)) return false;
+          const line = input.treeline?.(x, z);
+          return line === undefined || unit01(hash, 11) < (line - y) / TREELINE_FADE;
+        },
+      });
+      if (set !== undefined) stands.push(set);
+      yield { done: ruleIndex + 1, total: doc.rules.length };
+      continue;
+    }
     const cellMeters = Math.max(
       0.5,
       Math.sqrt(10_000 / rule.densityPerHectare),
@@ -764,8 +838,7 @@ export function* sampleScatterSteps(
           if (ground.slopeAt(x, z) > (population.slopeMax ?? ruleSlopeMax)) continue;
           const y = ground.sampleHeight(x, z);
           const altitude = population.altitude ?? rule.altitude;
-          if (altitude?.min !== undefined && y < altitude.min) continue;
-          if (altitude?.max !== undefined && y > altitude.max) continue;
+          if (altitude !== undefined && outsideAltitude(altitude, y, hash)) continue;
           if (input.treeline !== undefined) {
             const line = input.treeline(x, z);
             if (line !== undefined && y >= line) continue;
@@ -897,8 +970,7 @@ export function* sampleScatterSteps(
         if (ground.slopeAt(x, z) > (population.slopeMax ?? ruleSlopeMax)) continue;
         const y = ground.sampleHeight(x, z);
         const altitude = population.altitude ?? rule.altitude;
-        if (altitude?.min !== undefined && y < altitude.min) continue;
-        if (altitude?.max !== undefined && y > altitude.max) continue;
+        if (altitude !== undefined && outsideAltitude(altitude, y, hash)) continue;
         if (
           input.treeline !== undefined &&
           rule.layer !== 'groundcover' &&
@@ -1146,9 +1218,180 @@ export function* sampleScatterSteps(
     });
   }
   const crowned = near.result();
-  return crowned.length > 0
-    ? { placements: sets, near: nearPlacements(crowned, bounds), ...grown }
-    : { placements: sets, ...grown };
+  return {
+    placements: sets,
+    ...(crowned.length > 0 ? { near: nearPlacements(crowned, bounds) } : {}),
+    ...(stands.length > 0 ? { stands } : {}),
+    ...grown,
+  };
+}
+
+/** Cells across the patches a request's closed woods are placed in; 0 plants single trees. */
+function spanOfStands(bounds: Bounds2, frame: ScatterRequest['frame'], room: number): number {
+  if (frame.cell === undefined || !(frame.cell > 0) || !(room > 0)) return 0;
+  const across = (from: number, to: number): number =>
+    Math.max(1, Math.round(((to - from) * frame.unitsPerMeter) / (frame.cell as number)));
+  const cells = across(bounds[0], bounds[2]) * across(bounds[1], bounds[3]);
+  for (const span of [1, 2, 4]) if (cells / span ** 2 <= room) return span;
+  return 0;
+}
+
+/** Trees of a block's or square's sixteenth asked whether they stand; most of them decide it. */
+const STAND_WITNESSES = 5;
+/** Meters over which a wood's height, and its tone, drift from one part of it to the next. */
+const STAND_RISE = 210;
+const STAND_DRIFT = 130;
+
+/** The patches of one `stand` rule over a request. */
+function* sampleStand(
+  input: ScatterSampleInput,
+  rule: ScatterRule,
+  stand: ScatterStand,
+  standHeight: number,
+  {
+    salt,
+    span,
+    visit,
+    accepts,
+  }: {
+    salt: number;
+    span: number;
+    visit: Bounds2;
+    accepts: (x: number, z: number, hash: number) => boolean;
+  },
+): Generator<WorldgenProgress, StandSet | undefined, void> {
+  const { ground } = input;
+  const { originX, originZ, unitsPerMeter, cell: edge = 1 } = input.request.frame;
+  const bounds = input.request.emitBounds;
+  const cell = edge / unitsPerMeter;
+  const across = standAcross(stand, cell);
+  const members = across * across;
+  /** Each type's crowns by the bit they have, a few to a bit where a bit stands for many. */
+  const witnesses = Array.from({ length: STAND_TYPES }, (_, type) => {
+    const byBit: StandCrown[][] = Array.from(
+      { length: span === 1 ? members : STAND_REGIONS ** 2 },
+      () => [],
+    );
+    for (const crown of standCrowns(stand, across, type, span))
+      byBit[standBit(crown, span)]?.push(crown);
+    return byBit.map((crowns) => {
+      const step = Math.max(1, crowns.length / STAND_WITNESSES);
+      return Array.from(
+        { length: Math.min(STAND_WITNESSES, crowns.length) },
+        (_entry, i) => crowns[Math.floor(i * step)] as StandCrown,
+      );
+    });
+  });
+  const patch = cell * span;
+  // Patches whose middle is in the request are its own: each belongs to one batch.
+  const index = (at: number, origin: number): number => (at - origin) / patch;
+  const from = [index(bounds[0], originX), index(bounds[1], originZ)] as const;
+  const to = [index(bounds[2], originX), index(bounds[3], originZ)] as const;
+  const seen = [
+    Math.max(Math.ceil(from[0] - 0.5), Math.floor(index(visit[0], originX))),
+    Math.max(Math.ceil(from[1] - 0.5), Math.floor(index(visit[1], originZ))),
+    Math.min(Math.ceil(to[0] - 0.5) - 1, Math.floor(index(visit[2], originX))),
+    Math.min(Math.ceil(to[1] - 0.5) - 1, Math.floor(index(visit[3], originZ))),
+  ] as const;
+  const data: number[] = [],
+    masks: number[] = [],
+    feet: number[] = [];
+  const inside = (value: number, low: number, high: number): number =>
+    Math.min(high - 1e-3, Math.max(low + 1e-3, value));
+  for (let iz = seen[1]; iz <= seen[3]; iz++) {
+    yield { done: 0, total: input.doc.rules.length };
+    for (let ix = seen[0]; ix <= seen[2]; ix++) {
+      const x = (ix + 0.5) * patch + originX,
+        z = (iz + 0.5) * patch + originZ;
+      const { type, turn } = standPatchAt(ix, iz, span, salt);
+      const byBit = witnesses[type] as StandCrown[][];
+      let mask = 0;
+      const own = span === 1 ? new Float32Array(members) : undefined;
+      for (let bit = 0; bit < byBit.length; bit++) {
+        const crowns = byBit[bit] as StandCrown[];
+        if (crowns.length === 0) continue;
+        let standing = 0;
+        for (const crown of crowns) {
+          const [ox, oz] = standTurned(crown.x, crown.z, turn);
+          const [cx, cz] = standTurned(
+            crown.cellX + 0.5 - span / 2,
+            crown.cellZ + 0.5 - span / 2,
+            turn,
+          );
+          const at = inside(x + ox * cell, bounds[0], bounds[2]),
+            down = inside(z + oz * cell, bounds[1], bounds[3]);
+          const hash = standCrownHash(
+            ix * span + Math.floor(cx + span / 2),
+            iz * span + Math.floor(cz + span / 2),
+            crown.member,
+            salt,
+          );
+          if (!accepts(at, down, hash)) continue;
+          standing++;
+          if (own !== undefined) own[crown.member] = ground.sampleHeight(at, down);
+        }
+        if (standing * 2 >= crowns.length) mask |= 1 << bit;
+      }
+      if (mask === 0) continue;
+      // Each cell's height and tone where the patch is several, so the tiers agree.
+      let height = 0,
+        light = 0,
+        warm = 0;
+      for (let v = 0; v < span; v++)
+        for (let u = 0; u < span; u++) {
+          const at = x + (u + 0.5 - span / 2) * cell,
+            down = z + (v + 0.5 - span / 2) * cell;
+          const gx = (at - originX) * unitsPerMeter,
+            gz = (down - originZ) * unitsPerMeter;
+          const rise = fbm2(gx / STAND_RISE, gz / STAND_RISE, salt + 31, 2, 2, 0.5) - 0.5;
+          height +=
+            scatterHeightFit(standHeight, input.canopyHeightAt?.(at, down)) * (1 + 0.4 * rise);
+          light +=
+            1 + 0.35 * (fbm2(gx / STAND_DRIFT, gz / STAND_DRIFT, salt + 37, 2, 2, 0.5) - 0.5);
+          warm += 0.35 * (fbm2(gx / STAND_DRIFT, gz / STAND_DRIFT, salt + 41, 2, 2, 0.5) - 0.5);
+        }
+      const cells = span * span;
+      data.push(
+        x,
+        z,
+        type + turn * STAND_TYPES,
+        ...standGround(ground.sampleHeight.bind(ground), x, z, patch),
+        height / cells,
+        light / cells,
+        warm / cells,
+      );
+      masks.push(mask >>> 0);
+      if (own !== undefined) feet.push(...own);
+    }
+  }
+  if (masks.length === 0) return undefined;
+  if (data.length !== masks.length * STAND_STRIDE) throw new Error('stand patch stride');
+  return {
+    setId: `stand:${rule.id}`,
+    stand:
+      input.modelAt === undefined
+        ? stand
+        : {
+            ...stand,
+            crowns: stand.crowns.map((crown) => ({
+              ...crown,
+              model:
+                input.modelAt?.(
+                  crown.model,
+                  (bounds[0] + bounds[2]) / 2,
+                  (bounds[1] + bounds[3]) / 2,
+                ) ?? crown.model,
+            })),
+          },
+    standHeight,
+    across,
+    span,
+    cell,
+    count: masks.length,
+    data: Float32Array.from(data),
+    masks: Uint32Array.from(masks),
+    ...(span === 1 ? { ground: Float32Array.from(feet) } : {}),
+  };
 }
 
 /** One candidate as `PLACEMENT_STRIDE` floats at `offset`. */

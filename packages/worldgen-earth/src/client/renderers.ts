@@ -67,6 +67,7 @@ import {
   createModelNightExtras,
   createNearPlacements,
   createSignMeshObject,
+  createStand,
   createTurf,
   createVertexColorMaterialSet,
   disposeWorldgenObject,
@@ -87,6 +88,7 @@ import {
   nightShellShare,
   PlacementSetGroup,
   type PreparedModel,
+  prepareStand,
   type ScreenSpaceLodPolicy,
   type StructureModelSource,
   TEXTURED_SURFACE_MEAN,
@@ -103,6 +105,7 @@ import {
   type PlacementSet,
   type ResolvedStylePack,
   type ScatterDoc,
+  type StandSet,
   type TurfCover,
   type WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
@@ -186,6 +189,12 @@ import type { WorldgenGenerateRequest, WorldgenGenerator } from './worker-bridge
 const FOOTPRINT_SIZE_RATIO = 1.6;
 /** Share of the plant scatter a compact scene keeps (see `compact`). */
 const COMPACT_SCATTER_KEEP = 0.5;
+/**
+ * How far balanced quality draws each level of a closed wood, against high's: it has as many crowns, and
+ * at the same distances over the Amazon took 60% more of the GPU's time than its single trees had.
+ */
+const BALANCED_STAND_REACH = 0.62;
+
 /**
  * Balanced quality's turf: two thirds of High's reach and six tenths of its tufts, about a third
  * of the triangles on an open lawn.
@@ -487,6 +496,12 @@ export interface WorldgenRendererOptions {
    * leaves the painted crowns to fade to bare ground as the camera reaches them.
    */
   nearPlants?: NearPlacementOptions | false;
+  /**
+   * Whether closed woods whose scatter rule has a `stand` are drawn from it: the same crowns at every
+   * distance (see worldgen's client/stands.ts). Default true where the models' material can; `false`
+   * draws them as single trees, as it does on WebGPU.
+   */
+  stands?: boolean;
   /**
    * How tufts of grass stand around the view camera on the ground that grows it (lawns, meadows,
    * verges, airfields): every one within `full` meters, thinning out to `radius` (see
@@ -1204,6 +1219,7 @@ export function createWorldgenSemanticRenderers(
         ...worldgenTileBudgetForQuality(preset, geom.levelBelowMax, {
           compactBuildings: options.compact === true,
         }),
+        ...(models?.drawsStands === true && options.stands !== false ? {} : { maxStands: 0 }),
         ...options.budgets,
       },
       features: {
@@ -1422,6 +1438,53 @@ export function createWorldgenSemanticRenderers(
     // Held, not drawn (a few hundred of them are): bytes only, not `props`.
     stats.geometryBytes += near.data.byteLength + near.model.byteLength + near.start.byteLength;
     return object;
+  }
+
+  /**
+   * A tile's closed woods, drawn from their stands (`createStand`): the same crowns at every
+   * distance, as whole trees round the view camera and as shared meshes of a patch of them beyond.
+   * No tree stands on ground `open` says is opened.
+   */
+  async function closedWoods(
+    stands: readonly StandSet[],
+    context: TerrainPyramidTileLayerContext,
+    name: string,
+    open: GroundOpenings | undefined,
+  ): Promise<THREE.Object3D[]> {
+    const objects: THREE.Object3D[] = [];
+    if (models === undefined) return objects;
+    for (const set of stands) {
+      const parts = await prepareStand(models, set, (ref, error) => {
+        if (context.signal.aborted || warnedModels.has(ref)) return;
+        warnedModels.add(ref);
+        console.warn(`[molen] worldgen model "${ref}": ${error.message}`);
+      });
+      if (context.signal.aborted) return objects;
+      if (parts === undefined) continue;
+      const bytes = set.data.byteLength + set.masks.byteLength + (set.ground?.byteLength ?? 0);
+      const build = (): THREE.Object3D =>
+        createStand(
+          set,
+          parts,
+          {
+            ...(options.lodPolicy !== undefined ? { policy: options.lodPolicy } : {}),
+            ...(open !== undefined ? { open } : {}),
+            ...(quality === 'high' ? {} : { reach: BALANCED_STAND_REACH }),
+          },
+          `${name}:${set.setId}`,
+        );
+      objects.push(
+        context.admission
+          ? await context.admission.run(build, {
+              signal: context.signal,
+              label: 'prop-assembly',
+              bytes,
+            })
+          : build(),
+      );
+      stats.geometryBytes += bytes;
+    }
+    return objects;
   }
 
   /**
@@ -3083,6 +3146,10 @@ export function createWorldgenSemanticRenderers(
               ? await nearPlants(near, context, group.name, open)
               : undefined;
           if (plants !== undefined) group.add(plants);
+          const stands = generated.output.stands;
+          if (stands !== undefined && !context.signal.aborted)
+            for (const wood of await closedWoods(stands, context, group.name, open))
+              group.add(wood);
           // So does the grass: tufts on the ground this tile's land cover paints as growing it.
           const cover = generated.output.turf;
           const tufts =

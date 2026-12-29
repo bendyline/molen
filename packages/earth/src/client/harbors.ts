@@ -27,6 +27,7 @@ import {
   type TerrainSemanticMeshOptions,
   type TerrainSemanticRing,
   type TerrainSemanticTile,
+  terrainWaterStageOf,
   terrainWaterSurfaceHeight,
 } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
@@ -50,6 +51,7 @@ import {
   type HarborTileShapes,
   type HarborWater,
   harborDockWidth,
+  harborWaterHeight,
   placeHarborMoorings,
 } from './harbor-moorings';
 import { type SailPose, SailTrimmer, sailTrimTarget } from './sail-trim';
@@ -733,6 +735,11 @@ export class EarthHarbors implements SemanticTileObserver {
       for (const p of feature.polygons ?? []) {
         const outer = ring(p.outer);
         if (outer.length < 6 || Math.abs(harborRingArea(outer)) < 800) continue;
+        const elevation = this.options.waterFeatureStyle?.(feature, {
+          polygon: p,
+          context,
+        })?.elevation;
+        const flow = elevation === undefined ? terrainWaterStageOf(p)?.flow : undefined;
         water.push({
           polygon: new HarborPolygon([outer, ...(p.holes ?? []).map(ring)]),
           height: terrainWaterSurfaceHeight(
@@ -740,8 +747,11 @@ export class EarthHarbors implements SemanticTileObserver {
             context,
             0.65,
             this.options.seaLevel ?? 0,
-            this.options.waterFeatureStyle?.(feature, { polygon: p, context })?.elevation,
+            elevation,
           ),
+          ...(flow !== undefined
+            ? { heightAt: (x: number, z: number) => flow((x - ox) / size, (z - oz) / size) + 0.65 }
+            : {}),
         });
       }
     }
@@ -822,10 +832,14 @@ export class EarthHarbors implements SemanticTileObserver {
     tile.deckMesh = mesh;
     const prepared = this.options.prepare?.(mesh);
     if (prepared === undefined) this.anchorGroup.add(mesh);
-    else
-      void Promise.resolve(prepared).finally(() => {
+    else {
+      const show = (): void => {
         if (this.tiles.get(tile.object) === tile && !this.disposed) this.anchorGroup.add(mesh);
-      });
+      };
+      // Failed or cancelled too, as disposing the view cancels what still waits (not `finally`,
+      // which passes the rejection on with nobody to catch it).
+      void Promise.resolve(prepared).then(show, show);
+    }
   }
 
   /** The tile's clearance field: water heights, then docks, buildings and berths as obstacles. */
@@ -836,7 +850,12 @@ export class EarthHarbors implements SemanticTileObserver {
     const cell = entry.size / GRID;
     const heights = new Float32Array(GRID * GRID).fill(Number.NaN);
     const crossings: number[] = [];
-    const fill = (polygon: HarborPolygon, row: number, value: number, onlyUnset: boolean): void => {
+    const fill = (
+      polygon: HarborPolygon,
+      row: number,
+      value: number | ((x: number) => number),
+      onlyUnset: boolean,
+    ): void => {
       const z = entry.originZ + (row + 0.5) * cell;
       polygon.crossings(z, crossings);
       for (let k = 0; k + 1 < crossings.length; k += 2) {
@@ -847,12 +866,21 @@ export class EarthHarbors implements SemanticTileObserver {
         );
         for (let i = i0; i <= i1; i++) {
           const index = row * GRID + i;
-          if (!onlyUnset || Number.isNaN(heights[index] as number)) heights[index] = value;
+          if (onlyUnset && !Number.isNaN(heights[index] as number)) continue;
+          heights[index] =
+            typeof value === 'number' ? value : value(entry.originX + (i + 0.5) * cell);
         }
       }
     };
     for (let row = 0; row < GRID; row++) {
-      for (const w of shapes.water) fill(w.polygon, row, w.height, true);
+      const z = entry.originZ + (row + 0.5) * cell;
+      for (const w of shapes.water)
+        fill(
+          w.polygon,
+          row,
+          w.heightAt === undefined ? w.height : (x) => harborWaterHeight(w, x, z),
+          true,
+        );
       for (const d of shapes.docks) fill(d.polygon, row, Number.NaN, false);
       for (const s of shapes.solids) fill(s, row, Number.NaN, false);
       if (row % 32 === 31) yield;
@@ -1167,11 +1195,12 @@ class Batch {
     this.group.add(mesh);
     const prepared = this.prepare?.(mesh);
     // A new batch waits for its shaders, as the ambient proxies do; a grown one shares them.
-    if (prepared !== undefined && first) {
-      this.ready = false;
-      void Promise.resolve(prepared).finally(() => {
+    if (prepared !== undefined) {
+      if (first) this.ready = false;
+      const show = (): void => {
         this.ready = true;
-      });
+      };
+      void Promise.resolve(prepared).then(show, show);
     }
     return mesh;
   }
@@ -1469,7 +1498,7 @@ export function dockDecks(
       for (const w of water)
         if (w.polygon.contains(ring[i * 2] as number, ring[i * 2 + 1] as number)) {
           wet++;
-          level ??= w.height;
+          level ??= harborWaterHeight(w, ring[i * 2] as number, ring[i * 2 + 1] as number);
           break;
         }
     if (level === undefined || wet < n * 0.6) continue;

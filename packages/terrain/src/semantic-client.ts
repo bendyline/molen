@@ -25,7 +25,7 @@ import {
   terrainWorkingGround,
 } from './building-coverage';
 import { sampleTerrainBuiltUp } from './built-up-grid';
-import { interpolateTerrainCanopy } from './canopy-grid';
+import { interpolateTerrainCanopy, sampleTerrainCanopy } from './canopy-grid';
 import { TERRAIN_CLIFF_GROUND, type TerrainCliffField, terrainCliffField } from './cliff-lines';
 import {
   markTerrainGroundSurface,
@@ -68,6 +68,7 @@ import {
   polygonArea,
   polygonBounds,
   polygonPointTest,
+  type TerrainSemanticBounds,
 } from './polygon';
 import type { TerrainPyramidTileLayer, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { TERRAIN_RAILWAY_GROUND } from './rail-features';
@@ -97,6 +98,7 @@ import { tagTerrainObject } from './tagged-objects';
 import { type TerrainDrapeEmit, terrainSurfaceDraper } from './terrain-drape';
 import { WATERWAY_SURFACE_LIFT } from './transport-features';
 import { setTerrainWaterShores } from './water-depth';
+import { TERRAIN_SEA_BAND, TERRAIN_SEA_MARGIN } from './water-flow';
 import {
   WATER_NORMAL_VARIANCE,
   WATER_RIPPLE_AREA,
@@ -122,13 +124,14 @@ import {
   type TerrainBankColor,
   type TerrainBankKind,
 } from './water-shoreline';
-import { terrainWaterStageOf } from './water-stages';
+import { terrainReefInSea, terrainWaterStageOf } from './water-stages';
 import {
   updateWaterSurf,
   WATER_SURF_GLSL,
   WATER_SURF_VERTEX_GLSL,
   WATER_SURF_VERTEX_MAIN_GLSL,
   type WaterSurfState,
+  waterReefNode,
   waterSurfNodes,
   waterwayPositionNode,
 } from './water-surf';
@@ -374,6 +377,7 @@ export function createTerrainWaterMaterial(
       terrainWaterRipples: { value: waterRippleTexture() },
       terrainWaterSurfTime: state.surf.time,
       terrainWaterFoamOffset: state.surf.foam,
+      terrainWaterReefOffset: state.surf.reef,
       ...Object.fromEntries(
         state.layerOffsets.map((offset, index) => [`terrainWaterLayerOffset${index}`, offset]),
       ),
@@ -503,6 +507,7 @@ export function createTerrainWaterMaterial(
          terrainWaterSurface.xyz *= terrainWaterDistanceFade;
          diffuseColor.rgb *= 1.0 + terrainWaterSurface.z * 0.35;
          vec4 terrainWaterShoreSurf = terrainWaterSurf(vTerrainWaterPosition, terrainWaterDistanceFade);
+         diffuseColor.rgb = terrainWaterReefColor(diffuseColor.rgb, vTerrainWaterPosition);
          diffuseColor.rgb = terrainWaterShoreColor(diffuseColor.rgb, terrainWaterShoreSurf);`,
       )
       .replace(
@@ -516,7 +521,7 @@ export function createTerrainWaterMaterial(
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-water@12:${options.wakes ? 'wakes:' : ''}${options.sky ? 'sky:' : ''}${options.stillColor ? 'still:' : ''}${options.pondColor ? 'pond:' : ''}${JSON.stringify(swells)}`;
+    `terrain-water@13:${options.wakes ? 'wakes:' : ''}${options.sky ? 'sky:' : ''}${options.stillColor ? 'still:' : ''}${options.pondColor ? 'pond:' : ''}${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -541,6 +546,7 @@ function terrainWaterState(
     surf: {
       time: scalar('terrainWaterSurfTime', 0),
       foam: vector4('terrainWaterFoamOffset'),
+      reef: vector4('terrainWaterReefOffset'),
     },
   };
   updateTerrainWaterState(state, 0, [0, 0]);
@@ -668,7 +674,14 @@ export async function createTerrainWaterMaterialAsync(
   const baseClearcoatRoughness = materialClearcoatRoughness as unknown as Node<'float'>;
   // Affect only RGB, preserving authored opacity and any subsequently attached color map alpha.
   material.colorNode = vec4(
-    shore.color(waterColor.mul(variation.mul(0.35).add(1)) as unknown as Node<'vec3'>),
+    shore.color(
+      waterReefNode(
+        tsl,
+        state.surf,
+        ripples,
+        position,
+      )(waterColor.mul(variation.mul(0.35).add(1)) as unknown as Node<'vec3'>),
+    ),
     baseColor.a,
   );
   // Surf rolls its swell in toward the shore, faded like the swells.
@@ -1111,7 +1124,8 @@ export interface TerrainSemanticMeshOptions {
   /**
    * What covers the shores at a world point: for a `bank` the region's grass, usually, so a river
    * valley is green to its water; for a `beach` its sand or shingle; for a `cliff` (a face from
-   * about 4 m over the sea, 12 m inland) its rock. A built bank (`builtUp` evidence) is not asked
+   * about 4 m over the sea, 12 m inland) its rock; for `woods` (an inland shore under trees, seen in
+   * the tile's `canopy` or mapped) what grows on a forest's floor. A built bank (`builtUp` evidence) is not asked
    * for: it stays earth and stone. Without it, or where it says nothing, banks and cliffs are bare
    * earth and beaches pale sand.
    */
@@ -2189,6 +2203,8 @@ function averageGroundHeight(
  * Shared rendered water datum for water-bound ambient objects and the surface mesh: an authored
  * `elevation`, else the sea's datum for the sea, else the level staged for the polygon's whole
  * body (`terrainWaterStageOf`, water-stages.ts), else a level read from the tile's own piece.
+ * A river falls along its course: `at`, a point of the tile (0-1), is where its height is wanted,
+ * the middle of the polygon without it.
  */
 export function terrainWaterSurfaceHeight(
   polygon: TerrainSemanticPolygon,
@@ -2197,6 +2213,7 @@ export function terrainWaterSurfaceHeight(
   seaLevel?: number,
   elevation?: number,
   waterClass?: TerrainWaterFeature['class'],
+  at?: TerrainSemanticPoint,
 ): number {
   if (elevation !== undefined && Number.isFinite(elevation)) return elevation;
   // Coastal DEM artifacts can raise the entire floor of a mapped ocean tile above the sea band.
@@ -2205,6 +2222,7 @@ export function terrainWaterSurfaceHeight(
   // A body staged whole (water-stages.ts): one level in every tile that draws it.
   const stage = terrainWaterStageOf(polygon);
   if (stage?.surface !== undefined) return stage.surface;
+  if (stage?.flow !== undefined && at !== undefined) return stage.flow(...at) + offset;
   if (stage !== undefined)
     return stage.sea && seaLevel !== undefined
       ? seaLevel + SEA_MARGIN + offset
@@ -2237,9 +2255,9 @@ export function terrainWaterSurfaceHeight(
 }
 
 /** Untyped water whose lower quartile is within this of sea level also uses the sea datum. */
-const SEA_BAND = 2;
+const SEA_BAND = TERRAIN_SEA_BAND;
 /** The sea's surface above the datum, clearing coastal elevation noise. */
-const SEA_MARGIN = 1.5;
+const SEA_MARGIN = TERRAIN_SEA_MARGIN;
 
 /**
  * Every footprint as a flat-roofed prism written straight into one buffer: roof (earcut), walls,
@@ -2474,6 +2492,56 @@ function* buildingMeshSteps(
 /** Built share of the ground from which a shore is a quay or a wall, not a grown bank. */
 const BUILT_SHORE = 0.3;
 
+/** Share of the ground under trees, as seen from above, from which a shore is a wood's. */
+const WOODED_SHORE = 0.35;
+/** Cells a side of a tile that mapped woods are looked up on for its shores, tens of meters each. */
+const WOODED_CELLS = 24;
+
+/**
+ * Whether a tile-local point of a shore is a wood's: by the trees observed there, else by the woods
+ * mapped in or beside its cell (the shore is their edge, so a point on it is as often off them).
+ */
+function woodedShore(
+  tile: TerrainSemanticTile,
+  tileSize: number,
+): ((x: number, z: number) => boolean) | undefined {
+  const { builtUp, canopy } = tile;
+  const built = (x: number, z: number): boolean =>
+    builtUp !== undefined &&
+    sampleTerrainBuiltUp(builtUp, x / tileSize, z / tileSize) >= BUILT_SHORE;
+  if (canopy !== undefined)
+    return (x, z) =>
+      sampleTerrainCanopy(canopy, x / tileSize, z / tileSize) >= WOODED_SHORE && !built(x, z);
+  let woods: Array<{ bounds: TerrainSemanticBounds; has: ReturnType<typeof polygonPointTest> }>;
+  const cells = new Map<number, boolean>();
+  const inWoods = (column: number, row: number): boolean => {
+    const key = (row + 1) * (WOODED_CELLS + 2) + column + 1;
+    let known = cells.get(key);
+    if (known === undefined) {
+      woods ??= tile.landcover
+        .filter((feature) => ['wood', 'forest'].includes(landcoverAppearance(feature)))
+        .flatMap((feature) => feature.polygons)
+        .map((polygon) => ({ bounds: polygonBounds(polygon), has: polygonPointTest(polygon) }));
+      const u = (column + 0.5) / WOODED_CELLS;
+      const v = (row + 0.5) / WOODED_CELLS;
+      known = woods.some(
+        ({ bounds: [u0, v0, u1, v1], has }) =>
+          u >= u0 && u <= u1 && v >= v0 && v <= v1 && has([u, v]),
+      );
+      cells.set(key, known);
+    }
+    return known;
+  };
+  return (x, z) => {
+    const column = Math.floor((x / tileSize) * WOODED_CELLS);
+    const row = Math.floor((z / tileSize) * WOODED_CELLS);
+    let found = 0;
+    for (let dz = -1; dz <= 1; dz++)
+      for (let dx = -1; dx <= 1; dx++) if (inWoods(column + dx, row + dz)) found++;
+    return found >= 3 && !built(x, z);
+  };
+}
+
 /**
  * What a bank at a tile-local point is covered with (see `TerrainSemanticMeshOptions.bankColor`),
  * and nothing on a built shore, whose bank is a quay or a wall of earth and stone.
@@ -2490,7 +2558,7 @@ function grownBankColor(
   return (x, z, kind) => {
     const { origin, tileSize } = context;
     if (
-      kind === 'bank' &&
+      (kind === 'bank' || kind === 'woods') &&
       builtUp &&
       sampleTerrainBuiltUp(builtUp, x / tileSize, z / tileSize) >= BUILT_SHORE
     )
@@ -2516,11 +2584,17 @@ function* waterMeshSteps(
   // surface, which is below its level where its edge drops to meet low ground.
   const shorelineBodies: number[] = [];
   const waters: WaterShoreBody[] = [];
+  const reefs: TerrainSemanticPolygon[] = [];
   const offset = options.waterOffset ?? 0.65;
   for (const feature of tile.water) {
     if (!feature.polygons?.length || options.waterFeatureStyle?.(feature)?.hidePolygons) continue;
     for (const polygon of feature.polygons ?? []) {
       yield* pauseWhenDue(clock);
+      // Under the sea, which shows it (water-reef.ts).
+      if (terrainReefInSea(polygon)) {
+        reefs.push(polygon);
+        continue;
+      }
       const shape = shapeFromPolygon(polygon, context.tileSize);
       if (shape === undefined) continue;
       const geometry = new THREE.ShapeGeometry(shape);
@@ -2537,14 +2611,21 @@ function* waterMeshSteps(
         feature.class,
       );
       const body = waters.length;
-      const span = terrainWaterStageOf(polygon)?.span;
+      const stage = terrainWaterStageOf(polygon);
+      const span = stage?.span;
+      const flow = fixedStage ? undefined : stage?.flow;
+      const { tileSize } = context;
       waters.push({
         polygon,
         height,
+        ...(flow !== undefined
+          ? { heightAt: (x: number, z: number) => flow(x / tileSize, z / tileSize) + offset }
+          : {}),
         fixedStage,
         ...(span !== undefined ? { span } : {}),
         sea:
           !fixedStage &&
+          flow === undefined &&
           options.seaLevel !== undefined &&
           height === options.seaLevel + SEA_MARGIN + offset,
         ...(feature.class !== undefined ? { class: feature.class } : {}),
@@ -2583,6 +2664,7 @@ function* waterMeshSteps(
     groundOffset,
     tile.landcover,
     builtUp && ((u, v) => sampleTerrainBuiltUp(builtUp, u, v)),
+    reefs,
   );
   const surface = new WaterShoreSurfaceBuilder(shore);
   for (const [index, piece] of shoreline.entries()) {
@@ -2591,7 +2673,12 @@ function* waterMeshSteps(
   }
   const geometry = surface.geometry();
   if (geometry === undefined) return undefined;
-  const shorelineLevels = shorelineBodies.map((body) => surface.lowest[body] as number);
+  const shorelineLevels = shorelineBodies.map(
+    (body, piece) =>
+      (waters[body]?.heightAt === undefined
+        ? surface.lowest[body]
+        : surface.lowestOfPiece[piece]) as number,
+  );
   const mesh = new THREE.Mesh(geometry, options.materials?.water ?? DEFAULT_WATER_MATERIAL);
   mesh.name = 'semantic:water';
   markTerrainWaterSurface(mesh);
@@ -2606,12 +2693,15 @@ function* waterMeshSteps(
   // Its shores, for how deep a walker finds it (water-depth.ts).
   setTerrainWaterShores(mesh, shore.shores());
   yield* pauseWhenDue(clock);
+  // Only where a host paints its banks: bare earth and stone stand as they stood.
+  const wooded = options.bankColor === undefined ? undefined : woodedShore(tile, context.tileSize);
   const bankGeometry = buildTerrainWaterBanks(
     waters,
     context,
     groundOffset,
     shore,
     grownBankColor(tile, context, options),
+    wooded,
   );
   if (bankGeometry) {
     const bank = new THREE.Mesh(bankGeometry, DEFAULT_WATER_BANK_MATERIAL);
@@ -2635,7 +2725,7 @@ function* waterMeshSteps(
     wetSand.renderOrder = 3;
     mesh.add(wetSand);
   }
-  const bareShoreGeometry = shore.bareShore();
+  const bareShoreGeometry = shore.bareShore(undefined, wooded);
   if (bareShoreGeometry) {
     const bareShore = new THREE.Mesh(bareShoreGeometry, DEFAULT_BARE_SHORE_MATERIAL);
     bareShore.name = 'semantic:bare-shore';

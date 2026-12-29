@@ -479,6 +479,15 @@ class CablewayLayer {
     };
   }
 
+  /** Seconds on its clock: with the line, where every carrier is. */
+  get seconds(): number {
+    return this.clock;
+  }
+
+  set seconds(value: number) {
+    this.clock = value;
+  }
+
   /** Lay out, hang and move the cableway for this frame; returns the ground samples taken. */
   frame(frame: EarthCablewayFrame, dt: number, budget: number): number {
     if (this.disposed) return 0;
@@ -502,6 +511,14 @@ class CablewayLayer {
     if (!this.prepared && !this.preparing && this.standing) this.prepare();
     this.group.visible = this.prepared && this.standing;
     return taken;
+  }
+
+  /** `frame` for a playback: the clock set to `seconds`, and all the ground looked at at once. */
+  place(frame: EarthCablewayFrame, seconds: number, dt: number): void {
+    // Laid out first: laying out rescales the clock.
+    if (this.root !== frame.root) this.frame(frame, 0, 0);
+    this.clock = seconds - dt;
+    this.frame(frame, dt, this.standing ? SAMPLES_PER_FRAME : Number.POSITIVE_INFINITY);
   }
 
   /** Look at the ground again at the next few places. */
@@ -1077,6 +1094,8 @@ class CablewayLayer {
 /** Every cableway of a view, kept across re-anchors: see the module comment. */
 export class EarthCablewayDirector implements EarthCableways {
   private readonly layers = new Map<string, CablewayLayer>();
+  /** The recorded cableway each layer was made from (`present`). */
+  private readonly shown = new Map<string, EarthCableway>();
   private turn = 0;
   private disposed = false;
 
@@ -1090,6 +1109,7 @@ export class EarthCablewayDirector implements EarthCableways {
   }
 
   remove(id: string): boolean {
+    this.shown.delete(id);
     this.layers.get(id)?.dispose();
     return this.layers.delete(id);
   }
@@ -1138,6 +1158,35 @@ export class EarthCablewayDirector implements EarthCableways {
     for (let i = 0; i < layers.length; i++) {
       const layer = layers[(i + this.turn) % layers.length] as CablewayLayer;
       budget -= layer.frame(frame, dt, Math.max(8, budget));
+    }
+  }
+
+  /** The cableways standing now and their clocks, for a recording. */
+  moments(): { cableway: EarthCableway; seconds: number }[] {
+    return [...this.layers.values()]
+      .filter((layer) => layer.standing)
+      .map((layer) => ({ cableway: layer.cableway, seconds: layer.seconds }));
+  }
+
+  /**
+   * A playback's update: the recorded cableways and no others, their carriers where the recorded
+   * clocks put them. The ground is looked at whole, so a line hangs in the first frame that has it.
+   */
+  present(
+    frame: EarthCablewayFrame,
+    moments: readonly { cableway: EarthCableway; seconds: number }[],
+    dt: number,
+  ): void {
+    for (const id of [...this.layers.keys()])
+      if (!moments.some(({ cableway }) => cableway.id === id)) this.remove(id);
+    for (const { cableway, seconds } of moments) {
+      let layer = this.layers.get(cableway.id);
+      if (layer === undefined || this.shown.get(cableway.id) !== cableway) {
+        this.set(cableway);
+        this.shown.set(cableway.id, cableway);
+        layer = this.layers.get(cableway.id) as CablewayLayer;
+      }
+      layer.place(frame, seconds, dt);
     }
   }
 

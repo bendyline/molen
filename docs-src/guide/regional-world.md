@@ -185,6 +185,70 @@ as a stunted tree's does, and a low stand is planted closer to cover as much, up
 density. `build-catalog.mjs` sets it from the species of each tree rule (the height under which
 four fifths of the crowns' area stands); crops, orchards and shrubs have none.
 
+`altitude` bounds a rule by the ground's height, and its `fade` (meters) passes one rule into another
+round the bound instead of along a contour line: a plant's own height in the range is seeded, so two
+rules that share a bound (`max: 500` and `min: 500`, both with `fade: 300`) trade places over it.
+`uplandTrees` in `build-catalog.mjs` writes such a pair: Japan's hills are cedar above 400 m, the
+Black Forest and its like spruce and fir above 500 m.
+
+### Closed canopies: stands
+
+A rule with a `stand` draws its wood as patches of crowns that meet overhead, the same crowns at
+every distance. Trees placed one by one cannot: a rain forest holds some 150 crowns a hectare, a
+tile's cap keeps half of them, the next coarser tile a twentieth and the one after a few hundredths,
+each widened to cover the ground, so a wood changed its trees at every change of level.
+
+```json
+"standHeight": 28,
+"stand": {
+  "spacing": 8,
+  "gaps": 0.05,
+  "crowns": [
+    { "model": "molen.ecology.plant.tropical_canopy", "weight": 4, "width": [7, 12], "height": [0.74, 0.95] },
+    { "model": "molen.ecology.plant.tropical_emergent", "weight": 1, "width": [14, 20], "height": [1, 1.25] }
+  ]
+}
+```
+
+`spacing` is the meters between crowns, `gaps` the share of them missing, `width` a crown's in
+meters and `height` its top as a share of `standHeight` (which a stand needs, and which follows a
+measured canopy as any rule's does). The ground is a lattice of cells about 40 m wide, each one of
+four layouts of crowns turned by quarters; blocks of four cells and squares of sixteen are kinds of
+their own made of exactly those layouts. So a tile places about a thousand patches whichever of the
+three finest levels it is, and the crowns in them are the same ones. A patch still ends where the wood
+does: each crown (each sixteenth of a coarse patch) has a bit, cleared on a road, a building, water, a
+cliff or ground the map gives to something else, by the crown's own place, so a clearing has one edge at
+every level.
+
+What a crown is drawn as depends on where the camera is alone (`StandObject`):
+
+| Distance | Crown whose plant is full from above: conifers, broadleaves | Umbrella crown of a rain forest | Palm |
+| --- | --- | --- | --- |
+| to 86 m | Its plant model | Its plant model from under the crowns; from above, the mesh's tree | Its plant model |
+| to 420 m | The same plant, in the patch's shared mesh, with the wood's shade under it | A tree of the mesh with leaf cards on its boughs, fewer from 95 m | Its plant model to 95 m |
+| past it | A dome of boughs, or a conifer's spire, losing rings and sides, and past 5 km the smaller crowns | The same | The same |
+
+Without its leaves (`leafless`, a season's variant) a tree hides nothing, so it is its trunk and
+branches to 1.4 km and a dome the color of twigs and floor after that. The distances are High's: each
+crown changes at one of its own about them, so no ring runs round the camera, and
+`createWorldgenSemanticRenderers` brings them nearer below High.
+
+Levels are toned to look equally light, which is checked in pictures of a wood drawn wholly as either
+side of a change; retouching a level (`stand-geometry.ts`) means checking its `seen`, `own` and `spire`
+again, with `STAND_PLANT_GAIN` on the near side.
+
+Two woods that meet up a hill, each with an `altitude` limit at the same height and the same `fade`,
+share the lattice: each place in the blend has a tree of the one or the other. Give them the same
+`spacing`, or their patches differ.
+
+The rule's `populations` still say what is planted where stands are not drawn: Economy quality
+(`maxStands` 0), WebGPU, `createWorldgenSemanticRenderers({ stands: false })`, and tiles coarser than
+the third. The bundled rain-forest habitats have one (`RAINFOREST_STAND`, laid out from drone
+photographs of the ZF-2 plateau north of Manaus), and so do the closed temperate and boreal ones
+(`closedWood` in `build-catalog.mjs`), whose gaps come from `woodsClosure`. Open woodland, savanna and
+parkland keep single trees. Stand trees are drawn, not placed; within 110 m of the camera their trunks
+are there to walk and drive into.
+
 Architecture catalogs may name `stylePack`, matching the resolved style pack's `name` identity
 (the default is `molen-worldgen-default`, distinct from its content-pack ID).
 
@@ -540,7 +604,9 @@ Shrubs and saplings under trees stand near the camera only. Past them the ground
 of litter, with relief the sun lights, settling to one tone where a pixel covers more than a
 couple of meters. In `landcoverDetail` it is the second component below zero, minus how thick it
 stands: -1 where a wood is given no detail of its own. A profile that wants a bare or a thin floor
-names the class in its surface `detail`. Like all ground detail it blends across the boundary of
+names the class in its surface `detail`. The class's own color is its crowns' from above, so within a
+few hundred meters the floor is toned toward litter: paler and browner where the trees' shadows are
+drawn on it, and past them as dark as they left it, or every gap between crowns would light up. Like all ground detail it blends across the boundary of
 two classes with their color.
 
 ### Alpine tree line

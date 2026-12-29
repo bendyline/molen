@@ -582,11 +582,13 @@ export {
 export type { TerrainBankKind } from './water-shoreline';
 export {
   createTerrainWaterStages,
+  inheritTerrainWaterStage,
   isTerrainStandingWater,
   type TerrainWaterStage,
   type TerrainWaterStageSamples,
   type TerrainWaterStages,
   type TerrainWaterStagesOptions,
+  terrainReefInSea,
   terrainWaterStageFromSamples,
   terrainWaterStageOf,
 } from './water-stages';

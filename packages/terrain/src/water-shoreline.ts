@@ -1,22 +1,23 @@
 /** Close the gap between mapped water and the coarse, rendered elevation triangles. */
 import * as THREE from 'three';
-import { ringSignedArea } from './polygon';
+import { polygonArea, ringSignedArea } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { renderedGroundSampler } from './rendered-ground';
 import type { TerrainSemanticPolygon } from './semantic-types';
 import { TERRAIN_WATER_BED_LIP } from './water-depth';
 import {
-  coLevelWaterEdges,
   ringMiters,
   WATER_SHORE_MAX_DROP,
   type WaterShore,
   waterBeachRun,
-  waterEdgeKey,
+  waterHeightAt,
+  waterJoins,
 } from './water-shore';
 
 type Water = {
   polygon: TerrainSemanticPolygon;
   height: number;
+  heightAt?: (x: number, z: number) => number;
   fixedStage?: boolean;
   sea?: boolean;
 };
@@ -31,9 +32,11 @@ const BEACH_WET = new THREE.Color('#c7b48a');
 
 /**
  * What a shore's face is: the `beach` its sand or shingle runs down, a `bank` low enough to hold
- * soil, or a `cliff` (see `CLIFF_SEA`), which is rock whatever grows on top of it.
+ * soil, or a `cliff` (see `CLIFF_SEA`), which is rock whatever grows on top of it. The inland shore
+ * of a wood is `woods` however tall it stands: trees and brush cover it down to the water, and much
+ * of its height is theirs, since elevation measured from above has the canopy in it.
  */
-export type TerrainBankKind = 'bank' | 'beach' | 'cliff';
+export type TerrainBankKind = 'bank' | 'beach' | 'cliff' | 'woods';
 
 /**
  * What a shore's face at a tile-local point is covered with, from its top to the water: grass and
@@ -54,6 +57,14 @@ export type TerrainBankColor = (
 const CLIFF_SEA = 4;
 const CLIFF_INLAND = 12;
 
+/**
+ * How far a wood's bank leans out over the water: this share of its rise, no more than the meters,
+ * nor than the share of the water's mean width, so the two banks of a creek stay apart.
+ */
+const WOODS_RUN = 0.7;
+const WOODS_RUN_MOST = 5;
+const WOODS_RUN_WIDTH = 0.15;
+
 /** What is left of a grown bank's color at the water, where it is wet and in its own shade. */
 const BANK_FOOT = 0.72;
 
@@ -72,7 +83,8 @@ const BANK_LEVEL = 0.75;
  * the shore is lower, the water's surface drops to meet it (see WaterShore) and a short skirt
  * under its edge closes what the water's straight edge and the ground's triangles leave between
  * them; an edge the drop cannot reach (or an authored stage, which is not lowered) is banked
- * from the water's edge down to the ground.
+ * from the water's edge down to the ground. Inland, where `wooded` says a point of the shore is a
+ * wood's, the bank leans out over the water: a river through forest has no wall along it.
  */
 export function buildTerrainWaterBanks(
   waters: readonly Water[],
@@ -80,6 +92,7 @@ export function buildTerrainWaterBanks(
   groundOffset: number,
   shore?: WaterShore,
   bankColor?: TerrainBankColor,
+  wooded?: (x: number, z: number) => boolean,
 ): THREE.BufferGeometry | undefined {
   const size = context.tileSize;
   const spacing = size / Math.max(1, (context.surfaceResolution ?? context.heightfield.cols) - 1);
@@ -125,19 +138,28 @@ export function buildTerrainWaterBanks(
   };
   const edge = (value: number): number =>
     Math.abs(value) < 1e-7 ? 0 : Math.abs(value - size) < 1e-7 ? 1 : -1;
-  const joined = coLevelWaterEdges(waters);
+  const joined = waterJoins(waters, size);
   // One rim per cut point: the bank's top and bottom there, and how far into the water its
   // bottom lies (a beach's face).
-  const p = { top: 0, bottom: 0, inset: 0, beach: false };
-  const q = { top: 0, bottom: 0, inset: 0, beach: false };
+  const p = { top: 0, bottom: 0, inset: 0, beach: false, woods: false, rise: 0 };
+  const q = { top: 0, bottom: 0, inset: 0, beach: false, woods: false, rise: 0 };
   const bankTop = new THREE.Color();
   const bankFoot = new THREE.Color();
-  for (const [body, { polygon, height, fixedStage, sea }] of waters.entries()) {
-    // Where a walker's bed starts: just under the surface (see water-depth.ts).
-    const bottom = height - TERRAIN_WATER_BED_LIP;
-    const rim = (ground: number, beach: boolean, out: typeof p): void => {
+  for (const [body, water] of waters.entries()) {
+    const { polygon, fixedStage, sea } = water;
+    // Clear of the far bank: a wood's leans out over the water by a share of its width at most.
+    const woodsRun =
+      wooded !== undefined && shore !== undefined && sea !== true
+        ? Math.min(WOODS_RUN_MOST, meanWidth(polygon) * size * WOODS_RUN_WIDTH)
+        : 0;
+    const rim = (ground: number, beach: boolean, x: number, z: number, out: typeof p): void => {
+      const height = waterHeightAt(water, x, z);
+      // Where a walker's bed starts: just under the surface (see water-depth.ts).
+      const bottom = height - TERRAIN_WATER_BED_LIP;
       out.beach = false;
+      out.woods = false;
       out.inset = 0;
+      out.rise = ground - height;
       if (ground > height) {
         out.top = ground;
         // Fixed inland stages can be higher than the DEM on the dry side of the shore.
@@ -146,16 +168,18 @@ export function buildTerrainWaterBanks(
         if (beach) {
           out.beach = true;
           out.inset = waterBeachRun(ground - height, sea === true);
+        } else if (woodsRun > 0 && wooded?.(x, z) === true) {
+          out.woods = true;
+          out.inset = Math.min(woodsRun, (ground - height) * WOODS_RUN);
         }
         return;
       }
       out.top = fixedStage ? height : Math.max(ground, height - WATER_SHORE_MAX_DROP);
+      out.rise = out.top - height;
       out.bottom = ground - groundOffset - 0.05;
     };
-    const sameStage = joined.get(height);
     for (const [ringIndex, ring] of [polygon.outer, ...(polygon.holes ?? [])].entries()) {
       const wetLeft = ringSignedArea(ring) > 0 === (ringIndex === 0);
-      const waterOnLeft = sameStage && wetLeft;
       // Where a beach's face runs into the water: at each corner along the miter of the two
       // edges' normals, so neighbouring faces meet instead of leaving a wedge of water between
       // their feet, and between corners blended from one end's miter to the other's.
@@ -163,9 +187,8 @@ export function buildTerrainWaterBanks(
       for (let i = 0; i < ring.length; i++) {
         const a = ring[i] as readonly [number, number];
         const b = ring[(i + 1) % ring.length] as readonly [number, number];
-        // Matching direction alone can come from duplicate geometry. The reversed edge,
-        // oriented with water on its left, proves that both sides are wet at this elevation.
-        if (sameStage?.has(waterOnLeft ? waterEdgeKey(b, a) : waterEdgeKey(a, b))) continue;
+        // Water on both sides, at this elevation.
+        if (joined(body, ringIndex, i)) continue;
         const ax = a[0] * size,
           az = a[1] * size,
           bx = b[0] * size,
@@ -205,7 +228,7 @@ export function buildTerrainWaterBanks(
           pz = az + (bz - az) * pt;
         let pnx = ax0 + (ax1 - ax0) * pt,
           pnz = az0 + (az1 - az0) * pt;
-        rim(sample(ox + px, oz + pz) + groundOffset, beach, p);
+        rim(sample(ox + px, oz + pz) + groundOffset, beach, px, pz, p);
         for (let j = 1; j < cuts.length; j++) {
           const t = cuts[j] as number;
           if (t === pt) continue;
@@ -213,18 +236,20 @@ export function buildTerrainWaterBanks(
             qz = az + (bz - az) * t;
           const qnx = ax0 + (ax1 - ax0) * t,
             qnz = az0 + (az1 - az0) * t;
-          rim(sample(ox + qx, oz + qz) + groundOffset, beach, q);
+          rim(sample(ox + qx, oz + qz) + groundOffset, beach, qx, qz, q);
           const face = p.beach || q.beach;
           const kind = face
             ? 'beach'
-            : (p.top + q.top) / 2 - height > (sea === true ? CLIFF_SEA : CLIFF_INLAND)
-              ? 'cliff'
-              : 'bank';
+            : p.woods && q.woods
+              ? 'woods'
+              : (p.rise + q.rise) / 2 > (sea === true ? CLIFF_SEA : CLIFF_INLAND)
+                ? 'cliff'
+                : 'bank';
           const cover = bankColor?.((px + qx) / 2, (pz + qz) / 2, kind);
           if (cover !== undefined) {
             bankTop.copy(cover);
             bankFoot.copy(cover).multiplyScalar(face ? BEACH_FOOT : BANK_FOOT);
-            if (kind === 'bank') grownQuads.push(written, wetLeft ? 1 : -1);
+            if (kind === 'bank' || kind === 'woods') grownQuads.push(written, wetLeft ? 1 : -1);
           }
           const top = cover !== undefined ? bankTop : face ? BEACH_DRY : BANK_COLOR,
             foot = cover !== undefined ? bankFoot : face ? BEACH_WET : BANK_COLOR;
@@ -247,6 +272,8 @@ export function buildTerrainWaterBanks(
           p.bottom = q.bottom;
           p.inset = q.inset;
           p.beach = q.beach;
+          p.woods = q.woods;
+          p.rise = q.rise;
         }
       }
     }
@@ -273,6 +300,18 @@ export function buildTerrainWaterBanks(
     }
   }
   return geometry;
+}
+
+/** About how wide a water is, in its own units: a channel's width, half a round lake's. */
+function meanWidth(polygon: TerrainSemanticPolygon): number {
+  let length = 0;
+  for (const ring of [polygon.outer, ...(polygon.holes ?? [])])
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i] as readonly [number, number];
+      const b = ring[(i + 1) % ring.length] as readonly [number, number];
+      length += Math.hypot(b[0] - a[0], b[1] - a[1]);
+    }
+  return length > 0 ? (2 * polygonArea(polygon)) / length : 0;
 }
 
 /**

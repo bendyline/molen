@@ -13,15 +13,19 @@
  *   by reference, from a kernel `WorldTape`;
  * - ambient agents as packed poses (clip-ambient.ts);
  * - per rendered frame: the camera, the figures drawn (the walker, actors), wildlife as drawn,
- *   and the sky and weather clocks.
+ *   the sky and weather clocks, and the moment each scene (a Ferris wheel) and cableway was at.
+ *   A scene is deterministic, so its tick is enough, with a state of it every few seconds to
+ *   start from; the playback view runs the scene itself.
  *
  * Related: clip-recorder.ts, clip-ambient.ts, packages/kernel/src/tape.ts.
  */
 
 import type { WalkerView } from '@bendyline/molen-ambient/client';
 import type { WildlifeAgent } from '@bendyline/molen-ambient/kernel';
+import type { DioramaMoment } from '@bendyline/molen-dioramas/client';
 import type { JsonObject, World, WorldTapeSlice } from '@bendyline/molen-kernel/world';
-import type { EngineEvent } from '@bendyline/molen-schema';
+import type { EngineEvent, Keyframe } from '@bendyline/molen-schema';
+import type { EarthCableway } from './cableways';
 import { type AmbientBlock, applyAmbientBlocks } from './clip-ambient';
 
 /** The format id of an Earth clip. */
@@ -62,6 +66,22 @@ export interface EarthClipEnvironment {
   sky?: number;
   /** Seconds the clouds and precipitation were animated at. */
   weather?: number;
+}
+
+/** A scene of the view (`view.dioramas`, an override's, a landmark's) as it was drawn. */
+export interface EarthClipScene {
+  id: string;
+  /** Where the scene's own simulation stood. */
+  moment: DioramaMoment;
+  /** Ticks a second of the scene. */
+  tickRate: number;
+}
+
+/** A cableway of the view (`view.cableways`) as it was drawn. */
+export interface EarthClipCableway {
+  cableway: EarthCableway;
+  /** Seconds on its clock: where its chairs or cabins were. */
+  seconds: number;
 }
 
 /** An event the recorded world emitted, at the clip time of the state that follows it. */
@@ -108,6 +128,14 @@ export interface EarthClip {
   wildlife(t: number): EarthClipWildlife | undefined;
   /** The sky and weather clocks at `t`. */
   environment(t: number): EarthClipEnvironment;
+  /**
+   * The moment a scene stood at, by its id; undefined for one the recording never drew. Where it
+   * was drawn only earlier or later (the player was too far off), it is taken to have run on from
+   * there, up to {@link SCENE_RUNS_ON} seconds.
+   */
+  scene(id: string, t: number): DioramaMoment | undefined;
+  /** The cableways standing at `t`. */
+  cableways(t: number): readonly EarthClipCableway[];
   /** Events between `from` (exclusive) and `to` (inclusive). */
   events(from: number, to: number): EarthClipEvent[];
 }
@@ -121,6 +149,9 @@ export interface RecordedFrame {
   figures: readonly WalkerView[] | undefined;
   wildlife: EarthClipWildlife | undefined;
   environment: EarthClipEnvironment | undefined;
+  /** Absent in clip files written before scenes were recorded. */
+  scenes?: readonly EarthClipScene[] | undefined;
+  cableways?: readonly EarthClipCableway[] | undefined;
 }
 
 /** What a recorder hands over to make a clip. */
@@ -140,6 +171,14 @@ export interface RecordedSpan {
 }
 
 const FRAME_BYTES = 200;
+
+/** Seconds a scene is taken to have run on past the last (or before the first) frame that drew it. */
+export const SCENE_RUNS_ON = 10;
+
+/** An estimate of the heap a scene's kept state holds, bytes. */
+export function sceneStateBytes(state: Keyframe): number {
+  return Object.keys(state.entities).length * 1200;
+}
 
 /** Where a recorded clip keeps its span, for clip-file.ts to write it out. */
 export const RECORDED_SPAN: unique symbol = Symbol('molen.earth.recordedSpan');
@@ -166,29 +205,13 @@ export function recordedClip(span: RecordedSpan): EarthClip {
   /** Ambient ids each target world was given, to remove those that leave. */
   const appliedAmbient = new WeakMap<World, Set<string>>();
 
-  /** Index of the last frame at or before fractional tick `tick`, or -1. */
-  const frameIndex = (tick: number): number => {
-    let lo = 0;
-    let hi = frames.length - 1;
-    let found = -1;
-    while (lo <= hi) {
-      const mid = (lo + hi) >> 1;
-      if ((frames[mid] as RecordedFrame).at <= tick + 1e-9) {
-        found = mid;
-        lo = mid + 1;
-      } else {
-        hi = mid - 1;
-      }
-    }
-    return found;
-  };
   /** The frame before `tick` (or the first) and the one after it, with the blend between. */
   const around = (
     t: number,
   ): { a: RecordedFrame; b: RecordedFrame | undefined; f: number } | undefined => {
     if (frames.length === 0) return undefined;
     const tick = at(t);
-    const i = frameIndex(tick);
+    const i = lastAt(frames, tick);
     if (i < 0) return { a: frames[0] as RecordedFrame, b: undefined, f: 0 };
     const a = frames[i] as RecordedFrame;
     const b = frames[i + 1];
@@ -197,7 +220,27 @@ export function recordedClip(span: RecordedSpan): EarthClip {
   };
 
   let frameBytes = frames.length * FRAME_BYTES;
-  for (const frame of frames) frameBytes += (frame.figures?.length ?? 0) * 160;
+  const states = new Set<Keyframe>();
+  for (const frame of frames) {
+    frameBytes += (frame.figures?.length ?? 0) * 160;
+    for (const { moment } of frame.scenes ?? []) if (moment.from) states.add(moment.from);
+  }
+  for (const state of states) frameBytes += sceneStateBytes(state);
+
+  /** Each scene's frames in order, made when a playback first asks. */
+  let sceneTracks: Map<string, { at: number; scene: EarthClipScene }[]> | undefined;
+  const sceneTrack = (id: string): readonly { at: number; scene: EarthClipScene }[] => {
+    if (sceneTracks === undefined) {
+      sceneTracks = new Map();
+      for (const { at: tick, scenes } of frames)
+        for (const scene of scenes ?? []) {
+          const track = sceneTracks.get(scene.id);
+          if (track === undefined) sceneTracks.set(scene.id, [{ at: tick, scene }]);
+          else track.push({ at: tick, scene });
+        }
+    }
+    return sceneTracks.get(id) ?? [];
+  };
 
   const clip: EarthClip = {
     format: EARTH_CLIP_FORMAT,
@@ -260,6 +303,39 @@ export function recordedClip(span: RecordedSpan): EarthClip {
       return out;
     },
 
+    scene(id, t) {
+      const track = sceneTrack(id);
+      if (track.length === 0) return undefined;
+      const tick = at(t);
+      const i = lastAt(track, tick);
+      const a = track[Math.max(0, i)] as (typeof track)[number];
+      const b = track[i + 1];
+      const { moment, tickRate: rate } = a.scene;
+      const next = b?.scene.moment.tick;
+      // Between two frames that drew it one after the other: the moment between them.
+      if (i >= 0 && b !== undefined && next !== undefined && b.at - a.at <= tickRate / 2) {
+        const passed = next - moment.tick;
+        if (passed >= 0 && passed <= rate)
+          return { ...moment, tick: moment.tick + (passed * (tick - a.at)) / (b.at - a.at) };
+        return moment;
+      }
+      const seconds = (tick - a.at) / tickRate;
+      const ran = Math.max(-SCENE_RUNS_ON, Math.min(SCENE_RUNS_ON, seconds)) * rate;
+      return { ...moment, tick: Math.max(moment.from?.tick ?? 0, moment.tick + ran) };
+    },
+
+    cableways(t) {
+      const span = around(t);
+      if (span === undefined) return [];
+      const { a, b, f } = span;
+      return (a.cableways ?? []).map((stood) => {
+        const next = b?.cableways?.find((other) => other.cableway === stood.cableway)?.seconds;
+        // A skip to the far station moves the clock on at once: nothing between.
+        if (next === undefined || next < stood.seconds || next - stood.seconds > 1) return stood;
+        return { ...stood, seconds: stood.seconds + (next - stood.seconds) * f };
+      });
+    },
+
     events(from, to) {
       return tape
         .events(first + clamp(from) * tickRate, first + clamp(to) * tickRate)
@@ -268,6 +344,23 @@ export function recordedClip(span: RecordedSpan): EarthClip {
   };
   Object.defineProperty(clip, RECORDED_SPAN, { value: span, enumerable: false });
   return clip;
+}
+
+/** Index of the last of `items` (in order) at or before fractional tick `tick`, or -1. */
+function lastAt(items: readonly { at: number }[], tick: number): number {
+  let lo = 0;
+  let hi = items.length - 1;
+  let found = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if ((items[mid] as { at: number }).at <= tick + 1e-9) {
+      found = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return found;
 }
 
 function copyCamera(camera: EarthClipCamera): EarthClipCamera {

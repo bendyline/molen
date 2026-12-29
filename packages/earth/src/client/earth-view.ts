@@ -277,6 +277,7 @@ import {
 import { earthDetailPackage } from './detail-levels';
 import {
   EarthDioramaDirector,
+  type EarthDioramaFrame,
   type EarthDioramaOptions,
   type EarthDioramas,
   EarthLandmarkScenes,
@@ -2208,6 +2209,12 @@ const WALK_BODY_SHOWN = 1.7;
 /** Least time between two reports of detail tiles that could not be read, ms. */
 const DETAIL_REPORT_MS = 30_000;
 /**
+ * Map levels whose place labels `locate` reads: the coarsest that labels every settlement and
+ * district, and one that labels the cities and towns, for those labelled more than a tile off.
+ */
+const LABEL_LEVEL = 12;
+const WIDE_LABEL_LEVEL = 8;
+/**
  * The car or aircraft aboard as a filming shot sees it (stage-film.ts), from its flyby subject:
  * its heading from its velocity while it moves (an aircraft crabbing in a crosswind is filmed
  * along its track), else from its model's +Z; a car is looked at mid-body, an aircraft at its
@@ -3574,6 +3581,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             // Finer building footprints are optional: without them the feature tiles' own stay.
             if (semantic.semantics.buildingDetailError !== undefined)
               report(semantic.semantics.buildingDetailError, 'building detail');
+            // The feature tiles' labels name the settlement and district it reports, wherever the
+            // camera looks: every one at zoom 12 (7-10 km tiles), the cities around at zoom 8.
+            const labels = features?.labels;
+            if (features !== undefined && labels !== undefined)
+              locator.useLabels({
+                level: Math.max(features.minLevel, Math.min(features.maxLevel, LABEL_LEVEL)),
+                ...(features.minLevel <= WIDE_LABEL_LEVEL && features.maxLevel >= LABEL_LEVEL
+                  ? { wideLevel: WIDE_LABEL_LEVEL }
+                  : {}),
+                load: (address, signal) => labels.load(address, signal),
+              });
             // The detail level's roads name the side streets `locate` reports.
             const detailStreets = buildingDetail?.streets;
             if (buildingDetail !== undefined && detailStreets !== undefined)
@@ -8226,6 +8244,60 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       }
     };
 
+    /** What the scenes (`view.dioramas`) need of this frame, live or a playback's. */
+    const sceneFrame = (current: EarthStack): EarthDioramaFrame => ({
+      root: current.stream.object,
+      camera: renderer.camera,
+      position: pose.position,
+      timeMs: Date.now(),
+      toWorld,
+      groundHeight,
+    });
+    /**
+     * Landmarks with a scene of their own (a wheel that turns): the scene stands in for the model
+     * near the viewer, swapped in the frame it appears or goes.
+     */
+    const swapLandmarkScenes = (current: EarthStack, now: number): void => {
+      const worldgen = current.worldgen;
+      landmarkScenes.update({
+        stack: current,
+        now,
+        position: pose.position,
+        toGeo: (x, z) => toLatLon(x, z),
+        ...(worldgen !== undefined
+          ? {
+              frames: (x: number, z: number, radius: number) =>
+                worldgen.structureFrames(x, z, radius),
+              setHidden: (id: string, hidden: boolean) => worldgen.setStructureHidden(id, hidden),
+            }
+          : {}),
+      });
+    };
+    /**
+     * The scenes and cableways of a playback's frame, at the moments the clip recorded them. A
+     * scene the recording never had stands as it starts.
+     */
+    const presentScenes = (
+      current: EarthStack,
+      playing: ClipPlayer,
+      now: number,
+      dt: number,
+    ): void => {
+      const { clip, poseTime: t } = playing;
+      dioramaDirector.present(sceneFrame(current), (id) => clip.scene(id, t) ?? { tick: 0 });
+      swapLandmarkScenes(current, now);
+      const { position } = pose;
+      cableways.present(
+        {
+          root: current.stream.object,
+          toWorld,
+          groundHeight,
+          viewer: { x: position[0], z: position[2] },
+        },
+        clip.cableways(t),
+        dt,
+      );
+    };
     /**
      * A playback's frame (`options.playback`), in place of the live one: the clip's world at the
      * playback's time, drawn by the stack's visuals with nothing simulated or spawned, from the
@@ -8444,6 +8516,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       current.ambient?.render(pose.position, dt);
       const wildlife = clip.wildlife(t);
       if (wildlife !== undefined) current.wildlife?.present(wildlife, pose.position);
+      presentScenes(current, playing, now, dt);
       if (playbackFigures === undefined) {
         playbackFigures = new AmbientFigures(
           (object) => renderer.prepareObject(object),
@@ -8528,6 +8601,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           // Ask the stream again at once, for the same camera.
           streamTime = Number.NEGATIVE_INFINITY;
           sceneryView(current, pose, performance.now(), () => []);
+          presentScenes(current, player, exportNow, 0);
         },
         readiness() {
           const current = stack;
@@ -8541,6 +8615,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               admission: 0,
               structures: 0,
               models: 0,
+              scenes: 0,
             };
           }
           const loading = current.stream.loading();
@@ -8553,6 +8628,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           const models =
             (current.vehicles?.presentPending ?? 0) + (current.aircraft?.presentPending ?? 0);
           const morphing = loading.morphing ?? 0;
+          const scenes = dioramaDirector.loading;
           return {
             ready:
               loading.tiles === 0 &&
@@ -8561,7 +8637,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               incomplete === 0 &&
               admission === 0 &&
               structures === 0 &&
-              models === 0,
+              models === 0 &&
+              scenes === 0,
             tiles: loading.tiles,
             layers: loading.layers,
             morphing,
@@ -8569,9 +8646,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             admission,
             structures,
             models,
+            scenes,
           };
         },
         render() {
+          // A scene that finished loading since the last look stands at this frame's moment too.
+          if (stack !== undefined && anchoring === undefined)
+            presentScenes(stack, player, exportNow, 0);
           sceneryDraw(stack);
           frames++;
         },
@@ -8785,31 +8866,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // Scenes step before the camera (from last frame's place, which only picks the scenes that
       // play), so a rider's eyes are where the seat is drawn this frame.
       if (current !== undefined) {
-        dioramaDirector.update({
-          root: current.stream.object,
-          camera: renderer.camera,
-          position: pose.position,
-          dt,
-          timeMs: Date.now(),
-          toWorld,
-          groundHeight,
-        });
-        // Landmarks with a scene of their own (a wheel that turns): the scene stands in for the
-        // model near the viewer, swapped in the frame it appears or goes.
-        const worldgen = current.worldgen;
-        landmarkScenes.update({
-          stack: current,
-          now,
-          position: pose.position,
-          toGeo: (x, z) => toLatLon(x, z),
-          ...(worldgen !== undefined
-            ? {
-                frames: (x: number, z: number, radius: number) =>
-                  worldgen.structureFrames(x, z, radius),
-                setHidden: (id: string, hidden: boolean) => worldgen.setStructureHidden(id, hidden),
-              }
-            : {}),
-        });
+        dioramaDirector.update({ ...sceneFrame(current), dt });
+        swapLandmarkScenes(current, now);
       }
       if (cableways.size > 0) {
         const { x, z } =
@@ -9060,6 +9118,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             weather: weatherSeconds,
             ...(skyClock !== undefined ? { sky: skyClock.utcMs / 1000 } : {}),
           },
+          scenes: dioramaDirector.moments(),
+          cableways: cableways.moments(),
         });
         recordedRig = rig;
       }
@@ -9854,8 +9914,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const tiles = near?.tiles ?? 0;
         const complete = near?.complete ?? 0;
         const structures = current.worldgen?.structuresPending(radius) ?? 0;
+        // A playback waits for its scenes as for the vehicle its player rides: both are in shot.
         const models =
-          (current.vehicles?.presentPending ?? 0) + (current.aircraft?.presentPending ?? 0);
+          (current.vehicles?.presentPending ?? 0) +
+          (current.aircraft?.presentPending ?? 0) +
+          (player !== undefined ? dioramaDirector.loading : 0);
         // A mode asked for and not yet entered waits in orbit (`pending`) for its ground; an
         // observer is in place once the host has fed it a pose.
         const viewer =

@@ -67,6 +67,6 @@ finer ground arrives the line is hung again.
   [override](earth-view.md#overrides-replacing-mapped-places) whose area is a line and a width. A paved or snowy ground
   patch under each station keeps grass from showing through the deck.
 - It cannot dig: a funicular where the real one runs in a cutting runs over the ground.
-- It makes no sound, and a replay does not record where the carriers were.
+- It makes no sound. (A [replay](earth-replay.md) shows its carriers where they were.)
 - Cable cars in the map tiles are not used to place any.
 - Ropes and carriers are not solid. Towers and decks are.

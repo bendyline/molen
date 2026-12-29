@@ -236,6 +236,12 @@ export interface OpenTerrainPackageSemanticSidecar {
   minLevel: number;
   maxLevel: number;
   source: TerrainPackageSemanticSource;
+  /**
+   * The feature tiles' POIs and place labels alone, at any of these levels, when the features
+   * declare `poi`: names for lookups (the settlement around a point, `EarthView.locate`), not for
+   * drawing. A coarse tile's roads, water and buildings are most of its decode.
+   */
+  labels?: TerrainPackageSemanticSource;
 }
 
 /**
@@ -794,6 +800,13 @@ export async function openTerrainPackageSemantics(
         options.decoder,
         { ...levels, recentTiles },
       ),
+      ...(pkg.features.layers.includes('poi')
+        ? {
+            labels: createTerrainPackageLayerSource(pkg, featuresArchive, options.decoder, levels, [
+              'poi',
+            ]),
+          }
+        : {}),
     };
   }
   let buildingDetail: OpenTerrainPackageBuildingDetail | undefined;
@@ -825,23 +838,24 @@ export async function openTerrainPackageSemantics(
       const detailLayers = (wanted: readonly string[]) =>
         declared.filter((layer) => wanted.includes(layer));
       const streetLayers = detailLayers(['transportation']);
+      const detailLevels = { minLevel: detail.level, maxLevel: detail.level };
       buildingDetail = {
         archive,
         level: detail.level,
-        source: createTerrainPackageBuildingDetailSource(
+        source: createTerrainPackageLayerSource(
           pkg,
           archive,
           options.decoder,
-          detail.level,
+          detailLevels,
           detailLayers(['building', 'poi']),
         ),
         ...(streetLayers.length > 0
           ? {
-              streets: createTerrainPackageBuildingDetailSource(
+              streets: createTerrainPackageLayerSource(
                 pkg,
                 archive,
                 options.decoder,
-                detail.level,
+                detailLevels,
                 streetLayers,
               ),
             }
@@ -860,12 +874,12 @@ export async function openTerrainPackageSemantics(
   };
 }
 
-/** Decode only `layers` from a building-detail archive, at its one level. */
-function createTerrainPackageBuildingDetailSource(
+/** Decode only `layers` from a feature or building-detail archive, at `levels`. */
+function createTerrainPackageLayerSource(
   pkg: TerrainPackageDescriptor,
   archive: TerrainTileArchive,
   decoder: TerrainSemanticTileDecoder,
-  level: number,
+  levels: { minLevel: number; maxLevel: number },
   layers: NonNullable<TerrainPackageDescriptor['features']>['layers'],
 ): TerrainPackageSemanticSource {
   return {
@@ -873,7 +887,9 @@ function createTerrainPackageBuildingDetailSource(
       address: TerrainPyramidTileAddress,
       signal: AbortSignal,
     ): Promise<TerrainSemanticTile | undefined> {
-      if (address.level !== level || signal.aborted || layers.length === 0) return undefined;
+      const { level } = address;
+      if (level < levels.minLevel || level > levels.maxLevel) return undefined;
+      if (signal.aborted || layers.length === 0) return undefined;
       const archiveY = pkg.tileMatrix.scheme === 'tms' ? 2 ** level - 1 - address.z : address.z;
       const archiveTile = await archive.getZxy(level, address.x, archiveY, signal);
       if (archiveTile === undefined || signal.aborted) return undefined;

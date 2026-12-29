@@ -5,9 +5,14 @@
  * shore. Crests follow lines of equal distance to the waterline, so they bend with every bay and
  * point. Lakes and ponds only lap at their edges; still water (canals, rivers, docks and anything
  * narrow, see WATER_CALM_ATTRIBUTE) neither laps nor carries the swell.
+ *
+ * A reef under the sea (water-reef.ts) is drawn here too, below all of that: paler water over its
+ * flat, darker coral heads in it, and a ragged pale rim. It is only color, under the ripples and
+ * the sky they reflect, so it shows from above and is lost toward the horizon, as a reef's is.
  */
 import type * as THREE from 'three';
 import type { Node } from 'three/webgpu';
+import { WATER_REEF_ATTRIBUTE } from './water-reef';
 import {
   WATER_CALM_ATTRIBUTE,
   WATER_CALM_LINE,
@@ -73,6 +78,23 @@ export const WATER_STILL_RIPPLES = 0.45;
  */
 export const WATER_STILL_ROUGHNESS = 0.6;
 
+/**
+ * A reef (see water-reef.ts). Two noises, fixed to the world: `bend` (one repeat in 170 m) makes its
+ * mapped rim ragged, and `coral` (in 38 m) is its heads. Over its flat the water is lighter and
+ * greener by `tint` and `lift`, `flat` of the way; heads darken that by up to `heads`; and along
+ * the rim, where the sea shoals onto it, it is paler by `rim` more.
+ */
+const REEF = {
+  bend: 1 / 170,
+  coral: 1 / 38,
+  ragged: 0.7,
+  tint: [1.22, 1.42, 1.26],
+  lift: [0.02, 0.05, 0.042],
+  flat: 0.6,
+  heads: 0.42,
+  rim: 0.5,
+} as const;
+
 const fract = (value: number): number => value - Math.floor(value);
 const literal = (value: number): string => value.toFixed(6);
 const vec3Literal = (v: readonly number[]): string => `vec3(${v.map(literal).join(', ')})`;
@@ -83,6 +105,8 @@ export interface WaterSurfState {
   time: THREE.IUniform<number>;
   /** Foam noise offsets from the world origin and drift, wrapped: patches xy, grain zw. */
   foam: THREE.IUniform<THREE.Vector4>;
+  /** A reef's two noises' offsets from the world origin, wrapped: they stay where they are. */
+  reef: THREE.IUniform<THREE.Vector4>;
 }
 
 /** Fold time and the floating origin, in double precision, into the surf uniforms. */
@@ -97,6 +121,12 @@ export function updateWaterSurf(
     fract(origin[1] * FOAM_PATCH + FOAM_DRIFT[1] * seconds),
     fract(origin[0] * FOAM_GRAIN + FOAM_DRIFT[2] * seconds),
     fract(origin[1] * FOAM_GRAIN + FOAM_DRIFT[3] * seconds),
+  );
+  state.reef.value.set(
+    fract(origin[0] * REEF.bend),
+    fract(origin[1] * REEF.bend),
+    fract(origin[0] * REEF.coral),
+    fract(origin[1] * REEF.coral),
   );
 }
 
@@ -116,12 +146,15 @@ const LINE_CALM = (1 + WATER_CALM_LINE) / 2;
 export const WATER_SURF_VERTEX_GLSL: string = /* glsl */ `
   attribute vec4 ${WATER_SHORE_ATTRIBUTE};
   attribute float ${WATER_CALM_ATTRIBUTE};
+  attribute float ${WATER_REEF_ATTRIBUTE};
   varying vec4 vTerrainWaterShore;
+  varying float vTerrainWaterReef;
   varying float vTerrainWaterCalm;
 `;
 export const WATER_SURF_VERTEX_MAIN_GLSL: string = /* glsl */ `
   vTerrainWaterShore = ${WATER_SHORE_ATTRIBUTE};
   vTerrainWaterCalm = ${WATER_CALM_ATTRIBUTE};
+  vTerrainWaterReef = ${WATER_REEF_ATTRIBUTE};
   if (${WATER_CALM_ATTRIBUTE} > ${literal(LINE_CALM)})
     transformed.y += ${literal(WATERWAY_DISTANCE_LIFT)} * length((modelViewMatrix * vec4(transformed, 1.0)).xyz);
 `;
@@ -141,14 +174,17 @@ export function waterwayPositionNode(tsl: Tsl): Node<'vec3'> {
 /**
  * Needs WATER_RIPPLES_GLSL (its texture) first. `terrainWaterSurf` returns foam cover, the
  * shallows' strength, and the surf's slope (world X/Z) to add to the water's;
+ * `terrainWaterReefColor` the water's color over a reef;
  * `terrainWaterSwell` how much of the swell the water carries (none where it is still), and
  * `terrainWaterRippleShare` how much of the wind ripples' slope.
  */
 export const WATER_SURF_GLSL: string = /* glsl */ `
   uniform float terrainWaterSurfTime;
   uniform vec4 terrainWaterFoamOffset;
+  uniform vec4 terrainWaterReefOffset;
   varying vec4 vTerrainWaterShore;
   varying float vTerrainWaterCalm;
+  varying float vTerrainWaterReef;
   // Below zero is a pond, as still (see WATER_CALM_ATTRIBUTE).
   float terrainWaterStill() {
     return min(abs(vTerrainWaterCalm), 1.0);
@@ -207,6 +243,22 @@ export const WATER_SURF_GLSL: string = /* glsl */ `
     vec2 slope = away * (-${literal(SURF_HEIGHT * ((2 * Math.PI) / WATER_SURF_SPACING))} *
       sin(phase * 6.2831853) * envelope * surf * resolved * openSea);
     return vec4(foam, shallow, slope);
+  }
+  vec3 terrainWaterReefColor(vec3 color, vec2 position) {
+    if (vTerrainWaterReef <= 0.0) return color;
+    float bend = texture2D(terrainWaterRipples,
+      position * ${literal(REEF.bend)} + terrainWaterReefOffset.xy).b;
+    float coral = texture2D(terrainWaterRipples,
+      position * ${literal(REEF.coral)} + terrainWaterReefOffset.zw).b;
+    float reef = clamp(vTerrainWaterReef, 0.0, 1.0);
+    // Ragged where it comes up, whole well inside, and nothing past the edge's far side.
+    float rise = reef * (1.0 - reef) * 4.0;
+    reef = smoothstep(0.2, 0.8, reef + (bend + coral * 0.5 - 0.75) * ${literal(REEF.ragged)} * rise);
+    float heads = smoothstep(0.5, 0.72, coral * 0.6 + bend * 0.4) * reef;
+    float rim = reef * (1.0 - reef) * 4.0;
+    vec3 over = color * ${vec3Literal(REEF.tint)} + ${vec3Literal(REEF.lift)};
+    float pale = reef * ${literal(REEF.flat)} * (1.0 - ${literal(REEF.heads)} * heads);
+    return mix(color, over, pale + rim * ${literal(REEF.rim)} * (1.0 - pale));
   }
   vec3 terrainWaterShoreColor(vec3 color, vec4 surf) {
     vec3 bank = color * ${vec3Literal(BANK_TINT)} + ${vec3Literal(BANK_LIFT)};
@@ -332,4 +384,42 @@ export function waterSurfNodes(
     ) as unknown as V3;
   };
   return { foam, shallow, slope, swell, rippleShare, roughShare, pond, color };
+}
+
+/**
+ * The TSL of `terrainWaterReefColor`: the water's color, given its color over the open sea. The
+ * attribute is on a tile's water only where a reef is, and a material's program is made for the
+ * attributes its geometry has, so the rest reads 0.
+ */
+export function waterReefNode(
+  tsl: Tsl,
+  state: WaterSurfState,
+  ripples: THREE.Texture,
+  position: V2,
+): (color: V3) => V3 {
+  const { attribute, float, Fn, mix, smoothstep, texture, vec3 } = tsl;
+  const offset = state.reef as unknown as Node<'vec4'>;
+  const noise = (scale: number, from: V2): F =>
+    (texture(ripples, position.mul(scale).add(from) as unknown as V2) as unknown as Node<'vec4'>)
+      .b as unknown as F;
+  const under = (
+    Fn((_: unknown, builder: { hasGeometryAttribute(name: string): boolean }) =>
+      builder.hasGeometryAttribute(WATER_REEF_ATTRIBUTE)
+        ? attribute(WATER_REEF_ATTRIBUTE, 'float')
+        : float(0),
+    ) as unknown as () => F
+  )()
+    .clamp(0, 1)
+    .toVar() as unknown as F;
+  const bend = noise(REEF.bend, offset.xy as unknown as V2).toVar() as unknown as F;
+  const coral = noise(REEF.coral, offset.zw as unknown as V2).toVar() as unknown as F;
+  const rise = under.mul(under.oneMinus()).mul(4);
+  const ragged = bend.add(coral.mul(0.5)).sub(0.75).mul(REEF.ragged).mul(rise);
+  const reef = smoothstep(0.2, 0.8, under.add(ragged)).toVar() as unknown as F;
+  const heads = smoothstep(0.5, 0.72, coral.mul(0.6).add(bend.mul(0.4))).mul(reef);
+  const rim = reef.mul(reef.oneMinus()).mul(4);
+  const pale = reef.mul(REEF.flat).mul(heads.mul(-REEF.heads).add(1)).toVar() as unknown as F;
+  const share = pale.add(rim.mul(REEF.rim).mul(pale.oneMinus()));
+  return (color) =>
+    mix(color, color.mul(vec3(...REEF.tint)).add(vec3(...REEF.lift)), share) as unknown as V3;
 }

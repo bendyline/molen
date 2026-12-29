@@ -350,8 +350,9 @@ describe('shipped global ecological coverage', () => {
     // open-ground, woodland and residential trees deserts and grasslands now carry too, planted
     // only where a canopy map shows them. 3.02 MB with every habitat's pond, lawn and yard colors.
     // 3.03 MB with open ground's shrubs tied to them too. 3.06 MB from 2026-12-28 with town trees of
-    // their own for the forest habitats and the worn ground round houses in every palette.
-    expect(atlasBytes.length + catalogBytes.length).toBeLessThan(3_070_000);
+    // their own for the forest habitats and the worn ground round houses in every palette. 3.07 MB
+    // from 2026-12-29 with the crowns of the closed forests (`stand`).
+    expect(atlasBytes.length + catalogBytes.length).toBeLessThan(3_080_000);
     // 119 KB before the garden and street-level forms (83 of them, and eleven planting rules a
     // habitat); 207 KB with them, 217 KB with the shores and the Woodland Cemetery, 221 KB with
     // the South Asian monsoon habitat (raised 2026-12-14 without sharing lists). Habitats
@@ -362,8 +363,9 @@ describe('shipped global ecological coverage', () => {
     // to what satellites read (leaf-tones.mjs): colors that no longer repeat between plants.
     // 246 KB with each habitat's own ponds, lawns and yards (water-colors.mjs, ground-colors.mjs).
     // 248.5 KB with how tall each rule's trees stand (`standHeight`). 250.5 KB from 2026-12-28 with
-    // the forest habitats' town trees and the worn ground round houses.
-    expect(gzipSync(atlasBytes).length + gzipSync(catalogBytes).length).toBeLessThan(252_000);
+    // the forest habitats' town trees and the worn ground round houses. 253 KB from 2026-12-29 with
+    // the closed forests' crowns.
+    expect(gzipSync(atlasBytes).length + gzipSync(catalogBytes).length).toBeLessThan(255_000);
   });
 
   it('distinguishes representative regions without exporting iconic species to the wrong realm', () => {

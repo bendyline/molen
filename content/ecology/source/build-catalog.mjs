@@ -200,8 +200,8 @@ const plants = [
     'umbrella',
     24,
     18,
-    '#447549',
-    { crownBase: 0.68 },
+    '#55834a',
+    { crownBase: 0.68, bark: '#857b6b' },
   ),
   plant(
     'tropical_emergent',
@@ -210,8 +210,8 @@ const plants = [
     'umbrella',
     35,
     24,
-    '#668449',
-    { crownBase: 0.78, stemRadius: 1.1 },
+    '#648d4d',
+    { crownBase: 0.78, stemRadius: 1.1, bark: '#8d8474' },
   ),
   plant(
     'tropical_understory',
@@ -220,8 +220,8 @@ const plants = [
     'round',
     8,
     7,
-    '#4c814a',
-    { crownBase: 0.2 },
+    '#5a8b4b',
+    { crownBase: 0.2, bark: '#7d7364' },
   ),
   plant(
     'dry_tropical',
@@ -328,6 +328,13 @@ const plants = [
   }),
   plant('cedar', 'Pacific coastal conifer form', 'conifer', 'columnar', 29, 9, '#2f5540', {
     crownBase: 0.12,
+  }),
+  // Japan's cedar and cypress, planted on two fifths of its woods: a narrow crown on a clear trunk,
+  // a fresh green where the Pacific coast's redcedar is nearly black (GSI's photographs of Yoshino
+  // and Odaigahara).
+  plant('sugi', 'Japanese cedar form', 'conifer', 'columnar', 26, 6.5, '#5c8252', {
+    bark: '#7a5f4d',
+    crownBase: 0.35,
   }),
   // Second-growth Douglas-fir self-prunes: a tall clear trunk under a dark, slightly warmer crown
   // than redcedar's blue-green; western hemlock is shorter, fuller and a shade lighter.
@@ -839,6 +846,11 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     // unless a habitat's own matched photographs set them.
     parkDensity = plantedDensity(name, 0, parkTrees, crownScale, forestDensity) ?? 19,
     treeAltitude,
+    // The trees of the habitat's hills, from `uplandFrom` meters up in place of its own, blending
+    // over the 300 m round it.
+    uplandTrees = [],
+    uplandFrom = 500,
+    uplandDensity = forestDensity,
     orchard = ['fruit_tree'],
     wetland = ['reeds'],
     grasslandTrees = 0,
@@ -861,6 +873,11 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     // How sparsely the habitat's towns plant their streets (ScatterDoc.streetTrees): the shares
     // of the street tree plan's row trees and yard trees kept. Absent, all of them.
     streetTrees,
+    // What the canopy of its closed woods is made of (`ScatterRule.stand`): crowns that meet overhead,
+    // the same ones at every distance. Absent, its woods are single trees. The hills' (uplandTrees) are
+    // `uplandStand`, at the same spacing, so where the two blend each place has a tree of one of them.
+    stand,
+    uplandStand,
     // The habitat above it whose scatter this one shares, changing only the rules that differ.
     variantOf,
   } = settings;
@@ -913,7 +930,13 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     'riparian',
   ];
   // Wild and planted trees stand as tall as they were seen to (crops and orchards as they are kept).
-  const fitted = new Set([...treeRules, 'inland_forest', 'residential_trees', 'observed_trees']);
+  const fitted = new Set([
+    ...treeRules,
+    'inland_forest',
+    'upland_forest',
+    'residential_trees',
+    'observed_trees',
+  ]);
   // A planting that follows an observed canopy map (see OBSERVED), or `average` without one.
   const addObserved = (ruleId, classes, names, average, part, extra = {}) => {
     const { density, rule } = followCanopy(names, average, crownScale, part);
@@ -968,6 +991,22 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
       canopy: WOODS_SEEN,
       ...(closedWoods(name) ? { clustering: WOODS.clustering } : {}),
       ...(mangrove ? { nearWater: { maxDistance: 250 } } : {}),
+      ...(uplandTrees.length ? { altitude: { max: uplandFrom, fade: 300 } } : {}),
+      ...(stand ? { stand } : {}),
+    },
+  );
+  add(
+    'upland_forest',
+    ['forest', 'wood'],
+    uplandTrees,
+    woodDensity(name, uplandTrees, crownScale, uplandDensity),
+    'canopy',
+    {
+      notClasses: wildExclusions,
+      canopy: WOODS_SEEN,
+      clustering: WOODS.clustering,
+      altitude: { min: uplandFrom, fade: 300 },
+      ...(uplandStand ? { stand: uplandStand } : {}),
     },
   );
   add('scrub', ['scrub', 'heath'], shrubs, scrubDensity, 'canopy', {
@@ -1592,6 +1631,63 @@ const TROPICAL_TOWNS = {
     ['coconut', 1.5],
   ],
 };
+// What the closed woods of each region are made of (ScatterRule.stand): `[plant, weight, width, height]`,
+// widths in meters and heights as shares of the taller trees' (`standHeight`), which are fitted to
+// those seen from space. `spacing` is what a hectare's canopy trees leave each, understory left out.
+const woodland = (spacing, gaps, crowns) => ({
+  spacing,
+  gaps,
+  crowns: crowns.map(([name, weight, width, height]) => ({
+    model: `molen.ecology.plant.${name}`,
+    weight,
+    width,
+    height,
+  })),
+});
+// The wet tropics' lowland and hill forest. From a drone over the ZF-2 plateau north of Manaus it is
+// some 150 crowns a hectare, 6 to 12 m across and touching, an emergent of 15 to 20 m every fifty
+// meters or so, a palm's star between them and here and there a hole.
+const RAINFOREST_STAND = woodland(8, 0.05, [
+  ['tropical_canopy', 4, [7, 12], [0.74, 0.95]],
+  ['tropical_canopy.spreading', 3, [9, 14], [0.7, 0.9]],
+  ['tropical_canopy.slender', 3, [6, 10], [0.8, 1]],
+  ['tropical_understory', 2, [6, 9], [0.55, 0.78]],
+  ['tropical_emergent', 1, [14, 20], [1, 1.25]],
+  ['forest_palm', 1, [5.5, 7.5], [0.55, 0.8]],
+]);
+// Elsewhere holes follow how closed the region's mapped woods were measured (woodsClosure): what they
+// leave open is rides, felled stands and thin ground for the most part, and gaps of a tree or two for
+// about two fifths of it. The wood's
+// own species come first, so a tile with room for few models shows them.
+const closedWood = (name, spacing, crowns) =>
+  woodland(spacing, Math.round((100 - woodsClosure[name]) * 0.4) / 100, crowns);
+const OAK_WOOD = [
+  ['oak', 3, [7.4, 11.4], [0.74, 0.95]],
+  ['beech', 2, [6.8, 10.4], [0.82, 1.04]],
+  ['oak.spreading', 1, [9.5, 13.5], [0.7, 0.9]],
+  ['beech.slender', 1, [5.6, 8.4], [0.86, 1.06]],
+  ['birch', 1, [4.4, 6.6], [0.68, 0.9]],
+];
+// Spruce and fir of a managed hill stand: narrow, a few of them well over the rest.
+const HILL_CONIFERS = [
+  ['spruce', 5, [4.4, 6.6], [0.76, 1]],
+  ['fir', 3, [5, 7.4], [0.8, 1.04]],
+  ['spruce.slender', 2, [3.8, 5.6], [0.84, 1.1]],
+  ['beech', 1.5, [6.4, 9.6], [0.66, 0.86]],
+];
+const PACIFIC_CONIFERS = [
+  ['douglas_fir', 4, [6, 9.5], [0.84, 1.08]],
+  ['cedar', 3, [5.8, 8.6], [0.68, 0.94]],
+  ['douglas_fir.slender', 2, [5, 7.4], [0.9, 1.16]],
+  ['hemlock', 2, [5, 8], [0.66, 0.96]],
+  ['bigleaf_maple', 1, [8, 12], [0.48, 0.66]],
+  ['alder', 1, [5.5, 8.5], [0.44, 0.62]],
+];
+const SOUTHERN_BEECHES = [
+  ['southern_beech', 4, [6.5, 10.5], [0.76, 1]],
+  ['southern_beech.spreading', 2, [8.5, 12.5], [0.7, 0.92]],
+  ['southern_beech.slender', 2, [5, 8], [0.82, 1.08]],
+];
 habitat('ice', 'Bare rock and ice', { biomes: [0] }, [], [], [], {
   forestDensity: 0,
   openDensity: 0,
@@ -1606,7 +1702,7 @@ habitat(
   [['tropical_canopy', 5], 'tropical_emergent', 'forest_palm'],
   ['tropical_understory'],
   ['fern'],
-  { surface: wet, forestDensity: 190, ...TROPICAL_TOWNS },
+  { surface: wet, forestDensity: 190, stand: RAINFOREST_STAND, ...TROPICAL_TOWNS },
 );
 // The rainforest's plants with the earth of Africa's humid towns (africanHumidTowns): the moist
 // forest ecoregions of the west, the Congo basin, the east coast and Madagascar. South Africa's
@@ -1643,6 +1739,11 @@ habitat(
     // Mexico City, Guadalajara's hills, Tegucigalpa: ash, jacaranda, privet and Indian laurel.
     parkTrees: [['street_maple', 3], ['avenue_evergreen', 2], 'pine'],
     homeTrees: [['street_maple', 3], ['tropical_understory', 3], 'avenue_evergreen'],
+    stand: closedWood('tropical_conifers', 6, [
+      ['pine', 3, [5.5, 8.5], [0.76, 0.98]],
+      ['pine.slender', 2, [4.6, 7], [0.84, 1.08]],
+      ['pine.spreading', 1, [7, 10], [0.72, 0.94]],
+    ]),
   },
 );
 habitat(
@@ -1652,6 +1753,7 @@ habitat(
   [['oak', 3], ['beech', 2], 'birch'],
   ['scrub'],
   ['grass', 'fern'],
+  { stand: closedWood('temperate', 6.5, OAK_WOOD) },
 );
 habitat(
   'temperate_conifers',
@@ -1668,6 +1770,12 @@ habitat(
     // Mountain towns plant maple, ash and birch among the conifers they kept.
     parkTrees: [['street_maple', 2], ['pine', 2], 'fir', 'birch'],
     homeTrees: [['street_maple', 4], ['pine', 2], 'fir', 'birch'],
+    stand: closedWood('temperate_conifers', 5.2, [
+      ['fir', 3, [4, 6.4], [0.78, 1.02]],
+      ['pine', 3, [5, 8], [0.74, 0.95]],
+      ['fir.slender', 2, [3.4, 5], [0.86, 1.12]],
+      ['pine.slender', 1, [4.2, 6.4], [0.82, 1.02]],
+    ]),
   },
 );
 habitat(
@@ -1677,7 +1785,17 @@ habitat(
   [['spruce', 4], 'birch', 'larch'],
   ['heath'],
   ['alpine_grass'],
-  { surface: cold, forestDensity: 125, parkTrees: ['birch', 'spruce'] },
+  {
+    surface: cold,
+    forestDensity: 125,
+    parkTrees: ['birch', 'spruce'],
+    stand: closedWood('boreal', 4.4, [
+      ['spruce', 3, [3, 4.8], [0.7, 0.98]],
+      ['spruce.slender', 3, [2.6, 3.8], [0.76, 1.08]],
+      ['birch', 1, [3.6, 5.4], [0.62, 0.84]],
+      ['larch', 1, [3.4, 5], [0.76, 1]],
+    ]),
+  },
 );
 habitat(
   'savanna',
@@ -1943,7 +2061,16 @@ habitat(
   [['southern_beech', 4], 'podocarp'],
   ['scrub'],
   ['fern'],
-  { priority: 40, surface: wet, forestDensity: 170, ...SOUTHERN_TOWNS },
+  {
+    priority: 40,
+    surface: wet,
+    forestDensity: 170,
+    ...SOUTHERN_TOWNS,
+    stand: closedWood('southern_beech_forest', 6.5, [
+      ...SOUTHERN_BEECHES,
+      ['podocarp', 2, [6, 10], [0.9, 1.2]],
+    ]),
+  },
 );
 habitat(
   'nz_northern_forest',
@@ -1959,6 +2086,11 @@ habitat(
     forestDensity: 170,
     treeAltitude: { max: 1500 },
     ...SOUTHERN_TOWNS,
+    stand: closedWood('nz_northern_forest', 6.5, [
+      ['podocarp', 3, [6.5, 11], [0.84, 1.1]],
+      ['southern_beech', 3, [6.5, 10.5], [0.66, 0.88]],
+      ['podocarp.slender', 1, [5, 8], [0.92, 1.18]],
+    ]),
   },
 );
 habitat(
@@ -2007,6 +2139,7 @@ habitat(
     residentialTrees: 80,
     openTrees: 90,
     crownScale: 1.4,
+    stand: closedWood('pacific_coastal', 6.4, PACIFIC_CONIFERS),
   },
 );
 // The hypermaritime north coast (southeast Alaska, Haida Gwaii) lies beyond Douglas-fir and
@@ -2028,6 +2161,13 @@ habitat(
     residentialTrees: 40,
     openTrees: 60,
     crownScale: 1.4,
+    stand: closedWood('pacific_hypermaritime', 6.6, [
+      ['hemlock', 4, [5.6, 8.8], [0.64, 0.9]],
+      ['sitka_spruce', 3, [7, 10.6], [0.84, 1.1]],
+      ['cedar', 2, [6.4, 9.4], [0.66, 0.92]],
+      ['hemlock.slender', 1, [4.6, 7], [0.74, 1]],
+      ['alder', 1, [5.5, 8.5], [0.38, 0.55]],
+    ]),
   },
 );
 habitat(
@@ -2187,7 +2327,13 @@ habitat(
   [['tropical_canopy', 5], 'forest_palm', 'tropical_emergent'],
   ['tropical_understory', 'bamboo'],
   ['fern'],
-  { priority: 20, surface: wet, forestDensity: 190, ...TROPICAL_TOWNS },
+  {
+    priority: 20,
+    surface: wet,
+    forestDensity: 190,
+    stand: RAINFOREST_STAND,
+    ...TROPICAL_TOWNS,
+  },
 );
 // The Gangetic plains and the East Deccan are monsoon country: moist deciduous forest where any
 // is left (sal stands), and otherwise farmland, village groves and avenues of mango, neem, peepal
@@ -2215,7 +2361,12 @@ habitat(
   [['tropical_canopy', 4], 'forest_palm'],
   ['tropical_understory'],
   ['fern'],
-  { priority: 20, surface: wet, parkTrees: ['coconut', 'tropical_understory'] },
+  {
+    priority: 20,
+    surface: wet,
+    stand: RAINFOREST_STAND,
+    parkTrees: ['coconut', 'tropical_understory'],
+  },
 );
 habitat(
   'southern_rainforest',
@@ -2224,7 +2375,13 @@ habitat(
   ['southern_beech'],
   ['scrub'],
   ['fern'],
-  { priority: 20, surface: wet, forestDensity: 170, ...SOUTHERN_TOWNS },
+  {
+    priority: 20,
+    surface: wet,
+    forestDensity: 170,
+    ...SOUTHERN_TOWNS,
+    stand: closedWood('southern_rainforest', 6.5, SOUTHERN_BEECHES),
+  },
 );
 habitat(
   'siberian_boreal',
@@ -2233,12 +2390,26 @@ habitat(
   [['larch', 3], ['spruce', 3], 'birch'],
   ['heath'],
   ['alpine_grass'],
-  { priority: 20, surface: cold, forestDensity: 120 },
+  {
+    priority: 20,
+    surface: cold,
+    forestDensity: 120,
+    stand: closedWood('siberian_boreal', 4.4, [
+      ['larch', 3, [3.4, 5.2], [0.76, 1.02]],
+      ['spruce', 2, [3, 4.8], [0.7, 0.98]],
+      ['spruce.slender', 1, [2.6, 3.8], [0.76, 1.08]],
+      ['birch', 1, [3.6, 5.4], [0.62, 0.84]],
+    ]),
+  },
 );
+// The hills of Japan, Korea's south and the Yangtze's are conifer more often than not: two fifths of
+// Japan's woods are planted cedar and cypress, and Yakushima's cedars begin at 500 m. The Nansei
+// islands (251) are filed with Indomalaya's rainforest, but theirs is this forest: evergreen oak and
+// laurel, no taller than 20 m, where the rainforest's emergents and forest palms stood.
 habitat(
   'east_asian_evergreen',
   'East Asian warm evergreen forest',
-  { ecoregions: [642, 643, 657, 670, 680, 681, 682] },
+  { ecoregions: [251, 642, 643, 657, 670, 680, 681, 682] },
   [['warm_evergreen', 5], 'maple'],
   ['scrub', 'bamboo'],
   ['fern'],
@@ -2251,6 +2422,20 @@ habitat(
       ['maple', 2],
     ],
     crownScale: 1.2,
+    uplandTrees: [['sugi', 5], ['warm_evergreen', 2], 'maple'],
+    uplandFrom: 400,
+    uplandDensity: 260,
+    stand: closedWood('east_asian_evergreen', 5.8, [
+      ['warm_evergreen', 5, [6, 9.5], [0.76, 0.98]],
+      ['warm_evergreen.spreading', 2, [7.5, 11], [0.7, 0.92]],
+      ['maple', 1, [5.5, 8], [0.56, 0.76]],
+    ]),
+    uplandStand: closedWood('east_asian_evergreen', 5.8, [
+      ['sugi', 4, [4.4, 6.6], [0.8, 1.02]],
+      ['warm_evergreen', 2, [6, 9], [0.52, 0.7]],
+      ['sugi.slender', 2, [3.8, 5.4], [0.88, 1.12]],
+      ['maple', 1, [5.5, 8], [0.4, 0.54]],
+    ]),
   },
 );
 habitat(
@@ -2260,7 +2445,17 @@ habitat(
   [['oak', 3], ['beech', 2], ['maple', 2], 'birch'],
   ['scrub'],
   ['fern', 'grass'],
-  { priority: 40, forestDensity: 145, parkTrees: ['maple', 'oak'] },
+  {
+    priority: 40,
+    forestDensity: 145,
+    parkTrees: ['maple', 'oak'],
+    stand: closedWood('east_asian_deciduous', 6.5, [
+      ['oak', 3, [6.5, 10.5], [0.74, 0.95]],
+      ['beech', 2, [6, 9.5], [0.82, 1.04]],
+      ['maple', 2, [5.6, 8.6], [0.6, 0.82]],
+      ['birch', 1, [3.8, 5.8], [0.68, 0.9]],
+    ]),
+  },
 );
 
 // Europe's lowland towns and farmland hold about a third of the trees the eastern United States'
@@ -2272,7 +2467,20 @@ habitat(
   [['oak', 3], ['beech', 2], 'birch'],
   ['scrub'],
   ['grass', 'fern'],
-  { variantOf: 'temperate', priority: 20 },
+  {
+    variantOf: 'temperate',
+    priority: 20,
+    // The Black Forest, the Vosges, the Jura, the Harz and the Bohemian hills are spruce and fir
+    // with beech among them; drawn as the lowland's oaks they were neither dark nor pointed.
+    uplandTrees: [
+      ['spruce', 5],
+      ['fir', 3],
+      ['beech', 2],
+    ],
+    uplandDensity: 420,
+    stand: closedWood('european_broadleaf', 5.6, OAK_WOOD),
+    uplandStand: closedWood('european_broadleaf', 5.6, HILL_CONIFERS),
+  },
 );
 // Britain, Ireland, the Low Countries and Atlantic France: the same towns on ground that stays green.
 habitat(
@@ -2282,7 +2490,7 @@ habitat(
   [['oak', 3], ['beech', 2], 'birch'],
   ['scrub'],
   ['grass', 'fern'],
-  { variantOf: 'temperate', priority: 40 },
+  { variantOf: 'temperate', priority: 40, stand: closedWood('atlantic_lowland', 6.5, OAK_WOOD) },
 );
 // RESOLVE files the eastern prairies, the southeastern coastal plain, the Pampas and the Willamette
 // under temperate grassland, for what grew there before the plough. What stands there now is town
@@ -2319,6 +2527,12 @@ habitat(
     forestDensity: 165,
     parkTrees: [['oak', 3], ['pine', 2], 'warm_evergreen'],
     riparian: [['willow', 2], 'cottonwood'],
+    stand: closedWood('southeastern_pine', 6, [
+      ['pine', 4, [5, 8], [0.8, 1.02]],
+      ['oak', 2, [6.5, 10], [0.56, 0.76]],
+      ['pine.slender', 1, [4.4, 6.6], [0.86, 1.1]],
+      ['warm_evergreen', 1, [6, 9], [0.52, 0.72]],
+    ]),
   },
 );
 // The north woods, from Lake Superior to Maine and the Maritimes: spruce and fir among birch, maple
@@ -2336,6 +2550,14 @@ habitat(
     forestDensity: 175,
     parkTrees: [['maple', 2], ['spruce', 2], 'birch', 'pine'],
     riparian: [['alder', 2], 'birch'],
+    stand: closedWood('northwoods', 5.4, [
+      ['spruce', 2, [4, 6.2], [0.76, 1.02]],
+      ['birch', 2, [5.4, 8], [0.72, 0.92]],
+      ['maple', 2, [6.8, 10], [0.74, 0.94]],
+      ['pine', 1, [6.2, 9.4], [0.9, 1.16]],
+      ['maple.spreading', 1, [8, 11], [0.7, 0.9]],
+      ['spruce.slender', 1, [3.4, 5], [0.82, 1.08]],
+    ]),
   },
 );
 // The Pampas had no trees of their own: estancia groves, windbreaks and avenues are planted
@@ -2371,6 +2593,11 @@ habitat(
     residentialTrees: 50,
     openTrees: 45,
     crownScale: 1.2,
+    stand: closedWood('willamette', 6.4, [
+      ['douglas_fir', 4, [6, 9.5], [0.84, 1.08]],
+      ['oak', 2, [7, 11], [0.42, 0.56]],
+      ['bigleaf_maple', 1, [8, 12], [0.48, 0.64]],
+    ]),
   },
 );
 // Caribbean Venezuela and Colombia, the Netherlands Antilles and the Motagua valley: dry forest and
@@ -2520,6 +2747,8 @@ scatters.push({
         return {
           ...rule,
           populations: populations([['scots_pine_woodland', 8], 'birch', 'spruce']),
+          // A burial ground under single tall pines, not a closed wood.
+          stand: undefined,
         };
       // Managed burial areas are open between the trunks, with low shrubs and ground plants.
       if (rule.id === 'brush_layer')

@@ -27,6 +27,25 @@ export interface DioramaDefinition {
   config?: JsonObject;
 }
 
+/**
+ * A moment of a scene's own simulation: what a recording keeps of it, and all a playback needs to
+ * show it again. A scene is deterministic, so its tick is its state.
+ */
+export interface DioramaMoment {
+  /** The tick drawn, fractional between two of them. */
+  tick: number;
+  /**
+   * The scene's state at a tick at or before `tick`, which spares a playback the ticks before it.
+   * Without one (a scene whose scripts must run from the start) it is played from its first tick.
+   */
+  from?: Keyframe;
+}
+
+/** What a seek changed: everything, after a jump, or what the ticks played changed. */
+export type DioramaSeek =
+  | { keyframe: Keyframe; delta?: undefined }
+  | { delta: Delta; keyframe?: undefined };
+
 /** Small synchronous bridge, usable in Node and by the browser visual. */
 export interface DioramaPlayback {
   readonly tick: number;
@@ -34,6 +53,12 @@ export interface DioramaPlayback {
   keyframe(): Keyframe;
   /** Fixed ticks, with at most 0.2 seconds of catch-up per call. */
   advance(seconds: number): Delta | undefined;
+  /**
+   * Go to a whole tick, back or on, and return what changed (undefined when already there). It
+   * plays every tick between, from here, from `from` (a keyframe of this scene at or before
+   * `tick`) or from the start, whichever is nearest.
+   */
+  seek(tick: number, from?: Keyframe): DioramaSeek | undefined;
   dispose(): void;
 }
 
@@ -109,6 +134,15 @@ export interface DioramaInstance {
    * transform, drawn or not (a wheel's hub). Undefined for an unknown entity.
    */
   pose?(entity: string): DioramaPose | undefined;
+  /** The moment drawn now, for a recording. */
+  moment?(): DioramaMoment;
+  /**
+   * Draw the scene as it stood at a recorded moment, in place of `update`: a playback's scene is
+   * shown moments, in any order, and never stepped by the clock.
+   */
+  present?(moment: DioramaMoment): void;
+  /** Ticks a second of the scene. */
+  readonly tickRate?: number;
   dispose(): void;
 }
 

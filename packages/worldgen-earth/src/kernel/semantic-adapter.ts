@@ -16,6 +16,7 @@ import {
   type TerrainSemanticTile,
   transportKind,
   waterwayWidth,
+  woodsOverParks,
 } from '@bendyline/molen-terrain/kernel';
 import {
   type ArchStyleDoc,
@@ -298,7 +299,8 @@ export function scatterRequestFromTile(
   const country: ScatterPolygon[] = [];
   const extents: ScatterPolygon[] = [];
   const physicalCover: ScatterPolygon[] = [];
-  for (const feature of tile.landcover) {
+  // Trees stand on the ground the material paints: a park's woods, not the lawn mapped over them.
+  for (const feature of woodsOverParks(tile.landcover)) {
     if (isLandcoverDesignation(feature)) continue;
     const label = landcoverLabel(feature);
     // The class the ground material paints this polygon as, for `crowns` rules.
@@ -374,9 +376,28 @@ export function scatterRequestFromTile(
       originX: -geom.originX,
       originZ: -geom.originZ,
       unitsPerMeter: 1 / geom.metersPerUnit,
+      ...standLattice(geom),
     },
     keep,
   };
+}
+
+/** The widest cell closed woods are laid out on, projected units: 38 m on a web-mercator pyramid. */
+const STAND_CELL = 54;
+/** The most of them across a finest tile: past that, whole trees would be asked for as patches. */
+const STAND_CELLS = 32;
+
+/**
+ * The lattice of closed woods (`ScatterFrame.cell`): a finest tile halved until its cells are a few
+ * crowns across, so that each tile's patches end where it does, whatever its level. None where the
+ * finest tiles are so large (over 1.2 km) that a patch there would hold many cells.
+ */
+function standLattice(geom: TileGeometry): { cell?: number } {
+  const finest = geom.size / geom.metersPerUnit / 2 ** geom.levelBelowMax;
+  if (!(finest > 0) || !Number.isFinite(finest)) return {};
+  let cells = 1;
+  while (finest / cells > STAND_CELL) cells *= 2;
+  return cells <= STAND_CELLS ? { cell: finest / cells } : {};
 }
 
 /**

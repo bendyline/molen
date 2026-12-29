@@ -794,6 +794,36 @@ describe('building detail in a terrain package', () => {
     expect(without.semantics.buildingDetail?.streets).toBeUndefined();
   });
 
+  it('opens a labels-only source on the feature tiles, at any of their levels, when they carry POIs', async () => {
+    const contexts: string[] = [];
+    const decoder = {
+      decode(data: Uint8Array, context: { address: { level: number }; layers: readonly string[] }) {
+        contexts.push(
+          `${new TextDecoder().decode(data)}@${context.address.level}:${context.layers}`,
+        );
+        return tileWith([]);
+      },
+    };
+    const open = async (layers: NonNullable<TerrainPackageDescriptor['features']>['layers']) => {
+      const pkg = descriptor();
+      if (!pkg.features) throw new Error('fixture needs features');
+      pkg.features.layers = layers;
+      return createTerrainPackageSemanticLayers(pkg, {
+        featuresArchive: archive(0, 9, 'coarse'),
+        buildingDetailArchive: archive(11, 11, 'detail'),
+        decoder,
+      });
+    };
+    const labels = (await open(['water', 'building', 'poi'])).semantics.features?.labels;
+    const signal = new AbortController().signal;
+    expect(await labels?.load({ level: 9, x: 5, z: 6 }, signal)).toBeDefined();
+    expect(await labels?.load({ level: 4, x: 1, z: 1 }, signal)).toBeDefined();
+    // Past the archive's last level there is nothing to read.
+    expect(await labels?.load({ level: 10, x: 5, z: 6 }, signal)).toBeUndefined();
+    expect(contexts).toEqual(['coarse@9:poi', 'coarse@4:poi']);
+    expect((await open(['building'])).semantics.features?.labels).toBeUndefined();
+  });
+
   it('draws the detail level’s roads where the pyramid reaches it, and the coarse roads above', async () => {
     const render = async (maxLevel: number, level: number, editRoads = false) => {
       const pkg = descriptor();

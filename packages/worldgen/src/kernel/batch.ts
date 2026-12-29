@@ -26,6 +26,7 @@ import {
   type SignPlacement,
   signMeshTransferables,
 } from './sign-mesh';
+import type { StandSet } from './stands';
 import { packIdentity, type ResolvedStylePack } from './stylepack';
 import { turfCoverArea } from './turf';
 import {
@@ -122,6 +123,11 @@ export interface WorldgenBatchOutput {
    * none grows.
    */
   turf?: TurfCover;
+  /**
+   * The closed woods of `stand` rules, as patches of crowns (`createStands`); absent without a
+   * `ScatterFrame.cell` and a `maxStands` budget, or where none stands.
+   */
+  stands?: StandSet[];
   /** Named storefront signs as one mesh; drawn with the glyph atlas's texture. */
   signs?: SignMeshBuffers;
   /** Free-standing signs as one mesh of their own, drawn the same way. */
@@ -288,6 +294,7 @@ export function hashWorldgenOutput(
   near?: NearPlacements,
   turf?: TurfCover,
   boards?: SignMeshBuffers,
+  stands?: readonly StandSet[],
 ): string {
   const parts: Uint8Array[] = [];
   if (buildings !== undefined) {
@@ -341,6 +348,15 @@ export function hashWorldgenOutput(
       ),
     );
     for (const array of [turf.rowStart, turf.runSward, turf.runEnd])
+      parts.push(new Uint8Array(array.buffer, array.byteOffset, array.byteLength));
+  }
+  for (const set of stands ?? []) {
+    parts.push(
+      new TextEncoder().encode(
+        `${set.setId}|${set.count}|${set.span}|${set.across}|${set.cell}|${set.standHeight}|${JSON.stringify(set.stand)}`,
+      ),
+    );
+    for (const array of [set.data, set.masks, ...(set.ground ? [set.ground] : [])])
       parts.push(new Uint8Array(array.buffer, array.byteOffset, array.byteLength));
   }
   let total = 0;
@@ -1038,6 +1054,7 @@ export function* generateWorldgenBatchSteps(
     (scatterId !== undefined ? pack.scatters[scatterId] : undefined);
   let near: NearPlacements | undefined;
   let turf: TurfCover | undefined;
+  let stands: StandSet[] | undefined;
   if (input.scatter !== undefined && scatterDoc !== undefined) {
     const scattered = yield* sampleScatterSteps({
       request: input.scatter,
@@ -1081,6 +1098,7 @@ export function* generateWorldgenBatchSteps(
           ? { maxNearInstances: budgets.maxNearInstances }
           : {}),
         ...(budgets.maxTurfCells !== undefined ? { maxTurfCells: budgets.maxTurfCells } : {}),
+        ...(budgets.maxStands !== undefined ? { maxStands: budgets.maxStands } : {}),
       },
       tier: baseTier,
     });
@@ -1113,6 +1131,7 @@ export function* generateWorldgenBatchSteps(
     }
     near = scattered.near;
     turf = scattered.turf;
+    stands = scattered.stands;
   }
   if (buildings !== undefined) {
     stats.vertices = buildings.vertexCount;
@@ -1137,6 +1156,9 @@ export function* generateWorldgenBatchSteps(
       turf.rowStart.byteLength + turf.runSward.byteLength + turf.runEnd.byteLength;
     stats.turfArea = turfCoverArea(turf);
   }
+  for (const set of stands ?? [])
+    stats.instanceBytes +=
+      set.data.byteLength + set.masks.byteLength + (set.ground?.byteLength ?? 0);
   const packedSolids = solids.finalize();
   return {
     ...(buildings !== undefined ? { buildings } : {}),
@@ -1144,6 +1166,7 @@ export function* generateWorldgenBatchSteps(
     placements,
     ...(near !== undefined ? { near } : {}),
     ...(turf !== undefined ? { turf } : {}),
+    ...(stands !== undefined ? { stands } : {}),
     ...(signs !== undefined ? { signs } : {}),
     ...(boards !== undefined ? { boards } : {}),
     records,
@@ -1151,7 +1174,7 @@ export function* generateWorldgenBatchSteps(
     hash:
       input.hashOutput === false
         ? ''
-        : hashWorldgenOutput(buildings, placements, signs, near, turf, boards),
+        : hashWorldgenOutput(buildings, placements, signs, near, turf, boards, stands),
   };
 }
 
@@ -1197,6 +1220,9 @@ export function worldgenTransferables(output: WorldgenBatchOutput): ArrayBuffer[
       if (array.buffer instanceof ArrayBuffer) buffers.push(array.buffer);
   if (output.turf !== undefined)
     for (const array of [output.turf.rowStart, output.turf.runSward, output.turf.runEnd])
+      if (array.buffer instanceof ArrayBuffer) buffers.push(array.buffer);
+  for (const set of output.stands ?? [])
+    for (const array of [set.data, set.masks, ...(set.ground ? [set.ground] : [])])
       if (array.buffer instanceof ArrayBuffer) buffers.push(array.buffer);
   buffers.push(...signMeshTransferables(output.signs), ...signMeshTransferables(output.boards));
   return buffers;

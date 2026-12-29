@@ -182,6 +182,43 @@ describe('scatter sampling', () => {
     for (const z of limited) expect(before.has(z.toFixed(4))).toBe(true);
   });
 
+  it('hands a hillside from one rule to the next through a fade of altitude', () => {
+    const hillside = { ...FLAT_GROUND, sampleHeight: (_x: number, z: number): number => z };
+    const run = (altitude?: { min?: number; max?: number; fade?: number }): number[] => {
+      const document = structuredClone(doc);
+      if (altitude !== undefined) for (const rule of document.rules) rule.altitude = altitude;
+      return samplePlacements({
+        request: request([0, 0, 200, 1000]),
+        doc: document,
+        pack: identity,
+        ground: hillside,
+        budget,
+        tier: 0,
+      }).flatMap((set) =>
+        Array.from({ length: set.count }, (_, i) => set.data[i * PLACEMENT_STRIDE + 2] as number),
+      );
+    };
+    const count = (heights: number[], from: number, to: number): number =>
+      heights.filter((z) => z >= from && z < to).length;
+    const open = run();
+    // The fade is centred on the limit: half of it below, half above.
+    const low = run({ max: 500, fade: 300 }),
+      high = run({ min: 500, fade: 300 });
+    expect(count(low, 0, 350)).toBe(count(open, 0, 350));
+    expect(count(low, 650, 1000)).toBe(0);
+    expect(count(high, 0, 350)).toBe(0);
+    expect(count(high, 650, 1000)).toBe(count(open, 650, 1000));
+    const share = count(low, 350, 650) / count(open, 350, 650);
+    expect(share).toBeGreaterThan(0.35);
+    expect(share).toBeLessThan(0.65);
+    expect(count(low, 350, 450)).toBeGreaterThan(count(low, 550, 650));
+    // Survivors stand where they stood without a limit.
+    const before = new Set(open.map((z) => z.toFixed(4)));
+    for (const z of [...low, ...high]) expect(before.has(z.toFixed(4))).toBe(true);
+    // Without a fade the limit is a hard edge.
+    expect(count(run({ max: 500 }), 500, 1000)).toBe(0);
+  });
+
   it('adds independent forms without losing coverage or species under a tight model budget', () => {
     const varied = structuredClone(doc);
     for (const rule of varied.rules)

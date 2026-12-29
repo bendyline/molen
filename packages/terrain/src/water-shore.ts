@@ -20,6 +20,7 @@ import {
   TERRAIN_WATER_SHORE_WET,
   type TerrainWaterShores,
 } from './water-depth';
+import { WATER_REEF_ATTRIBUTE, WaterReefs } from './water-reef';
 
 /**
  * The water's shore attribute, four floats a vertex: closeness to the waterline
@@ -239,10 +240,15 @@ const SHORE_WET_PIECES = 16;
 /** Cells along a side of the grid a tile's waters are found in for its shores (`shores`). */
 const WET_GRID = 32;
 
-/** A water body as the tile draws it: its outline (tile units) and flat level. */
+/** A water body as the tile draws it: its outline (tile units) and level. */
 export interface WaterShoreBody {
   polygon: TerrainSemanticPolygon;
   height: number;
+  /**
+   * Its height at a point of the tile (metres from its corner), where it falls along its course
+   * (`TerrainWaterStage.flow`); `height` is then only the middle's.
+   */
+  heightAt?: (x: number, z: number) => number;
   /** An authored stage: drawn at its level to its edge, banked down to lower ground. */
   fixedStage?: boolean;
   /** At sea level: exposed to the open sea's surf. */
@@ -252,6 +258,78 @@ export interface WaterShoreBody {
   subclass?: string;
   /** How far the whole body reaches, in meters, where it was read whole (`TerrainWaterStage`). */
   span?: number;
+}
+
+/** The height a body's surface is drawn at, at a point of the tile in metres. */
+export const waterHeightAt = (
+  body: Pick<WaterShoreBody, 'height' | 'heightAt'>,
+  x: number,
+  z: number,
+): number => (body.heightAt === undefined ? body.height : body.heightAt(x, z));
+
+/** A river within this many metres of the water it meets runs on into it (see `waterJoins`). */
+const JOINED = 0.35;
+
+/**
+ * The edges of a tile's waters across which another lies at the same height: no shore and no bank
+ * between them. By body, ring and edge. Flat waters are one surface only at exactly one level; a
+ * falling river meets the water it comes to at its height, but for what the two were read apart.
+ */
+export function waterJoins(
+  waters: readonly Pick<WaterShoreBody, 'polygon' | 'height' | 'heightAt'>[],
+  size: number,
+): (body: number, ring: number, edge: number) => boolean {
+  if (!waters.some(({ heightAt }) => heightAt !== undefined)) {
+    const joined = coLevelWaterEdges(waters);
+    return (body, ringIndex, edge) => {
+      const { polygon, height } = waters[body] as (typeof waters)[number];
+      const edges = joined.get(height);
+      if (edges === undefined) return false;
+      const ring = [polygon.outer, ...(polygon.holes ?? [])][ringIndex] as TerrainSemanticPoint[];
+      const waterOnLeft = ringSignedArea(ring) > 0 === (ringIndex === 0);
+      const a = ring[edge] as TerrainSemanticPoint,
+        b = ring[(edge + 1) % ring.length] as TerrainSemanticPoint;
+      return edges.has(waterOnLeft ? waterEdgeKey(b, a) : waterEdgeKey(a, b));
+    };
+  }
+  // The bodies with water on the left of each directed edge.
+  const sides = new Map<string, number[]>();
+  const keys = waters.map(({ polygon }, body) =>
+    [polygon.outer, ...(polygon.holes ?? [])].map((ring, ringIndex) => {
+      const waterOnLeft = ringSignedArea(ring) > 0 === (ringIndex === 0);
+      return ring.map((a, i) => {
+        const b = ring[(i + 1) % ring.length] as TerrainSemanticPoint;
+        const [own, facing] = waterOnLeft
+          ? [waterEdgeKey(a, b), waterEdgeKey(b, a)]
+          : [waterEdgeKey(b, a), waterEdgeKey(a, b)];
+        const known = sides.get(own);
+        if (known === undefined) sides.set(own, [body]);
+        else known.push(body);
+        return facing;
+      });
+    }),
+  );
+  return (body, ringIndex, edge) => {
+    const across = sides.get(keys[body]?.[ringIndex]?.[edge] ?? '');
+    if (across === undefined) return false;
+    const water = waters[body] as (typeof waters)[number];
+    const ring = [water.polygon.outer, ...(water.polygon.holes ?? [])][
+      ringIndex
+    ] as TerrainSemanticPoint[];
+    const a = ring[edge] as TerrainSemanticPoint,
+      b = ring[(edge + 1) % ring.length] as TerrainSemanticPoint;
+    return across.some((index) => {
+      const other = waters[index] as (typeof waters)[number];
+      if (water.heightAt === undefined && other.heightAt === undefined)
+        return water.height === other.height;
+      return [a, b].every(
+        ([u, v]) =>
+          Math.abs(
+            waterHeightAt(water, u * size, v * size) - waterHeightAt(other, u * size, v * size),
+          ) < JOINED,
+      );
+    });
+  };
 }
 
 export const waterEdgeKey = (a: readonly [number, number], b: readonly [number, number]): string =>
@@ -379,6 +457,8 @@ export class WaterShore {
   /** Each water's point test, made when it is first asked (see `inBody`). */
   private readonly tests: ((point: [number, number]) => boolean)[] = [];
   private readonly hit = { d: 0, segment: -1, t: 0, x: 0, z: 0 };
+  /** The reefs under the tile's sea, where it has any (see water-reef.ts). */
+  readonly reefs?: WaterReefs;
 
   constructor(
     readonly bodies: readonly WaterShoreBody[],
@@ -387,6 +467,7 @@ export class WaterShore {
     landcover: readonly TerrainLandcoverFeature[] = [],
     /** The share of the ground built at a point of the tile, where the host knows it. */
     built: (u: number, v: number) => number = () => 0,
+    reefs: readonly TerrainSemanticPolygon[] = [],
   ) {
     const size = context.tileSize;
     this.size = size;
@@ -410,6 +491,7 @@ export class WaterShore {
     cells = Math.max(cells, Math.min(16, Math.ceil(size / 24)));
     this.cells = cells;
     this.cell = size / cells;
+    if (reefs.length > 0) this.reefs = new WaterReefs(reefs, size, cells);
     this.stride = cells + 2;
     this.lists = new Array(this.stride * this.stride);
     this.near = new Uint8Array(this.stride * this.stride);
@@ -438,7 +520,8 @@ export class WaterShore {
       [...(this.openAround[body] as readonly number[]), ...(stillIn[body] as number[])].some(
         (other) =>
           Math.abs(
-            (bodies[other] as WaterShoreBody).height - (bodies[body] as WaterShoreBody).height,
+            waterHeightAt(bodies[other] as WaterShoreBody, a[0] * size, a[1] * size) -
+              waterHeightAt(bodies[body] as WaterShoreBody, a[0] * size, a[1] * size),
           ) < CO_LEVEL &&
           [0.1, 0.5, 0.9].every((t) =>
             this.inBody(
@@ -483,15 +566,14 @@ export class WaterShore {
         this.still[i] === 0 ||
         ((body.class === 'river' || body.subclass === 'river') && this.still[i] === 1),
     );
-    const joined = coLevelWaterEdges(bodies);
+    const joined = waterJoins(bodies, size);
     const outside = (value: number): boolean => value <= 1e-7 || value >= 1 - 1e-7;
     this.edges = bodies.map((water, body) => {
-      const { polygon, height } = water;
+      const { polygon } = water;
       // An open sea's shores break; every other water's lap (beaches a little more).
       const surf = waterShoreOpenSea(water)
         ? [WATER_SHORE_SURF.sea, WATER_SHORE_SURF.seaBeach]
         : [WATER_SHORE_SURF.shore, WATER_SHORE_SURF.beach];
-      const sameStage = joined.get(height);
       return [polygon.outer, ...(polygon.holes ?? [])].map((ring, ringIndex) => {
         const waterOnLeft = ringSignedArea(ring) > 0 === (ringIndex === 0);
         const miters = ringMiters(ring, waterOnLeft);
@@ -503,8 +585,8 @@ export class WaterShore {
             (Math.abs(a[1] - b[1]) < 1e-9 && outside(a[1]))
           )
             return -1;
-          // Wet on both sides at this level (see coLevelWaterEdges).
-          if (sameStage?.has(waterOnLeft ? waterEdgeKey(b, a) : waterEdgeKey(a, b))) return -1;
+          // Wet on both sides at this level (see waterJoins).
+          if (joined(body, ringIndex, i)) return -1;
           const dx = (b[0] - a[0]) * size,
             dz = (b[1] - a[1]) * size;
           const length2 = dx * dx + dz * dz;
@@ -597,6 +679,11 @@ export class WaterShore {
     return this.cell;
   }
 
+  /** The reefs under a body's surface: the sea's, or none. */
+  reefsUnder(body: number): WaterReefs | undefined {
+    return this.bodies[body]?.sea === true ? this.reefs : undefined;
+  }
+
   /**
    * The tile's shores as a compact record a walker's depth is read from (see water-depth.ts), kept
    * with the water mesh once this and the decoded polygons are gone. Each shore carries how far a
@@ -648,10 +735,10 @@ export class WaterShore {
     for (const s of this.segments) {
       const owner = this.bodies[s.body] as WaterShoreBody;
       const sea = owner.sea === true;
-      const face0 = s.beach ? waterBeachRun(this.ground(s.ax, s.az) - owner.height, sea) : 0;
-      const face1 = s.beach
-        ? waterBeachRun(this.ground(s.ax + s.dx, s.az + s.dz) - owner.height, sea)
-        : 0;
+      const faceAt = (x: number, z: number): number =>
+        s.beach ? waterBeachRun(this.ground(x, z) - waterHeightAt(owner, x, z), sea) : 0;
+      const face0 = faceAt(s.ax, s.az);
+      const face1 = faceAt(s.ax + s.dx, s.az + s.dz);
       const emit = (t0: number, t1: number, wet: boolean): void => {
         segments.push(s.ax + s.dx * t0, s.az + s.dz * t0, s.dx * (t1 - t0), s.dz * (t1 - t0));
         faces.push(face0 + (face1 - face0) * t0, face0 + (face1 - face0) * t1);
@@ -801,7 +888,8 @@ export class WaterShore {
         const px = s.ax + s.dx * t,
           pz = s.az + s.dz * t;
         const ground = this.ground(px, pz);
-        const rise = ground - owner.height;
+        const height = waterHeightAt(owner, px, pz);
+        const rise = ground - height;
         // Where a dry beach's face meets the water (it runs down to just under it).
         const inset =
           rise > 0 ? (waterBeachRun(rise, owner.sea === true) * rise) / (rise + 0.05) : 0;
@@ -812,7 +900,7 @@ export class WaterShore {
           tz = pz - mz * WET_SAND_WIDTH;
         const section = [
           px + mx * inset,
-          (rise > 0 ? owner.height : ground) + lift,
+          (rise > 0 ? height : ground) + lift,
           pz + mz * inset,
           px,
           ground + lift,
@@ -856,9 +944,13 @@ export class WaterShore {
    * The bare strip along the tile's natural shores that are not beaches: rock and shingle on the
    * sea and lakes, silt on a wide river's bank, wet at the water and ragged where plants take
    * over. RGBA vertex colors for a transparent overlay, as `wetSand`. Its raggedness is the
-   * world's, so two tiles' strips meet.
+   * world's, so two tiles' strips meet. Where `wooded` says a river's shore is a wood's there is
+   * none: the trees stand to the water and hang over it.
    */
-  bareShore(lift = 0.05): THREE.BufferGeometry | undefined {
+  bareShore(
+    lift = 0.05,
+    wooded?: (x: number, z: number) => boolean,
+  ): THREE.BufferGeometry | undefined {
     if (this.cell > WET_SAND_MAX_CELL) return undefined;
     const positions: number[] = [];
     const colors: number[] = [];
@@ -890,6 +982,10 @@ export class WaterShore {
         const t = t0 + ((t1 - t0) * k) / steps;
         const px = s.ax + s.dx * t,
           pz = s.az + s.dz * t;
+        if (river && wooded?.(px, pz) === true) {
+          previous = undefined;
+          continue;
+        }
         const mx = s.mx0 + (s.mx1 - s.mx0) * t,
           mz = s.mz0 + (s.mz1 - s.mz0) * t;
         const n = rough(px, pz);
@@ -956,9 +1052,14 @@ export class WaterShore {
       : 1;
   }
 
-  /** Whether `calmAt` may differ over a body, so its open water needs a vertex to each cell. */
-  calmVaries(body: number): boolean {
-    return (this.openAround[body]?.length ?? 0) > 0;
+  /** Whether a body's open water needs a vertex to each cell: `calmAt` or its height may differ. */
+  varies(body: number): boolean {
+    return (this.openAround[body]?.length ?? 0) > 0 || this.bodies[body]?.heightAt !== undefined;
+  }
+
+  /** The height of a body's open water at a point of the tile in metres. */
+  heightAt(body: number, x: number, z: number): number {
+    return waterHeightAt(this.bodies[body] as WaterShoreBody, x, z);
   }
 
   /**
@@ -967,7 +1068,8 @@ export class WaterShore {
    */
   vertex(x: number, z: number, body: number, out: number[]): void {
     const water = this.bodies[body] as WaterShoreBody;
-    out[0] = water.height;
+    const height = waterHeightAt(water, x, z);
+    out[0] = height;
     out[1] = 0;
     out[2] = 0;
     out[3] = 0;
@@ -980,14 +1082,16 @@ export class WaterShore {
     // Water lowered to meet ground lower than it, back to its level over the taper.
     const drop = water.fixedStage
       ? 0
-      : Math.max(0, Math.min(WATER_SHORE_MAX_DROP, water.height - ground));
+      : Math.max(0, Math.min(WATER_SHORE_MAX_DROP, waterHeightAt(water, hit.x, hit.z) - ground));
     if (drop > 0) {
       const run = Math.max(TAPER_MIN, Math.min(TAPER_MAX, drop * TAPER_RUN));
-      out[0] = water.height - drop * Math.max(0, 1 - hit.d / run);
+      out[0] = height - drop * Math.max(0, 1 - hit.d / run);
     }
     // A dry beach's face runs into the water: its waterline is that far out from the edge.
     const owner = this.bodies[s.body] as WaterShoreBody;
-    const face = s.beach ? waterBeachRun(ground - owner.height, owner.sea === true) : 0;
+    const face = s.beach
+      ? waterBeachRun(ground - waterHeightAt(owner, hit.x, hit.z), owner.sea === true)
+      : 0;
     const d = Math.max(0, hit.d - face);
     out[1] = 1 - Math.min(d, WATER_SHORE_RANGE) / WATER_SHORE_RANGE;
     out[2] = s.surf;
@@ -1085,17 +1189,25 @@ export class WaterShoreSurfaceBuilder {
   private positions = new Float32Array(3 * 1024);
   private shore = new Float32Array(4 * 1024);
   private calm = new Float32Array(1024);
+  /** Written only over a tile with reefs. */
+  private reef: Float32Array | undefined;
   private count = 0;
   /** The lowest surface each body reaches. */
   readonly lowest: number[];
-  private readonly scratch: number[] = [0, 0, 0, 0, 0, 0];
+  /** And each piece added, in order: a river falls meters from one end of a tile to the other. */
+  readonly lowestOfPiece: number[] = [];
+  private readonly scratch: number[] = [0, 0, 0, 0, 0, 0, 0];
 
   constructor(private readonly water: WaterShore) {
     this.lowest = water.bodies.map(({ height }) => height);
+    if (water.reefs !== undefined) this.reef = new Float32Array(1024);
   }
 
   /** Add one convex piece of body `body`'s polygon. */
   addPiece(points: readonly Point[], body: number): void {
+    this.lowestOfPiece.push(
+      points.reduce((low, [x, z]) => Math.min(low, this.water.heightAt(body, x, z)), Infinity),
+    );
     const { size, cellSize: c } = this.water;
     let polygon = clip(points, (p) => p[0] + EDGE);
     polygon = clip(polygon, (p) => size + EDGE - p[0]);
@@ -1122,6 +1234,10 @@ export class WaterShoreSurfaceBuilder {
       }
       const first = Math.floor(minX / c),
         last = Math.floor(maxX / c);
+      const reefs = this.water.reefsUnder(body);
+      const varies = this.water.varies(body);
+      const plain = (ix: number): boolean =>
+        !varies && !this.water.isNear(ix, iz) && reefs?.isNear(ix, iz) !== true;
       for (let ix = first; ix <= last; ) {
         if (this.water.isNear(ix, iz)) {
           this.emit(
@@ -1136,8 +1252,7 @@ export class WaterShoreSurfaceBuilder {
           continue;
         }
         let end = ix;
-        const varies = this.water.calmVaries(body);
-        while (!varies && end < last && !this.water.isNear(end + 1, iz)) end++;
+        while (plain(ix) && end < last && plain(end + 1)) end++;
         const span =
           ix === first && end === last
             ? row
@@ -1161,14 +1276,19 @@ export class WaterShoreSurfaceBuilder {
       area += a[0] * b[1] - b[0] * a[1];
     }
     if (Math.abs(area) < 1e-9) return;
+    const reefs = this.water.reefsUnder(body);
     const values: number[][] = polygon.map(([x, z]) => {
       const out = this.scratch.slice();
+      if (reefs !== undefined) out[6] = reefs.at(x, z);
       if (near) this.water.vertex(x, z, body, out);
       else {
-        out[0] = (this.water.bodies[body] as WaterShoreBody).height;
+        out[0] = this.water.heightAt(body, x, z);
         out[5] = this.water.calmAt(body, x, z);
       }
       if ((out[0] as number) < (this.lowest[body] as number)) this.lowest[body] = out[0] as number;
+      const piece = this.lowestOfPiece.length - 1;
+      if ((out[0] as number) < (this.lowestOfPiece[piece] as number))
+        this.lowestOfPiece[piece] = out[0] as number;
       return out;
     });
     // Up-facing triangles turn clockwise in (x, z): reverse a counter-clockwise polygon's fan.
@@ -1190,6 +1310,11 @@ export class WaterShoreSurfaceBuilder {
       const calm = new Float32Array(this.calm.length * 2);
       calm.set(this.calm);
       this.calm = calm;
+      if (this.reef !== undefined) {
+        const reef = new Float32Array(this.reef.length * 2);
+        reef.set(this.reef);
+        this.reef = reef;
+      }
     }
     const i = this.count++;
     this.positions[i * 3] = point[0];
@@ -1200,6 +1325,7 @@ export class WaterShoreSurfaceBuilder {
     this.shore[i * 4 + 2] = value[3] as number;
     this.shore[i * 4 + 3] = value[4] as number;
     this.calm[i] = value[5] as number;
+    if (this.reef !== undefined) this.reef[i] = value[6] as number;
   }
 
   /** The surface as one geometry, or undefined when nothing was added. */
@@ -1222,6 +1348,11 @@ export class WaterShoreSurfaceBuilder {
       WATER_CALM_ATTRIBUTE,
       new THREE.BufferAttribute(this.calm.slice(0, this.count), 1),
     );
+    if (this.reef !== undefined)
+      geometry.setAttribute(
+        WATER_REEF_ATTRIBUTE,
+        new THREE.BufferAttribute(this.reef.slice(0, this.count), 1),
+      );
     return geometry;
   }
 }

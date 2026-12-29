@@ -638,6 +638,12 @@ export interface ScatterFrame {
   originZ: number;
   /** Frame units per meter (1 for metric frames). */
   unitsPerMeter: number;
+  /**
+   * Edge of the cells closed woods are laid out on (`ScatterRule.stand`), frame units; the same for
+   * every batch of a world, whatever its tier, and best a fraction of a batch's edge, so that each
+   * batch's patches end where it does. Omitted, rules with a `stand` plant single trees.
+   */
+  cell?: number;
 }
 
 export interface ScatterRequest {
@@ -714,6 +720,12 @@ export interface WorldgenBudgets {
    * across, or wider where the batch is too large to fit. Omitted or zero, no cover is made.
    */
   maxTurfCells?: number;
+  /**
+   * Patches of closed wood the batch may place for `WorldgenBatchOutput.stands`
+   * (`ScatterRule.stand`): a patch is one cell of the lattice, four where a batch has more cells
+   * than this, or sixteen. Omitted or zero, such rules plant single trees.
+   */
+  maxStands?: number;
   maxMaterialGroups: number;
 }
 

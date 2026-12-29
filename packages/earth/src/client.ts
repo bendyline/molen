@@ -156,11 +156,13 @@ export {
   blendCamera,
   EARTH_CLIP_FORMAT,
   type EarthClip,
+  type EarthClipCableway,
   type EarthClipCamera,
   type EarthClipEnvironment,
   type EarthClipEvent,
   type EarthClipFigure,
   type EarthClipFrame,
+  type EarthClipScene,
   type EarthClipWildlife,
 } from './client/clip';
 export {

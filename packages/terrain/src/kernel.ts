@@ -193,7 +193,12 @@ export {
   type TerrainKeptFeatures,
   type TerrainPackedLines,
 } from './kept-features';
-export { landcoverAppearance, landcoverColorLabel, orderLandcover } from './landcover-appearance';
+export {
+  landcoverAppearance,
+  landcoverColorLabel,
+  orderLandcover,
+  woodsOverParks,
+} from './landcover-appearance';
 export {
   joinTerrainLines,
   lineSegmentIndex,
