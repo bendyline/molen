@@ -1,0 +1,149 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.glacier_bay_tidewater",
+  "status": "completed",
+  "reviewedOn": "2026-12-28",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:399d29b1e13e6966901bfb401ba142d63ad1ce6bbbf8e0b5dde50b07a2c5cd71",
+  "sourceHash": "sha256:f9f3972a53e9a3d120a8322b6703b21154fc214981d6b8380c77897684a0d521",
+  "runtimeHash": "sha256:3e10145a19b26ea75255053a146762a3da551c384cac7e862c07fa9d9677dcc6",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:98e416d11563b989fefab440a6a1857637e92e6836a7aae14e231d51785511d4",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/overview.png",
+      "shots/profile.png",
+      "shots/above.png"
+    ],
+    "notes": "Checked overhead relief against color fields, coastal margin and approach strips. The two adjoining dark basins at the edge of Broken Hill are present on Sentinel imagery."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ba6513f5afd16e18015a0b2c93dd362ac5a7d3b852fffa626c2f6a57d9796468",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/overview.png",
+      "shots/shared/profile.png",
+      "shots/shared/above.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "Checked overhead relief against color fields, coastal margin and approach strips. The two adjoining dark basins at the edge of Broken Hill are present on Sentinel imagery."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6d3d2c1e1490a95591061068e6631843db2d1bb7885e464400db916656036635",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/overview.png",
+      "medium-fi/profile.png",
+      "medium-fi/above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Checked overhead relief against color fields, coastal margin and approach strips. The two adjoining dark basins at the edge of Broken Hill are present on Sentinel imagery."
+  },
+  "captureReportHash": "sha256:98e416d11563b989fefab440a6a1857637e92e6836a7aae14e231d51785511d4",
+  "geographicReview": {
+    "status": "passed",
+    "inputHash": "sha256:399d29b1e13e6966901bfb401ba142d63ad1ce6bbbf8e0b5dde50b07a2c5cd71",
+    "sourceHash": "sha256:f9f3972a53e9a3d120a8322b6703b21154fc214981d6b8380c77897684a0d521",
+    "runtimeHash": "sha256:3e10145a19b26ea75255053a146762a3da551c384cac7e862c07fa9d9677dcc6",
+    "placementHash": "sha256:9f1c83b5056e337bda77fbd74c092dafc57feb1cc11d6b2e49bb7cbd06441477",
+    "placementId": "glacier-bay-tidewater",
+    "reviewedOn": "2026-12-28",
+    "reviewedBy": "Codex",
+    "approximateGeographicPreview": true,
+    "groundContactVerified": false,
+    "notes": "OpenStreetMap #map=11/58.500000/-136.000000. Shoreline polygons control the sea-level mask. Inland water polygons provide colour boundaries. Qualla world.pmtiles, Protomaps extract of 2026-10-21. The anchor sample is 4.61 m on Mapzen Terrarium. The placement shares its anchor with the local grade. North-up measured terrain. The 73 by 73 terrain apron sits 0.35 m below the authored relief and shares its perimeter interpolation across all four LODs. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "scope": "Glacier Bay. A broad channel is divided by many small rocky islands and highly indented bays. Low forested islands stand before distant snow-covered coastal hills.",
+    "notes": "Terrain study of the 15480 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study. Negative or anomalous terrain outliers in 2 lattice samples were interpolated from adjoining elevations. Checked overhead relief against color fields, coastal margin and approach strips. The two adjoining dark basins at the edge of Broken Hill are present on Sentinel imagery."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:9602c34867ceac6fe870a44ea7104628b7f06578c5cf56580fecea56fd38e497",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:29fd012c0a5b250a3eedf4405372547ff14ed565d086f2152e4d7231e8fba75f",
+        "bytes": 66124,
+        "gzipBytes": 18361,
+        "triangles": 912,
+        "cpuBytes": 64620,
+        "gpuBytes": 64620,
+        "errorMeters": 1,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:c7f4388b571c3aa720a0b09787fdc0e756f1cb2931ff97470b024624eb5db54f",
+        "bytes": 286992,
+        "gzipBytes": 76743,
+        "triangles": 3936,
+        "cpuBytes": 285480,
+        "gpuBytes": 285480,
+        "errorMeters": 0.25,
+        "drawCalls": 1
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:a56f8da2fb4dff21c6bd8a78f07a757a975e2b451cfaeac8906328d881108c3d",
+        "bytes": 1107572,
+        "gzipBytes": 293188,
+        "triangles": 15712,
+        "cpuBytes": 1106052,
+        "gpuBytes": 1106052,
+        "errorMeters": 0.06,
+        "drawCalls": 1
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:9728d16c08d728525939f4a656722ab6d7b7f2664356dc4a3d856012f2a320ac",
+        "bytes": 4700552,
+        "gzipBytes": 1164211,
+        "triangles": 63232,
+        "cpuBytes": 4699020,
+        "gpuBytes": 4699020,
+        "errorMeters": 0,
+        "drawCalls": 1
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Inspected 8 portable, 8 geographic shared views and 20 synthetic context frames on contact sheets, including all four detail transitions. Checked captured files against the reports and the installed GLBs."
+  },
+  "limitations": [
+    "Terrain study of the 15480 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 2 lattice samples were interpolated from adjoining elevations."
+  ]
+}

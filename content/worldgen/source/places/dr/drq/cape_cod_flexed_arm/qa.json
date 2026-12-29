@@ -1,0 +1,149 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.cape_cod_flexed_arm",
+  "status": "completed",
+  "reviewedOn": "2026-12-28",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:3626eb9fee6e29874470769073c703105b6ee3777958b9e9c165acf48d9fdcec",
+  "sourceHash": "sha256:c3a79588df1fbdd20c234f5da7f2bd1824d8868c26408190b13fd35ea228cb0b",
+  "runtimeHash": "sha256:1b69706b2ee5e60e9fb3c0a13bcd19c939a2c74ecc6e61fe3d379158a8e84283",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8367a122465a786af5d3b6813bc49325d1fd890ff6a104219d7894100e10cc1f",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/overview.png",
+      "shots/profile.png",
+      "shots/above.png"
+    ],
+    "notes": "Checked overhead relief against color fields, coastal margin and approach strips. The two adjoining dark basins at the edge of Broken Hill are present on Sentinel imagery."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:039fca03f4b5c4a4be3cbe1e9ca2ebf60e6417cba3693dfa58f6f50936e1aa45",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/overview.png",
+      "shots/shared/profile.png",
+      "shots/shared/above.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "Checked overhead relief against color fields, coastal margin and approach strips. The two adjoining dark basins at the edge of Broken Hill are present on Sentinel imagery."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:39229650b1d2b7a19e9be1d06d9fcc5a392bca92a455a3f427e0142f72af2650",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/overview.png",
+      "medium-fi/profile.png",
+      "medium-fi/above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Checked overhead relief against color fields, coastal margin and approach strips. The two adjoining dark basins at the edge of Broken Hill are present on Sentinel imagery."
+  },
+  "captureReportHash": "sha256:8367a122465a786af5d3b6813bc49325d1fd890ff6a104219d7894100e10cc1f",
+  "geographicReview": {
+    "status": "passed",
+    "inputHash": "sha256:3626eb9fee6e29874470769073c703105b6ee3777958b9e9c165acf48d9fdcec",
+    "sourceHash": "sha256:c3a79588df1fbdd20c234f5da7f2bd1824d8868c26408190b13fd35ea228cb0b",
+    "runtimeHash": "sha256:1b69706b2ee5e60e9fb3c0a13bcd19c939a2c74ecc6e61fe3d379158a8e84283",
+    "placementHash": "sha256:ecd8f12880de2b13738d26fcb7f3d89344713f672448b23e3a072d366dca0b2f",
+    "placementId": "cape-cod-flexed-arm",
+    "reviewedOn": "2026-12-28",
+    "reviewedBy": "Codex",
+    "approximateGeographicPreview": true,
+    "groundContactVerified": false,
+    "notes": "OpenStreetMap #map=12/42.034568/-70.205652. Shoreline polygons control the sea-level mask. Inland water polygons provide colour boundaries. Qualla world.pmtiles, Protomaps extract of 2026-10-21. The anchor sample is 1.04 m on Mapzen Terrarium. The placement shares its anchor with the local grade. North-up measured terrain. The 73 by 73 terrain apron sits 0.35 m below the authored relief and shares its perimeter interpolation across all four LODs. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "scope": "Cape Cod. A long curled spit of bright sand wraps around an island-like green core and sheltered dark water. The regional view shows a very low coastal skyline. The current model focuses on the outer tip.",
+    "notes": "Terrain study of the 11200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study. Negative or anomalous terrain outliers in 21 lattice samples were interpolated from adjoining elevations. Checked overhead relief against color fields, coastal margin and approach strips. The two adjoining dark basins at the edge of Broken Hill are present on Sentinel imagery."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:cb17bc3883a19fbcc29356c716afa4ed8bb3f5459fd71d56b81ff2d201c5420a",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:e07a95b6013db89780cf8551b87f48da780a141a811d43768948e8da1fa18edb",
+        "bytes": 56548,
+        "gzipBytes": 13516,
+        "triangles": 912,
+        "cpuBytes": 55044,
+        "gpuBytes": 55044,
+        "errorMeters": 1,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:298c6dd5a3c3252dab1a9bb440c5146d999e0b0cbdb794f048dc2360ea554151",
+        "bytes": 246888,
+        "gzipBytes": 61601,
+        "triangles": 3936,
+        "cpuBytes": 245376,
+        "gpuBytes": 245376,
+        "errorMeters": 0.25,
+        "drawCalls": 1
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:a997149000bf0fe96047b93d7638ec9912409f329c7ed00879598dbd244b3428",
+        "bytes": 953560,
+        "gzipBytes": 231371,
+        "triangles": 15712,
+        "cpuBytes": 952044,
+        "gpuBytes": 952044,
+        "errorMeters": 0.06,
+        "drawCalls": 1
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:51c6111e3ecd19bab13790354e379b2f8e2ef49f553c09680da460f960b6fca0",
+        "bytes": 4154644,
+        "gzipBytes": 896873,
+        "triangles": 63232,
+        "cpuBytes": 4153116,
+        "gpuBytes": 4153116,
+        "errorMeters": 0,
+        "drawCalls": 1
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Inspected 8 portable, 8 geographic shared views and 20 synthetic context frames on contact sheets, including all four detail transitions. Checked captured files against the reports and the installed GLBs."
+  },
+  "limitations": [
+    "Terrain study of the 11200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 21 lattice samples were interpolated from adjoining elevations."
+  ]
+}

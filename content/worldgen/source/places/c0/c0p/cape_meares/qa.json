@@ -1,0 +1,149 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.cape_meares",
+  "status": "completed",
+  "reviewedOn": "2026-12-28",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:240a8b447cae99a1341fde5af0341312d73833d693061948362717d1f9ffabe5",
+  "sourceHash": "sha256:4617abd55ccef7cad072b7677e37abdc43455be0fd779ad76221136d0b54512c",
+  "runtimeHash": "sha256:676e80bb5f994dbfdf895a8d5ede913f9a01978f783bc3ad41becbed043a6163",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a5409b667e613d532a1661e80a2fdef2de33528a7d45a118e530eac2a395e079",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/overview.png",
+      "shots/profile.png",
+      "shots/above.png"
+    ],
+    "notes": "Inspected relief and overhead color fields, coast edges and river channels through approach strips. Archived terrain is assessed without a world placement."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:71a15d0d70be00b40e61bd72aca4c589868182806db3e55dcfc41b1d45074ba8",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/overview.png",
+      "shots/shared/profile.png",
+      "shots/shared/above.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "Inspected relief and overhead color fields, coast edges and river channels through approach strips. Archived terrain is assessed without a world placement."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:64ef239a8c1d2072e238fff2e9a9554b52341dfadd485569ac5a1fc97ea3181e",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/overview.png",
+      "medium-fi/profile.png",
+      "medium-fi/above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Inspected relief and overhead color fields, coast edges and river channels through approach strips. Archived terrain is assessed without a world placement."
+  },
+  "captureReportHash": "sha256:a5409b667e613d532a1661e80a2fdef2de33528a7d45a118e530eac2a395e079",
+  "geographicReview": {
+    "status": "passed",
+    "inputHash": "sha256:240a8b447cae99a1341fde5af0341312d73833d693061948362717d1f9ffabe5",
+    "sourceHash": "sha256:4617abd55ccef7cad072b7677e37abdc43455be0fd779ad76221136d0b54512c",
+    "runtimeHash": "sha256:676e80bb5f994dbfdf895a8d5ede913f9a01978f783bc3ad41becbed043a6163",
+    "placementHash": "sha256:6360481e1c7e579311b3b22ed168b8fb95b15854c61532e0a55895bbff993212",
+    "placementId": "cape-meares",
+    "reviewedOn": "2026-12-28",
+    "reviewedBy": "Codex",
+    "approximateGeographicPreview": true,
+    "groundContactVerified": false,
+    "notes": "OpenStreetMap #map=15/45.486300/-123.978000. Shoreline polygons control the sea-level mask. Qualla world.pmtiles, Protomaps extract of 2026-10-21. The anchor sample is 44.67 m on Mapzen Terrarium. The placement shares its anchor with the local grade. North-up measured terrain. The 73 by 73 terrain apron sits 0.35 m below the authored relief and shares its perimeter interpolation across all four LODs. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "scope": "Cape Meares. The blunt green tip has a nearly vertical dark northern side. Dense evergreen growth surrounds a lookout at a cliff edge.",
+    "notes": "Terrain study of the 525 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study. Negative or anomalous terrain outliers in 236 lattice samples were interpolated from adjoining elevations. Inspected relief and overhead color fields, coast edges and river channels through approach strips. Archived terrain is assessed without a world placement."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:ee5d46949ff3aa04a732b1a326d4e1206e371b0332409ab839499c6de8cd345a",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:4bde0b5fa9f99d3232f34a4d87e490d1b42a0bee1a6676e0f6a57e39d858e3e3",
+        "bytes": 57628,
+        "gzipBytes": 16644,
+        "triangles": 912,
+        "cpuBytes": 56124,
+        "gpuBytes": 56124,
+        "errorMeters": 1,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:8f035714e5704a9be3b1aa9ae68f7b8596f0dd2d5067e3994c664f3fcf02e2c9",
+        "bytes": 250344,
+        "gzipBytes": 77325,
+        "triangles": 3936,
+        "cpuBytes": 248832,
+        "gpuBytes": 248832,
+        "errorMeters": 0.25,
+        "drawCalls": 1
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:53d90000094a351872bc58cd407e5bccbaa9312ee7df9b7012cc7d427f885f0f",
+        "bytes": 981032,
+        "gzipBytes": 296055,
+        "triangles": 15712,
+        "cpuBytes": 979512,
+        "gpuBytes": 979512,
+        "errorMeters": 0.06,
+        "drawCalls": 1
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:23a0fee09d812717d32df16d844546fbc02db8bd78577572e856656e1487827d",
+        "bytes": 4262252,
+        "gzipBytes": 1169262,
+        "triangles": 63232,
+        "cpuBytes": 4260720,
+        "gpuBytes": 4260720,
+        "errorMeters": 0,
+        "drawCalls": 1
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Inspected 8 portable, 8 geographic shared views and 20 synthetic context frames on contact sheets, including all four detail transitions. Checked captured files against the reports and the installed GLBs."
+  },
+  "limitations": [
+    "Terrain study of the 525 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 236 lattice samples were interpolated from adjoining elevations."
+  ]
+}
