@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hastings_fishermen_s_museum",
+  "kind": "static-structure",
+  "title": "Hastings Fishermen's Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hastings_fishermen_s_museum",
+        "output": "assets/places/u1/u10/hastings_fishermen_s_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:308b1a17055ae89f2fc6bb30ad1ce76a52c1c4f186fe0479033e67609b8769c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hastings_fishermen_s_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

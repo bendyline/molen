@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stack_rock_fort",
+  "kind": "static-structure",
+  "title": "Stack Rock Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stack_rock_fort",
+        "output": "assets/places/gc/gch/stack_rock_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3f6e7c6ec66fbb24299b7360dc196dc05b0f58c0fa2d73ab153ab8fdaef31b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stack_rock_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pioneer_yosemite_history_center",
+  "kind": "static-structure",
+  "title": "Pioneer Yosemite History Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pioneer_yosemite_history_center",
+        "output": "assets/places/9q/9qd/pioneer_yosemite_history_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba6096f75cd163ea3bd69bb16d160b08c6af4b900f28f957821fdf5890a17012"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pioneer_yosemite_history_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

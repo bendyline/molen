@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peterborough_museum_and_art_gallery",
+  "kind": "static-structure",
+  "title": "Peterborough Museum and Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peterborough_museum_and_art_gallery",
+        "output": "assets/places/gc/gcr/peterborough_museum_and_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41e0604df1c6fd0507224ea047f7f44a3485f59692d26b1c3afea76c085e7882"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peterborough_museum_and_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

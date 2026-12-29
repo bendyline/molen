@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dominion_building",
+  "kind": "static-structure",
+  "title": "Dominion Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dominion_building",
+        "output": "assets/places/c2/c2b/dominion_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a90bd974783b167ad7e60ddcc310a9834aae245751674d66e920a20b3588201"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dominion_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

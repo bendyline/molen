@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alexandrovskiye_trade_rows",
+  "kind": "static-structure",
+  "title": "Alexandrovskiye Trade Rows",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alexandrovskiye_trade_rows",
+        "output": "assets/places/ub/ub7/alexandrovskiye_trade_rows/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6511546772fbab6758082f87d30cb56ead9a1cdf5ae51c9b476e0a9f21eebb4c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alexandrovskiye_trade_rows",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

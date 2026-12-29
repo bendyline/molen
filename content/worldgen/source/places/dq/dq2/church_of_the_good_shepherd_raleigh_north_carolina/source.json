@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_good_shepherd_raleigh_north_carolina",
+  "kind": "static-structure",
+  "title": "Church of the Good Shepherd",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_good_shepherd_raleigh_north_carolina",
+        "output": "assets/places/dq/dq2/church_of_the_good_shepherd_raleigh_north_carolina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73777f9a5fd321c537b069cd2d80920aa2170d83b5afc5ca1c461dcdf503abf6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_good_shepherd_raleigh_north_carolina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

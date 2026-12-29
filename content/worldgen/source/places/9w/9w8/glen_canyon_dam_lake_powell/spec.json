@@ -1,0 +1,227 @@
+{
+  "id": "glen_canyon_dam_lake_powell",
+  "title": "Glen Canyon Dam",
+  "assetId": "molen.worldgen.structure.glen_canyon_dam_lake_powell",
+  "quallaRank": 5503,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -111.485,
+    "latitude": 36.9375
+  },
+  "visualBrief": "A tapering, pale curved concrete face with deep construction joints, dark foot building, service decks and a narrow crest crossing the Colorado.",
+  "referencePages": [
+    "https://qualla.com/a/glen-canyon-dam-lake-powell-wk",
+    "https://qualla.com/glen-canyon-dam-lake-powell/",
+    "https://commons.wikimedia.org/wiki/File:Glen_Canyon_Dam_from_downstream,_Page,_Arizona_-_April_2026.jpg",
+    "https://www.openstreetmap.org/way/108060498",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-111.4928110,36.9312567,-111.4771890,36.9437433",
+    "https://commons.wikimedia.org/wiki/File:Arizona_%26_Utah_-_Lake_Powell_aerial_view_of_Glen_Canyon_Dam_(in_the_center_of_pic),_Wahweap_Marina_(center_top),_the_town_of_Page_(center_down)_and_on_the_left_Colorado_River_downstream_towards_Grand_Canyon_(50294961102).jpg",
+    "https://en.wikipedia.org/wiki/Glen_Canyon_Dam",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3118/6380.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9w8/glen_canyon_dam_lake_powell/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Arc traced from mapped impoundment, powerhouse, joints and intake housings inferred from downstream imagery. Absolute base close to river level. Canyon walls and water remain the surrounding terrain. Unseen detail, levels and trim inferred. For medium-fidelity visualization only."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -121.49193572998047,
+      -15.133284568786621,
+      -71.5
+    ],
+    "max": [
+      302.19744873046875,
+      173.1699981689453,
+      180.77708435058594
+    ]
+  },
+  "size": [
+    423.6893844604492,
+    188.30328273773193,
+    252.27708435058594
+  ],
+  "mesh": {
+    "triangles": 61464,
+    "vertices": 153588,
+    "materials": 3,
+    "bytes": 6269188,
+    "sha256": "sha256:8c9d45509d00c5320f91099346c066074a8fa5cf157c2528f3799c159fed6665"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        261.9958375164836,
+        180.70380907058717,
+        510.6475236892757
+      ],
+      "lookAt": [
+        90.35275650024414,
+        79.01835680007935,
+        54.63854217529297
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        43.132828389723784,
+        184.94070291519165,
+        577.8870466732199
+      ],
+      "lookAt": [
+        90.35275650024414,
+        79.01835680007935,
+        54.63854217529297
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        160.74093634898836,
+        680.6572827339172,
+        155.34862978029474
+      ],
+      "lookAt": [
+        90.35275650024414,
+        79.01835680007935,
+        54.63854217529297
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -15.133284568786621,
+    "scale": 3,
+    "focus": {
+      "center": [
+        90.35275650024414,
+        79.01835680007935,
+        54.63854217529297
+      ]
+    },
+    "cameraYaw": -0.09000000000000002
+  }
+}

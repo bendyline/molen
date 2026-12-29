@@ -1,0 +1,174 @@
+{
+  "id": "cape_d_or",
+  "title": "Cape d'Or",
+  "assetId": "molen.worldgen.structure.cape_d_or",
+  "quallaRank": 4235,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.77430556,
+    "latitude": 45.29083333
+  },
+  "visualBrief": "Cape d'Or. The green southwest projection has narrow steep sides and a pale approach road. A squat white square light with a red lantern joins a small signal block below detached keeper cottages.",
+  "referencePages": [
+    "https://qualla.com/a/cape-d-or-wp",
+    "https://qualla.com/cape-d-or/",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%E2%80%99Or_Lighthouse.jpg",
+    "https://en.wikipedia.org/wiki/Cape_d%27Or",
+    "https://www.openstreetmap.org/way/712168785",
+    "https://www.openstreetmap.org/way/712168784",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-64.7820947,45.2853536,-64.7665164,45.2963131",
+    "https://www.openstreetmap.org/#map=15/45.290833/-64.774306",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5243/5874.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5243/5875.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5244/5874.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5244/5875.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f8/f81/cape_d_or/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1220 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 717 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -610,
+      -18.31999969482422,
+      -610
+    ],
+    "max": [
+      610,
+      77.12018585205078,
+      610
+    ]
+  },
+  "size": [
+    1220,
+    95.440185546875,
+    1220
+  ],
+  "mesh": {
+    "triangles": 53932,
+    "vertices": 160280,
+    "materials": 1,
+    "bytes": 6418756,
+    "sha256": "sha256:91bce87c77e3e46c28342d0f61ecaa383afda85e09e629707b83acc61a7d5488"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -572.0879156425768,
+        859.0000930786133,
+        1281.0637832581683
+      ],
+      "lookAt": [
+        0,
+        29.40009307861328,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1156.276815932184,
+        334.4000930786133,
+        975.4936006646739
+      ],
+      "lookAt": [
+        0,
+        29.40009307861328,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -59.856715099903184,
+        1761.8000930786131,
+        348.6998905326026
+      ],
+      "lookAt": [
+        0,
+        29.40009307861328,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -18.31999969482422,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        29.40009307861328,
+        0
+      ]
+    },
+    "cameraYaw": -0.87
+  }
+}

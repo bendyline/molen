@@ -1,0 +1,171 @@
+{
+  "id": "kbal_chhay_waterfall",
+  "title": "Kbal Chhay Waterfall",
+  "assetId": "molen.worldgen.structure.kbal_chhay_waterfall",
+  "quallaRank": 3816,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.609,
+    "latitude": 10.674833333333
+  },
+  "visualBrief": "Kbal Chhay Waterfall. The exposed drops lie near the junction of several wooded channels. Separated streams fall over a low dark table of reddish rock into a brown pool.",
+  "referencePages": [
+    "https://qualla.com/a/kbal-chhay-waterfall-wp",
+    "https://qualla.com/kbal-chhay-waterfall/",
+    "https://commons.wikimedia.org/wiki/File:KbalChhay.JPG",
+    "https://www.openstreetmap.org/way/22882878",
+    "https://www.openstreetmap.org/way/394414775",
+    "https://www.openstreetmap.org/node/2739252084",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=103.6077202,10.6735757,103.6102798,10.6760910",
+    "https://www.openstreetmap.org/#map=15/10.674833/103.609000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25814/15406.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12907/7703.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w3/w3c/kbal_chhay_waterfall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 280 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -140,
+      -12.575389862060547,
+      -140
+    ],
+    "max": [
+      140,
+      9.399999618530273,
+      140
+    ]
+  },
+  "size": [
+    280,
+    21.97538948059082,
+    280
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:dbf71480a17316924b2101099567921427a577b633e4fe9e74c9ff175ed0c219"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        321.7320783774153,
+        188.81230487823487,
+        13.132773619792314
+      ],
+      "lookAt": [
+        0,
+        -1.5876951217651367,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        306.2157505504538,
+        68.41230487823486,
+        163.64520804112252
+      ],
+      "lookAt": [
+        0,
+        -1.5876951217651367,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        79.42956447281321,
+        396.01230487823483,
+        -16.863697330633244
+      ],
+      "lookAt": [
+        0,
+        -1.5876951217651367,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -12.575389862060547,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        -1.5876951217651367,
+        0
+      ]
+    },
+    "cameraYaw": 1.08
+  }
+}

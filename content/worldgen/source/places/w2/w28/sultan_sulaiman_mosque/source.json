@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sultan_sulaiman_mosque",
+  "kind": "static-structure",
+  "title": "Sultan Sulaiman Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sultan_sulaiman_mosque",
+        "output": "assets/places/w2/w28/sultan_sulaiman_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10d037a8c633b6b6169d98ad920899cc03bfa16de51e8f60bb3cb6cc3bb7e3a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sultan_sulaiman_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.headingley_stadium",
+  "kind": "static-structure",
+  "title": "Headingley Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.headingley_stadium",
+        "output": "assets/places/gc/gcw/headingley_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55b7191e45f6652bc197b8eab78787b7b7afc6124457796be4ec591672da6bf5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "headingley_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

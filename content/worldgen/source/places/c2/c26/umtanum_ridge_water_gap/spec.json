@@ -1,0 +1,173 @@
+{
+  "id": "umtanum_ridge_water_gap",
+  "title": "Umtanum Ridge Water Gap",
+  "assetId": "molen.worldgen.structure.umtanum_ridge_water_gap",
+  "quallaRank": 5148,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -120.4797,
+    "latitude": 46.8644
+  },
+  "visualBrief": "Umtanum Ridge Water Gap. The dark, tightly meandering channel turns sharply through brown hills. Pale dry slopes descend almost continuously to a narrow river.",
+  "referencePages": [
+    "https://qualla.com/a/umtanum-ridge-water-gap-wp",
+    "https://qualla.com/umtanum-ridge-water-gap/",
+    "https://commons.wikimedia.org/wiki/File:View_north_from_Umtanum_Ridge_into_Yakima_Canyon_0960.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-120.5063055,46.8462091,-120.4530945,46.8825909",
+    "https://www.openstreetmap.org/#map=14/46.864400/-120.479700",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1353/2885.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1353/2886.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1354/2885.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1354/2886.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1355/2885.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1355/2886.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2708/5771.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c2/c26/umtanum_ridge_water_gap/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4050 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2025,
+      -18.440000534057617,
+      -2025
+    ],
+    "max": [
+      2025,
+      377.1222229003906,
+      2025
+    ]
+  },
+  "size": [
+    4050,
+    395.56222343444824,
+    4050
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:1bc77d5e773beff6dd478584db3545930505faa73950870cf356a4c1195a86f3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2855.5917380662677,
+        2933.3411111831665,
+        3679.3888181989773
+      ],
+      "lookAt": [
+        0,
+        179.3411111831665,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1046.8856170271122,
+        1191.8411111831665,
+        4911.671253744672
+      ],
+      "lookAt": [
+        0,
+        179.3411111831665,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        927.2721422658467,
+        5930.3411111831665,
+        720.8443827746091
+      ],
+      "lookAt": [
+        0,
+        179.3411111831665,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -18.440000534057617,
+    "scale": 28,
+    "focus": {
+      "center": [
+        0,
+        179.3411111831665,
+        0
+      ]
+    },
+    "cameraYaw": 0.21000000000000002
+  }
+}

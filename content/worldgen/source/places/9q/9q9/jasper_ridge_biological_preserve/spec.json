@@ -1,0 +1,171 @@
+{
+  "id": "jasper_ridge_biological_preserve",
+  "title": "Jasper Ridge Biological Preserve",
+  "assetId": "molen.worldgen.structure.jasper_ridge_biological_preserve",
+  "quallaRank": 4332,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.228,
+    "latitude": 37.408
+  },
+  "visualBrief": "Jasper Ridge Biological Preserve. Rust-brown openings interrupt a dark canopy beside a strip of farmland. Mixed green trees cover a compact irregular hill.",
+  "referencePages": [
+    "https://qualla.com/a/jasper-ridge-biological-preserve-wp",
+    "https://qualla.com/jasper-ridge-biological-preserve/",
+    "https://commons.wikimedia.org/wiki/File:Douglas_Fir_on_Jasper_Ridge_2011-06-18.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.2492046,37.3911566,-122.2067954,37.4248434",
+    "https://www.openstreetmap.org/#map=14/37.408000/-122.228000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1314/3176.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1314/3177.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1315/3176.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1315/3177.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2629/6353.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q9/jasper_ridge_biological_preserve/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3750 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1875,
+      -123.0999984741211,
+      -1875
+    ],
+    "max": [
+      1875,
+      59.44444274902344,
+      1875
+    ]
+  },
+  "size": [
+    3750,
+    182.54444122314453,
+    3750
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:c6a1df966fc864a8182acf942b723ca32c04c12ffc5ddb8d3004c0abb038963f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2327.163210165242,
+        2518.172222137451,
+        3630.6979553872843
+      ],
+      "lookAt": [
+        0,
+        -31.827777862548828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        556.6617638934747,
+        905.6722221374512,
+        4616.560156720478
+      ],
+      "lookAt": [
+        0,
+        -31.827777862548828,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        795.1210898279991,
+        5293.172222137451,
+        741.9155629252797
+      ],
+      "lookAt": [
+        0,
+        -31.827777862548828,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -123.0999984741211,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -31.827777862548828,
+        0
+      ]
+    },
+    "cameraYaw": 0.11999999999999994
+  }
+}

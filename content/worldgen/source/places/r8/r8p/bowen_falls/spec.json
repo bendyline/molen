@@ -1,0 +1,170 @@
+{
+  "id": "bowen_falls",
+  "title": "Bowen Falls",
+  "assetId": "molen.worldgen.structure.bowen_falls",
+  "quallaRank": 3418,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 167.925251,
+    "latitude": -44.66528
+  },
+  "visualBrief": "Bowen Falls. Bowen River reaches the inlet on the west side of the study area. The long white torrent angles across a forested wall before widening near the shore.",
+  "referencePages": [
+    "https://qualla.com/a/bowen-falls-wp",
+    "https://qualla.com/bowen-falls/",
+    "https://commons.wikimedia.org/wiki/File:Bowen_Falls_in_Fiordland_National_Park_15.jpg",
+    "https://www.openstreetmap.org/way/164714829",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=167.9212724,-44.6681097,167.9292296,-44.6624503",
+    "https://www.openstreetmap.org/#map=15/-44.665280/167.925251",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31668/20937.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31669/20937.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15834/10468.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r8/r8p/bowen_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 630 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -315,
+      -60.15999984741211,
+      -315
+    ],
+    "max": [
+      315,
+      233.89999389648438,
+      315
+    ]
+  },
+  "size": [
+    630,
+    294.0599937438965,
+    630
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:a4a5cebe96406d1a89fb15d1bffbfb6462c2a2e829a6d5508f29a265435b092f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -700.0009974434258,
+        515.2699970245362,
+        186.8123485699191
+      ],
+      "lookAt": [
+        0,
+        86.86999702453613,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -767.2589525479075,
+        244.36999702453613,
+        -146.92562654311794
+      ],
+      "lookAt": [
+        0,
+        86.86999702453613,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -159.379346624429,
+        981.469997024536,
+        89.31692935591836
+      ],
+      "lookAt": [
+        0,
+        86.86999702453613,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -60.15999984741211,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        86.86999702453613,
+        0
+      ]
+    },
+    "cameraYaw": -1.76
+  }
+}

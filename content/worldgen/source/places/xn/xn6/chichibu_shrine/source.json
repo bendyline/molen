@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chichibu_shrine",
+  "kind": "static-structure",
+  "title": "Chichibu Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chichibu_shrine",
+        "output": "assets/places/xn/xn6/chichibu_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31b96345ad0b088ec6b08869a138febeae66f3d1b96b9f935d5e3cdb15bc0be2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chichibu_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

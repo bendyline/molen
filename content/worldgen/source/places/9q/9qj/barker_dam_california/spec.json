@@ -1,0 +1,301 @@
+{
+  "id": "barker_dam_california",
+  "title": "Barker Dam",
+  "assetId": "molen.worldgen.structure.barker_dam_california",
+  "quallaRank": 5340,
+  "category": "dam",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -116.146,
+    "latitude": 34.031
+  },
+  "visualBrief": "Low stone and concrete wall between desert rock outcrops.",
+  "referencePages": [
+    "https://qualla.com/a/barker-dam-california-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=322&height=322&bbox=-116.1624761,34.0173457,-116.1295239,34.0446543",
+    "https://commons.wikimedia.org/wiki/File:BarkerDam1978.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2906/6543.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.28,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qj/barker_dam_california/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Study centred on the story point. Read reservoir and downstream context from the north-up Sentinel-2 composite, with approximate orientation where the crest is unresolved or postdates the mosaic.",
+    "Use a crest datum of about 1305 m above sea level. Where unrecorded, estimate freeboard above the reservoir or bank. Extend the wall into local terrain and infer gate spacing, curvature and armouring. Hidden foundations and hydraulic works are schematic."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.940759658813477,
+      -3.054342269897461,
+      -1.1164891719818115
+    ],
+    "max": [
+      12.798123359680176,
+      3.930000066757202,
+      4.15002965927124
+    ]
+  },
+  "size": [
+    25.738883018493652,
+    6.984342336654663,
+    5.266518831253052
+  ],
+  "mesh": {
+    "triangles": 9040,
+    "vertices": 23392,
+    "materials": 4,
+    "bytes": 953508,
+    "sha256": "sha256:3b6caca30877f96912a9aa19c98756739f087080d95bd7a7553bac6865a7c622"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6.964611959449572,
+        12.020326256752014,
+        30.268097925702172
+      ],
+      "lookAt": [
+        -0.07131814956665039,
+        0.4378288984298706,
+        1.5167702436447144
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -6.724569120036869,
+        6.872549653053284,
+        32.73181513881315
+      ],
+      "lookAt": [
+        -0.07131814956665039,
+        0.4378288984298706,
+        1.5167702436447144
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3.441563407955862,
+        36.98704278469086,
+        8.102746290675029
+      ],
+      "lookAt": [
+        -0.07131814956665039,
+        0.4378288984298706,
+        1.5167702436447144
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.07131814956665039,
+        0.4378288984298706,
+        1.5167702436447144
+      ]
+    },
+    "cameraYaw": -0.21000000000000002
+  }
+}

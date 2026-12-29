@@ -1,0 +1,170 @@
+{
+  "id": "leichhardt_falls",
+  "title": "Leichhardt Falls",
+  "assetId": "molen.worldgen.structure.leichhardt_falls",
+  "quallaRank": 4057,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.87694444444,
+    "latitude": -18.221388888889
+  },
+  "visualBrief": "Leichhardt Falls. The broad river corridor turns north at the falls. A broad shallow stream cuts a low, deeply notched ochre ledge across flat dry country.",
+  "referencePages": [
+    "https://qualla.com/a/leichhardt-falls-wp",
+    "https://qualla.com/leichhardt-falls/",
+    "https://commons.wikimedia.org/wiki/File:Leichhardt_Falls1.jpg",
+    "https://www.openstreetmap.org/way/215135640",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=139.8743673,-18.2238368,139.8795216,-18.2189410",
+    "https://www.openstreetmap.org/#map=15/-18.221389/139.876944",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29115/18071.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29116/18071.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14557/9035.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rh/rhg/leichhardt_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 545 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -272.5,
+      -9.975390434265137,
+      -272.5
+    ],
+    "max": [
+      272.5,
+      10.170570373535156,
+      272.5
+    ]
+  },
+  "size": [
+    545,
+    20.145960807800293,
+    545
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170540,
+    "sha256": "sha256:cc09f5aaca0acc1161fe3f1b86ebc750fb3c67238f0d0c96d2742d3f04e4b7bb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        284.73607856614456,
+        370.69758996963503,
+        -558.3376470047263
+      ],
+      "lookAt": [
+        0,
+        0.09758996963500977,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        538.3189461371475,
+        136.347589969635,
+        -408.5564247809486
+      ],
+      "lookAt": [
+        0,
+        0.09758996963500977,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        34.736799912179734,
+        773.997589969635,
+        -154.18546375019008
+      ],
+      "lookAt": [
+        0,
+        0.09758996963500977,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -9.975390434265137,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        0.09758996963500977,
+        0
+      ]
+    },
+    "cameraYaw": 2.2199999999999998
+  }
+}

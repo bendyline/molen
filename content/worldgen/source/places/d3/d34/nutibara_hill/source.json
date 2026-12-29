@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nutibara_hill",
+  "kind": "static-structure",
+  "title": "Nutibara Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nutibara_hill",
+        "output": "assets/places/d3/d34/nutibara_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6078c7b3a990876ed6bf8d3da6ee4a48e2f7f4230de11e6c23f4f49aa257f65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nutibara_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

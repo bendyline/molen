@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gunung_timur_temple",
+  "kind": "static-structure",
+  "title": "Gunung Timur Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gunung_timur_temple",
+        "output": "assets/places/w0/w0w/gunung_timur_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e65377b4ff8f9c283425cf6616782656a2d293fc9c5a9ef6bed2aedc78c1c503"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gunung_timur_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

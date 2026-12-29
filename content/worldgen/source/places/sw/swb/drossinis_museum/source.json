@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.drossinis_museum",
+  "kind": "static-structure",
+  "title": "Drossinis Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.drossinis_museum",
+        "output": "assets/places/sw/swb/drossinis_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3db19f9562c5a17cdbab30d8949c226ce8a19c9a83de213fed0c456288830fd6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "drossinis_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

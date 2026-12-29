@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arktikum",
+  "kind": "static-structure",
+  "title": "Arktikum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arktikum",
+        "output": "assets/places/ue/uef/arktikum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:502795951eceac10c628bc5becd9a57a151ebf1cb7056d5b38ed5e6a5941dbd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arktikum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iglesia_de_san_francisco_santiago_de_chile",
+  "kind": "static-structure",
+  "title": "Iglesia de San Francisco, Santiago de Chile",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iglesia_de_san_francisco_santiago_de_chile",
+        "output": "assets/places/66/66j/iglesia_de_san_francisco_santiago_de_chile/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:229d795097dff9be44d8981b80586f20e1c544093ed3032b2ff5c6ad16d9d16e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iglesia_de_san_francisco_santiago_de_chile",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

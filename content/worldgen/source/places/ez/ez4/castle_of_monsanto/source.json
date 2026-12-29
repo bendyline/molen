@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_monsanto",
+  "kind": "static-structure",
+  "title": "Castle of Monsanto",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_monsanto",
+        "output": "assets/places/ez/ez4/castle_of_monsanto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54d9fb2f932b8f4ec97fa4d66d3946ce0c99c88399c10db81f04cbf01fad7d38"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_monsanto",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

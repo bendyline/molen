@@ -1,0 +1,263 @@
+{
+  "id": "fort_defiance_british_columbia",
+  "title": "Fort Defiance (British Columbia)",
+  "assetId": "molen.worldgen.structure.fort_defiance_british_columbia",
+  "quallaRank": 5473,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -125.849,
+    "latitude": 49.2052
+  },
+  "visualBrief": "Fort Defiance (British Columbia). Lost winter house after story dimensions of 36 by 18 feet. Coastal setting only from imagery.",
+  "referencePages": [
+    "https://qualla.com/a/fort-defiance-british-columbia-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-125.8540872,49.2018762,-125.8439128,49.2085238",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2464/5612.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0w/fort_defiance_british_columbia/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted.",
+    "Columbia Islet wintering quarters. Exact position on islet unverified. Historical reconstruction excluded from the current world."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.711999893188477,
+      -0.4399999976158142,
+      -2.9719998836517334
+    ],
+    "max": [
+      5.711999893188477,
+      8.029720306396484,
+      2.9781579971313477
+    ]
+  },
+  "size": [
+    11.423999786376953,
+    8.469720304012299,
+    5.950157880783081
+  ],
+  "mesh": {
+    "triangles": 18944,
+    "vertices": 37888,
+    "materials": 4,
+    "bytes": 1594204,
+    "sha256": "sha256:83079a945bc6f6810f263ba86e48faf7a7af24d4257505b880089fadba70d7f9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6.866855610392684,
+        10.19230003476143,
+        11.203205008312048
+      ],
+      "lookAt": [
+        0,
+        3.794860154390335,
+        0.003079056739807129
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.4142161937538418,
+        6.650860100984573,
+        14.098068997499434
+      ],
+      "lookAt": [
+        0,
+        3.794860154390335,
+        0.003079056739807129
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2.3765719904657825,
+        20.016939851045606,
+        2.311240473377135
+      ],
+      "lookAt": [
+        0,
+        3.794860154390335,
+        0.003079056739807129
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4399999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.794860154390335,
+        0.003079056739807129
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "status": "historical-proposal"
+  },
+  "appearance": {
+    "kind": "historical",
+    "currentWorldEligible": false,
+    "representedDate": "1791-10-01",
+    "validFrom": "1791-09-01",
+    "validUntil": "1791-11-30"
+  }
+}

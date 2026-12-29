@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heligoland_radio_tower",
+  "kind": "static-structure",
+  "title": "Heligoland Radio Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heligoland_radio_tower",
+        "output": "assets/places/u1/u1t/heligoland_radio_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f589d2798f6fb86fdbd29544c5023034926e5eff347b8db3f19aa35c2fe53ca4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heligoland_radio_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clare_priory",
+  "kind": "static-structure",
+  "title": "Clare Priory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clare_priory",
+        "output": "assets/places/u1/u12/clare_priory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f2f710480cd329716dea8801b6a06610fffaafed3c8ebcbb7d1e8f4e78b95fd6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clare_priory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

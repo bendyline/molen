@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.university_of_california_museum_of_paleontology",
+  "kind": "static-structure",
+  "title": "University of California Museum of Paleontology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.university_of_california_museum_of_paleontology",
+        "output": "assets/places/9q/9q9/university_of_california_museum_of_paleontology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8dfe65c7a28db395c2d02d8c8551566e34d4b735e6c549c92573642d7dc30e06"
+      }
+    ],
+    "generators": [
+      {
+        "id": "university_of_california_museum_of_paleontology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.library_of_pantainos",
+  "kind": "static-structure",
+  "title": "Library of Pantainos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.library_of_pantainos",
+        "output": "assets/places/sw/swb/library_of_pantainos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:98e940f04cc3fa0dbf16f865b068a88b4b13fb9348589a13588f2c2787014eba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "library_of_pantainos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

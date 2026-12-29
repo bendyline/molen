@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.camera_obscura_edinburgh",
+  "kind": "static-structure",
+  "title": "Camera Obscura, Edinburgh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.camera_obscura_edinburgh",
+        "output": "assets/places/gc/gcv/camera_obscura_edinburgh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54f33f5ac5c5df7fb84914d45abc6896a3aaad334e436045756423988c1919a8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "camera_obscura_edinburgh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

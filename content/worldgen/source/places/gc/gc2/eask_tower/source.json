@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eask_tower",
+  "kind": "static-structure",
+  "title": "Eask Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eask_tower",
+        "output": "assets/places/gc/gc2/eask_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2661d35d463514b671686f5a7fe23f6cd0ff430182cf70a17cf3d7248aeefbc4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eask_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

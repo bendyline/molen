@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sands_atlantic",
+  "kind": "static-structure",
+  "title": "Sands Atlantic City",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sands_atlantic",
+        "output": "assets/places/dq/dqg/sands_atlantic/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9bf647e3f9edb8354b7170130354a402f1d6e9f48c2f2fcad8854c0bbe6fd24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sands_atlantic",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

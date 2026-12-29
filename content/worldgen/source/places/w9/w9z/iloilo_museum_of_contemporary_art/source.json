@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iloilo_museum_of_contemporary_art",
+  "kind": "static-structure",
+  "title": "Iloilo Museum of Contemporary Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iloilo_museum_of_contemporary_art",
+        "output": "assets/places/w9/w9z/iloilo_museum_of_contemporary_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a05751d9c692a63c83f01095d0e4a6edd22ded594dcf1292f7c2bb2d0f74d2f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iloilo_museum_of_contemporary_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_hotel_karel_v",
+  "kind": "static-structure",
+  "title": "Grand Hotel Karel V",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_hotel_karel_v",
+        "output": "assets/places/u1/u17/grand_hotel_karel_v/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a92f7b10f6afbd2a472b6e97017a52fdc97be572760e695e730ba4310406222"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_hotel_karel_v",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

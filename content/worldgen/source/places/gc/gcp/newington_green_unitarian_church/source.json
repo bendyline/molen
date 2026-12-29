@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newington_green_unitarian_church",
+  "kind": "static-structure",
+  "title": "Newington Green Unitarian Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newington_green_unitarian_church",
+        "output": "assets/places/gc/gcp/newington_green_unitarian_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8dd038344bf7c0294c46fca940dda2ff866917e0f34fe7310a5019cc05c8af21"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newington_green_unitarian_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

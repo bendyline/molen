@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lawn_hill_crater",
+  "kind": "static-structure",
+  "title": "Lawn Hill crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lawn_hill_crater",
+        "output": "assets/places/rh/rhd/lawn_hill_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a673ed43dace9c87ef07efc65c7056254b88847b0a19d13a7a6ad1adb5fea29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lawn_hill_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

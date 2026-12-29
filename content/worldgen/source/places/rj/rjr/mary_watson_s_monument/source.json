@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mary_watson_s_monument",
+  "kind": "static-structure",
+  "title": "Mary Watson's Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mary_watson_s_monument",
+        "output": "assets/places/rj/rjr/mary_watson_s_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62d86d57ce608d0fd953c3af9cb65218bc672bf51c2d622a2b70e0d5807e0fb9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mary_watson_s_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yayoi_kusama_museum",
+  "kind": "static-structure",
+  "title": "Yayoi Kusama Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yayoi_kusama_museum",
+        "output": "assets/places/xn/xn7/yayoi_kusama_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bce05f9ae943b54b81029322fd0668d269c82089fa0a0123468946d728044e9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yayoi_kusama_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

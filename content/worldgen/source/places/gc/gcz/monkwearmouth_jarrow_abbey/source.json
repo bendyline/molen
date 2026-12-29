@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monkwearmouth_jarrow_abbey",
+  "kind": "static-structure",
+  "title": "Monkwearmouth-Jarrow Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monkwearmouth_jarrow_abbey",
+        "output": "assets/places/gc/gcz/monkwearmouth_jarrow_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:727c2b4e3eea8d4d538d32cdbcd6605517bfb0b2af01ec9fe4f2b49a5a8046d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monkwearmouth_jarrow_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

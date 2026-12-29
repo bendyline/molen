@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pura_kehen",
+  "kind": "static-structure",
+  "title": "Pura Kehen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pura_kehen",
+        "output": "assets/places/qw/qw6/pura_kehen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3ad67039a61d6efe4409485400033e12dcf6fed7fff2b237e870068eed46238"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pura_kehen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

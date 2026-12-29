@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hurst_point_lighthouse",
+  "kind": "static-structure",
+  "title": "Hurst Point Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hurst_point_lighthouse",
+        "output": "assets/places/gc/gcn/hurst_point_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ad2037360d9bf963aea24d118b73b022803bf3a353952dca95d5071e75b22ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hurst_point_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

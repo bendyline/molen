@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.loughmoe_castle",
+  "kind": "static-structure",
+  "title": "Loughmoe Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.loughmoe_castle",
+        "output": "assets/places/gc/gc6/loughmoe_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d552eb22593d606da90b8e848f720c10b6b4859424bdc949cdf5d1c57dcf4b65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "loughmoe_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.idemitsu_museum_of_arts",
+  "kind": "static-structure",
+  "title": "Idemitsu Museum of Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.idemitsu_museum_of_arts",
+        "output": "assets/places/xn/xn7/idemitsu_museum_of_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:abeee1c201f4fcb5ca8c91bf1348bd6e1c82bfc82dd7f46bfa7fca2f8173d252"
+      }
+    ],
+    "generators": [
+      {
+        "id": "idemitsu_museum_of_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

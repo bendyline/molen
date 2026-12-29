@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.first_jewish_synagogue_sacramento_california",
+  "kind": "static-structure",
+  "title": "A Chapel That Sailed Around the Horn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.first_jewish_synagogue_sacramento_california",
+        "output": "assets/places/9q/9qc/first_jewish_synagogue_sacramento_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e4ead24febd88a1bba18a487b194aeb68faac6e0844250c6762ea1d0f0c1a413"
+      }
+    ],
+    "generators": [
+      {
+        "id": "first_jewish_synagogue_sacramento_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

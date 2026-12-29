@@ -1,0 +1,173 @@
+{
+  "id": "mount_azuma_kofuji",
+  "title": "Mount Azuma-kofuji",
+  "assetId": "molen.worldgen.structure.mount_azuma_kofuji",
+  "quallaRank": 2716,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 140.263611,
+    "latitude": 37.722222
+  },
+  "visualBrief": "Mount Azuma-kofuji. Patches of dark forest frame the light summit area, partly obscured in this mosaic. A broad ash cone has a crisp elliptical crater lip, low frontal notch and mostly bare grey-brown flanks.",
+  "referencePages": [
+    "https://qualla.com/a/mount-azuma-kofuji-wp",
+    "https://qualla.com/mount-azuma-kofuji/",
+    "https://commons.wikimedia.org/wiki/File:Mount_Azuma-kofuji-1,_May_2007.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=140.2511184,37.7123405,140.2761036,37.7321035",
+    "https://www.openstreetmap.org/#map=15/37.722222/140.263611",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14574/6335.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14574/6336.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14575/6335.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14575/6336.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14576/6335.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14576/6336.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xne/mount_azuma_kofuji/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1100,
+      -419.4599914550781,
+      -1100
+    ],
+    "max": [
+      1100,
+      8.624347686767578,
+      1100
+    ]
+  },
+  "size": [
+    2200,
+    428.0843391418457,
+    2200
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f5aa5455a49dc280481da83ea75bb7ee50947fc02bc7ecf6f0bc0a4a52eb809e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1981.8170813575327,
+        1290.5821781158447,
+        1572.673219724781
+      ],
+      "lookAt": [
+        0,
+        -205.41782188415527,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2661.773320151126,
+        344.5821781158447,
+        597.4502423898173
+      ],
+      "lookAt": [
+        0,
+        -205.41782188415527,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -386.10892685959317,
+        2918.5821781158447,
+        507.9014634742976
+      ],
+      "lookAt": [
+        0,
+        -205.41782188415527,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -419.4599914550781,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        -205.41782188415527,
+        0
+      ]
+    },
+    "cameraYaw": -1.35
+  }
+}

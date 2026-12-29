@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_frederick_saint_john_new_brunswick",
+  "kind": "static-structure",
+  "title": "Fort Frederick (Saint John, New Brunswick)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_frederick_saint_john_new_brunswick",
+        "output": "assets/places/f8/f81/fort_frederick_saint_john_new_brunswick/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b36f5c33d433565be1fb0f95f7e43ea699d9405886d3249d330d69eda7f149b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_frederick_saint_john_new_brunswick",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

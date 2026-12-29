@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_catherine_s_church_osnabruck",
+  "kind": "static-structure",
+  "title": "St. Catherine's Church, Osnabrück",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_catherine_s_church_osnabruck",
+        "output": "assets/places/u1/u1m/st_catherine_s_church_osnabruck/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:270c049eed4ecfd49475b90ae24edecb4db9c33b28c9a8d9e4298fa10e181238"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_catherine_s_church_osnabruck",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

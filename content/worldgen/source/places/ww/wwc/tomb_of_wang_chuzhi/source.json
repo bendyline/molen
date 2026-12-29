@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tomb_of_wang_chuzhi",
+  "kind": "static-structure",
+  "title": "Tomb of Wang Chuzhi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tomb_of_wang_chuzhi",
+        "output": "assets/places/ww/wwc/tomb_of_wang_chuzhi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af93f026e2737ab7d195b2f29a5fcbd024b9ef487318242e88fc4bb89e84405c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tomb_of_wang_chuzhi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

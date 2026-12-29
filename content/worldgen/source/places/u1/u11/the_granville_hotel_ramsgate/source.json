@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_granville_hotel_ramsgate",
+  "kind": "static-structure",
+  "title": "The Granville Hotel, Ramsgate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_granville_hotel_ramsgate",
+        "output": "assets/places/u1/u11/the_granville_hotel_ramsgate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7e90bb3aa2956716ff9dafd73e53a2f169e553e5e70f3e7c12e5326c5115423c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_granville_hotel_ramsgate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "diamond_hill",
+  "title": "Diamond Hill",
+  "assetId": "molen.worldgen.structure.diamond_hill",
+  "quallaRank": 3302,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.2058949,
+    "latitude": 22.3426553
+  },
+  "visualBrief": "Diamond Hill. A dark central hillside contrasts with pale roads and blocks. Tall warm-toned housing surrounds the hill district.",
+  "referencePages": [
+    "https://qualla.com/a/diamond-hill-wp",
+    "https://qualla.com/diamond-hill/",
+    "https://commons.wikimedia.org/wiki/File:Regant_On_the_Hill_on_April_2024.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.2008445,22.3379841,114.2109453,22.3473265",
+    "https://www.openstreetmap.org/#map=15/22.342655/114.205895",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26778/14296.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26778/14297.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26779/14296.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26779/14297.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13389/7148.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/diamond_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1040 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -520,
+      -87.61000061035156,
+      -520
+    ],
+    "max": [
+      520,
+      53.377777099609375,
+      520
+    ]
+  },
+  "size": [
+    1040,
+    140.98777770996094,
+    1040
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:7eecb5c6793468147743060e7cfc41a0566e7fb6b69b30e3965b72f663454506"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        202.34208948412726,
+        690.083888244629,
+        1178.7593812238347
+      ],
+      "lookAt": [
+        0,
+        -17.116111755371094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -356.38824438828107,
+        242.8838882446289,
+        1239.3770932455702
+      ],
+      "lookAt": [
+        0,
+        -17.116111755371094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        122.98055264276637,
+        1459.6838882446289,
+        275.38762439819214
+      ],
+      "lookAt": [
+        0,
+        -17.116111755371094,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -87.61000061035156,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        -17.116111755371094,
+        0
+      ]
+    },
+    "cameraYaw": -0.28
+  }
+}

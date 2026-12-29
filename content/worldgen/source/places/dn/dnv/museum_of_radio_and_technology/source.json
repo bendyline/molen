@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_radio_and_technology",
+  "kind": "static-structure",
+  "title": "Museum of Radio and Technology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_radio_and_technology",
+        "output": "assets/places/dn/dnv/museum_of_radio_and_technology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aba4f2c8ff83c80adc5e0ed60db6062914863c28d1c590e9ec265656d7619136"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_radio_and_technology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

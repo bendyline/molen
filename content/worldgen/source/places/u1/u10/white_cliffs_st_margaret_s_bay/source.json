@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.white_cliffs_st_margaret_s_bay",
+  "kind": "static-structure",
+  "title": "White Cliffs, St Margaret's Bay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.white_cliffs_st_margaret_s_bay",
+        "output": "assets/places/u1/u10/white_cliffs_st_margaret_s_bay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c860a27446559802ddac500179b500822450f54e7b32fe0547a3c443530b44bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "white_cliffs_st_margaret_s_bay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

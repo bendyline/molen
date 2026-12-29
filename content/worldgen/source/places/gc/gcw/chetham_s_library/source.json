@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chetham_s_library",
+  "kind": "static-structure",
+  "title": "Chetham's Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chetham_s_library",
+        "output": "assets/places/gc/gcw/chetham_s_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:167743112233d04c03abece3867ad9c5cf8e19f61a9e1fa061b25bc9a5bff436"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chetham_s_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_belle_fontaine",
+  "kind": "static-structure",
+  "title": "Fort Belle Fontaine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_belle_fontaine",
+        "output": "assets/places/9y/9yz/fort_belle_fontaine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc95a53e874314ce06baf66e6fb55a5a123726224806c35837e26f6aba321a75"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_belle_fontaine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

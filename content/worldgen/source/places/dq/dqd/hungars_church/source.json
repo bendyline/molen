@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hungars_church",
+  "kind": "static-structure",
+  "title": "Hungars Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hungars_church",
+        "output": "assets/places/dq/dqd/hungars_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1dd9a257c52b21770bd68ed8e76d13104fbad79b35513c0659792b0d8e97bf46"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hungars_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

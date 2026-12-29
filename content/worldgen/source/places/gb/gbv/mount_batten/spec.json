@@ -1,0 +1,171 @@
+{
+  "id": "mount_batten",
+  "title": "Mount Batten",
+  "assetId": "molen.worldgen.structure.mount_batten",
+  "quallaRank": 4361,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.1297222222222,
+    "latitude": 50.359444444444
+  },
+  "visualBrief": "Mount Batten. A rounded green neck lies behind the slender westward breakwater. A low rocky platform and long stone pier bound the harbour.",
+  "referencePages": [
+    "https://qualla.com/a/mount-batten-wp",
+    "https://qualla.com/mount-batten/",
+    "https://commons.wikimedia.org/wiki/File:Mount_Batten.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.1356362,50.3556715,-4.1238083,50.3632174",
+    "https://www.openstreetmap.org/#map=15/50.359444/-4.129722",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16007/11061.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16007/11062.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16008/11061.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16008/11062.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8004/5531.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gb/gbv/mount_batten/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 840 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -420,
+      -27.649999618530273,
+      -420
+    ],
+    "max": [
+      420,
+      0.39824575185775757,
+      420
+    ]
+  },
+  "size": [
+    840,
+    28.04824537038803,
+    840
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:fc356d467321cb48c588ad5b6a655ad6f4c27f7597a595b791c83651bd2aa507"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -471.57922048888867,
+        557.5741230666638,
+        843.0711943857957
+      ],
+      "lookAt": [
+        0,
+        -13.625876933336258,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -853.2699375423199,
+        196.37412306666374,
+        597.3784174930709
+      ],
+      "lookAt": [
+        0,
+        -13.625876933336258,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -62.62482244092899,
+        1179.1741230666637,
+        235.4125986735674
+      ],
+      "lookAt": [
+        0,
+        -13.625876933336258,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -27.649999618530273,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -13.625876933336258,
+        0
+      ]
+    },
+    "cameraYaw": -0.96
+  }
+}

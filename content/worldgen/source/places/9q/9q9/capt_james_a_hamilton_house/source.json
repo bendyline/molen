@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.capt_james_a_hamilton_house",
+  "kind": "static-structure",
+  "title": "Capt. James A. Hamilton House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.capt_james_a_hamilton_house",
+        "output": "assets/places/9q/9q9/capt_james_a_hamilton_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7a213afb7481ac426c00e5af143a136dbad2cca3334af39d5d8707cc9563e9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "capt_james_a_hamilton_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

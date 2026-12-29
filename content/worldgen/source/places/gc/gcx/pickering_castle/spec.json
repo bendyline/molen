@@ -1,0 +1,248 @@
+{
+  "id": "pickering_castle",
+  "title": "Pickering Castle",
+  "assetId": "molen.worldgen.structure.pickering_castle",
+  "quallaRank": 3373,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.775923,
+    "latitude": 54.2502
+  },
+  "visualBrief": "Pickering Castle. Broken stone curtain joined to squat square tower.",
+  "referencePages": [
+    "https://qualla.com/a/pickering-castle-wp",
+    "https://commons.wikimedia.org/wiki/File:PickeringCastle.jpg",
+    "https://commons.wikimedia.org/wiki/File:1009884_Pickering_Castle,_East_Curtain_Wall_Pickering_20240522_0503.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8156/5241.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcx/pickering_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.514999389648438,
+      -0.5339999794960022,
+      -5.047999858856201
+    ],
+    "max": [
+      23.57200050354004,
+      10.845000267028809,
+      5.047999858856201
+    ]
+  },
+  "size": [
+    44.08699989318848,
+    11.37900024652481,
+    10.095999717712402
+  ],
+  "mesh": {
+    "triangles": 11944,
+    "vertices": 23588,
+    "materials": 3,
+    "bytes": 994944,
+    "sha256": "sha256:9482b6ad782fae364ae8781e10a98128d51c2eadd7e2c07187e988f914605f9c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        28.028769133888296,
+        29.844220083951953,
+        43.22303578992468
+      ],
+      "lookAt": [
+        1.5285005569458008,
+        5.155500143766403,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        6.9861817849620405,
+        16.177250117063522,
+        54.394768175134665
+      ],
+      "lookAt": [
+        1.5285005569458008,
+        5.155500143766403,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        10.700063148776755,
+        67.75903999209405,
+        8.90755549996593
+      ],
+      "lookAt": [
+        1.5285005569458008,
+        5.155500143766403,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5339999794960022,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.5285005569458008,
+        5.155500143766403,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

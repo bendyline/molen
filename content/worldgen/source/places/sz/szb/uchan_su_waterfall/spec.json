@@ -1,0 +1,173 @@
+{
+  "id": "uchan_su_waterfall",
+  "title": "Uchan-su Waterfall",
+  "assetId": "molen.worldgen.structure.uchan_su_waterfall",
+  "quallaRank": 5852,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 34.092222222222,
+    "latitude": 44.4925
+  },
+  "visualBrief": "Uchan-su Waterfall. The river traverses a steep slope toward the east before entering a narrower channel. A wooded approach encloses the lower cascade below the main gorge.",
+  "referencePages": [
+    "https://qualla.com/a/uchan-su-waterfall-wp",
+    "https://qualla.com/uchan-su-waterfall/",
+    "https://commons.wikimedia.org/wiki/File:Uchan-Su_gates.JPG",
+    "https://www.openstreetmap.org/way/298997507",
+    "https://www.openstreetmap.org/way/191227505",
+    "https://www.openstreetmap.org/node/481281383",
+    "https://www.openstreetmap.org/node/7847737585",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=34.0898925,44.4908381,34.0945519,44.4941619",
+    "https://www.openstreetmap.org/#map=15/44.492500/34.092222",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19486/11852.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19487/11852.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9743/5926.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sz/szb/uchan_su_waterfall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 370 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -185,
+      -169.1999969482422,
+      -185
+    ],
+    "max": [
+      185,
+      109.72222137451172,
+      185
+    ]
+  },
+  "size": [
+    370,
+    278.9222183227539,
+    370
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:80ec30a3e9ed59e9c9eb65b9c05a7ba5977cfd481c923210349d221ba3eb0f5b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        381.11979075686025,
+        221.8611122131348,
+        189.2034753735962
+      ],
+      "lookAt": [
+        0,
+        -29.738887786865234,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        281.2980116854115,
+        62.761112213134766,
+        362.44843581099104
+      ],
+      "lookAt": [
+        0,
+        -29.738887786865234,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        104.92487184130943,
+        495.66111221313474,
+        22.451308850149285
+      ],
+      "lookAt": [
+        0,
+        -29.738887786865234,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -169.1999969482422,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        -29.738887786865234,
+        0
+      ]
+    },
+    "cameraYaw": 0.6600000000000001
+  }
+}

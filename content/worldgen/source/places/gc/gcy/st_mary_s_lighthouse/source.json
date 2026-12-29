@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_s_lighthouse",
+  "kind": "static-structure",
+  "title": "St Mary's Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_s_lighthouse",
+        "output": "assets/places/gc/gcy/st_mary_s_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2d276b9eae5b92259b35e7e6b4d9decf2389802bd8ba132d84bb36c80cbdf0ee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_s_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

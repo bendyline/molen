@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.merton_abbey_works",
+  "kind": "static-structure",
+  "title": "Merton Abbey Works",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.merton_abbey_works",
+        "output": "assets/places/gc/gcp/merton_abbey_works/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10d95c55a15fee5cae09e609261b5c6df94a17ddd388e1dcef33a5e1851b9b8b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "merton_abbey_works",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

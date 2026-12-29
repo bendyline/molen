@@ -1,0 +1,170 @@
+{
+  "id": "spreetshoogte_pass",
+  "title": "Spreetshoogte Pass",
+  "assetId": "molen.worldgen.structure.spreetshoogte_pass",
+  "quallaRank": 4437,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.185876120329,
+    "latitude": -23.657742402547
+  },
+  "visualBrief": "Spreetshoogte Pass. A winding road traces a succession of weathered brown spurs. Dry ochre slopes drop in a series of ridges toward a pale distant plain.",
+  "referencePages": [
+    "https://qualla.com/a/spreetshoogte-pass-wp",
+    "https://qualla.com/spreetshoogte-pass/",
+    "https://commons.wikimedia.org/wiki/File:2010-09-25_09-54-50_Namibia_Khomas_Nauchas.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=16.1631720,-23.6785384,16.2085802,-23.6369464",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4463/4649.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4463/4650.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4464/4649.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4464/4650.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8928/9300.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k7/k7g/spreetshoogte_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4630 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2315,
+      -461.6600036621094,
+      -2315
+    ],
+    "max": [
+      2315,
+      142.18553161621094,
+      2315
+    ]
+  },
+  "size": [
+    4630,
+    603.8455352783203,
+    4630
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:a1acd00e768a340198f69431a654f36401a357ed729cf024f51890f409211dd4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3892.985970380856,
+        2988.662763977051,
+        3632.486818202898
+      ],
+      "lookAt": [
+        0,
+        -159.73723602294922,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5483.425032082835,
+        997.7627639770508,
+        1701.0077476388399
+      ],
+      "lookAt": [
+        0,
+        -159.73723602294922,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -724.5639518351004,
+        6414.86276397705,
+        1130.4204393503783
+      ],
+      "lookAt": [
+        0,
+        -159.73723602294922,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -461.6600036621094,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        -159.73723602294922,
+        0
+      ]
+    },
+    "cameraYaw": -1.27
+  }
+}

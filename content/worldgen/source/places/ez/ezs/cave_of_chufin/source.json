@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cave_of_chufin",
+  "kind": "static-structure",
+  "title": "Cave of Chufin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cave_of_chufin",
+        "output": "assets/places/ez/ezs/cave_of_chufin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:09415e91e201c9b46dd4f74b8ca93a0939b8aa692b79b17dfee4c02a03b3187b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cave_of_chufin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

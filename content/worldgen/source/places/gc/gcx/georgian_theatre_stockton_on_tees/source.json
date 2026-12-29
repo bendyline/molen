@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.georgian_theatre_stockton_on_tees",
+  "kind": "static-structure",
+  "title": "Georgian Theatre, Stockton-on-Tees",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.georgian_theatre_stockton_on_tees",
+        "output": "assets/places/gc/gcx/georgian_theatre_stockton_on_tees/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2bd20b1ff9b3e99e65ebd3d0910342165a6ed1cb539d301c17c0ca1eeb2a706b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "georgian_theatre_stockton_on_tees",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

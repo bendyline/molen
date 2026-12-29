@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oban_distillery",
+  "kind": "static-structure",
+  "title": "Oban distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oban_distillery",
+        "output": "assets/places/gf/gfh/oban_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96ceb0920a34ea06f132ae45a77341147af3866d0e5d868066d58e50e53963e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oban_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

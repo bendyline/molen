@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zhenjue_temple",
+  "kind": "static-structure",
+  "title": "Zhenjue Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zhenjue_temple",
+        "output": "assets/places/wx/wx4/zhenjue_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:804738dee77b0b84c272e2c54124e906e38e9c4d02751cb5b95d74825211c823"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zhenjue_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.replot_bridge",
+  "kind": "static-structure",
+  "title": "Replot Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.replot_bridge",
+        "output": "assets/places/u7/u7p/replot_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad03d697870ef05fca36660050c4f2f2c9feac8757d5415072475ef7d886b502"
+      }
+    ],
+    "generators": [
+      {
+        "id": "replot_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

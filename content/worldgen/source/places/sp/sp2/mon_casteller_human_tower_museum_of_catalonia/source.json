@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mon_casteller_human_tower_museum_of_catalonia",
+  "kind": "static-structure",
+  "title": "Món Casteller Human Tower Museum of Catalonia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mon_casteller_human_tower_museum_of_catalonia",
+        "output": "assets/places/sp/sp2/mon_casteller_human_tower_museum_of_catalonia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da293d6bb3321df583403663f7313b78f8b32bc8ee678744e14a3c286ce9d269"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mon_casteller_human_tower_museum_of_catalonia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

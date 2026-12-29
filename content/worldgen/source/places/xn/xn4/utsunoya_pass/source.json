@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.utsunoya_pass",
+  "kind": "static-structure",
+  "title": "Utsunoya Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.utsunoya_pass",
+        "output": "assets/places/xn/xn4/utsunoya_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7fc2b990895f6e2ebb962d630658424dd3ee0ae7ea7fcdd2a3dc23fb846c0e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "utsunoya_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

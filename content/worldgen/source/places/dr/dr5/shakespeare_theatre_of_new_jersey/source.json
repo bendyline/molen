@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shakespeare_theatre_of_new_jersey",
+  "kind": "static-structure",
+  "title": "Shakespeare Theatre of New Jersey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shakespeare_theatre_of_new_jersey",
+        "output": "assets/places/dr/dr5/shakespeare_theatre_of_new_jersey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8dd314fd6fa47a9b5ed4af0cc97aba0a990999d8b912e20f5c9606260010aa35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shakespeare_theatre_of_new_jersey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

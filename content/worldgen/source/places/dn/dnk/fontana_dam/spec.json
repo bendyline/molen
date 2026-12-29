@@ -1,0 +1,313 @@
+{
+  "id": "fontana_dam",
+  "title": "Fontana Dam",
+  "assetId": "molen.worldgen.structure.fontana_dam",
+  "quallaRank": 3446,
+  "category": "dam",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.8047,
+    "latitude": 35.4522
+  },
+  "visualBrief": "High concrete wall with low service buildings and paired spill ports.",
+  "referencePages": [
+    "https://qualla.com/a/fontana-dam-wp",
+    "https://en.wikipedia.org/w/index.php?oldid=1380680519",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=322&height=322&bbox=-83.821462,35.4385457,-83.787938,35.4658543",
+    "https://commons.wikimedia.org/wiki/File:Fontana_Dam_in_North_Carolina_is_the_tallest_dam_in_the_Eastern_United_States_03.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4377/6464.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4378/6464.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.28,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnk/fontana_dam/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Study centred on the story point. Read reservoir and downstream context from the north-up Sentinel-2 composite, with approximate orientation where the crest is unresolved or postdates the mosaic.",
+    "Use a crest datum of about 524 m above sea level. Where unrecorded, estimate freeboard above the reservoir or bank. Extend the wall into local terrain and infer gate spacing, curvature and armouring. Hidden foundations and hydraulic works are schematic."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -360.8856506347656,
+      -146.35964965820312,
+      -16.827499389648438
+    ],
+    "max": [
+      360.7746887207031,
+      7,
+      97.68770599365234
+    ]
+  },
+  "size": [
+    721.6603393554688,
+    153.35964965820312,
+    114.51520538330078
+  ],
+  "mesh": {
+    "triangles": 63796,
+    "vertices": 132904,
+    "materials": 6,
+    "bytes": 5553936,
+    "sha256": "sha256:d3b9cfe29c81a93eb773fd9c9fac9da5dae9003d14ae582b34717ad881168914"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        197.21616080402472,
+        255.0673278808594,
+        846.5526097466569
+      ],
+      "lookAt": [
+        -0.05548095703125,
+        -69.67982482910156,
+        40.43010330200195
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -186.5976611175609,
+        110.73526000976562,
+        915.6296943587627
+      ],
+      "lookAt": [
+        -0.05548095703125,
+        -69.67982482910156,
+        40.43010330200195
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        98.4378101114181,
+        955.077857055664,
+        225.08604605102965
+      ],
+      "lookAt": [
+        -0.05548095703125,
+        -69.67982482910156,
+        40.43010330200195
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -146,
+    "scale": 5,
+    "focus": {
+      "center": [
+        -0.05548095703125,
+        -69.67982482910156,
+        40.43010330200195
+      ]
+    },
+    "cameraYaw": -0.21000000000000002
+  }
+}

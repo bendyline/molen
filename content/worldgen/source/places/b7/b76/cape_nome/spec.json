@@ -1,0 +1,173 @@
+{
+  "id": "cape_nome",
+  "title": "Cape Nome",
+  "assetId": "molen.worldgen.structure.cape_nome",
+  "quallaRank": 3960,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -165.01,
+    "latitude": 64.437
+  },
+  "visualBrief": "Cape Nome. A sharp triangular projection with pale shore access stands out from the low tundra. The historic chart identifies the coastal sector. The current outline follows the open shoreline.",
+  "referencePages": [
+    "https://qualla.com/a/cape-nome-wp",
+    "https://qualla.com/cape-nome/",
+    "https://commons.wikimedia.org/wiki/File:Nome-map1908.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-165.0589229,64.4158896,-164.9610771,64.4581104",
+    "https://www.openstreetmap.org/#map=13/64.437000/-165.010000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/169/1080.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/169/1081.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/170/1080.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/170/1081.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/171/1080.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/171/1081.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/682/4323.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/b7/b76/cape_nome/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4700 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2350,
+      -84.86000061035156,
+      -2350
+    ],
+    "max": [
+      2350,
+      133.71627807617188,
+      2350
+    ]
+  },
+  "size": [
+    4700,
+    218.57627868652344,
+    4700
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:24c211b2bd691ecbf4d469baf1af41f547c58e9f952200a64768e7ce9409d28d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        539.5996169761061,
+        3220.4281387329106,
+        5377.9975133277285
+      ],
+      "lookAt": [
+        0,
+        24.428138732910156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1998.4084218503704,
+        1199.4281387329102,
+        5474.664170474524
+      ],
+      "lookAt": [
+        0,
+        24.428138732910156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        467.36971156178015,
+        6698.42813873291,
+        1280.3650076109773
+      ],
+      "lookAt": [
+        0,
+        24.428138732910156,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -84.86000061035156,
+    "scale": 33,
+    "focus": {
+      "center": [
+        0,
+        24.428138732910156,
+        0
+      ]
+    },
+    "cameraYaw": -0.35
+  }
+}

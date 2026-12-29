@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ames_monument",
+  "kind": "static-structure",
+  "title": "Ames Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ames_monument",
+        "output": "assets/places/9x/9xm/ames_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99d43805348b84d28330436c4a94bc8ab813a3a7c62b66e59403a29d4a4c7dec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ames_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

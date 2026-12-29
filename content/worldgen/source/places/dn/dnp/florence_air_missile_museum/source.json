@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.florence_air_missile_museum",
+  "kind": "static-structure",
+  "title": "Florence Air & Missile Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.florence_air_missile_museum",
+        "output": "assets/places/dn/dnp/florence_air_missile_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:901733b327f447f321028aa3bff3639c8d45519b97819fd59c6745b878e9b273"
+      }
+    ],
+    "generators": [
+      {
+        "id": "florence_air_missile_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baltic_centre_for_contemporary_art",
+  "kind": "static-structure",
+  "title": "Baltic Centre for Contemporary Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baltic_centre_for_contemporary_art",
+        "output": "assets/places/gc/gcy/baltic_centre_for_contemporary_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:864dffba97011672af804968acac5dd9cab9af1e9ca0c8296632b6be65affdf1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baltic_centre_for_contemporary_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

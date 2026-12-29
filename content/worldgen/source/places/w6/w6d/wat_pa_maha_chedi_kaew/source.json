@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_pa_maha_chedi_kaew",
+  "kind": "static-structure",
+  "title": "Wat Pa Maha Chedi Kaew",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_pa_maha_chedi_kaew",
+        "output": "assets/places/w6/w6d/wat_pa_maha_chedi_kaew/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c02f054397e56fbbdb6d6f6a365e5305ff0a0545e937d7ce17512d72fa940057"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_pa_maha_chedi_kaew",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

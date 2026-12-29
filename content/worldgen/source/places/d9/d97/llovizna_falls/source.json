@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.llovizna_falls",
+  "kind": "static-structure",
+  "title": "Llovizna Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.llovizna_falls",
+        "output": "assets/places/d9/d97/llovizna_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61134f01e86ac3d961f1ea60f42ea5b5f55d396fba4bc9ea6ac4b0d03d97a5c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "llovizna_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

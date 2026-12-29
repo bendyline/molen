@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_cronkhite",
+  "kind": "static-structure",
+  "title": "Fort Cronkhite",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_cronkhite",
+        "output": "assets/places/9q/9q8/fort_cronkhite/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e79095564678af298479841d713fb259da95d119028d13da915a1360cfeb50b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_cronkhite",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

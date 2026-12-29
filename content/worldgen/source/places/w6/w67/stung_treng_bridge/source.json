@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stung_treng_bridge",
+  "kind": "static-structure",
+  "title": "Stung Treng Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stung_treng_bridge",
+        "output": "assets/places/w6/w67/stung_treng_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f1acda37fc54194c3fae870290c50020cea3e9a646177b0205eee81c13d85421"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stung_treng_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

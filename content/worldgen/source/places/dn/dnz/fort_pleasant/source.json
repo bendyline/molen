@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_pleasant",
+  "kind": "static-structure",
+  "title": "Fort Pleasant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_pleasant",
+        "output": "assets/places/dn/dnz/fort_pleasant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc5f8bff5a5abddd6c09b478fd021fce86a9fab4e665a8bbe036cd6d66a0fc48"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_pleasant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

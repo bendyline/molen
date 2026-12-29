@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.african_american_military_history_museum",
+  "kind": "static-structure",
+  "title": "African American Military History Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.african_american_military_history_museum",
+        "output": "assets/places/dj/dj8/african_american_military_history_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40c62d7d40041b0c761eb791d03e10164598224828b51455d91caf0296340557"
+      }
+    ],
+    "generators": [
+      {
+        "id": "african_american_military_history_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

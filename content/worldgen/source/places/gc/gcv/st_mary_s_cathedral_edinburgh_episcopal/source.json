@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_s_cathedral_edinburgh_episcopal",
+  "kind": "static-structure",
+  "title": "St Mary's Cathedral, Edinburgh (Episcopal)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_s_cathedral_edinburgh_episcopal",
+        "output": "assets/places/gc/gcv/st_mary_s_cathedral_edinburgh_episcopal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b06d40e46f1bb478aa351213227f5eb220fb75e21a32299fbd9448783ba66fe2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_s_cathedral_edinburgh_episcopal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

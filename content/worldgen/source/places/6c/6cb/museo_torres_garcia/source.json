@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_torres_garcia",
+  "kind": "static-structure",
+  "title": "Museo Torres García",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_torres_garcia",
+        "output": "assets/places/6c/6cb/museo_torres_garcia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79f28ad5b22ace8d48af349f47ed5ae498dafdcb050bf0a7a85e48296638d452"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museo_torres_garcia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

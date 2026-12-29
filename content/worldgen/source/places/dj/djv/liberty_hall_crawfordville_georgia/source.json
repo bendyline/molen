@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.liberty_hall_crawfordville_georgia",
+  "kind": "static-structure",
+  "title": "Liberty Hall (Crawfordville, Georgia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.liberty_hall_crawfordville_georgia",
+        "output": "assets/places/dj/djv/liberty_hall_crawfordville_georgia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:293b681a08038e11c7d033040fe4db72ae832a3ae15c694c1969bbb30636b08b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "liberty_hall_crawfordville_georgia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

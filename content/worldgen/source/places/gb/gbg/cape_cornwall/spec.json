@@ -1,0 +1,174 @@
+{
+  "id": "cape_cornwall",
+  "title": "Cape Cornwall",
+  "assetId": "molen.worldgen.structure.cape_cornwall",
+  "quallaRank": 2853,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.70729,
+    "latitude": 50.127518
+  },
+  "visualBrief": "Cape Cornwall. A narrow land bridge separates the western head from the broader eastern plateau. A grassy knoll projects from a lower patchwork of fields above dark rocky shorelines.",
+  "referencePages": [
+    "https://qualla.com/a/cape-cornwall-wp",
+    "https://qualla.com/cape-cornwall/",
+    "https://commons.wikimedia.org/wiki/File:Cape_Cornwall_from_air.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-5.7135256,50.1235205,-5.7010544,50.1315155",
+    "https://www.openstreetmap.org/#map=15/50.127518/-5.707290",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15863/11094.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15863/11095.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15864/11094.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15864/11095.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15865/11094.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15865/11095.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7932/5547.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gb/gbg/cape_cornwall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 890 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 7 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -445,
+      -45.38999938964844,
+      -445
+    ],
+    "max": [
+      445,
+      51,
+      445
+    ]
+  },
+  "size": [
+    890,
+    96.38999938964844,
+    890
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589316,
+    "sha256": "sha256:d5f6ebb7160b826601f4d1091247911290c349ef6224471447c00d3f4a6d33c5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1023.0146876247078,
+        608.0050003051758,
+        31.51505837090407
+      ],
+      "lookAt": [
+        0,
+        2.8050003051757812,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1008.0429855761762,
+        225.30500030517578,
+        -449.2018468691654
+      ],
+      "lookAt": [
+        0,
+        2.8050003051757812,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -247.99153007158733,
+        1266.6050003051757,
+        71.52489785209751
+      ],
+      "lookAt": [
+        0,
+        2.8050003051757812,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -45.38999938964844,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        2.8050003051757812,
+        0
+      ]
+    },
+    "cameraYaw": -1.99
+  }
+}

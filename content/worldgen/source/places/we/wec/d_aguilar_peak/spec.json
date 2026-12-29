@@ -1,0 +1,172 @@
+{
+  "id": "d_aguilar_peak",
+  "title": "D'Aguilar Peak",
+  "assetId": "molen.worldgen.structure.d_aguilar_peak",
+  "quallaRank": 3765,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.24893,
+    "latitude": 22.21677
+  },
+  "visualBrief": "D'Aguilar Peak. A few bright clearings interrupt deep green cover at the high point. A green rocky ridge rises above fractured orange-brown shoreline rock.",
+  "referencePages": [
+    "https://qualla.com/a/d-aguilar-peak-wp",
+    "https://qualla.com/d-aguilar-peak/",
+    "https://commons.wikimedia.org/wiki/File:View_of_D%27Aguilar_Peak.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.2433019,22.2115598,114.2545581,22.2219802",
+    "https://www.openstreetmap.org/#map=15/22.216770/114.248930",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26782/14308.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26782/14309.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26783/14308.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26783/14309.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13391/7154.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/d_aguilar_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1160 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -580,
+      -327.54998779296875,
+      -580
+    ],
+    "max": [
+      580,
+      1.4669564962387085,
+      580
+    ]
+  },
+  "size": [
+    1160,
+    329.01694428920746,
+    1160
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:01dd1f1b7cb98181265f053ac0173d9472c9554372548eee63e667010c52ea8a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        639.5536684980068,
+        625.758484351635,
+        1170.6951375617573
+      ],
+      "lookAt": [
+        0,
+        -163.04151564836502,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        71.89003707894369,
+        126.95848435163498,
+        1436.6023745521195
+      ],
+      "lookAt": [
+        0,
+        -163.04151564836502,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        229.30327887184959,
+        1484.1584843516348,
+        246.14013548915332
+      ],
+      "lookAt": [
+        0,
+        -163.04151564836502,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -327.54998779296875,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        -163.04151564836502,
+        0
+      ]
+    },
+    "cameraYaw": 0.04999999999999999
+  }
+}

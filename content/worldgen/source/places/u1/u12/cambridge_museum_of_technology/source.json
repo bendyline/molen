@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cambridge_museum_of_technology",
+  "kind": "static-structure",
+  "title": "Cambridge Museum of Technology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cambridge_museum_of_technology",
+        "output": "assets/places/u1/u12/cambridge_museum_of_technology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28a7a9a696674093829854ec3484f1c9761af1f2b573f6c224a57f8fc63bd95c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cambridge_museum_of_technology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_art_and_digital_entertainment",
+  "kind": "static-structure",
+  "title": "Museum of Art and Digital Entertainment",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_art_and_digital_entertainment",
+        "output": "assets/places/9q/9q9/museum_of_art_and_digital_entertainment/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94b795baf5b2077de843533ff548b454a064ad7ae471308d8013632cc92aadf4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_art_and_digital_entertainment",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

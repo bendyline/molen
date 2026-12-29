@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haixin_bridge",
+  "kind": "static-structure",
+  "title": "Haixin Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haixin_bridge",
+        "output": "assets/places/ws/ws0/haixin_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0d4494680b2a2319fbce7036c01674da5957f971145bfc725b179ae53949d8d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "haixin_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

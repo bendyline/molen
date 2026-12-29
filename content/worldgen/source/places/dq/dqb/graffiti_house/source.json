@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.graffiti_house",
+  "kind": "static-structure",
+  "title": "Graffiti House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.graffiti_house",
+        "output": "assets/places/dq/dqb/graffiti_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1254eadccb0f44896290f1a7c25dc8c530c27ab1dc433921e7b791cf8cd389e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "graffiti_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

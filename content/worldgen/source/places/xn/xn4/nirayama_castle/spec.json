@@ -1,0 +1,239 @@
+{
+  "id": "nirayama_castle",
+  "title": "Nirayama Castle",
+  "assetId": "molen.worldgen.structure.nirayama_castle",
+  "quallaRank": 4101,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.95564334,
+    "latitude": 35.053398
+  },
+  "visualBrief": "Nirayama Castle. Only raised enclosure banks among trees, no castle superstructure.",
+  "referencePages": [
+    "https://qualla.com/a/nirayama-castle-wp",
+    "https://commons.wikimedia.org/wiki/File:Ruins_of_Nirayama_Castle_02.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=138.9514953,35.0503707,138.9596158,35.0570182",
+    "https://www.openstreetmap.org/node/7645036835",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14516/6486.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn4/nirayama_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.171175003051758,
+      -0.4399999976158142,
+      -7.858165740966797
+    ],
+    "max": [
+      17.27385711669922,
+      1.3012585639953613,
+      7.778162479400635
+    ]
+  },
+  "size": [
+    34.44503211975098,
+    1.7412585616111755,
+    15.636328220367432
+  ],
+  "mesh": {
+    "triangles": 12896,
+    "vertices": 38688,
+    "materials": 1,
+    "bytes": 1549048,
+    "sha256": "sha256:c728be213a8f5811eb374948156dbbd863b88e44940661f86dabb70c92a897f2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        20.755916204288948,
+        19.719847270250323,
+        33.730018096214195
+      ],
+      "lookAt": [
+        0.05134105682373047,
+        0.43062928318977356,
+        -0.040001630783081055
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4.315409958174084,
+        9.041887313127518,
+        42.45845690525355
+      ],
+      "lookAt": [
+        0.05134105682373047,
+        0.43062928318977356,
+        -0.040001630783081055
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        7.217053598600318,
+        49.342574893236154,
+        6.919443013854563
+      ],
+      "lookAt": [
+        0.05134105682373047,
+        0.43062928318977356,
+        -0.040001630783081055
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4399999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.05134105682373047,
+        0.43062928318977356,
+        -0.040001630783081055
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

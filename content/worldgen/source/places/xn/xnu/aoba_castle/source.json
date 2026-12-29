@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aoba_castle",
+  "kind": "static-structure",
+  "title": "Aoba Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aoba_castle",
+        "output": "assets/places/xn/xnu/aoba_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b5ff9282c9941d414998448b8821b0f46392d221e2309da702c3c825e20ac18a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aoba_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

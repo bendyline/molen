@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.burlingame_museum_of_pez_memorabilia",
+  "kind": "static-structure",
+  "title": "Burlingame Museum of Pez Memorabilia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.burlingame_museum_of_pez_memorabilia",
+        "output": "assets/places/9q/9q8/burlingame_museum_of_pez_memorabilia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed277954baa1776d415ffd3d0a46595ec46c0db8b67620c52efc7a8a8325a08a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "burlingame_museum_of_pez_memorabilia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

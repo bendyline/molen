@@ -1,0 +1,174 @@
+{
+  "id": "langfossen",
+  "title": "Langfossen",
+  "assetId": "molen.worldgen.structure.langfossen",
+  "quallaRank": 2760,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.3388888888889,
+    "latitude": 59.844444444444
+  },
+  "visualBrief": "Langfossen. The course runs north from the mountain shoulder to a narrow fjord. A long broken white cascade spreads into multiple sheets on a very steep grey forested hillside.",
+  "referencePages": [
+    "https://qualla.com/a/langfossen-wp",
+    "https://qualla.com/langfossen/",
+    "https://commons.wikimedia.org/wiki/File:%C3%85krafjorden_Langfossen_(cropped).jpg",
+    "https://www.openstreetmap.org/way/351448816",
+    "https://www.openstreetmap.org/way/351448618",
+    "https://www.openstreetmap.org/node/3572177076",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=6.3208278,59.8353715,6.3569500,59.8535174",
+    "https://www.openstreetmap.org/#map=14/59.844444/6.338889",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4239/2385.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4239/2386.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4240/2385.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4240/2386.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8480/4772.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u4/u4s/langfossen/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2020 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1010,
+      -117.36000061035156,
+      -1010
+    ],
+    "max": [
+      1010,
+      810.1597290039062,
+      1010
+    ]
+  },
+  "size": [
+    2020,
+    927.5197296142578,
+    2020
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170536,
+    "sha256": "sha256:e3deb00a6e56c8eaed68c4132d49f08555f1215bb0f451921142c37635344eab"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        465.1342545086729,
+        1719.9998641967775,
+        -2275.9567494314692
+      ],
+      "lookAt": [
+        0,
+        346.39986419677734,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1519.0447853580035,
+        851.3998641967773,
+        -1991.6139134070781
+      ],
+      "lookAt": [
+        0,
+        346.39986419677734,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -28.345950125217005,
+        3214.799864196777,
+        -585.1137898832146
+      ],
+      "lookAt": [
+        0,
+        346.39986419677734,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -117.36000061035156,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        346.39986419677734,
+        0
+      ]
+    },
+    "cameraYaw": 2.4899999999999998
+  }
+}

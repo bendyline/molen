@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.curran_theatre",
+  "kind": "static-structure",
+  "title": "Curran Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.curran_theatre",
+        "output": "assets/places/9q/9q8/curran_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a63eed2aa10c4229546a15f5ffb8ffef6de7afac9bb8ef7a3ff17b05c509de93"
+      }
+    ],
+    "generators": [
+      {
+        "id": "curran_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

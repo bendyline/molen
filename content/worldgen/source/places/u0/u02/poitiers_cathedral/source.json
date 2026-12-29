@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.poitiers_cathedral",
+  "kind": "static-structure",
+  "title": "Poitiers Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.poitiers_cathedral",
+        "output": "assets/places/u0/u02/poitiers_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1458e689ef1dfe605bc8061f96f7163a123a8d66e1acf4a9224def83d7d9947c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "poitiers_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

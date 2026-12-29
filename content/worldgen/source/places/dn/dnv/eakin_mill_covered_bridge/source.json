@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eakin_mill_covered_bridge",
+  "kind": "static-structure",
+  "title": "Eakin Mill Covered Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eakin_mill_covered_bridge",
+        "output": "assets/places/dn/dnv/eakin_mill_covered_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45630a5ff3a023ee98ce2dabab4d8c223e5e297baacc5b48948a8966f4d2c9fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eakin_mill_covered_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

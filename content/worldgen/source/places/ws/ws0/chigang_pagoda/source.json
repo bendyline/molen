@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chigang_pagoda",
+  "kind": "static-structure",
+  "title": "Chigang Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chigang_pagoda",
+        "output": "assets/places/ws/ws0/chigang_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:684d0fc1d6a25ca9ba0de258fa93a4f3db138f78cf53575b7b849366f789b9d9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chigang_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

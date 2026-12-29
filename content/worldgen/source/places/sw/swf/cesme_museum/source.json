@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cesme_museum",
+  "kind": "static-structure",
+  "title": "Çeşme Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cesme_museum",
+        "output": "assets/places/sw/swf/cesme_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77bd0c8b446b24d260d5f74e32ec9fc040e610562d61e5992fcf5921ea066e49"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cesme_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

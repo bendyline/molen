@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bayview_opera_house",
+  "kind": "static-structure",
+  "title": "Bayview Opera House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bayview_opera_house",
+        "output": "assets/places/9q/9q8/bayview_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd17e4cc173acf1eab6bfe45fe7e485f7f921161df6b8c53a11b6d0e908dbc4d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bayview_opera_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

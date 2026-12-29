@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anderson_valley_brewing_company",
+  "kind": "static-structure",
+  "title": "Anderson Valley Brewing Company",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anderson_valley_brewing_company",
+        "output": "assets/places/9q/9qb/anderson_valley_brewing_company/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d30e18912bc8a37a7c2464bff8a38c1a3fb9a5d8e0042936305a45c8d9c11d74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anderson_valley_brewing_company",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

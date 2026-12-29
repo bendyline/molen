@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jockey_club_museum_of_climate_change",
+  "kind": "static-structure",
+  "title": "Jockey Club Museum of Climate Change",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jockey_club_museum_of_climate_change",
+        "output": "assets/places/we/wec/jockey_club_museum_of_climate_change/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4aaca2276198fa337b3e72bc46878e5917c5b0f84eb3ff2c3a4ce36846d8360d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jockey_club_museum_of_climate_change",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

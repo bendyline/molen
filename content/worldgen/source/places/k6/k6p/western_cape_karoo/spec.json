@@ -1,0 +1,170 @@
+{
+  "id": "western_cape_karoo",
+  "title": "Western Cape Karoo",
+  "assetId": "molen.worldgen.structure.western_cape_karoo",
+  "quallaRank": 5874,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.81,
+    "latitude": -32.69
+  },
+  "visualBrief": "Western Cape Karoo. The selected Karoo sector has a dry low-relief plateau with pale sinuous channels. A long, broad brown mountain wall rises beyond the inhabited plain in the regional view.",
+  "referencePages": [
+    "https://qualla.com/a/western-cape-karoo-wk",
+    "https://qualla.com/western-cape-karoo/",
+    "https://commons.wikimedia.org/wiki/File:Barrydale2011.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=21.7395527,-32.7492888,21.8804473,-32.6307112",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1147/1220.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1147/1221.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1148/1220.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1148/1221.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9184/9767.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k6/k6p/western_cape_karoo/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 13200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6600,
+      -77.95999908447266,
+      -6600
+    ],
+    "max": [
+      6600,
+      89.50608825683594,
+      6600
+    ]
+  },
+  "size": [
+    13200,
+    167.4660873413086,
+    13200
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:317138d1fcbceee944ac1bb9afad3da57e0e0bbc71d05e7be41d7b7a92d984c3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3755.592101483658,
+        8981.773044586182,
+        14708.090561567587
+      ],
+      "lookAt": [
+        0,
+        5.773044586181641,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3251.819606453562,
+        3305.7730445861816,
+        16041.729746105442
+      ],
+      "lookAt": [
+        0,
+        5.773044586181641,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1835.240961776889,
+        18749.77304458618,
+        3359.3860469163465
+      ],
+      "lookAt": [
+        0,
+        5.773044586181641,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -77.95999908447266,
+    "scale": 92,
+    "focus": {
+      "center": [
+        0,
+        5.773044586181641,
+        0
+      ]
+    },
+    "cameraYaw": -0.2
+  }
+}

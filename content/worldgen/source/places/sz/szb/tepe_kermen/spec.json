@@ -1,0 +1,172 @@
+{
+  "id": "tepe_kermen",
+  "title": "Tepe-Kermen",
+  "assetId": "molen.worldgen.structure.tepe_kermen",
+  "quallaRank": 3396,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 33.930797,
+    "latitude": 44.715338
+  },
+  "visualBrief": "Tepe-Kermen. A horseshoe of bright exposed rock borders the green cap. Grey-beige ledges overhang a wooded valley.",
+  "referencePages": [
+    "https://qualla.com/a/tepe-kermen-wp",
+    "https://qualla.com/tepe-kermen/",
+    "https://commons.wikimedia.org/wiki/File:Tepe-Kermen_1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=33.9231489,44.7099032,33.9384451,44.7207728",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19471/11823.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19471/11824.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19472/11823.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19472/11824.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19473/11823.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19473/11824.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9736/5912.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sz/szb/tepe_kermen/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1210 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -605,
+      -277.3900146484375,
+      -605
+    ],
+    "max": [
+      605,
+      6.496521949768066,
+      605
+    ]
+  },
+  "size": [
+    1210,
+    283.88653659820557,
+    1210
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:f9d3e76929f669adb2b773b29909ee0b4a498537d8507b8a91cfacf22f83d814"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        978.6133118173706,
+        687.3532536506654,
+        989.2361881440837
+      ],
+      "lookAt": [
+        0,
+        -135.44674634933472,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        486.1941598036605,
+        167.05325365066528,
+        1419.441932229992
+      ],
+      "lookAt": [
+        0,
+        -135.44674634933472,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        300.8262153062809,
+        1582.753253650665,
+        180.64993269995733
+      ],
+      "lookAt": [
+        0,
+        -135.44674634933472,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -277.3900146484375,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        -135.44674634933472,
+        0
+      ]
+    },
+    "cameraYaw": 0.33
+  }
+}

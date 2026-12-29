@@ -1,0 +1,255 @@
+{
+  "id": "italian_chapel",
+  "title": "Italian Chapel",
+  "assetId": "molen.worldgen.structure.italian_chapel",
+  "quallaRank": 3330,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.88943482,
+    "latitude": 58.88992344
+  },
+  "visualBrief": "Italian Chapel. The grey connected Nissen huts have a continuous barrel roof behind a white plaster screen, a red-trimmed gabled porch and a bellcote.",
+  "referencePages": [
+    "https://qualla.com/a/italian-chapel-wp",
+    "https://www.openstreetmap.org/way/181492569",
+    "https://commons.wikimedia.org/wiki/File:Italian_Chapel_-_Lamb_Holm_-_Orkney_-_kingsley_-_29-JUN-09.JPG",
+    "https://commons.wikimedia.org/wiki/File:Italian_Chapel_(exterior),_Orkney-PS-Edit_final.jpg",
+    "https://commons.wikimedia.org/wiki/File:Italian_Chapel_orkney.JPG",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8060/4857.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gfm/italian_chapel/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.3777692317962646,
+      -0.4399999976158142,
+      -11.350000381469727
+    ],
+    "max": [
+      3.3777692317962646,
+      7.609020233154297,
+      11.182299613952637
+    ]
+  },
+  "size": [
+    6.755538463592529,
+    8.049020230770111,
+    22.532299995422363
+  ],
+  "mesh": {
+    "triangles": 18183,
+    "vertices": 36059,
+    "materials": 4,
+    "bytes": 1519236,
+    "sha256": "sha256:52f9e941b55efb4d176ca8d329f909f56aa79ed4a1e4bd714e3751c60564f503"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        13.543947262947864,
+        16.202598115205767,
+        22.006888643415135
+      ],
+      "lookAt": [
+        0,
+        3.5845101177692413,
+        -0.08385038375854492
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2.7893508518833636,
+        9.217585116624832,
+        27.716617728678177
+      ],
+      "lookAt": [
+        0,
+        3.5845101177692413,
+        -0.08385038375854492
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.687467966670541,
+        35.580376111269,
+        4.468686945553276
+      ],
+      "lookAt": [
+        0,
+        3.5845101177692413,
+        -0.08385038375854492
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4399999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.5845101177692413,
+        -0.08385038375854492
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

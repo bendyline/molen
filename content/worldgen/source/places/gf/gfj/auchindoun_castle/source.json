@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auchindoun_castle",
+  "kind": "static-structure",
+  "title": "Auchindoun Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auchindoun_castle",
+        "output": "assets/places/gf/gfj/auchindoun_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fe393a49eaa5b1d55f43a762f9c5d512e000599ac099c917a78db85156f0f51"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auchindoun_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

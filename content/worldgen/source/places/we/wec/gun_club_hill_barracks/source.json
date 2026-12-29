@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gun_club_hill_barracks",
+  "kind": "static-structure",
+  "title": "Gun Club Hill Barracks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gun_club_hill_barracks",
+        "output": "assets/places/we/wec/gun_club_hill_barracks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:880cc214f5ee3e45c4c58d783b643d93ae450ce944b3b5e0cbf5e75e08fb7c86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gun_club_hill_barracks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

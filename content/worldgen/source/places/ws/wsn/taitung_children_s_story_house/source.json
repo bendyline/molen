@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taitung_children_s_story_house",
+  "kind": "static-structure",
+  "title": "Taitung Children's Story House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taitung_children_s_story_house",
+        "output": "assets/places/ws/wsn/taitung_children_s_story_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c56423c6f8b5134c3938549ca384019a182649bfcfc15e6ce2e9ffb430d7675c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "taitung_children_s_story_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

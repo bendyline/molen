@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dumfries_museum",
+  "kind": "static-structure",
+  "title": "Dumfries Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dumfries_museum",
+        "output": "assets/places/gc/gcv/dumfries_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:754727025448e780eb0b336de27f3912ffe84b1a3a7236b4ca91767066b0c13a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dumfries_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "rincon_de_la_vieja_volcano",
+  "title": "Rincon de la Vieja Volcano",
+  "assetId": "molen.worldgen.structure.rincon_de_la_vieja_volcano",
+  "quallaRank": 5728,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -85.323888888889,
+    "latitude": 10.83
+  },
+  "visualBrief": "Rincon de la Vieja Volcano. A pale exposed vent is set against forest broken by smaller clearings and cloud. Dark steep shoulders support a broad high summit often wrapped in cloud.",
+  "referencePages": [
+    "https://qualla.com/a/rincon-de-la-vieja-volcano-wp",
+    "https://qualla.com/rincon-de-la-vieja-volcano/",
+    "https://commons.wikimedia.org/wiki/File:Guanacaste_National_Park.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-85.3613420,10.7932140,-85.2864358,10.8667860",
+    "https://www.openstreetmap.org/#map=13/10.830000/-85.323889",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1076/1923.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1076/1924.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1077/1923.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1077/1924.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4308/7696.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/d1/d1g/rincon_de_la_vieja_volcano/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 8190 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4095,
+      -938.1300048828125,
+      -4095
+    ],
+    "max": [
+      4095,
+      340.77093505859375,
+      4095
+    ]
+  },
+  "size": [
+    8190,
+    1278.9009399414062,
+    8190
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:bcc2de84be071b42aa88a23e657c356ba2d92e8b114dee9a9c653c6459295da4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3840.491827141561,
+        5270.520465087891,
+        8599.928184331475
+      ],
+      "lookAt": [
+        0,
+        -298.6795349121094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -7762.218952856219,
+        1748.8204650878906,
+        6548.600483150556
+      ],
+      "lookAt": [
+        0,
+        -298.6795349121094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -401.8249972690222,
+        11331.12046508789,
+        2340.8623798868975
+      ],
+      "lookAt": [
+        0,
+        -298.6795349121094,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -938.1300048828125,
+    "scale": 57,
+    "focus": {
+      "center": [
+        0,
+        -298.6795349121094,
+        0
+      ]
+    },
+    "cameraYaw": -0.87
+  }
+}

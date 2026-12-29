@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cusworth_hall",
+  "kind": "static-structure",
+  "title": "Cusworth Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cusworth_hall",
+        "output": "assets/places/gc/gcx/cusworth_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5be044e54b5620ea5741ed934168756c717ba43b9c98bb057b895528570ef9ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cusworth_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

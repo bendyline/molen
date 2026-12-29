@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quarterbridge_isle_of_man",
+  "kind": "static-structure",
+  "title": "Quarterbridge, Isle of Man",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quarterbridge_isle_of_man",
+        "output": "assets/places/gc/gcs/quarterbridge_isle_of_man/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ee64e5896ea4740478dee4d14a9977636911b429ad7cfacb87e15f996e6af1e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quarterbridge_isle_of_man",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

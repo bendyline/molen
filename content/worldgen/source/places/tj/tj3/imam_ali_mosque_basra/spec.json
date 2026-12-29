@@ -1,0 +1,253 @@
+{
+  "id": "imam_ali_mosque_basra",
+  "title": "Imam Ali Mosque (Basra)",
+  "assetId": "molen.worldgen.structure.imam_ali_mosque_basra",
+  "quallaRank": 3213,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.73313095,
+    "latitude": 30.3995522
+  },
+  "visualBrief": "Imam Ali Mosque (Basra). Square sanctuary and clear sandy enclosure. Upper form provisional, based on map and satellite context.",
+  "referencePages": [
+    "https://qualla.com/a/imam-ali-mosque-basra-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=47.7300064,30.3963362,47.7377136,30.4029838",
+    "https://www.openstreetmap.org/way/1422469287",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10364/6738.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tj/tj3/imam_ali_mosque_basra/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -26.867843627929688,
+      -0.5400000214576721,
+      -26.287620544433594
+    ],
+    "max": [
+      26.867843627929688,
+      24.277149200439453,
+      26.380306243896484
+    ]
+  },
+  "size": [
+    53.735687255859375,
+    24.817149221897125,
+    52.66792678833008
+  ],
+  "mesh": {
+    "triangles": 63982,
+    "vertices": 124742,
+    "materials": 4,
+    "bytes": 5261424,
+    "sha256": "sha256:c7e9972705e8f411b3155f2a85964b7be9ea7676b6a2154f51b4a4907651253c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        32.300001086417126,
+        41.960559452772145,
+        52.72898260937311
+      ],
+      "lookAt": [
+        0,
+        11.86857458949089,
+        0.04634284973144531
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        6.652125395726152,
+        25.302496403455734,
+        66.34571132786662
+      ],
+      "lookAt": [
+        0,
+        11.86857458949089,
+        0.04634284973144531
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        11.178810539982148,
+        88.17325049281119,
+        10.903366864067522
+      ],
+      "lookAt": [
+        0,
+        11.86857458949089,
+        0.04634284973144531
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5400000214576721,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        11.86857458949089,
+        0.04634284973144531
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

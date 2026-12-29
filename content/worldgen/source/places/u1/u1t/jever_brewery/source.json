@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jever_brewery",
+  "kind": "static-structure",
+  "title": "Jever Brewery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jever_brewery",
+        "output": "assets/places/u1/u1t/jever_brewery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b2249122891166b5d37a1db18f9215956a7d2b52a2f4e36cf0e0873de51935a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jever_brewery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

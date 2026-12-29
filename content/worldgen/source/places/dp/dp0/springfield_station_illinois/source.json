@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.springfield_station_illinois",
+  "kind": "static-structure",
+  "title": "Springfield station (Illinois)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.springfield_station_illinois",
+        "output": "assets/places/dp/dp0/springfield_station_illinois/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:048ea7a6927a65a4ae1ba2abbdaf3a816e3ae113c644c92d851c6d5a0fdf297a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "springfield_station_illinois",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

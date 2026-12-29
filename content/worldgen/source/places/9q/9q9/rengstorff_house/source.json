@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rengstorff_house",
+  "kind": "static-structure",
+  "title": "Rengstorff House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rengstorff_house",
+        "output": "assets/places/9q/9q9/rengstorff_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:851f2f1b54c21a7f2f1cdc25dd0662cba61e44b486334dc9bd3b0cb5dd4fa53f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rengstorff_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

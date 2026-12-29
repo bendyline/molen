@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birr_castle",
+  "kind": "static-structure",
+  "title": "Birr Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birr_castle",
+        "output": "assets/places/gc/gc6/birr_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:492e56e04dd8b33b39deb0f6e761106cbca10d6fb56dee07a751c9cac60d34e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "birr_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

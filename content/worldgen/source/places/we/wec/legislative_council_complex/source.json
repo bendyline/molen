@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.legislative_council_complex",
+  "kind": "static-structure",
+  "title": "Legislative Council Complex",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.legislative_council_complex",
+        "output": "assets/places/we/wec/legislative_council_complex/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2a4a7ae6d3b7d3b65e92b84e5428c2d1b52c6dca6dfcd47e0cee252a606e052b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "legislative_council_complex",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

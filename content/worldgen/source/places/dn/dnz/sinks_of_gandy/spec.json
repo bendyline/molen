@@ -1,0 +1,216 @@
+{
+  "id": "sinks_of_gandy",
+  "title": "Sinks of Gandy",
+  "assetId": "molen.worldgen.structure.sinks_of_gandy",
+  "quallaRank": 4752,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.6427648,
+    "latitude": 38.71505933
+  },
+  "visualBrief": "The Gandy Creek upstream sink runs into a low bedding plane with squared shoulders. The story gives a 30 by 15 foot opening. Exposed portal and lip only.",
+  "referencePages": [
+    "https://qualla.com/a/sinks-of-gandy-wp",
+    "https://qualla.com/sinks-of-gandy/",
+    "https://commons.wikimedia.org/wiki/File:Sinks_of_Gandy_Cave_Entrance.jpg",
+    "https://www.openstreetmap.org/node/4044340282",
+    "https://www.openstreetmap.org/way/607472247",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4567/6278.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnz/sinks_of_gandy/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers.",
+    "Facing approximated from available context and local topography."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.103492736816406,
+      -0.5772926211357117,
+      -16.677295684814453
+    ],
+    "max": [
+      12.2433443069458,
+      8.718389511108398,
+      4.071869850158691
+    ]
+  },
+  "size": [
+    24.346837043762207,
+    9.29568213224411,
+    20.749165534973145
+  ],
+  "mesh": {
+    "triangles": 62448,
+    "vertices": 183336,
+    "materials": 1,
+    "bytes": 7351008,
+    "sha256": "sha256:ece752690caee80112c6cd4ab077a1887411771d4f281fcad444d84f623bea4e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        8.611220631887637,
+        12.348473039865494,
+        20.361543855580678
+      ],
+      "lookAt": [
+        0.06992578506469727,
+        4.070548444986343,
+        -6.302712917327881
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4.142891721234897,
+        10.157257705926895,
+        23.591985180087626
+      ],
+      "lookAt": [
+        0.06992578506469727,
+        4.070548444986343,
+        -6.302712917327881
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3.8204098872605536,
+        38.64305704712868,
+        -0.32059810184977433
+      ],
+      "lookAt": [
+        0.06992578506469727,
+        4.070548444986343,
+        -6.302712917327881
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5772926211357117,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.06992578506469727,
+        4.070548444986343,
+        -6.302712917327881
+      ]
+    },
+    "cameraYaw": -0.14
+  }
+}

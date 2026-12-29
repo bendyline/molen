@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tirpitz_museum_norway",
+  "kind": "static-structure",
+  "title": "Tirpitz Museum (Norway)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tirpitz_museum_norway",
+        "output": "assets/places/us/us2/tirpitz_museum_norway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cac02c727de31d12731679be0c0c76bb3ffd59b5e16476185fe92e3ed12a8498"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tirpitz_museum_norway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brechin_cathedral",
+  "kind": "static-structure",
+  "title": "Brechin Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brechin_cathedral",
+        "output": "assets/places/gf/gfn/brechin_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d123508f5603703f8ab7f1d61e1ac96b692e5f872b9725060be57e71c2b9bcb2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brechin_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

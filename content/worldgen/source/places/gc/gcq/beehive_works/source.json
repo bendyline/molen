@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beehive_works",
+  "kind": "static-structure",
+  "title": "Beehive Works",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beehive_works",
+        "output": "assets/places/gc/gcq/beehive_works/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6965bc8a07b636e24dae0b0b52b68d8ce52e336b98f5eb36f9a7967a83217e1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beehive_works",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

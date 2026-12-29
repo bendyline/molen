@@ -1,0 +1,170 @@
+{
+  "id": "grand_canyon_crimea",
+  "title": "Grand Canyon of Crimea",
+  "assetId": "molen.worldgen.structure.grand_canyon_crimea",
+  "quallaRank": 5513,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 34.01666667,
+    "latitude": 44.52777778
+  },
+  "visualBrief": "Grand Canyon of Crimea. A sinuous pale strip cuts steeply into continuous green woodland. High pale cliff faces flank a narrow shadowed ravine.",
+  "referencePages": [
+    "https://qualla.com/a/grand-canyon-crimea-wp",
+    "https://qualla.com/grand-canyon-crimea/",
+    "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D1%8C%D0%BE%D0%BD_%D0%9A%D1%80%D0%B8%D0%BC%D1%83.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=33.9992147,44.5153361,34.0341186,44.5402194",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4869/2961.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4869/2962.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4870/2961.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4870/2962.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9740/5924.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sz/szb/grand_canyon_crimea/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2770 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1385,
+      -161.16000366210938,
+      -1385
+    ],
+    "max": [
+      1385,
+      417.42657470703125,
+      1385
+    ]
+  },
+  "size": [
+    2770,
+    578.5865783691406,
+    2770
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:0b6db8e97974798051f1c8dd09db1e635b85dfec9c8b36f387e43a585aefb067"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1269.770014294379,
+        2011.733285522461,
+        2921.4883810822953
+      ],
+      "lookAt": [
+        0,
+        128.13328552246094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -137.35536506425115,
+        820.6332855224609,
+        3432.052526359127
+      ],
+      "lookAt": [
+        0,
+        128.13328552246094,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        492.5167671902592,
+        4061.5332855224606,
+        634.6007595618335
+      ],
+      "lookAt": [
+        0,
+        128.13328552246094,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -161.16000366210938,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        128.13328552246094,
+        0
+      ]
+    },
+    "cameraYaw": -0.040000000000000036
+  }
+}

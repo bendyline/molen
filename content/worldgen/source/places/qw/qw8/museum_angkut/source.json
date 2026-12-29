@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_angkut",
+  "kind": "static-structure",
+  "title": "Museum Angkut",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_angkut",
+        "output": "assets/places/qw/qw8/museum_angkut/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2648b4bf822007bb73e951ffe0e617200dbda7348d4c937a55b1d5b08cb4956d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_angkut",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

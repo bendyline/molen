@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xuanzang_temple_taiwan",
+  "kind": "static-structure",
+  "title": "Xuanzang Temple (Taiwan)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xuanzang_temple_taiwan",
+        "output": "assets/places/ws/wsj/xuanzang_temple_taiwan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70ff600ec21897c780bc3471a1a153a9e6d1e3274500bdbb1f5cb99914f634d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xuanzang_temple_taiwan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

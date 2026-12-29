@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.exploratorium",
+  "kind": "static-structure",
+  "title": "Exploratorium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.exploratorium",
+        "output": "assets/places/9q/9q8/exploratorium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4fa0910b4b94b0eb1b7b2858462e4119ee4d4086020c50b950d8f905906f5af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "exploratorium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

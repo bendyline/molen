@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_nelson_mandela_cape_town_city_hall",
+  "kind": "static-structure",
+  "title": "Statue of Nelson Mandela, Cape Town City Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_nelson_mandela_cape_town_city_hall",
+        "output": "assets/places/k3/k3v/statue_of_nelson_mandela_cape_town_city_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a2d1efbe7e229073c573d2812fa955e4f34e78f98b6420a87d039c05e2c51100"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_nelson_mandela_cape_town_city_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

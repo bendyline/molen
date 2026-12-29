@@ -1,0 +1,172 @@
+{
+  "id": "mount_luofu",
+  "title": "Mount Luofu",
+  "assetId": "molen.worldgen.structure.mount_luofu",
+  "quallaRank": 2816,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114,
+    "latitude": 23.3
+  },
+  "visualBrief": "Mount Luofu. Clouds obscure portions of the mountain, with deep green cover in the visible ravines. Forest surrounds the buildings and pavilion on the visited slope.",
+  "referencePages": [
+    "https://qualla.com/a/mount-luofu-wp",
+    "https://qualla.com/mount-luofu/",
+    "https://commons.wikimedia.org/wiki/File:Monte_Luofu.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=113.9589206,23.2622708,114.0410794,23.3377292",
+    "https://www.openstreetmap.org/#map=13/23.300000/114.000000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3344/1774.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3344/1775.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3345/1774.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3345/1775.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13380/7101.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/ws1/mount_luofu/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 8400 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4200,
+      -826.4199829101562,
+      -4200
+    ],
+    "max": [
+      4200,
+      420.5723876953125,
+      4200
+    ]
+  },
+  "size": [
+    8400,
+    1246.9923706054688,
+    8400
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:9d07ccf1e31719958746b975293253096dbd5e00e11e5354279a9d36ca9ae93b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -6929.659838089389,
+        5509.076202392578,
+        6730.186812293618
+      ],
+      "lookAt": [
+        0,
+        -202.92379760742188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -9884.623795207786,
+        1897.0762023925781,
+        3284.3977267091186
+      ],
+      "lookAt": [
+        0,
+        -202.92379760742188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1273.2660896750858,
+        11725.076202392578,
+        2076.7497357369557
+      ],
+      "lookAt": [
+        0,
+        -202.92379760742188,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -826.4199829101562,
+    "scale": 58,
+    "focus": {
+      "center": [
+        0,
+        -202.92379760742188,
+        0
+      ]
+    },
+    "cameraYaw": -1.25
+  }
+}

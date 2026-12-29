@@ -1,0 +1,296 @@
+{
+  "id": "pulaski_skyway",
+  "title": "Pulaski Skyway",
+  "assetId": "molen.worldgen.structure.pulaski_skyway",
+  "quallaRank": 3659,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.0965595,
+    "latitude": 40.7350239
+  },
+  "visualBrief": "Black through trusses over two river channels with an elevated steel causeway.",
+  "referencePages": [
+    "https://qualla.com/a/pulaski-skyway-wp",
+    "https://commons.wikimedia.org/wiki/File:Pulaski_Skyway_Jersey_City_October_2020_panorama_2.jpg",
+    "https://www.openstreetmap.org/way/416819418",
+    "https://www.openstreetmap.org/way/26923998",
+    "https://www.openstreetmap.org/way/26923578",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4818/6158.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4819/6158.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4820/6158.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4821/6158.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.28,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dr/dr5/pulaski_skyway/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 5600 m.",
+    "Approximate model envelope 5600 × 16 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 28 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2803.7255859375,
+      -48,
+      -292.1546936035156
+    ],
+    "max": [
+      2803.137451171875,
+      38.68214416503906,
+      15.641515731811523
+    ]
+  },
+  "size": [
+    5606.863037109375,
+    86.68214416503906,
+    307.79620933532715
+  ],
+  "mesh": {
+    "triangles": 63792,
+    "vertices": 128160,
+    "materials": 2,
+    "bytes": 5381256,
+    "sha256": "sha256:1aa4fe785fc3043b23e04894004ec28156c5cfd3c69402002dcd2e39a3680d2c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2089.100542708384,
+        2462.3608084106445,
+        5961.722735654236
+      ],
+      "lookAt": [
+        -0.2940673828125,
+        -4.658927917480469,
+        -138.25658893585205
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -832.5944055551942,
+        1397.0568313598633,
+        6764.255544746257
+      ],
+      "lookAt": [
+        -0.2940673828125,
+        -4.658927917480469,
+        -138.25658893585205
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        890.7875274655484,
+        7957.086584777831,
+        1221.8235500464339
+      ],
+      "lookAt": [
+        -0.2940673828125,
+        -4.658927917480469,
+        -138.25658893585205
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -48,
+    "scale": 39,
+    "focus": {
+      "center": [
+        -0.2940673828125,
+        -4.658927917480469,
+        -138.25658893585205
+      ]
+    },
+    "cameraYaw": -0.12
+  }
+}

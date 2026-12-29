@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.octagon_theatre_bolton",
+  "kind": "static-structure",
+  "title": "Octagon Theatre, Bolton",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.octagon_theatre_bolton",
+        "output": "assets/places/gc/gcw/octagon_theatre_bolton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d522108dbaacfecd80fe7c508911120f208442bf5c7148dc5ab55fbfad2f6bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "octagon_theatre_bolton",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

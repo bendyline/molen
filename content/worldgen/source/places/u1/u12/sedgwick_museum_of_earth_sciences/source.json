@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sedgwick_museum_of_earth_sciences",
+  "kind": "static-structure",
+  "title": "Sedgwick Museum of Earth Sciences",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sedgwick_museum_of_earth_sciences",
+        "output": "assets/places/u1/u12/sedgwick_museum_of_earth_sciences/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:606dcf68048ecd440e0b23792013a816911c68596ad57c7e817b4d9d97b03cc1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sedgwick_museum_of_earth_sciences",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

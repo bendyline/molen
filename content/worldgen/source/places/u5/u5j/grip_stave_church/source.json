@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grip_stave_church",
+  "kind": "static-structure",
+  "title": "Grip Stave Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grip_stave_church",
+        "output": "assets/places/u5/u5j/grip_stave_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c41d29078cd0cbd4a9d61a391a9161ced35a461fce5be5f91601a3f02f59365"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grip_stave_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

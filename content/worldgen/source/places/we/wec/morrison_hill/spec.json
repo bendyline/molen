@@ -1,0 +1,174 @@
+{
+  "id": "morrison_hill",
+  "title": "Morrison Hill",
+  "assetId": "molen.worldgen.structure.morrison_hill",
+  "quallaRank": 4360,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.18,
+    "latitude": 22.2754
+  },
+  "visualBrief": "Morrison Hill. Continuous blocks cover the former hill. The large oval racecourse and the sharp transition to vegetation locate the modern neighbourhood. The archival view includes pale exposed earth between a slope and the harbour, with a few broad low roofs.",
+  "referencePages": [
+    "https://qualla.com/a/morrison-hill-wp",
+    "https://qualla.com/morrison-hill/",
+    "https://commons.wikimedia.org/wiki/File:19th_century_Hong_Kong_-_John_Thomson.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.1726708,22.2686177,114.1873292,22.2821823",
+    "https://www.openstreetmap.org/#map=15/22.275400/114.180000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26776/14302.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26776/14303.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26776/14304.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26777/14302.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26777/14303.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26777/14304.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13388/7151.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/morrison_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1510 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 177 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -755,
+      -26.93000030517578,
+      -755
+    ],
+    "max": [
+      755,
+      224.31541442871094,
+      755
+    ]
+  },
+  "size": [
+    1510,
+    251.24541473388672,
+    1510
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:866c868bc64dd301ce84948dabdd028c6e1835ba512651100991df7368437ce0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1023.0498721667509,
+        1125.4927070617678,
+        1403.1397681840517
+      ],
+      "lookAt": [
+        0,
+        98.69270706176758,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        335.2149732825132,
+        476.1927070617676,
+        1842.1489303764788
+      ],
+      "lookAt": [
+        0,
+        98.69270706176758,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        337.5065550698586,
+        2242.8927070617674,
+        279.00848604455825
+      ],
+      "lookAt": [
+        0,
+        98.69270706176758,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -26.93000030517578,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        98.69270706176758,
+        0
+      ]
+    },
+    "cameraYaw": 0.18
+  }
+}

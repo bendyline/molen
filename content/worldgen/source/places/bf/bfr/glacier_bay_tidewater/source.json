@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glacier_bay_tidewater",
+  "kind": "static-structure",
+  "title": "Glacier Bay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glacier_bay_tidewater",
+        "output": "assets/places/bf/bfr/glacier_bay_tidewater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9f3972a53e9a3d120a8322b6703b21154fc214981d6b8380c77897684a0d521"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glacier_bay_tidewater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

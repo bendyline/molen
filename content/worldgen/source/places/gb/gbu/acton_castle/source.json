@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.acton_castle",
+  "kind": "static-structure",
+  "title": "Acton Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.acton_castle",
+        "output": "assets/places/gb/gbu/acton_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f1aebef275fc8e39dbbeb02fc6da2f5d9ac40e4d8b874598ee662c3743371e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "acton_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

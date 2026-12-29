@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.island_hotel",
+  "kind": "static-structure",
+  "title": "Island Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.island_hotel",
+        "output": "assets/places/dj/djh/island_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ebc65d12132c81acdaa76b8ca3c8e42d7727198db5fe8a62e877a3d9531ec6e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "island_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

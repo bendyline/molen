@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dmytro_yavornytsky_national_historical_museum_of_dnipro",
+  "kind": "static-structure",
+  "title": "Dmytro Yavornytsky National Historical Museum of Dnipro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dmytro_yavornytsky_national_historical_museum_of_dnipro",
+        "output": "assets/places/ub/ub8/dmytro_yavornytsky_national_historical_museum_of_dnipro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bd9314e2ab2a801d6a8748551f836b09613e650b8af941896dbe57d07e9697d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dmytro_yavornytsky_national_historical_museum_of_dnipro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

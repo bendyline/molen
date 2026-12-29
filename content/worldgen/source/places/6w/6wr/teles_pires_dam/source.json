@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teles_pires_dam",
+  "kind": "static-structure",
+  "title": "Teles Pires Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teles_pires_dam",
+        "output": "assets/places/6w/6wr/teles_pires_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28e9005fb742666cbc6d96848458a29da527ee2beda892aba80e8436ba821405"
+      }
+    ],
+    "generators": [
+      {
+        "id": "teles_pires_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

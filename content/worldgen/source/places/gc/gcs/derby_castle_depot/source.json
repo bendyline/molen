@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.derby_castle_depot",
+  "kind": "static-structure",
+  "title": "Derby Castle Depot",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.derby_castle_depot",
+        "output": "assets/places/gc/gcs/derby_castle_depot/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8fbb9ef970760fcdc6daf31314d795647a8e4abc5980e00bfce0bdd2215cf419"
+      }
+    ],
+    "generators": [
+      {
+        "id": "derby_castle_depot",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

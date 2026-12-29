@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edersee_dam",
+  "kind": "static-structure",
+  "title": "Edersee Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edersee_dam",
+        "output": "assets/places/u1/u1n/edersee_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f211b37c35aabb27cdd0bf1ba30b2ba8ed6c675de06f87cfeb911b91035c57ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edersee_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

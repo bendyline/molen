@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.toirano_caves",
+  "kind": "static-structure",
+  "title": "Toirano Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.toirano_caves",
+        "output": "assets/places/sp/spv/toirano_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e163ea15f21a2b5077cdd561db83d511fdb70b30a044367710a8e2daded0781"
+      }
+    ],
+    "generators": [
+      {
+        "id": "toirano_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

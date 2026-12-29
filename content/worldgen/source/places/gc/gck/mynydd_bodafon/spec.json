@@ -1,0 +1,170 @@
+{
+  "id": "mynydd_bodafon",
+  "title": "Mynydd Bodafon",
+  "assetId": "molen.worldgen.structure.mynydd_bodafon",
+  "quallaRank": 3842,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.2981194444444,
+    "latitude": 53.342438888889
+  },
+  "visualBrief": "Mynydd Bodafon. Two dark knobs run diagonally through a mosaic of small fields. An oblong darker outcrop is surrounded by low pasture.",
+  "referencePages": [
+    "https://qualla.com/a/mynydd-bodafon-wp",
+    "https://qualla.com/mynydd-bodafon/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.3096299,53.3355668,-4.2866090,53.3493110",
+    "https://www.openstreetmap.org/#map=15/53.342439/-4.298119",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7995/5310.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7995/5311.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7996/5310.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7996/5311.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gck/mynydd_bodafon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1530 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -765,
+      -95.77999877929688,
+      -765
+    ],
+    "max": [
+      765,
+      37.326690673828125,
+      765
+    ]
+  },
+  "size": [
+    1530,
+    133.106689453125,
+    1530
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:44a7d6362456188d312f6384efa36788a5dd27f8c2d487df4ded38503d017b66"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -889.4859138499281,
+        1011.1733459472657,
+        1518.1090405707218
+      ],
+      "lookAt": [
+        0,
+        -29.226654052734375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1575.6196112973664,
+        353.2733459472656,
+        1056.7831757248673
+      ],
+      "lookAt": [
+        0,
+        -29.226654052734375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -122.61900126789726,
+        2143.3733459472655,
+        426.420297978489
+      ],
+      "lookAt": [
+        0,
+        -29.226654052734375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -95.77999877929688,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -29.226654052734375,
+        0
+      ]
+    },
+    "cameraYaw": -0.98
+  }
+}

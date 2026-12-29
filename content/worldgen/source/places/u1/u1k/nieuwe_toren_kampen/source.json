@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nieuwe_toren_kampen",
+  "kind": "static-structure",
+  "title": "Nieuwe Toren, Kampen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nieuwe_toren_kampen",
+        "output": "assets/places/u1/u1k/nieuwe_toren_kampen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83663e2dd8e041bbb8c9492edddbdda66e1dd536869f20d06e8deb43f82cff9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nieuwe_toren_kampen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

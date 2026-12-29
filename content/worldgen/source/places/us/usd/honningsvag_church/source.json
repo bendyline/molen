@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.honningsvag_church",
+  "kind": "static-structure",
+  "title": "Honningsvag Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.honningsvag_church",
+        "output": "assets/places/us/usd/honningsvag_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:201813a2ac4f52fb6383537b26511e28a4e39bc1755042168f9ab227731591af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "honningsvag_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

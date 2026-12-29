@@ -1,0 +1,170 @@
+{
+  "id": "lepida_gorge",
+  "title": "Lepida Gorge",
+  "assetId": "molen.worldgen.structure.lepida_gorge",
+  "quallaRank": 5610,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 22.627031,
+    "latitude": 37.342375
+  },
+  "visualBrief": "Lepida Gorge. A deeply cut shadow line and switchbacks descend through patchy brown uplands. High brown vertical walls narrow toward a white cascade and turquoise pool.",
+  "referencePages": [
+    "https://qualla.com/a/lepida-gorge-wp",
+    "https://qualla.com/lepida-gorge/",
+    "https://commons.wikimedia.org/wiki/File:%CE%9F%CE%B9_%CE%BA%CE%B1%CF%84%CE%B1%CF%81%CE%AC%CE%BA%CF%84%CE%B5%CF%82_%CF%84%CE%B7%CF%82_%CE%9B%CE%B5%CF%80%CE%AF%CE%B4%CE%B1%CF%82,_%CE%91%CF%81%CE%BA%CE%B1%CE%B4%CE%AF%CE%B1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=22.6087263,37.3278223,22.6453357,37.3569277",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4610/3178.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4610/3179.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4611/3178.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4611/3179.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9221/6357.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sw/sw8/lepida_gorge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3240 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1620,
+      -282.3699951171875,
+      -1620
+    ],
+    "max": [
+      1620,
+      466.4888916015625,
+      1620
+    ]
+  },
+  "size": [
+    3240,
+    748.85888671875,
+    3240
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:5490ea21ffb96f8b959c783309b4c693bbf2cc4a1de93e74c8cd3ed1036a5c4e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1979.1997734532115,
+        2295.259448242188,
+        3156.872543635988
+      ],
+      "lookAt": [
+        0,
+        92.0594482421875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        441.04530144343363,
+        902.0594482421875,
+        3993.3180191508254
+      ],
+      "lookAt": [
+        0,
+        92.0594482421875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        680.5402290381859,
+        4692.859448242188,
+        647.8527276014614
+      ],
+      "lookAt": [
+        0,
+        92.0594482421875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -282.3699951171875,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        92.0594482421875,
+        0
+      ]
+    },
+    "cameraYaw": 0.11000000000000004
+  }
+}

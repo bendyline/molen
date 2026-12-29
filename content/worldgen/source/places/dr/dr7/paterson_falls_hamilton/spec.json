@@ -1,0 +1,171 @@
+{
+  "id": "paterson_falls_hamilton",
+  "title": "Paterson Great Falls",
+  "assetId": "molen.worldgen.structure.paterson_falls_hamilton",
+  "quallaRank": 5702,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.18053,
+    "latitude": 40.915542
+  },
+  "visualBrief": "Paterson Great Falls. The Passaic makes a tight hooked turn across a short break in elevation. The white plunge drops into a narrow slot bounded by reddish masonry and exposed rock.",
+  "referencePages": [
+    "https://qualla.com/a/paterson-falls-hamilton-wk",
+    "https://qualla.com/paterson-falls-hamilton/",
+    "https://commons.wikimedia.org/wiki/File:Great_Falls_of_Paterson_2016.jpg",
+    "https://www.openstreetmap.org/way/245989993",
+    "https://www.openstreetmap.org/way/250476438",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-74.1824914,40.9140598,-74.1785686,40.9170242",
+    "https://www.openstreetmap.org/#map=15/40.915542/-74.180530",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9631/12295.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9632/12295.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4815/6147.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dr/dr7/paterson_falls_hamilton/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 330 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -165,
+      -4.775390148162842,
+      -165
+    ],
+    "max": [
+      165,
+      33.099998474121094,
+      165
+    ]
+  },
+  "size": [
+    330,
+    37.875388622283936,
+    330
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:3497a6c9a32731875016ca707f8f9710e3631f218e775d5793a008a5a71ca082"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        266.8945395865556,
+        238.56230416297913,
+        269.7916876756592
+      ],
+      "lookAt": [
+        0,
+        14.162304162979126,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        132.59840721918013,
+        96.66230416297913,
+        387.120526971816
+      ],
+      "lookAt": [
+        0,
+        14.162304162979126,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        82.04351326534933,
+        482.7623041629791,
+        49.268163463624724
+      ],
+      "lookAt": [
+        0,
+        14.162304162979126,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4.775390148162842,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        14.162304162979126,
+        0
+      ]
+    },
+    "cameraYaw": 0.33
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scarborough_castle",
+  "kind": "static-structure",
+  "title": "Scarborough Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scarborough_castle",
+        "output": "assets/places/gc/gcx/scarborough_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e06b62f065af8b10f90d0bbeb66ff083d5f13709a8bcfb5928f1d81b30c2a5c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scarborough_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "mount_xiqiao",
+  "title": "Mount Xiqiao",
+  "assetId": "molen.worldgen.structure.mount_xiqiao",
+  "quallaRank": 2882,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.97277778,
+    "latitude": 22.92722222
+  },
+  "visualBrief": "Mount Xiqiao. A sharply bounded patch of green forest and scattered openings stands within a paler urban plain. The cableway crosses densely wooded rounded shoulders.",
+  "referencePages": [
+    "https://qualla.com/a/mount-xiqiao-wp",
+    "https://qualla.com/mount-xiqiao/",
+    "https://commons.wikimedia.org/wiki/File:Sai_Chiu_Gondola_lifts_20161003171238.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=112.9505881,22.9067855,112.9949674,22.9476589",
+    "https://www.openstreetmap.org/#map=14/22.927222/112.972778",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6666/3559.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6666/3560.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6667/3559.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6667/3560.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13333/7119.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/ws0/mount_xiqiao/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4550 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 1830 lattice samples were interpolated from adjoining elevations.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2275,
+      -305.6400146484375,
+      -2275
+    ],
+    "max": [
+      2275,
+      44.99104690551758,
+      2275
+    ]
+  },
+  "size": [
+    4550,
+    350.6310615539551,
+    4550
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f2e5a1306e775d71e89d2a8551b910bc8e6977597869cb31c7b6eedbb14dc342"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -4162.985476840285,
+        2963.67551612854,
+        3169.953969636919
+      ],
+      "lookAt": [
+        0,
+        -130.32448387145996,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5528.641282410982,
+        1007.17551612854,
+        1125.295325868306
+      ],
+      "lookAt": [
+        0,
+        -130.32448387145996,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -819.3910098947406,
+        6330.67551612854,
+        1034.2526881297806
+      ],
+      "lookAt": [
+        0,
+        -130.32448387145996,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -305.6400146484375,
+    "scale": 32,
+    "focus": {
+      "center": [
+        0,
+        -130.32448387145996,
+        0
+      ]
+    },
+    "cameraYaw": -1.37
+  }
+}

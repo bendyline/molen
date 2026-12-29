@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.koprulu_library",
+  "kind": "static-structure",
+  "title": "Köprülü Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.koprulu_library",
+        "output": "assets/places/sx/sxk/koprulu_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b46d2dd300d966258b3b8b99a6cf6e0e2d01ae4388d4ba2e4cd055b8b0eea7d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "koprulu_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

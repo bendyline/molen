@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stiklestad_church",
+  "kind": "static-structure",
+  "title": "Stiklestad Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stiklestad_church",
+        "output": "assets/places/u7/u72/stiklestad_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3075a7655f40d335cd5b4832b00ffd8ee1360cc4063b0ecea481e598432d8913"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stiklestad_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

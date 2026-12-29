@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.knockmoy_abbey",
+  "kind": "static-structure",
+  "title": "Knockmoy Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.knockmoy_abbey",
+        "output": "assets/places/gc/gc9/knockmoy_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3a0727f2dbf29997ad06e53fd5e2e6110118910ebcbb3ce1a7a41b8b1636b29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "knockmoy_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

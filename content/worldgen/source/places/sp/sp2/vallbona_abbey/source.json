@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vallbona_abbey",
+  "kind": "static-structure",
+  "title": "Vallbona Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vallbona_abbey",
+        "output": "assets/places/sp/sp2/vallbona_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46e14c5fb9b75c16c430e5ba78dafe387e2f8da0311c28e5f262921af9bd6272"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vallbona_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

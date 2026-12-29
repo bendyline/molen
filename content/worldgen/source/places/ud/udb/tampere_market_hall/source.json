@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tampere_market_hall",
+  "kind": "static-structure",
+  "title": "Tampere Market Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tampere_market_hall",
+        "output": "assets/places/ud/udb/tampere_market_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c01845b0da0da1da648cac2a6ec88b9f0e00a8a44938aad01bf2a49881dd0ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tampere_market_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

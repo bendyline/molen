@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birnbeck_pier",
+  "kind": "static-structure",
+  "title": "Birnbeck Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birnbeck_pier",
+        "output": "assets/places/gc/gcj/birnbeck_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f35d00da9f669bd8b20a7259c6f7fc4948955d91518ebc78ac4377f4dd5e35e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "birnbeck_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

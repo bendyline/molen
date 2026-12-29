@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clynelish_distillery",
+  "kind": "static-structure",
+  "title": "Clynelish Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clynelish_distillery",
+        "output": "assets/places/gf/gfm/clynelish_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0fa98004f35a69fe84d829ed4bacb83ee81f549220405f713da2b8e300d3217"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clynelish_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

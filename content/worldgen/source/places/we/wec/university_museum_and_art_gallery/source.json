@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.university_museum_and_art_gallery",
+  "kind": "static-structure",
+  "title": "University Museum and Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.university_museum_and_art_gallery",
+        "output": "assets/places/we/wec/university_museum_and_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5e022764ab4bf9fc14758faaae45c908b8e29f3843d6a36a1dd5b6920a56d367"
+      }
+    ],
+    "generators": [
+      {
+        "id": "university_museum_and_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.travel_town_museum",
+  "kind": "static-structure",
+  "title": "Travel Town Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.travel_town_museum",
+        "output": "assets/places/9q/9q5/travel_town_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:772c710d24ec8e19f814a557ea6f10a8fcded63cee7f25355f7b6e612f229df8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "travel_town_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

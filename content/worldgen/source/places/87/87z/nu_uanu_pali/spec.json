@@ -1,0 +1,170 @@
+{
+  "id": "nu_uanu_pali",
+  "title": "Nuʻuanu Pali",
+  "assetId": "molen.worldgen.structure.nu_uanu_pali",
+  "quallaRank": 4378,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -157.79694444444,
+    "latitude": 21.370277777778
+  },
+  "visualBrief": "Nuʻuanu Pali. Dark steep-sided folds can be seen through cloud in this sector. A narrow high gap opens abruptly above the greener lower coastal plain.",
+  "referencePages": [
+    "https://qualla.com/a/nu-uanu-pali-wp",
+    "https://qualla.com/nu-uanu-pali/",
+    "https://commons.wikimedia.org/wiki/File:Pali_Lookout.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-157.8077002,21.3602616,-157.7861887,21.3802940",
+    "https://www.openstreetmap.org/#map=15/21.370278/-157.796944",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1009/7195.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1009/7196.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1010/7195.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1010/7196.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/87/87z/nu_uanu_pali/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2230 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1115,
+      -151.33999633789062,
+      -1115
+    ],
+    "max": [
+      1115,
+      622.9514770507812,
+      1115
+    ]
+  },
+  "size": [
+    2230,
+    774.2914733886719,
+    2230
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:38f79823a9c21bcd026f761a8fd218e81bccf3a7617faf3f3ddeb457bc07f2ff"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2471.044966502391,
+        1752.2057403564454,
+        686.0007460077542
+      ],
+      "lookAt": [
+        0,
+        235.8057403564453,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2077.4405762939373,
+        793.3057403564453,
+        1824.9853950011525
+      ],
+      "lookAt": [
+        0,
+        235.8057403564453,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        646.560160301257,
+        3402.405740356445,
+        13.448015140259871
+      ],
+      "lookAt": [
+        0,
+        235.8057403564453,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -151.33999633789062,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        235.8057403564453,
+        0
+      ]
+    },
+    "cameraYaw": 0.8500000000000001
+  }
+}

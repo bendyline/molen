@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cragganmore_distillery",
+  "kind": "static-structure",
+  "title": "Cragganmore Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cragganmore_distillery",
+        "output": "assets/places/gf/gfj/cragganmore_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d4da8863a922844adfc715178dc622cd75694fea1263dcb7843fb1e1eba745e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cragganmore_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

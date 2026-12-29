@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chateau_de_boulogne_sur_mer",
+  "kind": "static-structure",
+  "title": "Chateau de Boulogne-sur-Mer",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chateau_de_boulogne_sur_mer",
+        "output": "assets/places/u1/u11/chateau_de_boulogne_sur_mer/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1baa57c734ba39267aaaab67798be525f439e7ce44faae7e486f751e79a22864"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chateau_de_boulogne_sur_mer",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

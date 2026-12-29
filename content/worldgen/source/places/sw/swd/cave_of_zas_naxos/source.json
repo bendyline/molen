@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cave_of_zas_naxos",
+  "kind": "static-structure",
+  "title": "Cave of Zas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cave_of_zas_naxos",
+        "output": "assets/places/sw/swd/cave_of_zas_naxos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7741477239e51e26d85bf14ed1b9cd91cebc8dff9e66e11a7d93c602274bf6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cave_of_zas_naxos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

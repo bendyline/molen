@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.votanikos_mosque",
+  "kind": "static-structure",
+  "title": "Votanikos Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.votanikos_mosque",
+        "output": "assets/places/sw/swb/votanikos_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:354a96a2b998c298db948faec3e95f89f13025dd0d966de9e20938d640a20226"
+      }
+    ],
+    "generators": [
+      {
+        "id": "votanikos_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

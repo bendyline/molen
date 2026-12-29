@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seelbach_hotel",
+  "kind": "static-structure",
+  "title": "Seelbach Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seelbach_hotel",
+        "output": "assets/places/dn/dng/seelbach_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d0b7dfde38cdd54737692b393062741995b2eb92710f01271592d8e9f5a1e41"
+      }
+    ],
+    "generators": [
+      {
+        "id": "seelbach_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

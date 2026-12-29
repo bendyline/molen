@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_comic_art",
+  "kind": "static-structure",
+  "title": "Museum of Comic Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_comic_art",
+        "output": "assets/places/u1/u17/museum_of_comic_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:beff2e6148e7f1ee122c159a2807a78e41414379c3795fcbb213d093a98a3481"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_comic_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

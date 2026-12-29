@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steveston_tram_museum",
+  "kind": "static-structure",
+  "title": "Steveston Tram Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steveston_tram_museum",
+        "output": "assets/places/c2/c28/steveston_tram_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:85d7de9cc37da16ae1f4f1e970157a065063782fc4cface2f151a771116222b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steveston_tram_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ntnu_university_museum",
+  "kind": "static-structure",
+  "title": "NTNU University Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ntnu_university_museum",
+        "output": "assets/places/u5/u5r/ntnu_university_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:277cb41a382ed7e6c65572219766d5886b196d2621e40e03f0d8d17e49b5ab3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ntnu_university_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

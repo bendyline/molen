@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ikogosi_warm_springs",
+  "kind": "static-structure",
+  "title": "Ikogosi Warm Springs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ikogosi_warm_springs",
+        "output": "assets/places/s1/s17/ikogosi_warm_springs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6c326b218d5bfad41df62ad458c8770e4d935f5ac9a25d03fed8f0b26711a74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ikogosi_warm_springs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mayo_mansion_ashland_kentucky",
+  "kind": "static-structure",
+  "title": "Mayo Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mayo_mansion_ashland_kentucky",
+        "output": "assets/places/dn/dnv/mayo_mansion_ashland_kentucky/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ddb0274fdebbb5371288ef5075270f205ee5d3c68cb0a6bcdd50a3f8465a80f5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mayo_mansion_ashland_kentucky",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

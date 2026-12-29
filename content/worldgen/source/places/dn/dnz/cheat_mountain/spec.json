@@ -1,0 +1,173 @@
+{
+  "id": "cheat_mountain",
+  "title": "Cheat Mountain",
+  "assetId": "molen.worldgen.structure.cheat_mountain",
+  "quallaRank": 4887,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.9131,
+    "latitude": 38.6411
+  },
+  "visualBrief": "Cheat Mountain. A thin pale curving line threads between dense forest and small clearings. Long blue-green wooded ridges recede across broad valleys.",
+  "referencePages": [
+    "https://qualla.com/a/cheat-mountain-wp",
+    "https://qualla.com/cheat-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Bickle_Knob_-_Looking_Southwest.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-79.9480057,38.6138361,-79.8781943,38.6683639",
+    "https://www.openstreetmap.org/#map=13/38.641100/-79.913100",
+    "https://www.openstreetmap.org/node/356523834",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1138/1570.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1138/1571.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1139/1570.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1139/1571.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4555/6282.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnz/cheat_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6070 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3035,
+      -605.7999877929688,
+      -3035
+    ],
+    "max": [
+      3035,
+      58.62607955932617,
+      3035
+    ]
+  },
+  "size": [
+    6070,
+    664.4260673522949,
+    6070
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:4bf1f33b02f767f549f9c92b37f6893d46fa775e675e07274d8dfc5cc6f84881"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3588.9262897345566,
+        3854.013045883179,
+        5987.235450260175
+      ],
+      "lookAt": [
+        0,
+        -273.5869541168213,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -6292.600335730399,
+        1243.9130458831787,
+        4129.878842625492
+      ],
+      "lookAt": [
+        0,
+        -273.5869541168213,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -503.3617018520421,
+        8345.813045883178,
+        1686.7966940650008
+      ],
+      "lookAt": [
+        0,
+        -273.5869541168213,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -605.7999877929688,
+    "scale": 42,
+    "focus": {
+      "center": [
+        0,
+        -273.5869541168213,
+        0
+      ]
+    },
+    "cameraYaw": -0.99
+  }
+}

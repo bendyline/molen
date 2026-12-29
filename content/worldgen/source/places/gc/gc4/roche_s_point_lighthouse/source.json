@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roche_s_point_lighthouse",
+  "kind": "static-structure",
+  "title": "Roche's Point Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roche_s_point_lighthouse",
+        "output": "assets/places/gc/gc4/roche_s_point_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87e27483ba7672cd20d9beaeac9a8ab7853513d69a17e8b9275eb076c1a62588"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roche_s_point_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

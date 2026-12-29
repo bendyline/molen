@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alexanderwohl_mennonite_church",
+  "kind": "static-structure",
+  "title": "Alexanderwohl Mennonite Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alexanderwohl_mennonite_church",
+        "output": "assets/places/9y/9yf/alexanderwohl_mennonite_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a773b59dc138521291bfdaba373e8f98ef78a686cc0658cf7b50cfd4c786bd82"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alexanderwohl_mennonite_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

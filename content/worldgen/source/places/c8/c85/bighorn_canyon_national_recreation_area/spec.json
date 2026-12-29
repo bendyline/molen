@@ -1,0 +1,171 @@
+{
+  "id": "bighorn_canyon_national_recreation_area",
+  "title": "Bighorn Canyon National Recreation Area",
+  "assetId": "molen.worldgen.structure.bighorn_canyon_national_recreation_area",
+  "quallaRank": 3944,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -108.13055555555555,
+    "latitude": 45.19444444444444
+  },
+  "visualBrief": "Bighorn Canyon National Recreation Area. A dark, strongly meandering watercourse cuts between successive tan bluffs. Pale strata step down in tall ledges to the reservoir surface.",
+  "referencePages": [
+    "https://qualla.com/a/bighorn-canyon-national-recreation-area-wp",
+    "https://qualla.com/bighorn-canyon-national-recreation-area/",
+    "https://commons.wikimedia.org/wiki/File:Bighorn_National_Recreation_Area,_Wyoming_and_Montana_(0964f1bf-54a9-4eab-bd09-8da7baa01b52).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-108.1697539,45.1668212,-108.0913572,45.2220676",
+    "https://www.openstreetmap.org/#map=13/45.194444/-108.130556",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/817/1469.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/817/1470.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/818/1469.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/818/1470.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3270/5881.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c8/c85/bighorn_canyon_national_recreation_area/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6150 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3075,
+      -25.420000076293945,
+      -3075
+    ],
+    "max": [
+      3075,
+      802.388916015625,
+      3075
+    ]
+  },
+  "size": [
+    6150,
+    827.808916091919,
+    6150
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:a696d3226a2980132dbaddd39d3fab0208e40d9c7a97d9566ea430b0843d7571"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -4447.1386623706185,
+        4570.4844579696655,
+        5499.3830533659375
+      ],
+      "lookAt": [
+        0,
+        388.4844579696655,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -6897.047356202927,
+        1925.9844579696655,
+        3253.7076952753787
+      ],
+      "lookAt": [
+        0,
+        388.4844579696655,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -743.4890761324974,
+        9121.484457969666,
+        1621.1404145451575
+      ],
+      "lookAt": [
+        0,
+        388.4844579696655,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -25.420000076293945,
+    "scale": 43,
+    "focus": {
+      "center": [
+        0,
+        388.4844579696655,
+        0
+      ]
+    },
+    "cameraYaw": -1.1300000000000001
+  }
+}

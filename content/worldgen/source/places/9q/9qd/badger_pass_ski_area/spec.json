@@ -1,0 +1,170 @@
+{
+  "id": "badger_pass_ski_area",
+  "title": "The Queen Mary on the Mountain",
+  "assetId": "molen.worldgen.structure.badger_pass_ski_area",
+  "quallaRank": 5325,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -119.6636,
+    "latitude": 37.66194
+  },
+  "visualBrief": "The Queen Mary on the Mountain. The pale base clearing and several open runs fan out among dark woods. In winter the ski area has open white clearings edged with conifers.",
+  "referencePages": [
+    "https://qualla.com/a/badger-pass-ski-area-wp",
+    "https://qualla.com/badger-pass-ski-area/",
+    "https://commons.wikimedia.org/wiki/File:Taking_a_break_from_cross-country_skiing_at_Badger_Pass.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-119.6744938,37.6533162,-119.6527062,37.6705638",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2745/6338.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2745/6339.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2746/6338.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2746/6339.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qd/badger_pass_ski_area/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1920 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Snow coverage is an approximate seasonal transition near 2090 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -960,
+      -122.68000030517578,
+      -960
+    ],
+    "max": [
+      960,
+      171.2111053466797,
+      960
+    ]
+  },
+  "size": [
+    1920,
+    293.89110565185547,
+    1920
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:0f8509134862ae95844ca7d5c91ecdffe977970b49c0f10cd2bba90076be2432"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -673.5694692671232,
+        1329.865552520752,
+        2102.752522307655
+      ],
+      "lookAt": [
+        0,
+        24.265552520751953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1640.1841765192007,
+        504.26555252075195,
+        1725.6895743719472
+      ],
+      "lookAt": [
+        0,
+        24.265552520751953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -33.38795880775474,
+        2750.6655525207516,
+        555.7980606359216
+      ],
+      "lookAt": [
+        0,
+        24.265552520751953,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -122.68000030517578,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        24.265552520751953,
+        0
+      ]
+    },
+    "cameraYaw": -0.76
+  }
+}

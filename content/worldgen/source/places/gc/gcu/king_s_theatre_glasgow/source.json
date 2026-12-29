@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.king_s_theatre_glasgow",
+  "kind": "static-structure",
+  "title": "King's Theatre, Glasgow",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.king_s_theatre_glasgow",
+        "output": "assets/places/gc/gcu/king_s_theatre_glasgow/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0382955e7550a66348715b782d33a675d1f952fc256b835c46901c8d6c5c3090"
+      }
+    ],
+    "generators": [
+      {
+        "id": "king_s_theatre_glasgow",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.space_center_houston",
+  "kind": "static-structure",
+  "title": "Space Center Houston",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.space_center_houston",
+        "output": "assets/places/9v/9vk/space_center_houston/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c288b4d9aac1665baea1fffd30290f2cbb6d2b64a08965960a891e078652edad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "space_center_houston",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

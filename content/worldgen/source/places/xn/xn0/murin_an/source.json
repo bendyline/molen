@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.murin_an",
+  "kind": "static-structure",
+  "title": "Murin-an",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.murin_an",
+        "output": "assets/places/xn/xn0/murin_an/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02529730e3b1f6db06aa9b66afb73f886b39e1dde9970db8c9fe23a90b268a45"
+      }
+    ],
+    "generators": [
+      {
+        "id": "murin_an",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

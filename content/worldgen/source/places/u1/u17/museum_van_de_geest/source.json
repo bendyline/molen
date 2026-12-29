@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_van_de_geest",
+  "kind": "static-structure",
+  "title": "Museum van de Geest",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_van_de_geest",
+        "output": "assets/places/u1/u17/museum_van_de_geest/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f07768df2067d99cc788a74f1cd8f31ce8fb7271eae0c401fedbf99e840f1625"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_van_de_geest",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

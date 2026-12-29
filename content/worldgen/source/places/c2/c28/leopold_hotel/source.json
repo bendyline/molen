@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leopold_hotel",
+  "kind": "static-structure",
+  "title": "Leopold Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leopold_hotel",
+        "output": "assets/places/c2/c28/leopold_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:30568c0d79d470f7a3f4f0fc86f1891767ac8afd1569428b05475d23a57f7627"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leopold_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

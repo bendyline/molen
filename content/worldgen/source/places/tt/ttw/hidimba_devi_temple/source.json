@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hidimba_devi_temple",
+  "kind": "static-structure",
+  "title": "Hidimba Devi Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hidimba_devi_temple",
+        "output": "assets/places/tt/ttw/hidimba_devi_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:988f1acb558033374999624bb1f7c78c68cb0a9ffdd26ece5430ced704ca5472"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hidimba_devi_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

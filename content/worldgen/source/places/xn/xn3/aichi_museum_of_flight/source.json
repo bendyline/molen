@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aichi_museum_of_flight",
+  "kind": "static-structure",
+  "title": "Aichi Museum of Flight",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aichi_museum_of_flight",
+        "output": "assets/places/xn/xn3/aichi_museum_of_flight/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef99e71e4a338f49b5bee0adfffc5e37c3f2b6b712090559f4e84b1245cde17d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aichi_museum_of_flight",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

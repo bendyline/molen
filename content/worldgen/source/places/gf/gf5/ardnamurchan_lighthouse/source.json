@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ardnamurchan_lighthouse",
+  "kind": "static-structure",
+  "title": "Ardnamurchan Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ardnamurchan_lighthouse",
+        "output": "assets/places/gf/gf5/ardnamurchan_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df412fd714ffa388052d2ab99fc1a721f225b81d87bd13d8f9165ea8290ece82"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ardnamurchan_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

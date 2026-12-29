@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_biar",
+  "kind": "static-structure",
+  "title": "Castle of Biar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_biar",
+        "output": "assets/places/ey/eyz/castle_of_biar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:27dff83f3354197f4824829fb68bb9b2f2c65af39672b679f58ceeb316f277e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_biar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

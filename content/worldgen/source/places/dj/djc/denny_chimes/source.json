@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.denny_chimes",
+  "kind": "static-structure",
+  "title": "Denny Chimes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.denny_chimes",
+        "output": "assets/places/dj/djc/denny_chimes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:92326026591823b6dcbb098439edd67f2ae8dc63dc143284f3caa06f9b6feb7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "denny_chimes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

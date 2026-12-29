@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wutong_mountain",
+  "kind": "static-structure",
+  "title": "Wutong Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wutong_mountain",
+        "output": "assets/places/ws/ws1/wutong_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9704d243bc6f02560c4c0a1f5ef6647d334007c5585aba2f85bd4d96c45abf37"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wutong_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

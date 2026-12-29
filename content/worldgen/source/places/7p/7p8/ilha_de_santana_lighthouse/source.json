@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ilha_de_santana_lighthouse",
+  "kind": "static-structure",
+  "title": "Ilha de Santana Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ilha_de_santana_lighthouse",
+        "output": "assets/places/7p/7p8/ilha_de_santana_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efca09ad0eeba2ea353b67869b652a4f631900c3988a176dffb44accd2c4e9ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ilha_de_santana_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

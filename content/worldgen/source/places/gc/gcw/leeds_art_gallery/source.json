@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leeds_art_gallery",
+  "kind": "static-structure",
+  "title": "Leeds Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leeds_art_gallery",
+        "output": "assets/places/gc/gcw/leeds_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9e8f379f8c77ebac42e1f4e8659383ecdb5ae4fa21e483f69e7d20e7803eb91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leeds_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.langenberg_transmission_tower",
+  "kind": "static-structure",
+  "title": "Langenberg Transmission Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.langenberg_transmission_tower",
+        "output": "assets/places/u1/u1j/langenberg_transmission_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7df16f7514bc0604547752b957b2ef602664d196853c2412bc66758140f439cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "langenberg_transmission_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

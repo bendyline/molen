@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_brackla_distillery",
+  "kind": "static-structure",
+  "title": "Royal Brackla distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_brackla_distillery",
+        "output": "assets/places/gf/gfj/royal_brackla_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:893cf7082435857900c6264a0830df179a337aba96eaabe5a1675c1711ef12ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_brackla_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

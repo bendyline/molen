@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.inverlochy_castle",
+  "kind": "static-structure",
+  "title": "Inverlochy Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.inverlochy_castle",
+        "output": "assets/places/gf/gfh/inverlochy_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:088774caad0e9a990aa97b5faa03d4f3a92f73a680e0e30cd60cf90ed1b12a9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "inverlochy_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

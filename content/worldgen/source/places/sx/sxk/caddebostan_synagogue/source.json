@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.caddebostan_synagogue",
+  "kind": "static-structure",
+  "title": "Caddebostan Synagogue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.caddebostan_synagogue",
+        "output": "assets/places/sx/sxk/caddebostan_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5a93b9006ea2b693aa923597e2cc0e0d6d6401e0153d899289d8384fcd2e491"
+      }
+    ],
+    "generators": [
+      {
+        "id": "caddebostan_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

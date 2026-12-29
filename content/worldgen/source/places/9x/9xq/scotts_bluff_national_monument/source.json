@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scotts_bluff_national_monument",
+  "kind": "static-structure",
+  "title": "Scotts Bluff National Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scotts_bluff_national_monument",
+        "output": "assets/places/9x/9xq/scotts_bluff_national_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fcaa6a5c4504f92c508acd9617511cfe143f0fb21f3d31dc88310d6d02c6c4ea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scotts_bluff_national_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

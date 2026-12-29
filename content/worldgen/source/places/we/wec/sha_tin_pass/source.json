@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sha_tin_pass",
+  "kind": "static-structure",
+  "title": "Sha Tin Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sha_tin_pass",
+        "output": "assets/places/we/wec/sha_tin_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55201942022a222eccb161affdd6336191815df3c81a309298355c8c90e189a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sha_tin_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

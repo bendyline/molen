@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rucker_mansion_everett_washington",
+  "kind": "static-structure",
+  "title": "Rucker Mansion (Everett, Washington)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rucker_mansion_everett_washington",
+        "output": "assets/places/c2/c29/rucker_mansion_everett_washington/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ee982562602c147742e47267dc3b8d777b8289d075ed1660df0cf14521ffe9b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rucker_mansion_everett_washington",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

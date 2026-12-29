@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mcelroy_octagon_house",
+  "kind": "static-structure",
+  "title": "McElroy Octagon House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mcelroy_octagon_house",
+        "output": "assets/places/9q/9q8/mcelroy_octagon_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:29d9f9ad892ad4c0aac9dca2d2e72f41d7cffaf333673a43dec60324457e0b3d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mcelroy_octagon_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sherborne_abbey",
+  "kind": "static-structure",
+  "title": "Sherborne Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sherborne_abbey",
+        "output": "assets/places/gc/gcn/sherborne_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25c3b029d09cd804e59b5bdfaafb2fc9a0a55bca9c4f6273f6760fda3f32fc8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sherborne_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

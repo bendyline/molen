@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_barbara_s_church_berdychiv",
+  "kind": "static-structure",
+  "title": "St. Barbara's Church, Berdychiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_barbara_s_church_berdychiv",
+        "output": "assets/places/u8/u8u/st_barbara_s_church_berdychiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24dd0eaccc3721a5337d54c8ecb7de81351ec6ad567d5d6318a8ac8461820865"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_barbara_s_church_berdychiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "leopard_cave_namibia",
+  "title": "Leopard Cave, Namibia",
+  "assetId": "molen.worldgen.structure.leopard_cave_namibia",
+  "quallaRank": 5609,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.555000000000001,
+    "latitude": -21.572777777777777
+  },
+  "visualBrief": "Leopard Cave, Namibia. Rust coloured ground and parallel pale bands stand out against a broad dark margin to the east. Erongo granite around the shelter locality.",
+  "referencePages": [
+    "https://qualla.com/a/leopard-cave-namibia-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=15.5479000,-21.5793804,15.5621000,-21.5661752",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17799/18395.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17799/18396.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17800/18395.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17800/18396.png",
+    "https://qualla.com/leopard-cave-namibia/",
+    "https://en.wikipedia.org/wiki/Leopard_Cave,_Namibia",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8899/9197.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kk/kk5/leopard_cave_namibia/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -51.720001220703125,
+      -735
+    ],
+    "max": [
+      735,
+      86.06570434570312,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    137.78570556640625,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:ff923220cdd0a2bcfc121d9b4261c0505007d4fce6a991932e5adab79be9e482"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1089.0500002753165,
+        1016.7728515625,
+        1292.9657176044277
+      ],
+      "lookAt": [
+        0,
+        17.1728515625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        450.9679369291443,
+        384.6728515625,
+        1766.1335622941633
+      ],
+      "lookAt": [
+        0,
+        17.1728515625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        346.75902969171,
+        2104.5728515625,
+        247.9715010384535
+      ],
+      "lookAt": [
+        0,
+        17.1728515625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -51.720001220703125,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        17.1728515625,
+        0
+      ]
+    },
+    "cameraYaw": 0.24999999999999994
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.karachi_nuclear_power_complex",
+  "kind": "static-structure",
+  "title": "Karachi Nuclear Power Complex",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.karachi_nuclear_power_complex",
+        "output": "assets/places/tk/tkr/karachi_nuclear_power_complex/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d329e6cfe4d667af9928185aad7a54380d73253c6b040bf2419c234dfc7e6a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "karachi_nuclear_power_complex",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

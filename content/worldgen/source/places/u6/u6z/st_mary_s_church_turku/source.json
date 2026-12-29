@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_s_church_turku",
+  "kind": "static-structure",
+  "title": "St. Mary's Church, Turku",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_s_church_turku",
+        "output": "assets/places/u6/u6z/st_mary_s_church_turku/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa89de293afc85d7704d0b65640e7cfc66cb8b380982dc32c8dec8387a2f49ec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_s_church_turku",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

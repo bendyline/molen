@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_siam",
+  "kind": "static-structure",
+  "title": "Museum Siam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_siam",
+        "output": "assets/places/w4/w4r/museum_siam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f057101d5dbfefb58fc28c404f7325c080906c591b4e75427776bf3033068aec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_siam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

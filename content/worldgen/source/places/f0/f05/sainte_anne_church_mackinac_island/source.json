@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sainte_anne_church_mackinac_island",
+  "kind": "static-structure",
+  "title": "Sainte Anne Church (Mackinac Island)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sainte_anne_church_mackinac_island",
+        "output": "assets/places/f0/f05/sainte_anne_church_mackinac_island/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bc1c9957ec3aa41dae8bc23805896cfefc2c825f0be76026ec6626003b34469c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sainte_anne_church_mackinac_island",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

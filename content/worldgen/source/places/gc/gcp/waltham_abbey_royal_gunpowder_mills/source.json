@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.waltham_abbey_royal_gunpowder_mills",
+  "kind": "static-structure",
+  "title": "Waltham Abbey Royal Gunpowder Mills",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.waltham_abbey_royal_gunpowder_mills",
+        "output": "assets/places/gc/gcp/waltham_abbey_royal_gunpowder_mills/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f1ef645079938134f5b076a0198f1d617746bdd3caa1084e26377976a5b591ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "waltham_abbey_royal_gunpowder_mills",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

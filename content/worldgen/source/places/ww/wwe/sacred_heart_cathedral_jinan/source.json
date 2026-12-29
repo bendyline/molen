@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sacred_heart_cathedral_jinan",
+  "kind": "static-structure",
+  "title": "Sacred Heart Cathedral (Jinan)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sacred_heart_cathedral_jinan",
+        "output": "assets/places/ww/wwe/sacred_heart_cathedral_jinan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c01c826ea89e453c9b162cc34e12d794406e4bb787e137edba82e5d29ab6bcda"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sacred_heart_cathedral_jinan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

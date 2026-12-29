@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kamakura_museum_of_national_treasures",
+  "kind": "static-structure",
+  "title": "Kamakura Museum of National Treasures",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kamakura_museum_of_national_treasures",
+        "output": "assets/places/xn/xn7/kamakura_museum_of_national_treasures/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d0532644f8632834e664bd564ac73e3bdb57ed81cf8a0c6fe41ef8a48cf57d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kamakura_museum_of_national_treasures",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

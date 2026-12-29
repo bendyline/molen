@@ -1,0 +1,175 @@
+{
+  "id": "mount_togakushi",
+  "title": "Mount Togakushi",
+  "assetId": "molen.worldgen.structure.mount_togakushi",
+  "quallaRank": 5653,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.055,
+    "latitude": 36.77027777777778
+  },
+  "visualBrief": "Mount Togakushi. A broken pale rock band cuts through the upper forest. A high rugged skyline stands behind snow-covered lower ground in winter.",
+  "referencePages": [
+    "https://qualla.com/a/mount-togakushi-wp",
+    "https://qualla.com/mount-togakushi/",
+    "https://commons.wikimedia.org/wiki/File:Mount_Togakushi,_Takatsuma,_and_Gojizo_Panorama.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=138.0274688,36.7482241,138.0825312,36.7923314",
+    "https://www.openstreetmap.org/#map=14/36.770278/138.055000",
+    "https://www.openstreetmap.org/node/3261275225",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7236/3194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7236/3195.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7237/3194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7237/3195.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7238/3194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7238/3195.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14475/6390.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xnd/mount_togakushi/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4910 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2455,
+      -841.4500122070312,
+      -2455
+    ],
+    "max": [
+      2455,
+      119.89636993408203,
+      2455
+    ]
+  },
+  "size": [
+    4910,
+    961.3463821411133,
+    4910
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:0aae09a1bfc8f9df23e08a1ebfa2cda033de06060350fb9c8b6490f907ec6211"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1776.2000845189086,
+        2978.0231788635256,
+        5359.857788202502
+      ],
+      "lookAt": [
+        0,
+        -360.7768211364746,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -789.2645139257502,
+        866.7231788635254,
+        6037.025433693116
+      ],
+      "lookAt": [
+        0,
+        -360.7768211364746,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        768.3820741922989,
+        6611.423178863525,
+        1198.7827985335543
+      ],
+      "lookAt": [
+        0,
+        -360.7768211364746,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -841.4500122070312,
+    "scale": 34,
+    "focus": {
+      "center": [
+        0,
+        -360.7768211364746,
+        0
+      ]
+    },
+    "cameraYaw": -0.13
+  }
+}

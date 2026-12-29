@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nothe_fort",
+  "kind": "static-structure",
+  "title": "Nothe Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nothe_fort",
+        "output": "assets/places/gb/gby/nothe_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:249ae134cf56ecac1c5f692b5c2e0a1e1e4bdba0c19d4d8a3549da7dd4708156"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nothe_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

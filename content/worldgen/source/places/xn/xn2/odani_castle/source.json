@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.odani_castle",
+  "kind": "static-structure",
+  "title": "Odani Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.odani_castle",
+        "output": "assets/places/xn/xn2/odani_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d11f6c13664038752ec755ed9492595e5f00be9499e5434210bf89baf230128"
+      }
+    ],
+    "generators": [
+      {
+        "id": "odani_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

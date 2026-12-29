@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.po_toi_lighthouse",
+  "kind": "static-structure",
+  "title": "Po Toi Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.po_toi_lighthouse",
+        "output": "assets/places/we/wec/po_toi_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7221749b508e085bd1b999e922228b1721ce2e66e5a728f5a9762657e7e30cf6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "po_toi_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

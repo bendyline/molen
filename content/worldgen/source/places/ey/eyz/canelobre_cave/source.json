@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.canelobre_cave",
+  "kind": "static-structure",
+  "title": "Canelobre Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.canelobre_cave",
+        "output": "assets/places/ey/eyz/canelobre_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:acc3b8c0a476ef00929a436c3933c61cfd8ea5f7c7a7a6afea204420a3fdd1e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "canelobre_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

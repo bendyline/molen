@@ -1,0 +1,170 @@
+{
+  "id": "kawasan_falls",
+  "title": "Kawasan Falls",
+  "assetId": "molen.worldgen.structure.kawasan_falls",
+  "quallaRank": 5582,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.37393,
+    "latitude": 9.802
+  },
+  "visualBrief": "Kawasan Falls. The lower basin is distinctly wider than its narrow approach. Separate white streams descend into a saturated turquoise pool beneath a dense canopy.",
+  "referencePages": [
+    "https://qualla.com/a/kawasan-falls-wp",
+    "https://qualla.com/kawasan-falls/",
+    "https://commons.wikimedia.org/wiki/File:Badian_Kawasan_Falls_Cebu.jpg",
+    "https://www.openstreetmap.org/way/65368496",
+    "https://www.openstreetmap.org/node/2503547854",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=123.3728361,9.8009220,123.3750239,9.8030780",
+    "https://www.openstreetmap.org/#map=15/9.802000/123.373930",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27613/15487.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13806/7743.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w9/w9x/kawasan_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 240 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -120,
+      -20.100000381469727,
+      -120
+    ],
+    "max": [
+      120,
+      69.4000015258789,
+      120
+    ]
+  },
+  "size": [
+    240,
+    89.50000190734863,
+    240
+  ],
+  "mesh": {
+    "triangles": 59741,
+    "vertices": 179223,
+    "materials": 1,
+    "bytes": 7170412,
+    "sha256": "sha256:c0f448e7396cb3e0939a08dee1a7a3bbe063da1688cf1b5fa90a6d41a1315dcb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        110.41917581550777,
+        187.8500005722046,
+        -252.9498084842603
+      ],
+      "lookAt": [
+        0,
+        24.65000057220459,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        225.8428987546424,
+        84.65000057220459,
+        -193.80594697299756
+      ],
+      "lookAt": [
+        0,
+        24.65000057220459,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        11.197965921734921,
+        365.45000057220454,
+        -68.6932715716442
+      ],
+      "lookAt": [
+        0,
+        24.65000057220459,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -20.100000381469727,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        24.65000057220459,
+        0
+      ]
+    },
+    "cameraYaw": 2.28
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.southend_pier",
+  "kind": "static-structure",
+  "title": "Southend Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.southend_pier",
+        "output": "assets/places/u1/u10/southend_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:34a5c5e0158c7bda7e068ec1d26e4c1fe05fae4b0c3b7d5d196c4323371570a2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "southend_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

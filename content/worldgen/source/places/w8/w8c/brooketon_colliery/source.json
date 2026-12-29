@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brooketon_colliery",
+  "kind": "static-structure",
+  "title": "Brooketon Colliery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brooketon_colliery",
+        "output": "assets/places/w8/w8c/brooketon_colliery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3d43772abedc64c370f85fab2e0882e30ce3a2bbc6f700d72bc0d70d139f438a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brooketon_colliery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

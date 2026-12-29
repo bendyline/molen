@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steinvikholm_castle",
+  "kind": "static-structure",
+  "title": "Steinvikholm Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steinvikholm_castle",
+        "output": "assets/places/u5/u5r/steinvikholm_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01e7c442ef77b7c1f1056e703fd5df4b544c4366026eba247a3cf36cb768ac7c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steinvikholm_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

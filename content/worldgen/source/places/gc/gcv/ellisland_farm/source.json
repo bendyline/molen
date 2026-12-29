@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ellisland_farm",
+  "kind": "static-structure",
+  "title": "Ellisland Farm",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ellisland_farm",
+        "output": "assets/places/gc/gcv/ellisland_farm/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64d23b474869dbe68bf56e74e0d30b202e5a57d45be080670d6c96c139308ba7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ellisland_farm",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

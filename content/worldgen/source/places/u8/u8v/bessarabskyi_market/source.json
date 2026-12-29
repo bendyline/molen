@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bessarabskyi_market",
+  "kind": "static-structure",
+  "title": "Bessarabskyi Market",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bessarabskyi_market",
+        "output": "assets/places/u8/u8v/bessarabskyi_market/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2261d80e0b733e3cd9507005c2476d7303c297b075a97d3de6db8b3e2060d9f9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bessarabskyi_market",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ken_lockwood_gorge",
+  "kind": "static-structure",
+  "title": "Ken Lockwood Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ken_lockwood_gorge",
+        "output": "assets/places/dr/dr4/ken_lockwood_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:988cb07ce01cdde2a771d6d506ff3085929bf44c641d06fd963b4435290012b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ken_lockwood_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

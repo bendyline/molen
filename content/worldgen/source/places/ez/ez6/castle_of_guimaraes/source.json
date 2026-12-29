@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_guimaraes",
+  "kind": "static-structure",
+  "title": "Castle of Guimaraes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_guimaraes",
+        "output": "assets/places/ez/ez6/castle_of_guimaraes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fadb9f62d5222c5d0431351c882d2063a8021e731c3fad054a904898de7b1e9b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_guimaraes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

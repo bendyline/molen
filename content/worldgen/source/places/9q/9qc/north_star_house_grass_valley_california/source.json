@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.north_star_house_grass_valley_california",
+  "kind": "static-structure",
+  "title": "North Star House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.north_star_house_grass_valley_california",
+        "output": "assets/places/9q/9qc/north_star_house_grass_valley_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87564ab45b56fe5b978db86f1036d641f1388f2efdd8098b4b4f872e856d22e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "north_star_house_grass_valley_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

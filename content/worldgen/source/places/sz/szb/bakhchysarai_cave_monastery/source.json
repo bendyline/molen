@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bakhchysarai_cave_monastery",
+  "kind": "static-structure",
+  "title": "Bakhchysarai Cave Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bakhchysarai_cave_monastery",
+        "output": "assets/places/sz/szb/bakhchysarai_cave_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d735aed2dcea28cfb2431bf077bc9ff5e93f66a054fef785ee38f7420060c16"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bakhchysarai_cave_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

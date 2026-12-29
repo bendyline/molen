@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.naruko_dam",
+  "kind": "static-structure",
+  "title": "Naruko Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.naruko_dam",
+        "output": "assets/places/xn/xnu/naruko_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2bfe3c2ed7c2e22539538fe5ad04b66b589821d16017ee9fbfc01b8c1498323"
+      }
+    ],
+    "generators": [
+      {
+        "id": "naruko_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

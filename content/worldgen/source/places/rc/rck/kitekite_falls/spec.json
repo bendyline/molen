@@ -1,0 +1,171 @@
+{
+  "id": "kitekite_falls",
+  "title": "Kitekite Falls",
+  "assetId": "molen.worldgen.structure.kitekite_falls",
+  "quallaRank": 4051,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 174.48972,
+    "latitude": -36.96082
+  },
+  "visualBrief": "Kitekite Falls. The creek drops west over a short steep escarpment. A series of thin staggered white plumes is visible through dense foliage from the lower trail.",
+  "referencePages": [
+    "https://qualla.com/a/kitekite-falls-wp",
+    "https://qualla.com/kitekite-falls/",
+    "https://commons.wikimedia.org/wiki/File:Kitekite_descent.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kitekite_from_track.jpg",
+    "https://www.openstreetmap.org/way/261174528",
+    "https://www.openstreetmap.org/way/261174593",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=174.4876683,-36.9624594,174.4917717,-36.9591806",
+    "https://www.openstreetmap.org/#map=15/-36.960820/174.489720",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/32266/20009.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/16133/10004.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rc/rck/kitekite_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 365 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -182.5,
+      -41.29999923706055,
+      -182.5
+    ],
+    "max": [
+      182.5,
+      93.30000305175781,
+      182.5
+    ]
+  },
+  "size": [
+    365,
+    134.60000228881836,
+    365
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170540,
+    "sha256": "sha256:d88d0dbe1fb09f8aa461875269ae29e55e25180e1a50632cd60e83c9f51d2bc5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -411.31640877206826,
+        274.2000019073487,
+        83.71902038873121
+      ],
+      "lookAt": [
+        0,
+        26.000001907348633,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -438.61879173129455,
+        117.25000190734863,
+        -111.62578349189427
+      ],
+      "lookAt": [
+        0,
+        26.000001907348633,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -95.27563180438305,
+        544.3000019073486,
+        46.11698693838998
+      ],
+      "lookAt": [
+        0,
+        26.000001907348633,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -41.29999923706055,
+    "scale": 3,
+    "focus": {
+      "center": [
+        0,
+        26.000001907348633,
+        0
+      ]
+    },
+    "cameraYaw": -1.82
+  }
+}

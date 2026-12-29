@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.western_market",
+  "kind": "static-structure",
+  "title": "Western Market",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.western_market",
+        "output": "assets/places/we/wec/western_market/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0021d903ff458ead0d01b4c038c57c35c1fe6fd56bac6d2f3ee0685572c72ecf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "western_market",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

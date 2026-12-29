@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ihnc_lake_borgne_surge_barrier",
+  "kind": "static-structure",
+  "title": "IHNC Lake Borgne Surge Barrier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ihnc_lake_borgne_surge_barrier",
+        "output": "assets/places/dj/dj2/ihnc_lake_borgne_surge_barrier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc18c8400a1f871004e18ce59ad65f199c7a0bf803ff44d7274eb8cb9fb38148"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ihnc_lake_borgne_surge_barrier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

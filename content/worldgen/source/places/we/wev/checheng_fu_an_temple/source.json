@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.checheng_fu_an_temple",
+  "kind": "static-structure",
+  "title": "Checheng Fu'an Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.checheng_fu_an_temple",
+        "output": "assets/places/we/wev/checheng_fu_an_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61c53ff5b367926f6f16c7fcaa28778821e3b80a6529e1ce41845e409e1322e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "checheng_fu_an_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

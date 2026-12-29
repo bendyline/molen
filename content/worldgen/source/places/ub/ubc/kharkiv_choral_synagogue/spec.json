@@ -1,0 +1,254 @@
+{
+  "id": "kharkiv_choral_synagogue",
+  "title": "Kharkiv Choral Synagogue",
+  "assetId": "molen.worldgen.structure.kharkiv_choral_synagogue",
+  "quallaRank": 2711,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.23488904,
+    "latitude": 49.9924335
+  },
+  "visualBrief": "Kharkiv Choral Synagogue. Large dark dome on a pale circular drum above red and cream prayer hall walls.",
+  "referencePages": [
+    "https://qualla.com/a/kharkiv-choral-synagogue-wp",
+    "https://commons.wikimedia.org/wiki/File:Kharkov_Synagogue2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Exterior_of_Choral_Synagogue_(Viewed_from_Adjacent_Alley)_-_Kharkiv_(Kharkov)_-_Ukraine_(42204203910).jpg",
+    "https://www.openstreetmap.org/way/147429121",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9841/5557.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ub/ubc/kharkiv_choral_synagogue/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.96157169342041,
+      -0.8640000224113464,
+      -24.2962703704834
+    ],
+    "max": [
+      14.96157169342041,
+      28.683900833129883,
+      24.34208869934082
+    ]
+  },
+  "size": [
+    29.92314338684082,
+    29.54790085554123,
+    48.63835906982422
+  ],
+  "mesh": {
+    "triangles": 46751,
+    "vertices": 92601,
+    "materials": 4,
+    "bytes": 3897564,
+    "sha256": "sha256:08d00a9163ec8021aba001a3589c99e63f1b60778a3e4988a521df2570a69721"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        29.23604649023194,
+        41.14743148446083,
+        47.7081120571533
+      ],
+      "lookAt": [
+        0,
+        13.909950405359268,
+        0.022909164428710938
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        6.021109621884387,
+        26.069540172815323,
+        60.03316779921525
+      ],
+      "lookAt": [
+        0,
+        13.909950405359268,
+        0.022909164428710938
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        10.11839670772797,
+        82.97642028450966,
+        9.850043782147806
+      ],
+      "lookAt": [
+        0,
+        13.909950405359268,
+        0.022909164428710938
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.8640000224113464,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        13.909950405359268,
+        0.022909164428710938
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

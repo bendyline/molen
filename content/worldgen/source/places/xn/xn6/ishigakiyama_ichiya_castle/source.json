@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ishigakiyama_ichiya_castle",
+  "kind": "static-structure",
+  "title": "Ishigakiyama Ichiya Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ishigakiyama_ichiya_castle",
+        "output": "assets/places/xn/xn6/ishigakiyama_ichiya_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:50d8e1be98a82fec4d54c077e6be6640404e0523c2d45fb6a307f1cac444bbc2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ishigakiyama_ichiya_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

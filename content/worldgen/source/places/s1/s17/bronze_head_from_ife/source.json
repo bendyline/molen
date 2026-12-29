@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bronze_head_from_ife",
+  "kind": "static-structure",
+  "title": "Bronze Head from Ife",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bronze_head_from_ife",
+        "output": "assets/places/s1/s17/bronze_head_from_ife/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c509d3918433fe3c3121a35a693557858e849fc0a5f3419b998f3c3e0b9eb864"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bronze_head_from_ife",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

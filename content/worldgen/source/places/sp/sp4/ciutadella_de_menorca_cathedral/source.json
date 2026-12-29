@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ciutadella_de_menorca_cathedral",
+  "kind": "static-structure",
+  "title": "Ciutadella de Menorca Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ciutadella_de_menorca_cathedral",
+        "output": "assets/places/sp/sp4/ciutadella_de_menorca_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a1ab0092888069c0bb600aad62b601b0f9c8710624c05f2482ca83e8a9faacf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ciutadella_de_menorca_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

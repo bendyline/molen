@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stave_falls_dam_and_powerhouse",
+  "kind": "static-structure",
+  "title": "Stave Falls Dam and Powerhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stave_falls_dam_and_powerhouse",
+        "output": "assets/places/c2/c2b/stave_falls_dam_and_powerhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dda0e84064a60c2c7953776f1609d218c9aa3b494bdc5015f7827dea8d469aa0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stave_falls_dam_and_powerhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

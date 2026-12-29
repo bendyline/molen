@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.traymore_hotel",
+  "kind": "static-structure",
+  "title": "Traymore Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.traymore_hotel",
+        "output": "assets/places/dq/dqg/traymore_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:42e5da01e9d51017f717abe3ea9c32cb6757fcfc5640863e5608a4cd7a652780"
+      }
+    ],
+    "generators": [
+      {
+        "id": "traymore_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

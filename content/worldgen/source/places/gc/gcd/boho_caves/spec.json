@@ -1,0 +1,218 @@
+{
+  "id": "boho_caves",
+  "title": "Boho Caves",
+  "assetId": "molen.worldgen.structure.boho_caves",
+  "quallaRank": 4859,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.8019,
+    "latitude": 54.3468
+  },
+  "visualBrief": "Boho Quarry entrance is an angular dark rectangle beneath blocky horizontal beds with a brown stream in the foreground. Exposed portal and lip only.",
+  "referencePages": [
+    "https://qualla.com/a/boho-caves-wp",
+    "https://qualla.com/boho-caves/",
+    "https://commons.wikimedia.org/wiki/File:Boho-quarry-flood.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7836/5233.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7836/5234.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7837/5233.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7837/5234.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcd/boho_caves/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Aspect inferred from the surrounding slope.",
+    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers.",
+    "Site-scale location only. Exact opening needs a survey."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.219570636749268,
+      -0.4701109528541565,
+      -9.491304397583008
+    ],
+    "max": [
+      6.096254348754883,
+      8.380010604858398,
+      1.9122865200042725
+    ]
+  },
+  "size": [
+    12.31582498550415,
+    8.850121557712555,
+    11.40359091758728
+  ],
+  "mesh": {
+    "triangles": 60976,
+    "vertices": 180648,
+    "materials": 1,
+    "bytes": 7236576,
+    "sha256": "sha256:c8bfde74cd6e78b4ccd019880804f377a412e31e39345d25e850cf9476b4b21c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3.5656895863316223,
+        8.142330321073533,
+        9.933390245090319
+      ],
+      "lookAt": [
+        -0.06165814399719238,
+        3.954949826002121,
+        -3.7895089387893677
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -9.899907781843403,
+        7.033906072378159,
+        7.890872586166809
+      ],
+      "lookAt": [
+        -0.06165814399719238,
+        3.954949826002121,
+        -3.7895089387893677
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -0.06165814399719238,
+        21.443421305418013,
+        -0.21791969299316438
+      ],
+      "lookAt": [
+        -0.06165814399719238,
+        3.954949826002121,
+        -3.7895089387893677
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4701109528541565,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.06165814399719238,
+        3.954949826002121,
+        -3.7895089387893677
+      ]
+    },
+    "cameraYaw": -0.7
+  }
+}

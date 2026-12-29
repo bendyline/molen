@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auburn_dam_site",
+  "kind": "static-structure",
+  "title": "Auburn Dam site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auburn_dam_site",
+        "output": "assets/places/9q/9qc/auburn_dam_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cde5ba62f0aaa22bb5f790a89c5b42549f28b915960145cc3b1aaf1f84421be7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auburn_dam_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

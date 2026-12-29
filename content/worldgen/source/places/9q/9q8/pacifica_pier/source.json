@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pacifica_pier",
+  "kind": "static-structure",
+  "title": "Pacifica Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pacifica_pier",
+        "output": "assets/places/9q/9q8/pacifica_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca3534defc55ded3e9c18ce49f1920bfd3dac6952fd9d6c585fc6be89cf3e6a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pacifica_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

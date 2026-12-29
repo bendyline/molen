@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quiet_dell_school",
+  "kind": "static-structure",
+  "title": "Quiet Dell School",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quiet_dell_school",
+        "output": "assets/places/dn/dny/quiet_dell_school/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:595f23a179a10bcf7a1a477eef039c9fe37a40805ae91dc65186d088fc84c080"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quiet_dell_school",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

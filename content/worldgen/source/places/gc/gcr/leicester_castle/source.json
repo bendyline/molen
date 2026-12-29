@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leicester_castle",
+  "kind": "static-structure",
+  "title": "Leicester Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leicester_castle",
+        "output": "assets/places/gc/gcr/leicester_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e10910858ac839953652e6b1491ff2cdb9a3c88532747f44b9ec8dff670e5c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leicester_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

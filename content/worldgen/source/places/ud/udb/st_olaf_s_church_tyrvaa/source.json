@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_olaf_s_church_tyrvaa",
+  "kind": "static-structure",
+  "title": "St. Olaf's Church, Tyrvää",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_olaf_s_church_tyrvaa",
+        "output": "assets/places/ud/udb/st_olaf_s_church_tyrvaa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e1eec6aa2ef045d0fd6bb4bf147c7f70897fd1e6e51ebcaea052c34591627a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_olaf_s_church_tyrvaa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

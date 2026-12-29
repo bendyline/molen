@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fairfax_house",
+  "kind": "static-structure",
+  "title": "Fairfax House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fairfax_house",
+        "output": "assets/places/gc/gcx/fairfax_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f2a352d6c8de970322fcbf4e6b49e2529a0dd5d00e14dc30bd4a0a8f2fee9eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fairfax_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

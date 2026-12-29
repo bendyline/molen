@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oystermouth_castle",
+  "kind": "static-structure",
+  "title": "Oystermouth Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oystermouth_castle",
+        "output": "assets/places/gc/gcj/oystermouth_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6fd3cf8419f526ba709d422fdee4453b036daa7ec77c9aea16ad12123e00450f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oystermouth_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

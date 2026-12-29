@@ -1,0 +1,170 @@
+{
+  "id": "venezuelan_andes",
+  "title": "Venezuelan Andes",
+  "assetId": "molen.worldgen.structure.venezuelan_andes",
+  "quallaRank": 3709,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.91666667,
+    "latitude": 8.75
+  },
+  "visualBrief": "Venezuelan Andes. Deeply dissected brown rock ridges frame scattered high green valleys in this sector. The high Andes have exposed rock and extensive seasonal snow in the ground view.",
+  "referencePages": [
+    "https://qualla.com/a/venezuelan-andes-wp",
+    "https://qualla.com/venezuelan-andes/",
+    "https://commons.wikimedia.org/wiki/File:Pico_Humboldt_Venezuela.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-70.9921048,8.6754398,-70.8412285,8.8245602",
+    "https://www.openstreetmap.org/#map=12/8.750000/-70.916667",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/620/973.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/620/974.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4964/7792.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/d3/d3t/venezuelan_andes/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 16600 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Snow coverage is an approximate seasonal transition near 4480 m."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8300,
+      -745.0800170898438,
+      -8300
+    ],
+    "max": [
+      8300,
+      1596.2528076171875,
+      8300
+    ]
+  },
+  "size": [
+    16600,
+    2341.3328247070312,
+    16600
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:ec4d725d595e3dc5144ded1f36e2b2bfdae33631238b8c9852ec3196234ebe89"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -8645.599187886413,
+        11713.586395263672,
+        17020.038621648826
+      ],
+      "lookAt": [
+        0,
+        425.5863952636719,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -16376.663746828559,
+        4575.586395263672,
+        12470.20210434904
+      ],
+      "lookAt": [
+        0,
+        425.5863952636719,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1050.5574055113048,
+        23997.586395263672,
+        4697.970321077534
+      ],
+      "lookAt": [
+        0,
+        425.5863952636719,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -745.0800170898438,
+    "scale": 115,
+    "focus": {
+      "center": [
+        0,
+        425.5863952636719,
+        0
+      ]
+    },
+    "cameraYaw": -0.9199999999999999
+  }
+}

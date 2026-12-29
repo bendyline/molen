@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.discovery_place",
+  "kind": "static-structure",
+  "title": "Discovery Place",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.discovery_place",
+        "output": "assets/places/dn/dnq/discovery_place/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c34d73a40b749167d31a94df8e4ea432be436a3ba43f1c784bd0d9b40f15282c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "discovery_place",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

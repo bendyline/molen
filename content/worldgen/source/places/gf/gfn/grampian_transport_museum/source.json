@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grampian_transport_museum",
+  "kind": "static-structure",
+  "title": "Grampian Transport Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grampian_transport_museum",
+        "output": "assets/places/gf/gfn/grampian_transport_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:531b03e45a4b71bb4dc088997c4816b391c91d28c2d758a6e7e5e12cb3d1ca14"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grampian_transport_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

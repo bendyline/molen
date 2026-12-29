@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kokkoz_jami_mosque",
+  "kind": "static-structure",
+  "title": "Kokkoz Jami Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kokkoz_jami_mosque",
+        "output": "assets/places/sz/szb/kokkoz_jami_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c4191a37ddcd63ed54f1944260343c2159014a5446085705b7b6946c90b8c530"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kokkoz_jami_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

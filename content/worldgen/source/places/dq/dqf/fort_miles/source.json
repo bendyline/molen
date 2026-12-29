@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_miles",
+  "kind": "static-structure",
+  "title": "Fort Miles",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_miles",
+        "output": "assets/places/dq/dqf/fort_miles/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6960ecd287050af2d129b6841c4be67c0028b6a837af99386f812cab799371ab"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_miles",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

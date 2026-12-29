@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.invergarry_castle",
+  "kind": "static-structure",
+  "title": "Invergarry Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.invergarry_castle",
+        "output": "assets/places/gf/gfh/invergarry_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:442982f9fbb42c210160cfba294a3c7552f20da53ec975eb592f1b4c41e6cbb5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "invergarry_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

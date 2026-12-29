@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hase_dera_kamakura",
+  "kind": "static-structure",
+  "title": "Hase-dera (Kamakura)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hase_dera_kamakura",
+        "output": "assets/places/xn/xn7/hase_dera_kamakura/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23188a2ec3da303f02e30b9f058f4e7e9e892f42c1d922e23043f226376919d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hase_dera_kamakura",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

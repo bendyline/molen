@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sultan_of_ternate_mosque",
+  "kind": "static-structure",
+  "title": "Sultan of Ternate Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sultan_of_ternate_mosque",
+        "output": "assets/places/wb/wb4/sultan_of_ternate_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9e1c56314f6db2fcac5eda32f7d39e2a4422408ffe1f94417b13a76a24e1217"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sultan_of_ternate_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

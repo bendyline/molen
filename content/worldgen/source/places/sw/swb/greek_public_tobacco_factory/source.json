@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.greek_public_tobacco_factory",
+  "kind": "static-structure",
+  "title": "Greek Public Tobacco Factory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.greek_public_tobacco_factory",
+        "output": "assets/places/sw/swb/greek_public_tobacco_factory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:992b9f1d1acf1102b590d9b9a7522a381daf7d1860d03ad296b1cd0c05a4b077"
+      }
+    ],
+    "generators": [
+      {
+        "id": "greek_public_tobacco_factory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

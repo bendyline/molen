@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.semarajaya_museum",
+  "kind": "static-structure",
+  "title": "Semarajaya Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.semarajaya_museum",
+        "output": "assets/places/qw/qw6/semarajaya_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:711e1cbf8db3f773c32e143725c49a120f851f0da0faea8024ce94c29cc19bd6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "semarajaya_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_science_and_history",
+  "kind": "static-structure",
+  "title": "Museum of Science and History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_science_and_history",
+        "output": "assets/places/dj/djm/museum_of_science_and_history/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d19bddecd8ec3aa2dabe274a9c2c2448ca5be9056ee343529469996188a6c286"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_science_and_history",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

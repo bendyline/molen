@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nederlandsche_scheepsbouw_maatschappij",
+  "kind": "static-structure",
+  "title": "Nederlandsche Scheepsbouw Maatschappij",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nederlandsche_scheepsbouw_maatschappij",
+        "output": "assets/places/u1/u17/nederlandsche_scheepsbouw_maatschappij/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e50e51388075842979d022d5112abbe55ff047dc61ab1df80f170fd23de6ce9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nederlandsche_scheepsbouw_maatschappij",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

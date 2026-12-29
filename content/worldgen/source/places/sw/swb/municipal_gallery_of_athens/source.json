@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.municipal_gallery_of_athens",
+  "kind": "static-structure",
+  "title": "Municipal Gallery of Athens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.municipal_gallery_of_athens",
+        "output": "assets/places/sw/swb/municipal_gallery_of_athens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8775a6f3e8c85d73e4ab9d90d8cfd3c6667482cf80a828dfd69446555b1d466c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "municipal_gallery_of_athens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

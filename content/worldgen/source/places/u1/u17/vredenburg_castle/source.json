@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vredenburg_castle",
+  "kind": "static-structure",
+  "title": "Vredenburg Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vredenburg_castle",
+        "output": "assets/places/u1/u17/vredenburg_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:16cac5137a34f88b0c3530e6f4c87053cb24d0daa796bb32e3115b9840cfffe2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vredenburg_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

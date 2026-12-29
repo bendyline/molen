@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thackray_museum_of_medicine",
+  "kind": "static-structure",
+  "title": "Thackray Museum of Medicine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thackray_museum_of_medicine",
+        "output": "assets/places/gc/gcw/thackray_museum_of_medicine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0806c3769b9e41c3e1cbd670a875172f72f9d3a1d8175d0cd9c7c6fea336f98"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thackray_museum_of_medicine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

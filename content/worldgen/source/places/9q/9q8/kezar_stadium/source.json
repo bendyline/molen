@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kezar_stadium",
+  "kind": "static-structure",
+  "title": "Kezar Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kezar_stadium",
+        "output": "assets/places/9q/9q8/kezar_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd898970a7c6c44c3097d1ebbc6c997d4c7f62d947621ac0ae93ece175b06f81"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kezar_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

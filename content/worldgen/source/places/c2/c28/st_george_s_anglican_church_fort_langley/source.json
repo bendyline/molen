@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_george_s_anglican_church_fort_langley",
+  "kind": "static-structure",
+  "title": "St. George's Anglican Church (Fort Langley)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_george_s_anglican_church_fort_langley",
+        "output": "assets/places/c2/c28/st_george_s_anglican_church_fort_langley/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b587b305910bdedad4624663924da71cb964b349030df338c7fd03a7f60bef56"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_george_s_anglican_church_fort_langley",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

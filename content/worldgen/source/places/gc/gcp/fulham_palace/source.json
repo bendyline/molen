@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fulham_palace",
+  "kind": "static-structure",
+  "title": "Fulham Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fulham_palace",
+        "output": "assets/places/gc/gcp/fulham_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0ce0cae26f1f8db67ff4fa0e5c1e0de607fbce6c5854c3424afcad2cf64c5c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fulham_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

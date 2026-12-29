@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.coastal_fortifications_of_new_zealand",
+  "kind": "static-structure",
+  "title": "Coastal Fortifications of New Zealand",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.coastal_fortifications_of_new_zealand",
+        "output": "assets/places/rc/rck/coastal_fortifications_of_new_zealand/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9c2f513d60d238ba0f9cb3bd2d3a6e8d20378fa912dc08a3f7ec7c111a3868d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "coastal_fortifications_of_new_zealand",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

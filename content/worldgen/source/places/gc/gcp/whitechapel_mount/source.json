@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.whitechapel_mount",
+  "kind": "static-structure",
+  "title": "Whitechapel Mount",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.whitechapel_mount",
+        "output": "assets/places/gc/gcp/whitechapel_mount/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f78ab47748dbb7c47f8c5c2e5a0ea25dc53edb6951fad47c4889b92bb5535c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "whitechapel_mount",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

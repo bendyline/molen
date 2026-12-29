@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lulin_observatory",
+  "kind": "static-structure",
+  "title": "Lulin Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lulin_observatory",
+        "output": "assets/places/ws/wsj/lulin_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55d1a2e57b4e74ea71c91db0456efa9d7b3aef3390e035683f13c260ee259203"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lulin_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

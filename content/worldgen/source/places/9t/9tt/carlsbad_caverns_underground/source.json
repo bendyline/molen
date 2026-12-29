@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carlsbad_caverns_underground",
+  "kind": "static-structure",
+  "title": "Carlsbad Caverns",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carlsbad_caverns_underground",
+        "output": "assets/places/9t/9tt/carlsbad_caverns_underground/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b78afe2dc658205f15a1c095ea91514c3f39fb53b57bb3aea988835b705f8416"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carlsbad_caverns_underground",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

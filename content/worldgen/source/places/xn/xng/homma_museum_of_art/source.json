@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.homma_museum_of_art",
+  "kind": "static-structure",
+  "title": "Homma Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.homma_museum_of_art",
+        "output": "assets/places/xn/xng/homma_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:de01c2adbdc8f42f8cfd9032dc4fe97249ae677b6525d3a29d233d1290febebe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "homma_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

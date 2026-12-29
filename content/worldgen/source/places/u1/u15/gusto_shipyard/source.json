@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gusto_shipyard",
+  "kind": "static-structure",
+  "title": "Gusto Shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gusto_shipyard",
+        "output": "assets/places/u1/u15/gusto_shipyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b924bf4bb077858b351fbd1721ff8cd22a17a928145812bc0b10f8a276c617a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gusto_shipyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

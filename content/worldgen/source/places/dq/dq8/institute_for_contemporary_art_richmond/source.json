@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.institute_for_contemporary_art_richmond",
+  "kind": "static-structure",
+  "title": "Institute for Contemporary Art, Richmond",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.institute_for_contemporary_art_richmond",
+        "output": "assets/places/dq/dq8/institute_for_contemporary_art_richmond/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31b61ce21f3a34caf0427b9ecd04be487a6dea8c682f4a4169883915cb91f69f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "institute_for_contemporary_art_richmond",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

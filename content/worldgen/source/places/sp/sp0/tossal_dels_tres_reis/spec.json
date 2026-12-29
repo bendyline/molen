@@ -1,0 +1,170 @@
+{
+  "id": "tossal_dels_tres_reis",
+  "title": "Tossal dels Tres Reis",
+  "assetId": "molen.worldgen.structure.tossal_dels_tres_reis",
+  "quallaRank": 3160,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.170231508703,
+    "latitude": 40.732788284
+  },
+  "visualBrief": "Tossal dels Tres Reis. Long dark folds alternate with lighter exposed rock bands. Green pines rise to a narrow pale summit.",
+  "referencePages": [
+    "https://qualla.com/a/tossal-dels-tres-reis-wp",
+    "https://qualla.com/tossal-dels-tres-reis/",
+    "https://commons.wikimedia.org/wiki/File:Tossaldels3reis2.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=0.1531605,40.7198525,0.1873025,40.7457240",
+    "https://www.openstreetmap.org/#map=14/40.732788/0.170232",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4099/3079.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4100/3079.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8199/6158.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sp/sp0/tossal_dels_tres_reis/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2880 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1440,
+      -399.1600036621094,
+      -1440
+    ],
+    "max": [
+      1440,
+      0,
+      1440
+    ]
+  },
+  "size": [
+    2880,
+    399.1600036621094,
+    2880
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589320,
+    "sha256": "sha256:31d917cbfefbbc5c213aa70c203c9f306c37cdc876e02ee86d8fa7f492752d1d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        851.4507878668177,
+        1758.8199981689454,
+        3200.683607581507
+      ],
+      "lookAt": [
+        0,
+        -199.5800018310547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -674.4528857400788,
+        520.4199981689453,
+        3506.9335244507956
+      ],
+      "lookAt": [
+        0,
+        -199.5800018310547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        407.7256365966043,
+        3890.019998168945,
+        728.9162127857315
+      ],
+      "lookAt": [
+        0,
+        -199.5800018310547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -399.1600036621094,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        -199.5800018310547,
+        0
+      ]
+    },
+    "cameraYaw": -0.19
+  }
+}

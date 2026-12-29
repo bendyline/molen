@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.muncaster_castle",
+  "kind": "static-structure",
+  "title": "Muncaster Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.muncaster_castle",
+        "output": "assets/places/gc/gct/muncaster_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:903d4bf3ba4a6804912969b6aef96e07992dd65851c54a9580136ba3a7cd48de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "muncaster_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_brooke",
+  "kind": "static-structure",
+  "title": "Fort Brooke",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_brooke",
+        "output": "assets/places/dh/dhv/fort_brooke/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0df1aa33ef9846bcb6bec99432f1f98a75a0d5eef6efa7994f597286850a69db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_brooke",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

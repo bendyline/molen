@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thornton_peak",
+  "kind": "static-structure",
+  "title": "Thornton Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thornton_peak",
+        "output": "assets/places/rj/rjp/thornton_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f8975c36d7ed67ad425d927c3c5735a5b0a949141f2692e8e44dc113f3bbdc38"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thornton_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

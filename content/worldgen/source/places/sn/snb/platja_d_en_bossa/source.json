@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.platja_d_en_bossa",
+  "kind": "static-structure",
+  "title": "Platja d'en Bossa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.platja_d_en_bossa",
+        "output": "assets/places/sn/snb/platja_d_en_bossa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bf39fdbfefdf7300567b087d9f0b1639b86c3ef314dc9e78cf751dbb48603fee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "platja_d_en_bossa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

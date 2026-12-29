@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carlisle_citadel",
+  "kind": "static-structure",
+  "title": "Carlisle Citadel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carlisle_citadel",
+        "output": "assets/places/gc/gcv/carlisle_citadel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d230b69ae6b973a137ac48463525851319c6fae47aa5f11fe6b52defd716e67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carlisle_citadel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "pike_s_peak_gold_rush",
+  "title": "Pike's Peak Gold Rush",
+  "assetId": "molen.worldgen.structure.pike_s_peak_gold_rush",
+  "quallaRank": 5708,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.00277777777778,
+    "latitude": 39.65972222222222
+  },
+  "visualBrief": "Pike's Peak Gold Rush. A bending river passes through an industrial grid near a tributary mouth. The historical scene gives expedition context only. The model records the modern confluence near the story location.",
+  "referencePages": [
+    "https://qualla.com/a/pike-s-peak-gold-rush-wp",
+    "https://qualla.com/pike-s-peak-gold-rush/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-105.0135714,39.6514128,-104.9919842,39.6680316",
+    "https://www.openstreetmap.org/#map=15/39.659722/-105.002778",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3412/6222.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3412/6223.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3413/6222.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3413/6223.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9x/9xj/pike_s_peak_gold_rush/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1850 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -925,
+      -8.680000305175781,
+      -925
+    ],
+    "max": [
+      925,
+      39.733333587646484,
+      925
+    ]
+  },
+  "size": [
+    1850,
+    48.413333892822266,
+    1850
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:3cb33c308370e8794d8db350b882ce5a6cbb83cc6e97f7aa25f27d4fe5f561a3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1450.1864619496432,
+        1273.5266666412354,
+        1556.6680685290537
+      ],
+      "lookAt": [
+        0,
+        15.526666641235352,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2138.0976632088173,
+        478.02666664123535,
+        831.2486887694893
+      ],
+      "lookAt": [
+        0,
+        15.526666641235352,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -257.2118014611549,
+        2642.5266666412354,
+        470.8230444541849
+      ],
+      "lookAt": [
+        0,
+        15.526666641235352,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -8.680000305175781,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        15.526666641235352,
+        0
+      ]
+    },
+    "cameraYaw": -1.2
+  }
+}

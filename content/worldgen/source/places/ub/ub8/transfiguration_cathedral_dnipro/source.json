@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.transfiguration_cathedral_dnipro",
+  "kind": "static-structure",
+  "title": "Transfiguration Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.transfiguration_cathedral_dnipro",
+        "output": "assets/places/ub/ub8/transfiguration_cathedral_dnipro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:89bf9d6d6f1986a03a9c9cc3712dd359c7b9d1766cf9ff29f154bd0e8a515d08"
+      }
+    ],
+    "generators": [
+      {
+        "id": "transfiguration_cathedral_dnipro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

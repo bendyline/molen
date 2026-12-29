@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mezotne_palace",
+  "kind": "static-structure",
+  "title": "Mežotne Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mezotne_palace",
+        "output": "assets/places/ud/ud1/mezotne_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47461af3fed122763ec7d3d4b7c2bfa71c3f8d3c49630f9c1987afe408be6ec8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mezotne_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

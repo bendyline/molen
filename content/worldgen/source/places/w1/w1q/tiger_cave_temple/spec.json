@@ -1,0 +1,251 @@
+{
+  "id": "tiger_cave_temple",
+  "title": "Tiger Cave Temple",
+  "assetId": "molen.worldgen.structure.tiger_cave_temple",
+  "quallaRank": 3891,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 98.92278442,
+    "latitude": 8.12617391
+  },
+  "visualBrief": "Tiger Cave Temple. Golden seated Buddha at top of ridge, isolated above the stairs. The western temple label locates the summit precinct, actual plinth position uncertain. No underground chamber.",
+  "referencePages": [
+    "https://qualla.com/a/tiger-cave-temple-wp",
+    "https://commons.wikimedia.org/wiki/File:Krabi,_Buddha_of_Tiger_Cave_Temple,_Thailand.jpg",
+    "https://commons.wikimedia.org/wiki/File:Krabi,_Tiger_Cave_Temple,_Thailand.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wat_Tham_Sua_2.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=98.9218226,8.1206762,98.9285374,8.1273238",
+    "https://www.openstreetmap.org/way/581600225",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12694/7820.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w1/w1q/tiger_cave_temple/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.674828052520752,
+      -0.593999981880188,
+      -4.673327922821045
+    ],
+    "max": [
+      4.674828052520752,
+      11,
+      4.673327922821045
+    ]
+  },
+  "size": [
+    9.349656105041504,
+    11.593999981880188,
+    9.34665584564209
+  ],
+  "mesh": {
+    "triangles": 37224,
+    "vertices": 64144,
+    "materials": 3,
+    "bytes": 2758308,
+    "sha256": "sha256:34323a10dd7d2a2b88a9ae34bec1b237be562881c65b16367bd430b0edd03318"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6.969041081163729,
+        11.695639998912812,
+        11.366794687306871
+      ],
+      "lookAt": [
+        0,
+        5.203000009059906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.4352611021850104,
+        8.101500004529953,
+        14.304737060013135
+      ],
+      "lookAt": [
+        0,
+        5.203000009059906,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2.4119376864183057,
+        21.666479983329772,
+        2.3425090969085836
+      ],
+      "lookAt": [
+        0,
+        5.203000009059906,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.593999981880188,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.203000009059906,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

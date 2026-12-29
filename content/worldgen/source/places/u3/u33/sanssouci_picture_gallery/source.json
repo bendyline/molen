@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sanssouci_picture_gallery",
+  "kind": "static-structure",
+  "title": "Sanssouci Picture Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sanssouci_picture_gallery",
+        "output": "assets/places/u3/u33/sanssouci_picture_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:68aed6ee28745678964bdd0ada7ab84022ebeea144be7faf6932a6d944a1e019"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sanssouci_picture_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

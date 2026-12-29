@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.parliament_buildings_northern_ireland",
+  "kind": "static-structure",
+  "title": "Parliament Buildings (Northern Ireland)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.parliament_buildings_northern_ireland",
+        "output": "assets/places/gc/gce/parliament_buildings_northern_ireland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67a74cce65b6f902d1f29a6340cc21c53228c0e8b35671450051f1341be02802"
+      }
+    ],
+    "generators": [
+      {
+        "id": "parliament_buildings_northern_ireland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

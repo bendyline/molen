@@ -1,0 +1,171 @@
+{
+  "id": "the_geysers",
+  "title": "The Geysers",
+  "assetId": "molen.worldgen.structure.the_geysers",
+  "quallaRank": 5823,
+  "category": "hot spring",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.75527777778,
+    "latitude": 38.775
+  },
+  "visualBrief": "The Geysers. A network of pale service tracks and cut pads follows dark gullies through brown slopes. The subsurface section is included for context alone. This study shows visible hills and disturbance.",
+  "referencePages": [
+    "https://qualla.com/a/the-geysers-wp",
+    "https://qualla.com/the-geysers/",
+    "https://commons.wikimedia.org/wiki/File:The_Geysers_geologic_structure.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.7869649,38.7502963,-122.7235906,38.7997037",
+    "https://www.openstreetmap.org/#map=13/38.775000/-122.755278",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/650/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/650/1569.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/651/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/651/1569.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2605/6274.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qb/the_geysers/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5500 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2750,
+      -228.6999969482422,
+      -2750
+    ],
+    "max": [
+      2750,
+      655.5111083984375,
+      2750
+    ]
+  },
+  "size": [
+    5500,
+    884.2111053466797,
+    5500
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:3d71f8d237e2b016faefb17a3fd093ad3bbc0388bad6f2e2df594e9145f2d665"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2636.707825364758,
+        3953.405555725098,
+        5749.208366693648
+      ],
+      "lookAt": [
+        0,
+        213.40555572509766,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -136.39090684853173,
+        1588.4055557250977,
+        6818.636045466061
+      ],
+      "lookAt": [
+        0,
+        213.40555572509766,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1002.9248733094572,
+        8023.405555725098,
+        1240.2284864077299
+      ],
+      "lookAt": [
+        0,
+        213.40555572509766,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -228.6999969482422,
+    "scale": 38,
+    "focus": {
+      "center": [
+        0,
+        213.40555572509766,
+        0
+      ]
+    },
+    "cameraYaw": -0.020000000000000018
+  }
+}

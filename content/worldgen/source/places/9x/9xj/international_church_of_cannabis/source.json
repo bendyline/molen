@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.international_church_of_cannabis",
+  "kind": "static-structure",
+  "title": "International Church of Cannabis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.international_church_of_cannabis",
+        "output": "assets/places/9x/9xj/international_church_of_cannabis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb15a91c1105b3b8b1a75e9bcfd4e6d49bf36be73e62297bb7476fa26061090f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "international_church_of_cannabis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

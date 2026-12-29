@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dumaguete_cathedral",
+  "kind": "static-structure",
+  "title": "Dumaguete Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dumaguete_cathedral",
+        "output": "assets/places/w9/w9x/dumaguete_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7bd081f8de225339448156f6238b3c7ccddda1005e728a328fc3720cbc4c6f1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dumaguete_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

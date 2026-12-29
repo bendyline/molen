@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_tavern_fort",
+  "kind": "static-structure",
+  "title": "New Tavern Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_tavern_fort",
+        "output": "assets/places/u1/u10/new_tavern_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:781202fe5fa7f42c4ddd161fcfa15a96d32c0c91aeb6acc7be53cbbb3ce5c973"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_tavern_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

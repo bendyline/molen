@@ -1,0 +1,170 @@
+{
+  "id": "tahquitz_canyon",
+  "title": "Tahquitz Canyon",
+  "assetId": "molen.worldgen.structure.tahquitz_canyon",
+  "quallaRank": 4447,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -116.561814,
+    "latitude": 33.803645
+  },
+  "visualBrief": "Tahquitz Canyon. A dark southwest-trending notch cuts deeply into contrasting tan desert rock. Pale steep fractured walls rise immediately behind the visitor approach.",
+  "referencePages": [
+    "https://qualla.com/a/tahquitz-canyon-wp",
+    "https://qualla.com/tahquitz-canyon/",
+    "https://commons.wikimedia.org/wiki/File:Tahquitz_Canyon_Visitor_Center.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-116.5791111,33.7892720,-116.5445169,33.8180180",
+    "https://www.openstreetmap.org/#map=14/33.803645/-116.561814",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1443/3277.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1443/3278.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2887/6555.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qj/tahquitz_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "The article coordinate is well south of the canyon. The mapped Tahquitz Canyon Trail provides the anchor."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1600,
+      -132.75999450683594,
+      -1600
+    ],
+    "max": [
+      1600,
+      932.5111083984375,
+      1600
+    ]
+  },
+  "size": [
+    3200,
+    1065.2711029052734,
+    3200
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:2882d33eab06d4c007c2f01970af92c116b3446fe8b927fd92e6ab601021dde7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3503.6924570530978,
+        2575.875556945801,
+        1125.4062228321047
+      ],
+      "lookAt": [
+        0,
+        399.8755569458008,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2873.971507900726,
+        1199.8755569458008,
+        2735.929781952532
+      ],
+      "lookAt": [
+        0,
+        399.8755569458008,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        926.2854944777246,
+        4943.875556945801,
+        56.38424177159011
+      ],
+      "lookAt": [
+        0,
+        399.8755569458008,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -132.75999450683594,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        399.8755569458008,
+        0
+      ]
+    },
+    "cameraYaw": 0.81
+  }
+}

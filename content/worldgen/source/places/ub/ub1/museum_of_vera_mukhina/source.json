@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_vera_mukhina",
+  "kind": "static-structure",
+  "title": "Museum of Vera Mukhina",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_vera_mukhina",
+        "output": "assets/places/ub/ub1/museum_of_vera_mukhina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2a90c94f6912d63056439798f647b722bd67997f4fb5ba82db2193ada09d3fdf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_vera_mukhina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

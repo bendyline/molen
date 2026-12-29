@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ile_maroia_laji",
+  "kind": "static-structure",
+  "title": "Ile Maroia Laji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ile_maroia_laji",
+        "output": "assets/places/7j/7js/ile_maroia_laji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3bca319811b595d5b5930df9328fa551011ee36afd9277fcc9e19969e9e4691"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ile_maroia_laji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

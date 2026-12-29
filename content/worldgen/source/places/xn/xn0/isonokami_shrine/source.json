@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isonokami_shrine",
+  "kind": "static-structure",
+  "title": "Isonokami Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isonokami_shrine",
+        "output": "assets/places/xn/xn0/isonokami_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32dd8bc9aa134d1326cf15956725849d8926d848b330423648e507af68959854"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isonokami_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

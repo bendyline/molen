@@ -1,0 +1,253 @@
+{
+  "id": "gufo_temple",
+  "title": "Gufo Temple",
+  "assetId": "molen.worldgen.structure.gufo_temple",
+  "quallaRank": 4610,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.67606924,
+    "latitude": 38.88150898
+  },
+  "visualBrief": "Gufo Temple. Mountain forest with small clearing, named temple location. Hall, timber frames and roof details inferred.",
+  "referencePages": [
+    "https://qualla.com/a/gufo-temple-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=113.6717303,38.8781762,113.6802697,38.8848238",
+    "https://www.openstreetmap.org/node/4523185443",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13365/6268.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/wwb/gufo_temple/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.161591529846191,
+      -0.4399999976158142,
+      -4.09239387512207
+    ],
+    "max": [
+      7.161591529846191,
+      8.342873573303223,
+      5.043000221252441
+    ]
+  },
+  "size": [
+    14.323183059692383,
+    8.782873570919037,
+    9.135394096374512
+  ],
+  "mesh": {
+    "triangles": 18814,
+    "vertices": 36988,
+    "materials": 4,
+    "bytes": 1560248,
+    "sha256": "sha256:fa325b66456b4b2212e72bb2ae0fd857beb47b414c2c55efda36b412d5bb302a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        8.609526592377748,
+        11.97241930127144,
+        14.5177976842505
+      ],
+      "lookAt": [
+        0,
+        3.9514367878437042,
+        0.47530317306518555
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.7731160546127556,
+        7.5322325527668,
+        18.147320410562823
+      ],
+      "lookAt": [
+        0,
+        3.9514367878437042,
+        0.47530317306518555
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2.979698556592366,
+        24.290356732606888,
+        3.369229916764835
+      ],
+      "lookAt": [
+        0,
+        3.9514367878437042,
+        0.47530317306518555
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4399999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.9514367878437042,
+        0.47530317306518555
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

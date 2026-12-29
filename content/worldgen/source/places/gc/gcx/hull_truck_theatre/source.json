@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hull_truck_theatre",
+  "kind": "static-structure",
+  "title": "Hull Truck Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hull_truck_theatre",
+        "output": "assets/places/gc/gcx/hull_truck_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:87ece62a08454f91c49eda62843f20f70021aa5b1cf6f31c5569aeead279d620"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hull_truck_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

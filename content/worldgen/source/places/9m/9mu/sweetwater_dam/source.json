@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sweetwater_dam",
+  "kind": "static-structure",
+  "title": "Sweetwater Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sweetwater_dam",
+        "output": "assets/places/9m/9mu/sweetwater_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a2fdc223d8b1954ae2dd5e25777fef3135650360a7a80472e78924dffbc0534"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sweetwater_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dajia_jenn_lann_temple",
+  "kind": "static-structure",
+  "title": "Dajia Jenn Lann Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dajia_jenn_lann_temple",
+        "output": "assets/places/ws/wsm/dajia_jenn_lann_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f5b3c489fe18c3100bab2944e4358e5886f91fc64f2f9aef96f7b6217129bfb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dajia_jenn_lann_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

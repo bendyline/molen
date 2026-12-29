@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.akmesdzhyt_friday_mosque",
+  "kind": "static-structure",
+  "title": "Akmesdzhyt Friday Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.akmesdzhyt_friday_mosque",
+        "output": "assets/places/sz/szb/akmesdzhyt_friday_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a032fbb5b21ff1fe30df7ca7c3bffd4370e997f320ff61d3874751dcc431827"
+      }
+    ],
+    "generators": [
+      {
+        "id": "akmesdzhyt_friday_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

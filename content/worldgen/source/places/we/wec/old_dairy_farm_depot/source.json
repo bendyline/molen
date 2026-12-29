@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_dairy_farm_depot",
+  "kind": "static-structure",
+  "title": "Old Dairy Farm Depot",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_dairy_farm_depot",
+        "output": "assets/places/we/wec/old_dairy_farm_depot/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca47e22c01167d3549f03cfe6a51c230a757b3585f2cbc12244fc6b851e5bcc7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_dairy_farm_depot",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

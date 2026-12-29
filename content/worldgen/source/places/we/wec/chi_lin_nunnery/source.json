@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chi_lin_nunnery",
+  "kind": "static-structure",
+  "title": "Chi Lin Nunnery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chi_lin_nunnery",
+        "output": "assets/places/we/wec/chi_lin_nunnery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b346017106dbbd8e65f0a869895a1237c6c766a9a2f47fa1995dd15c499124ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chi_lin_nunnery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

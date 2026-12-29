@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tamsui_red_castle",
+  "kind": "static-structure",
+  "title": "Tamsui Red Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tamsui_red_castle",
+        "output": "assets/places/ws/wsq/tamsui_red_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c42ee1d3b6b3c7533121859718cba2f79b07e9b0a48e7368d226319d5a50f926"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tamsui_red_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

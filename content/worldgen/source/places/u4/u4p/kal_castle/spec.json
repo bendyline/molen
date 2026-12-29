@@ -1,0 +1,249 @@
+{
+  "id": "kal_castle",
+  "title": "Kalø Castle",
+  "assetId": "molen.worldgen.structure.kal_castle",
+  "quallaRank": 3220,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.46717633,
+    "latitude": 56.27454398
+  },
+  "visualBrief": "Kalø Castle. Tall reddish brown broken square tower beside low wall fragments.",
+  "referencePages": [
+    "https://qualla.com/a/kal-castle-wp",
+    "https://commons.wikimedia.org/wiki/File:Kal%C3%B8_Slotsruin,_udsigt_mod_%C3%B8st.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kal%C3%B8_castle_ruin_tower.jpg",
+    "https://www.openstreetmap.org/way/200889378",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8668/5079.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u4/u4p/kal_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.263113498687744,
+      -0.6690000295639038,
+      -6.020098686218262
+    ],
+    "max": [
+      5.263113498687744,
+      10.401175498962402,
+      6.020098686218262
+    ]
+  },
+  "size": [
+    10.526226997375488,
+    11.070175528526306,
+    12.040197372436523
+  ],
+  "mesh": {
+    "triangles": 11512,
+    "vertices": 22724,
+    "materials": 3,
+    "bytes": 958652,
+    "sha256": "sha256:e9f3062bf3add797b8c32190d75d6fb65a5e6f539773c23ebf42f08c78b4bb4f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        7.2372460104336085,
+        11.608598263263703,
+        11.804248037004346
+      ],
+      "lookAt": [
+        0,
+        4.866087734699249,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.4904974105827018,
+        7.87613707780838,
+        14.855257705066414
+      ],
+      "lookAt": [
+        0,
+        4.866087734699249,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2.504761587017433,
+        21.96316800355911,
+        2.4326610244597844
+      ],
+      "lookAt": [
+        0,
+        4.866087734699249,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.6690000295639038,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.866087734699249,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

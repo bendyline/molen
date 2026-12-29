@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.michael_davitt_bridge",
+  "kind": "static-structure",
+  "title": "Michael Davitt Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.michael_davitt_bridge",
+        "output": "assets/places/gc/gc8/michael_davitt_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eacb64e006fa4baf54a730448054cf18d79e61321c2e7985c5708a606df7479c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "michael_davitt_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

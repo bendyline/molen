@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_the_most_holy_trinity_waterford",
+  "kind": "static-structure",
+  "title": "Cathedral of the Most Holy Trinity, Waterford",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_the_most_holy_trinity_waterford",
+        "output": "assets/places/gc/gc6/cathedral_of_the_most_holy_trinity_waterford/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c5f3b77ee5fe9e2919cb853ef199450360f9428cdb3426da6b6504e663edf4c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_the_most_holy_trinity_waterford",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

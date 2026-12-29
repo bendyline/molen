@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grote_or_andreaskerk_hattem",
+  "kind": "static-structure",
+  "title": "Grote or Andreaskerk (Hattem)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grote_or_andreaskerk_hattem",
+        "output": "assets/places/u1/u1k/grote_or_andreaskerk_hattem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4957fdb29756f748b6488ba9287f25cc3d67ea53b9ccafcab829a591e05ac909"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grote_or_andreaskerk_hattem",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

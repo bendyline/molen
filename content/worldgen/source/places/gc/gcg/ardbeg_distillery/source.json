@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ardbeg_distillery",
+  "kind": "static-structure",
+  "title": "Ardbeg distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ardbeg_distillery",
+        "output": "assets/places/gc/gcg/ardbeg_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6fc660bb144646dd25a775a458447736ec26a190712e9f9e0c167f3cb9d70ff3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ardbeg_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

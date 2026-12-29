@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tampaksiring_palace",
+  "kind": "static-structure",
+  "title": "Tampaksiring Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tampaksiring_palace",
+        "output": "assets/places/qw/qw9/tampaksiring_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7cf43be8d21c0236a48bb3299d07c5f586f8be24a738219024277e1b555eb4b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tampaksiring_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

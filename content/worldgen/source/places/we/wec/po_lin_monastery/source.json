@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.po_lin_monastery",
+  "kind": "static-structure",
+  "title": "Po Lin Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.po_lin_monastery",
+        "output": "assets/places/we/wec/po_lin_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9717f4c5b31950482f158e0e4a3a6580532ef0da7006063088b31c3d12767926"
+      }
+    ],
+    "generators": [
+      {
+        "id": "po_lin_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

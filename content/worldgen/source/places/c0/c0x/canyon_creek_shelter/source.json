@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.canyon_creek_shelter",
+  "kind": "static-structure",
+  "title": "Canyon Creek Shelter",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.canyon_creek_shelter",
+        "output": "assets/places/c0/c0x/canyon_creek_shelter/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee6a7cb0647a5dbb2fdb5f9332947c1bdb8bada149c7474796ad9fcad2743ba2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "canyon_creek_shelter",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

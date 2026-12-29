@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guangzong_temple_mount_wutai",
+  "kind": "static-structure",
+  "title": "Guangzong Temple (Mount Wutai)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guangzong_temple_mount_wutai",
+        "output": "assets/places/ww/wwb/guangzong_temple_mount_wutai/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31035f9bdc036d86edb60a70c15a9d727f5dcebe450dac4e8eb0f2553506e8e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guangzong_temple_mount_wutai",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

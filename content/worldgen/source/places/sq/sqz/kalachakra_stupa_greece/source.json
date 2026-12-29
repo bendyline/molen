@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kalachakra_stupa_greece",
+  "kind": "static-structure",
+  "title": "Kalachakra Stupa (Greece)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kalachakra_stupa_greece",
+        "output": "assets/places/sq/sqz/kalachakra_stupa_greece/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d3295a25135bc1584a2c6f3e90f1fbdc89c3cd755638e5cb6f9d0dc323cc08a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kalachakra_stupa_greece",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

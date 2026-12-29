@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ipswich_museum",
+  "kind": "static-structure",
+  "title": "Ipswich Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ipswich_museum",
+        "output": "assets/places/u1/u12/ipswich_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2803f800b7e91022c606a940178b585bed9e2223326743737cf7991a3650ccfa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ipswich_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

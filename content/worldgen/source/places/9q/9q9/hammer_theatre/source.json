@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hammer_theatre",
+  "kind": "static-structure",
+  "title": "Hammer Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hammer_theatre",
+        "output": "assets/places/9q/9q9/hammer_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f955e9296d22d7dbc891afe3d26d2997b6cba2f1c3809cc7e2336403056eea85"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hammer_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

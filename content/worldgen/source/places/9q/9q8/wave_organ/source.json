@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wave_organ",
+  "kind": "static-structure",
+  "title": "Wave Organ",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wave_organ",
+        "output": "assets/places/9q/9q8/wave_organ/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e16a977daa60012959e67f5ed829c2d504cec591121d52e3b120fb9c2994ec4f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wave_organ",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Çeşme Museum
+
+Çeşme Museum in Çeşme, Turkey. Stone fort arch and thick rough walls. Model restricted to the castle perimeter dominating the museum.
+
+Qualla cesme-museum-wp. Named physical feature
+
+See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swf/cesme_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cesme_museum`.

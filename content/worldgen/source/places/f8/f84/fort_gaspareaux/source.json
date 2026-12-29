@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_gaspareaux",
+  "kind": "static-structure",
+  "title": "Fort Gaspareaux",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_gaspareaux",
+        "output": "assets/places/f8/f84/fort_gaspareaux/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3137418edd6656d82e0b75afbcff8a1330ef78b991d12670d1e1ed783a3605cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_gaspareaux",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

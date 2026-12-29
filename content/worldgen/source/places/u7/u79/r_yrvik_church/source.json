@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.r_yrvik_church",
+  "kind": "static-structure",
+  "title": "Røyrvik Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.r_yrvik_church",
+        "output": "assets/places/u7/u79/r_yrvik_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c11cec0b580737cc2f0185793ed0a358cc3c8d2d3f6bec486c1d2028c82cdd3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "r_yrvik_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

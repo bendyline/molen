@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.house_of_bread_monastery",
+  "kind": "static-structure",
+  "title": "House of Bread Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.house_of_bread_monastery",
+        "output": "assets/places/c0/c0x/house_of_bread_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4676799f896ff828c8515e16e2b23a251d13c7ff4c7f39ddf246cae4f2874e43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "house_of_bread_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

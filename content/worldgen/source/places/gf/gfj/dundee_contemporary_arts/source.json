@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dundee_contemporary_arts",
+  "kind": "static-structure",
+  "title": "Dundee Contemporary Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dundee_contemporary_arts",
+        "output": "assets/places/gf/gfj/dundee_contemporary_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f3100faefd03b9e39d0597b6f170006ead0ed8f403986644f6b7da486bff7ee2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dundee_contemporary_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

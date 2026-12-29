@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birthplace_of_country_music_museum",
+  "kind": "static-structure",
+  "title": "Birthplace of Country Music Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birthplace_of_country_music_museum",
+        "output": "assets/places/dn/dnt/birthplace_of_country_music_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d3ee71abae716759b8085b9c2ac2ed1221b1cf725d3dba3721b8cb1e8933655"
+      }
+    ],
+    "generators": [
+      {
+        "id": "birthplace_of_country_music_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

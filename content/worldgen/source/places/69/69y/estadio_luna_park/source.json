@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estadio_luna_park",
+  "kind": "static-structure",
+  "title": "Estadio Luna Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estadio_luna_park",
+        "output": "assets/places/69/69y/estadio_luna_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a7b20224974470e66d688538849ca463945de8a48f8105ed59f6bedf11dd28c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "estadio_luna_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.william_saroyan_house_museum",
+  "kind": "static-structure",
+  "title": "The Last House of William Saroyan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.william_saroyan_house_museum",
+        "output": "assets/places/9q/9qd/william_saroyan_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea60ecf2497ad4ed42e2bc1f9878f4c5afc71e042e5efa092679ba7b24e55bba"
+      }
+    ],
+    "generators": [
+      {
+        "id": "william_saroyan_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

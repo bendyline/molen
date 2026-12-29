@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.locomotion_museum",
+  "kind": "static-structure",
+  "title": "Locomotion Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.locomotion_museum",
+        "output": "assets/places/gc/gcw/locomotion_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7de64cc86cb0f8d4f6af6a42c4bbc0977456fc6e7593c037271481ef2782805b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "locomotion_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

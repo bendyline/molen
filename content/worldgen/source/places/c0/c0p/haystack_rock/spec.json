@@ -1,0 +1,218 @@
+{
+  "id": "haystack_rock",
+  "title": "Haystack Rock",
+  "assetId": "molen.worldgen.structure.haystack_rock",
+  "quallaRank": 3107,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.968056,
+    "latitude": 45.884444
+  },
+  "visualBrief": "A very steep russet sea stack with fluted near-vertical ribs, a dark split up the main seaward face, a short grassy cap and scattered teeth at water level.",
+  "referencePages": [
+    "https://qualla.com/a/haystack-rock-wp",
+    "https://qualla.com/haystack-rock/",
+    "https://commons.wikimedia.org/wiki/File:Haystack_Rock_-_Cannon_Beach,_Oregon_-_Pierre_Toutain-Dorbec_-_circa_2025.jpg",
+    "https://www.openstreetmap.org/relation/7138013",
+    "https://commons.wikimedia.org/wiki/File:Cannon_Beach_October_2019_panorama_2.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2550/5836.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0p/haystack_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Profiles are inferred from the exposed faces. Orientation, hidden flanks, weathering and minor outcrops are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -92.30585479736328,
+      -3.70941424369812,
+      -47.41731643676758
+    ],
+    "max": [
+      70.18082427978516,
+      71.758544921875,
+      53.3813362121582
+    ]
+  },
+  "size": [
+    162.48667907714844,
+    75.46795916557312,
+    100.79865264892578
+  ],
+  "mesh": {
+    "triangles": 60872,
+    "vertices": 182616,
+    "materials": 1,
+    "bytes": 7306168,
+    "sha256": "sha256:157995f367df26d4e10104aa55e9e1c01dd6ac9477ba0cfb1eb59a665276db46"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -88.95886039337985,
+        97.39437017917633,
+        172.8310598561694
+      ],
+      "lookAt": [
+        -11.062515258789062,
+        34.02456533908844,
+        2.9820098876953125
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -166.35366833503218,
+        74.64623510837555,
+        131.35744101657576
+      ],
+      "lookAt": [
+        -11.062515258789062,
+        34.02456533908844,
+        2.9820098876953125
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -19.49859230313166,
+        264.7556496286392,
+        49.34184325561594
+      ],
+      "lookAt": [
+        -11.062515258789062,
+        34.02456533908844,
+        2.9820098876953125
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 2,
+    "focus": {
+      "center": [
+        -11.062515258789062,
+        34.02456533908844,
+        2.9820098876953125
+      ]
+    },
+    "cameraYaw": -0.88
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

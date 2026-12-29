@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.first_presbyterian_church_springfield_illinois",
+  "kind": "static-structure",
+  "title": "First Presbyterian Church (Springfield, Illinois)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.first_presbyterian_church_springfield_illinois",
+        "output": "assets/places/dp/dp0/first_presbyterian_church_springfield_illinois/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0786458acc44f8950587eaa706843d29d5414004d006df6b1fd9ddfaa436ce0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "first_presbyterian_church_springfield_illinois",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

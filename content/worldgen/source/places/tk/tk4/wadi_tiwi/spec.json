@@ -1,0 +1,172 @@
+{
+  "id": "wadi_tiwi",
+  "title": "Wadi Tiwi",
+  "assetId": "molen.worldgen.structure.wadi_tiwi",
+  "quallaRank": 3711,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.25796,
+    "latitude": 22.82608
+  },
+  "visualBrief": "Wadi Tiwi. A narrow dark ravine opens abruptly onto a sandy coastal strip. Tall layers of buff rock enclose a thin green corridor near a pale settlement.",
+  "referencePages": [
+    "https://qualla.com/a/wadi-tiwi-wp",
+    "https://qualla.com/wadi-tiwi/",
+    "https://commons.wikimedia.org/wiki/File:Oman-Wadi_Tiwi_(1).JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=59.2371514,22.8069010,59.2787686,22.8452590",
+    "https://www.openstreetmap.org/#map=14/22.826080/59.257960",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5443/3561.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5443/3562.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5444/3561.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5444/3562.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10888/7124.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tk/tk4/wadi_tiwi/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4270 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 1 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2135,
+      -32.65999984741211,
+      -2135
+    ],
+    "max": [
+      2135,
+      681.5947875976562,
+      2135
+    ]
+  },
+  "size": [
+    4270,
+    714.2547874450684,
+    4270
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:c1ba255d4ecdf54292236a33fd72962eac29161459a0f2489a6a7cc045f14db0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4263.367712009681,
+        3228.0673938751224,
+        -2436.535655842807
+      ],
+      "lookAt": [
+        0,
+        324.46739387512207,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        5282.1262678087605,
+        1391.967393875122,
+        -366.1272059335272
+      ],
+      "lookAt": [
+        0,
+        324.46739387512207,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        889.6749532574988,
+        6387.867393875122,
+        -861.3160671590115
+      ],
+      "lookAt": [
+        0,
+        324.46739387512207,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -32.65999984741211,
+    "scale": 30,
+    "focus": {
+      "center": [
+        0,
+        324.46739387512207,
+        0
+      ]
+    },
+    "cameraYaw": 1.64
+  }
+}

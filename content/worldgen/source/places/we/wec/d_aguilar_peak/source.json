@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.d_aguilar_peak",
+  "kind": "static-structure",
+  "title": "D'Aguilar Peak",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.d_aguilar_peak",
+        "output": "assets/places/we/wec/d_aguilar_peak/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01dd1f1b7cb98181265f053ac0173d9472c9554372548eee63e667010c52ea8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "d_aguilar_peak",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

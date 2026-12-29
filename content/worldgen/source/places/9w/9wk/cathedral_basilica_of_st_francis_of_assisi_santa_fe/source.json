@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_basilica_of_st_francis_of_assisi_santa_fe",
+  "kind": "static-structure",
+  "title": "Cathedral Basilica of St. Francis of Assisi (Santa Fe)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_basilica_of_st_francis_of_assisi_santa_fe",
+        "output": "assets/places/9w/9wk/cathedral_basilica_of_st_francis_of_assisi_santa_fe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9deb96d96521a421bc20ddad23f15ab46d716459af2167e75ee3e354d17b525a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_basilica_of_st_francis_of_assisi_santa_fe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

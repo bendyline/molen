@@ -1,0 +1,171 @@
+{
+  "id": "rio_grande_del_norte_national_monument",
+  "title": "Rio Grande del Norte National Monument",
+  "assetId": "molen.worldgen.structure.rio_grande_del_norte_national_monument",
+  "quallaRank": 5729,
+  "category": "monument",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -105.699,
+    "latitude": 36.66
+  },
+  "visualBrief": "Rio Grande del Norte National Monument. North-south winding river through an incision, extended eastern gully and flat dry uplands. Steep, dark Rio Grande canyon walls and a white rapid between outcrops. One representative reach of the monument.",
+  "referencePages": [
+    "https://qualla.com/a/rio-grande-del-norte-national-monument-wk",
+    "https://qualla.com/rio-grande-del-norte-national-monument/",
+    "https://commons.wikimedia.org/wiki/File:Red_River_of_New_Mexico_Picture_2010.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-105.7264357,36.6379913,-105.6715643,36.6820087",
+    "https://www.openstreetmap.org/#map=14/36.660000/-105.699000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1690/3197.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1690/3198.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1691/3197.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1691/3198.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3381/6396.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9w/9ws/rio_grande_del_norte_national_monument/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4900 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2450,
+      -302.6199951171875,
+      -2450
+    ],
+    "max": [
+      2450,
+      66.16943359375,
+      2450
+    ]
+  },
+  "size": [
+    4900,
+    368.7894287109375,
+    4900
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:6ef9543a4aa9d26db39e3bdc7ec0d19da86b1cc213dc498080de1436d50443e8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3630.1666675843885,
+        3213.7747192382817,
+        4309.885725348093
+      ],
+      "lookAt": [
+        0,
+        -118.22528076171875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1503.226456430481,
+        1106.7747192382812,
+        5887.111874313878
+      ],
+      "lookAt": [
+        0,
+        -118.22528076171875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1155.8634323057001,
+        6839.774719238281,
+        826.5716701281783
+      ],
+      "lookAt": [
+        0,
+        -118.22528076171875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -302.6199951171875,
+    "scale": 34,
+    "focus": {
+      "center": [
+        0,
+        -118.22528076171875,
+        0
+      ]
+    },
+    "cameraYaw": 0.24999999999999994
+  }
+}

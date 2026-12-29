@@ -1,0 +1,171 @@
+{
+  "id": "analavelona",
+  "title": "Analavelona",
+  "assetId": "molen.worldgen.structure.analavelona",
+  "quallaRank": 4497,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.166666666667,
+    "latitude": -22.75
+  },
+  "visualBrief": "Analavelona. Branching ridges extend southeast between narrow shaded valleys. The brown highland is cut by parallel folds and darker drainage.",
+  "referencePages": [
+    "https://qualla.com/a/analavelona-wp",
+    "https://qualla.com/analavelona/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=44.1165006,-22.7962632,44.2168328,-22.7037368",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2549/2313.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2549/2314.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2550/2313.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2550/2314.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2551/2313.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2551/2314.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10202/9255.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kg/kgz/analavelona/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 10300 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5150,
+      -381.5400085449219,
+      -5150
+    ],
+    "max": [
+      5150,
+      192.4041748046875,
+      5150
+    ]
+  },
+  "size": [
+    10300,
+    573.9441833496094,
+    10300
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:8eccbea4abe1dafa771168aba49f1287d62b54c614a1e0e25f2fb0726ec705d1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2584.9298853928967,
+        6909.432083129884,
+        11559.50528732102
+      ],
+      "lookAt": [
+        0,
+        -94.56791687011719,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -7931.23302643094,
+        2480.432083129883,
+        10010.970316630206
+      ],
+      "lookAt": [
+        0,
+        -94.56791687011719,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        89.59655910485452,
+        14531.432083129883,
+        2985.6559508082255
+      ],
+      "lookAt": [
+        0,
+        -94.56791687011719,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -381.5400085449219,
+    "scale": 72,
+    "focus": {
+      "center": [
+        0,
+        -94.56791687011719,
+        0
+      ]
+    },
+    "cameraYaw": -0.67
+  }
+}

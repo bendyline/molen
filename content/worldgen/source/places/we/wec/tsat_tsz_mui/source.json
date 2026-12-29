@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsat_tsz_mui",
+  "kind": "static-structure",
+  "title": "Tsat Tsz Mui",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsat_tsz_mui",
+        "output": "assets/places/we/wec/tsat_tsz_mui/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bb85105605e5d36692457251662825373b2e1befd7f2a8d7ce8bff3d0ae430e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsat_tsz_mui",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

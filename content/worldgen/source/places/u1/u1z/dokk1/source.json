@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dokk1",
+  "kind": "static-structure",
+  "title": "Dokk1",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dokk1",
+        "output": "assets/places/u1/u1z/dokk1/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67db242239415d376c8915e62b108d1741d44130b6d57555e4d69c0ce0ebd506"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dokk1",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

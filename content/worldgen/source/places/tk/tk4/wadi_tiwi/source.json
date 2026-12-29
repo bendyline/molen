@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wadi_tiwi",
+  "kind": "static-structure",
+  "title": "Wadi Tiwi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wadi_tiwi",
+        "output": "assets/places/tk/tk4/wadi_tiwi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1ba255d4ecdf54292236a33fd72962eac29161459a0f2489a6a7cc045f14db0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wadi_tiwi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

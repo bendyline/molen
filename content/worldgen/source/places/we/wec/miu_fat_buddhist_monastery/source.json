@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.miu_fat_buddhist_monastery",
+  "kind": "static-structure",
+  "title": "Miu Fat Buddhist Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.miu_fat_buddhist_monastery",
+        "output": "assets/places/we/wec/miu_fat_buddhist_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e8d6009df10121d8b0f829b08c0efe4bfd1189f4c0a743493c1a5ac59fe5ab73"
+      }
+    ],
+    "generators": [
+      {
+        "id": "miu_fat_buddhist_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

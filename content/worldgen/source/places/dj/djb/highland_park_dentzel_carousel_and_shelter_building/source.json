@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.highland_park_dentzel_carousel_and_shelter_building",
+  "kind": "static-structure",
+  "title": "Highland Park Dentzel Carousel and Shelter Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.highland_park_dentzel_carousel_and_shelter_building",
+        "output": "assets/places/dj/djb/highland_park_dentzel_carousel_and_shelter_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e0082f8a5afe27a0eb089f887ccabbc5a46e839ed175666729bb62329524d348"
+      }
+    ],
+    "generators": [
+      {
+        "id": "highland_park_dentzel_carousel_and_shelter_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.american_civil_war_museum",
+  "kind": "static-structure",
+  "title": "American Civil War Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.american_civil_war_museum",
+        "output": "assets/places/dq/dq8/american_civil_war_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a4d4f1b4a9c7b7f3b551434d5e90eb4090e7b8816a305b175a1d6a34fc909cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "american_civil_war_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

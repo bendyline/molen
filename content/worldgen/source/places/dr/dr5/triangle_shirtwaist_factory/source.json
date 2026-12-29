@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.triangle_shirtwaist_factory",
+  "kind": "static-structure",
+  "title": "Triangle Shirtwaist Factory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.triangle_shirtwaist_factory",
+        "output": "assets/places/dr/dr5/triangle_shirtwaist_factory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:097220491e3f75498bb95869c7e0ada94063b0fccf25a20889eecf1a1fe6b502"
+      }
+    ],
+    "generators": [
+      {
+        "id": "triangle_shirtwaist_factory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

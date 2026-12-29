@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Museum of Archaeology, Tainan Branch of National Museum of Prehistory",
+  "seed": "museum_of_archaeology_tainan_branch_of_national_museum_of_prehistory",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      40.058571425064635,
+      38.610060322284696,
+      75.59936719853468
+    ],
+    "lookAt": [
+      -0.0012073516845703125,
+      6.782500088214874,
+      0.49500083923339844
+    ],
+    "fov": 50
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.museum_of_archaeology_tainan_branch_of_national_museum_of_prehistory",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.48,
+              0.78,
+              0.38
+            ],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

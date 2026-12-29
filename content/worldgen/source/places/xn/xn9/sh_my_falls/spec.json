@@ -1,0 +1,175 @@
+{
+  "id": "sh_my_falls",
+  "title": "Shomyo Falls",
+  "assetId": "molen.worldgen.structure.sh_my_falls",
+  "quallaRank": 5760,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 137.52333333333334,
+    "latitude": 36.57527777777778
+  },
+  "visualBrief": "Shomyo Falls. Thick cloud obscures much of the imagery. The mapped westward river alignment controls the profile. A long segmented white plume runs down a steep green cleft above a broad spray basin.",
+  "referencePages": [
+    "https://qualla.com/a/sh-my-falls-wp",
+    "https://qualla.com/sh-my-falls/",
+    "https://commons.wikimedia.org/wiki/File:Falls_basin_of_the_Shomyo-daki.jpg",
+    "https://www.openstreetmap.org/way/58092048",
+    "https://www.openstreetmap.org/way/58092088",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=137.5167896,36.5700226,137.5298771,36.5805329",
+    "https://www.openstreetmap.org/#map=15/36.575278/137.523333",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28901/12801.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28901/12802.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28901/12803.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28902/12801.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28902/12802.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28902/12803.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14450/6401.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn9/sh_my_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1170 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -585,
+      -322.0799865722656,
+      -585
+    ],
+    "max": [
+      585,
+      301.477783203125,
+      585
+    ]
+  },
+  "size": [
+    1170,
+    623.5577697753906,
+    1170
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:96c876aefbbc06e192b5a13679fda7769160df776a011865b7200ce1a49b0aa8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1296.467538478833,
+        785.2988983154297,
+        359.91967391438226
+      ],
+      "lookAt": [
+        0,
+        -10.301101684570312,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1427.5668117247076,
+        282.1988983154297,
+        -258.5993775362831
+      ],
+      "lookAt": [
+        0,
+        -10.301101684570312,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -294.31670044404996,
+        1651.0988983154296,
+        168.82585654966294
+      ],
+      "lookAt": [
+        0,
+        -10.301101684570312,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -322.0799865722656,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        -10.301101684570312,
+        0
+      ]
+    },
+    "cameraYaw": -1.75
+  }
+}

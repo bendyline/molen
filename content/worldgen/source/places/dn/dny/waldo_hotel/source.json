@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.waldo_hotel",
+  "kind": "static-structure",
+  "title": "Waldo Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.waldo_hotel",
+        "output": "assets/places/dn/dny/waldo_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:278940c4ce31e03692c1044640873f25bc1dc33fd43fff2d30d5ccc1325ee26b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "waldo_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

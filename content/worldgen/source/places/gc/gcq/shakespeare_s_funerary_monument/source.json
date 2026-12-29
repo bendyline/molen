@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shakespeare_s_funerary_monument",
+  "kind": "static-structure",
+  "title": "Shakespeare's Funerary Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shakespeare_s_funerary_monument",
+        "output": "assets/places/gc/gcq/shakespeare_s_funerary_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd0c82198aeba5728b9c8dd56a7e9f7f86e010b62cbb7c98f6168f5465a298a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shakespeare_s_funerary_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mor_ephrem_syriac_orthodox_church",
+  "kind": "static-structure",
+  "title": "Mor Ephrem Syriac Orthodox Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mor_ephrem_syriac_orthodox_church",
+        "output": "assets/places/sx/sxk/mor_ephrem_syriac_orthodox_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0bae982fba47c007eafbfe2295a8daecdd73ec65ca904dd3f235c058470ffe7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mor_ephrem_syriac_orthodox_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

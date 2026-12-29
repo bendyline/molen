@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steel_pier",
+  "kind": "static-structure",
+  "title": "Steel Pier",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steel_pier",
+        "output": "assets/places/dq/dqg/steel_pier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e6f7fb555a9a24ac69a88caec31e84277bd95d642ca40cb32a559f9a409013e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steel_pier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

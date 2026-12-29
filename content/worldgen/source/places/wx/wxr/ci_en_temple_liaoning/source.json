@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ci_en_temple_liaoning",
+  "kind": "static-structure",
+  "title": "Ci'en Temple (Liaoning)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ci_en_temple_liaoning",
+        "output": "assets/places/wx/wxr/ci_en_temple_liaoning/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7eddbf6500e1f9c8c3b27035816f31e3d0a184d61128a8c4f44f7aecbc0ef70f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ci_en_temple_liaoning",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

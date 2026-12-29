@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wellington_barracks_hong_kong",
+  "kind": "static-structure",
+  "title": "Wellington Barracks, Hong Kong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wellington_barracks_hong_kong",
+        "output": "assets/places/we/wec/wellington_barracks_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:18e2185d3f6520c424dee6f6e9265b0ec09f23f7ef9eae5d3cd0c5381c7556a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wellington_barracks_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

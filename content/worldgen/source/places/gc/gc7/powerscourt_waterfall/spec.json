@@ -1,0 +1,172 @@
+{
+  "id": "powerscourt_waterfall",
+  "title": "Powerscourt Waterfall",
+  "assetId": "molen.worldgen.structure.powerscourt_waterfall",
+  "quallaRank": 2723,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.211,
+    "latitude": 53.146
+  },
+  "visualBrief": "Powerscourt Waterfall. The cascade descends east on the Dargle between wooded shoulders. A narrow upper chute opens into several white strands across inclined dark rock above a grassy apron.",
+  "referencePages": [
+    "https://qualla.com/a/powerscourt-waterfall-wp",
+    "https://qualla.com/powerscourt-waterfall/",
+    "https://commons.wikimedia.org/wiki/File:Powerscourt_Waterfall,_North_view_20150806_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Powerscourt_Waterfall,_2011_(02).jpg",
+    "https://www.openstreetmap.org/way/233183238",
+    "https://www.openstreetmap.org/node/34678992",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-6.2144448,53.1439339,-6.2075552,53.1480661",
+    "https://www.openstreetmap.org/#map=15/53.146000/-6.211000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15818/10651.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15818/10652.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7909/5326.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gc7/powerscourt_waterfall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 460 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -230,
+      -17.190000534057617,
+      -230
+    ],
+    "max": [
+      230,
+      196.10000610351562,
+      230
+    ]
+  },
+  "size": [
+    460,
+    213.29000663757324,
+    460
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:5f4797c7c054adcef40577be2a35d118876666b6836c3cef7d3bac2471f8d005"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        526.3149810323403,
+        402.255002784729,
+        53.23101296168688
+      ],
+      "lookAt": [
+        0,
+        89.455002784729,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        486.0424157199166,
+        204.455002784729,
+        298.52793859394086
+      ],
+      "lookAt": [
+        0,
+        89.455002784729,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        131.91789478502716,
+        742.6550027847289,
+        -19.83000341619991
+      ],
+      "lookAt": [
+        0,
+        89.455002784729,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -17.190000534057617,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        89.455002784729,
+        0
+      ]
+    },
+    "cameraYaw": 1.02
+  }
+}

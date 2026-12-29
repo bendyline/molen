@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_anthony_s_basilica_rheine",
+  "kind": "static-structure",
+  "title": "St Anthony's Basilica, Rheine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_anthony_s_basilica_rheine",
+        "output": "assets/places/u1/u1m/st_anthony_s_basilica_rheine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14c61300e114e07c7126c3bcc652eb44921fbf622afa3eb7f5008365679cbc00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_anthony_s_basilica_rheine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

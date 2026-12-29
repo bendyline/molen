@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rochester_bridge",
+  "kind": "static-structure",
+  "title": "Rochester Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rochester_bridge",
+        "output": "assets/places/u1/u10/rochester_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b1844700b5c01144204a498777995210bdeafd29fe69299c6c8e21d451585e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rochester_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

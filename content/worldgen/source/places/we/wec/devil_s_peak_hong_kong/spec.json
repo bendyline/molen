@@ -1,0 +1,171 @@
+{
+  "id": "devil_s_peak_hong_kong",
+  "title": "Devil's Peak, Hong Kong",
+  "assetId": "molen.worldgen.structure.devil_s_peak_hong_kong",
+  "quallaRank": 3300,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.244,
+    "latitude": 22.2939
+  },
+  "visualBrief": "Devil's Peak, Hong Kong. There is a broad bare cut on the east slope. A crag interrupts green heights above port facilities.",
+  "referencePages": [
+    "https://qualla.com/a/devil-s-peak-hong-kong-wp",
+    "https://qualla.com/devil-s-peak-hong-kong/",
+    "https://commons.wikimedia.org/wiki/File:Devil%27s_Peak,_Hong_Kong_1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.2395825,22.2898127,114.2484175,22.2979873",
+    "https://www.openstreetmap.org/#map=15/22.293900/114.244000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26782/14301.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26783/14301.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13391/7150.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/devil_s_peak_hong_kong/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 910 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 72 lattice samples were interpolated from adjoining elevations.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -455,
+      -214.14999389648438,
+      -455
+    ],
+    "max": [
+      455,
+      10.283334732055664,
+      455
+    ]
+  },
+  "size": [
+    910,
+    224.43332862854004,
+    910
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:4ad54d311eab4a98090972e1aafaef98e6649d230990cd81aecd8c452abd075c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        649.8618354337598,
+        516.8666704177857,
+        820.2693733443087
+      ],
+      "lookAt": [
+        0,
+        -101.93332958221436,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        246.250306684453,
+        125.56667041778564,
+        1101.2026818246552
+      ],
+      "lookAt": [
+        0,
+        -101.93332958221436,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        209.959267527597,
+        1190.2666704177857,
+        159.87593933820983
+      ],
+      "lookAt": [
+        0,
+        -101.93332958221436,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -214.14999389648438,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        -101.93332958221436,
+        0
+      ]
+    },
+    "cameraYaw": 0.22000000000000003
+  }
+}

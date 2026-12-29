@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_the_dey",
+  "kind": "static-structure",
+  "title": "Palace of the Dey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_the_dey",
+        "output": "assets/places/sn/snd/palace_of_the_dey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0450a33f8ed35673c11b7031a7d830692d242fc3053770c01025667aa708905"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_the_dey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

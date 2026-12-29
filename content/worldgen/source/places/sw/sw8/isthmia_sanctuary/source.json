@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isthmia_sanctuary",
+  "kind": "static-structure",
+  "title": "Sanctuary of Poseidon at Isthmia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isthmia_sanctuary",
+        "output": "assets/places/sw/sw8/isthmia_sanctuary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a09ac3855d8057ee1531d1b044d8b6b91a264825897dcb9578d607110a9d95ec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isthmia_sanctuary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

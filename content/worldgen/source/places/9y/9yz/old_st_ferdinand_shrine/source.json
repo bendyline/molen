@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_st_ferdinand_shrine",
+  "kind": "static-structure",
+  "title": "Old St. Ferdinand Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_st_ferdinand_shrine",
+        "output": "assets/places/9y/9yz/old_st_ferdinand_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eba2c0c2ea9e0df9ee0da83eef46c9081e06b4b58c6b3913caa91c3538cc78cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_st_ferdinand_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

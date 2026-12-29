@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.devipuram",
+  "kind": "static-structure",
+  "title": "Devipuram",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.devipuram",
+        "output": "assets/places/tg/tg5/devipuram/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:48e07698ba8740b5fcde4c38c3dc0b154a44592f01c65b09143af61da72e528b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "devipuram",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

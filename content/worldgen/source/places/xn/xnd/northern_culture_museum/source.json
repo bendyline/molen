@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.northern_culture_museum",
+  "kind": "static-structure",
+  "title": "Northern Culture Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.northern_culture_museum",
+        "output": "assets/places/xn/xnd/northern_culture_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c5a3844ae4b6e75cf4af8b6cc63fc7009e42be7f852a288501d540a0b526cd7c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "northern_culture_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

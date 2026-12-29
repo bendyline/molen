@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.union_station_ogden_utah",
+  "kind": "static-structure",
+  "title": "Union Station (Ogden, Utah)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.union_station_ogden_utah",
+        "output": "assets/places/9x/9x2/union_station_ogden_utah/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f714f836eab82d27256a2fff001c0302351128e31132305dcf0005b5aa28123"
+      }
+    ],
+    "generators": [
+      {
+        "id": "union_station_ogden_utah",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

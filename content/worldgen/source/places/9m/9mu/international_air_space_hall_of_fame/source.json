@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.international_air_space_hall_of_fame",
+  "kind": "static-structure",
+  "title": "International Air & Space Hall of Fame",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.international_air_space_hall_of_fame",
+        "output": "assets/places/9m/9mu/international_air_space_hall_of_fame/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b8b9d6bd2dbffd95ea6010f302332cc428e4c4bb019bddc00a964d5fb75800c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "international_air_space_hall_of_fame",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

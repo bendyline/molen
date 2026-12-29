@@ -1,0 +1,168 @@
+{
+  "id": "shannon_cave",
+  "title": "Shannon Cave",
+  "assetId": "molen.worldgen.structure.shannon_cave",
+  "quallaRank": 4748,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.84806,
+    "latitude": 54.2406
+  },
+  "visualBrief": "Shannon Cave. Cloud and uneven imagery obscure parts of the high moor. A darker wooded strip occupies the east of the frame. Cuilcagh karst in the vicinity of the Shannon cave system.",
+  "referencePages": [
+    "https://qualla.com/a/shannon-cave-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-7.8593584,54.2339974,-7.8367616,54.2472026",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7834/5241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7834/5242.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7835/5241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7835/5242.png",
+    "https://qualla.com/shannon-cave/"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcd/shannon_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -84.81999969482422,
+      -735
+    ],
+    "max": [
+      735,
+      50.20000076293945,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    135.02000045776367,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:e4c3e3b028d7f38b968cdee050dcc87760f4793f755c5076c7dc9b9e0595a14a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1258.8191943107377,
+        982.2900005340576,
+        1128.3459070847314
+      ],
+      "lookAt": [
+        0,
+        -17.309999465942383,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1751.4101550348294,
+        350.1900005340576,
+        505.1359310530932
+      ],
+      "lookAt": [
+        0,
+        -17.309999465942383,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -237.17670406771973,
+        2070.0900005340577,
+        354.2300115003997
+      ],
+      "lookAt": [
+        0,
+        -17.309999465942383,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -84.81999969482422,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -17.309999465942383,
+        0
+      ]
+    },
+    "cameraYaw": -1.29
+  }
+}

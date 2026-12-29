@@ -1,0 +1,174 @@
+{
+  "id": "nine_standards_rigg",
+  "title": "Nine Standards Rigg",
+  "assetId": "molen.worldgen.structure.nine_standards_rigg",
+  "quallaRank": 3644,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.2716,
+    "latitude": 54.4541
+  },
+  "visualBrief": "Nine Standards Rigg. The high moor is open and treeless, with darker marshy patches. Nine tapering, rough-stacked dark cairns rise from rocky turf with scattered pale loose stone.",
+  "referencePages": [
+    "https://qualla.com/a/nine-standards-rigg-wp",
+    "https://qualla.com/nine-standards-rigg/",
+    "https://commons.wikimedia.org/wiki/File:Nine_Standards_1996.jpg",
+    "https://en.wikipedia.org/wiki/Nine_Standards_Rigg",
+    "https://www.openstreetmap.org/node/9041323636",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-2.2858932,54.4457906,-2.2573068,54.4624094",
+    "https://www.openstreetmap.org/#map=15/54.454100/-2.271600",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8087/5224.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8087/5225.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8088/5224.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8088/5225.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8089/5224.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8089/5225.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcw/nine_standards_rigg/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1850 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -925,
+      -113.68000030517578,
+      -925
+    ],
+    "max": [
+      925,
+      16.290433883666992,
+      925
+    ]
+  },
+  "size": [
+    1850,
+    129.97043418884277,
+    1850
+  ],
+  "mesh": {
+    "triangles": 55935,
+    "vertices": 163539,
+    "materials": 1,
+    "bytes": 6560116,
+    "sha256": "sha256:5345d687a904fad6fa20a6ed763b6405eb3f32d09a6edfe63f0c44b484c9540e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1057.1124932625498,
+        1209.3052167892456,
+        1846.2853047642
+      ],
+      "lookAt": [
+        0,
+        -48.694783210754395,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1892.2878263984044,
+        413.8052167892456,
+        1296.797124481853
+      ],
+      "lookAt": [
+        0,
+        -48.694783210754395,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -143.10141578355788,
+        2578.3052167892456,
+        517.0630859003003
+      ],
+      "lookAt": [
+        0,
+        -48.694783210754395,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -113.68000030517578,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -48.694783210754395,
+        0
+      ]
+    },
+    "cameraYaw": -0.97
+  }
+}

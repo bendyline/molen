@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dirgheshwari_temple",
+  "kind": "static-structure",
+  "title": "Dirgheshwari temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dirgheshwari_temple",
+        "output": "assets/places/wh/wh9/dirgheshwari_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6ce249cd0a9808301785b8f043f29064e196aec20bab45f273c7c1bc261c329"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dirgheshwari_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

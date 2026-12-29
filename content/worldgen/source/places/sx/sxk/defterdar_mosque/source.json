@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.defterdar_mosque",
+  "kind": "static-structure",
+  "title": "Defterdar Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.defterdar_mosque",
+        "output": "assets/places/sx/sxk/defterdar_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:220a3b5418ff54cc71b052c96910799e458c884022a47de437444cc45f705fa2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "defterdar_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

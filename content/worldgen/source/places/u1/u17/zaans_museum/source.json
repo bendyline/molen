@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zaans_museum",
+  "kind": "static-structure",
+  "title": "Zaans Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zaans_museum",
+        "output": "assets/places/u1/u17/zaans_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d95c2e711e2b45bff9d6f691830a11567feb281cd3e7448bb896c846c61836c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zaans_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

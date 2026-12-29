@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.charleston_library_society",
+  "kind": "static-structure",
+  "title": "Charleston Library Society",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.charleston_library_society",
+        "output": "assets/places/dj/djz/charleston_library_society/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b969b3710a96f06263c3a01118632eb7eb0e26e774c0ac1c5bcdfa0b24c6fe52"
+      }
+    ],
+    "generators": [
+      {
+        "id": "charleston_library_society",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

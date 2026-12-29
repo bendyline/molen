@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_mahon",
+  "kind": "static-structure",
+  "title": "Fort Mahon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_mahon",
+        "output": "assets/places/u1/u11/fort_mahon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c4649912312ef05b7888fdedc17c5e093ecb4850e0dce5e75ede5a5dff69b16e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_mahon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

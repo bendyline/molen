@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tranenpalast",
+  "kind": "static-structure",
+  "title": "Tränenpalast",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tranenpalast",
+        "output": "assets/places/u3/u33/tranenpalast/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:155a17ab9f03b6843d1a2c2a6e1fa3cbd915e38fb510b63d046131cea63f9266"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tranenpalast",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

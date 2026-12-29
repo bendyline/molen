@@ -1,0 +1,172 @@
+{
+  "id": "thornton_peak",
+  "title": "Thornton Peak",
+  "assetId": "molen.worldgen.structure.thornton_peak",
+  "quallaRank": 3890,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 145.374,
+    "latitude": -16.1642
+  },
+  "visualBrief": "Thornton Peak. Scattered bare rock interrupts the almost continuous upper forest. Large rounded dark boulders break out above dense green vegetation on a narrow summit.",
+  "referencePages": [
+    "https://qualla.com/a/thornton-peak-wp",
+    "https://qualla.com/thornton-peak/",
+    "https://commons.wikimedia.org/wiki/File:Thornton_Peak,_Daintree_National_Park.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=145.3466428,-16.1904757,145.4013572,-16.1379243",
+    "https://www.openstreetmap.org/#map=14/-16.164200/145.374000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7403/4468.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7403/4469.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7404/4468.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7404/4469.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14808/8937.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rj/rjp/thornton_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5850 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2925,
+      -1271.280029296875,
+      -2925
+    ],
+    "max": [
+      2925,
+      0,
+      2925
+    ]
+  },
+  "size": [
+    5850,
+    1271.280029296875,
+    5850
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589320,
+    "sha256": "sha256:f8975c36d7ed67ad425d927c3c5735a5b0a949141f2692e8e44dc113f3bbdc38"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4826.013101526539,
+        3342.359985351563,
+        4687.094387133055
+      ],
+      "lookAt": [
+        0,
+        -635.6400146484375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2487.3806952818445,
+        826.8599853515625,
+        6814.209658994887
+      ],
+      "lookAt": [
+        0,
+        -635.6400146484375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1471.5835022202498,
+        7671.3599853515625,
+        844.1292827483147
+      ],
+      "lookAt": [
+        0,
+        -635.6400146484375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1271.280029296875,
+    "scale": 41,
+    "focus": {
+      "center": [
+        0,
+        -635.6400146484375,
+        0
+      ]
+    },
+    "cameraYaw": 0.35000000000000003
+  }
+}

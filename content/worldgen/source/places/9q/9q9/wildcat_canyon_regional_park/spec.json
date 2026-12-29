@@ -1,0 +1,171 @@
+{
+  "id": "wildcat_canyon_regional_park",
+  "title": "Wildcat Canyon Regional Park",
+  "assetId": "molen.worldgen.structure.wildcat_canyon_regional_park",
+  "quallaRank": 5163,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.286,
+    "latitude": 37.9347
+  },
+  "visualBrief": "Wildcat Canyon Regional Park. Open rust-coloured spurs extend into dark tree-filled gullies. The silhouette is a low continuous ridge above the city.",
+  "referencePages": [
+    "https://qualla.com/a/wildcat-canyon-regional-park-wp",
+    "https://qualla.com/wildcat-canyon-regional-park/",
+    "https://commons.wikimedia.org/wiki/File:Richmond,_California_skyline.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.3017177,37.9223032,-122.2702823,37.9470968",
+    "https://www.openstreetmap.org/#map=14/37.934700/-122.286000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1312/3161.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1312/3162.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1313/3161.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1313/3162.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2626/6323.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q9/wildcat_canyon_regional_park/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2760 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1380,
+      -77.7300033569336,
+      -1380
+    ],
+    "max": [
+      1380,
+      193.16404724121094,
+      1380
+    ]
+  },
+  "size": [
+    2760,
+    270.89405059814453,
+    2760
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:d818b001e40810e90d8a7c14b17f55474fa9cc7a1242c8a105fc76b6fa8c1cb7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -754.4681362797252,
+        1934.5170219421389,
+        3083.026732180342
+      ],
+      "lookAt": [
+        0,
+        57.71702194213867,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2178.484852436463,
+        747.7170219421387,
+        2639.512361726098
+      ],
+      "lookAt": [
+        0,
+        57.71702194213867,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        8.003866600667005,
+        3976.9170219421385,
+        800.3599803334988
+      ],
+      "lookAt": [
+        0,
+        57.71702194213867,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -77.7300033569336,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        57.71702194213867,
+        0
+      ]
+    },
+    "cameraYaw": -0.69
+  }
+}

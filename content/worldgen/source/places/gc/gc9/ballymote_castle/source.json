@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ballymote_castle",
+  "kind": "static-structure",
+  "title": "Ballymote Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ballymote_castle",
+        "output": "assets/places/gc/gc9/ballymote_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd844e70529e8efaa2859bf3aa1dbd775c9e561805ca9692bab670fe35468b9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ballymote_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

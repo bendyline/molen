@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_creation_and_earth_history",
+  "kind": "static-structure",
+  "title": "Museum of Creation and Earth History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_creation_and_earth_history",
+        "output": "assets/places/9m/9mu/museum_of_creation_and_earth_history/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:282a6b96de7790201138dd42e880cf00b79ab4ea9925edd00e15166ca96f0e80"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_creation_and_earth_history",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

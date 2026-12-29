@@ -1,0 +1,225 @@
+{
+  "id": "zymne_monastery",
+  "title": "Zymne Monastery",
+  "assetId": "molen.worldgen.structure.zymne_monastery",
+  "quallaRank": 2783,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 24.32717157,
+    "latitude": 50.80152312
+  },
+  "visualBrief": "Five gold cupolas on pale drums, tall narrow windows and a muted green roof over the elongated main church at Zymne.",
+  "referencePages": [
+    "https://qualla.com/a/zymne-monastery-wp",
+    "https://qualla.com/zymne-monastery/",
+    "https://commons.wikimedia.org/wiki/File:Monaster_Zimne.JPG",
+    "https://www.openstreetmap.org/way/145664484",
+    "https://commons.wikimedia.org/wiki/File:Monastery_in_Zimnee_(Ukraine).jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9299/5499.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u9/u91/zymne_monastery/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Assumption Cathedral only. The other monastery buildings are not included. Heights, trim and unseen elevations inferred from the visible exterior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.264999389648438,
+      -0.07000000029802322,
+      -10.319999694824219
+    ],
+    "max": [
+      16.920000076293945,
+      27.348600387573242,
+      10.319999694824219
+    ]
+  },
+  "size": [
+    34.18499946594238,
+    27.418600387871265,
+    20.639999389648438
+  ],
+  "mesh": {
+    "triangles": 39530,
+    "vertices": 76944,
+    "materials": 3,
+    "bytes": 3246804,
+    "sha256": "sha256:401f2b5a649d5b994cce9f9fcebafcf9774712a0757cd7abe614ec76968167f9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -16.560837038848216,
+        28.338849963992836,
+        35.73394271727524
+      ],
+      "lookAt": [
+        -0.1724996566772461,
+        13.63930019363761,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -32.843657779469694,
+        22.185550060123205,
+        27.00845428994977
+      ],
+      "lookAt": [
+        -0.1724996566772461,
+        13.63930019363761,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1.9473361595426566,
+        62.18199943527579,
+        9.753481872634486
+      ],
+      "lookAt": [
+        -0.1724996566772461,
+        13.63930019363761,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.07000000029802322,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.1724996566772461,
+        13.63930019363761,
+        0
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

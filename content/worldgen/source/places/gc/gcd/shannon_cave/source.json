@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shannon_cave",
+  "kind": "static-structure",
+  "title": "Shannon Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shannon_cave",
+        "output": "assets/places/gc/gcd/shannon_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e4c3e3b028d7f38b968cdee050dcc87760f4793f755c5076c7dc9b9e0595a14a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shannon_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

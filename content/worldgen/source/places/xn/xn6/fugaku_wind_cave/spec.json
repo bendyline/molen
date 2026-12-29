@@ -1,0 +1,221 @@
+{
+  "id": "fugaku_wind_cave",
+  "title": "Fugaku Wind Cave",
+  "assetId": "molen.worldgen.structure.fugaku_wind_cave",
+  "quallaRank": 5489,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.6575,
+    "latitude": 35.4775
+  },
+  "visualBrief": "Fugaku has a recessed path under dense foliage. Narrow steps and brown handrails descend to a very low dark lava opening. Exposed portal and lip only.",
+  "referencePages": [
+    "https://qualla.com/a/fugaku-wind-cave-wp",
+    "https://qualla.com/fugaku-wind-cave/",
+    "https://commons.wikimedia.org/wiki/File:Fugaku_Fuketu_Entrance_Stairs_20161025.jpg",
+    "https://www.openstreetmap.org/node/7398711915",
+    "https://www.openstreetmap.org/#map=15/35.477500/138.657500",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14502/6463.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn6/fugaku_wind_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers.",
+    "Facing approximated from available context and local topography."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.319259166717529,
+      -0.2610319256782532,
+      -5.905203342437744
+    ],
+    "max": [
+      4.292102336883545,
+      3.3656880855560303,
+      0.987500011920929
+    ]
+  },
+  "size": [
+    8.611361503601074,
+    3.6267200112342834,
+    6.892703354358673
+  ],
+  "mesh": {
+    "triangles": 58064,
+    "vertices": 169944,
+    "materials": 2,
+    "bytes": 6816752,
+    "sha256": "sha256:2158e04e4ce861a7c94528902e3d33342cf216cab9ac9d3d7ca81b446174f344"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2.4636360850643126,
+        4.480190991163254,
+        7.136351732723519
+      ],
+      "lookAt": [
+        -0.013578414916992188,
+        1.5523280799388885,
+        -2.4588516652584076
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -6.892591740770778,
+        3.705168455839157,
+        5.708200718952085
+      ],
+      "lookAt": [
+        -0.013578414916992188,
+        1.5523280799388885,
+        -2.4588516652584076
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -0.013578414916992188,
+        13.780461415052413,
+        0.038443170785903646
+      ],
+      "lookAt": [
+        -0.013578414916992188,
+        1.5523280799388885,
+        -2.4588516652584076
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.2610319256782532,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.013578414916992188,
+        1.5523280799388885,
+        -2.4588516652584076
+      ]
+    },
+    "cameraYaw": -0.7
+  }
+}

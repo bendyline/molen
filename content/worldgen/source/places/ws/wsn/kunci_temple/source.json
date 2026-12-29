@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kunci_temple",
+  "kind": "static-structure",
+  "title": "Kunci Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kunci_temple",
+        "output": "assets/places/ws/wsn/kunci_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9478a9cd19b5c23c3b7927459c2702eb47c5c4f2dec206604ab16771b7e4af7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kunci_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

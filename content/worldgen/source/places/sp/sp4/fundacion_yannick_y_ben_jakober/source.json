@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fundacion_yannick_y_ben_jakober",
+  "kind": "static-structure",
+  "title": "Fundacion Yannick y Ben Jakober",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fundacion_yannick_y_ben_jakober",
+        "output": "assets/places/sp/sp4/fundacion_yannick_y_ben_jakober/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5d6c53bda3737d32d64c7c1bf09571943c9f44470910f3b86530f1d21131e264"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fundacion_yannick_y_ben_jakober",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

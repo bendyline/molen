@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.crownhill_fort",
+  "kind": "static-structure",
+  "title": "Crownhill Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.crownhill_fort",
+        "output": "assets/places/gb/gbv/crownhill_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f76df97a236ba8e0a104e2506d94203a8a51253490646e709f9cb56e59bbbb8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "crownhill_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

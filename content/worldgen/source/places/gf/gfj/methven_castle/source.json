@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.methven_castle",
+  "kind": "static-structure",
+  "title": "Methven Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.methven_castle",
+        "output": "assets/places/gf/gfj/methven_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a799630ad528d86c18ed94d67c729ba537db3d4d0c4dc21affd3d046a6eb3451"
+      }
+    ],
+    "generators": [
+      {
+        "id": "methven_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

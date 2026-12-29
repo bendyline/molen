@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.foyle_bridge",
+  "kind": "static-structure",
+  "title": "Foyle Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.foyle_bridge",
+        "output": "assets/places/gc/gcf/foyle_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97bb172f846890651c8c6e4df9d7561c9afa200492c5e9f6e40412377c1d9cfd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "foyle_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

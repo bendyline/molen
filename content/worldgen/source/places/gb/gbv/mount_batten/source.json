@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_batten",
+  "kind": "static-structure",
+  "title": "Mount Batten",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_batten",
+        "output": "assets/places/gb/gbv/mount_batten/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc356d467321cb48c588ad5b6a655ad6f4c27f7597a595b791c83651bd2aa507"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_batten",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

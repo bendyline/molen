@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_motorcycle_museum_uk",
+  "kind": "static-structure",
+  "title": "National Motorcycle Museum (UK)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_motorcycle_museum_uk",
+        "output": "assets/places/gc/gcq/national_motorcycle_museum_uk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25ed4621fb5856cef924cbccd9e144da7825f23262e422b976f0fd2fb91dde78"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_motorcycle_museum_uk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

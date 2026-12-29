@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_children_s_museum_of_indianapolis",
+  "kind": "static-structure",
+  "title": "The Children's Museum of Indianapolis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_children_s_museum_of_indianapolis",
+        "output": "assets/places/dp/dp4/the_children_s_museum_of_indianapolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b4ea08c34c8f56844588edf6b76bad1e837c2fbeb998c74101b1a0e2d1903654"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_children_s_museum_of_indianapolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

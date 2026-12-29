@@ -1,0 +1,172 @@
+{
+  "id": "mount_khajeh",
+  "title": "Mount Khajeh",
+  "assetId": "molen.worldgen.structure.mount_khajeh",
+  "quallaRank": 3040,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 61.24444444444445,
+    "latitude": 30.94388888888889
+  },
+  "visualBrief": "Mount Khajeh. A dark broken arc encloses a lighter interior and stands sharply apart from the pale surrounding plain. Pale tan ruins sit against heavily eroded darker brown rock.",
+  "referencePages": [
+    "https://qualla.com/a/mount-khajeh-wp",
+    "https://qualla.com/mount-khajeh/",
+    "https://commons.wikimedia.org/wiki/File:Ooshida_mountain_03.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=61.2178931,30.9211166,61.2709958,30.9666612",
+    "https://www.openstreetmap.org/#map=14/30.943889/61.244444",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5489/3354.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5489/3355.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5490/3354.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5490/3355.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10979/6709.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tm/tme/mount_khajeh/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5070 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2535,
+      -155.39999389648438,
+      -2535
+    ],
+    "max": [
+      2535,
+      8.746389389038086,
+      2535
+    ]
+  },
+  "size": [
+    5070,
+    164.14638328552246,
+    5070
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:857391c71434fea7a071390ca1bdd58264c555a99db106de4042d366ea05b016"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2588.4394376624628,
+        3374.273197746277,
+        5224.4340868225745
+      ],
+      "lookAt": [
+        0,
+        -73.32680225372314,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        62.86695220523904,
+        1194.1731977462769,
+        6286.485662619491
+      ],
+      "lookAt": [
+        0,
+        -73.32680225372314,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        958.3911935329653,
+        7126.0731977462765,
+        1115.019466268844
+      ],
+      "lookAt": [
+        0,
+        -73.32680225372314,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -155.39999389648438,
+    "scale": 35,
+    "focus": {
+      "center": [
+        0,
+        -73.32680225372314,
+        0
+      ]
+    },
+    "cameraYaw": 0.010000000000000009
+  }
+}

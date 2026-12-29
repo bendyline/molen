@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cloghan_castle_county_cork",
+  "kind": "static-structure",
+  "title": "Cloghan Castle, Lough Hyne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cloghan_castle_county_cork",
+        "output": "assets/places/gc/gc1/cloghan_castle_county_cork/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:caac8835e3c863541a10ee58889fe00791e173e0da021a6404cb2afbf899bc3e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cloghan_castle_county_cork",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

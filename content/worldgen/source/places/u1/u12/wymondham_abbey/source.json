@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wymondham_abbey",
+  "kind": "static-structure",
+  "title": "Wymondham Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wymondham_abbey",
+        "output": "assets/places/u1/u12/wymondham_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4eef49d4e8e118c454f3f9dfd29231bb9adf1cc9c311fb61a7605a6e89ea5f76"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wymondham_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

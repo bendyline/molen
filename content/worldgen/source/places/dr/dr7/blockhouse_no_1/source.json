@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blockhouse_no_1",
+  "kind": "static-structure",
+  "title": "Blockhouse No. 1",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blockhouse_no_1",
+        "output": "assets/places/dr/dr7/blockhouse_no_1/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f61d9ed45877c099adfee3d359195aace6a0809d26f7337510ce8de99297d7c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blockhouse_no_1",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

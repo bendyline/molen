@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.petter_dass_museum",
+  "kind": "static-structure",
+  "title": "Petter Dass Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.petter_dass_museum",
+        "output": "assets/places/u7/u78/petter_dass_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2aeb35891211f608a6ca82c42a5c99fe6c5a656e0242d03e925b5b72de51def6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "petter_dass_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

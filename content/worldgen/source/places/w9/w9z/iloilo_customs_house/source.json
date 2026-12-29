@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iloilo_customs_house",
+  "kind": "static-structure",
+  "title": "Iloilo Customs House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iloilo_customs_house",
+        "output": "assets/places/w9/w9z/iloilo_customs_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7d8c502888b747cc7e32b603481a5c8d1c162a17dc80f6ecba9062f934181668"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iloilo_customs_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

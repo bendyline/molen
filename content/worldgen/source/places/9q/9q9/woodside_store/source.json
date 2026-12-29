@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.woodside_store",
+  "kind": "static-structure",
+  "title": "Woodside Store",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.woodside_store",
+        "output": "assets/places/9q/9q9/woodside_store/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fd743276b4b970c2a29803f726b60ca11ffd78873d337b8d8ed2c7020ef2d2e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "woodside_store",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

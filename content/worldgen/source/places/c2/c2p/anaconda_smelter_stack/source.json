@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anaconda_smelter_stack",
+  "kind": "static-structure",
+  "title": "Anaconda Smelter Stack",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anaconda_smelter_stack",
+        "output": "assets/places/c2/c2p/anaconda_smelter_stack/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10c8bbc2d5534f28fa71c126285d18c468b8fa130fd624ca2ef716add1641412"
+      }
+    ],
+    "generators": [
+      {
+        "id": "anaconda_smelter_stack",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

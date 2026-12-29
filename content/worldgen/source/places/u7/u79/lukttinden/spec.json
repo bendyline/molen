@@ -1,0 +1,173 @@
+{
+  "id": "lukttinden",
+  "title": "Lukttinden",
+  "assetId": "molen.worldgen.structure.lukttinden",
+  "quallaRank": 3623,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.54444444,
+    "latitude": 65.99027778
+  },
+  "visualBrief": "Lukttinden. Pale summit rock and residual snow contrast with the deep blue-grey north side. A steep pyramidal point bears narrow streamers of snow above a wooded base.",
+  "referencePages": [
+    "https://qualla.com/a/lukttinden-wp",
+    "https://qualla.com/lukttinden/",
+    "https://commons.wikimedia.org/wiki/File:Luktttinden_20090628_A.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=13.4869325,65.9668767,13.6019563,66.0136789",
+    "https://www.openstreetmap.org/#map=13/65.990278/13.544444",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2201/1038.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2201/1039.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2202/1038.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2202/1039.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8808/4155.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u7/u79/lukttinden/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5210 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Snow coverage is an approximate seasonal transition near 1160 m.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2605,
+      -1251.8900146484375,
+      -2605
+    ],
+    "max": [
+      2605,
+      6.046956539154053,
+      2605
+    ]
+  },
+  "size": [
+    5210,
+    1257.9369711875916,
+    5210
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:d25c3663fe7f570bd4089e5f5ce1fd706e2689c32cfd2e3c2e88d298ebf7d4e1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3131.680532138045,
+        2919.8784709453585,
+        5107.900673919527
+      ],
+      "lookAt": [
+        0,
+        -622.9215290546417,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        644.9638049051688,
+        679.5784709453583,
+        6428.124909362157
+      ],
+      "lookAt": [
+        0,
+        -622.9215290546417,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1083.8533177400889,
+        6775.278470945358,
+        1052.654167152632
+      ],
+      "lookAt": [
+        0,
+        -622.9215290546417,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1251.8900146484375,
+    "scale": 36,
+    "focus": {
+      "center": [
+        0,
+        -622.9215290546417,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

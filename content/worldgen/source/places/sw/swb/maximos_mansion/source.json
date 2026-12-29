@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maximos_mansion",
+  "kind": "static-structure",
+  "title": "Maximos Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maximos_mansion",
+        "output": "assets/places/sw/swb/maximos_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2f8fd0390dab3f425848e58f0333fa73d4d474f6d38fb3aa85fb86c0d0b6a25"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maximos_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

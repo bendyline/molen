@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_midleton_distillery",
+  "kind": "static-structure",
+  "title": "New Midleton Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_midleton_distillery",
+        "output": "assets/places/gc/gc4/new_midleton_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bcd293e50fe815fbe2bf94a72f3499710234075d127bda90e1a4977d4ccb353e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_midleton_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

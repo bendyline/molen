@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sak_p_sabanc_museum",
+  "kind": "static-structure",
+  "title": "Sakıp Sabancı Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sak_p_sabanc_museum",
+        "output": "assets/places/sx/sxk/sak_p_sabanc_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4913179c0371435a798aa966b0834e4ff456193d96bf274a6f07390c973686c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sak_p_sabanc_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

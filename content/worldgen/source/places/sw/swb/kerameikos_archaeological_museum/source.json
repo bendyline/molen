@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kerameikos_archaeological_museum",
+  "kind": "static-structure",
+  "title": "Kerameikos Archaeological Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kerameikos_archaeological_museum",
+        "output": "assets/places/sw/swb/kerameikos_archaeological_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62fffaedd6e2d24e0deecab0213d863a73d47f005b75bfd1c7dc050425413d95"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kerameikos_archaeological_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

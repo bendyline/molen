@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsukiji_hongan_ji",
+  "kind": "static-structure",
+  "title": "Tsukiji Hongan-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsukiji_hongan_ji",
+        "output": "assets/places/xn/xn7/tsukiji_hongan_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:321836b0c36a05c757d23b175dc9dd93d3ff3dd67b2c8dacd93d6114724040f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsukiji_hongan_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

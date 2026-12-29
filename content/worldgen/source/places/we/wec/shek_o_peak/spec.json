@@ -1,0 +1,173 @@
+{
+  "id": "shek_o_peak",
+  "title": "Shek O Peak",
+  "assetId": "molen.worldgen.structure.shek_o_peak",
+  "quallaRank": 3874,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.24370278,
+    "latitude": 22.23571389
+  },
+  "visualBrief": "Shek O Peak. A faint winding trail follows the ridge above a dark eastward drop. Repeated rounded grassy crests create a distinctive long undulating spine.",
+  "referencePages": [
+    "https://qualla.com/a/shek-o-peak-wp",
+    "https://qualla.com/shek-o-peak/",
+    "https://commons.wikimedia.org/wiki/File:Lantau_montane_grassland.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.2364727,22.2290214,114.2509329,22.2424063",
+    "https://www.openstreetmap.org/#map=15/22.235714/114.243703",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26782/14306.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26782/14307.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26783/14306.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26783/14307.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13391/7153.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/shek_o_peak/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1490 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 15 lattice samples were interpolated from adjoining elevations.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -745,
+      -285.8699951171875,
+      -745
+    ],
+    "max": [
+      745,
+      2.2799999713897705,
+      745
+    ]
+  },
+  "size": [
+    1490,
+    288.14999508857727,
+    1490
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:aaf84afff27cc9ed63e053629d96a85e71a99955bbf1d39006cc9b15edd17282"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1352.81465795873,
+        871.4050024271012,
+        1051.6533417490787
+      ],
+      "lookAt": [
+        0,
+        -141.79499757289886,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        820.2385224294943,
+        230.70500242710114,
+        1655.5465944281605
+      ],
+      "lookAt": [
+        0,
+        -141.79499757289886,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        396.1506233002805,
+        1974.0050024271009,
+        172.55461065645056
+      ],
+      "lookAt": [
+        0,
+        -141.79499757289886,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -285.8699951171875,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -141.79499757289886,
+        0
+      ]
+    },
+    "cameraYaw": 0.46
+  }
+}

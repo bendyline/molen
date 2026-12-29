@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glenwyvis_distillery",
+  "kind": "static-structure",
+  "title": "GlenWyvis distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glenwyvis_distillery",
+        "output": "assets/places/gf/gfh/glenwyvis_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a76961402ad18aba06024daa09ad779be3cd53d9e2acae3a305d74835598fe77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glenwyvis_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heyward_washington_house",
+  "kind": "static-structure",
+  "title": "Heyward-Washington House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heyward_washington_house",
+        "output": "assets/places/dj/djz/heyward_washington_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:640670edcd4f4ca5132236792f30d5227e2dffe4808c9b18ff751b4314ef9d38"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heyward_washington_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.panagia_vlacherna_arta",
+  "kind": "static-structure",
+  "title": "Panagia Vlacherna, Arta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.panagia_vlacherna_arta",
+        "output": "assets/places/sq/sqy/panagia_vlacherna_arta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ceba94636507b835bbd9ea2c57c1c52cadf68801ea1f6054df0c7600ec411c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "panagia_vlacherna_arta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

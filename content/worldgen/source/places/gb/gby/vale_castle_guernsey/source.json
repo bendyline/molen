@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vale_castle_guernsey",
+  "kind": "static-structure",
+  "title": "Vale Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vale_castle_guernsey",
+        "output": "assets/places/gb/gby/vale_castle_guernsey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4198578641c8170aad6334da218529f0d6a7893af0180cb5a07d340c298fa8f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vale_castle_guernsey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

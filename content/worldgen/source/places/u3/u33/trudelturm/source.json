@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trudelturm",
+  "kind": "static-structure",
+  "title": "Trudelturm",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trudelturm",
+        "output": "assets/places/u3/u33/trudelturm/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:851f81a6a151c66ba73b4167e88aabe688a67a161d214e9d11763255b91fe981"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trudelturm",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_melones_dam",
+  "kind": "static-structure",
+  "title": "New Melones Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_melones_dam",
+        "output": "assets/places/9q/9qd/new_melones_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5206271d98f22a7671d353274d4bb7b7d913877f2f3ae46760e37ef38e17bc1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_melones_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

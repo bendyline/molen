@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nezu_shrine",
+  "kind": "static-structure",
+  "title": "Nezu Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nezu_shrine",
+        "output": "assets/places/xn/xn7/nezu_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f96a08b7f99d37c48b823fe41100a119049fc3e754489aeefa485ab1595f91b0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nezu_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

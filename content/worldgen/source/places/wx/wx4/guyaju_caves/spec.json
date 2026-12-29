@@ -1,0 +1,214 @@
+{
+  "id": "guyaju_caves",
+  "title": "Guyaju Caves",
+  "assetId": "molen.worldgen.structure.guyaju_caves",
+  "quallaRank": 4020,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.76808475,
+    "latitude": 40.46377844
+  },
+  "visualBrief": "Guyaju front cluster only. Honey-coloured grey granite carved into stacked irregular black rooms, with thin steps crossing the central panel and a rounded crag on the right.",
+  "referencePages": [
+    "https://qualla.com/a/guyaju-caves-wp",
+    "https://qualla.com/guyaju-caves/",
+    "https://commons.wikimedia.org/wiki/File:Ancient_Cliff_Dwellings_in_Yanqing,_2011-08-03_04.jpg",
+    "https://www.openstreetmap.org/way/685610071",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13460/6174.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/wx/wx4/guyaju_caves/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Irregular rock surface, distribution and depth of openings, extent and orientation interpreted from available references. Internal rooms omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21,
+      -0.4000000059604645,
+      -28.832679748535156
+    ],
+    "max": [
+      21,
+      24.274028778076172,
+      3.0098302364349365
+    ]
+  },
+  "size": [
+    42,
+    24.674028784036636,
+    31.842509984970093
+  ],
+  "mesh": {
+    "triangles": 46686,
+    "vertices": 139782,
+    "materials": 1,
+    "bytes": 5593892,
+    "sha256": "sha256:74d7116913407e474e0c68ff713993b8f600128cc251a792fa27be7972551372"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        16.107426550401335,
+        29.997014386057852,
+        32.62362558896901
+      ],
+      "lookAt": [
+        0,
+        11.937014386057854,
+        -12.91142475605011
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -5.717253907600064,
+        22.437014386057854,
+        38.853808825534664
+      ],
+      "lookAt": [
+        0,
+        11.937014386057854,
+        -12.91142475605011
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        6.776477259077708,
+        71.57701438605785,
+        -2.7905672846101197
+      ],
+      "lookAt": [
+        0,
+        11.937014386057854,
+        -12.91142475605011
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4000000059604645,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        11.937014386057854,
+        -12.91142475605011
+      ]
+    },
+    "cameraYaw": -0.10999999999999999
+  }
+}

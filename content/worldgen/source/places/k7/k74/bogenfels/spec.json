@@ -1,0 +1,219 @@
+{
+  "id": "bogenfels",
+  "title": "Bogenfels",
+  "assetId": "molen.worldgen.structure.bogenfels",
+  "quallaRank": 3950,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.391952,
+    "latitude": -27.460855
+  },
+  "visualBrief": "A crooked near-triangular arch rises from a pale mainland ledge and lands in the sea. Its seaward leg is narrow and dark, with sharp joints visible across the crown.",
+  "referencePages": [
+    "https://qualla.com/a/bogenfels-wp",
+    "https://qualla.com/bogenfels/",
+    "https://commons.wikimedia.org/wiki/File:Bogenfels.jpg",
+    "https://www.openstreetmap.org/node/2848389404",
+    "https://www.openstreetmap.org/#map=15/-27.460855/15.391952",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=15.3881480,-27.4639242,15.3957409,-27.4571869",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8892/9492.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/k7/k74/bogenfels/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The marine foot, tilted arch span and fractures are inferred from the photograph and shore geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -50.17630386352539,
+      -4.255537033081055,
+      -13.42060661315918
+    ],
+    "max": [
+      40.18094253540039,
+      53.95763397216797,
+      15.582440376281738
+    ]
+  },
+  "size": [
+    90.35724639892578,
+    58.21317100524902,
+    29.003046989440918
+  ],
+  "mesh": {
+    "triangles": 61716,
+    "vertices": 185148,
+    "materials": 1,
+    "bytes": 7407456,
+    "sha256": "sha256:f2bc45e0e046a777518af6ba5185f625e32783d7cc56f255456e0c053ed14439"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -39.65060232280565,
+        61.897519493103026,
+        99.04333982947516
+      ],
+      "lookAt": [
+        -4.9976806640625,
+        24.851048469543457,
+        1.0809168815612793
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -84.58778209005258,
+        47.4403600692749,
+        79.94184740182857
+      ],
+      "lookAt": [
+        -4.9976806640625,
+        24.851048469543457,
+        1.0809168815612793
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -7.352822346662672,
+        153.15833835601805,
+        27.178465366111286
+      ],
+      "lookAt": [
+        -4.9976806640625,
+        24.851048469543457,
+        1.0809168815612793
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -4.9976806640625,
+        24.851048469543457,
+        1.0809168815612793
+      ]
+    },
+    "cameraYaw": -0.79
+  },
+  "geographicProposal": {
+    "reviewSurface": "water"
+  }
+}

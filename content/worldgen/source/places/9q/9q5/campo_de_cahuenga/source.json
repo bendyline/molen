@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.campo_de_cahuenga",
+  "kind": "static-structure",
+  "title": "Campo de Cahuenga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.campo_de_cahuenga",
+        "output": "assets/places/9q/9q5/campo_de_cahuenga/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9020097402efe8fa04b6374afdd67151ab384121e1f23ebeb64b325ae4f72ef8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "campo_de_cahuenga",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

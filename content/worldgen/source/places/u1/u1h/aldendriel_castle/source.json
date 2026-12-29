@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aldendriel_castle",
+  "kind": "static-structure",
+  "title": "Aldendriel Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aldendriel_castle",
+        "output": "assets/places/u1/u1h/aldendriel_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b340c8429b7e5d2001248d5b2ed7ea7dbbd46b96effa9daa576343c8d04f1ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aldendriel_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

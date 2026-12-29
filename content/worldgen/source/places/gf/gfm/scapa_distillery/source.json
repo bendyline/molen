@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scapa_distillery",
+  "kind": "static-structure",
+  "title": "Scapa Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scapa_distillery",
+        "output": "assets/places/gf/gfm/scapa_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da05498edaf0d61fee4f777e2e132aa86425a8f5d54c048de3fdfaad5472b462"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scapa_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

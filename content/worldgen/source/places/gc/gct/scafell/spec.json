@@ -1,0 +1,174 @@
+{
+  "id": "scafell",
+  "title": "Scafell",
+  "assetId": "molen.worldgen.structure.scafell",
+  "quallaRank": 2888,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.225,
+    "latitude": 54.448
+  },
+  "visualBrief": "Scafell. A deep east-west cleft between the ridges is darker than the exposed uplands. Rough brown-green slopes break into a shadowed craggy wall and a high rounded crest.",
+  "referencePages": [
+    "https://qualla.com/a/scafell-wp",
+    "https://qualla.com/scafell/",
+    "https://commons.wikimedia.org/wiki/File:Scafell_massif_enclosures.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-3.2535049,54.4314261,-3.1964951,54.4645739",
+    "https://www.openstreetmap.org/#map=14/54.448000/-3.225000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4021/2612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4021/2613.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4022/2613.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2612.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4023/2613.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8045/5225.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gct/scafell/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3690 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1845,
+      -872.030029296875,
+      -1845
+    ],
+    "max": [
+      1845,
+      28.277587890625,
+      1845
+    ]
+  },
+  "size": [
+    3690,
+    900.3076171875,
+    3690
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:2411738de2991fe900eef01fcc938b2a59446ba3a013d8b117366bb232236197"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1807.4741200075691,
+        2087.3237792968753,
+        3839.3136828739143
+      ],
+      "lookAt": [
+        0,
+        -421.876220703125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3555.569487983735,
+        500.623779296875,
+        2879.9376687906074
+      ],
+      "lookAt": [
+        0,
+        -421.876220703125,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -202.09790351435325,
+        4817.923779296875,
+        1050.8427319989908
+      ],
+      "lookAt": [
+        0,
+        -421.876220703125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -872.030029296875,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -421.876220703125,
+        0
+      ]
+    },
+    "cameraYaw": -0.89
+  }
+}

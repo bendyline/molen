@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cloud_gate_dance_theater",
+  "kind": "static-structure",
+  "title": "Cloud Gate Dance Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cloud_gate_dance_theater",
+        "output": "assets/places/ws/wsq/cloud_gate_dance_theater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7badf2af4d3ea372073aa744c1021fa3918f147a5f719fe90c45eaecb210def7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cloud_gate_dance_theater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

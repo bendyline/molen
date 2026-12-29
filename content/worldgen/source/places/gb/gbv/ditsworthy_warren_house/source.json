@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ditsworthy_warren_house",
+  "kind": "static-structure",
+  "title": "Ditsworthy Warren House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ditsworthy_warren_house",
+        "output": "assets/places/gb/gbv/ditsworthy_warren_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77c4984d6cdb37df426eb99862860aa0b4d85fac5c783ac4f5f099725546a8a0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ditsworthy_warren_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

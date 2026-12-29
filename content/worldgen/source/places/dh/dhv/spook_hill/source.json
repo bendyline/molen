@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spook_hill",
+  "kind": "static-structure",
+  "title": "Spook Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spook_hill",
+        "output": "assets/places/dh/dhv/spook_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ab28eb9b74519b9b5ec508f6c11fc4887abc4899d28da915f69de1c6423913f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spook_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

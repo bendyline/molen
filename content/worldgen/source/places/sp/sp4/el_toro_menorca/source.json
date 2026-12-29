@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_toro_menorca",
+  "kind": "static-structure",
+  "title": "El Toro (Menorca)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_toro_menorca",
+        "output": "assets/places/sp/sp4/el_toro_menorca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70d72413ef5f3befb594fe2247c528134d24a80faa2c4c84dba39c53617d7c1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_toro_menorca",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

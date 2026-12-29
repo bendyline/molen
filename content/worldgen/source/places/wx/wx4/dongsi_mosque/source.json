@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dongsi_mosque",
+  "kind": "static-structure",
+  "title": "Dongsi Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dongsi_mosque",
+        "output": "assets/places/wx/wx4/dongsi_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61436ebfc7f7435f56da01d6824bd0be6e538d12a446031236478496aaf4690b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dongsi_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

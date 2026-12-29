@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_parigoritissa",
+  "kind": "static-structure",
+  "title": "Church of the Parigoritissa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_parigoritissa",
+        "output": "assets/places/sq/sqy/church_of_the_parigoritissa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8571fe56676f2ee6653e72ed434297ce50d5e6b8ce9ffb4c8bda434d17a5cee2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_parigoritissa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

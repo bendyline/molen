@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_mail_hotel_hungerford",
+  "kind": "static-structure",
+  "title": "Royal Mail Hotel, Hungerford",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_mail_hotel_hungerford",
+        "output": "assets/places/r4/r4y/royal_mail_hotel_hungerford/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e74c44be6ad55178aab16da0547e9443893c992008ba821a970dd345585e0ec9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_mail_hotel_hungerford",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

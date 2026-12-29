@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.don_garlits_museum_of_drag_racing",
+  "kind": "static-structure",
+  "title": "Don Garlits Museum of Drag Racing",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.don_garlits_museum_of_drag_racing",
+        "output": "assets/places/dj/djj/don_garlits_museum_of_drag_racing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c5b13a661f172845b5c35527ba6b9e8fab67fb1dcc029a91647d29f3d98a3434"
+      }
+    ],
+    "generators": [
+      {
+        "id": "don_garlits_museum_of_drag_racing",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

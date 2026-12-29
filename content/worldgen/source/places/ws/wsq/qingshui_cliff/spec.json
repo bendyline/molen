@@ -1,0 +1,172 @@
+{
+  "id": "qingshui_cliff",
+  "title": "Qingshui Cliff",
+  "assetId": "molen.worldgen.structure.qingshui_cliff",
+  "quallaRank": 4124,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.6932,
+    "latitude": 24.2188
+  },
+  "visualBrief": "Qingshui Cliff. Deep white chutes angle directly toward a thin strip of beach. Pale rock scars slice through steep green coastal mountains.",
+  "referencePages": [
+    "https://qualla.com/a/qingshui-cliff-wp",
+    "https://qualla.com/qingshui-cliff/",
+    "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E6%B0%B4%E6%96%B7%E5%B4%96%E6%97%81%E4%B8%80%E5%BA%A7%E5%B1%B1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=121.6701015,24.1977345,121.7162985,24.2398655",
+    "https://www.openstreetmap.org/#map=14/24.218800/121.693200",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6864/3527.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6864/3528.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6865/3527.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6865/3528.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13730/7055.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/wsq/qingshui_cliff/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4690 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 7 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2345,
+      -43.72999954223633,
+      -2345
+    ],
+    "max": [
+      2345,
+      1869.199951171875,
+      2345
+    ]
+  },
+  "size": [
+    4690,
+    1912.9299507141113,
+    4690
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:b9f7b7de9ac9b0db888dbc74110d7e8c4e11ab7ebb35126d1449a9c345fd7219"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5182.263918795452,
+        4101.93497581482,
+        1494.6514396175432
+      ],
+      "lookAt": [
+        0,
+        912.7349758148193,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        4330.54652850253,
+        2085.2349758148193,
+        3881.6968099627106
+      ],
+      "lookAt": [
+        0,
+        912.7349758148193,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1359.455082206512,
+        7572.534975814819,
+        41.879463498062165
+      ],
+      "lookAt": [
+        0,
+        912.7349758148193,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -43.72999954223633,
+    "scale": 33,
+    "focus": {
+      "center": [
+        0,
+        912.7349758148193,
+        0
+      ]
+    },
+    "cameraYaw": 0.8400000000000001
+  }
+}

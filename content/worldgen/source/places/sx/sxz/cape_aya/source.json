@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_aya",
+  "kind": "static-structure",
+  "title": "Cape Aya",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_aya",
+        "output": "assets/places/sx/sxz/cape_aya/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fd5a32d352a55c308a486e211757201b9e36ce3f7410e0f60689e89649511c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_aya",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

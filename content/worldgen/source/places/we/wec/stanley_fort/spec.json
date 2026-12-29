@@ -1,0 +1,254 @@
+{
+  "id": "stanley_fort",
+  "title": "Stanley Fort",
+  "assetId": "molen.worldgen.structure.stanley_fort",
+  "quallaRank": 4152,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.218,
+    "latitude": 22.201
+  },
+  "visualBrief": "Stanley Fort. Historic artillery line. Satellite image informs peninsula context only, emplacement positions conceptual.",
+  "referencePages": [
+    "https://qualla.com/a/stanley-fort-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.2144101,22.1976762,114.2215899,22.2043238",
+    "https://gwulo.com/node/11035",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13390/7155.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/stanley_fort/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted.",
+    "Historical coastal gun section before December 1941, positions schematic. Historical reconstruction excluded from the current world."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.879666328430176,
+      -0.4399999976158142,
+      -3.2130000591278076
+    ],
+    "max": [
+      13.879666328430176,
+      2.9575839042663574,
+      3.437000036239624
+    ]
+  },
+  "size": [
+    27.75933265686035,
+    3.3975839018821716,
+    6.650000095367432
+  ],
+  "mesh": {
+    "triangles": 3156,
+    "vertices": 5976,
+    "materials": 2,
+    "bytes": 254984,
+    "sha256": "sha256:bd958c254d790c1159b30dd7d4bee9afeeb26a7daa5f1f94cbf71781b09f305e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        16.685865962885494,
+        16.80401824116707,
+        27.32733856543371
+      ],
+      "lookAt": [
+        0,
+        1.2587919533252716,
+        0.1119999885559082
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3.436423188483102,
+        8.19862511754036,
+        34.36160799600973
+      ],
+      "lookAt": [
+        0,
+        1.2587919533252716,
+        0.1119999885559082
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5.774864644604393,
+        40.67704432606697,
+        5.7206328481759074
+      ],
+      "lookAt": [
+        0,
+        1.2587919533252716,
+        0.1119999885559082
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4399999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.2587919533252716,
+        0.1119999885559082
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "status": "historical-proposal"
+  },
+  "appearance": {
+    "kind": "historical",
+    "currentWorldEligible": false,
+    "representedDate": "1941-10-01",
+    "validFrom": "1941-09-01",
+    "validUntil": "1941-11-30"
+  }
+}

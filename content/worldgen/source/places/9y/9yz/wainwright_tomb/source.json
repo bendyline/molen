@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wainwright_tomb",
+  "kind": "static-structure",
+  "title": "Wainwright Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wainwright_tomb",
+        "output": "assets/places/9y/9yz/wainwright_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7705426ab932744e7ecb8d8f1883c1bdd4692274a2e9d8638341521720d750a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wainwright_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

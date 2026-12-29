@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_bourtange",
+  "kind": "static-structure",
+  "title": "Fort Bourtange",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_bourtange",
+        "output": "assets/places/u1/u1m/fort_bourtange/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17c46402faf5a96baf889d434871c46c05b10b3582548e9f1ca41cc801f94d68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_bourtange",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

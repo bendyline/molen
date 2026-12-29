@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lauro_sodre_palace",
+  "kind": "static-structure",
+  "title": "Lauro Sodré Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lauro_sodre_palace",
+        "output": "assets/places/6z/6zt/lauro_sodre_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:059d251b0a60cbade9d8bb6b48599b9fc34eb66f92bb8f355a975dfa6443fcb3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lauro_sodre_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

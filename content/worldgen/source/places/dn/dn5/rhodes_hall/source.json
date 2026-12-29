@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rhodes_hall",
+  "kind": "static-structure",
+  "title": "Rhodes Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rhodes_hall",
+        "output": "assets/places/dn/dn5/rhodes_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d705b8345f1303a3b4ae5b1b2ecb2daebdfdd14063d00e30421f2080a1912e33"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rhodes_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

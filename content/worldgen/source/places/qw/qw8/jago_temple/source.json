@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jago_temple",
+  "kind": "static-structure",
+  "title": "Jago Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jago_temple",
+        "output": "assets/places/qw/qw8/jago_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a59749582026e364b55bb75c92f2b57b2d59de145b6ed977e6fe33385d42715"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jago_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

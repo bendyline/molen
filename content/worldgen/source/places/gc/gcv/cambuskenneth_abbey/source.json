@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cambuskenneth_abbey",
+  "kind": "static-structure",
+  "title": "Cambuskenneth Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cambuskenneth_abbey",
+        "output": "assets/places/gc/gcv/cambuskenneth_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e844d666273d4209e960c72c13cf0779c2a9292277279167b400ee241ab689e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cambuskenneth_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

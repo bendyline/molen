@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_nikk_shirane",
+  "kind": "static-structure",
+  "title": "Mount Nikko-Shirane",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_nikk_shirane",
+        "output": "assets/places/xn/xne/mount_nikk_shirane/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c1be57283d6edfb172c66444d03c290325f7511c7b82feb77306dacf5b8a536"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_nikk_shirane",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

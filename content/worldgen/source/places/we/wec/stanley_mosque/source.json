@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stanley_mosque",
+  "kind": "static-structure",
+  "title": "Stanley Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stanley_mosque",
+        "output": "assets/places/we/wec/stanley_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6928db0ef9fadf5407b6a5533095234a4ca48a9624208dee9aefa147539163a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stanley_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

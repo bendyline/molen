@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_jurassic_technology",
+  "kind": "static-structure",
+  "title": "Museum of Jurassic Technology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_jurassic_technology",
+        "output": "assets/places/9q/9q5/museum_of_jurassic_technology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0febbdfeba479c10aed2b9dcaf16971053c19fcbc24f570f6dcaff5cddc08d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_jurassic_technology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

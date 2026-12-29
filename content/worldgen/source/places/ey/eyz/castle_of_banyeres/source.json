@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_banyeres",
+  "kind": "static-structure",
+  "title": "Castle of Banyeres",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_banyeres",
+        "output": "assets/places/ey/eyz/castle_of_banyeres/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9751efce94a99f392abba17b563a8e6d5d5a3d28788093e45bf5e93e108bd886"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_banyeres",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

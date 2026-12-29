@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.elizabeth_fort",
+  "kind": "static-structure",
+  "title": "Elizabeth Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.elizabeth_fort",
+        "output": "assets/places/gc/gc1/elizabeth_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00b1dae494bcea5561091e181cd7c3d762a06b44ae5e09a6eabc3648113f1708"
+      }
+    ],
+    "generators": [
+      {
+        "id": "elizabeth_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

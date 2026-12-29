@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bank_of_italy_building_san_jose_california",
+  "kind": "static-structure",
+  "title": "Bank of Italy Building (San Jose)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bank_of_italy_building_san_jose_california",
+        "output": "assets/places/9q/9q9/bank_of_italy_building_san_jose_california/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bc88e660f7ff1ecc09abddd59c7057fd1393d045f22c03af15db0e9fed3cdf02"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bank_of_italy_building_san_jose_california",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

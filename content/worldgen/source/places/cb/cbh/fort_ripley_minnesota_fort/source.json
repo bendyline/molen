@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_ripley_minnesota_fort",
+  "kind": "static-structure",
+  "title": "Fort Ripley (Minnesota fort)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_ripley_minnesota_fort",
+        "output": "assets/places/cb/cbh/fort_ripley_minnesota_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af1ad2bd6d9b28a3356047854d338f7502c0bac0bb0c65e133c902e0e6225686"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_ripley_minnesota_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ridderzaal",
+  "kind": "static-structure",
+  "title": "Ridderzaal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ridderzaal",
+        "output": "assets/places/u1/u17/ridderzaal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f8f3bde78890519b081551ab8b021c8c594ad9a35d0bcd0f5856c4cf06a3f3f6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ridderzaal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

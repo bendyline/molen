@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dunlough_castle",
+  "kind": "static-structure",
+  "title": "Dunlough Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dunlough_castle",
+        "output": "assets/places/gc/gc1/dunlough_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0adf9a8a2734c568e89abb85d5afafc7f127088f2bc33414250f7ea8e716df0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dunlough_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

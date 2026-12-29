@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.five_civilized_tribes_museum",
+  "kind": "static-structure",
+  "title": "Five Civilized Tribes Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.five_civilized_tribes_museum",
+        "output": "assets/places/9y/9yk/five_civilized_tribes_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fed879af11670606357f156271d77b025fe85aa7064633d8f98e18528332c3eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "five_civilized_tribes_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

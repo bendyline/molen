@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.searsville_dam",
+  "kind": "static-structure",
+  "title": "Searsville Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.searsville_dam",
+        "output": "assets/places/9q/9q9/searsville_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:434b289842af012953e8e658f0f2cd785a8f4cdeba90329a89617153d758f64b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "searsville_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

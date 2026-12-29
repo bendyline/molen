@@ -1,0 +1,169 @@
+{
+  "id": "gwisho_hot_springs",
+  "title": "Gwisho Hot-Springs",
+  "assetId": "molen.worldgen.structure.gwisho_hot_springs",
+  "quallaRank": 5221,
+  "category": "hot spring",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.24191667,
+    "latitude": -15.98666667
+  },
+  "visualBrief": "Gwisho Hot-Springs. A green strip and dark depression contrast with drier open scrub. Small green clearings interrupt the rusty brown spring area.",
+  "referencePages": [
+    "https://qualla.com/a/gwisho-hot-springs-wp",
+    "https://qualla.com/gwisho-hot-springs/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=27.2358894,-15.9924608,27.2479439,-15.9808725",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18863/17857.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18863/17858.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18864/17857.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18864/17858.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9431/8929.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/kt/kt5/gwisho_hot_springs/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1290 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -645,
+      -16.709999084472656,
+      -645
+    ],
+    "max": [
+      645,
+      26.733333587646484,
+      645
+    ]
+  },
+  "size": [
+    1290,
+    43.44333267211914,
+    1290
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:7bb9755b4ce0ea4725f3cd764e8ca69ef172cfddbd7110cde5a956ad488d8c9f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        724.2109457507933,
+        882.211667251587,
+        1294.716477092472
+      ],
+      "lookAt": [
+        0,
+        5.011667251586914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        95.91842476451959,
+        327.5116672515869,
+        1596.7215836803528
+      ],
+      "lookAt": [
+        0,
+        5.011667251586914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        257.7255126158572,
+        1836.8116672515869,
+        271.1611516181726
+      ],
+      "lookAt": [
+        0,
+        5.011667251586914,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -16.709999084472656,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        5.011667251586914,
+        0
+      ]
+    },
+    "cameraYaw": 0.06
+  }
+}

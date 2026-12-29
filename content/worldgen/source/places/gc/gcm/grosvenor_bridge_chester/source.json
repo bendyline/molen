@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grosvenor_bridge_chester",
+  "kind": "static-structure",
+  "title": "Grosvenor Bridge (Chester)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grosvenor_bridge_chester",
+        "output": "assets/places/gc/gcm/grosvenor_bridge_chester/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f840f7492e0d1ff4e19f32951df3c79f47ae0411cdbb372fcf646ae8a87f668c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grosvenor_bridge_chester",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

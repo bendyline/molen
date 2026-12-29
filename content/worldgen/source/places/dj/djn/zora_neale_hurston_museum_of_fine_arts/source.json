@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zora_neale_hurston_museum_of_fine_arts",
+  "kind": "static-structure",
+  "title": "Zora Neale Hurston Museum of Fine Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zora_neale_hurston_museum_of_fine_arts",
+        "output": "assets/places/dj/djn/zora_neale_hurston_museum_of_fine_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5e71bbe7f592e187c32084567b1d544879b48ebd25eb19cc331deab58bdf5a90"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zora_neale_hurston_museum_of_fine_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

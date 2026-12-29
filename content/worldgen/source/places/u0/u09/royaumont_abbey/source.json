@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royaumont_abbey",
+  "kind": "static-structure",
+  "title": "Royaumont Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royaumont_abbey",
+        "output": "assets/places/u0/u09/royaumont_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f3c8d61cf99b367f09056e535e1c5e0ac279015bec0762c7f7267652d0cdbb3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royaumont_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

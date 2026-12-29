@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fujita_art_museum",
+  "kind": "static-structure",
+  "title": "Fujita Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fujita_art_museum",
+        "output": "assets/places/xn/xn0/fujita_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6674bc71c16ae887e6e9103dc2538655bfa035fb66d21c15469a20e2bc8e54a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fujita_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

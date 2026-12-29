@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.orpheum_theatre_memphis",
+  "kind": "static-structure",
+  "title": "Orpheum Theatre (Memphis)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.orpheum_theatre_memphis",
+        "output": "assets/places/9y/9yp/orpheum_theatre_memphis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5de4ec2770541c1b9bf1a55a15cf3e486c0627efb4aaa448cd972a9df6ed8b53"
+      }
+    ],
+    "generators": [
+      {
+        "id": "orpheum_theatre_memphis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

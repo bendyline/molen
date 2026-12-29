@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zhaohua_temple",
+  "kind": "static-structure",
+  "title": "Zhaohua Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zhaohua_temple",
+        "output": "assets/places/wx/wx1/zhaohua_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:056f4554f16c515d7d8fb9653ed8d78ce3e792302bcc4232736c92590203ac59"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zhaohua_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fukui_prefectural_varve_museum",
+  "kind": "static-structure",
+  "title": "Fukui Prefectural Varve Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fukui_prefectural_varve_museum",
+        "output": "assets/places/xn/xn2/fukui_prefectural_varve_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d87ee39c7bc28ee76539c33cfd98deace9c5b3d442d41ab12ff91fd23a10fb68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fukui_prefectural_varve_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

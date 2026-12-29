@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_khajeh",
+  "kind": "static-structure",
+  "title": "Mount Khajeh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_khajeh",
+        "output": "assets/places/tm/tme/mount_khajeh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:857391c71434fea7a071390ca1bdd58264c555a99db106de4042d366ea05b016"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_khajeh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

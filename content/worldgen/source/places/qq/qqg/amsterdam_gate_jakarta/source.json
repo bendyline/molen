@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amsterdam_gate_jakarta",
+  "kind": "static-structure",
+  "title": "The Gate That Outlasted Its Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amsterdam_gate_jakarta",
+        "output": "assets/places/qq/qqg/amsterdam_gate_jakarta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b7aeb059c0b8eddb53f3c2aacee4a486caff9655fbcc0f49e9343531eee2eb1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amsterdam_gate_jakarta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

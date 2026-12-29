@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsui_sing_lau_pagoda",
+  "kind": "static-structure",
+  "title": "Tsui Sing Lau Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsui_sing_lau_pagoda",
+        "output": "assets/places/we/wec/tsui_sing_lau_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6420e2ce2346c19ce430a5196906b36eb65ba71916e33947e77d78e5ca50407c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsui_sing_lau_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

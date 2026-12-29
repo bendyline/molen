@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.belem_museum_of_art",
+  "kind": "static-structure",
+  "title": "Belem Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.belem_museum_of_art",
+        "output": "assets/places/6z/6zt/belem_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04ac631d890bdabf340f4727341e70de4b1818e831fc0dce4484ecb8ca3a5075"
+      }
+    ],
+    "generators": [
+      {
+        "id": "belem_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

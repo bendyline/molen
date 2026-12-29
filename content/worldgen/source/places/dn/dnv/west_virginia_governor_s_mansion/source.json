@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.west_virginia_governor_s_mansion",
+  "kind": "static-structure",
+  "title": "West Virginia Governor's Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.west_virginia_governor_s_mansion",
+        "output": "assets/places/dn/dnv/west_virginia_governor_s_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ac2d0f641d2905bc2c2f7c5cdc003dc98634409d72b3ea7c7e9e6ac09364c9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "west_virginia_governor_s_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turn_point_light_station",
+  "kind": "static-structure",
+  "title": "Turn Point Light Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turn_point_light_station",
+        "output": "assets/places/c2/c28/turn_point_light_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b874ca81a2aaba49481e1f26cad1fd7129b12e094ff23df755fd0a8f7788fdc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turn_point_light_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

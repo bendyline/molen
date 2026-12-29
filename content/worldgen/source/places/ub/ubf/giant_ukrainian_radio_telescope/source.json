@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.giant_ukrainian_radio_telescope",
+  "kind": "static-structure",
+  "title": "Giant Ukrainian Radio Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.giant_ukrainian_radio_telescope",
+        "output": "assets/places/ub/ubf/giant_ukrainian_radio_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:702308efc86d5db0a097fdade1e75307024e1ddf1d65313876f20ce05ea1d71c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "giant_ukrainian_radio_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

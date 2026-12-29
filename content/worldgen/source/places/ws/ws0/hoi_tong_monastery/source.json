@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hoi_tong_monastery",
+  "kind": "static-structure",
+  "title": "Hoi Tong Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hoi_tong_monastery",
+        "output": "assets/places/ws/ws0/hoi_tong_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:200ca3f5d132bcc81abfb9e6f41c382c3818452466a0b58b06fbe94fa780175e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hoi_tong_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

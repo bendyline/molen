@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_hywyn_s_church_aberdaron",
+  "kind": "static-structure",
+  "title": "St Hywyn's Church, Aberdaron",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_hywyn_s_church_aberdaron",
+        "output": "assets/places/gc/gck/st_hywyn_s_church_aberdaron/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:08d58633fd8596a96410cf86381097fc1ce98c58cb9006591da63d68dcbc3ba5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_hywyn_s_church_aberdaron",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

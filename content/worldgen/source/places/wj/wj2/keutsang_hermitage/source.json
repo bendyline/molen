@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.keutsang_hermitage",
+  "kind": "static-structure",
+  "title": "Keutsang Hermitage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.keutsang_hermitage",
+        "output": "assets/places/wj/wj2/keutsang_hermitage/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c25ecbbae1ce86d9d931988a2f58cd8d006c45b8a6b59e8c37cf187552bfb1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "keutsang_hermitage",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.capa_house",
+  "kind": "static-structure",
+  "title": "Capa House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.capa_house",
+        "output": "assets/places/u3/u30/capa_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f8c62d8224192887ff7b05f75f9b82be10db1743ce4338ccd36ef791cfde848c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "capa_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

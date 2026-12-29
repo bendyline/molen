@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.evangelistria_church_piraeus",
+  "kind": "static-structure",
+  "title": "Evangelistria Church, Piraeus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.evangelistria_church_piraeus",
+        "output": "assets/places/sw/sw8/evangelistria_church_piraeus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f78b440e5847faf33d19e10647d735e1a4b4789d78589a026802912f489f12dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "evangelistria_church_piraeus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

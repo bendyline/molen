@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_transportation",
+  "kind": "static-structure",
+  "title": "National Museum of Transportation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_transportation",
+        "output": "assets/places/9y/9yz/national_museum_of_transportation/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46fba306ac2f9d1c73a00901327364ac9cf5887601b1baa4772b029f70c038e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_transportation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

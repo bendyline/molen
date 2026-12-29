@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fenerbahce_lighthouse",
+  "kind": "static-structure",
+  "title": "Fenerbahçe Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fenerbahce_lighthouse",
+        "output": "assets/places/sx/sxk/fenerbahce_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6fccdc8c56c02ba4fdc0e4a397597f592052a02887c38e9decda95514d5d4d4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fenerbahce_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

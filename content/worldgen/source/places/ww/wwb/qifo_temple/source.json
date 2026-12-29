@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qifo_temple",
+  "kind": "static-structure",
+  "title": "Qifo Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qifo_temple",
+        "output": "assets/places/ww/wwb/qifo_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4475ad08fd83f69bbf40f08bb52ea21f0a4c8a698d5744f6fb6f972f02522523"
+      }
+    ],
+    "generators": [
+      {
+        "id": "qifo_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

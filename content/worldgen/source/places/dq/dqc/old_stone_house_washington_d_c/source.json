@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_stone_house_washington_d_c",
+  "kind": "static-structure",
+  "title": "Old Stone House (Washington, D.C.)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_stone_house_washington_d_c",
+        "output": "assets/places/dq/dqc/old_stone_house_washington_d_c/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37a8fda06dfe0d05ee80f04e826e1a4ce2480ada0af2e4b8498ac6007c05dbf4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_stone_house_washington_d_c",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

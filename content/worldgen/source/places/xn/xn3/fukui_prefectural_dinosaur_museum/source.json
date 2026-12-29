@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fukui_prefectural_dinosaur_museum",
+  "kind": "static-structure",
+  "title": "Fukui Prefectural Dinosaur Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fukui_prefectural_dinosaur_museum",
+        "output": "assets/places/xn/xn3/fukui_prefectural_dinosaur_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41b33fe427be76b8103c85b36c94690dfcc4fd9eedf0eccb7cae1be41e908dd2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fukui_prefectural_dinosaur_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "id": "clitheroe_castle",
+  "title": "Clitheroe Castle",
+  "assetId": "molen.worldgen.structure.clitheroe_castle",
+  "quallaRank": 3436,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.39314571,
+    "latitude": 53.87079669
+  },
+  "visualBrief": "Clitheroe Castle. Roofless pale keep set on a low natural outcrop, broken opening in south wall and jagged flanking curtain over hillside.",
+  "referencePages": [
+    "https://qualla.com/a/clitheroe-castle-wp",
+    "https://www.openstreetmap.org/way/53573360",
+    "https://commons.wikimedia.org/wiki/File:Clitheroe_Castle_entrance_-_geograph.org.uk_-_2433572.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clitheroe_castle_buildings_-_geograph.org.uk_-_2436232.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clitheroe_castle_courtyard_buildings_and_keep_-_geograph.org.uk_-_2435313.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clitheroe_Castle.JPG",
+    "https://commons.wikimedia.org/wiki/File:Clitheroe_Castle_01.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8083/5270.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcw/clitheroe_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted.",
+    "The position of individual walls, opening widths and damaged edges are inferred, not an archaeological survey."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.940841674804688,
+      -0.8149999976158142,
+      -10.874371528625488
+    ],
+    "max": [
+      11.970000267028809,
+      16.860000610351562,
+      11.513564109802246
+    ]
+  },
+  "size": [
+    23.910841941833496,
+    17.675000607967377,
+    22.387935638427734
+  ],
+  "mesh": {
+    "triangles": 26382,
+    "vertices": 51782,
+    "materials": 3,
+    "bytes": 2183192,
+    "sha256": "sha256:eb3abd9f836a54a27eea47faa1550e548bc5be221d3878ea17ef659fa88a81c3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        14.387154769484383,
+        21.412571793794633,
+        23.761862253865658
+      ],
+      "lookAt": [
+        0.014579296112060547,
+        8.022500306367874,
+        0.3195962905883789
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2.9745845930969024,
+        14.000210791826248,
+        29.820916576600148
+      ],
+      "lookAt": [
+        0.014579296112060547,
+        8.022500306367874,
+        0.3195962905883789
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.988829846709969,
+        41.975895863771434,
+        5.150661052622729
+      ],
+      "lookAt": [
+        0.014579296112060547,
+        8.022500306367874,
+        0.3195962905883789
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.8149999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.014579296112060547,
+        8.022500306367874,
+        0.3195962905883789
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

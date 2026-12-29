@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ten_thousand_buddhas_monastery",
+  "kind": "static-structure",
+  "title": "Ten Thousand Buddhas Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ten_thousand_buddhas_monastery",
+        "output": "assets/places/we/wec/ten_thousand_buddhas_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88586498d97324aeee8ca17ee199f06ee9f5c00f4574f2a6d1965f3880a15dcb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ten_thousand_buddhas_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

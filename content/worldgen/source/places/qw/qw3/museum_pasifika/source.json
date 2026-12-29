@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_pasifika",
+  "kind": "static-structure",
+  "title": "Museum Pasifika",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_pasifika",
+        "output": "assets/places/qw/qw3/museum_pasifika/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8a64af074b958fc388606b7ef05e86830dd807f48f579e7b819271aabfd49d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_pasifika",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

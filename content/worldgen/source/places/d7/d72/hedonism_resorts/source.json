@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hedonism_resorts",
+  "kind": "static-structure",
+  "title": "Hedonism Resorts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hedonism_resorts",
+        "output": "assets/places/d7/d72/hedonism_resorts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:072d0564fd46dc7ed9161fb4e7a77a01a47b2249b5591a8c64e5f03becba61e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hedonism_resorts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

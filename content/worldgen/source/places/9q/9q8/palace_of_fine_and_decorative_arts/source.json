@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_fine_and_decorative_arts",
+  "kind": "static-structure",
+  "title": "Palace of Fine and Decorative Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_fine_and_decorative_arts",
+        "output": "assets/places/9q/9q8/palace_of_fine_and_decorative_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8ba6744d65d257ed6cdffed4fb4a98fd6a63968640b33e7be0ff9fc94884f8f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_fine_and_decorative_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

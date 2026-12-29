@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.selkirk_lift_bridge",
+  "kind": "static-structure",
+  "title": "Selkirk Lift Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.selkirk_lift_bridge",
+        "output": "assets/places/cb/cbg/selkirk_lift_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62f51e50196db07ff57091666cb92221f7ec01e85dd23a7b3d0326d7b43a3116"
+      }
+    ],
+    "generators": [
+      {
+        "id": "selkirk_lift_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

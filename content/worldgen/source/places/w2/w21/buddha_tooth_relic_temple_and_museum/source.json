@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.buddha_tooth_relic_temple_and_museum",
+  "kind": "static-structure",
+  "title": "Buddha Tooth Relic Temple and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.buddha_tooth_relic_temple_and_museum",
+        "output": "assets/places/w2/w21/buddha_tooth_relic_temple_and_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0009ca52088c5e63a3cb4e672844fe0a7508282e28275872daba2a7b4b751bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "buddha_tooth_relic_temple_and_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

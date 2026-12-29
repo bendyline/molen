@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edzell_castle",
+  "kind": "static-structure",
+  "title": "Edzell Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edzell_castle",
+        "output": "assets/places/gf/gfn/edzell_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8af522b1db86e56a43943321824669a004e7cf0b3c9c19b0aad892d131808b27"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edzell_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

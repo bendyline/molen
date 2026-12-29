@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.marble_arch_caves_global_geopark",
+  "kind": "static-structure",
+  "title": "Marble Arch Caves Global Geopark",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.marble_arch_caves_global_geopark",
+        "output": "assets/places/gc/gcd/marble_arch_caves_global_geopark/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65dbee2b99dcbed73429e91f9cef0aeb4132e65ef8b33a96d4d34f6229bb7677"
+      }
+    ],
+    "generators": [
+      {
+        "id": "marble_arch_caves_global_geopark",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

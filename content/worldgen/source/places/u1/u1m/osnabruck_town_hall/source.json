@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.osnabruck_town_hall",
+  "kind": "static-structure",
+  "title": "Osnabrück Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.osnabruck_town_hall",
+        "output": "assets/places/u1/u1m/osnabruck_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e34a3c30372eeb68c1de5d0e5a1e9e07c3b4a445bfce75962e12e83e2a0a45f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "osnabruck_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

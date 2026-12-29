@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_mila_i_arago",
+  "kind": "static-structure",
+  "title": "Palace of Milà i Aragó",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_mila_i_arago",
+        "output": "assets/places/ey/eyz/palace_of_mila_i_arago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c1578df21f38d835b46a36cf29a84a405f73a85a152e92718b7c116438cad509"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_mila_i_arago",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

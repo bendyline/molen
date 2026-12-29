@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mandarin_s_house",
+  "kind": "static-structure",
+  "title": "Mandarin's House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mandarin_s_house",
+        "output": "assets/places/we/web/mandarin_s_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94f2e40f3939a100c2a0e8c477d2faa008ffecd00e9ce5e1ec65c8455c82a3d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mandarin_s_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

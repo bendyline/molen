@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.evita_museum",
+  "kind": "static-structure",
+  "title": "Evita Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.evita_museum",
+        "output": "assets/places/69/69y/evita_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49b7dacb0066a86dae782cdebca86f786865d229a03d89c506d49f992ba0ef03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "evita_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

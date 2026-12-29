@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_shrine_of_st_mary_wilmington_north_carolina",
+  "kind": "static-structure",
+  "title": "Basilica Shrine of St. Mary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_shrine_of_st_mary_wilmington_north_carolina",
+        "output": "assets/places/dq/dq0/basilica_shrine_of_st_mary_wilmington_north_carolina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e3dcfef4af43cf2767235cdba610d3445ed8505b21d8cbe0fd8bc1d48dc1e026"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_shrine_of_st_mary_wilmington_north_carolina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

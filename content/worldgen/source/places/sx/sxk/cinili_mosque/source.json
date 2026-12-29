@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cinili_mosque",
+  "kind": "static-structure",
+  "title": "Çinili Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cinili_mosque",
+        "output": "assets/places/sx/sxk/cinili_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a05ae92891dfe1584c144d8f85fdb0288fce29952cc41b3560053948cb932545"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cinili_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

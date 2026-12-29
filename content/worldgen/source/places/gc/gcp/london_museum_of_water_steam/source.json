@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.london_museum_of_water_steam",
+  "kind": "static-structure",
+  "title": "London Museum of Water & Steam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.london_museum_of_water_steam",
+        "output": "assets/places/gc/gcp/london_museum_of_water_steam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0bffae2163332d72cb40ab919f4b4b2aabe433395552f7b951f80e7fdc742b25"
+      }
+    ],
+    "generators": [
+      {
+        "id": "london_museum_of_water_steam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

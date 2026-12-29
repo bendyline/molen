@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bridgewater_hall",
+  "kind": "static-structure",
+  "title": "Bridgewater Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bridgewater_hall",
+        "output": "assets/places/gc/gcw/bridgewater_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a93006622e14ddc82549f6c882812eb9da71226d40f9a0be01d3bb1a9489ad6c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bridgewater_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

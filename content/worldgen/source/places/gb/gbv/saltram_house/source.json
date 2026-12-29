@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saltram_house",
+  "kind": "static-structure",
+  "title": "Saltram House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saltram_house",
+        "output": "assets/places/gb/gbv/saltram_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aeef2c2b936c9cdc4e21e09ee8d1c564c3c1dd4f51f46de9029a6b313b5e6315"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saltram_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

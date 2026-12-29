@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.carrignacurra_castle",
+  "kind": "static-structure",
+  "title": "Carrignacurra Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.carrignacurra_castle",
+        "output": "assets/places/gc/gc1/carrignacurra_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab1d52e539a98112e5831a55419d25207f73450bd8a4189dec83844ab982e4c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "carrignacurra_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.derbent_lighthouse",
+  "kind": "static-structure",
+  "title": "Derbent Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.derbent_lighthouse",
+        "output": "assets/places/tp/tp6/derbent_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a518ba6d75600845f315e171947aadb54d5a36c88ce0f6ba36c7ac287ebe3a84"
+      }
+    ],
+    "generators": [
+      {
+        "id": "derbent_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

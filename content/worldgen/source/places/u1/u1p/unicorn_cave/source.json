@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.unicorn_cave",
+  "kind": "static-structure",
+  "title": "Unicorn Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.unicorn_cave",
+        "output": "assets/places/u1/u1p/unicorn_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:38fd0c4ede3dc0c4622ffaab678d08668d59e4c8e9cb7126cab131782ed1ab3e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "unicorn_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

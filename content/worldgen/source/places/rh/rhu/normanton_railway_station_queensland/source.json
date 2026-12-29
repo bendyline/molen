@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.normanton_railway_station_queensland",
+  "kind": "static-structure",
+  "title": "Normanton railway station, Queensland",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.normanton_railway_station_queensland",
+        "output": "assets/places/rh/rhu/normanton_railway_station_queensland/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd751cfed9ceadc5b305efdeee88d38bdb49c0bc989fdb8289edae5676575d1a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "normanton_railway_station_queensland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

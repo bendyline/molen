@@ -1,0 +1,243 @@
+{
+  "id": "fort_towson",
+  "title": "Fort Towson",
+  "assetId": "molen.worldgen.structure.fort_towson",
+  "quallaRank": 5215,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.25659494,
+    "latitude": 34.02953869
+  },
+  "visualBrief": "Fort Towson. Patchy foundations of one ruined range, aerial woodland context only.",
+  "referencePages": [
+    "https://qualla.com/a/fort-towson-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-95.2603995,34.0244542,-95.2523785,34.0311018",
+    "https://www.openstreetmap.org/way/1143412738",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3856/6543.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9y/9yh/fort_towson/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.515000343322754,
+      -0.4830000102519989,
+      -4.014999866485596
+    ],
+    "max": [
+      10.527000427246094,
+      1.7112209796905518,
+      4.0269999504089355
+    ]
+  },
+  "size": [
+    21.042000770568848,
+    2.1942209899425507,
+    8.041999816894531
+  ],
+  "mesh": {
+    "triangles": 1596,
+    "vertices": 3192,
+    "materials": 2,
+    "bytes": 136040,
+    "sha256": "sha256:a1c5994a9515524a151cd56ff41afc5077cdcac71c7d4929f51a0aa60dae0b2c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        12.65414287697591,
+        12.397630916237832,
+        20.635644939582367
+      ],
+      "lookAt": [
+        0.006000041961669922,
+        0.6141104847192764,
+        0.006000041961669922
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2.6108616311754083,
+        5.874610677361488,
+        25.967729273460964
+      ],
+      "lookAt": [
+        0.006000041961669922,
+        0.6141104847192764,
+        0.006000041961669922
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        4.383436193030874,
+        30.49375157892704,
+        4.257429945295296
+      ],
+      "lookAt": [
+        0.006000041961669922,
+        0.6141104847192764,
+        0.006000041961669922
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4830000102519989,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.006000041961669922,
+        0.6141104847192764,
+        0.006000041961669922
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

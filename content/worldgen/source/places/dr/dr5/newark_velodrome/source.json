@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newark_velodrome",
+  "kind": "static-structure",
+  "title": "Newark Velodrome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newark_velodrome",
+        "output": "assets/places/dr/dr5/newark_velodrome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f380ff9825752c177077b1c7701a3797ecbd32ed1c7b1113797b73cb9d7da104"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newark_velodrome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

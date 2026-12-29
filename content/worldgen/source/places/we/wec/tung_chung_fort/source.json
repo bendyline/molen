@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tung_chung_fort",
+  "kind": "static-structure",
+  "title": "Tung Chung Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tung_chung_fort",
+        "output": "assets/places/we/wec/tung_chung_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9143fd1ee07cb2f4fd6b387f2d39765e33b47f122562e22de25099e31ad550fd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tung_chung_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

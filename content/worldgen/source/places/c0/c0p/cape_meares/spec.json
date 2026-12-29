@@ -1,0 +1,170 @@
+{
+  "id": "cape_meares",
+  "title": "Cape Meares",
+  "assetId": "molen.worldgen.structure.cape_meares",
+  "quallaRank": 4236,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -123.978,
+    "latitude": 45.4863
+  },
+  "visualBrief": "Cape Meares. The blunt green tip has a nearly vertical dark northern side. Dense evergreen growth surrounds a lookout at a cliff edge.",
+  "referencePages": [
+    "https://qualla.com/a/cape-meares-wp",
+    "https://qualla.com/cape-meares/",
+    "https://commons.wikimedia.org/wiki/File:Cape_Meares_Oregon_overlook_deck_Oct_2024.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-123.9813635,45.4839419,-123.9746365,45.4886581",
+    "https://www.openstreetmap.org/#map=15/45.486300/-123.978000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5098/11724.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5099/11724.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2549/5862.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0p/cape_meares/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 525 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 236 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -262.5,
+      -48.77000045776367,
+      -262.5
+    ],
+    "max": [
+      262.5,
+      80.58529663085938,
+      262.5
+    ]
+  },
+  "size": [
+    525,
+    129.35529708862305,
+    525
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589340,
+    "sha256": "sha256:4617abd55ccef7cad072b7677e37abdc43455be0fd779ad76221136d0b54512c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -593.9093669423081,
+        372.90764808654785,
+        108.5620852700735
+      ],
+      "lookAt": [
+        0,
+        15.907648086547852,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -627.5529304952437,
+        147.15764808654785,
+        -173.14248302144608
+      ],
+      "lookAt": [
+        0,
+        15.907648086547852,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -138.3394497836432,
+        761.4076480865479,
+        63.578763227660026
+      ],
+      "lookAt": [
+        0,
+        15.907648086547852,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -48.77000045776367,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        15.907648086547852,
+        0
+      ]
+    },
+    "cameraYaw": -1.8399999999999999
+  }
+}

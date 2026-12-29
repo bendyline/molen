@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zhongshan_hall",
+  "kind": "static-structure",
+  "title": "Zhongshan Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zhongshan_hall",
+        "output": "assets/places/ws/wsq/zhongshan_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9cad8c77021365ad3622f9cd0016ce51582310107e8a6211b0fd52c1eebe2b97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zhongshan_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

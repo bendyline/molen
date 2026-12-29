@@ -1,0 +1,172 @@
+{
+  "id": "sunset_peak_hong_kong",
+  "title": "Sunset Peak (Hong Kong)",
+  "assetId": "molen.worldgen.structure.sunset_peak_hong_kong",
+  "quallaRank": 3689,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.956,
+    "latitude": 22.2583
+  },
+  "visualBrief": "Sunset Peak (Hong Kong). A brown central opening stands out from the greener crags. A russet summit rises sharply above dark green flanks toward the sea.",
+  "referencePages": [
+    "https://qualla.com/a/sunset-peak-hong-kong-wp",
+    "https://qualla.com/sunset-peak-hong-kong/",
+    "https://commons.wikimedia.org/wiki/File:Sunset_Peak_on_a_Sunny_Day.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=113.9383343,22.2419507,113.9736657,22.2746493",
+    "https://www.openstreetmap.org/#map=14/22.258300/113.956000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6688/3575.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6688/3576.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6689/3575.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6689/3576.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13378/7152.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/sunset_peak_hong_kong/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3640 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1820,
+      -779.0900268554688,
+      -1820
+    ],
+    "max": [
+      1820,
+      83.69039916992188,
+      1820
+    ]
+  },
+  "size": [
+    3640,
+    862.7804260253906,
+    3640
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:30e082e767558e3870d76e7fb6e5b1036337f4a7f9e3baca5962effc580751a4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -666.9060128872336,
+        2127.500186157227,
+        4132.533408210374
+      ],
+      "lookAt": [
+        0,
+        -347.69981384277344,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2585.6945679095325,
+        562.3001861572266,
+        3699.563293347356
+      ],
+      "lookAt": [
+        0,
+        -347.69981384277344,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        94.87579653342046,
+        4821.100186157227,
+        1051.327704967461
+      ],
+      "lookAt": [
+        0,
+        -347.69981384277344,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -779.0900268554688,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        -347.69981384277344,
+        0
+      ]
+    },
+    "cameraYaw": -0.61
+  }
+}

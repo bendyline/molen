@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_archaeology_and_anthropology_university_of_cambridge",
+  "kind": "static-structure",
+  "title": "Museum of Archaeology and Anthropology, University of Cambridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_archaeology_and_anthropology_university_of_cambridge",
+        "output": "assets/places/u1/u12/museum_of_archaeology_and_anthropology_university_of_cambridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:551036df3c2c92fdffe8aaf84d3b40d9e4611b68aa495a2d3340ec25c0fef65b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_archaeology_and_anthropology_university_of_cambridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

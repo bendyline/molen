@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.montgo_massif",
+  "kind": "static-structure",
+  "title": "Montgó Massif",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.montgo_massif",
+        "output": "assets/places/sn/snb/montgo_massif/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:06c63a91ede38eaf1a8138519193e352691a143467a55167a7f2c450e164d18c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "montgo_massif",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

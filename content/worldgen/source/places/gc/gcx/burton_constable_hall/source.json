@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.burton_constable_hall",
+  "kind": "static-structure",
+  "title": "Burton Constable Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.burton_constable_hall",
+        "output": "assets/places/gc/gcx/burton_constable_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c961ec9857005c3c2201a00acb39eb6e5235c0000663c17ca8ebf2e24aa52904"
+      }
+    ],
+    "generators": [
+      {
+        "id": "burton_constable_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

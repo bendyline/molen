@@ -1,0 +1,294 @@
+{
+  "id": "skye_bridge",
+  "title": "Skye Bridge",
+  "assetId": "molen.worldgen.structure.skye_bridge",
+  "quallaRank": 2964,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.739936,
+    "latitude": 57.2799428
+  },
+  "visualBrief": "Shallow rising concrete haunches on widely spaced piers.",
+  "referencePages": [
+    "https://qualla.com/a/skye-bridge-wp",
+    "https://en.wikipedia.org/w/index.php?oldid=1381462531",
+    "https://commons.wikimedia.org/wiki/File:Over_the_bridge_to_Skye_2017-05-22.jpg",
+    "https://www.openstreetmap.org/way/31962991",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7930/4996.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7930/4995.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.28,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gf5/skye_bridge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 570 m.",
+    "Approximate model envelope 570 × 10 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
+    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -286.99200439453125,
+      -42,
+      -7.780481338500977
+    ],
+    "max": [
+      286.99200439453125,
+      32.97895431518555,
+      5.098256587982178
+    ]
+  },
+  "size": [
+    573.9840087890625,
+    74.97895431518555,
+    12.878737926483154
+  ],
+  "mesh": {
+    "triangles": 63792,
+    "vertices": 128160,
+    "materials": 2,
+    "bytes": 5381260,
+    "sha256": "sha256:2021f37cc48adadf959655808b0710bc33a189e25d417d24546b87c2156ff6b0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        213.8948439269697,
+        248.0424410247803,
+        623.1240409707569
+      ],
+      "lookAt": [
+        0,
+        -4.510522842407227,
+        -1.3411123752593994
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -85.20398687444464,
+        138.9854793548584,
+        705.2806757768159
+      ],
+      "lookAt": [
+        0,
+        -4.510522842407227,
+        -1.3411123752593994
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        91.22152308412738,
+        810.5467696380615,
+        137.89258127492653
+      ],
+      "lookAt": [
+        0,
+        -4.510522842407227,
+        -1.3411123752593994
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -42,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -4.510522842407227,
+        -1.3411123752593994
+      ]
+    },
+    "cameraYaw": -0.12
+  }
+}

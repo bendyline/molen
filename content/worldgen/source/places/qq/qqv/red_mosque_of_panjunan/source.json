@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.red_mosque_of_panjunan",
+  "kind": "static-structure",
+  "title": "Red Mosque of Panjunan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.red_mosque_of_panjunan",
+        "output": "assets/places/qq/qqv/red_mosque_of_panjunan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:033ed6e418703ccf49312aabe32122bc3d9358f1cbacbed19d18de8e66f3607e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "red_mosque_of_panjunan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

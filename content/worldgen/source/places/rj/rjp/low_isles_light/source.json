@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.low_isles_light",
+  "kind": "static-structure",
+  "title": "Low Isles Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.low_isles_light",
+        "output": "assets/places/rj/rjp/low_isles_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8908bf9c09804a37c101e0c1eb0513f662752826c234affbda885572772dbdd3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "low_isles_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

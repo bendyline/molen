@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fukiware_falls",
+  "kind": "static-structure",
+  "title": "Fukiware Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fukiware_falls",
+        "output": "assets/places/xn/xnd/fukiware_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:98c3a5c582c5c35c37abdf56218695b62a8f1f7253169da658ae4a659bdada0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fukiware_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

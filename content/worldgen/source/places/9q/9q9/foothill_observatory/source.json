@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.foothill_observatory",
+  "kind": "static-structure",
+  "title": "Foothill Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.foothill_observatory",
+        "output": "assets/places/9q/9q9/foothill_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1818581e4a460149d4222dc5c3e9d82d8e46ce67fe060e0e8c09800971c41cbd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "foothill_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

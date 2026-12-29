@@ -1,0 +1,301 @@
+{
+  "id": "victoria_bridge_montreal",
+  "title": "Victoria Bridge, Montreal",
+  "assetId": "molen.worldgen.structure.victoria_bridge_montreal",
+  "quallaRank": 5858,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.5264302,
+    "latitude": 45.4926379
+  },
+  "visualBrief": "Repeated iron rail trusses on stone piers with side road decks.",
+  "referencePages": [
+    "https://qualla.com/a/victoria-bridge-montreal-wp",
+    "https://en.wikipedia.org/w/index.php?oldid=1390947027",
+    "https://commons.wikimedia.org/wiki/File:Montreal_Victoria_Bridge.jpg",
+    "https://www.openstreetmap.org/way/10660428",
+    "https://www.openstreetmap.org/way/13499798",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4845/5862.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4845/5861.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4846/5861.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.28,
+        "metallic": 0.21
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.21
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f2/f25/victoria_bridge_montreal/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.28,
+            "metallic": 0.21
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.21
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 2750 m.",
+    "Approximate model envelope 2750 × 16 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
+    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1376.9090576171875,
+      -20,
+      -41.026309967041016
+    ],
+    "max": [
+      1376.9432373046875,
+      12.899999618530273,
+      46.03496551513672
+    ]
+  },
+  "size": [
+    2753.852294921875,
+    32.89999961853027,
+    87.06127548217773
+  ],
+  "mesh": {
+    "triangles": 63800,
+    "vertices": 128432,
+    "materials": 3,
+    "bytes": 5391612,
+    "sha256": "sha256:c21aca315a86181e7f9b6d310cae764f241b5071feb2c3b1d85845edf61f1ad2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1026.2387228521889,
+        1208.14500957489,
+        2998.5543384158022
+      ],
+      "lookAt": [
+        0.01708984375,
+        -3.5500001907348633,
+        2.5043277740478516
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -408.7733837544647,
+        684.9130735397339,
+        3392.7242697019356
+      ],
+      "lookAt": [
+        0.01708984375,
+        -3.5500001907348633,
+        2.5043277740478516
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        437.67841288561226,
+        3906.9202585983276,
+        670.5177583188052
+      ],
+      "lookAt": [
+        0.01708984375,
+        -3.5500001907348633,
+        2.5043277740478516
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -20,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0.01708984375,
+        -3.5500001907348633,
+        2.5043277740478516
+      ]
+    },
+    "cameraYaw": -0.12
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.flamborough_head_lighthouse",
+  "kind": "static-structure",
+  "title": "Flamborough Head Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.flamborough_head_lighthouse",
+        "output": "assets/places/gc/gcx/flamborough_head_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eff4f8240be706ea95802ac69546d5b0f95ee820843125ba2fea2072a2b72bc3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "flamborough_head_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

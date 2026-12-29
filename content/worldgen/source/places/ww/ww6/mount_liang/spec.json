@@ -1,0 +1,167 @@
+{
+  "id": "mount_liang",
+  "title": "Mount Liang",
+  "assetId": "molen.worldgen.structure.mount_liang",
+  "quallaRank": 3632,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.09253,
+    "latitude": 35.786628
+  },
+  "visualBrief": "Mount Liang. An elongated green ridge divides strips of lighter urban development. Several rounded wooded knolls share a low skyline.",
+  "referencePages": [
+    "https://qualla.com/a/mount-liang-wp",
+    "https://qualla.com/mount-liang/",
+    "https://commons.wikimedia.org/wiki/File:Shuipo_Liangshan_(2910779405).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=116.0843907,35.7800254,116.1006693,35.7932306",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13475/6445.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13475/6446.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/ww6/mount_liang/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -118.72000122070312,
+      -735
+    ],
+    "max": [
+      735,
+      37.48859786987305,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    156.20859909057617,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:586b8154e6b6d354d79eccd82bedcc0d55107523bd2f5c44c1642d678030574c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -319.2659619577742,
+        958.984298324585,
+        1660.0781594657453
+      ],
+      "lookAt": [
+        0,
+        -40.61570167541504,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1088.5678505153683,
+        326.88429832458496,
+        1462.0601474714888
+      ],
+      "lookAt": [
+        0,
+        -40.61570167541504,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        25.562655962187225,
+        2046.784298324585,
+        425.5328901743775
+      ],
+      "lookAt": [
+        0,
+        -40.61570167541504,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -118.72000122070312,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -40.61570167541504,
+        0
+      ]
+    },
+    "cameraYaw": -0.64
+  }
+}

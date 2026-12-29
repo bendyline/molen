@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lower_se_san_2_dam",
+  "kind": "static-structure",
+  "title": "Lower Se San 2 Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lower_se_san_2_dam",
+        "output": "assets/places/w6/w67/lower_se_san_2_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efb5741aa82b7ba29c4e242659e6ad47eb14bd71adcc0ffff1b5e1e66d3092ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lower_se_san_2_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

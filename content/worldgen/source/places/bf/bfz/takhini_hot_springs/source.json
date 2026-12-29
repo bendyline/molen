@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.takhini_hot_springs",
+  "kind": "static-structure",
+  "title": "Takhini Hot Springs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.takhini_hot_springs",
+        "output": "assets/places/bf/bfz/takhini_hot_springs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64ca4aeba2ba067964c26d15b4dc1f399b3ae50c88fca03f836b24ce335b8782"
+      }
+    ],
+    "generators": [
+      {
+        "id": "takhini_hot_springs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

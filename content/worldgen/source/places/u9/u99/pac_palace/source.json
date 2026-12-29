@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pac_palace",
+  "kind": "static-structure",
+  "title": "Pac Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pac_palace",
+        "output": "assets/places/u9/u99/pac_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01f0fd429e49efb4429b5542701eb5ac6bdd0bd2f5ef78bcb67cdecf13c20b04"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pac_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

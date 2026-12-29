@@ -1,0 +1,170 @@
+{
+  "id": "red_mountain_birmingham",
+  "title": "Red Mountain (Birmingham)",
+  "assetId": "molen.worldgen.structure.red_mountain_birmingham",
+  "quallaRank": 4128,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -86.8064,
+    "latitude": 33.4867
+  },
+  "visualBrief": "Red Mountain (Birmingham). A long green strip divides densely built neighbourhoods. Dark trees frame the pale memorial grounds on the ridge.",
+  "referencePages": [
+    "https://qualla.com/a/red-mountain-birmingham-wp",
+    "https://qualla.com/red-mountain-birmingham/",
+    "https://commons.wikimedia.org/wiki/File:Vulcan_Center_at_the_top_of_Red_Mountain_in_Birmingham_Alabama.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-86.8164170,33.4783457,-86.7963830,33.4950543",
+    "https://www.openstreetmap.org/#map=15/33.486700/-86.806400",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4240/6572.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4240/6573.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4241/6572.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4241/6573.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dj/djf/red_mountain_birmingham/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1860 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -930,
+      -117.01000213623047,
+      -930
+    ],
+    "max": [
+      930,
+      19.82040023803711,
+      930
+    ]
+  },
+  "size": [
+    1860,
+    136.83040237426758,
+    1860
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:d28d1460e7b79ddb0d000dbe097a985cd15d1cec0e0dca682cc4420558849bf1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        693.1280377366234,
+        1216.2051990509035,
+        2023.5845728072195
+      ],
+      "lookAt": [
+        0,
+        -48.59480094909668,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -276.1042348911636,
+        416.4051990509033,
+        2289.813837733357
+      ],
+      "lookAt": [
+        0,
+        -48.59480094909668,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        295.6041115055366,
+        2592.605199050903,
+        451.1879533642518
+      ],
+      "lookAt": [
+        0,
+        -48.59480094909668,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -117.01000213623047,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -48.59480094909668,
+        0
+      ]
+    },
+    "cameraYaw": -0.12
+  }
+}

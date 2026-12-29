@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kauhako_crater",
+  "kind": "static-structure",
+  "title": "Kauhako Crater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kauhako_crater",
+        "output": "assets/places/8e/8eb/kauhako_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bcd999455607321a1be90b00e372b21b9d07772b806714763e46440e6b4793b3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kauhako_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

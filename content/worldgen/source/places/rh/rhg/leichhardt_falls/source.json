@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leichhardt_falls",
+  "kind": "static-structure",
+  "title": "Leichhardt Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leichhardt_falls",
+        "output": "assets/places/rh/rhg/leichhardt_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc09f5aaca0acc1161fe3f1b86ebc750fb3c67238f0d0c96d2742d3f04e4b7bb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leichhardt_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

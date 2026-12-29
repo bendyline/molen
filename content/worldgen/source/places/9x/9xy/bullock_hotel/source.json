@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bullock_hotel",
+  "kind": "static-structure",
+  "title": "Bullock Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bullock_hotel",
+        "output": "assets/places/9x/9xy/bullock_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af3121ba3d2768eae0c688e1b7ad44f39507eccaf106be2a3d25f47d57ca8cbb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bullock_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

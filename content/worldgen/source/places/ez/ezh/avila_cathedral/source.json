@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avila_cathedral",
+  "kind": "static-structure",
+  "title": "Ávila Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avila_cathedral",
+        "output": "assets/places/ez/ezh/avila_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d22a4aa66ac68e3d6009d2f6c9d987d67a52bb6a7edf731e6e45090d5f47e142"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avila_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

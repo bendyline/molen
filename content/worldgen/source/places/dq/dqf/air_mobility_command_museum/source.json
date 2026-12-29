@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.air_mobility_command_museum",
+  "kind": "static-structure",
+  "title": "Air Mobility Command Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.air_mobility_command_museum",
+        "output": "assets/places/dq/dqf/air_mobility_command_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e7cf4e0a76060821d6326e4c8062f2830fc6a04e121d01f080f8069e56a4a0a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "air_mobility_command_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

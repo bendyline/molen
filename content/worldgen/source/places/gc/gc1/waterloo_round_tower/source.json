@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.waterloo_round_tower",
+  "kind": "static-structure",
+  "title": "Waterloo Round Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.waterloo_round_tower",
+        "output": "assets/places/gc/gc1/waterloo_round_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e0c709bf73405a3fc204e45ec17486eccb087d786baaea92e444a20a83d4028"
+      }
+    ],
+    "generators": [
+      {
+        "id": "waterloo_round_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

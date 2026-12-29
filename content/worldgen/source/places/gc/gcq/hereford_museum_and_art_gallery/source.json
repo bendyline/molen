@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hereford_museum_and_art_gallery",
+  "kind": "static-structure",
+  "title": "Hereford Museum and Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hereford_museum_and_art_gallery",
+        "output": "assets/places/gc/gcq/hereford_museum_and_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:edc4cfa1e5f83da2f16f4f1e7a4ce31db2e56c0dbb817d2eeef7ff87b0f20176"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hereford_museum_and_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

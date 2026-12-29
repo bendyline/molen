@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_collinson",
+  "kind": "static-structure",
+  "title": "Cape Collinson",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_collinson",
+        "output": "assets/places/we/wec/cape_collinson/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:445d4e8911b35930d33e770adb12a03b2759fc2b4e1658826380349849cbc59f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_collinson",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "puig_de_massanella",
+  "title": "Puig de Massanella",
+  "assetId": "molen.worldgen.structure.puig_de_massanella",
+  "quallaRank": 2824,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.85297,
+    "latitude": 39.806
+  },
+  "visualBrief": "Puig de Massanella. A narrow wooded gully curves around the pale summit plateau. The broken pale summit ridge carries sparse grass and scrub beneath bare limestone outcrops.",
+  "referencePages": [
+    "https://qualla.com/a/puig-de-massanella-wp",
+    "https://qualla.com/puig-de-massanella/",
+    "https://commons.wikimedia.org/wiki/File:Mallorca_2009.05.28_026.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=2.8287060,39.7873600,2.8772340,39.8246400",
+    "https://www.openstreetmap.org/#map=14/39.806000/2.852970",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4160/3106.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4160/3107.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4161/3106.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4161/3107.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8321/6214.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sp/sp4/puig_de_massanella/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4150 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2075,
+      -922.9199829101562,
+      -2075
+    ],
+    "max": [
+      2075,
+      0,
+      2075
+    ]
+  },
+  "size": [
+    4150,
+    922.9199829101562,
+    4150
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589320,
+    "sha256": "sha256:f9ca6f93991c1550fa9e05d4760490dfce4545e10b19c47eb7efe43fffd722d3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3074.52891234188,
+        2360.540008544922,
+        3650.209338815221
+      ],
+      "lookAt": [
+        0,
+        -461.4599914550781,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4697.083236580641,
+        576.0400085449219,
+        2102.0763707898736
+      ],
+      "lookAt": [
+        0,
+        -461.4599914550781,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -523.4810203028654,
+        5431.540008544922,
+        1083.6880876814466
+      ],
+      "lookAt": [
+        0,
+        -461.4599914550781,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -922.9199829101562,
+    "scale": 29,
+    "focus": {
+      "center": [
+        0,
+        -461.4599914550781,
+        0
+      ]
+    },
+    "cameraYaw": -1.15
+  }
+}

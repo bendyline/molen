@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.strumble_head_lighthouse",
+  "kind": "static-structure",
+  "title": "Strumble Head Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.strumble_head_lighthouse",
+        "output": "assets/places/gc/gch/strumble_head_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9144a5cbce42183549c830a647dcc4f53fb5d2c18fda71d65a77d2f71462e3de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "strumble_head_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

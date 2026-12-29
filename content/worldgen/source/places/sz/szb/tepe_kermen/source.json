@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tepe_kermen",
+  "kind": "static-structure",
+  "title": "Tepe-Kermen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tepe_kermen",
+        "output": "assets/places/sz/szb/tepe_kermen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9d3e76929f669adb2b773b29909ee0b4a498537d8507b8a91cfacf22f83d814"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tepe_kermen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

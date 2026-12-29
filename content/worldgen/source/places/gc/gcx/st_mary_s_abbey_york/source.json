@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_mary_s_abbey_york",
+  "kind": "static-structure",
+  "title": "St Mary's Abbey, York",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_mary_s_abbey_york",
+        "output": "assets/places/gc/gcx/st_mary_s_abbey_york/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ffe564392f06fff93d1287c624cd6847f19a8c786574b2ae6804ccf430cc31f6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_mary_s_abbey_york",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.benaroya_hall",
+  "kind": "static-structure",
+  "title": "Benaroya Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.benaroya_hall",
+        "output": "assets/places/c2/c23/benaroya_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0845d01f8b2b44bc85069e9c8462f4374fb18793d4642a089fa2a6dc139ae1e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "benaroya_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

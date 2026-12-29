@@ -1,0 +1,254 @@
+{
+  "id": "liesborn_abbey",
+  "title": "Liesborn Abbey",
+  "assetId": "molen.worldgen.structure.liesborn_abbey",
+  "quallaRank": 4061,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.2599101,
+    "latitude": 51.71247734
+  },
+  "visualBrief": "Liesborn Abbey. Green peaked belfry over the stone church beside the former abbey range.",
+  "referencePages": [
+    "https://qualla.com/a/liesborn-abbey-wp",
+    "https://commons.wikimedia.org/wiki/File:Abtei_Liesborn_mit_Kirche_2009.JPG",
+    "https://commons.wikimedia.org/wiki/File:Liesborn,_S%C3%BCdfl%C3%BCgel_der_Abtei_und_Kirche.jpg",
+    "https://www.openstreetmap.org/way/91794512",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8567/5433.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1j/liesborn_abbey/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.793121337890625,
+      -0.8299999833106995,
+      -29.11250114440918
+    ],
+    "max": [
+      16.793121337890625,
+      28.028600692749023,
+      29.51239585876465
+    ]
+  },
+  "size": [
+    33.58624267578125,
+    28.858600676059723,
+    58.62489700317383
+  ],
+  "mesh": {
+    "triangles": 59254,
+    "vertices": 117286,
+    "materials": 4,
+    "bytes": 4936264,
+    "sha256": "sha256:92183d5e50a78d998813d2c8c3e8ad4431c86ec8df9f10fade75e5085a2eb58e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        35.23885770507437,
+        46.42924267649651,
+        57.67598400035902
+      ],
+      "lookAt": [
+        0,
+        13.599300354719162,
+        0.19994735717773438
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        7.2573774728100995,
+        28.25552460551262,
+        72.53164807404771
+      ],
+      "lookAt": [
+        0,
+        13.599300354719162,
+        0.19994735717773438
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        12.195928813639338,
+        96.846654099226,
+        12.044811489478077
+      ],
+      "lookAt": [
+        0,
+        13.599300354719162,
+        0.19994735717773438
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.8299999833106995,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        13.599300354719162,
+        0.19994735717773438
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

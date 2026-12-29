@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.washington_old_hall",
+  "kind": "static-structure",
+  "title": "Washington Old Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.washington_old_hall",
+        "output": "assets/places/gc/gcy/washington_old_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:34b68c9a8cc3d0b1366fd89fecd88f94abe5ca19ec77a0337dc9d429d72a8804"
+      }
+    ],
+    "generators": [
+      {
+        "id": "washington_old_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

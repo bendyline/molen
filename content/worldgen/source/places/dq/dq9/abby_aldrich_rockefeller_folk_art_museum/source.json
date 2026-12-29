@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abby_aldrich_rockefeller_folk_art_museum",
+  "kind": "static-structure",
+  "title": "Abby Aldrich Rockefeller Folk Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abby_aldrich_rockefeller_folk_art_museum",
+        "output": "assets/places/dq/dq9/abby_aldrich_rockefeller_folk_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ab115b0300fb01def9dc09a3adef1c1cdee69fa1d8e2e1e1492417662b4c262"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abby_aldrich_rockefeller_folk_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

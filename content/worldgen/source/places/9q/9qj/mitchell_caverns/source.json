@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mitchell_caverns",
+  "kind": "static-structure",
+  "title": "Mitchell Caverns",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mitchell_caverns",
+        "output": "assets/places/9q/9qj/mitchell_caverns/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:56afc3d4324881ebcb7a53d5959aba0df792dabfe1a7820f9b5acf9d8b7b740c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mitchell_caverns",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yosemite_valley_chapel",
+  "kind": "static-structure",
+  "title": "Yosemite Valley Chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yosemite_valley_chapel",
+        "output": "assets/places/9q/9qd/yosemite_valley_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b08acc4c274ac04cf09da124da458fe843543a2d2148148742c33b9c0068342"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yosemite_valley_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

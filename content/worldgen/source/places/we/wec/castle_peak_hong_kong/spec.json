@@ -1,0 +1,171 @@
+{
+  "id": "castle_peak_hong_kong",
+  "title": "Castle Peak (Hong Kong)",
+  "assetId": "molen.worldgen.structure.castle_peak_hong_kong",
+  "quallaRank": 3429,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.9533129,
+    "latitude": 22.3882767
+  },
+  "visualBrief": "Castle Peak (Hong Kong). Pale cuts cross the green summit ridge and descend to the west. Dark rock ribs protrude through steep grassy slopes above a winding path.",
+  "referencePages": [
+    "https://qualla.com/a/castle-peak-hong-kong-wp",
+    "https://qualla.com/castle-peak-hong-kong/",
+    "https://commons.wikimedia.org/wiki/File:Castle_Peak,_Hong_Kong_1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=113.9436460,22.3793385,113.9629798,22.3972149",
+    "https://www.openstreetmap.org/#map=15/22.388277/113.953313",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13377/7145.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13377/7146.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13378/7145.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13378/7146.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/castle_peak_hong_kong/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1990 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -995,
+      -587.969970703125,
+      -995
+    ],
+    "max": [
+      995,
+      0,
+      995
+    ]
+  },
+  "size": [
+    1990,
+    587.969970703125,
+    1990
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589316,
+    "sha256": "sha256:e7aef8704f8db74ad6e663dce3ec7e415b9f6dd5aa2f5c8834a977d6feb5e197"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -806.1795828500433,
+        1059.2150146484375,
+        2141.7998809869537
+      ],
+      "lookAt": [
+        0,
+        -293.9849853515625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1787.251031475764,
+        203.5150146484375,
+        1701.406333151731
+      ],
+      "lookAt": [
+        0,
+        -293.9849853515625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -63.35305741313357,
+        2531.815014648437,
+        573.6120641308097
+      ],
+      "lookAt": [
+        0,
+        -293.9849853515625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -587.969970703125,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        -293.9849853515625,
+        0
+      ]
+    },
+    "cameraYaw": -0.81
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.florida_governor_s_mansion",
+  "kind": "static-structure",
+  "title": "Florida Governor's Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.florida_governor_s_mansion",
+        "output": "assets/places/dj/djk/florida_governor_s_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad83c04ee48d19335b317bafcd18aa5233f2f921a61b34a5114a4ba6b9876987"
+      }
+    ],
+    "generators": [
+      {
+        "id": "florida_governor_s_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

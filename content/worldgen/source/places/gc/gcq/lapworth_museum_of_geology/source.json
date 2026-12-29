@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lapworth_museum_of_geology",
+  "kind": "static-structure",
+  "title": "Lapworth Museum of Geology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lapworth_museum_of_geology",
+        "output": "assets/places/gc/gcq/lapworth_museum_of_geology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:44302f3f329aec0062a529019f7e1e4514708f69752004f38bde79b2d408901a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lapworth_museum_of_geology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

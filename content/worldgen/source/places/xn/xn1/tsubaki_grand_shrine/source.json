@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsubaki_grand_shrine",
+  "kind": "static-structure",
+  "title": "Tsubaki Grand Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsubaki_grand_shrine",
+        "output": "assets/places/xn/xn1/tsubaki_grand_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b967f932e8c347b8fd8881c03d979b3e5845990122e43de150b6f016f6a2f7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsubaki_grand_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

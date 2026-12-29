@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.changhua_railway_hospital",
+  "kind": "static-structure",
+  "title": "Changhua Railway Hospital",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.changhua_railway_hospital",
+        "output": "assets/places/ws/wsm/changhua_railway_hospital/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dfafc6f676c9b93eaa14f3277bc79b89a957aa847022f5e407322cbcc93e48f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "changhua_railway_hospital",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

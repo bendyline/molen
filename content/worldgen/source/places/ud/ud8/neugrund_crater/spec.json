@@ -1,0 +1,166 @@
+{
+  "id": "neugrund_crater",
+  "title": "Neugrund crater",
+  "assetId": "molen.worldgen.structure.neugrund_crater",
+  "quallaRank": 2717,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.5166667,
+    "latitude": 59.3333333
+  },
+  "visualBrief": "The Gulf of Finland surface is uniformly dark with only a wedge of island coast visible to the southwest. Bathymetry gives the real shallow bank, rather than a hypothetical unfilled impact bowl.",
+  "referencePages": [
+    "https://qualla.com/a/neugrund-crater-wp",
+    "https://qualla.com/neugrund-crater/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=23.4065882,59.2771886,23.6267452,59.3894780",
+    "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E015_surface.tif",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9262/4817.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ud/ud8/neugrund_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Offline bathymetric relief, with colours derived from depth. Elevations interpolated from the source cells. Not for navigation."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6250,
+      -128.8000030517578,
+      -6250
+    ],
+    "max": [
+      6250,
+      8.606956481933594,
+      6250
+    ]
+  },
+  "size": [
+    12500,
+    137.4069595336914,
+    12500
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:11d7b654b11f10ab4ff67fdf4acbdcfe71672e96d52a39d433062abb943cc20a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        13729.57479902995,
+        10814.903476715088,
+        4259.037548301457
+      ],
+      "lookAt": [
+        0,
+        -60.09652328491211,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        11332.760360766886,
+        3064.903476715088,
+        10574.42871295801
+      ],
+      "lookAt": [
+        0,
+        -60.09652328491211,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3620.3242719114883,
+        17689.903476715088,
+        184.05750788422452
+      ],
+      "lookAt": [
+        0,
+        -60.09652328491211,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -128.8000030517578,
+    "scale": 87,
+    "focus": {
+      "center": [
+        0,
+        -60.09652328491211,
+        0
+      ]
+    },
+    "cameraYaw": 0.8200000000000001
+  }
+}

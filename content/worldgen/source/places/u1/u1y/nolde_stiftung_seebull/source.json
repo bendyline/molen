@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nolde_stiftung_seebull",
+  "kind": "static-structure",
+  "title": "Nolde Stiftung Seebüll",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nolde_stiftung_seebull",
+        "output": "assets/places/u1/u1y/nolde_stiftung_seebull/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b55af68178d528ac50a641a180542b2d68d036b164b42d55a3b0170db479ab4a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nolde_stiftung_seebull",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

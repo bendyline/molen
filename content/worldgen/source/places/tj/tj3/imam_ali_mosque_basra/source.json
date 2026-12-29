@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.imam_ali_mosque_basra",
+  "kind": "static-structure",
+  "title": "Imam Ali Mosque (Basra)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.imam_ali_mosque_basra",
+        "output": "assets/places/tj/tj3/imam_ali_mosque_basra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7e9972705e8f411b3155f2a85964b7be9ea7676b6a2154f51b4a4907651253c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "imam_ali_mosque_basra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.firefighters_museum_of_alcoy",
+  "kind": "static-structure",
+  "title": "Firefighters Museum of Alcoy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.firefighters_museum_of_alcoy",
+        "output": "assets/places/ey/eyz/firefighters_museum_of_alcoy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28ab38b1e3f7fae35132ca6111a7f8d719966a2d3ed961b86c30159d6e9e0043"
+      }
+    ],
+    "generators": [
+      {
+        "id": "firefighters_museum_of_alcoy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

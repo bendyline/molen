@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.statue_of_louis_agassiz",
+  "kind": "static-structure",
+  "title": "Statue of Louis Agassiz",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.statue_of_louis_agassiz",
+        "output": "assets/places/9q/9q9/statue_of_louis_agassiz/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e54fa2bd971ef95d7cc510c04f4b5ad926b9d07f0a6e729f16cc21523198b6d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "statue_of_louis_agassiz",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

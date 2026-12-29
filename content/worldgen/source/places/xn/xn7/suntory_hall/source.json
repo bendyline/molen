@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suntory_hall",
+  "kind": "static-structure",
+  "title": "Suntory Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suntory_hall",
+        "output": "assets/places/xn/xn7/suntory_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:298a52d4b790aeb5e65706e26f9c5f00d416bcdfcf7eec2810ae58a4b2567f3d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suntory_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

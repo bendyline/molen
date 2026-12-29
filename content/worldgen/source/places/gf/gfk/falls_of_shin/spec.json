@@ -1,0 +1,173 @@
+{
+  "id": "falls_of_shin",
+  "title": "Falls of Shin",
+  "assetId": "molen.worldgen.structure.falls_of_shin",
+  "quallaRank": 4279,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.407249,
+    "latitude": 57.960499
+  },
+  "visualBrief": "Falls of Shin. The south-running river widens slightly below the drop. A compressed white rapid descends through fractured dark ledges in the wooded river valley.",
+  "referencePages": [
+    "https://qualla.com/a/falls-of-shin-wp",
+    "https://qualla.com/falls-of-shin/",
+    "https://commons.wikimedia.org/wiki/File:2011_Schotland_Falls_of_Shin_pan_1-6-2011_18-05-59.jpg",
+    "https://www.openstreetmap.org/way/48233962",
+    "https://www.openstreetmap.org/node/302255055",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.4093657,57.9593761,-4.4051323,57.9616219",
+    "https://www.openstreetmap.org/#map=15/57.960499/-4.407249",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15982/9875.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15982/9876.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15983/9875.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15983/9876.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7991/4938.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gfk/falls_of_shin/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 250 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -125,
+      -8.97539234161377,
+      -125
+    ],
+    "max": [
+      125,
+      16.100000381469727,
+      125
+    ]
+  },
+  "size": [
+    250,
+    25.075392723083496,
+    250
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:26996cd0b156030b1210eb7f8dedc887e45bc19a46cd61274c2a7b9a87b6c616"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        34.41725959556431,
+        173.56230401992798,
+        285.4324828079865
+      ],
+      "lookAt": [
+        0,
+        3.5623040199279785,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -100.45333880240919,
+        66.06230401992798,
+        293.2731264938
+      ],
+      "lookAt": [
+        0,
+        3.5623040199279785,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        26.217118817459742,
+        358.562304019928,
+        67.5937325564375
+      ],
+      "lookAt": [
+        0,
+        3.5623040199279785,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -8.97539234161377,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        3.5623040199279785,
+        0
+      ]
+    },
+    "cameraYaw": -0.33
+  }
+}

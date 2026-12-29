@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beningbrough_hall",
+  "kind": "static-structure",
+  "title": "Beningbrough Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beningbrough_hall",
+        "output": "assets/places/gc/gcx/beningbrough_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e448c2b306bb3beb00ba3d75dff0327fa5856faac4935d40be0c3e6d82d805d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beningbrough_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

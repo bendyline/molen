@@ -1,0 +1,254 @@
+{
+  "id": "ashford_castle",
+  "title": "Ashford Castle",
+  "assetId": "molen.worldgen.structure.ashford_castle",
+  "quallaRank": 2736,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -9.28485188,
+    "latitude": 53.5344272
+  },
+  "visualBrief": "Ashford Castle. Irregular battlemented stone wings interrupted by drums and taller square turrets. Dense vertical lights.",
+  "referencePages": [
+    "https://qualla.com/a/ashford-castle-wp",
+    "https://commons.wikimedia.org/wiki/File:Ashford_Castle_panoramic.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ashford_Castle_lakeside_view.jpg",
+    "https://www.openstreetmap.org/way/200079634",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7769/5296.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gc9/ashford_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -65.7959976196289,
+      -0.7960000038146973,
+      -26.79599952697754
+    ],
+    "max": [
+      65.7959976196289,
+      20.118999481201172,
+      26.79599952697754
+    ]
+  },
+  "size": [
+    131.5919952392578,
+    20.91499948501587,
+    53.59199905395508
+  ],
+  "mesh": {
+    "triangles": 63981,
+    "vertices": 121643,
+    "materials": 4,
+    "bytes": 5149840,
+    "sha256": "sha256:ed93f78425a1390f8a67d775bd3c396c25c5967119caf125871500d3c2f11fb4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        79.09867364222379,
+        83.35301707267762,
+        129.01321327543576
+      ],
+      "lookAt": [
+        0,
+        9.661499738693237,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        16.290225325254237,
+        42.55949854850769,
+        162.3588833915815
+      ],
+      "lookAt": [
+        0,
+        9.661499738693237,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        27.37551259656575,
+        196.52213297843932,
+        26.587497534075634
+      ],
+      "lookAt": [
+        0,
+        9.661499738693237,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.7960000038146973,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        9.661499738693237,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

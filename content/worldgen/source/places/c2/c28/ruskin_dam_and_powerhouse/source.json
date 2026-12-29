@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ruskin_dam_and_powerhouse",
+  "kind": "static-structure",
+  "title": "Ruskin Dam and Powerhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ruskin_dam_and_powerhouse",
+        "output": "assets/places/c2/c28/ruskin_dam_and_powerhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0b2d7cffa617c3b9bbd16186300c7ba0055121a54f6d23b83c1cb020443f415"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ruskin_dam_and_powerhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

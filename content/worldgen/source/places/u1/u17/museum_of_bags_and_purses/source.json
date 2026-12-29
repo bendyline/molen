@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_bags_and_purses",
+  "kind": "static-structure",
+  "title": "Museum of Bags and Purses",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_bags_and_purses",
+        "output": "assets/places/u1/u17/museum_of_bags_and_purses/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:964d6a01b95f79c0282bcf75e634122c99ba3b6dc632f7bd79c65b9dafe5173a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_bags_and_purses",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

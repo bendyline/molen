@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_medical_college_building",
+  "kind": "static-structure",
+  "title": "Old Medical College Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_medical_college_building",
+        "output": "assets/places/dj/djv/old_medical_college_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd6c60e3734d0a490453335ff56959d73c9b9342a28bfb91cd887f0de44dbf7c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_medical_college_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

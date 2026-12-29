@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steuben_house",
+  "kind": "static-structure",
+  "title": "Steuben House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steuben_house",
+        "output": "assets/places/dr/dr7/steuben_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57c01550ac4af858fc206d92be5315b2b993b417e89ba6c441761aea24e1a105"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steuben_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

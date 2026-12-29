@@ -1,0 +1,171 @@
+{
+  "id": "usui_pass",
+  "title": "Usui Pass",
+  "assetId": "molen.worldgen.structure.usui_pass",
+  "quallaRank": 3264,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.6507,
+    "latitude": 36.3446
+  },
+  "visualBrief": "Usui Pass. A winding route threads between dark forested slopes. A level clearing with signs occupies the wooded pass.",
+  "referencePages": [
+    "https://qualla.com/a/usui-pass-wp",
+    "https://qualla.com/usui-pass/",
+    "https://commons.wikimedia.org/wiki/File:Old_Usui_Pass_Belvedere_2016-09.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=138.6348631,36.3318439,138.6665369,36.3573561",
+    "https://www.openstreetmap.org/#map=14/36.344600/138.650700",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7250/3206.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7250/3207.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7251/3206.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7251/3207.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14502/6414.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn6/usui_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2840 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1420,
+      -254.64999389648438,
+      -1420
+    ],
+    "max": [
+      1420,
+      207.58810424804688,
+      1420
+    ]
+  },
+  "size": [
+    2840,
+    462.23809814453125,
+    2840
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:2f8b5c07798fefdb144ce2993f602c66dddef1552dbf5bcd4a57be2549f4d859"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2598.434891038771,
+        1907.6690551757813,
+        1978.6086315975494
+      ],
+      "lookAt": [
+        0,
+        -23.53094482421875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1594.884342590927,
+        686.4690551757812,
+        3139.746883708671
+      ],
+      "lookAt": [
+        0,
+        -23.53094482421875,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        758.3301922954812,
+        4009.269055175781,
+        321.3289271962584
+      ],
+      "lookAt": [
+        0,
+        -23.53094482421875,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -254.64999389648438,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        -23.53094482421875,
+        0
+      ]
+    },
+    "cameraYaw": 0.47000000000000003
+  }
+}

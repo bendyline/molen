@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steve_jobs_theater",
+  "kind": "static-structure",
+  "title": "Steve Jobs Theater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steve_jobs_theater",
+        "output": "assets/places/9q/9q9/steve_jobs_theater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:42fe3bd8859f8542bb49118e4e45a8a50802b4c1d8d910f954c92c0d030a1c17"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steve_jobs_theater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

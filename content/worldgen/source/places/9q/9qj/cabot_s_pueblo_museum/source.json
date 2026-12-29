@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cabot_s_pueblo_museum",
+  "kind": "static-structure",
+  "title": "Cabot's Pueblo Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cabot_s_pueblo_museum",
+        "output": "assets/places/9q/9qj/cabot_s_pueblo_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:606b4830d1140f8f6d2ac887c780f829052eac329b449b0468508fa27e8e5d9d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cabot_s_pueblo_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

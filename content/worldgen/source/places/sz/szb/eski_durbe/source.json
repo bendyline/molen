@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eski_durbe",
+  "kind": "static-structure",
+  "title": "Eski Dürbe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eski_durbe",
+        "output": "assets/places/sz/szb/eski_durbe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10d0e9ccd1d0eac012599c922db1b1ec75bb1abce06e2add121b39baaa9a7a7a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eski_durbe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

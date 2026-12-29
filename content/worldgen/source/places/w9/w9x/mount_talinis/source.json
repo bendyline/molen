@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_talinis",
+  "kind": "static-structure",
+  "title": "Mount Talinis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_talinis",
+        "output": "assets/places/w9/w9x/mount_talinis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ef30f9db48a47fb8331973df16651e564d1fcd34844aba78d1fa8830c0062d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_talinis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

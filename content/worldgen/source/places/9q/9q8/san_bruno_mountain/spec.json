@@ -1,0 +1,171 @@
+{
+  "id": "san_bruno_mountain",
+  "title": "San Bruno Mountain",
+  "assetId": "molen.worldgen.structure.san_bruno_mountain",
+  "quallaRank": 3670,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.434,
+    "latitude": 37.69
+  },
+  "visualBrief": "San Bruno Mountain. Pale winding tracks cross a dark open area between urban strips. Broad grassy slopes, seasonally buff, form a long open ridge above dense city blocks.",
+  "referencePages": [
+    "https://qualla.com/a/san-bruno-mountain-wp",
+    "https://qualla.com/san-bruno-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_San_Bruno_Mountain.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.4558525,37.6727074,-122.4121475,37.7072926",
+    "https://www.openstreetmap.org/#map=14/37.690000/-122.434000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1309/3168.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1309/3169.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1310/3168.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1310/3169.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2619/6337.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q8/san_bruno_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3850 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1925,
+      -337.5799865722656,
+      -1925
+    ],
+    "max": [
+      1925,
+      65.37726593017578,
+      1925
+    ]
+  },
+  "size": [
+    3850,
+    402.9572525024414,
+    3850
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f14258ee2695a46da3941af337fbf6ef4dbbb97b137d5af578f663eb2ee4ce05"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1434.7005082182795,
+        2481.898639678955,
+        4188.602475971933
+      ],
+      "lookAt": [
+        0,
+        -136.10136032104492,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3357.455947262758,
+        826.3986396789551,
+        3393.901230470612
+      ],
+      "lookAt": [
+        0,
+        -136.10136032104492,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -89.22475581658132,
+        5330.898639678955,
+        1112.9291050868744
+      ],
+      "lookAt": [
+        0,
+        -136.10136032104492,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -337.5799865722656,
+    "scale": 27,
+    "focus": {
+      "center": [
+        0,
+        -136.10136032104492,
+        0
+      ]
+    },
+    "cameraYaw": -0.78
+  }
+}

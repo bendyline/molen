@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.goulandris_museum_of_cycladic_art",
+  "kind": "static-structure",
+  "title": "Museum of Cycladic Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.goulandris_museum_of_cycladic_art",
+        "output": "assets/places/sw/swb/goulandris_museum_of_cycladic_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f8148a5da094177f1fd92d772909c17ee68385ac4f41e19c19cbf42e561643c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "goulandris_museum_of_cycladic_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

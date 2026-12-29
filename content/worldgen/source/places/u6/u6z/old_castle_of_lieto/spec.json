@@ -1,0 +1,171 @@
+{
+  "id": "old_castle_of_lieto",
+  "title": "Old Castle of Lieto",
+  "assetId": "molen.worldgen.structure.old_castle_of_lieto",
+  "quallaRank": 3848,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 22.37722222,
+    "latitude": 60.48638889
+  },
+  "visualBrief": "Old Castle of Lieto. A small wooded knoll is squeezed between a dark river and pale fields. The light manor and its lawn provide context for the surrounding hill landscape.",
+  "referencePages": [
+    "https://qualla.com/a/old-castle-of-lieto-wp",
+    "https://qualla.com/old-castle-of-lieto/",
+    "https://commons.wikimedia.org/wiki/File:Liedon_Vanhalinnan_p%C3%A4%C3%A4rakennus_luoteesta.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=22.3712046,60.4834244,22.3832398,60.4893533",
+    "https://www.openstreetmap.org/#map=15/60.486389/22.377222",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18420/9426.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18420/9427.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18421/9426.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18421/9427.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9210/4713.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u6/u6z/old_castle_of_lieto/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 660 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -330,
+      -60.95000076293945,
+      -330
+    ],
+    "max": [
+      330,
+      0.2991304397583008,
+      330
+    ]
+  },
+  "size": [
+    660,
+    61.249131202697754,
+    660
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:7a5b8c7013c2033cb6caef973ad975c2877080246fb8b91b891404591e2f604f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -422.27801639080286,
+        418.47456483840944,
+        630.6839754370241
+      ],
+      "lookAt": [
+        0,
+        -30.325435161590576,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -705.7916195759482,
+        134.67456483840942,
+        414.29065851930585
+      ],
+      "lookAt": [
+        0,
+        -30.325435161590576,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -63.82942943575186,
+        906.8745648384094,
+        180.44324298212544
+      ],
+      "lookAt": [
+        0,
+        -30.325435161590576,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -60.95000076293945,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        -30.325435161590576,
+        0
+      ]
+    },
+    "cameraYaw": -1.04
+  }
+}

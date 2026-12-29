@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seven_oaks_house_museum",
+  "kind": "static-structure",
+  "title": "Seven Oaks House Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seven_oaks_house_museum",
+        "output": "assets/places/cb/cbf/seven_oaks_house_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b4e9f71328439a30f0d3fd3b63f99bbf31c98312f10481f89d5ad75176ea6a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "seven_oaks_house_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

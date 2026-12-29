@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_warning",
+  "kind": "static-structure",
+  "title": "Mount Warning",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_warning",
+        "output": "assets/places/r6/r6u/mount_warning/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8350073df09699c6c8dee380c081bdc002ce5be66635d992c4c233147e77b490"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_warning",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

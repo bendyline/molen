@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_peak_terminus",
+  "kind": "static-structure",
+  "title": "The Peak Terminus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_peak_terminus",
+        "output": "assets/places/we/wec/the_peak_terminus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:079fddfaf30268a3a268d3998989ba72562b805e0922d2799604c4797885b921"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_peak_terminus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

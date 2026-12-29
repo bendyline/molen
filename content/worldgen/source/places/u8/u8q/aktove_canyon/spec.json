@@ -1,0 +1,170 @@
+{
+  "id": "aktove_canyon",
+  "title": "Aktove Canyon",
+  "assetId": "molen.worldgen.structure.aktove_canyon",
+  "quallaRank": 5303,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.45,
+    "latitude": 47.71333333
+  },
+  "visualBrief": "Aktove Canyon. A dark broken line interrupts a patchwork of rectangular farm fields. Rounded grey granite outcrops rise abruptly from a shrub-fringed river bend.",
+  "referencePages": [
+    "https://qualla.com/a/aktove-canyon-wp",
+    "https://qualla.com/aktove-canyon/",
+    "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BA%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D1%8C%D0%BE%D0%BD.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=31.4385181,47.7056078,31.4614819,47.7210588",
+    "https://www.openstreetmap.org/#map=15/47.713333/31.450000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9622/5714.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9622/5715.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9623/5714.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9623/5715.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u8/u8q/aktove_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1720 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -860,
+      -50.91999816894531,
+      -860
+    ],
+    "max": [
+      860,
+      28.399999618530273,
+      860
+    ]
+  },
+  "size": [
+    1720,
+    79.31999778747559,
+    1720
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:874bbc60cefe9c6ea5126927867e52090076f69eccbf4eb6b5863b191e95a0f8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        678.2518631468827,
+        1158.3400007247926,
+        1858.0792260121152
+      ],
+      "lookAt": [
+        0,
+        -11.25999927520752,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -212.92471102435516,
+        418.7400007247925,
+        2122.1448837049734
+      ],
+      "lookAt": [
+        0,
+        -11.25999927520752,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        281.6436657294436,
+        2431.1400007247926,
+        411.67740471694754
+      ],
+      "lookAt": [
+        0,
+        -11.25999927520752,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -50.91999816894531,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        -11.25999927520752,
+        0
+      ]
+    },
+    "cameraYaw": -0.10000000000000003
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_columbine",
+  "kind": "static-structure",
+  "title": "Cape Columbine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_columbine",
+        "output": "assets/places/k6/k6h/cape_columbine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f8c8570601674e3b18c2ec7750aac2e4f61a907415fd090dc7f61031de41fef4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_columbine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

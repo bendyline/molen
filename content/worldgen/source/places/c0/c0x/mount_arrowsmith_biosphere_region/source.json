@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_arrowsmith_biosphere_region",
+  "kind": "static-structure",
+  "title": "Mount Arrowsmith Biosphere Region",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_arrowsmith_biosphere_region",
+        "output": "assets/places/c0/c0x/mount_arrowsmith_biosphere_region/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc2b618ba65e7de2423bb44e079dbe5ffb13197260d3d78913ca16aa62208ebf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_arrowsmith_biosphere_region",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

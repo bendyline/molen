@@ -1,0 +1,173 @@
+{
+  "id": "tochal",
+  "title": "Tochal",
+  "assetId": "molen.worldgen.structure.tochal",
+  "quallaRank": 2975,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.419722222222,
+    "latitude": 35.884166666667
+  },
+  "visualBrief": "Tochal. Many ochre ribs radiate from a nearly treeless high divide. The exposed summit is very pale with patchy snow around the shelter in this view.",
+  "referencePages": [
+    "https://qualla.com/a/tochal-wp",
+    "https://qualla.com/tochal/",
+    "https://commons.wikimedia.org/wiki/File:Tochal_nov_2012.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=51.3911164,35.8609901,51.4483280,35.9073432",
+    "https://www.openstreetmap.org/#map=14/35.884167/51.419722",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5265/3219.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5265/3220.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5266/3219.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5266/3220.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10532/6440.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tn/tnk/tochal/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5160 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Snow coverage is an approximate seasonal transition near 3720 m.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2580,
+      -1364.550048828125,
+      -2580
+    ],
+    "max": [
+      2580,
+      5.551304340362549,
+      2580
+    ]
+  },
+  "size": [
+    5160,
+    1370.1013531684875,
+    5160
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:7ff30044368f4a65ebb655e4366b8f21ddf9509bc764ddbe6f613d2cbba83bda"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -886.7658780983378,
+        2829.300627756119,
+        5867.367576472475
+      ],
+      "lookAt": [
+        0,
+        -679.4993722438812,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3612.808401770794,
+        610.5006277561188,
+        5280.827398438086
+      ],
+      "lookAt": [
+        0,
+        -679.4993722438812,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        149.39072467031363,
+        6647.700627756119,
+        1488.9242329220376
+      ],
+      "lookAt": [
+        0,
+        -679.4993722438812,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1364.550048828125,
+    "scale": 36,
+    "focus": {
+      "center": [
+        0,
+        -679.4993722438812,
+        0
+      ]
+    },
+    "cameraYaw": -0.6
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ataturk_museum_sisli",
+  "kind": "static-structure",
+  "title": "Atatürk Museum, Şişli",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ataturk_museum_sisli",
+        "output": "assets/places/sx/sxk/ataturk_museum_sisli/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39ea61d8b1085ac82dc15abad5b8f8441b77a6f915928e3947064e0dd6b22a10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ataturk_museum_sisli",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

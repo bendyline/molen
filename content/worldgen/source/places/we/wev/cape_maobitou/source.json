@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_maobitou",
+  "kind": "static-structure",
+  "title": "Cape Maobitou",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_maobitou",
+        "output": "assets/places/we/wev/cape_maobitou/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eb80b762ec5ee0efdcc09aecb591297840dfcd11b7904164c1acd57143f4b8b9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_maobitou",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

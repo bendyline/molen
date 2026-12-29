@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beijing_air_and_space_museum",
+  "kind": "static-structure",
+  "title": "Beijing Air and Space Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beijing_air_and_space_museum",
+        "output": "assets/places/wx/wx4/beijing_air_and_space_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cfa688400ed9edbfe690357046dc3a01cb2fb800fbe14ba559cfb905c2d76607"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beijing_air_and_space_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

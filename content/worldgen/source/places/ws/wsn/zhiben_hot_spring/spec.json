@@ -1,0 +1,225 @@
+{
+  "id": "zhiben_hot_spring",
+  "title": "Zhiben Hot Spring",
+  "assetId": "molen.worldgen.structure.zhiben_hot_spring",
+  "quallaRank": 3920,
+  "category": "hot spring",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.01864227,
+    "latitude": 22.69226712
+  },
+  "visualBrief": "The tall pink resort facade has rows of projecting balconies, a massive square stair tower, dark green gables and canopied entries.",
+  "referencePages": [
+    "https://qualla.com/a/zhiben-hot-spring-wp",
+    "https://qualla.com/zhiben-hot-spring/",
+    "https://commons.wikimedia.org/wiki/File:Jhihben_Hoya_Resort_20051109.jpg",
+    "https://www.openstreetmap.org/way/263305281",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=121.0138104,22.6871078,121.0262736,22.6986062",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13699/7131.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/wsn/zhiben_hot_spring/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Representative mapped resort hotel at Zhiben only. Wing angle and rear circulation simplified. Unseen detail, levels and trim inferred. For medium-fidelity visualization only."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.66999816894531,
+      -0.7200000286102295,
+      -32.84000015258789
+    ],
+    "max": [
+      40.66999816894531,
+      41.650001525878906,
+      36.51599884033203
+    ]
+  },
+  "size": [
+    79.33999633789062,
+    42.370001554489136,
+    69.35599899291992
+  ],
+  "mesh": {
+    "triangles": 38776,
+    "vertices": 77560,
+    "materials": 3,
+    "bytes": 3259924,
+    "sha256": "sha256:5d704e2dd47f6f803bdfef614b3a8e6e3fbf9972e96b303893c2da1c45f6280c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -37.03570712882317,
+        51.407599320411684,
+        84.77293948191647
+      ],
+      "lookAt": [
+        1,
+        20.46500074863434,
+        1.8379993438720703
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -74.82652058834955,
+        40.299999833106995,
+        64.5219454586458
+      ],
+      "lookAt": [
+        1,
+        20.46500074863434,
+        1.8379993438720703
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -3.1192196529939125,
+        133.12779554843902,
+        24.474864288903312
+      ],
+      "lookAt": [
+        1,
+        20.46500074863434,
+        1.8379993438720703
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.7200000286102295,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1,
+        20.46500074863434,
+        1.8379993438720703
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

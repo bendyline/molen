@@ -1,0 +1,169 @@
+{
+  "id": "con_moong_cave",
+  "title": "Con Moong Cave",
+  "assetId": "molen.worldgen.structure.con_moong_cave",
+  "quallaRank": 4554,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.623623,
+    "latitude": 20.264162
+  },
+  "visualBrief": "Con Moong Cave. Dark rounded forest masses close around a central clearing with a narrow approach from the northwest. Valley of the Con Moong cave site.",
+  "referencePages": [
+    "https://qualla.com/a/con-moong-cave-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=105.6165848,20.2575594,105.6306612,20.2707646",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25997/14499.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25997/14500.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25998/14499.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25998/14500.png",
+    "https://qualla.com/con-moong-cave/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12999/7249.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w7/w7e/con_moong_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -23.420000076293945,
+      -735
+    ],
+    "max": [
+      735,
+      198.87640380859375,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    222.2964038848877,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:aca91fc27892b495482d1eec566e34303888eb7ea16f1eb7d776b17d8f7bffb1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        795.5930639533425,
+        1087.3282018661498,
+        1491.5836974804101
+      ],
+      "lookAt": [
+        0,
+        87.7282018661499,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        72.89255835539672,
+        455.2282018661499,
+        1821.3419544216306
+      ],
+      "lookAt": [
+        0,
+        87.7282018661499,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        287.4489367270782,
+        2175.12820186615,
+        314.8091465864233
+      ],
+      "lookAt": [
+        0,
+        87.7282018661499,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -23.420000076293945,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        87.7282018661499,
+        0
+      ]
+    },
+    "cameraYaw": 0.03999999999999998
+  }
+}

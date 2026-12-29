@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.union_mill_cranbrook",
+  "kind": "static-structure",
+  "title": "Union Mill, Cranbrook",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.union_mill_cranbrook",
+        "output": "assets/places/u1/u10/union_mill_cranbrook/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0e9b95efe168360ae5e331205e769cecc652301b1f2edc0f31f993569df35b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "union_mill_cranbrook",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

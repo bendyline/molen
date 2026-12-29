@@ -1,0 +1,175 @@
+{
+  "id": "wollomombi_falls",
+  "title": "Wollomombi Falls",
+  "assetId": "molen.worldgen.structure.wollomombi_falls",
+  "quallaRank": 4188,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 152.039752,
+    "latitude": -30.532121
+  },
+  "visualBrief": "Wollomombi Falls. A tightly incised creek converges with another canyon beneath the main fall. A thin vertical thread drops from a light rim into a deep dark amphitheatre with grey-brown walls.",
+  "referencePages": [
+    "https://qualla.com/a/wollomombi-falls-wp",
+    "https://qualla.com/wollomombi-falls/",
+    "https://commons.wikimedia.org/wiki/File:Wollomombi_Falls.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wollomombi_Falls_2024_1.jpg",
+    "https://www.openstreetmap.org/way/506055161",
+    "https://www.openstreetmap.org/node/448108640",
+    "https://www.openstreetmap.org/node/448108641",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=152.0348503,-30.5363431,152.0446537,-30.5278989",
+    "https://www.openstreetmap.org/#map=15/-30.532121/152.039752",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30222/19304.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30222/19305.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30223/19304.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30223/19305.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15111/9652.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r6/r6s/wollomombi_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 940 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -470,
+      -123.62999725341797,
+      -470
+    ],
+    "max": [
+      470,
+      188.33078002929688,
+      470
+    ]
+  },
+  "size": [
+    940,
+    311.96077728271484,
+    940
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:ce324f1594b678cb8ca8dccf2ed16a5f67bb5217ab70dc38e0088c3e1653e780"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -555.7810069770153,
+        671.5503913879395,
+        927.1830845542938
+      ],
+      "lookAt": [
+        0,
+        32.35039138793945,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -974.4718806567669,
+        267.35039138793945,
+        639.5529014938984
+      ],
+      "lookAt": [
+        0,
+        32.35039138793945,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -77.95057656357818,
+        1367.1503913879394,
+        261.21728046476125
+      ],
+      "lookAt": [
+        0,
+        32.35039138793945,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -123.62999725341797,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        32.35039138793945,
+        0
+      ]
+    },
+    "cameraYaw": -0.99
+  }
+}

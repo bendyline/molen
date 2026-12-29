@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.graeme_hall_nature_sanctuary",
+  "kind": "static-structure",
+  "title": "Graeme Hall Nature Sanctuary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.graeme_hall_nature_sanctuary",
+        "output": "assets/places/dd/ddm/graeme_hall_nature_sanctuary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0e5f4e3f5840cf7d5cf34ab523fb9cbe6a65b45270c2899d88c4ac17166561b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "graeme_hall_nature_sanctuary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xiantong_temple",
+  "kind": "static-structure",
+  "title": "Xiantong Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xiantong_temple",
+        "output": "assets/places/ww/wwb/xiantong_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3d8a718dee58995305fd13c7e8ef71b6046dda3481f98b7cdd6ecc417037d72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xiantong_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

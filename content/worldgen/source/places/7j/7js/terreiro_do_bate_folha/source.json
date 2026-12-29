@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.terreiro_do_bate_folha",
+  "kind": "static-structure",
+  "title": "Terreiro do Bate Folha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.terreiro_do_bate_folha",
+        "output": "assets/places/7j/7js/terreiro_do_bate_folha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:919449f7749ae29846513005682cc07d51aa8e470bba80bf00da40bb13355a7f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "terreiro_do_bate_folha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

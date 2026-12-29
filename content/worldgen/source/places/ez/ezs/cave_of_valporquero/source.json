@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cave_of_valporquero",
+  "kind": "static-structure",
+  "title": "Cave of Valporquero",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cave_of_valporquero",
+        "output": "assets/places/ez/ezs/cave_of_valporquero/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1865f35b6f8a1c93170e5a5bc6d0a3273b1f70dfd412103d8b21dd4a7f31386"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cave_of_valporquero",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

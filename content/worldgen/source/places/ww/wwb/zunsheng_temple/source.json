@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zunsheng_temple",
+  "kind": "static-structure",
+  "title": "Zunsheng Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zunsheng_temple",
+        "output": "assets/places/ww/wwb/zunsheng_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a4708b3aa6bfa072384c676b729956720cfb7d0e76c0eb2cca840514a5db568"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zunsheng_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

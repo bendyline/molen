@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.concatedral_de_san_nicolas_alicante",
+  "kind": "static-structure",
+  "title": "Concatedral de San Nicolás, Alicante",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.concatedral_de_san_nicolas_alicante",
+        "output": "assets/places/ey/eyz/concatedral_de_san_nicolas_alicante/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e70df38473ac7a65d3cd72156c6a50a622fb3a85ce933d78fa77c6897a8d458"
+      }
+    ],
+    "generators": [
+      {
+        "id": "concatedral_de_san_nicolas_alicante",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

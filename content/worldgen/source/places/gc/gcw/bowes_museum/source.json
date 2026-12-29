@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bowes_museum",
+  "kind": "static-structure",
+  "title": "Bowes Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bowes_museum",
+        "output": "assets/places/gc/gcw/bowes_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:065d57c6f0c404f655fa2725044e90206ca6215d72c5a034b6b797516b4f9454"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bowes_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

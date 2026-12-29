@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_paloma_theatre",
+  "kind": "static-structure",
+  "title": "La Paloma Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_paloma_theatre",
+        "output": "assets/places/9m/9mu/la_paloma_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00f3d92c3f38d8583b7cfc17938b2ecfac022fe7b1e654bb71f3842f46d9e174"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_paloma_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

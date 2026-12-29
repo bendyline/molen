@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_liang",
+  "kind": "static-structure",
+  "title": "Mount Liang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_liang",
+        "output": "assets/places/ww/ww6/mount_liang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:586b8154e6b6d354d79eccd82bedcc0d55107523bd2f5c44c1642d678030574c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_liang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

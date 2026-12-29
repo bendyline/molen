@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yerpa",
+  "kind": "static-structure",
+  "title": "Yerpa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yerpa",
+        "output": "assets/places/wj/wj2/yerpa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:658ce46f2f197a0f8c9dba4a83d636a7e29b002d261249c8796f79226315ced1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yerpa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

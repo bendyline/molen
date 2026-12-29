@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.montreal_laboratory",
+  "kind": "static-structure",
+  "title": "Montreal Laboratory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.montreal_laboratory",
+        "output": "assets/places/f2/f25/montreal_laboratory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:186153fd417ecc2de53dbd2c636f5e8db98a1c0742109fbe5b44a10f8d1a3f8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "montreal_laboratory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

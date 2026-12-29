@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ducal_palace_of_gandia",
+  "kind": "static-structure",
+  "title": "Ducal Palace of Gandia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ducal_palace_of_gandia",
+        "output": "assets/places/ey/eyz/ducal_palace_of_gandia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:366f6a2807fcdb89d11d0ffc1276a273b5972fe90a4440d6e19dc357f4cf966f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ducal_palace_of_gandia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

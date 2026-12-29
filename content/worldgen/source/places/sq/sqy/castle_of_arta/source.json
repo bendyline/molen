@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_arta",
+  "kind": "static-structure",
+  "title": "Castle of Arta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_arta",
+        "output": "assets/places/sq/sqy/castle_of_arta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2041aa9f14a56edce271e2840c85b049e9205bff09975c3ff30abea03a6c8cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_arta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

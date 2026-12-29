@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dundas_castle",
+  "kind": "static-structure",
+  "title": "Dundas Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dundas_castle",
+        "output": "assets/places/gc/gcv/dundas_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e33b552e660fb4865e341dee1c5251fd31f438d22818256a617066fc5cc3343"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dundas_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

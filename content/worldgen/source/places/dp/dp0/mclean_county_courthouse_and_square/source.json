@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mclean_county_courthouse_and_square",
+  "kind": "static-structure",
+  "title": "McLean County Courthouse and Square",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mclean_county_courthouse_and_square",
+        "output": "assets/places/dp/dp0/mclean_county_courthouse_and_square/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c784631a1bcaee9ab78cd219cc65334ea1bd2f0a8a04b19eb986ed7e3069b538"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mclean_county_courthouse_and_square",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

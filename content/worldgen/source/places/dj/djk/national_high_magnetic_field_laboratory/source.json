@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_high_magnetic_field_laboratory",
+  "kind": "static-structure",
+  "title": "National High Magnetic Field Laboratory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_high_magnetic_field_laboratory",
+        "output": "assets/places/dj/djk/national_high_magnetic_field_laboratory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0444897f37513983441d784a52be9dc24cc6a54602e217de9bb3b926dcafd352"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_high_magnetic_field_laboratory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

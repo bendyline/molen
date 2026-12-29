@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.triumf",
+  "kind": "static-structure",
+  "title": "TRIUMF",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.triumf",
+        "output": "assets/places/c2/c2b/triumf/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4993e46f644ca331cff52d59273a03ca50ce165369c5850411eb7d292c49b568"
+      }
+    ],
+    "generators": [
+      {
+        "id": "triumf",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.orange_county_regional_history_center",
+  "kind": "static-structure",
+  "title": "Orange County Regional History Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.orange_county_regional_history_center",
+        "output": "assets/places/dj/djn/orange_county_regional_history_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94a61889f45900a1c4b1ec3d776eb31b31af4248d54b4214a5627c50bec2fd5c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "orange_county_regional_history_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

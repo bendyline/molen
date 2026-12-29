@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palitana_temples",
+  "kind": "static-structure",
+  "title": "Palitana Temples",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palitana_temples",
+        "output": "assets/places/te/teg/palitana_temples/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a6281b3d6bf78b8f487923735feee7ff827d3c65eba5259ad6c609429c5897d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palitana_temples",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ganseliesel",
+  "kind": "static-structure",
+  "title": "Gänseliesel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ganseliesel",
+        "output": "assets/places/u1/u1p/ganseliesel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f317dcd221ed90255d3f9d43d83082537b0011bc23ca3789201b849af5fa94f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ganseliesel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

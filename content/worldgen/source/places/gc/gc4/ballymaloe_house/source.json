@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ballymaloe_house",
+  "kind": "static-structure",
+  "title": "Ballymaloe House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ballymaloe_house",
+        "output": "assets/places/gc/gc4/ballymaloe_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6e6adc24868cbf312e174d8dd55828b971a1ffecde584b73e0e675b71ce3019"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ballymaloe_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

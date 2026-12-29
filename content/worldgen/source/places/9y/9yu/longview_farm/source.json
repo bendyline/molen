@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.longview_farm",
+  "kind": "static-structure",
+  "title": "Longview Farm",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.longview_farm",
+        "output": "assets/places/9y/9yu/longview_farm/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eb2d2af166256c8ffc9ea5399bb550a78e282ee851e8d12d3c1860de35346523"
+      }
+    ],
+    "generators": [
+      {
+        "id": "longview_farm",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

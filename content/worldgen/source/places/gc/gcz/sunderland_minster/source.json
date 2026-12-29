@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sunderland_minster",
+  "kind": "static-structure",
+  "title": "Sunderland Minster",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sunderland_minster",
+        "output": "assets/places/gc/gcz/sunderland_minster/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62155158091ea7f84f2a5d1a21453295d82903a74542cd76d60d61de1352e06a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sunderland_minster",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bok_kai_temple",
+  "kind": "static-structure",
+  "title": "The Water God's Last Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bok_kai_temple",
+        "output": "assets/places/9q/9qc/bok_kai_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61c308cfd55b7f062c62bf23198ceee8dae1cfbf6d111c2b7c77ddd62e1b61d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bok_kai_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

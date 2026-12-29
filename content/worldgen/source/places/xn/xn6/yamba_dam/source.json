@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yamba_dam",
+  "kind": "static-structure",
+  "title": "Yamba Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yamba_dam",
+        "output": "assets/places/xn/xn6/yamba_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a7f1844089511768b9040d1055a3ffd2d0465b03c28a05b11eb76da74d4c4f8d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yamba_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

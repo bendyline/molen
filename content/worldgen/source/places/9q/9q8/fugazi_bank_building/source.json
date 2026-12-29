@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fugazi_bank_building",
+  "kind": "static-structure",
+  "title": "Fugazi Bank Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fugazi_bank_building",
+        "output": "assets/places/9q/9q8/fugazi_bank_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:887b924340ba627aae6530d84207c9c4a50088fda3b0e6d4abafa40b746b82af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fugazi_bank_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

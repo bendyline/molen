@@ -1,0 +1,172 @@
+{
+  "id": "ngarrabullgan",
+  "title": "Ngarrabullgan",
+  "assetId": "molen.worldgen.structure.ngarrabullgan",
+  "quallaRank": 3643,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 144.85405,
+    "latitude": -16.858773
+  },
+  "visualBrief": "Ngarrabullgan. A long north-south mass is bounded by two deep irregular channels. Pale orange vertical sandstone crags rise from darker woodland into a sharp table rim.",
+  "referencePages": [
+    "https://qualla.com/a/ngarrabullgan-wp",
+    "https://qualla.com/ngarrabullgan/",
+    "https://commons.wikimedia.org/wiki/File:Ngarrabullgan006_02.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=144.7714482,-16.9378247,144.9366518,-16.7797213",
+    "https://www.openstreetmap.org/#map=12/-16.858773/144.854050",
+    "https://www.openstreetmap.org/node/12696261414",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1847/1120.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1847/1121.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1848/1120.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1848/1121.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14784/8970.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/rj/rjp/ngarrabullgan/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 17600 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8800,
+      -559.47998046875,
+      -8800
+    ],
+    "max": [
+      8800,
+      0,
+      8800
+    ]
+  },
+  "size": [
+    17600,
+    559.47998046875,
+    17600
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589316,
+    "sha256": "sha256:368b45c48e1d5866f3ad4d97fc238146a00ee7d2fa9dd72a8c795734d07bc31a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        18556.09492154056,
+        11688.260009765625,
+        8082.632075182969
+      ],
+      "lookAt": [
+        0,
+        -279.739990234375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        14225.620218774015,
+        4120.260009765625,
+        16550.48958161685
+      ],
+      "lookAt": [
+        0,
+        -279.739990234375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5038.1589155746915,
+        24712.260009765625,
+        817.1724061758588
+      ],
+      "lookAt": [
+        0,
+        -279.739990234375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -559.47998046875,
+    "scale": 122,
+    "focus": {
+      "center": [
+        0,
+        -279.739990234375,
+        0
+      ]
+    },
+    "cameraYaw": 0.71
+  }
+}

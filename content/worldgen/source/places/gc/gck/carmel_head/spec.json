@@ -1,0 +1,171 @@
+{
+  "id": "carmel_head",
+  "title": "Carmel Head",
+  "assetId": "molen.worldgen.structure.carmel_head",
+  "quallaRank": 4240,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.5736,
+    "latitude": 53.4033
+  },
+  "visualBrief": "Carmel Head. Dark rocky projections break a rounded green outline. The grassy head has scalloped bays along its western side.",
+  "referencePages": [
+    "https://qualla.com/a/carmel-head-wp",
+    "https://qualla.com/carmel-head/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.5863324,53.3957092,-4.5608676,53.4108908",
+    "https://www.openstreetmap.org/#map=15/53.403300/-4.573600",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7983/5305.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7983/5306.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7983/5307.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7984/5305.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7984/5306.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7984/5307.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gck/carmel_head/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1690 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -845,
+      -25.1299991607666,
+      -845
+    ],
+    "max": [
+      845,
+      54.549564361572266,
+      845
+    ]
+  },
+  "size": [
+    1690,
+    79.67956352233887,
+    1690
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:061a2f628c1fa756f8fde505b34c879e942e30402041df93440e2fe3565e8129"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1497.9310111401467,
+        1163.9097826004029,
+        1238.3032487499406
+      ],
+      "lookAt": [
+        0,
+        14.709782600402832,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2035.1385407713412,
+        437.20978260040283,
+        499.75041757571023
+      ],
+      "lookAt": [
+        0,
+        14.709782600402832,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -288.73984586750623,
+        2414.5097826004026,
+        396.0142818237856
+      ],
+      "lookAt": [
+        0,
+        14.709782600402832,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -25.1299991607666,
+    "scale": 12,
+    "focus": {
+      "center": [
+        0,
+        14.709782600402832,
+        0
+      ]
+    },
+    "cameraYaw": -1.33
+  }
+}

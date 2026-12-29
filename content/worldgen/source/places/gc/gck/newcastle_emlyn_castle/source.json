@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newcastle_emlyn_castle",
+  "kind": "static-structure",
+  "title": "Newcastle Emlyn Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newcastle_emlyn_castle",
+        "output": "assets/places/gc/gck/newcastle_emlyn_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef349ccefae2223f5fce3acc7a4a34c77bc8895a8e5e703b1fc2b821923b7131"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newcastle_emlyn_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

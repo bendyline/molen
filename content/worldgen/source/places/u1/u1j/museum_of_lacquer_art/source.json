@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_lacquer_art",
+  "kind": "static-structure",
+  "title": "Museum of Lacquer Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_lacquer_art",
+        "output": "assets/places/u1/u1j/museum_of_lacquer_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e94b21d266f2941ed1928e45c456ecd3ff30ef5ff28a6f8f6b982cb9607fd7eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_lacquer_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

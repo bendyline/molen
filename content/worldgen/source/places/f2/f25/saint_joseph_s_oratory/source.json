@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_joseph_s_oratory",
+  "kind": "static-structure",
+  "title": "Saint Joseph's Oratory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_joseph_s_oratory",
+        "output": "assets/places/f2/f25/saint_joseph_s_oratory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:38f04c0f2d8a4dbf558c08df451aa3ec8204799ed566b1d3ddcb495a30650b79"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_joseph_s_oratory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ohel_leah_synagogue",
+  "kind": "static-structure",
+  "title": "Ohel Leah Synagogue",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ohel_leah_synagogue",
+        "output": "assets/places/we/wec/ohel_leah_synagogue/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0ae4eb74e111a985442f191ded86c59a7ba572ee4afd4b590535b0563f7e72a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ohel_leah_synagogue",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

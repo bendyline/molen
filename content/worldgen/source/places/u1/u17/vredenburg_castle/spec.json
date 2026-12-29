@@ -1,0 +1,259 @@
+{
+  "id": "vredenburg_castle",
+  "title": "Vredenburg Castle",
+  "assetId": "molen.worldgen.structure.vredenburg_castle",
+  "quallaRank": 4178,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 5.113889,
+    "latitude": 52.0925
+  },
+  "visualBrief": "Vredenburg Castle. Reconstruction after engraved plan. Courtyard walls and drum bastions only.",
+  "referencePages": [
+    "https://qualla.com/a/vredenburg-castle-wp",
+    "https://commons.wikimedia.org/wiki/File:Pieter-Corneliszoon-Hooft-Geeraert-Brandt-Nederlandsche-historien_MGG_0382.tif",
+    "https://commons.wikimedia.org/wiki/File:Kasteel_Vredenburgt1577-2.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8424/5405.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u17/vredenburg_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted.",
+    "Tudor-era fortress before the city dismantled it. Historical reconstruction excluded from the current world."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -78.07499694824219,
+      -0.5690000057220459,
+      -74.5250015258789
+    ],
+    "max": [
+      78.07499694824219,
+      14.902999877929688,
+      74.5250015258789
+    ]
+  },
+  "size": [
+    156.14999389648438,
+    15.471999883651733,
+    149.0500030517578
+  ],
+  "mesh": {
+    "triangles": 63989,
+    "vertices": 125755,
+    "materials": 3,
+    "bytes": 5297508,
+    "sha256": "sha256:16cac5137a34f88b0c3530e6f4c87053cb24d0daa796bb32e3115b9840cfffe2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        93.86024874838668,
+        94.61099651813508,
+        153.08995375362431
+      ],
+      "lookAt": [
+        0,
+        7.166999936103821,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        19.33034437608358,
+        46.204498410224915,
+        192.6586689755739
+      ],
+      "lookAt": [
+        0,
+        7.166999936103821,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        32.48439327251425,
+        228.8999912691116,
+        31.549317039537875
+      ],
+      "lookAt": [
+        0,
+        7.166999936103821,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5690000057220459,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        7.166999936103821,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  },
+  "geographicProposal": {
+    "status": "historical-proposal"
+  },
+  "appearance": {
+    "kind": "historical",
+    "currentWorldEligible": false,
+    "representedDate": "1550-10-01",
+    "validFrom": "1550-09-01",
+    "validUntil": "1550-11-30"
+  }
+}

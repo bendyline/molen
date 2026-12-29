@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yueh_hai_ching_temple",
+  "kind": "static-structure",
+  "title": "Yueh Hai Ching Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yueh_hai_ching_temple",
+        "output": "assets/places/w2/w21/yueh_hai_ching_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bdeb294bbe7158e91341783492adfa87956aa7e319d399718006820a011b21ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yueh_hai_ching_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

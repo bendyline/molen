@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.scottish_parliament_building",
+  "kind": "static-structure",
+  "title": "Scottish Parliament Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.scottish_parliament_building",
+        "output": "assets/places/gc/gcv/scottish_parliament_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3fabce6e2efec91253bfc944c901250e04ccfb45f74e126f1aa3752b8e4bb92"
+      }
+    ],
+    "generators": [
+      {
+        "id": "scottish_parliament_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

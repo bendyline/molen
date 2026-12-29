@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_st_bavo_haarlem",
+  "kind": "static-structure",
+  "title": "Cathedral of St Bavo, Haarlem",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_st_bavo_haarlem",
+        "output": "assets/places/u1/u17/cathedral_of_st_bavo_haarlem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81b66194c2242a92e522d23722eba8c0287e830c33c1ae763b8f7b4db6409f90"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_st_bavo_haarlem",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

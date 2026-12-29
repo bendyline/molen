@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trelissick",
+  "kind": "static-structure",
+  "title": "Trelissick",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trelissick",
+        "output": "assets/places/gb/gbu/trelissick/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:afafc793961d9865b66d4405cf062d6cf2fbb4f69b621a6bf91f7f0289d660f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trelissick",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

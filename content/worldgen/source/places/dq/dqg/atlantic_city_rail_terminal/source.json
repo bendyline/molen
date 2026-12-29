@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.atlantic_city_rail_terminal",
+  "kind": "static-structure",
+  "title": "Atlantic City Rail Terminal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.atlantic_city_rail_terminal",
+        "output": "assets/places/dq/dqg/atlantic_city_rail_terminal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94834fa82c70fc55a6cf592c9fec7f1f71c37f6377c7f74d7cd5048204f23bf0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "atlantic_city_rail_terminal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monastery_of_st_mary_magdalene",
+  "kind": "static-structure",
+  "title": "Monastery of St. Mary Magdalene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monastery_of_st_mary_magdalene",
+        "output": "assets/places/u9/u99/monastery_of_st_mary_magdalene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4121546288a2eef3c54a871fc8d8a7e9b81cdfdaf9ff21db80b33dec573d244b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monastery_of_st_mary_magdalene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

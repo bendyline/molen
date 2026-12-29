@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_maritime_museum_of_the_gulf_of_mexico",
+  "kind": "static-structure",
+  "title": "National Maritime Museum of the Gulf of Mexico",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_maritime_museum_of_the_gulf_of_mexico",
+        "output": "assets/places/dj/dj3/national_maritime_museum_of_the_gulf_of_mexico/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e0a13765fcad5f40597f79754503263dcb7ad49da82d8cd1386006e37e6ba04"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_maritime_museum_of_the_gulf_of_mexico",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

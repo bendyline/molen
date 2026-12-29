@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wawona_covered_bridge",
+  "kind": "static-structure",
+  "title": "The Bridge That Refused to Die",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wawona_covered_bridge",
+        "output": "assets/places/9q/9qd/wawona_covered_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0761618c2775711073751ead568f263625740a464b0a85ed157e5914a266376"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wawona_covered_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

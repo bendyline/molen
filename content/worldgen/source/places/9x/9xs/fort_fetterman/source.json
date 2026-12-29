@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_fetterman",
+  "kind": "static-structure",
+  "title": "Fort Fetterman",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_fetterman",
+        "output": "assets/places/9x/9xs/fort_fetterman/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67a3ba47bb29a1fb84484c70699bb5bd53dcfdc7bbaac4bcf214b28cab0283a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_fetterman",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

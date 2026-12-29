@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_blockhouse",
+  "kind": "static-structure",
+  "title": "Old Blockhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_blockhouse",
+        "output": "assets/places/gb/gbg/old_blockhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52381c2e7209d8ad6feb4a3e63d87b4e216ba84afdc0aef4fa973c7f8b3945a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_blockhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

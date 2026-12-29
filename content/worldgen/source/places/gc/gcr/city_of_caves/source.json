@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.city_of_caves",
+  "kind": "static-structure",
+  "title": "City of Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.city_of_caves",
+        "output": "assets/places/gc/gcr/city_of_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:badddc1b75e1be61ad6b6e39961dbf19cb2a644b51bce70ba9d560506001d16a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "city_of_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

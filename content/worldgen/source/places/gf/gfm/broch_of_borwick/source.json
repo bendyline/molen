@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.broch_of_borwick",
+  "kind": "static-structure",
+  "title": "Broch of Borwick",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.broch_of_borwick",
+        "output": "assets/places/gf/gfm/broch_of_borwick/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5683ab4fcb5e7554000b873e50e09c12633fa393c308f8f67e06a2b085c4abfe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "broch_of_borwick",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

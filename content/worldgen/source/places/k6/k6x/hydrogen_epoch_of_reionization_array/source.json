@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hydrogen_epoch_of_reionization_array",
+  "kind": "static-structure",
+  "title": "Hydrogen Epoch of Reionization Array",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hydrogen_epoch_of_reionization_array",
+        "output": "assets/places/k6/k6x/hydrogen_epoch_of_reionization_array/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:958fd3d269bf01cbc3f41e7fe683f3c5c1eb0a6ba8a7dd4adfdb1ba6777b351b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hydrogen_epoch_of_reionization_array",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

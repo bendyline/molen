@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newport_transporter_bridge",
+  "kind": "static-structure",
+  "title": "Newport Transporter Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newport_transporter_bridge",
+        "output": "assets/places/gc/gcj/newport_transporter_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5b1da7ff8693ed659dbc43975a69c10c4f6e6d6a7a8a377a1752150cf53f197"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newport_transporter_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

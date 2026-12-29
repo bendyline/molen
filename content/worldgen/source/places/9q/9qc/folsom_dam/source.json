@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.folsom_dam",
+  "kind": "static-structure",
+  "title": "Folsom Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.folsom_dam",
+        "output": "assets/places/9q/9qc/folsom_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6dc2f7789bbdfe27a49fc586eeebf184bb7fe404e21c9b4c5a07fedf669ef58"
+      }
+    ],
+    "generators": [
+      {
+        "id": "folsom_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

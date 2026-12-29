@@ -1,0 +1,172 @@
+{
+  "id": "broken_hill_ore_deposit",
+  "title": "Broken Hill Ore Deposit",
+  "assetId": "molen.worldgen.structure.broken_hill_ore_deposit",
+  "quallaRank": 5365,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 141.464848,
+    "latitude": -31.964387
+  },
+  "visualBrief": "Broken Hill Ore Deposit. Pale mining cuts follow a northeast band between dark excavation and a regular street grid. A long bare crest flanks the city plain.",
+  "referencePages": [
+    "https://qualla.com/a/broken-hill-ore-deposit-wp",
+    "https://qualla.com/broken-hill-ore-deposit/",
+    "https://commons.wikimedia.org/wiki/File:Broken_Hill_Town_%26_Line_of_Lode_Pano,_NSW,_08.07.2007.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=141.4592890,-31.9691032,141.4704070,-31.9596708",
+    "https://www.openstreetmap.org/#map=15/-31.964387/141.464848",
+    "https://www.openstreetmap.org/way/1080161393",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29259/19456.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29259/19457.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29260/19456.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29260/19457.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14630/9728.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r4/r4k/broken_hill_ore_deposit/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1050 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -525,
+      -100.33999633789062,
+      -525
+    ],
+    "max": [
+      525,
+      23.566722869873047,
+      525
+    ]
+  },
+  "size": [
+    1050,
+    123.90671920776367,
+    1050
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:4725ebaac91c1a2eebc6ace11b8a9612b40d91363eeb7baa931f9575d35b49c7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        481.3207635411906,
+        675.6133632659912,
+        1107.4233935510506
+      ],
+      "lookAt": [
+        0,
+        -38.38663673400879,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -52.066113110997726,
+        224.1133632659912,
+        1300.9585388725934
+      ],
+      "lookAt": [
+        0,
+        -38.38663673400879,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        186.69408142591053,
+        1452.6133632659912,
+        240.5526344909477
+      ],
+      "lookAt": [
+        0,
+        -38.38663673400879,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -100.33999633789062,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        -38.38663673400879,
+        0
+      ]
+    },
+    "cameraYaw": -0.040000000000000036
+  }
+}

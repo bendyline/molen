@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_nord_narvik",
+  "kind": "static-structure",
+  "title": "Museum Nord, Narvik",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_nord_narvik",
+        "output": "assets/places/uk/ukh/museum_nord_narvik/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5011ff77ba19a3bfc115ecc458fab590ab4ca424ef22ac978d79d39cecbf8685"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_nord_narvik",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

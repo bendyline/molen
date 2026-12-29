@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_oriental_ceramics_osaka",
+  "kind": "static-structure",
+  "title": "Museum of Oriental Ceramics, Osaka",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_oriental_ceramics_osaka",
+        "output": "assets/places/xn/xn0/museum_of_oriental_ceramics_osaka/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83a5187fc2245d3d115c9117e244a349dfdb66b490fc86f7757e23aed85a035d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_oriental_ceramics_osaka",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

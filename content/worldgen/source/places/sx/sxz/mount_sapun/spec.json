@@ -1,0 +1,170 @@
+{
+  "id": "mount_sapun",
+  "title": "Mount Sapun",
+  "assetId": "molen.worldgen.structure.mount_sapun",
+  "quallaRank": 3352,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 33.583403,
+    "latitude": 44.552879
+  },
+  "visualBrief": "Mount Sapun. A long forest strip divides open fields from curving urban edges. An open paved memorial sits beside a dark tree belt.",
+  "referencePages": [
+    "https://qualla.com/a/mount-sapun-wp",
+    "https://qualla.com/mount-sapun/",
+    "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BF%D1%83%D0%BD-%D0%B3%D0%BE%D1%80%D0%B0._%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82._(Mount_Sapun_or_Sapun_Ridge).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=33.5678345,44.5417848,33.5989715,44.5639732",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4859/2960.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4859/2961.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4860/2960.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4860/2961.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9720/5922.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sx/sxz/mount_sapun/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1235,
+      -192.02000427246094,
+      -1235
+    ],
+    "max": [
+      1235,
+      18.859773635864258,
+      1235
+    ]
+  },
+  "size": [
+    2470,
+    210.8797779083252,
+    2470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:69626372459fe26cc90b01a916c637f6d2419e7f85f911878ddf96731acfbdda"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -619.8812443612093,
+        1593.0198846817018,
+        2772.036704823585
+      ],
+      "lookAt": [
+        0,
+        -86.58011531829834,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1901.955881095575,
+        530.9198846817017,
+        2400.688998259865
+      ],
+      "lookAt": [
+        0,
+        -86.58011531829834,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        21.485776795047638,
+        3420.8198846817013,
+        715.9776891743998
+      ],
+      "lookAt": [
+        0,
+        -86.58011531829834,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -192.02000427246094,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        -86.58011531829834,
+        0
+      ]
+    },
+    "cameraYaw": -0.67
+  }
+}

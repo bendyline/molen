@@ -1,0 +1,222 @@
+{
+  "id": "canyon_sainte_anne",
+  "title": "Canyon Sainte-Anne",
+  "assetId": "molen.worldgen.structure.canyon_sainte_anne",
+  "quallaRank": 3955,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -70.87738888888889,
+    "latitude": 47.07308333333334
+  },
+  "visualBrief": "Cream-white water descends in several steps through a tight notch flanked by dark fractured slabs and vegetation. The top is much narrower than the main chute. Local complementary detail over the existing Mont-Sainte-Anne terrain.",
+  "referencePages": [
+    "https://qualla.com/a/canyon-sainte-anne-wp",
+    "https://qualla.com/canyon-sainte-anne/",
+    "https://commons.wikimedia.org/wiki/File:Sainte_Anne_Falls_(3957766554).jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1240/1438.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1241/1438.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1240/1439.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1241/1439.png",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-70.8821702,47.0698269,-70.8726076,47.0763397",
+    "https://commons.wikimedia.org/wiki/File:Sainte-Anne_3.jpg",
+    "https://www.openstreetmap.org/way/104965585",
+    "https://www.openstreetmap.org/way/900685070",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4966/5757.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f2/f2m/canyon_sainte_anne/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Existing terrain sampled at a 79 by 79 lattice for the join. Small rocks, asymmetry and striation inferred from the photographs. No second terrain cutout.",
+    "Water levels adjusted to the existing terrain to avoid clipping. The path and cable bridge are schematic."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -78.63372039794922,
+      -74.4986572265625,
+      -238.79103088378906
+    ],
+    "max": [
+      198.41522216796875,
+      4.622496604919434,
+      165.34280395507812
+    ]
+  },
+  "size": [
+    277.04894256591797,
+    79.12115383148193,
+    404.1338348388672
+  ],
+  "mesh": {
+    "triangles": 58434,
+    "vertices": 160158,
+    "materials": 1,
+    "bytes": 6468432,
+    "sha256": "sha256:bcba9dd691008d89d2e4c432ba8685da490ec4ec0bb634841a12b1ac85d82139"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        227.95293683046035,
+        142.88080701828002,
+        396.5786658662893
+      ],
+      "lookAt": [
+        59.890750885009766,
+        -34.93808031082153,
+        -36.72411346435547
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        19.843423535176804,
+        66.09537839889526,
+        462.7990937517292
+      ],
+      "lookAt": [
+        59.890750885009766,
+        -34.93808031082153,
+        -36.72411346435547
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        127.98738149021557,
+        538.9319651603698,
+        58.66147485293742
+      ],
+      "lookAt": [
+        59.890750885009766,
+        -34.93808031082153,
+        -36.72411346435547
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -74.4986572265625,
+    "scale": 3,
+    "focus": {
+      "center": [
+        59.890750885009766,
+        -34.93808031082153,
+        -36.72411346435547
+      ]
+    },
+    "cameraYaw": -0.08000000000000002
+  }
+}

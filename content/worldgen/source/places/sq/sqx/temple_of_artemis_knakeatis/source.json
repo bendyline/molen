@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_artemis_knakeatis",
+  "kind": "static-structure",
+  "title": "Temple of Artemis Knakeatis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_artemis_knakeatis",
+        "output": "assets/places/sq/sqx/temple_of_artemis_knakeatis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b182d9b9ad3a0bd34d972e79fa27fc1b6acbc46dabb9184040260a8ac95f6928"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_artemis_knakeatis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

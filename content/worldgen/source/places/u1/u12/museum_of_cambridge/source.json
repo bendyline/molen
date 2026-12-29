@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_cambridge",
+  "kind": "static-structure",
+  "title": "Museum of Cambridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_cambridge",
+        "output": "assets/places/u1/u12/museum_of_cambridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:091829c70ffbb9083d10cb4536549c639cafade484050e81bd767e18f9428bae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_cambridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

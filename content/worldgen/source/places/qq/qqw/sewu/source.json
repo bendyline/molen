@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sewu",
+  "kind": "static-structure",
+  "title": "The House of Manjusri",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sewu",
+        "output": "assets/places/qq/qqw/sewu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21cfe5fb6f494658e0c3729ffc4a4bcec019b3774cbe75bd828067066eb12780"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sewu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

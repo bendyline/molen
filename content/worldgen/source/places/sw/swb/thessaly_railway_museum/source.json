@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thessaly_railway_museum",
+  "kind": "static-structure",
+  "title": "Thessaly Railway Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thessaly_railway_museum",
+        "output": "assets/places/sw/swb/thessaly_railway_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:067314faa636e8065127a19acbaf00baf942ca7d2d473128b960928af8e36670"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thessaly_railway_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

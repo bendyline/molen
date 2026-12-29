@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cenarth_falls",
+  "kind": "static-structure",
+  "title": "Cenarth Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cenarth_falls",
+        "output": "assets/places/gc/gck/cenarth_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61c58d3bba55d811c53812e2ab85ae2c8db57ead5c16eb156803c181644a1559"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cenarth_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

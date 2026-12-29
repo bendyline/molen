@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palais_des_beaux_arts_de_lille",
+  "kind": "static-structure",
+  "title": "Palais des Beaux-Arts de Lille",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palais_des_beaux_arts_de_lille",
+        "output": "assets/places/u1/u14/palais_des_beaux_arts_de_lille/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:438aee6be1e5c40f91c94911d127488a932711bfb5ee8ff4e3a56b1710cf0813"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palais_des_beaux_arts_de_lille",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

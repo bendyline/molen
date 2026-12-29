@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sword_gate_house",
+  "kind": "static-structure",
+  "title": "Sword Gate House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sword_gate_house",
+        "output": "assets/places/dj/djz/sword_gate_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4b88da688f1425559656f04c03ae6483fe951470c8a4d5d57c13dc97f1e76b5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sword_gate_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

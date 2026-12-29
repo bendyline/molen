@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meiji_jingu_stadium",
+  "kind": "static-structure",
+  "title": "Meiji Jingu Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meiji_jingu_stadium",
+        "output": "assets/places/xn/xn7/meiji_jingu_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4bfadffed2efa54da79f051934469a50cf9779b0ac5aa1734d04e55fa5a32e97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meiji_jingu_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

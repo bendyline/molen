@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stanford_mausoleum",
+  "kind": "static-structure",
+  "title": "Stanford Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stanford_mausoleum",
+        "output": "assets/places/9q/9q9/stanford_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e17ee351a4c22302edc1060b123bfe14e419ca6aabeb519ece2a7b4425cdd80"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stanford_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

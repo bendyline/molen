@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brevard_museum_of_history_natural_science",
+  "kind": "static-structure",
+  "title": "Brevard Museum of History & Natural Science",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brevard_museum_of_history_natural_science",
+        "output": "assets/places/dj/djn/brevard_museum_of_history_natural_science/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb12858f4b43b0e3c5d8e8c262a43396cde4b7d8117d52b53f0d9e285d46d709"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brevard_museum_of_history_natural_science",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

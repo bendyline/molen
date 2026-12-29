@@ -1,0 +1,171 @@
+{
+  "id": "pillar_point_bluff",
+  "title": "Pillar Point Bluff",
+  "assetId": "molen.worldgen.structure.pillar_point_bluff",
+  "quallaRank": 5709,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.4979513,
+    "latitude": 37.5020185
+  },
+  "visualBrief": "Pillar Point Bluff. Water on both sides defines an elongated green bluff with narrow developed strips. A low grassy ridge descends to broken coastal rock near the harbour.",
+  "referencePages": [
+    "https://qualla.com/a/pillar-point-bluff-wp",
+    "https://qualla.com/pillar-point-bluff/",
+    "https://commons.wikimedia.org/wiki/File:Pillar_Point_Bluff_Trail_facing_East.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.5091048,37.4931701,-122.4867978,37.5108669",
+    "https://www.openstreetmap.org/#map=15/37.502018/-122.497951",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2616/6347.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2616/6348.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2617/6347.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2617/6348.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q8/pillar_point_bluff/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1970 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 7 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -985,
+      -27.520000457763672,
+      -985
+    ],
+    "max": [
+      985,
+      35.911434173583984,
+      985
+    ]
+  },
+  "size": [
+    1970,
+    63.431434631347656,
+    1970
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:9b0d4c9631425593cc913e191b22d0b9db673493cab65efbc0527851c669c7c7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2200.1366501801263,
+        1343.7957168579103,
+        540.2674990540997
+      ],
+      "lookAt": [
+        0,
+        4.195716857910156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2389.5386711106917,
+        496.69571685791016,
+        -507.32315072993714
+      ],
+      "lookAt": [
+        0,
+        4.195716857910156,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -503.8624950733705,
+        2801.59571685791,
+        269.2698944524576
+      ],
+      "lookAt": [
+        0,
+        4.195716857910156,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -27.520000457763672,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        4.195716857910156,
+        0
+      ]
+    },
+    "cameraYaw": -1.78
+  }
+}

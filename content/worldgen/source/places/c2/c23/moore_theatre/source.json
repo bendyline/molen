@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.moore_theatre",
+  "kind": "static-structure",
+  "title": "Moore Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.moore_theatre",
+        "output": "assets/places/c2/c23/moore_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c6a1ee2d7fcd83a13e08998ecbd562e688763f18a53679914d38c80f80fcd6f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "moore_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

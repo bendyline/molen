@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_demeter_amphictyonis",
+  "kind": "static-structure",
+  "title": "Temple of Demeter Amphictyonis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_demeter_amphictyonis",
+        "output": "assets/places/sw/swb/temple_of_demeter_amphictyonis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:957626981d67a5179c7d29635e2c0eee11fa54a9952a04c80cba9c47a7c853ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_demeter_amphictyonis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

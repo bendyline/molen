@@ -1,0 +1,219 @@
+{
+  "id": "ikogosi_warm_springs",
+  "title": "Ikogosi Warm Springs",
+  "assetId": "molen.worldgen.structure.ikogosi_warm_springs",
+  "quallaRank": 3808,
+  "category": "hot spring",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.9917422,
+    "latitude": 7.5900362
+  },
+  "visualBrief": "Ikogosi water spills over a shallow, dark ledge below rounded rocks and intense green growth. Smaller flow threads over a flatter shelf alongside.",
+  "referencePages": [
+    "https://qualla.com/a/ikogosi-warm-springs-wp",
+    "https://qualla.com/ikogosi-warm-springs/",
+    "https://commons.wikimedia.org/wiki/File:Ikogosi_warm_spring_05.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=4.9890234,7.5873413,4.9944610,7.5927311",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8419/7845.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/s1/s17/ikogosi_warm_springs/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Rock profile and pool geometry descriptive, placed at site scale as exact banks and orientation lack mapped detail. Unseen detail, levels and trim inferred. For medium-fidelity visualization only."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.5090560913085938,
+      -0.5037164688110352,
+      -2.299999952316284
+    ],
+    "max": [
+      3.509200096130371,
+      2.3616819381713867,
+      2.3233771324157715
+    ]
+  },
+  "size": [
+    7.018256187438965,
+    2.865398406982422,
+    4.623377084732056
+  ],
+  "mesh": {
+    "triangles": 41882,
+    "vertices": 108818,
+    "materials": 2,
+    "bytes": 4422032,
+    "sha256": "sha256:d6c326b218d5bfad41df62ad458c8770e4d935f5ac9a25d03fed8f0b26711a74"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3.364489999377284,
+        3.666102647781372,
+        7.347946261399481
+      ],
+      "lookAt": [
+        0.00007200241088867188,
+        0.9289827346801758,
+        0.011688590049743652
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -6.7073892006973646,
+        2.683546781539917,
+        5.556584140580566
+      ],
+      "lookAt": [
+        0.00007200241088867188,
+        0.9289827346801758,
+        0.011688590049743652
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -0.3643058669039125,
+        10.894906520843506,
+        2.0141000445208235
+      ],
+      "lookAt": [
+        0.00007200241088867188,
+        0.9289827346801758,
+        0.011688590049743652
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5037164688110352,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.00007200241088867188,
+        0.9289827346801758,
+        0.011688590049743652
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

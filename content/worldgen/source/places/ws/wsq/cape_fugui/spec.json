@@ -1,0 +1,174 @@
+{
+  "id": "cape_fugui",
+  "title": "Cape Fugui",
+  "assetId": "molen.worldgen.structure.cape_fugui",
+  "quallaRank": 3426,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.5368801,
+    "latitude": 25.2964457
+  },
+  "visualBrief": "Cape Fugui. A branching rocky rim borders a green point with a winding approach. The shore has a narrow silhouette against the sea.",
+  "referencePages": [
+    "https://qualla.com/a/cape-fugui-wp",
+    "https://qualla.com/cape-fugui/",
+    "https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E8%B2%B4%E8%A7%92%E7%87%88%E5%A1%94%E5%A4%95%E7%85%A7FUJI9853b.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=121.5303721,25.2905617,121.5433881,25.3023297",
+    "https://www.openstreetmap.org/#map=15/25.296446/121.536880",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27445/14002.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27445/14003.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27446/14002.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27446/14003.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27447/14002.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27447/14003.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13723/7001.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/wsq/cape_fugui/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1310 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 390 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -655,
+      -23.770000457763672,
+      -655
+    ],
+    "max": [
+      655,
+      17.75739097595215,
+      655
+    ]
+  },
+  "size": [
+    1310,
+    41.52739143371582,
+    1310
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:5d540648d8696299aefd9b5b9d8cbfe099a5d2d45a143d14fc98a27fad0ab124"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        345.7838521875345,
+        887.7936952590943,
+        -1466.2795700569347
+      ],
+      "lookAt": [
+        0,
+        -3.0063047409057617,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1023.4217553653273,
+        324.49369525909424,
+        -1261.4607685714814
+      ],
+      "lookAt": [
+        0,
+        -3.0063047409057617,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -6.992556003867142,
+        1857.193695259094,
+        -379.8356409824291
+      ],
+      "lookAt": [
+        0,
+        -3.0063047409057617,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -23.770000457763672,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        -3.0063047409057617,
+        0
+      ]
+    },
+    "cameraYaw": 2.46
+  }
+}

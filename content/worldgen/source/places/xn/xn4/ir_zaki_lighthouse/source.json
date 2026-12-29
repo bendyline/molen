@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ir_zaki_lighthouse",
+  "kind": "static-structure",
+  "title": "Irōzaki Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ir_zaki_lighthouse",
+        "output": "assets/places/xn/xn4/ir_zaki_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:864e0263112f594a41b02f29d8053bd8c50c356b56cc8118b79fbd86d22ad3e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ir_zaki_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

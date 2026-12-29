@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.concordia_log_cabin_college_altenburg_missouri",
+  "kind": "static-structure",
+  "title": "Concordia Log Cabin College (Altenburg, Missouri)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.concordia_log_cabin_college_altenburg_missouri",
+        "output": "assets/places/dn/dn8/concordia_log_cabin_college_altenburg_missouri/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:504bd6dd9a1155b97c9404eb5e5ad347f3d879b3d6addc1f11c2d41478a2d77e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "concordia_log_cabin_college_altenburg_missouri",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

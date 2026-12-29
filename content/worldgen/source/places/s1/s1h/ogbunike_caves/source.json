@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ogbunike_caves",
+  "kind": "static-structure",
+  "title": "Ogbunike Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ogbunike_caves",
+        "output": "assets/places/s1/s1h/ogbunike_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f47370a1e71e7e5b84ed32372303de5a39d90656f672d9289df3a6739e71a98"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ogbunike_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

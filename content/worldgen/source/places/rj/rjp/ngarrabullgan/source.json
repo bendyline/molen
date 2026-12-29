@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ngarrabullgan",
+  "kind": "static-structure",
+  "title": "Ngarrabullgan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ngarrabullgan",
+        "output": "assets/places/rj/rjp/ngarrabullgan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:368b45c48e1d5866f3ad4d97fc238146a00ee7d2fa9dd72a8c795734d07bc31a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ngarrabullgan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

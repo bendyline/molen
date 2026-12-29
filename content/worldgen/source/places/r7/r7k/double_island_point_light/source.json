@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.double_island_point_light",
+  "kind": "static-structure",
+  "title": "Double Island Point Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.double_island_point_light",
+        "output": "assets/places/r7/r7k/double_island_point_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d3abe9b4ea7e03148a3aaa0ca414ee5c405e61e0ece4ca5d3cb50154fe1cfb6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "double_island_point_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

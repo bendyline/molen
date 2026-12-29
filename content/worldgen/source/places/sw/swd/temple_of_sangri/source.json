@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_sangri",
+  "kind": "static-structure",
+  "title": "Temple of Sangri",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_sangri",
+        "output": "assets/places/sw/swd/temple_of_sangri/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a662146575f7dc5d0c15dc6d0408f59d6b6789b32486528647aa3e8d8c81038"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_sangri",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

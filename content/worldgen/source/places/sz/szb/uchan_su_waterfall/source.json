@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uchan_su_waterfall",
+  "kind": "static-structure",
+  "title": "Uchan-su Waterfall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uchan_su_waterfall",
+        "output": "assets/places/sz/szb/uchan_su_waterfall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80ec30a3e9ed59e9c9eb65b9c05a7ba5977cfd481c923210349d221ba3eb0f5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uchan_su_waterfall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estonian_literary_museum",
+  "kind": "static-structure",
+  "title": "Estonian Literary Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estonian_literary_museum",
+        "output": "assets/places/ud/ud6/estonian_literary_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:18385c23955ba220e14e89d1a98797208c73c76a17399c8e51ea7425ad0d1985"
+      }
+    ],
+    "generators": [
+      {
+        "id": "estonian_literary_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

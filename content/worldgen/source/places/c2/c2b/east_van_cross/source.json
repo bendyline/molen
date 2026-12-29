@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.east_van_cross",
+  "kind": "static-structure",
+  "title": "East Van Cross",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.east_van_cross",
+        "output": "assets/places/c2/c2b/east_van_cross/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:38b0eca8000bc3db65a5f810c2b4d910a0232cc7b76dd14c122195d2480a26b3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "east_van_cross",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

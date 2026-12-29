@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_saint_savvas_kythnos",
+  "kind": "static-structure",
+  "title": "Church of Saint Savvas, Kythnos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_saint_savvas_kythnos",
+        "output": "assets/places/sw/sw9/church_of_saint_savvas_kythnos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e275c30e30b3d0ec60db857bbf2641c2022146faaf7216a0ff01b8f358fe49f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_saint_savvas_kythnos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "mitchell_falls_australia",
+  "title": "Mitchell Falls",
+  "assetId": "molen.worldgen.structure.mitchell_falls_australia",
+  "quallaRank": 5633,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 125.6951,
+    "latitude": -14.82247
+  },
+  "visualBrief": "Mitchell Falls. The river turns sharply north and then east through stepped rock. Several steep block-like falls connect deep blue pools between flat orange-brown ledges.",
+  "referencePages": [
+    "https://qualla.com/a/mitchell-falls-australia-wp",
+    "https://qualla.com/mitchell-falls-australia/",
+    "https://commons.wikimedia.org/wiki/File:067_Mitchell_Falls_Mitchell_River_NP_VIII-2013.jpg",
+    "https://www.openstreetmap.org/way/1255722688",
+    "https://www.openstreetmap.org/way/1255722704",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=125.6926375,-14.8248505,125.6975625,-14.8200895",
+    "https://www.openstreetmap.org/#map=15/-14.822470/125.695100",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27824/17748.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27825/17748.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13912/8874.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qv/qv3/mitchell_falls_australia/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 530 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -265,
+      -52.47999954223633,
+      -265
+    ],
+    "max": [
+      265,
+      29.5,
+      265
+    ]
+  },
+  "size": [
+    530,
+    81.97999954223633,
+    530
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170520,
+    "sha256": "sha256:5995e6aa4cb073faf0f367a912556e154ba4a9f84d32b46c383c216dcf4424bf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        293.06138383558107,
+        348.91000022888187,
+        -534.4205041953146
+      ],
+      "lookAt": [
+        0,
+        -11.489999771118164,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        535.1848345022331,
+        121.01000022888184,
+        -381.4302464656118
+      ],
+      "lookAt": [
+        0,
+        -11.489999771118164,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        38.26312111166355,
+        741.1100002288817,
+        -148.86108814191223
+      ],
+      "lookAt": [
+        0,
+        -11.489999771118164,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -52.47999954223633,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        -11.489999771118164,
+        0
+      ]
+    },
+    "cameraYaw": 2.19
+  }
+}

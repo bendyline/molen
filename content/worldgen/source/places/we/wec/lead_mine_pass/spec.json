@@ -1,0 +1,171 @@
+{
+  "id": "lead_mine_pass",
+  "title": "Lead Mine Pass",
+  "assetId": "molen.worldgen.structure.lead_mine_pass",
+  "quallaRank": 3822,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.158,
+    "latitude": 22.4125
+  },
+  "visualBrief": "Lead Mine Pass. A narrow smooth saddle lies beneath darker forested flanks. Closely spaced trees and understory frame the path at the pass.",
+  "referencePages": [
+    "https://qualla.com/a/lead-mine-pass-wp",
+    "https://qualla.com/lead-mine-pass/",
+    "https://commons.wikimedia.org/wiki/File:Shing_Mun_Forest_Track_-_Lead_Mine_Pass_Section_Road_sign_part_3_in_December_2021.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.1455620,22.4010016,114.1704380,22.4239984",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13386/7144.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13386/7145.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13387/7144.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13387/7145.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13388/7144.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13388/7145.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/lead_mine_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2560 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1280,
+      -251.57000732421875,
+      -1280
+    ],
+    "max": [
+      1280,
+      271.95556640625,
+      1280
+    ]
+  },
+  "size": [
+    2560,
+    523.5255737304688,
+    2560
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:bf355104c35c2cafb84ef7e97a5a51bbfb910bdaf8e52e48b5074e21df51b66f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        584.8825098606602,
+        1750.9927795410158,
+        2885.3160051646155
+      ],
+      "lookAt": [
+        0,
+        10.192779541015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -785.3591282575576,
+        650.1927795410156,
+        3075.7155914782707
+      ],
+      "lookAt": [
+        0,
+        10.192779541015625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        322.9184125241773,
+        3645.3927795410154,
+        668.4919287866273
+      ],
+      "lookAt": [
+        0,
+        10.192779541015625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -251.57000732421875,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        10.192779541015625,
+        0
+      ]
+    },
+    "cameraYaw": -0.25
+  }
+}

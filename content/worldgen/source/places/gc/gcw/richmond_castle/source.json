@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.richmond_castle",
+  "kind": "static-structure",
+  "title": "Richmond Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.richmond_castle",
+        "output": "assets/places/gc/gcw/richmond_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2f29f65234f6d4cfd76e8362e72297d9b11e9e56e50ad7d3da6bfb876cb81f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "richmond_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

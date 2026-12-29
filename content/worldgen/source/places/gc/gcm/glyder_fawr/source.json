@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glyder_fawr",
+  "kind": "static-structure",
+  "title": "Glyder Fawr",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glyder_fawr",
+        "output": "assets/places/gc/gcm/glyder_fawr/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b29432035f4b29cde81c61b65d92ddc7c633ee450254478baa866d826adcc90a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glyder_fawr",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

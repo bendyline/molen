@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cardhu_distillery",
+  "kind": "static-structure",
+  "title": "Cardhu distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cardhu_distillery",
+        "output": "assets/places/gf/gfj/cardhu_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6355c34bd808b0da7b8ecfeb52989fb69405beb7c7ce52d6d32464f2f78ab3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cardhu_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

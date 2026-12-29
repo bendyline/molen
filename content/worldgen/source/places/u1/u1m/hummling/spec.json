@@ -1,0 +1,171 @@
+{
+  "id": "hummling",
+  "title": "Hümmling",
+  "assetId": "molen.worldgen.structure.hummling",
+  "quallaRank": 3327,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.53,
+    "latitude": 52.91
+  },
+  "visualBrief": "Hümmling. Compact development and regular fields interrupt woodlots. The brick pavilion gives settlement context in this gently rolling district.",
+  "referencePages": [
+    "https://qualla.com/a/hummling-wp",
+    "https://qualla.com/hummling/",
+    "https://commons.wikimedia.org/wiki/File:Clemenswerth1.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=7.4804717,52.8801310,7.5795283,52.9398690",
+    "https://www.openstreetmap.org/#map=13/52.910000/7.530000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2133/1335.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2133/1336.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2134/1335.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2134/1336.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8534/5343.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1m/hummling/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6650 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3325,
+      -46.119998931884766,
+      -3325
+    ],
+    "max": [
+      3325,
+      35.461700439453125,
+      3325
+    ]
+  },
+  "size": [
+    6650,
+    81.58169937133789,
+    6650
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:d9ece45269a07154ed2c52847dae2e52a120b81b17bc1f2bec3af781b5492955"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1369.1286627739903,
+        4516.670850753784,
+        7523.9446405971585
+      ],
+      "lookAt": [
+        0,
+        -5.32914924621582,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2199.4674269361017,
+        1657.1708507537842,
+        7947.254811433133
+      ],
+      "lookAt": [
+        0,
+        -5.32914924621582,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        803.9353424847329,
+        9437.670850753784,
+        1752.9404482480159
+      ],
+      "lookAt": [
+        0,
+        -5.32914924621582,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -46.119998931884766,
+    "scale": 46,
+    "focus": {
+      "center": [
+        0,
+        -5.32914924621582,
+        0
+      ]
+    },
+    "cameraYaw": -0.27
+  }
+}

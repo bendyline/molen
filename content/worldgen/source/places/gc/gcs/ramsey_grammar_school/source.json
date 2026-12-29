@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ramsey_grammar_school",
+  "kind": "static-structure",
+  "title": "Ramsey Grammar School",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ramsey_grammar_school",
+        "output": "assets/places/gc/gcs/ramsey_grammar_school/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17578a6d1c912606fdedc2eb3534044bef694ba1aafbfdaffcd6470fcf172fd4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ramsey_grammar_school",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.finca_los_alamos",
+  "kind": "static-structure",
+  "title": "Finca Los Alamos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.finca_los_alamos",
+        "output": "assets/places/63/63z/finca_los_alamos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8cd69a56e6970e61b1bd1c89c7957ab905c4e1e6a71baaf0c678fa08f829431c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "finca_los_alamos",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

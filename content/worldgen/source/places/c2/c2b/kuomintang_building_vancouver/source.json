@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kuomintang_building_vancouver",
+  "kind": "static-structure",
+  "title": "Kuomintang Building (Vancouver)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kuomintang_building_vancouver",
+        "output": "assets/places/c2/c2b/kuomintang_building_vancouver/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ccb3baf78d558185720b68c33c65f96f4b4c9619d806fd48b899db2dfda3f1c8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kuomintang_building_vancouver",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

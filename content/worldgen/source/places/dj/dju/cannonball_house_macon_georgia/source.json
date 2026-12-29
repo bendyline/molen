@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cannonball_house_macon_georgia",
+  "kind": "static-structure",
+  "title": "Cannonball House (Macon, Georgia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cannonball_house_macon_georgia",
+        "output": "assets/places/dj/dju/cannonball_house_macon_georgia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4269ac91a073fa06e0b62a13210f977518611b753bf8c0090b52dcfb489d813d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cannonball_house_macon_georgia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

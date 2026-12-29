@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shell_grotto_margate",
+  "kind": "static-structure",
+  "title": "Shell Grotto, Margate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shell_grotto_margate",
+        "output": "assets/places/u1/u10/shell_grotto_margate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c2b9d15cd472b9b70ef343def424f6280cd778bde16929efc2eea0cda288c24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shell_grotto_margate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

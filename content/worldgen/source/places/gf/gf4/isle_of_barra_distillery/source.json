@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isle_of_barra_distillery",
+  "kind": "static-structure",
+  "title": "Isle of Barra Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isle_of_barra_distillery",
+        "output": "assets/places/gf/gf4/isle_of_barra_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13336e230a5c531a4c32b98a8a1b6c4f948d8f00281e198adbc550069df84a8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isle_of_barra_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

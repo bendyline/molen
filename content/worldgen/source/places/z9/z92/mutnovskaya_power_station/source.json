@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mutnovskaya_power_station",
+  "kind": "static-structure",
+  "title": "Mutnovskaya Power Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mutnovskaya_power_station",
+        "output": "assets/places/z9/z92/mutnovskaya_power_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb6a2df916f647118989e0d965eca0f4c3b0d4f70a1525b569bcbb8475a925ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mutnovskaya_power_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

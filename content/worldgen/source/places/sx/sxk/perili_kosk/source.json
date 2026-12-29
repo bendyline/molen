@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.perili_kosk",
+  "kind": "static-structure",
+  "title": "Perili Köşk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.perili_kosk",
+        "output": "assets/places/sx/sxk/perili_kosk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b0e16910197d886543a5e28610b29a0ebf6ca8849ac9178c1a27b28f5594d4c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "perili_kosk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

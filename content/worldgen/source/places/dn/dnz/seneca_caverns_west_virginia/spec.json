@@ -1,0 +1,166 @@
+{
+  "id": "seneca_caverns_west_virginia",
+  "title": "Seneca Caverns",
+  "assetId": "molen.worldgen.structure.seneca_caverns_west_virginia",
+  "quallaRank": 5757,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.3886,
+    "latitude": 38.7634
+  },
+  "visualBrief": "Seneca Caverns. A pale disturbed area on the northwest edge contrasts with the dark wooded ridge and pasture below. West Virginia valley around the mapped cavern.",
+  "referencePages": [
+    "https://qualla.com/a/seneca-caverns-west-virginia-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-79.3970677,38.7567974,-79.3801323,38.7700026",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4578/6275.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4579/6275.png",
+    "https://qualla.com/seneca-caverns-west-virginia/"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dnz/seneca_caverns_west_virginia/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1470 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -735,
+      -99.41999816894531,
+      -735
+    ],
+    "max": [
+      735,
+      75.06666564941406,
+      735
+    ]
+  },
+  "size": [
+    1470,
+    174.48666381835938,
+    1470
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:3705a0d587605e4e1fe8ce0f6d815915400e76ab2bf0302871dff30c7832c3dc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        335.850503709051,
+        987.4233337402344,
+        1656.802549840619
+      ],
+      "lookAt": [
+        0,
+        -12.176666259765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -450.9679369291444,
+        355.3233337402344,
+        1766.1335622941633
+      ],
+      "lookAt": [
+        0,
+        -12.176666259765625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        185.42580719161745,
+        2075.2233337402345,
+        383.8605997329462
+      ],
+      "lookAt": [
+        0,
+        -12.176666259765625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -99.41999816894531,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -12.176666259765625,
+        0
+      ]
+    },
+    "cameraYaw": -0.25
+  }
+}

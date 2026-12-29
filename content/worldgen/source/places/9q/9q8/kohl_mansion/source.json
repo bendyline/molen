@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kohl_mansion",
+  "kind": "static-structure",
+  "title": "Kohl Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kohl_mansion",
+        "output": "assets/places/9q/9q8/kohl_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83ce9ecc4451e8405435ef420d9eec4415f1d8578dcc78c9c68d0f4dd07e503e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kohl_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

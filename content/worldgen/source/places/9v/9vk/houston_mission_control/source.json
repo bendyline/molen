@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.houston_mission_control",
+  "kind": "static-structure",
+  "title": "Johnson Space Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.houston_mission_control",
+        "output": "assets/places/9v/9vk/houston_mission_control/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47257059054bb038b8750a055d6c11e3cf39621a6b2fee6aa7d753522310ef75"
+      }
+    ],
+    "generators": [
+      {
+        "id": "houston_mission_control",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

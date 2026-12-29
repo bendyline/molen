@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arnhem_centraal_railway_station",
+  "kind": "static-structure",
+  "title": "Arnhem Centraal railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arnhem_centraal_railway_station",
+        "output": "assets/places/u1/u1h/arnhem_centraal_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a14565aedda66c1b8103fe9cf625e0fa618f96106d14e7072fe2d63c26b7ab8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arnhem_centraal_railway_station",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

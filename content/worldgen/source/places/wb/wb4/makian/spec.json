@@ -1,0 +1,174 @@
+{
+  "id": "makian",
+  "title": "Makian",
+  "assetId": "molen.worldgen.structure.makian",
+  "quallaRank": 2763,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 127.394038,
+    "latitude": 0.325377
+  },
+  "visualBrief": "Makian. The summit has a patchy exposed core, a narrow northern shoulder and a broader curved south coast. A nearly round island rises from the sea, with radial valleys draining outward from the high centre.",
+  "referencePages": [
+    "https://qualla.com/a/makian-wp",
+    "https://qualla.com/makian/",
+    "https://commons.wikimedia.org/wiki/File:ISS006-E-9720_-_View_of_Indonesia.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=127.3334007,0.2647407,127.4546753,0.3860133",
+    "https://www.openstreetmap.org/#map=13/0.325377/127.394038",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3496/2043.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3496/2044.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3497/2043.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3497/2044.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3498/2043.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3498/2044.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13989/8177.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/wb/wb4/makian/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 13500 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 2 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6750,
+      -969.0999755859375,
+      -6750
+    ],
+    "max": [
+      6750,
+      424.6609802246094,
+      6750
+    ]
+  },
+  "size": [
+    13500,
+    1393.7609558105469,
+    13500
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:987465da31c7fbe221a0820ac33a1f922927bf055ca6d5eb635cd1d5e2903ed0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -5758.540287636555,
+        8907.780502319336,
+        14417.51846732532
+      ],
+      "lookAt": [
+        0,
+        -272.21949768066406,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -12352.971152380776,
+        3102.780502319336,
+        11297.42022359301
+      ],
+      "lookAt": [
+        0,
+        -272.21949768066406,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -507.5176683561054,
+        18897.780502319336,
+        3881.964813893395
+      ],
+      "lookAt": [
+        0,
+        -272.21949768066406,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -969.0999755859375,
+    "scale": 94,
+    "focus": {
+      "center": [
+        0,
+        -272.21949768066406,
+        0
+      ]
+    },
+    "cameraYaw": -0.8300000000000001
+  }
+}

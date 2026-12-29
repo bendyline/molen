@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.borgring",
+  "kind": "static-structure",
+  "title": "Borgring",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.borgring",
+        "output": "assets/places/u3/u3b/borgring/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c1219db141696061394f212ac640e1009098bcca5de49b6024f1553d23ba8dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "borgring",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vachel_lindsay_house",
+  "kind": "static-structure",
+  "title": "Vachel Lindsay House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vachel_lindsay_house",
+        "output": "assets/places/dp/dp0/vachel_lindsay_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b16b5735fc6b3442b057fadeb7a49438b96905386b19798c59dda1cb4eb7d0dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vachel_lindsay_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

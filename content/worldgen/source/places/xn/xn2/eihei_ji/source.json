@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eihei_ji",
+  "kind": "static-structure",
+  "title": "Eihei-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eihei_ji",
+        "output": "assets/places/xn/xn2/eihei_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f5482d1cd4886357ab5ba2cce896a4b30a9280a255075858dedf1d70e32d0cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eihei_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

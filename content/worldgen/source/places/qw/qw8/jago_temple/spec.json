@@ -1,0 +1,243 @@
+{
+  "id": "jago_temple",
+  "title": "Jago Temple",
+  "assetId": "molen.worldgen.structure.jago_temple",
+  "quallaRank": 5568,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.76412212,
+    "latitude": -8.0057644
+  },
+  "visualBrief": "Jago Temple. Satellite view constrains the developed setting. Open multi-stage terrace based on mapped outline and textual account. Exposed masonry colors, reliefs and heights conjectural.",
+  "referencePages": [
+    "https://qualla.com/a/jago-temple-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=112.7606935,-8.0091138,112.7674065,-8.0024662",
+    "https://www.openstreetmap.org/way/515389456",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13324/8557.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qw/qw8/jago_temple/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.583999633789062,
+      -0.47600001096725464,
+      -7.682499885559082
+    ],
+    "max": [
+      12.583999633789062,
+      5.013000011444092,
+      9.614874839782715
+    ]
+  },
+  "size": [
+    25.167999267578125,
+    5.489000022411346,
+    17.297374725341797
+  ],
+  "mesh": {
+    "triangles": 8352,
+    "vertices": 16704,
+    "materials": 2,
+    "bytes": 703552,
+    "sha256": "sha256:4a59749582026e364b55bb75c92f2b57b2d59de145b6ed977e6fe33385d42715"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        15.128240564134162,
+        16.36257959008217,
+        25.640974505915747
+      ],
+      "lookAt": [
+        0,
+        2.2685000002384186,
+        0.9661874771118164
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3.11563312273852,
+        8.56049981713295,
+        32.01859496477544
+      ],
+      "lookAt": [
+        0,
+        2.2685000002384186,
+        0.9661874771118164
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        5.235781095402049,
+        38.00705896019935,
+        6.051254522776021
+      ],
+      "lookAt": [
+        0,
+        2.2685000002384186,
+        0.9661874771118164
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.47600001096725464,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.2685000002384186,
+        0.9661874771118164
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

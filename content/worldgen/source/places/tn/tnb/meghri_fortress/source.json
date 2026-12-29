@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.meghri_fortress",
+  "kind": "static-structure",
+  "title": "Meghri Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.meghri_fortress",
+        "output": "assets/places/tn/tnb/meghri_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4659d449cf08a67a45c6f2bee5cd2ee11225aec82b7d7f3259d6a7659489ef28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "meghri_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

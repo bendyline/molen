@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shrine_mont",
+  "kind": "static-structure",
+  "title": "Shrine Mont",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shrine_mont",
+        "output": "assets/places/dn/dnz/shrine_mont/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f3136cf8f7617ce25cd31ac778a57b3e9733eaf1481a4fc960cda7a8295f0f62"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shrine_mont",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

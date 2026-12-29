@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peperbus",
+  "kind": "static-structure",
+  "title": "Peperbus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peperbus",
+        "output": "assets/places/k6/k6r/peperbus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a0231b5a3530a98439be2370cb4561ddaa8a7b7f9a28e63baa8c041b9b06470"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peperbus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

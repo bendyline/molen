@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oranje_locks",
+  "kind": "static-structure",
+  "title": "Oranje Locks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oranje_locks",
+        "output": "assets/places/u1/u17/oranje_locks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97b48258bb75bec949da52b9c3864426e7f661fdcd1d11f5dcc89f987d3c9142"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oranje_locks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

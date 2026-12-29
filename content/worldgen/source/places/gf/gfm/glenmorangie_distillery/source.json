@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glenmorangie_distillery",
+  "kind": "static-structure",
+  "title": "Glenmorangie Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glenmorangie_distillery",
+        "output": "assets/places/gf/gfm/glenmorangie_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2531ae7c61121a64a3c1d2d8958b2f665d82802f67761ed4e0319f3cccc40281"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glenmorangie_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

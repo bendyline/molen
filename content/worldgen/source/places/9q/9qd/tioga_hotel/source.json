@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tioga_hotel",
+  "kind": "static-structure",
+  "title": "The Tioga Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tioga_hotel",
+        "output": "assets/places/9q/9qd/tioga_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c2307e44250cee5e35bc4fd8e065e4ff9fd1d3232609a6417b09e1f219fa9184"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tioga_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

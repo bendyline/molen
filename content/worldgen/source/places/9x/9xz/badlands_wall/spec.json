@@ -1,0 +1,170 @@
+{
+  "id": "badlands_wall",
+  "title": "The Badlands Wall",
+  "assetId": "molen.worldgen.structure.badlands_wall",
+  "quallaRank": 5326,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -102.5,
+    "latitude": 43.75
+  },
+  "visualBrief": "The Badlands Wall. A pale dissected wall extends in irregular lobes across the darker plain. Light grey-tan horizontal strata with pink seams form a chain of low steep pinnacles.",
+  "referencePages": [
+    "https://qualla.com/a/badlands-wall-wk",
+    "https://qualla.com/badlands-wall/",
+    "https://commons.wikimedia.org/wiki/File:MK00609_Badlands.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-102.5369964,43.7232751,-102.4630036,43.7767249",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/881/1492.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/881/1493.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/882/1492.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/882/1493.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3527/5973.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9x/9xz/badlands_wall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5950 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2975,
+      -39.959999084472656,
+      -2975
+    ],
+    "max": [
+      2975,
+      81.61663818359375,
+      2975
+    ]
+  },
+  "size": [
+    5950,
+    121.5766372680664,
+    5950
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f5b997d620dbfef99aa6225655df31656878e805050b4c67e31319b9d2abeee3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1825.109855543327,
+        4066.828319549561,
+        6594.602358383605
+      ],
+      "lookAt": [
+        0,
+        20.828319549560547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4864.940109805529,
+        1508.3283195495605,
+        5546.822669601524
+      ],
+      "lookAt": [
+        0,
+        20.828319549560547,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -34.507699379346256,
+        8469.82831954956,
+        1725.1549115031798
+      ],
+      "lookAt": [
+        0,
+        20.828319549560547,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -39.959999084472656,
+    "scale": 42,
+    "focus": {
+      "center": [
+        0,
+        20.828319549560547,
+        0
+      ]
+    },
+    "cameraYaw": -0.72
+  }
+}

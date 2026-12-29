@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.essen_cathedral_treasury",
+  "kind": "static-structure",
+  "title": "Essen Cathedral Treasury",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.essen_cathedral_treasury",
+        "output": "assets/places/u1/u1h/essen_cathedral_treasury/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d236fa3fe0116d1f502e8fdcae2f7c4b0c1e562446b6a9591199930d570b7a0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "essen_cathedral_treasury",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "spook_hill",
+  "title": "Spook Hill",
+  "assetId": "molen.worldgen.structure.spook_hill",
+  "quallaRank": 4758,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.582,
+    "latitude": 27.912
+  },
+  "visualBrief": "Spook Hill. The narrow north-south route lies between residential development and an open green strip. A pale two-lane road falls toward a dip and rises behind a low verge of shrubs and trees.",
+  "referencePages": [
+    "https://qualla.com/a/spook-hill-wp",
+    "https://qualla.com/spook-hill/",
+    "https://commons.wikimedia.org/wiki/File:Lake_Wales_Spook_Hill_north03.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-81.5859646,27.9084966,-81.5780354,27.9155034",
+    "https://www.openstreetmap.org/#map=15/27.912000/-81.582000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8957/13736.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8958/13736.png",
+    "https://www.openstreetmap.org/way/11284638",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4479/6868.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dh/dhv/spook_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 780 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Carriageway and verge widths estimated from the mapped road or trail type. The route is sampled onto the terrain mesh at each resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -390,
+      -6.980000019073486,
+      -390
+    ],
+    "max": [
+      390,
+      33.099998474121094,
+      390
+    ]
+  },
+  "size": [
+    780,
+    40.07999849319458,
+    780
+  ],
+  "mesh": {
+    "triangles": 57849,
+    "vertices": 173547,
+    "materials": 1,
+    "bytes": 6943372,
+    "sha256": "sha256:1ab28eb9b74519b9b5ec508f6c11fc4887abc4899d28da915f69de1c6423913f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -134.0460048288185,
+        543.4599992275239,
+        886.9276569086298
+      ],
+      "lookAt": [
+        0,
+        13.059999227523804,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -546.1222002676782,
+        208.0599992275238,
+        798.2646067406409
+      ],
+      "lookAt": [
+        0,
+        13.059999227523804,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        22.58231884551253,
+        1120.6599992275237,
+        225.0699421858894
+      ],
+      "lookAt": [
+        0,
+        13.059999227523804,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -6.980000019073486,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        13.059999227523804,
+        0
+      ]
+    },
+    "cameraYaw": -0.6
+  }
+}

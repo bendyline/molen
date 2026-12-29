@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.puy_pariou",
+  "kind": "static-structure",
+  "title": "Puy Pariou",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.puy_pariou",
+        "output": "assets/places/u0/u04/puy_pariou/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36e76e2758a5227850a9047cd478633cc27368ae0fc373969c9f0912248cfcf4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "puy_pariou",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

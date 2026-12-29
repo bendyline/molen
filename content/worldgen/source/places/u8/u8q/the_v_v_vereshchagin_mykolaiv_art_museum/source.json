@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_v_v_vereshchagin_mykolaiv_art_museum",
+  "kind": "static-structure",
+  "title": "The V. V. Vereshchagin Mykolaiv Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_v_v_vereshchagin_mykolaiv_art_museum",
+        "output": "assets/places/u8/u8q/the_v_v_vereshchagin_mykolaiv_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39fa75ccc0baba8240eef7583758b1ce090f6b543497de8eb089346cd2250ce3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_v_v_vereshchagin_mykolaiv_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

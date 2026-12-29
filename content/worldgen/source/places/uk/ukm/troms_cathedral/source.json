@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.troms_cathedral",
+  "kind": "static-structure",
+  "title": "Tromsø Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.troms_cathedral",
+        "output": "assets/places/uk/ukm/troms_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ed2ce90117bc0b8b0bbe1829fe53027019123b2a052632ea0c8a41c187dea8e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "troms_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

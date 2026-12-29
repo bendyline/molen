@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edgar_allan_poe_museum_richmond_virginia",
+  "kind": "static-structure",
+  "title": "Edgar Allan Poe Museum (Richmond, Virginia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edgar_allan_poe_museum_richmond_virginia",
+        "output": "assets/places/dq/dq8/edgar_allan_poe_museum_richmond_virginia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d48c0722d007705794bf44ff94a121d5ef809707dd0535d980bb232fa5a0e6b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edgar_allan_poe_museum_richmond_virginia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

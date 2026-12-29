@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sodankyla_old_church",
+  "kind": "static-structure",
+  "title": "Sodankylä Old Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sodankyla_old_church",
+        "output": "assets/places/ue/uef/sodankyla_old_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d5f80cf51863cd239043cb0dbd31e1229600fe5c9d9142d84e432b2d8d204c30"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sodankyla_old_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

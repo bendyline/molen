@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zhao_mausoleum_qing_dynasty",
+  "kind": "static-structure",
+  "title": "Zhao Mausoleum (Qing dynasty)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zhao_mausoleum_qing_dynasty",
+        "output": "assets/places/wx/wxr/zhao_mausoleum_qing_dynasty/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c47725368e10e3bec9824607bb6eb06a9345ae3dd6b9c679853c63dfc87c1de5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zhao_mausoleum_qing_dynasty",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

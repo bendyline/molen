@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.badut_temple",
+  "kind": "static-structure",
+  "title": "Badut Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.badut_temple",
+        "output": "assets/places/qw/qw8/badut_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:acf463c1ef3d07079982e8f8e4219280521369fe0cba4067d0bcbf8f64cf46a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "badut_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bia_ystok_cathedral",
+  "kind": "static-structure",
+  "title": "Białystok Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bia_ystok_cathedral",
+        "output": "assets/places/u9/u92/bia_ystok_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae2833e51800023fefb5876619280a4db738a020d510dc0c057337356de4fff1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bia_ystok_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

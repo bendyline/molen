@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.majlis_al_jinn",
+  "kind": "static-structure",
+  "title": "Majlis al Jinn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.majlis_al_jinn",
+        "output": "assets/places/tk/tk4/majlis_al_jinn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efd3b6dbb1c45d28b8d4c93557f481afa0dac74c42f69f316afab4b6ba69a32a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "majlis_al_jinn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

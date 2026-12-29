@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spartia_temple",
+  "kind": "static-structure",
+  "title": "Spartia Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spartia_temple",
+        "output": "assets/places/sw/swb/spartia_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99eaaed7e7505064f210afbaa4cdf14156d2901581d052eb2e312a13f552b848"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spartia_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

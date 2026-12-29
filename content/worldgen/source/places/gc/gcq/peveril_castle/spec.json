@@ -1,0 +1,244 @@
+{
+  "id": "peveril_castle",
+  "title": "Peveril Castle",
+  "assetId": "molen.worldgen.structure.peveril_castle",
+  "quallaRank": 2721,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.77738433,
+    "latitude": 53.33992351
+  },
+  "visualBrief": "Peveril Castle. Coarse rubble tower remnant with uneven wallheads above the slope.",
+  "referencePages": [
+    "https://qualla.com/a/peveril-castle-wp",
+    "https://commons.wikimedia.org/wiki/File:Peveril_Castle_from_Castleton.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castleton,_view_of_Mam_Tor_from_Peveril_Castle_-_geograph.org.uk_-_3490369.jpg",
+    "https://www.openstreetmap.org/relation/2301658",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8111/5311.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcq/peveril_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.080999851226807,
+      -0.8849999904632568,
+      -6.454500198364258
+    ],
+    "max": [
+      6.080999851226807,
+      14.595457077026367,
+      6.454500198364258
+    ]
+  },
+  "size": [
+    12.161999702453613,
+    15.480457067489624,
+    12.909000396728516
+  ],
+  "mesh": {
+    "triangles": 15936,
+    "vertices": 31872,
+    "materials": 2,
+    "bytes": 1340612,
+    "sha256": "sha256:a87da6267847d7efd5a769725c11ddb7dcb92d9af5aa0ce0bfa4770cc1af7f7a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        9.305152788264119,
+        15.524284501075746,
+        15.17708965213293
+      ],
+      "lookAt": [
+        0,
+        6.855228543281555,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.9163789811745142,
+        10.725342810153961,
+        19.099867885574184
+      ],
+      "lookAt": [
+        0,
+        6.855228543281555,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        3.220450048508951,
+        28.837477579116822,
+        3.1277481077774216
+      ],
+      "lookAt": [
+        0,
+        6.855228543281555,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.8849999904632568,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        6.855228543281555,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

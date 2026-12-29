@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.oldest_wooden_school_house",
+  "kind": "static-structure",
+  "title": "Oldest Wooden School House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.oldest_wooden_school_house",
+        "output": "assets/places/dj/djq/oldest_wooden_school_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46fd58736a5fa6db7976054fb80e85de0e03c7433da4d6d409c00f7e72165f3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "oldest_wooden_school_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

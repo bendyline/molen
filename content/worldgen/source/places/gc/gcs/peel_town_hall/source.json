@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peel_town_hall",
+  "kind": "static-structure",
+  "title": "Peel Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peel_town_hall",
+        "output": "assets/places/gc/gcs/peel_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8235183b8603675959136ef19ab310db81cd48538111596693cc1ed9f6dde7ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peel_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

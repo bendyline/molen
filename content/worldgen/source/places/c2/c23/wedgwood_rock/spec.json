@@ -1,0 +1,215 @@
+{
+  "id": "wedgwood_rock",
+  "title": "Wedgwood Rock",
+  "assetId": "molen.worldgen.structure.wedgwood_rock",
+  "quallaRank": 5157,
+  "category": "rock formation",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.29740028,
+    "latitude": 47.6807461
+  },
+  "visualBrief": "The Seattle erratic has a broad, steep grey face crowned by lichen. The adjacent yardstick gives a vertical scale of roughly four to five metres.",
+  "referencePages": [
+    "https://qualla.com/a/wedgwood-rock-wp",
+    "https://qualla.com/wedgwood-rock/",
+    "https://commons.wikimedia.org/wiki/File:Wedgwood_Rock,_yardstick.JPG",
+    "https://www.openstreetmap.org/node/1721338080",
+    "https://commons.wikimedia.org/wiki/File:Wedgwood_Rock_01.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2626/5716.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c2/c23/wedgwood_rock/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Profiles are inferred from the exposed faces. Orientation, hidden flanks, weathering and minor outcrops are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.381448745727539,
+      -0.5432971119880676,
+      -3.173577308654785
+    ],
+    "max": [
+      4.577310562133789,
+      4.67390251159668,
+      3.2646186351776123
+    ]
+  },
+  "size": [
+    8.958759307861328,
+    5.217199623584747,
+    6.4381959438323975
+  ],
+  "mesh": {
+    "triangles": 61166,
+    "vertices": 183498,
+    "materials": 1,
+    "bytes": 7341456,
+    "sha256": "sha256:1191bca191beab5e63228b18251a11e2ca97c18403478a648075d69f163608f5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -4.196911050450934,
+        5.559218829870224,
+        9.410206839252494
+      ],
+      "lookAt": [
+        0.097930908203125,
+        2.065302699804306,
+        0.045520663261413574
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -8.46410058232764,
+        4.304992526769638,
+        7.123544505329785
+      ],
+      "lookAt": [
+        0.097930908203125,
+        2.065302699804306,
+        0.045520663261413574
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -0.36719512041707814,
+        14.786740916967391,
+        2.6015861269328244
+      ],
+      "lookAt": [
+        0.097930908203125,
+        2.065302699804306,
+        0.045520663261413574
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5432971119880676,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.097930908203125,
+        2.065302699804306,
+        0.045520663261413574
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

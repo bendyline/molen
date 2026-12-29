@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boots_factory_site",
+  "kind": "static-structure",
+  "title": "Boots Factory Site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boots_factory_site",
+        "output": "assets/places/gc/gcr/boots_factory_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e92eef601bbff6ccabe4ffaf62094a27bf0a4dce6e74464f98838bec0840a208"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boots_factory_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

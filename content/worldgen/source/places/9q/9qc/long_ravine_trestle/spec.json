@@ -1,0 +1,222 @@
+{
+  "id": "long_ravine_trestle",
+  "title": "Long Ravine Trestle",
+  "assetId": "molen.worldgen.structure.long_ravine_trestle",
+  "quallaRank": 5614,
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -120.94033159,
+    "latitude": 39.12354042
+  },
+  "visualBrief": "Two offset rail spans, rust-braced open trestles on either side of the road and a deep steel girder in the central bay.",
+  "referencePages": [
+    "https://qualla.com/a/long-ravine-trestle-wp",
+    "https://qualla.com/long-ravine-trestle/",
+    "https://commons.wikimedia.org/wiki/File:Union_Pacific_Long_Ravine_bridge_over_I-80_in_Sierra_Nevada.jpg",
+    "https://www.openstreetmap.org/way/103268198",
+    "https://www.openstreetmap.org/way/58683268",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-120.9461213,39.1188288,-120.9340787,39.1281712",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2687/6254.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qc/long_ravine_trestle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Road clearance and braced legs estimated from the photograph. Profiles meet interpolated rail approaches. Unseen detail, levels and trim inferred. For medium-fidelity visualization only.",
+    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -88.1050033569336,
+      -36.1349983215332,
+      -11.628155708312988
+    ],
+    "max": [
+      84.04515075683594,
+      1.1200000047683716,
+      11.628155708312988
+    ]
+  },
+  "size": [
+    172.15015411376953,
+    37.254998326301575,
+    23.256311416625977
+  ],
+  "mesh": {
+    "triangles": 22212,
+    "vertices": 44424,
+    "materials": 2,
+    "bytes": 1867800,
+    "sha256": "sha256:cefd4a99c7a0e3489d65d06026728347b425916ced48d81dec8a620e54577349"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        106.46383965322025,
+        32.416045534610745,
+        165.5967502073082
+      ],
+      "lookAt": [
+        -2.029926300048828,
+        -17.507499158382416,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        25.642580361630852,
+        25.530039370059967,
+        211.664940692264
+      ],
+      "lookAt": [
+        -2.029926300048828,
+        -17.507499158382416,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        34.810223485921114,
+        226.9457196831703,
+        33.69219017013563
+      ],
+      "lookAt": [
+        -2.029926300048828,
+        -17.507499158382416,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -36.1349983215332,
+    "scale": 2,
+    "focus": {
+      "center": [
+        -2.029926300048828,
+        -17.507499158382416,
+        0
+      ]
+    },
+    "cameraYaw": 0.12999999999999995
+  }
+}

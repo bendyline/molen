@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clyde_arc",
+  "kind": "static-structure",
+  "title": "Clyde Arc",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clyde_arc",
+        "output": "assets/places/gc/gcu/clyde_arc/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6078763c5366e8fa1464a848d3ede7a67fbd916ae4097c169c84b1a90c6dbc03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clyde_arc",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

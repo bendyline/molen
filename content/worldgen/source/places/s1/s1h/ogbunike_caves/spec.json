@@ -1,0 +1,221 @@
+{
+  "id": "ogbunike_caves",
+  "title": "Ogbunike Caves",
+  "assetId": "molen.worldgen.structure.ogbunike_caves",
+  "quallaRank": 3486,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.90607,
+    "latitude": 6.18587
+  },
+  "visualBrief": "Sand floor and the principal opening below a broad rugged overhang at Ogbunike. The main opening is a tapering slot between low pale walls. Exposed portal and lip only.",
+  "referencePages": [
+    "https://qualla.com/a/ogbunike-caves-wp",
+    "https://qualla.com/ogbunike-caves/",
+    "https://commons.wikimedia.org/wiki/File:Ogbunike_cave,_Ogbunike.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17011/15819.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17011/15820.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17012/15819.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17012/15820.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17013/15819.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17013/15820.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8506/7909.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/s1/s1h/ogbunike_caves/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Aspect inferred from the surrounding slope.",
+    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers.",
+    "Site-scale location only. Exact opening needs a survey."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.0923171043396,
+      -0.3430345058441162,
+      -7.053994655609131
+    ],
+    "max": [
+      4.968868732452393,
+      5.810136795043945,
+      1.1473404169082642
+    ]
+  },
+  "size": [
+    10.061185836791992,
+    6.1531713008880615,
+    8.201335072517395
+  ],
+  "mesh": {
+    "triangles": 57824,
+    "vertices": 169464,
+    "materials": 1,
+    "bytes": 6796124,
+    "sha256": "sha256:4f47370a1e71e7e5b84ed32372303de5a39d90656f672d9289df3a6739e71a98"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        3.467915191288625,
+        6.154354329109192,
+        8.065518659670618
+      ],
+      "lookAt": [
+        -0.061724185943603516,
+        2.7335511445999146,
+        -2.9533271193504333
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1.8026460047073412,
+        5.248847603797913,
+        9.400479354659295
+      ],
+      "lookAt": [
+        -0.061724185943603516,
+        2.7335511445999146,
+        -2.9533271193504333
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1.4881410989104806,
+        17.020435032844542,
+        -0.4812536936578691
+      ],
+      "lookAt": [
+        -0.061724185943603516,
+        2.7335511445999146,
+        -2.9533271193504333
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.3430345058441162,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.061724185943603516,
+        2.7335511445999146,
+        -2.9533271193504333
+      ]
+    },
+    "cameraYaw": -0.14
+  }
+}

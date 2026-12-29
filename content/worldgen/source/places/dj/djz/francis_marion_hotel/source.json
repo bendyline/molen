@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.francis_marion_hotel",
+  "kind": "static-structure",
+  "title": "Francis Marion Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.francis_marion_hotel",
+        "output": "assets/places/dj/djz/francis_marion_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4da3715e64e5e301296320796b0be463d2335d7754ca9efec13088f5bdf81cb6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "francis_marion_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_rudana",
+  "kind": "static-structure",
+  "title": "Museum Rudana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_rudana",
+        "output": "assets/places/qw/qw3/museum_rudana/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a8e3a5dd96b681bdfed525941c35918d97dcf5a4ec72aee946bfbded43fb55b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_rudana",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

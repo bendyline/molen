@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hogarth_s_house",
+  "kind": "static-structure",
+  "title": "Hogarth's House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hogarth_s_house",
+        "output": "assets/places/gc/gcp/hogarth_s_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7225ccf875370d24831f3e75696be3d0c40fe9efac3b113990203c8fd5fe6e81"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hogarth_s_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

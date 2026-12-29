@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.minoan_fountain",
+  "kind": "static-structure",
+  "title": "Minoan Fountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.minoan_fountain",
+        "output": "assets/places/sw/sw9/minoan_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d7246ac0f2948d23edf10c7e2456294f1aac9ff8284e482b259400dd9fd60f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "minoan_fountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

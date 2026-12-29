@@ -1,0 +1,172 @@
+{
+  "id": "mount_benacantil",
+  "title": "Mount Benacantil",
+  "assetId": "molen.worldgen.structure.mount_benacantil",
+  "quallaRank": 3131,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.4796019,
+    "latitude": 38.3484459
+  },
+  "visualBrief": "Mount Benacantil. A curving road and dense blocks enclose the bright ridge. Jagged golden bedrock rises behind pale seafront buildings beneath the fortress.",
+  "referencePages": [
+    "https://qualla.com/a/mount-benacantil-wp",
+    "https://qualla.com/mount-benacantil/",
+    "https://commons.wikimedia.org/wiki/File:Castillo_de_Santa_B%C3%A1rbara,_Alicante,_Espa%C3%B1a,_2014-07-04,_DD_31.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-0.4837828,38.3451670,-0.4754210,38.3517248",
+    "https://www.openstreetmap.org/#map=15/38.348446/-0.479602",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16339/12598.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16339/12599.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16340/12598.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16340/12599.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8170/6299.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ey/eyz/mount_benacantil/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 730 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -365,
+      -169.0399932861328,
+      -365
+    ],
+    "max": [
+      365,
+      0,
+      365
+    ]
+  },
+  "size": [
+    730,
+    169.0399932861328,
+    730
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589316,
+    "sha256": "sha256:ec52a189bb5bab1bb152f3f4bdae7e9022cd1289029b56c6619fb7c09b81c2db"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        453.0211049121671,
+        411.8800033569336,
+        706.7758686487247
+      ],
+      "lookAt": [
+        0,
+        -84.5199966430664,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        108.36349003792975,
+        97.9800033569336,
+        898.6903771749197
+      ],
+      "lookAt": [
+        0,
+        -84.5199966430664,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        154.78357215318383,
+        952.0800033569335,
+        144.42622958278778
+      ],
+      "lookAt": [
+        0,
+        -84.5199966430664,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -169.0399932861328,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -84.5199966430664,
+        0
+      ]
+    },
+    "cameraYaw": 0.11999999999999994
+  }
+}

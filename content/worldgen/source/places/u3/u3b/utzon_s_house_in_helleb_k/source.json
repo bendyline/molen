@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.utzon_s_house_in_helleb_k",
+  "kind": "static-structure",
+  "title": "Utzon's House in Hellebæk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.utzon_s_house_in_helleb_k",
+        "output": "assets/places/u3/u3b/utzon_s_house_in_helleb_k/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83f415f573954180bd55a4a1341c6d74628df788eef4b06b1c7a5bfcf3f9d670"
+      }
+    ],
+    "generators": [
+      {
+        "id": "utzon_s_house_in_helleb_k",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

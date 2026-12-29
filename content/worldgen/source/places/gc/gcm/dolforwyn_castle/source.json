@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dolforwyn_castle",
+  "kind": "static-structure",
+  "title": "Dolforwyn Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dolforwyn_castle",
+        "output": "assets/places/gc/gcm/dolforwyn_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d2e52b6a99942d384ca0c31e07b794379ba04b4cbcc3566a6c6b2e02c110757e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dolforwyn_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

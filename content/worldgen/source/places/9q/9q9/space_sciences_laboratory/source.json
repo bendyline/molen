@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.space_sciences_laboratory",
+  "kind": "static-structure",
+  "title": "Space Sciences Laboratory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.space_sciences_laboratory",
+        "output": "assets/places/9q/9q9/space_sciences_laboratory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:08927a25f2196a337af7cf5a8432240f0a9c6c9bdf19f07b8368c95026c7980f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "space_sciences_laboratory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

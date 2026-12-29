@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_conan_s_kirk",
+  "kind": "static-structure",
+  "title": "St Conan's Kirk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_conan_s_kirk",
+        "output": "assets/places/gf/gfh/st_conan_s_kirk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e62eeba195c91e60d499d60d5dc5ae45b2b49befa93b82895d1956b3cc60c20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_conan_s_kirk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

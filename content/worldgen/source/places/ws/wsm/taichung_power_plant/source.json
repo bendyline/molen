@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taichung_power_plant",
+  "kind": "static-structure",
+  "title": "Taichung Power Plant",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taichung_power_plant",
+        "output": "assets/places/ws/wsm/taichung_power_plant/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da9d1572fda0d58ccea6ee123e5779e769fd2c0a2a05f25e8562ac6d253e35a8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "taichung_power_plant",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.adile_sultan_pavilion",
+  "kind": "static-structure",
+  "title": "Adile Sultan Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.adile_sultan_pavilion",
+        "output": "assets/places/sx/sxk/adile_sultan_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:15d8f7792c5864ac0248da7303957dc0aedabee40dc3f345bd1c9918e2e7c480"
+      }
+    ],
+    "generators": [
+      {
+        "id": "adile_sultan_pavilion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

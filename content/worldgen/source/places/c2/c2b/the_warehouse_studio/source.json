@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_warehouse_studio",
+  "kind": "static-structure",
+  "title": "The Warehouse Studio",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_warehouse_studio",
+        "output": "assets/places/c2/c2b/the_warehouse_studio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91c293aa70bc89a69cc480256fda80cb63a6c7afc14e27c4da54c42d3c483cbf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_warehouse_studio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

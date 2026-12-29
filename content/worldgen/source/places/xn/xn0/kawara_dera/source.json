@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kawara_dera",
+  "kind": "static-structure",
+  "title": "Kawara-dera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kawara_dera",
+        "output": "assets/places/xn/xn0/kawara_dera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c1edb41a790131059fce7766809090d9474f02ee5f7e163daaf3eee145c42a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kawara_dera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

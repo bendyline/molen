@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seven_saints_church_sofia",
+  "kind": "static-structure",
+  "title": "Seven Saints Church, Sofia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seven_saints_church_sofia",
+        "output": "assets/places/sx/sx8/seven_saints_church_sofia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86a70d370b64da4cdbace1d28eab21c2ef51741564d93f30e2d564d96b3eb489"
+      }
+    ],
+    "generators": [
+      {
+        "id": "seven_saints_church_sofia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

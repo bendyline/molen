@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.athena_cinema",
+  "kind": "static-structure",
+  "title": "Athena Cinema",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.athena_cinema",
+        "output": "assets/places/dn/dnv/athena_cinema/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c52c181c17a2cfc26ae0e73b9e4ea4e29c96209641679062d47fa8ec77e68b82"
+      }
+    ],
+    "generators": [
+      {
+        "id": "athena_cinema",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

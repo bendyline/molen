@@ -1,0 +1,174 @@
+{
+  "id": "yr_eifl",
+  "title": "Yr Eifl",
+  "assetId": "molen.worldgen.structure.yr_eifl",
+  "quallaRank": 3405,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.4379194444444,
+    "latitude": 52.974619444444
+  },
+  "visualBrief": "Yr Eifl. Pale summit rocks stand out from fields and heath. Dark jagged cliffs meet the sea along successive headlands.",
+  "referencePages": [
+    "https://qualla.com/a/yr-eifl-wp",
+    "https://qualla.com/yr-eifl/",
+    "https://commons.wikimedia.org/wiki/File:Clogwyni_serth_Yr_Eifl.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.4637276,52.9590786,-4.4121113,52.9901603",
+    "https://www.openstreetmap.org/#map=14/52.974619/-4.437919",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3994/2668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3994/2669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3994/2670.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3995/2668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3995/2669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3995/2670.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7990/5339.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gck/yr_eifl/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3460 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1730,
+      -522.2899780273438,
+      -1730
+    ],
+    "max": [
+      1730,
+      47.6392822265625,
+      1730
+    ]
+  },
+  "size": [
+    3460,
+    569.9292602539062,
+    3460
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:a15c1527fb6d411a3f8796bbf863ffd348e970fb80e9393d66a23df75580b2f4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3955.297901546144,
+        2115.4746520996096,
+        -433.65828716244715
+      ],
+      "lookAt": [
+        0,
+        -237.32534790039062,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3636.877005309068,
+        627.6746520996094,
+        -2276.105842937482
+      ],
+      "lookAt": [
+        0,
+        -237.32534790039062,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -993.4709158423241,
+        4675.874652099609,
+        140.80873330661564
+      ],
+      "lookAt": [
+        0,
+        -237.32534790039062,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -522.2899780273438,
+    "scale": 24,
+    "focus": {
+      "center": [
+        0,
+        -237.32534790039062,
+        0
+      ]
+    },
+    "cameraYaw": -2.13
+  }
+}

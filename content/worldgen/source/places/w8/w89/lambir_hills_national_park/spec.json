@@ -1,0 +1,247 @@
+{
+  "id": "lambir_hills_national_park",
+  "title": "The Last Cathedral of Trees",
+  "assetId": "molen.worldgen.structure.lambir_hills_national_park",
+  "quallaRank": 5603,
+  "category": "religious building",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.03,
+    "latitude": 4.213
+  },
+  "visualBrief": "The Last Cathedral of Trees. Unbroken dark forest on Sentinel-2 and mixed, spreading crowns in the forest photo. Small emergent canopy group centered on the story location.",
+  "referencePages": [
+    "https://qualla.com/a/lambir-hills-national-park-wp",
+    "https://commons.wikimedia.org/wiki/File:Lambir-Hills-Waterfall.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.0266672,4.2096762,114.0333328,4.2163238",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13381/8000.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w8/w89/lambir_hills_national_park/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Forest patch represents local canopy composition. Individual crown positions and trunk heights estimated. Surrounding forest uses terrain land cover."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -39.06212615966797,
+      -1.7000000476837158,
+      -36.130611419677734
+    ],
+    "max": [
+      42.0523567199707,
+      46.654998779296875,
+      32.712486267089844
+    ]
+  },
+  "size": [
+    81.11448287963867,
+    48.35499882698059,
+    68.84309768676758
+  ],
+  "mesh": {
+    "triangles": 47880,
+    "vertices": 83826,
+    "materials": 3,
+    "bytes": 3594752,
+    "sha256": "sha256:4301c38d3d810f87e035c1d196ada1d16a88cb3d063e26cf800ef8e3c6630ad7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        50.25224520502836,
+        67.90160977840424,
+        77.81583603513415
+      ],
+      "lookAt": [
+        1.4951152801513672,
+        22.47749936580658,
+        -1.7090625762939453
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        11.536555877265942,
+        42.75612008571625,
+        98.3704053524269
+      ],
+      "lookAt": [
+        1.4951152801513672,
+        22.47749936580658,
+        -1.7090625762939453
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        18.369626102774784,
+        137.6600650548935,
+        14.679708713472365
+      ],
+      "lookAt": [
+        1.4951152801513672,
+        22.47749936580658,
+        -1.7090625762939453
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.7000000476837158,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.4951152801513672,
+        22.47749936580658,
+        -1.7090625762939453
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

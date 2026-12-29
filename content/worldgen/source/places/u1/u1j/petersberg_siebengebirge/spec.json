@@ -1,0 +1,171 @@
+{
+  "id": "petersberg_siebengebirge",
+  "title": "Petersberg (Siebengebirge)",
+  "assetId": "molen.worldgen.structure.petersberg_siebengebirge",
+  "quallaRank": 3047,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.2075,
+    "latitude": 50.686111
+  },
+  "visualBrief": "Petersberg (Siebengebirge). A light crown clearing interrupts extensive dark woods. Unbroken canopy wraps a rounded shoulder below a pale summit building.",
+  "referencePages": [
+    "https://qualla.com/a/petersberg-siebengebirge-wp",
+    "https://qualla.com/petersberg-siebengebirge/",
+    "https://commons.wikimedia.org/wiki/File:Bonn_Petersberg_2009_06_01_cropped.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=7.1965824,50.6791940,7.2184176,50.6930280",
+    "https://www.openstreetmap.org/#map=15/50.686111/7.207500",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8519/5507.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8519/5508.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8520/5507.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8520/5508.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u1j/petersberg_siebengebirge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1540 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -770,
+      -256.510009765625,
+      -770
+    ],
+    "max": [
+      770,
+      12.199999809265137,
+      770
+    ]
+  },
+  "size": [
+    1540,
+    268.71000957489014,
+    1540
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:89f3084232da15056d3240a30d12d80d59458783b9e86573c6f71c923ae39a69"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -176.80498088153263,
+        925.0449950218201,
+        1762.1523767073834
+      ],
+      "lookAt": [
+        0,
+        -122.15500497817993,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -998.1235323659868,
+        262.84499502182007,
+        1627.980827324832
+      ],
+      "lookAt": [
+        0,
+        -122.15500497817993,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        66.73906996270941,
+        2064.64499502182,
+        441.58516340623646
+      ],
+      "lookAt": [
+        0,
+        -122.15500497817993,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -256.510009765625,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -122.15500497817993,
+        0
+      ]
+    },
+    "cameraYaw": -0.55
+  }
+}

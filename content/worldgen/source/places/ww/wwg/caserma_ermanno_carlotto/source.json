@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.caserma_ermanno_carlotto",
+  "kind": "static-structure",
+  "title": "Caserma Ermanno Carlotto",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.caserma_ermanno_carlotto",
+        "output": "assets/places/ww/wwg/caserma_ermanno_carlotto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24fd4dfebb50969d70385f8fa4dff887d72e1751aff1abe5725b7a7f26e4ec2f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "caserma_ermanno_carlotto",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

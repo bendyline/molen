@@ -1,0 +1,174 @@
+{
+  "id": "wufengqi_waterfall",
+  "title": "Wufengqi Waterfall",
+  "assetId": "molen.worldgen.structure.wufengqi_waterfall",
+  "quallaRank": 3916,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.74722222222,
+    "latitude": 24.835
+  },
+  "visualBrief": "Wufengqi Waterfall. Three mapped steps follow a nearly north-south incision down a wooded wall. A thin white upper drop opens into broad striated ledges beneath dense foliage.",
+  "referencePages": [
+    "https://qualla.com/a/wufengqi-waterfall-wp",
+    "https://qualla.com/wufengqi-waterfall/",
+    "https://commons.wikimedia.org/wiki/File:Yilan_Wufengqi_Waterfall-%E5%AE%9C%E8%98%AD-%E4%BA%94%E5%B3%B0%E6%97%97%E7%80%91%E5%B8%83.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wufongci_falls_middle.JPG",
+    "https://www.openstreetmap.org/way/238733268",
+    "https://www.openstreetmap.org/node/3160527696",
+    "https://www.openstreetmap.org/node/3478366292",
+    "https://www.openstreetmap.org/node/5063266144",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=121.7445001,24.8325296,121.7499443,24.8374704",
+    "https://www.openstreetmap.org/#map=15/24.835000/121.747222",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27465/14048.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27465/14049.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13732/7024.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/wsq/wufengqi_waterfall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 550 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -275,
+      -131.83999633789062,
+      -275
+    ],
+    "max": [
+      275,
+      199.6666717529297,
+      275
+    ]
+  },
+  "size": [
+    550,
+    331.5066680908203,
+    550
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:af654916ea167936866897f100e831445db474413033eaac2d7bde673485a715"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        192.94958755047801,
+        407.91333770751953,
+        602.3509829527137
+      ],
+      "lookAt": [
+        0,
+        33.91333770751953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -95.16840418736929,
+        171.41333770751953,
+        675.3273094170186
+      ],
+      "lookAt": [
+        0,
+        33.91333770751953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        84.7241985683809,
+        814.9133377075195,
+        135.13719020663984
+      ],
+      "lookAt": [
+        0,
+        33.91333770751953,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -131.83999633789062,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        33.91333770751953,
+        0
+      ]
+    },
+    "cameraYaw": -0.14
+  }
+}

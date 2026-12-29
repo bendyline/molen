@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.humber_gateway_wind_farm",
+  "kind": "static-structure",
+  "title": "Humber Gateway Wind Farm",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.humber_gateway_wind_farm",
+        "output": "assets/places/u1/u18/humber_gateway_wind_farm/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d25bedd1df7fd16ce8972f98c26c75bab77b2fcb598a67b0ec6caab1a9b31a50"
+      }
+    ],
+    "generators": [
+      {
+        "id": "humber_gateway_wind_farm",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

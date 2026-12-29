@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_belem",
+  "kind": "static-structure",
+  "title": "Church of Our Lady of Mount Carmel (Belém)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_our_lady_of_mount_carmel_belem",
+        "output": "assets/places/6z/6zt/church_of_our_lady_of_mount_carmel_belem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a859c3b12f883fc99e6d9303b8766279cafd16fd6e73532c2e0f16072afc2ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_our_lady_of_mount_carmel_belem",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

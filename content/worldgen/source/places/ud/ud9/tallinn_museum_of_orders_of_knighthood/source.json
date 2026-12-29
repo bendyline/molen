@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tallinn_museum_of_orders_of_knighthood",
+  "kind": "static-structure",
+  "title": "Tallinn Museum of Orders of Knighthood",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tallinn_museum_of_orders_of_knighthood",
+        "output": "assets/places/ud/ud9/tallinn_museum_of_orders_of_knighthood/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da9af3e94b0b394d03efc43904eb24f497b5aaf63ce5a13f8caf68ccade6bff1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tallinn_museum_of_orders_of_knighthood",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

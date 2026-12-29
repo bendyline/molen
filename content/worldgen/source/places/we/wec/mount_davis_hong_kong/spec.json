@@ -1,0 +1,172 @@
+{
+  "id": "mount_davis_hong_kong",
+  "title": "Mount Davis, Hong Kong",
+  "assetId": "molen.worldgen.structure.mount_davis_hong_kong",
+  "quallaRank": 3839,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.125,
+    "latitude": 22.277
+  },
+  "visualBrief": "Mount Davis, Hong Kong. The wooded cap has a clearer strip near its eastern foot. A dark green hilltop rises above dense harbourfront towers.",
+  "referencePages": [
+    "https://qualla.com/a/mount-davis-hong-kong-wp",
+    "https://qualla.com/mount-davis-hong-kong/",
+    "https://commons.wikimedia.org/wiki/File:Western_District_View_201308.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.1210441,22.2733394,114.1289559,22.2806606",
+    "https://www.openstreetmap.org/#map=15/22.277000/114.125000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26771/14302.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26771/14303.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26772/14302.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26772/14303.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13385/7151.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/mount_davis_hong_kong/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 815 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -407.5,
+      -235.3800048828125,
+      -407.5
+    ],
+    "max": [
+      407.5,
+      4.854941368103027,
+      407.5
+    ]
+  },
+  "size": [
+    815,
+    240.23494625091553,
+    815
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589340,
+    "sha256": "sha256:678174a3565eee5dc3415d0532aebc9c6c3c5ad9dcc23b3fce8fddefee8ba291"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -505.7701376759126,
+        438.9374682426453,
+        789.0716889708364
+      ],
+      "lookAt": [
+        0,
+        -115.26253175735474,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -861.1403669820262,
+        88.48746824264526,
+        528.913630334917
+      ],
+      "lookAt": [
+        0,
+        -115.26253175735474,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -74.34780660161941,
+        1042.0374682426452,
+        224.3517910637849
+      ],
+      "lookAt": [
+        0,
+        -115.26253175735474,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -235.3800048828125,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -115.26253175735474,
+        0
+      ]
+    },
+    "cameraYaw": -1.02
+  }
+}

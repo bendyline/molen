@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vikramkhol_cave_inscription",
+  "kind": "static-structure",
+  "title": "Vikramkhol Cave Inscription",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vikramkhol_cave_inscription",
+        "output": "assets/places/tg/tgg/vikramkhol_cave_inscription/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2adac7ea1251fbd3c672cb3d6242ea7cf75704731899adb9ae29efffa77545a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vikramkhol_cave_inscription",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

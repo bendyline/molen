@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.galatas_palace",
+  "kind": "static-structure",
+  "title": "Galatas Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.galatas_palace",
+        "output": "assets/places/sw/sw3/galatas_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83512bf92b6ddc924270696b9fbcb17d4927f6179fa7529f7d4f9f8ca23d8898"
+      }
+    ],
+    "generators": [
+      {
+        "id": "galatas_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

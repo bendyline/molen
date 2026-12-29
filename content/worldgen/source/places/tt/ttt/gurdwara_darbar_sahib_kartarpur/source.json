@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gurdwara_darbar_sahib_kartarpur",
+  "kind": "static-structure",
+  "title": "Gurdwara Darbar Sahib Kartarpur",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gurdwara_darbar_sahib_kartarpur",
+        "output": "assets/places/tt/ttt/gurdwara_darbar_sahib_kartarpur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e340068829631f5464507ca9b31f78f071f4156a9e132e3b52cc6c3394006dd7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gurdwara_darbar_sahib_kartarpur",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

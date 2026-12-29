@@ -1,0 +1,173 @@
+{
+  "id": "burnaby_mountain",
+  "title": "Burnaby Mountain",
+  "assetId": "molen.worldgen.structure.burnaby_mountain",
+  "quallaRank": 4232,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.909,
+    "latitude": 49.2792
+  },
+  "visualBrief": "Burnaby Mountain. A pale campus axis ends at the western forest belt. A grass clearing and conifers overlook distant ridges down a broad slope.",
+  "referencePages": [
+    "https://qualla.com/a/burnaby-mountain-wp",
+    "https://qualla.com/burnaby-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Bby_Mountain.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.9310319,49.2648270,-122.8869681,49.2935730",
+    "https://www.openstreetmap.org/#map=14/49.279200/-122.909000",
+    "https://www.openstreetmap.org/node/4695944242",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1298/2803.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1298/2804.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1299/2803.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1299/2804.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2598/5607.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c2/c2b/burnaby_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1600,
+      -376.760009765625,
+      -1600
+    ],
+    "max": [
+      1600,
+      2.5869717597961426,
+      1600
+    ]
+  },
+  "size": [
+    3200,
+    379.34698152542114,
+    3200
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:299821504b4379eef57c0a6671f23803124c4755ebcdf8fc45d59e0ada9da243"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1731.9032684698614,
+        1988.9134809970856,
+        3246.9849196852465
+      ],
+      "lookAt": [
+        0,
+        -187.08651900291443,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3204.390542407493,
+        612.9134809970856,
+        2340.278883323398
+      ],
+      "lookAt": [
+        0,
+        -187.08651900291443,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -220.58803732438088,
+        4356.913480997086,
+        901.4016406626835
+      ],
+      "lookAt": [
+        0,
+        -187.08651900291443,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -376.760009765625,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        -187.08651900291443,
+        0
+      ]
+    },
+    "cameraYaw": -0.94
+  }
+}

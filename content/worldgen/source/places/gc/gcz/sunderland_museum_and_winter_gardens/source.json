@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sunderland_museum_and_winter_gardens",
+  "kind": "static-structure",
+  "title": "Sunderland Museum and Winter Gardens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sunderland_museum_and_winter_gardens",
+        "output": "assets/places/gc/gcz/sunderland_museum_and_winter_gardens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3aea36aed3d39f683ff5ad07e026411825be5a565e0b6754109a965274054665"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sunderland_museum_and_winter_gardens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

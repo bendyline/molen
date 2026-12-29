@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pirates_house",
+  "kind": "static-structure",
+  "title": "Pirates' House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pirates_house",
+        "output": "assets/places/dj/djw/pirates_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1922ffcf31c993f2cf203d4057bf67dba3bba3666caf703a2be41627ad6835eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pirates_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

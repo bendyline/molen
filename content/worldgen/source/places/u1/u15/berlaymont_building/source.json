@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.berlaymont_building",
+  "kind": "static-structure",
+  "title": "Berlaymont Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.berlaymont_building",
+        "output": "assets/places/u1/u15/berlaymont_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b70a16936f50cd0267f9d59b8b57b3484e4ee2077863513602091248628fbd2b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "berlaymont_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.broadfield_house_glass_museum",
+  "kind": "static-structure",
+  "title": "Broadfield House Glass Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.broadfield_house_glass_museum",
+        "output": "assets/places/gc/gcq/broadfield_house_glass_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4966f0c2ef5de83867cc7589f7ce9ffb84b698cd8fa17812d84f2b1a7d35acc0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "broadfield_house_glass_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

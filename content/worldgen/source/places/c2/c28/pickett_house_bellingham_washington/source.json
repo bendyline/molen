@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pickett_house_bellingham_washington",
+  "kind": "static-structure",
+  "title": "Pickett House (Bellingham, Washington)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pickett_house_bellingham_washington",
+        "output": "assets/places/c2/c28/pickett_house_bellingham_washington/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ac25f9dd3a6fd9d66a81265dcc08b9eb3b18fa39c49c4cecedc49385bf86e3fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pickett_house_bellingham_washington",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

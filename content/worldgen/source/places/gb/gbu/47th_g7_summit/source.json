@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.47th_g7_summit",
+  "kind": "static-structure",
+  "title": "47th G7 summit",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.47th_g7_summit",
+        "output": "assets/places/gb/gbu/47th_g7_summit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b60c6387213e6f79800f3f2718ffe245bc04acd922f7d26d0d14a39c96dd6e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate_47th_g7_summit",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

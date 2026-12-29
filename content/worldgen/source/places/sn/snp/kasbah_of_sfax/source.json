@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kasbah_of_sfax",
+  "kind": "static-structure",
+  "title": "Kasbah of Sfax",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kasbah_of_sfax",
+        "output": "assets/places/sn/snp/kasbah_of_sfax/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:186dcba77b54016d05790a9eba2966e4727f2c49e57c4dc5ead83de37ae21c1d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kasbah_of_sfax",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

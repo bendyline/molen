@@ -1,0 +1,221 @@
+{
+  "id": "kawgun_cave",
+  "title": "Kawgun Cave",
+  "assetId": "molen.worldgen.structure.kawgun_cave",
+  "quallaRank": 4043,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 97.58568127,
+    "latitude": 16.82312952
+  },
+  "visualBrief": "Below the orange votive panels of Kawgun a small open-sided pavilion has a pale turquoise pitched roof. Only the associated courtyard elements and shallow rock face are shown. Exposed portal and lip only.",
+  "referencePages": [
+    "https://qualla.com/a/kawgun-cave-wp",
+    "https://qualla.com/kawgun-cave/",
+    "https://commons.wikimedia.org/wiki/File:Kawgun_Cave_Signboard.jpg",
+    "https://www.openstreetmap.org/node/1611754812",
+    "https://commons.wikimedia.org/wiki/File:Kawgun_Cave_6.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12633/7415.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w4/w4v/kawgun_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers.",
+    "Facing approximated from available context and local topography."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.03293228149414,
+      -0.7371047735214233,
+      -17.403841018676758
+    ],
+    "max": [
+      12.21080493927002,
+      13.376678466796875,
+      9.329999923706055
+    ]
+  },
+  "size": [
+    24.24373722076416,
+    14.113783240318298,
+    26.733840942382812
+  ],
+  "mesh": {
+    "triangles": 59968,
+    "vertices": 160664,
+    "materials": 2,
+    "bytes": 6505520,
+    "sha256": "sha256:0f04a59444ecb47dc1e18f1d652cc80dccc10cb5b86921664660feb1e9531efd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -7.51723048062216,
+        15.409292767047882,
+        25.751242606992662
+      ],
+      "lookAt": [
+        0.08893632888793945,
+        6.319786846637726,
+        -4.036920547485352
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -21.266856017885925,
+        13.003247082233429,
+        21.317569484815376
+      ],
+      "lookAt": [
+        0.08893632888793945,
+        6.319786846637726,
+        -4.036920547485352
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        0.08893632888793945,
+        44.281840984821315,
+        3.7158933258056637
+      ],
+      "lookAt": [
+        0.08893632888793945,
+        6.319786846637726,
+        -4.036920547485352
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.7371047735214233,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.08893632888793945,
+        6.319786846637726,
+        -4.036920547485352
+      ]
+    },
+    "cameraYaw": -0.7
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lancaster_castle",
+  "kind": "static-structure",
+  "title": "Lancaster Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lancaster_castle",
+        "output": "assets/places/gc/gcw/lancaster_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6eaab1d8e686f6adb7d26273a7ee5ab81ac5e801ee79c76a4abe5f4c240d082"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lancaster_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "id": "chun_castle",
+  "title": "Chun Castle",
+  "assetId": "molen.worldgen.structure.chun_castle",
+  "quallaRank": 5399,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.6337,
+    "latitude": 50.14863712
+  },
+  "visualBrief": "Chun Castle. Ground-level round stone bank. Earth and scrub context only, individual stones inferred.",
+  "referencePages": [
+    "https://qualla.com/a/chun-castle-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-5.6388869,50.1453762,-5.6285131,50.1520238",
+    "https://www.openstreetmap.org/way/949621488",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7935/5546.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gb/gbg/chun_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -34.16143798828125,
+      -0.4399999976158142,
+      -30.524003982543945
+    ],
+    "max": [
+      35.287227630615234,
+      1.9736651182174683,
+      31.616764068603516
+    ]
+  },
+  "size": [
+    69.44866561889648,
+    2.4136651158332825,
+    62.14076805114746
+  ],
+  "mesh": {
+    "triangles": 15392,
+    "vertices": 43680,
+    "materials": 1,
+    "bytes": 1758712,
+    "sha256": "sha256:caedae349eed208f7512da2651ffc04487b0071ac266e3e044580dc908735062"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        42.30781499423088,
+        39.65808530688286,
+        68.63407407711296
+      ],
+      "lookAt": [
+        0.5628948211669922,
+        0.766832560300827,
+        0.5463800430297852
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        9.160183808335947,
+        18.128998965024948,
+        86.23250238214528
+      ],
+      "lookAt": [
+        0.5628948211669922,
+        0.766832560300827,
+        0.5463800430297852
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        15.010527574269295,
+        99.38393773913383,
+        14.57813191767875
+      ],
+      "lookAt": [
+        0.5628948211669922,
+        0.766832560300827,
+        0.5463800430297852
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4399999976158142,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.5628948211669922,
+        0.766832560300827,
+        0.5463800430297852
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

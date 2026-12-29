@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_yoshino",
+  "kind": "static-structure",
+  "title": "Mount Yoshino",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_yoshino",
+        "output": "assets/places/xn/xn0/mount_yoshino/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d852ff7e45a122aab42ad65d82a4ed59062acbc2804f389e964737b64f9e55ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_yoshino",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

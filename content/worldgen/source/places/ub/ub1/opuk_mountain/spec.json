@@ -1,0 +1,175 @@
+{
+  "id": "opuk_mountain",
+  "title": "Opuk (mountain)",
+  "assetId": "molen.worldgen.structure.opuk_mountain",
+  "quallaRank": 3851,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.2257,
+    "latitude": 45.04234
+  },
+  "visualBrief": "Opuk (mountain). A round low promontory has a scalloped shore and several narrow tracks. A pale crumbling cliff meets blue-green shallows and narrow stacks.",
+  "referencePages": [
+    "https://qualla.com/a/opuk-mountain-wp",
+    "https://qualla.com/opuk-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Opuk.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=36.1999552,45.0241491,36.2514448,45.0605309",
+    "https://www.openstreetmap.org/#map=14/45.042340/36.225700",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4919/2944.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4919/2945.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4919/2946.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4920/2944.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4920/2945.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4920/2946.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9840/5891.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ub/ub1/opuk_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4050 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 260 lattice samples were interpolated from adjoining elevations.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2025,
+      -187.74000549316406,
+      -2025
+    ],
+    "max": [
+      2025,
+      7.595992565155029,
+      2025
+    ]
+  },
+  "size": [
+    4050,
+    195.3359980583191,
+    4050
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:fdf95a6a1d445695aeb6e0a71f8c660777540b4860d6fa005723260a0d77bac6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1465.0937560695684,
+        2663.9279935359955,
+        4421.063959718968
+      ],
+      "lookAt": [
+        0,
+        -90.07200646400452,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -651.0226642361076,
+        922.4279935359955,
+        4979.623830235666
+      ],
+      "lookAt": [
+        0,
+        -90.07200646400452,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        633.7978412380469,
+        5660.9279935359955,
+        988.8126953280846
+      ],
+      "lookAt": [
+        0,
+        -90.07200646400452,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -187.74000549316406,
+    "scale": 28,
+    "focus": {
+      "center": [
+        0,
+        -90.07200646400452,
+        0
+      ]
+    },
+    "cameraYaw": -0.13
+  }
+}

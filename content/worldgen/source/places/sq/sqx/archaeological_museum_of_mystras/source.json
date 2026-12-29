@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_mystras",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Mystras",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_mystras",
+        "output": "assets/places/sq/sqx/archaeological_museum_of_mystras/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3fa7defc5c213af6a8b1cfa764639c1278c45b70d2733942c3c73acf8f60bd0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_mystras",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.murphy_s_haystacks",
+  "kind": "static-structure",
+  "title": "Murphy's Haystacks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.murphy_s_haystacks",
+        "output": "assets/places/qf/qfp/murphy_s_haystacks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f8bc814afe06db49c94c6b6c70a2387f586d65e985bc979eca47473ac6744b3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "murphy_s_haystacks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

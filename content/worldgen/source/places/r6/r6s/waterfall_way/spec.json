@@ -1,0 +1,175 @@
+{
+  "id": "waterfall_way",
+  "title": "Waterfall Way",
+  "assetId": "molen.worldgen.structure.waterfall_way",
+  "quallaRank": 5865,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 152.744023,
+    "latitude": -30.39157
+  },
+  "visualBrief": "Waterfall Way. The winding approach separates a compact green clearing from the continuous forested valley. A slender road curves over a stone crossing beside a narrow wooded cascade.",
+  "referencePages": [
+    "https://qualla.com/a/waterfall-way-wk",
+    "https://qualla.com/waterfall-way/",
+    "https://commons.wikimedia.org/wiki/File:Newell_Falls.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=152.7237674,-30.4090422,152.7642786,-30.3740978",
+    "https://www.openstreetmap.org/#map=14/-30.391570/152.744023",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7571/4822.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7572/4822.png",
+    "https://www.openstreetmap.org/way/506055022",
+    "https://www.openstreetmap.org/way/506055018",
+    "https://www.openstreetmap.org/way/506054928",
+    "https://www.openstreetmap.org/way/506054918",
+    "https://www.openstreetmap.org/way/1287279058",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15143/9644.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r6/r6s/waterfall_way/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3890 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Carriageway and verge widths estimated from the mapped road or trail type. The route is sampled onto the terrain mesh at each resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1945,
+      -568.5900268554688,
+      -1945
+    ],
+    "max": [
+      1945,
+      147.84445190429688,
+      1945
+    ]
+  },
+  "size": [
+    3890,
+    716.4344787597656,
+    3890
+  ],
+  "mesh": {
+    "triangles": 59494,
+    "vertices": 178482,
+    "materials": 1,
+    "bytes": 7140776,
+    "sha256": "sha256:573e6766bb57f6184d73ffcbe5e3d89f38363f620fde043366ee1a9eafc4a663"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2562.722582759503,
+        2434.8272125244143,
+        3666.695407831752
+      ],
+      "lookAt": [
+        0,
+        -210.37278747558594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        768.4873014244768,
+        762.1272125244141,
+        4761.989524090674
+      ],
+      "lookAt": [
+        0,
+        -210.37278747558594,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        854.9221952021619,
+        5313.427212524413,
+        736.0147078358668
+      ],
+      "lookAt": [
+        0,
+        -210.37278747558594,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -568.5900268554688,
+    "scale": 27,
+    "focus": {
+      "center": [
+        0,
+        -210.37278747558594,
+        0
+      ]
+    },
+    "cameraYaw": 0.15999999999999998
+  }
+}

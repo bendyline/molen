@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.georgia_viaduct",
+  "kind": "static-structure",
+  "title": "Georgia Viaduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.georgia_viaduct",
+        "output": "assets/places/c2/c2b/georgia_viaduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:28fb5c3ccb026ce4bd5119b941e25e6bd1a198ad271f618252ce1cb84518f44a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "georgia_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

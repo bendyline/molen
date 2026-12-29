@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hirota_shrine",
+  "kind": "static-structure",
+  "title": "Hirota Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hirota_shrine",
+        "output": "assets/places/xn/xn0/hirota_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1fc606b7a752acd49ed95182d04df68cd536097cd905f7b7f50d5bf7f10d198c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hirota_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

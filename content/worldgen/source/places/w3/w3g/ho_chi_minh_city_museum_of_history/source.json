@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ho_chi_minh_city_museum_of_history",
+  "kind": "static-structure",
+  "title": "Ho Chi Minh City Museum of History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ho_chi_minh_city_museum_of_history",
+        "output": "assets/places/w3/w3g/ho_chi_minh_city_museum_of_history/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2d979d26f03d4c590cbaa2fde063638a11a44f3e3b57658ce3493999c86019b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ho_chi_minh_city_museum_of_history",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

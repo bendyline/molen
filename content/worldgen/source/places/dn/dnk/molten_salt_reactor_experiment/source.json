@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.molten_salt_reactor_experiment",
+  "kind": "static-structure",
+  "title": "Molten-Salt Reactor Experiment",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.molten_salt_reactor_experiment",
+        "output": "assets/places/dn/dnk/molten_salt_reactor_experiment/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b19e3e778eb81a9df180c653513d7cd5bf1264961ad499907c815c4c2298722"
+      }
+    ],
+    "generators": [
+      {
+        "id": "molten_salt_reactor_experiment",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

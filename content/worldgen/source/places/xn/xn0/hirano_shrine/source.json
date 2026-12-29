@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hirano_shrine",
+  "kind": "static-structure",
+  "title": "Hirano Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hirano_shrine",
+        "output": "assets/places/xn/xn0/hirano_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff1454645d29666ed2c98647fb3688ae36901bebcdb6042864095dc96e70af66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hirano_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "montgo_massif",
+  "title": "Montgó Massif",
+  "assetId": "molen.worldgen.structure.montgo_massif",
+  "quallaRank": 2878,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.11666666666667,
+    "latitude": 38.808333333333
+  },
+  "visualBrief": "Montgó Massif. An elongated ridge divides the two strips of bright coastal development. A blunt grey summit block with strongly bedded sides towers above scrub and pale settlement.",
+  "referencePages": [
+    "https://qualla.com/a/montgo-massif-wp",
+    "https://qualla.com/montgo-massif/",
+    "https://commons.wikimedia.org/wiki/File:El_Montg%C3%B3_i_la_muntanyeta_de_santa_Ll%C3%BAcia,_X%C3%A0bia.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=0.0850800,38.7837195,0.1482534,38.8329472",
+    "https://www.openstreetmap.org/#map=13/38.808333/0.116667",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2048/1567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2048/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2049/1567.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2049/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8197/6272.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sn/snb/montgo_massif/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 5480 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2740,
+      -649.1400146484375,
+      -2740
+    ],
+    "max": [
+      2740,
+      114.31448364257812,
+      2740
+    ]
+  },
+  "size": [
+    5480,
+    763.4544982910156,
+    5480
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:06c63a91ede38eaf1a8138519193e352691a143467a55167a7f2c450e164d18c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        5402.698229866578,
+        3458.9872344970704,
+        3244.3883610006587
+      ],
+      "lookAt": [
+        0,
+        -267.4127655029297,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3723.932255288139,
+        1102.5872344970703,
+        5683.930998703678
+      ],
+      "lookAt": [
+        0,
+        -267.4127655029297,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1522.4788051716362,
+        7514.18723449707,
+        455.6478111471037
+      ],
+      "lookAt": [
+        0,
+        -267.4127655029297,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -649.1400146484375,
+    "scale": 38,
+    "focus": {
+      "center": [
+        0,
+        -267.4127655029297,
+        0
+      ]
+    },
+    "cameraYaw": 0.5800000000000001
+  }
+}

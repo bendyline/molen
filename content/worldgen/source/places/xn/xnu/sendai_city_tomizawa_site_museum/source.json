@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sendai_city_tomizawa_site_museum",
+  "kind": "static-structure",
+  "title": "Sendai City Tomizawa Site Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sendai_city_tomizawa_site_museum",
+        "output": "assets/places/xn/xnu/sendai_city_tomizawa_site_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:675b3be32f15f1b54daa0ccb096d6ceba7b6c2f482ea7ca7c915b213e675e9a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sendai_city_tomizawa_site_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

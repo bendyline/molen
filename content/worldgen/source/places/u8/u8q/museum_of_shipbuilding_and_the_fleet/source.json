@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_shipbuilding_and_the_fleet",
+  "kind": "static-structure",
+  "title": "Museum of Shipbuilding and the Fleet",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_shipbuilding_and_the_fleet",
+        "output": "assets/places/u8/u8q/museum_of_shipbuilding_and_the_fleet/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b393cf457911154352aef8eda7c83c574e8bd77fde31688c39a7d3e8703fca0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_shipbuilding_and_the_fleet",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

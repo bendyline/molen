@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_kujoyama",
+  "kind": "static-structure",
+  "title": "Villa Kujoyama",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_kujoyama",
+        "output": "assets/places/xn/xn0/villa_kujoyama/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6101547278fc2b89a0da6223f17d1126f12749933565a36b5a8e5ddafcd2cad7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_kujoyama",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

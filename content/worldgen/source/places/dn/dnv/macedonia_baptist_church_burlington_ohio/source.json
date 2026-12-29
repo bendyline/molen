@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.macedonia_baptist_church_burlington_ohio",
+  "kind": "static-structure",
+  "title": "Macedonia Baptist Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.macedonia_baptist_church_burlington_ohio",
+        "output": "assets/places/dn/dnv/macedonia_baptist_church_burlington_ohio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21df009776d8f1a5c7283fdad3f3a11c9ea6a25df03b28b4a1203e9b5884cbad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "macedonia_baptist_church_burlington_ohio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

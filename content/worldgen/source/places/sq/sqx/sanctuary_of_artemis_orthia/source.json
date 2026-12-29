@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sanctuary_of_artemis_orthia",
+  "kind": "static-structure",
+  "title": "Sanctuary of Artemis Orthia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sanctuary_of_artemis_orthia",
+        "output": "assets/places/sq/sqx/sanctuary_of_artemis_orthia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:033acb4e756a971258f8cf285a3a7fa1f405c89092148d5b00b03ea2d6510c53"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sanctuary_of_artemis_orthia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mellifont_abbey",
+  "kind": "static-structure",
+  "title": "Mellifont Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mellifont_abbey",
+        "output": "assets/places/gc/gce/mellifont_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e4ce494083dca36fc061ab2ba599a7dd77eaefa743784cf24df77ea2b56dffef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mellifont_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

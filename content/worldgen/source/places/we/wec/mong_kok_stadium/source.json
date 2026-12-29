@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mong_kok_stadium",
+  "kind": "static-structure",
+  "title": "Mong Kok Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mong_kok_stadium",
+        "output": "assets/places/we/wec/mong_kok_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6cbc915513f157203ec7aae74a3aeca7641ba94fba715f928f5c3ed1b7ac46c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mong_kok_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

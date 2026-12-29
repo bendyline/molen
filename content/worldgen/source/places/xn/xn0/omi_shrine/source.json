@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.omi_shrine",
+  "kind": "static-structure",
+  "title": "Omi Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.omi_shrine",
+        "output": "assets/places/xn/xn0/omi_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c7d3401bece99c239e9a61b1b3686da95e8c8a9692683397fef3cc7191d957a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "omi_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

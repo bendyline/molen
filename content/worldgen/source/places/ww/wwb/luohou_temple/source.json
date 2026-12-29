@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.luohou_temple",
+  "kind": "static-structure",
+  "title": "Luohou Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.luohou_temple",
+        "output": "assets/places/ww/wwb/luohou_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6bfc6d67cb82808ee69ffb73d479ba63a6aac746ac1f98983c5e2e38452b2b45"
+      }
+    ],
+    "generators": [
+      {
+        "id": "luohou_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

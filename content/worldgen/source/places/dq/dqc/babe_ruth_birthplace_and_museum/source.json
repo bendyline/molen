@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.babe_ruth_birthplace_and_museum",
+  "kind": "static-structure",
+  "title": "Babe Ruth Birthplace and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.babe_ruth_birthplace_and_museum",
+        "output": "assets/places/dq/dqc/babe_ruth_birthplace_and_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9f1641d86d14a356f1eebc9aa9890057c7b5dacfe7df2b2c4606ed3fbdcb077"
+      }
+    ],
+    "generators": [
+      {
+        "id": "babe_ruth_birthplace_and_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

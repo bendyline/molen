@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chester_cathedral_library",
+  "kind": "static-structure",
+  "title": "Chester Cathedral Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chester_cathedral_library",
+        "output": "assets/places/gc/gcm/chester_cathedral_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:438039faff91ce7a1915ea7ef1e3c8d6343709be56212f995fd3c27c10f8b80d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chester_cathedral_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

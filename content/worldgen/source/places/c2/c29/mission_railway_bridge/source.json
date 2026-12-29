@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mission_railway_bridge",
+  "kind": "static-structure",
+  "title": "Mission Railway Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mission_railway_bridge",
+        "output": "assets/places/c2/c29/mission_railway_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07161fb51b0350840b9fc6f2250cf5e0559ca23fe93106284e69c327740c36ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mission_railway_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

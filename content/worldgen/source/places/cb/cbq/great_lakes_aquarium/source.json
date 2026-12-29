@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_lakes_aquarium",
+  "kind": "static-structure",
+  "title": "Great Lakes Aquarium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_lakes_aquarium",
+        "output": "assets/places/cb/cbq/great_lakes_aquarium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0576064223dd04c82aaf28bd70518f5fae5fadab65aa8fb228f13d3e748c218"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_lakes_aquarium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

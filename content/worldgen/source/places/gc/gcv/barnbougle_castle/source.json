@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barnbougle_castle",
+  "kind": "static-structure",
+  "title": "Barnbougle Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barnbougle_castle",
+        "output": "assets/places/gc/gcv/barnbougle_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad44ced54cb8bbd51a30d6134513d872f8dd40887ae83653306303938311cc14"
+      }
+    ],
+    "generators": [
+      {
+        "id": "barnbougle_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

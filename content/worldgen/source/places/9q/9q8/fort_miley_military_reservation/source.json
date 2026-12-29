@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_miley_military_reservation",
+  "kind": "static-structure",
+  "title": "Fort Miley Military Reservation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_miley_military_reservation",
+        "output": "assets/places/9q/9q8/fort_miley_military_reservation/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a410d29839b2cfbb3da506b71dcaeae0e7e63d3140dbde85e802eb77cab678e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_miley_military_reservation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.locust_creek_covered_bridge_west_virginia",
+  "kind": "static-structure",
+  "title": "Locust Creek Covered Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.locust_creek_covered_bridge_west_virginia",
+        "output": "assets/places/dn/dny/locust_creek_covered_bridge_west_virginia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d710a4bed591e2fbe984c8d66b4f4536441343b31f259d6befd7f2cabbd5f58c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "locust_creek_covered_bridge_west_virginia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

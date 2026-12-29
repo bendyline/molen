@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_near_edam",
+  "kind": "static-structure",
+  "title": "Fort near Edam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_near_edam",
+        "output": "assets/places/u1/u17/fort_near_edam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b7e48b56d62aef45f8bac6e9becaf606373e73394b8a4e1ac7c2980a4fe30954"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_near_edam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

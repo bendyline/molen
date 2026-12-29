@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.clifton_cathedral",
+  "kind": "static-structure",
+  "title": "Clifton Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.clifton_cathedral",
+        "output": "assets/places/gc/gcn/clifton_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d254f4ad0bf8e1151bfd116c04855a94f0a31ee3194eaa65d6a776aec34b7fe6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "clifton_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

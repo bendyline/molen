@@ -1,0 +1,170 @@
+{
+  "id": "el_toro_menorca",
+  "title": "El Toro (Menorca)",
+  "assetId": "molen.worldgen.structure.el_toro_menorca",
+  "quallaRank": 3306,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.11361111,
+    "latitude": 39.985
+  },
+  "visualBrief": "El Toro (Menorca). Brown farm parcels surround a steep wooded base. A dark isolated hill has a broad rounded summit.",
+  "referencePages": [
+    "https://qualla.com/a/el-toro-menorca-wp",
+    "https://qualla.com/el-toro-menorca/",
+    "https://commons.wikimedia.org/wiki/File:Monte_Toro.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=4.0979008,39.9729626,4.1293214,39.9970374",
+    "https://www.openstreetmap.org/#map=14/39.985000/4.113611",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4189/3101.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4189/3102.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8379/6203.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sp/sp4/el_toro_menorca/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2680 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1340,
+      -306.1000061035156,
+      -1340
+    ],
+    "max": [
+      1340,
+      15.614087104797363,
+      1340
+    ]
+  },
+  "size": [
+    2680,
+    321.714093208313,
+    2680
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:70d72413ef5f3befb594fe2247c528134d24a80faa2c4c84dba39c53617d7c1f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2253.3914472182923,
+        1677.157040500641,
+        2102.6057608604247
+      ],
+      "lookAt": [
+        0,
+        -145.24295949935913,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3173.9911632790495,
+        524.7570405006409,
+        984.6005969054193
+      ],
+      "lookAt": [
+        0,
+        -145.24295949935913,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -419.4020282760409,
+        3660.357040500641,
+        654.3254378961153
+      ],
+      "lookAt": [
+        0,
+        -145.24295949935913,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -306.1000061035156,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        -145.24295949935913,
+        0
+      ]
+    },
+    "cameraYaw": -1.27
+  }
+}

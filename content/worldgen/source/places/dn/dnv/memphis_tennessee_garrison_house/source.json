@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.memphis_tennessee_garrison_house",
+  "kind": "static-structure",
+  "title": "Memphis Tennessee Garrison House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.memphis_tennessee_garrison_house",
+        "output": "assets/places/dn/dnv/memphis_tennessee_garrison_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55aaad0eb28baffe36b8728f8ff6833484552ca76dc10e4232454269a9eb9f5b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "memphis_tennessee_garrison_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

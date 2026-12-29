@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rapidan_camp",
+  "kind": "static-structure",
+  "title": "Rapidan Camp",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rapidan_camp",
+        "output": "assets/places/dq/dqb/rapidan_camp/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14fe5a7c3beb31b29d139a9b8d7272de492b5c2daff70f331afbe9f1ef904292"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rapidan_camp",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

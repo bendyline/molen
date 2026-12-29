@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_ministry_of_justice_building",
+  "kind": "static-structure",
+  "title": "Old Ministry of Justice Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_ministry_of_justice_building",
+        "output": "assets/places/xn/xn7/old_ministry_of_justice_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8974f0b8914c14119510794873a2220ca7067a024934a63053e1e4594b9f316e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_ministry_of_justice_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

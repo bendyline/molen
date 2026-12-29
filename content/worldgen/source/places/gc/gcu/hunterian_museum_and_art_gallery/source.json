@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hunterian_museum_and_art_gallery",
+  "kind": "static-structure",
+  "title": "Hunterian Museum and Art Gallery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hunterian_museum_and_art_gallery",
+        "output": "assets/places/gc/gcu/hunterian_museum_and_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5971c1e440f03590aa6dcf2f05f8288eac7dc212c232fc459a29056f85cece3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hunterian_museum_and_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

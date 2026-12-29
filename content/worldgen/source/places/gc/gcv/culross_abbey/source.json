@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.culross_abbey",
+  "kind": "static-structure",
+  "title": "Culross Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.culross_abbey",
+        "output": "assets/places/gc/gcv/culross_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7533a471ab17bfa084dca58114c58d697cd858bcf454028a77441b445d686b92"
+      }
+    ],
+    "generators": [
+      {
+        "id": "culross_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

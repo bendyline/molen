@@ -1,0 +1,169 @@
+{
+  "id": "tookoonooka_impact_structure",
+  "title": "Tookoonooka impact structure",
+  "assetId": "molen.worldgen.structure.tookoonooka_impact_structure",
+  "quallaRank": 3159,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 142.833,
+    "latitude": -27.1167
+  },
+  "visualBrief": "Tookoonooka impact structure. Darker branching drainage interrupts the rust-coloured surface. The rolling red plain lacks an exposed impact rim.",
+  "referencePages": [
+    "https://qualla.com/a/tookoonooka-impact-structure-wp",
+    "https://qualla.com/tookoonooka-impact-structure/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=142.7618477,-27.1800312,142.9041523,-27.0533688",
+    "https://www.openstreetmap.org/#map=12/-27.116700/142.833000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1836/1183.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1836/1184.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14692/9474.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/r5/r5j/tookoonooka_impact_structure/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 14100 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "The buried structure is invisible in the present landscape. This study depicts the modern surface only."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7050,
+      -67.18000030517578,
+      -7050
+    ],
+    "max": [
+      7050,
+      15.077898025512695,
+      7050
+    ]
+  },
+  "size": [
+    14100,
+    82.25789833068848,
+    14100
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:586fdad24dcb9174a13a06fb0f6e8a43e9b0a0adc07a432d6f031a63b7fb7851"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2743.2917901213405,
+        9561.948948860168,
+        15981.256995438527
+      ],
+      "lookAt": [
+        0,
+        -26.051051139831543,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -10158.818746834242,
+        3498.9489488601685,
+        14229.850936287743
+      ],
+      "lookAt": [
+        0,
+        -26.051051139831543,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        326.771183639947,
+        19995.94894886017,
+        4075.9221770714103
+      ],
+      "lookAt": [
+        0,
+        -26.051051139831543,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -67.18000030517578,
+    "scale": 98,
+    "focus": {
+      "center": [
+        0,
+        -26.051051139831543,
+        0
+      ]
+    },
+    "cameraYaw": -0.62
+  }
+}

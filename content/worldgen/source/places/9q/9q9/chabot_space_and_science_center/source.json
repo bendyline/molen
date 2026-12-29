@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chabot_space_and_science_center",
+  "kind": "static-structure",
+  "title": "Chabot Space and Science Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chabot_space_and_science_center",
+        "output": "assets/places/9q/9q9/chabot_space_and_science_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ef8f41e78f6fd9ee525a41f66bb7b9342988ab79105af665b5a1a7bf04a9a65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chabot_space_and_science_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

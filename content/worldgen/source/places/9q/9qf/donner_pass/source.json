@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.donner_pass",
+  "kind": "static-structure",
+  "title": "Donner Pass",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.donner_pass",
+        "output": "assets/places/9q/9qf/donner_pass/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0e7ba3b07e6e60ca81b9f453ce023d0299b316c151560541413a7287246c283"
+      }
+    ],
+    "generators": [
+      {
+        "id": "donner_pass",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

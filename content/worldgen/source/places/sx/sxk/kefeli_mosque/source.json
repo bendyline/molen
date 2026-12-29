@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kefeli_mosque",
+  "kind": "static-structure",
+  "title": "Kefeli Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kefeli_mosque",
+        "output": "assets/places/sx/sxk/kefeli_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:768935c1adcca077e54d338a69b9719ce0fc42213ac5c76259d3d3a6c24b35a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kefeli_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

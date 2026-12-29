@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grote_kerk_haarlem",
+  "kind": "static-structure",
+  "title": "Grote Kerk, Haarlem",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grote_kerk_haarlem",
+        "output": "assets/places/u1/u17/grote_kerk_haarlem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2dd57373553f6126ded5368b9307415e689613eeb9c51366d82ce0221d6b32f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grote_kerk_haarlem",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

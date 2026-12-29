@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_koenig_bonn",
+  "kind": "static-structure",
+  "title": "Museum Koenig Bonn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_koenig_bonn",
+        "output": "assets/places/u1/u1j/museum_koenig_bonn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33d71ecdbfaea93eaa73308665eb1d2f0e47cf341c3dba216b1b97a8d6dc3845"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_koenig_bonn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

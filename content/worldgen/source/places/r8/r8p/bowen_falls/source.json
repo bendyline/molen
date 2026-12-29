@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bowen_falls",
+  "kind": "static-structure",
+  "title": "Bowen Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bowen_falls",
+        "output": "assets/places/r8/r8p/bowen_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4a5cebe96406d1a89fb15d1bffbfb6462c2a2e829a6d5508f29a265435b092f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bowen_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

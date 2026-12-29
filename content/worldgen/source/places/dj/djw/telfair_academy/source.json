@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.telfair_academy",
+  "kind": "static-structure",
+  "title": "Telfair Academy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.telfair_academy",
+        "output": "assets/places/dj/djw/telfair_academy/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72a9d4d86822b5029f7c157ecc9c988e3782b5c80dfb651e725f03e4690e9331"
+      }
+    ],
+    "generators": [
+      {
+        "id": "telfair_academy",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "della_falls",
+  "title": "Della Falls",
+  "assetId": "molen.worldgen.structure.della_falls",
+  "quallaRank": 3198,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -125.53416666667,
+    "latitude": 49.454444444444
+  },
+  "visualBrief": "Della Falls. Several descending channels meet in the steep valley below the fall. A narrow white veil falls over an extremely high broken dark cliff framed by evergreen forest.",
+  "referencePages": [
+    "https://qualla.com/a/della-falls-wp",
+    "https://qualla.com/della-falls/",
+    "https://commons.wikimedia.org/wiki/File:Nine_Peaks_from_Love_Lake._Strathcona_Provincial_Park.jpg",
+    "https://commons.wikimedia.org/wiki/File:Della_Falls.jpg",
+    "https://www.openstreetmap.org/way/152511308",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-125.5470184,49.4460901,-125.5213149,49.4627988",
+    "https://www.openstreetmap.org/#map=15/49.454444/-125.534167",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2478/5594.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2478/5595.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2479/5594.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2479/5595.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0y/della_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1860 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -930,
+      -131.91000366210938,
+      -930
+    ],
+    "max": [
+      930,
+      775.4111328125,
+      930
+    ]
+  },
+  "size": [
+    1860,
+    907.3211364746094,
+    1860
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170528,
+    "sha256": "sha256:4d9b843e1e7957f1eebeb89addfeb0e7f830e507846b963559a4e802c4862886"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2104.13604288132,
+        1586.5505645751955,
+        384.6199592425461
+      ],
+      "lookAt": [
+        0,
+        321.7505645751953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1862.5520027743553,
+        786.7505645751953,
+        1360.287100931725
+      ],
+      "lookAt": [
+        0,
+        321.7505645751953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        538.1088820835623,
+        2962.950564575195,
+        -37.29867320400101
+      ],
+      "lookAt": [
+        0,
+        321.7505645751953,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -131.91000366210938,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        321.7505645751953,
+        0
+      ]
+    },
+    "cameraYaw": 0.94
+  }
+}

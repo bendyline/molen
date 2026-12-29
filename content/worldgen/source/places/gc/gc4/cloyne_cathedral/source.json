@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cloyne_cathedral",
+  "kind": "static-structure",
+  "title": "Cloyne Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cloyne_cathedral",
+        "output": "assets/places/gc/gc4/cloyne_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d3e7a59a2ed9b8b1c2effc0eb111b53edd4cc1926bf3b00aecd3f5eebe2b332"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cloyne_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

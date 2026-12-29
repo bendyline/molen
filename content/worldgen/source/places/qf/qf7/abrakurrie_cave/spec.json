@@ -1,0 +1,214 @@
+{
+  "id": "abrakurrie_cave",
+  "title": "Abrakurrie Cave",
+  "assetId": "molen.worldgen.structure.abrakurrie_cave",
+  "quallaRank": 3725,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 128.48937,
+    "latitude": -31.65638
+  },
+  "visualBrief": "A long pale-edged depression runs northwest from the mapped Abrakurrie entrance. A smaller darker area lies at its southeast end. An open surface pit, with no modelled deep chamber.",
+  "referencePages": [
+    "https://qualla.com/a/abrakurrie-cave-wp",
+    "https://qualla.com/abrakurrie-cave/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=128.4820432,-31.6638026,128.4975568,-31.6505974",
+    "https://www.openstreetmap.org/node/12765514415",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14039/9712.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qf/qf7/abrakurrie_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Rim irregularities, depth of visible daylight, orientation and unsurveyed dimensions estimated from the available view. Shadow closes the model below the opening. No underground geometry is inferred."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -52.934410095214844,
+      -22,
+      -157.43577575683594
+    ],
+    "max": [
+      54.98485565185547,
+      1.5210577249526978,
+      175.21690368652344
+    ]
+  },
+  "size": [
+    107.91926574707031,
+    23.521057724952698,
+    332.6526794433594
+  ],
+  "mesh": {
+    "triangles": 59400,
+    "vertices": 178200,
+    "materials": 1,
+    "bytes": 7129524,
+    "sha256": "sha256:3f98eea02c5036ff5a9f8f919eb2a4516d9f3caa321fbd295903ee5f11305c2e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -195.65779972660795,
+        398.9233245778084,
+        337.0075186579764
+      ],
+      "lookAt": [
+        1.0252227783203125,
+        -10.239471137523651,
+        8.89056396484375
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -343.82656673517226,
+        72.92369872331619,
+        235.21927282412054
+      ],
+      "lookAt": [
+        1.0252227783203125,
+        -10.239471137523651,
+        8.89056396484375
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -26.56038164511481,
+        462.12733367204663,
+        101.33165786219516
+      ],
+      "lookAt": [
+        1.0252227783203125,
+        -10.239471137523651,
+        8.89056396484375
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -22,
+    "scale": 3,
+    "focus": {
+      "center": [
+        1.0252227783203125,
+        -10.239471137523651,
+        8.89056396484375
+      ]
+    },
+    "cameraYaw": -0.99
+  }
+}

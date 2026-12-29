@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.star_ferry_pier_tsim_sha_tsui",
+  "kind": "static-structure",
+  "title": "Star Ferry Pier, Tsim Sha Tsui",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.star_ferry_pier_tsim_sha_tsui",
+        "output": "assets/places/we/wec/star_ferry_pier_tsim_sha_tsui/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:074d15667b8db5f6f84d68b7c40e884c91a33fa606f458425e31f00d885730c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "star_ferry_pier_tsim_sha_tsui",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

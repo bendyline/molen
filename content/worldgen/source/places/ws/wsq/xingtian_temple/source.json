@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xingtian_temple",
+  "kind": "static-structure",
+  "title": "Xingtian Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xingtian_temple",
+        "output": "assets/places/ws/wsq/xingtian_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62eb144413916ed3aa47535e40ef33e2f9f5bff6afc2329d9d342d41614e3fd2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xingtian_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tung_lung_fort",
+  "kind": "static-structure",
+  "title": "Tung Lung Fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tung_lung_fort",
+        "output": "assets/places/we/wec/tung_lung_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e61b4d1645a302b7495366361fbbf5df622bd05b5dff3b07bcdd50bc025ebef2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tung_lung_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

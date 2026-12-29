@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wanchin_basilica_of_the_immaculate_conception",
+  "kind": "static-structure",
+  "title": "Wanchin Basilica of the Immaculate Conception",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wanchin_basilica_of_the_immaculate_conception",
+        "output": "assets/places/ws/wsj/wanchin_basilica_of_the_immaculate_conception/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b53c0a07881fbcabeb10435948801df0affc6f53c4f3da946af4840095238795"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wanchin_basilica_of_the_immaculate_conception",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

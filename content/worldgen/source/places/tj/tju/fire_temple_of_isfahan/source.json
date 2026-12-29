@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fire_temple_of_isfahan",
+  "kind": "static-structure",
+  "title": "Fire Temple of Isfahan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fire_temple_of_isfahan",
+        "output": "assets/places/tj/tju/fire_temple_of_isfahan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:028ce92cce4570f80c61aae2c47c0c338af52cb04445ca576ff896b33d895c03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fire_temple_of_isfahan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

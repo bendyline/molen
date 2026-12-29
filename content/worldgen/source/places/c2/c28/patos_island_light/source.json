@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.patos_island_light",
+  "kind": "static-structure",
+  "title": "Patos Island Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.patos_island_light",
+        "output": "assets/places/c2/c28/patos_island_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:153227db0eab541d570805bd2e215588b17873018acd7d594e1342981a65d99a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "patos_island_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

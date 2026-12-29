@@ -1,0 +1,175 @@
+{
+  "id": "mount_nikk_shirane",
+  "title": "Mount Nikko-Shirane",
+  "assetId": "molen.worldgen.structure.mount_nikk_shirane",
+  "quallaRank": 5649,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 139.37417,
+    "latitude": 36.79833
+  },
+  "visualBrief": "Mount Nikko-Shirane. Pale rock interrupts a dark canopy near several small lakes. A strongly notched twin top of brown exposed rock gives way to forest lower down.",
+  "referencePages": [
+    "https://qualla.com/a/mount-nikk-shirane-wp",
+    "https://qualla.com/mount-nikk-shirane/",
+    "https://commons.wikimedia.org/wiki/File:Mt.Nikko-shirane.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=139.3474701,36.7769501,139.4008699,36.8197099",
+    "https://www.openstreetmap.org/#map=14/36.798330/139.374170",
+    "https://www.openstreetmap.org/node/3260851383",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7266/3193.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7266/3194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7267/3193.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7267/3194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7268/3193.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/7268/3194.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14535/6388.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xne/mount_nikk_shirane/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4760 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2380,
+      -931.22998046875,
+      -2380
+    ],
+    "max": [
+      2380,
+      56.03083419799805,
+      2380
+    ]
+  },
+  "size": [
+    4760,
+    987.260814666748,
+    4760
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:6c1be57283d6edfb172c66444d03c290325f7511c7b82feb77306dacf5b8a536"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2281.9507724974997,
+        2799.200426864624,
+        4975.678513720321
+      ],
+      "lookAt": [
+        0,
+        -437.599573135376,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -4549.209158813276,
+        752.400426864624,
+        3760.7209135176995
+      ],
+      "lookAt": [
+        0,
+        -437.599573135376,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -247.13242315700765,
+        6321.600426864624,
+        1358.0978335247228
+      ],
+      "lookAt": [
+        0,
+        -437.599573135376,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -931.22998046875,
+    "scale": 33,
+    "focus": {
+      "center": [
+        0,
+        -437.599573135376,
+        0
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

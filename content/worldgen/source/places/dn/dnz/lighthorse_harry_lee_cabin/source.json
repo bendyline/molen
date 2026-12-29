@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lighthorse_harry_lee_cabin",
+  "kind": "static-structure",
+  "title": "Lighthorse Harry Lee Cabin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lighthorse_harry_lee_cabin",
+        "output": "assets/places/dn/dnz/lighthorse_harry_lee_cabin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37c3cc60dabc179db85dd7f36b3625267caaa22b887ddf7e2dc40c5eb41e1ca8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lighthorse_harry_lee_cabin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

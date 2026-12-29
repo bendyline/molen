@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_bachelor_ski_area",
+  "kind": "static-structure",
+  "title": "Mount Bachelor Ski Area",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_bachelor_ski_area",
+        "output": "assets/places/9r/9rc/mount_bachelor_ski_area/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55fcaf67ad31be35b5e8c81cbac54702f7047e9ed7d6ca0ded0826a957bb8c67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_bachelor_ski_area",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

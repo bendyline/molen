@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.albin_polasek_house_and_studio",
+  "kind": "static-structure",
+  "title": "Albin Polasek House and Studio",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.albin_polasek_house_and_studio",
+        "output": "assets/places/dj/djn/albin_polasek_house_and_studio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a46bca24d5fe78adcbb67700a0dc57972968f9445002fab3dfa012d4a16e99b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "albin_polasek_house_and_studio",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

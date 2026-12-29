@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.china_aviation_museum",
+  "kind": "static-structure",
+  "title": "China Aviation Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.china_aviation_museum",
+        "output": "assets/places/wx/wx4/china_aviation_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67d1af508ec36c3414d4166bb53abf57131548f930d6e6d4c144a893881ffa20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "china_aviation_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

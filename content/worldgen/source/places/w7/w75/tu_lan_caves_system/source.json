@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tu_lan_caves_system",
+  "kind": "static-structure",
+  "title": "Tú Làn Caves System",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tu_lan_caves_system",
+        "output": "assets/places/w7/w75/tu_lan_caves_system/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0fe8662c08f2d3adc848caa2a797366d354ab6b15073d5cbe26ae3fc91a2922"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tu_lan_caves_system",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

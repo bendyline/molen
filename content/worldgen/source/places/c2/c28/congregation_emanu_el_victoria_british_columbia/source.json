@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.congregation_emanu_el_victoria_british_columbia",
+  "kind": "static-structure",
+  "title": "Congregation Emanu-El (Victoria, British Columbia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.congregation_emanu_el_victoria_british_columbia",
+        "output": "assets/places/c2/c28/congregation_emanu_el_victoria_british_columbia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa668acfd944028add9924497866af21a45182b6c08eaacf7581e8b8e7d7a094"
+      }
+    ],
+    "generators": [
+      {
+        "id": "congregation_emanu_el_victoria_british_columbia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shaniwar_wada",
+  "kind": "static-structure",
+  "title": "Shaniwar Wada",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shaniwar_wada",
+        "output": "assets/places/te/tek/shaniwar_wada/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a29e317a402ffbe8d55a073c1e79c6babc8a718cc6ce16348fe230642d669f4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shaniwar_wada",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.benbecula_distillery",
+  "kind": "static-structure",
+  "title": "Benbecula Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.benbecula_distillery",
+        "output": "assets/places/gf/gf4/benbecula_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a24aef0748c0b635d1eb9044e883b62eb9e2121ea1f8ab60f4875e5329ac7dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "benbecula_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

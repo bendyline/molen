@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.city_market_charleston_south_carolina",
+  "kind": "static-structure",
+  "title": "City Market (Charleston, South Carolina)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.city_market_charleston_south_carolina",
+        "output": "assets/places/dj/djz/city_market_charleston_south_carolina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88626f21303b62ec46d9c346bbb18c5bc6c74e486dc901bad809a7996c3b654a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "city_market_charleston_south_carolina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

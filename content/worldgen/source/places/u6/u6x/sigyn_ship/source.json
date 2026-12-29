@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sigyn_ship",
+  "kind": "static-structure",
+  "title": "Sigyn (ship)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sigyn_ship",
+        "output": "assets/places/u6/u6x/sigyn_ship/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6c7da308fc7b42ab20095365b741e1ee39e19f0f0ad07ffa5b03c4982fbf48c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sigyn_ship",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

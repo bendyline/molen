@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pont_vell_santa_eularia_des_riu",
+  "kind": "static-structure",
+  "title": "Pont Vell, Santa Eulària des Riu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pont_vell_santa_eularia_des_riu",
+        "output": "assets/places/sn/snc/pont_vell_santa_eularia_des_riu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a5588d097ae17c0e67c6daaeffc526fa72df203eea16a024edec4439a6a64d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pont_vell_santa_eularia_des_riu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mount_miwa",
+  "kind": "static-structure",
+  "title": "Mount Miwa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mount_miwa",
+        "output": "assets/places/xn/xn0/mount_miwa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70d634aa67641392d8bd2bdc2fd7c40bcc3e1c4bce7cee75c657d7c53e46bc1b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mount_miwa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

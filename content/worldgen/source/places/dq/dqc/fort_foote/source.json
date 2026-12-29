@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_foote",
+  "kind": "static-structure",
+  "title": "Fort Foote",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_foote",
+        "output": "assets/places/dq/dqc/fort_foote/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f78c63a8767a6c8218baa77a16e0633202ae3216a41b9a3ba2666ce5ce4db93"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_foote",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

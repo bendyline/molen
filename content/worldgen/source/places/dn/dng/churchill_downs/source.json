@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.churchill_downs",
+  "kind": "static-structure",
+  "title": "Churchill Downs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.churchill_downs",
+        "output": "assets/places/dn/dng/churchill_downs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f2d0dedd703f454ab5c98b9ad590967661d1f9a63acb98b644c7503bc3a8520"
+      }
+    ],
+    "generators": [
+      {
+        "id": "churchill_downs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

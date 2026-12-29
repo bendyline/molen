@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.internal_fire_museum_of_power",
+  "kind": "static-structure",
+  "title": "Internal Fire Museum of Power",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.internal_fire_museum_of_power",
+        "output": "assets/places/gc/gck/internal_fire_museum_of_power/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:895500168b878b224fbbfb6ef38cf31bb84ecab57e3df4eb9540df66f70e819d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "internal_fire_museum_of_power",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

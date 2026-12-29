@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.duisburg_hauptbahnhof",
+  "kind": "static-structure",
+  "title": "Duisburg Hauptbahnhof",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.duisburg_hauptbahnhof",
+        "output": "assets/places/u1/u1h/duisburg_hauptbahnhof/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80f088ae5d514649418caa917c72c5340229599e96015696cda867022a2fb44b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "duisburg_hauptbahnhof",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

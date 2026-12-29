@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ju_ming_museum",
+  "kind": "static-structure",
+  "title": "Ju Ming Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ju_ming_museum",
+        "output": "assets/places/ws/wsq/ju_ming_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae10f5d34a531036e6621e8be79535c2d235e5edbeae25d2d3dc03ae5913a94b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ju_ming_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

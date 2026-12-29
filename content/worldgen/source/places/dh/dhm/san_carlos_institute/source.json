@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_carlos_institute",
+  "kind": "static-structure",
+  "title": "San Carlos Institute",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_carlos_institute",
+        "output": "assets/places/dh/dhm/san_carlos_institute/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3de96bb9f5131a80cf7e2867711bad9c61ffd82f11bf4f22848757b168d2e51"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_carlos_institute",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

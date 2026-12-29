@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shin_yakushi_ji",
+  "kind": "static-structure",
+  "title": "Shin-Yakushi-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shin_yakushi_ji",
+        "output": "assets/places/xn/xn0/shin_yakushi_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36523e1670d37a64f8a0be944ac0be98a94cd0b5b8c76b02e5398169d6e55a6d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shin_yakushi_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

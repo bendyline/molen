@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.puhua_temple",
+  "kind": "static-structure",
+  "title": "Puhua Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.puhua_temple",
+        "output": "assets/places/ww/wwb/puhua_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:16141ed346c5220b38e20d1f8a42bc6a5842433e212a0ae00a615ee3cb948338"
+      }
+    ],
+    "generators": [
+      {
+        "id": "puhua_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

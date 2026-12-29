@@ -1,0 +1,213 @@
+{
+  "id": "whitechapel_mount",
+  "title": "Whitechapel Mount",
+  "assetId": "molen.worldgen.structure.whitechapel_mount",
+  "quallaRank": 5880,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.061868835,
+    "latitude": 51.518108
+  },
+  "visualBrief": "Gascoyne’s survey locates the long mound south of the old road, near the turnpike. The mound has disappeared.",
+  "referencePages": [
+    "https://qualla.com/a/whitechapel-mount-wp",
+    "https://qualla.com/whitechapel-mount/",
+    "https://commons.wikimedia.org/wiki/File:Gascoyne_1703_-_Whitechapel_Mount.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8189/5447.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcp/whitechapel_mount/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The original cross section and slopes are unknown. A low elongated fill mound is inferred."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -50.98102569580078,
+      -0.4240044057369232,
+      -28.608945846557617
+    ],
+    "max": [
+      51.355743408203125,
+      7.9476776123046875,
+      27.74288558959961
+    ]
+  },
+  "size": [
+    102.3367691040039,
+    8.37168201804161,
+    56.35183143615723
+  ],
+  "mesh": {
+    "triangles": 59349,
+    "vertices": 178047,
+    "materials": 1,
+    "bytes": 7123416,
+    "sha256": "sha256:4f78ab47748dbb7c47f8c5c2e5a0ea25dc53edb6951fad47c4889b92bb5535c2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -39.05983142351606,
+        45.71991193592548,
+        110.51720637860231
+      ],
+      "lookAt": [
+        0.18735885620117188,
+        3.761836603283882,
+        -0.4330301284790039
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -89.95476208267497,
+        29.34602887928486,
+        88.88324675703966
+      ],
+      "lookAt": [
+        0.18735885620117188,
+        3.761836603283882,
+        -0.4330301284790039
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -2.480026441435945,
+        149.08004873096942,
+        29.124519485778524
+      ],
+      "lookAt": [
+        0.18735885620117188,
+        3.761836603283882,
+        -0.4330301284790039
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4240044057369232,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.18735885620117188,
+        3.761836603283882,
+        -0.4330301284790039
+      ]
+    },
+    "cameraYaw": -0.79
+  }
+}

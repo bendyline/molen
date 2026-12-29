@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_de_aguirre",
+  "kind": "static-structure",
+  "title": "Palacio de Aguirre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_de_aguirre",
+        "output": "assets/places/ey/eyx/palacio_de_aguirre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ffd4cef8ed8a8d9975feae6b5fa16450f1b27826896616303f139039e1fca4f5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palacio_de_aguirre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

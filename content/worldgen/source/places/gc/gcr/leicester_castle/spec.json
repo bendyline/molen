@@ -1,0 +1,242 @@
+{
+  "id": "leicester_castle",
+  "title": "Leicester Castle",
+  "assetId": "molen.worldgen.structure.leicester_castle",
+  "quallaRank": 3225,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.14119,
+    "latitude": 52.6323
+  },
+  "visualBrief": "Leicester Castle. Pointed arched stone gateway. Represents only the gatehouse.",
+  "referencePages": [
+    "https://qualla.com/a/leicester-castle-wp",
+    "https://commons.wikimedia.org/wiki/File:Leicester_Castle_Yard_south_gateway.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8140/5364.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcr/leicester_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.074999809265137,
+      -0.5299999713897705,
+      -2.575500011444092
+    ],
+    "max": [
+      4.074999809265137,
+      7,
+      2.6153459548950195
+    ]
+  },
+  "size": [
+    8.149999618530273,
+    7.5299999713897705,
+    5.190845966339111
+  ],
+  "mesh": {
+    "triangles": 2340,
+    "vertices": 4680,
+    "materials": 2,
+    "bytes": 198516,
+    "sha256": "sha256:2e10910858ac839953652e6b1491ff2cdb9a3c88532747f44b9ec8dff670e5c2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4.898885823854846,
+        7.798999800682068,
+        8.010208680734038
+      ],
+      "lookAt": [
+        0,
+        3.2350000143051147,
+        0.019922971725463867
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.0089164614093973,
+        5.272499918937683,
+        10.075434595365873
+      ],
+      "lookAt": [
+        0,
+        3.2350000143051147,
+        0.019922971725463867
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1.6954710414826286,
+        14.807999472618102,
+        1.666589202193459
+      ],
+      "lookAt": [
+        0,
+        3.2350000143051147,
+        0.019922971725463867
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.5299999713897705,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.2350000143051147,
+        0.019922971725463867
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

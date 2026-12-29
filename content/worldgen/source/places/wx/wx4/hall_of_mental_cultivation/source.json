@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hall_of_mental_cultivation",
+  "kind": "static-structure",
+  "title": "Hall of Mental Cultivation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hall_of_mental_cultivation",
+        "output": "assets/places/wx/wx4/hall_of_mental_cultivation/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6260d4f6f1573dbf9651b2843403fba0ad834445bf0f042b0d10b11125e2215e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hall_of_mental_cultivation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

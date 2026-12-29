@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lambsar_castle",
+  "kind": "static-structure",
+  "title": "Lambsar Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lambsar_castle",
+        "output": "assets/places/tn/tn7/lambsar_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:252e20250a4464b9da825ee23aef2163a332b9fa7dcf8a0a80ed0a0dcabcc331"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lambsar_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

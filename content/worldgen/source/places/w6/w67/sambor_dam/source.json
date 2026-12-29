@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sambor_dam",
+  "kind": "static-structure",
+  "title": "Sambor Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sambor_dam",
+        "output": "assets/places/w6/w67/sambor_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:674114e18bc1def4c953f6c16a245cb9c2efea191928f58d4be425c1a7a4016a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sambor_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

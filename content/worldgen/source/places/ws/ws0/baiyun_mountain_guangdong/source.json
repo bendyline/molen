@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baiyun_mountain_guangdong",
+  "kind": "static-structure",
+  "title": "Baiyun Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baiyun_mountain_guangdong",
+        "output": "assets/places/ws/ws0/baiyun_mountain_guangdong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:586e721131091ffc57cfdaa1d9a75d1af195f997c1242e594d0dd7333540dc24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baiyun_mountain_guangdong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

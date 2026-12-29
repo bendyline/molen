@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lanyang_museum",
+  "kind": "static-structure",
+  "title": "Lanyang Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lanyang_museum",
+        "output": "assets/places/ws/wsq/lanyang_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ebcd9aba715c7abbc399061ac140d3827b7515561797f12d813063d4c3f3ef77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lanyang_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

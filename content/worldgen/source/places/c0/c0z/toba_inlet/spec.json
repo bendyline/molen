@@ -1,0 +1,171 @@
+{
+  "id": "toba_inlet",
+  "title": "Toba Inlet",
+  "assetId": "molen.worldgen.structure.toba_inlet",
+  "quallaRank": 3702,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.5,
+    "latitude": 50.4167
+  },
+  "visualBrief": "Toba Inlet. A long blue-green marine arm divides dark wooded walls and high bare spurs. A broad silty valley and twisting channels lie below steep wooded slopes.",
+  "referencePages": [
+    "https://qualla.com/a/toba-inlet-wp",
+    "https://qualla.com/toba-inlet/",
+    "https://commons.wikimedia.org/wiki/File:Top_of_Toba_Inlet.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-124.5884641,50.3603307,-124.4115359,50.4730693",
+    "https://www.openstreetmap.org/#map=12/50.416700/-124.500000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/315/690.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/315/691.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/316/690.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/316/691.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2525/5526.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/c0/c0z/toba_inlet/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 12550 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6275,
+      -323.6400146484375,
+      -6275
+    ],
+    "max": [
+      6275,
+      1541.977294921875,
+      6275
+    ]
+  },
+  "size": [
+    12550,
+    1865.6173095703125,
+    12550
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:24956445b6e56eca7faba1097701542f2df825446f40dd1fca17d04b2461611b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -7420.267699533556,
+        9143.168640136719,
+        12378.880543783393
+      ],
+      "lookAt": [
+        0,
+        609.1686401367188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -13010.236278981301,
+        3746.6686401367188,
+        8538.711610370665
+      ],
+      "lookAt": [
+        0,
+        609.1686401367188,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1040.7231232690492,
+        18430.16864013672,
+        3487.5285849284614
+      ],
+      "lookAt": [
+        0,
+        609.1686401367188,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -323.6400146484375,
+    "scale": 87,
+    "focus": {
+      "center": [
+        0,
+        609.1686401367188,
+        0
+      ]
+    },
+    "cameraYaw": -0.99
+  }
+}

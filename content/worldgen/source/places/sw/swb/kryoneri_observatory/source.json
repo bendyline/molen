@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kryoneri_observatory",
+  "kind": "static-structure",
+  "title": "Kryoneri Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kryoneri_observatory",
+        "output": "assets/places/sw/swb/kryoneri_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bed62830e48eebc430d5b3e352671ac0b1910f8db7e1abcb503bcf621feeae1d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kryoneri_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

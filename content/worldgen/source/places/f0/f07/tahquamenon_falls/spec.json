@@ -1,0 +1,173 @@
+{
+  "id": "tahquamenon_falls",
+  "title": "Tahquamenon Falls",
+  "assetId": "molen.worldgen.structure.tahquamenon_falls",
+  "quallaRank": 5804,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -85.256,
+    "latitude": 46.574
+  },
+  "visualBrief": "Tahquamenon Falls. The river swings southeast around a pronounced bend. A broad amber curtain breaks into white foam beneath dark woodland.",
+  "referencePages": [
+    "https://qualla.com/a/tahquamenon-falls-wk",
+    "https://qualla.com/tahquamenon-falls/",
+    "https://commons.wikimedia.org/wiki/File:Tahquamenon_Falls_-_Autumn.JPG",
+    "https://www.openstreetmap.org/way/146140968",
+    "https://www.openstreetmap.org/way/146141017",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-85.2597244,46.5714398,-85.2522756,46.5765602",
+    "https://www.openstreetmap.org/#map=15/46.574000/-85.256000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8623/11581.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8623/11582.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8624/11581.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8624/11582.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4311/5790.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f0/f07/tahquamenon_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 570 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -285,
+      -11.600000381469727,
+      -285
+    ],
+    "max": [
+      285,
+      28.200000762939453,
+      285
+    ]
+  },
+  "size": [
+    570,
+    39.80000114440918,
+    570
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:aac819e8353bcf82f5338bb4c926f7b9959ebd6ff884699eb1453b1787541c65"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        558.5568083878075,
+        395.9000001907349,
+        343.06638104545624
+      ],
+      "lookAt": [
+        0,
+        8.300000190734863,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        381.4119320451695,
+        150.80000019073486,
+        595.0556092446916
+      ],
+      "lookAt": [
+        0,
+        8.300000190734863,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        157.87817142814964,
+        817.7000001907348,
+        48.97522829455519
+      ],
+      "lookAt": [
+        0,
+        8.300000190734863,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -11.600000381469727,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        8.300000190734863,
+        0
+      ]
+    },
+    "cameraYaw": 0.5700000000000001
+  }
+}

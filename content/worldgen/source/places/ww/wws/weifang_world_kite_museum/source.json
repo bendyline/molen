@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.weifang_world_kite_museum",
+  "kind": "static-structure",
+  "title": "Weifang World Kite Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.weifang_world_kite_museum",
+        "output": "assets/places/ww/wws/weifang_world_kite_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ecf4b35a5bc904b32a40ad79b5845ea473ef895a24e48f61f9a7990d0820e89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "weifang_world_kite_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

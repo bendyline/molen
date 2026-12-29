@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rodenbach_brewery",
+  "kind": "static-structure",
+  "title": "Rodenbach Brewery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rodenbach_brewery",
+        "output": "assets/places/u1/u14/rodenbach_brewery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a3a34c29397983fd305ceaf0ead6ff62f8efe2a789bd63fb7d3db765f5cbadf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rodenbach_brewery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

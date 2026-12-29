@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_de_ville_calais",
+  "kind": "static-structure",
+  "title": "Hôtel de Ville, Calais",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_de_ville_calais",
+        "output": "assets/places/u1/u11/hotel_de_ville_calais/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8903ed60d74bbe63e6802d63db6dc718aa58915f0373c5783e7b4b4962b95053"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hotel_de_ville_calais",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

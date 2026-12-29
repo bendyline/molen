@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jaro_belfry",
+  "kind": "static-structure",
+  "title": "Jaro Belfry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jaro_belfry",
+        "output": "assets/places/w9/w9z/jaro_belfry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ae5536a22b5492ec51180d083c29cfa3508280f00501a8c8b50aeae79cf62e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jaro_belfry",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

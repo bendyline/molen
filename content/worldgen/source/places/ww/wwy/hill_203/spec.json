@@ -1,0 +1,169 @@
+{
+  "id": "hill_203",
+  "title": "Hill 203",
+  "assetId": "molen.worldgen.structure.hill_203",
+  "quallaRank": 3210,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.193,
+    "latitude": 38.8286
+  },
+  "visualBrief": "Hill 203. Winding eastern approaches converge on a tiny summit clearing. Dark trees frame a pale memorial rock.",
+  "referencePages": [
+    "https://qualla.com/a/hill-203-wp",
+    "https://qualla.com/hill-203/",
+    "https://commons.wikimedia.org/wiki/File:203_Hill,_Lushunkou_District.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=121.1852164,38.8225364,121.2007836,38.8346636",
+    "https://www.openstreetmap.org/#map=15/38.828600/121.193000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13707/6271.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13707/6272.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/wwy/hill_203/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1350 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -675,
+      -131.3800048828125,
+      -675
+    ],
+    "max": [
+      675,
+      9.265905380249023,
+      675
+    ]
+  },
+  "size": [
+    1350,
+    140.64591026306152,
+    1350
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:07a13323d92c3a0c7f61ffff5be51cc348d1c022ce815232e7791533f1f530d7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        716.9121700281521,
+        856.9429502487184,
+        1377.0596176148388
+      ],
+      "lookAt": [
+        0,
+        -61.05704975128174,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        50.21246733897768,
+        276.44295024871826,
+        1673.2467564958051
+      ],
+      "lookAt": [
+        0,
+        -61.05704975128174,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        261.0794621039477,
+        1855.9429502487183,
+        291.73577851801673
+      ],
+      "lookAt": [
+        0,
+        -61.05704975128174,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -131.3800048828125,
+    "scale": 10,
+    "focus": {
+      "center": [
+        0,
+        -61.05704975128174,
+        0
+      ]
+    },
+    "cameraYaw": 0.02999999999999997
+  }
+}

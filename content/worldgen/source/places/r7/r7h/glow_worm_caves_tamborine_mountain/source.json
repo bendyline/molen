@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glow_worm_caves_tamborine_mountain",
+  "kind": "static-structure",
+  "title": "Glow-Worm Caves Tamborine Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glow_worm_caves_tamborine_mountain",
+        "output": "assets/places/r7/r7h/glow_worm_caves_tamborine_mountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55012d3cc1f1825efad673fa1d1994e3ba6a68c0bff7f28cc2978c92af4d0fe3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glow_worm_caves_tamborine_mountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

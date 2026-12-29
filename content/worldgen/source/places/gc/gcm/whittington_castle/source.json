@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.whittington_castle",
+  "kind": "static-structure",
+  "title": "Whittington Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.whittington_castle",
+        "output": "assets/places/gc/gcm/whittington_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b777ca403e77e7c4f2bbc97882f41d83828a72e66e7c57befe405f9eaccece96"
+      }
+    ],
+    "generators": [
+      {
+        "id": "whittington_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

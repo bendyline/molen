@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shimo_akasaka_castle",
+  "kind": "static-structure",
+  "title": "Shimo-Akasaka Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shimo_akasaka_castle",
+        "output": "assets/places/xn/xn0/shimo_akasaka_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ce72b2d3d0a143d768e00998206f95df742e6252b1fb13e8af5388d507b0fc3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shimo_akasaka_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

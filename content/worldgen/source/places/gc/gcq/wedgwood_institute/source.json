@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wedgwood_institute",
+  "kind": "static-structure",
+  "title": "Wedgwood Institute",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wedgwood_institute",
+        "output": "assets/places/gc/gcq/wedgwood_institute/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a26acc642fd4140f53a5b100b93bdf83e638b345d193ba664d41bc0fffa3909e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wedgwood_institute",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

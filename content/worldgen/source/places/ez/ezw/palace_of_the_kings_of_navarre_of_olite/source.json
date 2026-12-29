@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_the_kings_of_navarre_of_olite",
+  "kind": "static-structure",
+  "title": "Palace of the Kings of Navarre of Olite",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_the_kings_of_navarre_of_olite",
+        "output": "assets/places/ez/ezw/palace_of_the_kings_of_navarre_of_olite/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33f3de6d2da5ff084ee7b9316ea6792d3b9a1d441bc9b200ef98dc2e61331c77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_the_kings_of_navarre_of_olite",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

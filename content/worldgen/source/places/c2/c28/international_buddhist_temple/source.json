@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.international_buddhist_temple",
+  "kind": "static-structure",
+  "title": "International Buddhist Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.international_buddhist_temple",
+        "output": "assets/places/c2/c28/international_buddhist_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:61b7ed6161824be921cecb96b54790de25ee9ae8bc0e0aa180d69f94e72748e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "international_buddhist_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gifu_city_museum_of_history",
+  "kind": "static-structure",
+  "title": "Gifu City Museum of History",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gifu_city_museum_of_history",
+        "output": "assets/places/xn/xn3/gifu_city_museum_of_history/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:001afd6b58d6381d63035a522e8db975180ead1185efba3282e9d4f463258cd2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gifu_city_museum_of_history",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

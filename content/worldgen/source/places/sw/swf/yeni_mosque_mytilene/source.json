@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yeni_mosque_mytilene",
+  "kind": "static-structure",
+  "title": "Yeni Mosque, Mytilene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yeni_mosque_mytilene",
+        "output": "assets/places/sw/swf/yeni_mosque_mytilene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bc2f9fa4922420750daad6683ca5c028466e7d0bfcc47cd23a85fc02d0c845e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yeni_mosque_mytilene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

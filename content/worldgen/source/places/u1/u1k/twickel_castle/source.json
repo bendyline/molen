@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.twickel_castle",
+  "kind": "static-structure",
+  "title": "Twickel Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.twickel_castle",
+        "output": "assets/places/u1/u1k/twickel_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6be473c256b82209fbc0638b9cf5dd97cbc67f57c33a9c84f7061fbb4ad2f090"
+      }
+    ],
+    "generators": [
+      {
+        "id": "twickel_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

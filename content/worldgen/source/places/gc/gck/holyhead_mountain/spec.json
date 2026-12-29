@@ -1,0 +1,170 @@
+{
+  "id": "holyhead_mountain",
+  "title": "Holyhead Mountain",
+  "assetId": "molen.worldgen.structure.holyhead_mountain",
+  "quallaRank": 2866,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.6763694444444,
+    "latitude": 53.312969444444
+  },
+  "visualBrief": "Holyhead Mountain. The open ridge descends westward to a series of tiny shoreline indentations. Grey summit stones stand clear of a rough carpet of low green and brown heath.",
+  "referencePages": [
+    "https://qualla.com/a/holyhead-mountain-wp",
+    "https://qualla.com/holyhead-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Main_entrance_to_the_Celtic_fort_on_the_summit_of_Mynydd_Twr_(Holyhead_Mountain),_Wales15.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.6941119,53.3023693,-4.6586270,53.3235696",
+    "https://www.openstreetmap.org/#map=14/53.312969/-4.676369",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3989/2656.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3989/2657.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7979/5313.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gck/holyhead_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2360 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1180,
+      -186.50999450683594,
+      -1180
+    ],
+    "max": [
+      1180,
+      39.68803024291992,
+      1180
+    ]
+  },
+  "size": [
+    2360,
+    226.19802474975586,
+    2360
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:2b879f5f9051f4d5729707d2a2c02ef14c6bc1363a18483850710e5483a9df1c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -2648.1131931415525,
+        1531.3890178680422,
+        594.3841487705146
+      ],
+      "lookAt": [
+        0,
+        -73.41098213195801,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2849.8677070019503,
+        516.589017868042,
+        -664.8842099098501
+      ],
+      "lookAt": [
+        0,
+        -73.41098213195801,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -609.9423172260464,
+        3277.789017868042,
+        310.44118550366505
+      ],
+      "lookAt": [
+        0,
+        -73.41098213195801,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -186.50999450683594,
+    "scale": 17,
+    "focus": {
+      "center": [
+        0,
+        -73.41098213195801,
+        0
+      ]
+    },
+    "cameraYaw": -1.8
+  }
+}

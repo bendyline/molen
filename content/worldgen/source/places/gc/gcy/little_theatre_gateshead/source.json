@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.little_theatre_gateshead",
+  "kind": "static-structure",
+  "title": "Little Theatre Gateshead",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.little_theatre_gateshead",
+        "output": "assets/places/gc/gcy/little_theatre_gateshead/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37ba70af5a294c863f8a98ddc4c1d314f328d412d2c7fc979a8df48f6e346f86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "little_theatre_gateshead",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

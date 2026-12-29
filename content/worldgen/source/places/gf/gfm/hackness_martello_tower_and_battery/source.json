@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hackness_martello_tower_and_battery",
+  "kind": "static-structure",
+  "title": "Hackness Martello Tower and Battery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hackness_martello_tower_and_battery",
+        "output": "assets/places/gf/gfm/hackness_martello_tower_and_battery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6085f754872e29050ac400248f2267284e5d9080e1727f24aac5ff04b5ff31d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hackness_martello_tower_and_battery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

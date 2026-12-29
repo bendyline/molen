@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_reach_gallery_museum",
+  "kind": "static-structure",
+  "title": "The Reach Gallery Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_reach_gallery_museum",
+        "output": "assets/places/c2/c29/the_reach_gallery_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7006d8932b788f74ce26b0d330bbb937a735832cdcf336b5c2f7e5858385f3f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_reach_gallery_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

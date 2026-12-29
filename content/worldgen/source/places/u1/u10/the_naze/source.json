@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_naze",
+  "kind": "static-structure",
+  "title": "The Naze",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_naze",
+        "output": "assets/places/u1/u10/the_naze/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:84cc4548ad0746c3feb6b7e3895393a1fc7514b6f7e1fef03869e2461277c344"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_naze",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

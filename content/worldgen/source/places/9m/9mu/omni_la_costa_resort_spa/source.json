@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.omni_la_costa_resort_spa",
+  "kind": "static-structure",
+  "title": "Omni La Costa Resort & Spa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.omni_la_costa_resort_spa",
+        "output": "assets/places/9m/9mu/omni_la_costa_resort_spa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8f6b71ba6554d2d4ab80c72dd7c444130a46e012de65ee0991bbf61963c567c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "omni_la_costa_resort_spa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "bealach_na_ba",
+  "title": "Bealach na Bà",
+  "assetId": "molen.worldgen.structure.bealach_na_ba",
+  "quallaRank": 3550,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.7525,
+    "latitude": 57.432777777778
+  },
+  "visualBrief": "Bealach na Bà. Small dark lochans interrupt open brown-green upland. Bare rolling shoulders overlook a dark sea and deeply cut coastline beyond the pass.",
+  "referencePages": [
+    "https://qualla.com/a/bealach-na-ba-wp",
+    "https://qualla.com/bealach-na-ba/",
+    "https://commons.wikimedia.org/wiki/File:2018_07_14_Schottland_(13)_Applecross.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-5.7786173,57.4187191,-5.7263827,57.4468364",
+    "https://www.openstreetmap.org/#map=14/57.432778/-5.752500",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3964/2490.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3964/2491.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3964/2492.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3965/2490.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3965/2491.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/3965/2492.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7930/4983.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gf5/bealach_na_ba/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3130 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1565,
+      -205.66000366210938,
+      -1565
+    ],
+    "max": [
+      1565,
+      188.76666259765625,
+      1565
+    ]
+  },
+  "size": [
+    3130,
+    394.4266662597656,
+    3130
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:a6fad8dea2a2853efada26bebeba4b53ec0574a25704e28858ddfc64b2c88eed"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1972.6121604823488,
+        2119.9533294677735,
+        3010.847308369715
+      ],
+      "lookAt": [
+        0,
+        -8.446670532226562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3327.348836838807,
+        774.0533294677734,
+        1998.1149010973907
+      ],
+      "lookAt": [
+        0,
+        -8.446670532226562,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -294.13385687402194,
+        4436.153329467773,
+        858.7226352207168
+      ],
+      "lookAt": [
+        0,
+        -8.446670532226562,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -205.66000366210938,
+    "scale": 22,
+    "focus": {
+      "center": [
+        0,
+        -8.446670532226562,
+        0
+      ]
+    },
+    "cameraYaw": -1.03
+  }
+}

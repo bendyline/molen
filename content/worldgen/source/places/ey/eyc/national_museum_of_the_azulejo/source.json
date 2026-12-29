@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_the_azulejo",
+  "kind": "static-structure",
+  "title": "National Museum of the Azulejo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_the_azulejo",
+        "output": "assets/places/ey/eyc/national_museum_of_the_azulejo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:496d228d24601b382f76ae28fc3e3bb705dc3773075543a8b5e7323aa45f20b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_the_azulejo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bothal_castle",
+  "kind": "static-structure",
+  "title": "Bothal Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bothal_castle",
+        "output": "assets/places/gc/gcy/bothal_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79ce9b9602b3d2d9eef2f6faa7a70b853fd456cd0598dad08ae80150abf7f779"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bothal_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

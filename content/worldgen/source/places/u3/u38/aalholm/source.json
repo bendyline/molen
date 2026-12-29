@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aalholm",
+  "kind": "static-structure",
+  "title": "Aalholm",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aalholm",
+        "output": "assets/places/u3/u38/aalholm/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f564c94e173eccdd04a35b863b16ac5d42fea44ad076c167b298672b8883149"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aalholm",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

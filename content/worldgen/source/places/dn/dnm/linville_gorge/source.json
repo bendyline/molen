@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.linville_gorge",
+  "kind": "static-structure",
+  "title": "Linville Gorge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.linville_gorge",
+        "output": "assets/places/dn/dnm/linville_gorge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d646b8019b0a4b0c7acc84839cff2b507acce023872332830504b0276cbcdfa4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "linville_gorge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

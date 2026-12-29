@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tamarack_resort",
+  "kind": "static-structure",
+  "title": "Tamarack Resort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tamarack_resort",
+        "output": "assets/places/9r/9rv/tamarack_resort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a448f359b217f36dc7e44304a856b5d1b3aeb4b90f225f5c886231d259543abe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tamarack_resort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

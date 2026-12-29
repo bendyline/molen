@@ -1,0 +1,170 @@
+{
+  "id": "milagra_ridge",
+  "title": "Milagra Ridge",
+  "assetId": "molen.worldgen.structure.milagra_ridge",
+  "quallaRank": 4672,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.479,
+    "latitude": 37.6392
+  },
+  "visualBrief": "Milagra Ridge. Brown open cuts and narrow trails break a greener ridge near the city edge. At night the dark ridge stands out between illuminated neighbourhoods.",
+  "referencePages": [
+    "https://qualla.com/a/milagra-ridge-wp",
+    "https://qualla.com/milagra-ridge/",
+    "https://commons.wikimedia.org/wiki/File:Pacifica_and_Skyline_Blvd_night_aerial.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.4893799,37.6309804,-122.4686201,37.6474196",
+    "https://www.openstreetmap.org/#map=15/37.639200/-122.479000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2617/6340.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2617/6341.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2618/6340.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2618/6341.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q8/milagra_ridge/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1830 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -915,
+      -186.52000427246094,
+      -915
+    ],
+    "max": [
+      915,
+      25.080604553222656,
+      915
+    ]
+  },
+  "size": [
+    1830,
+    211.6006088256836,
+    1830
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:5ac85c46b69da3857c8feb089bda5e955cff0fd7705b5a21bd57a205ce7392fc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -934.2887911089363,
+        1163.680300140381,
+        1885.7424810424677
+      ],
+      "lookAt": [
+        0,
+        -80.71969985961914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1791.5418861044354,
+        376.78030014038086,
+        1392.7118547400112
+      ],
+      "lookAt": [
+        0,
+        -80.71969985961914,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -110.62966884832504,
+        2517.8803001403808,
+        519.0410064441054
+      ],
+      "lookAt": [
+        0,
+        -80.71969985961914,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -186.52000427246094,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        -80.71969985961914,
+        0
+      ]
+    },
+    "cameraYaw": -0.91
+  }
+}

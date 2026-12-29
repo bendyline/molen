@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fru_haugans_hotel",
+  "kind": "static-structure",
+  "title": "Fru Haugans Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fru_haugans_hotel",
+        "output": "assets/places/u7/u79/fru_haugans_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd0834bcbe2d2ac4ab0438a21d695144ac539df6d5430f1d9f1b1a9c0a2168c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fru_haugans_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

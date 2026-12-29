@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tin_hau_temple_joss_house_bay",
+  "kind": "static-structure",
+  "title": "Tin Hau Temple, Joss House Bay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tin_hau_temple_joss_house_bay",
+        "output": "assets/places/we/wec/tin_hau_temple_joss_house_bay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f957f35237111f3f689e958a0aff1ab4f0e412307221378caf7270c125df5f9b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tin_hau_temple_joss_house_bay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

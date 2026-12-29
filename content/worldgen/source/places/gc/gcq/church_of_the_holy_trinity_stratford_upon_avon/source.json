@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_holy_trinity_stratford_upon_avon",
+  "kind": "static-structure",
+  "title": "Church of the Holy Trinity, Stratford-upon-Avon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_holy_trinity_stratford_upon_avon",
+        "output": "assets/places/gc/gcq/church_of_the_holy_trinity_stratford_upon_avon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:edfca7f144b41545a143234a7965b08dd04055977d8ddd9147864dd9be97c6c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_holy_trinity_stratford_upon_avon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

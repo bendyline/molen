@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brizlee_tower",
+  "kind": "static-structure",
+  "title": "Brizlee Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brizlee_tower",
+        "output": "assets/places/gc/gcy/brizlee_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4dc14beb0afce17d3912d64af1838f4069e7f4e32fe05ff6f390e650e8d76386"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brizlee_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

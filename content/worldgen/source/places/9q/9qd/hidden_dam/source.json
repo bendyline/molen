@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hidden_dam",
+  "kind": "static-structure",
+  "title": "Hidden Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hidden_dam",
+        "output": "assets/places/9q/9qd/hidden_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e99d751d42e46fa59b7f5adae54272c2ab57aa4ca79b804c9e6afe1a5ff9bd8d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hidden_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_doulagh_s_church",
+  "kind": "static-structure",
+  "title": "St Doulagh's Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_doulagh_s_church",
+        "output": "assets/places/gc/gc7/st_doulagh_s_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea3437cce8a4a477cd1b4fa443cfbba2241e1968ce1e1a1ccd8a6beaf243144c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_doulagh_s_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

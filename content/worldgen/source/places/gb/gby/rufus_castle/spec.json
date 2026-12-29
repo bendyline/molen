@@ -1,0 +1,247 @@
+{
+  "id": "rufus_castle",
+  "title": "Rufus Castle",
+  "assetId": "molen.worldgen.structure.rufus_castle",
+  "quallaRank": 3502,
+  "category": "castle or fort",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.42949,
+    "latitude": 50.5385
+  },
+  "visualBrief": "Rufus Castle. Squat yellow ruin of irregular five-sided keep.",
+  "referencePages": [
+    "https://qualla.com/a/rufus-castle-wp",
+    "https://commons.wikimedia.org/wiki/File:Rufus_from_west.jpg",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8081/5518.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.1
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.36,
+        "metallic": 0.19
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gb/gby/rufus_castle/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.36,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
+    "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.230037212371826,
+      -0.4860000014305115,
+      -6.032305717468262
+    ],
+    "max": [
+      6.230037212371826,
+      10.232404708862305,
+      5.121129989624023
+    ]
+  },
+  "size": [
+    12.460074424743652,
+    10.718404710292816,
+    11.153435707092285
+  ],
+  "mesh": {
+    "triangles": 9028,
+    "vertices": 17936,
+    "materials": 3,
+    "bytes": 756476,
+    "sha256": "sha256:e72d6162a3236e8c08cb66b5ed286e2460382dbfac88a2c3a9c7cf985049cf30"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        7.489630039339893,
+        11.850844031572343,
+        11.7603089789254
+      ],
+      "lookAt": [
+        0,
+        4.873202353715897,
+        -0.45558786392211914
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1.542475433854942,
+        7.98822095990181,
+        14.917716316922608
+      ],
+      "lookAt": [
+        0,
+        4.873202353715897,
+        -0.45558786392211914
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2.5921099816788553,
+        22.566508036851882,
+        2.0619071967762186
+      ],
+      "lookAt": [
+        0,
+        4.873202353715897,
+        -0.45558786392211914
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.4860000014305115,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.873202353715897,
+        -0.45558786392211914
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

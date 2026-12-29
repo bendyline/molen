@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boringdon_hall",
+  "kind": "static-structure",
+  "title": "Boringdon Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boringdon_hall",
+        "output": "assets/places/gb/gbv/boringdon_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fed5987ea70d5ceb334cf977dbb7de73d6341a860484290dfa9aea67ae1d253b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boringdon_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

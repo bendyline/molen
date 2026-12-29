@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.digital_beijing_building",
+  "kind": "static-structure",
+  "title": "Digital Beijing Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.digital_beijing_building",
+        "output": "assets/places/wx/wx4/digital_beijing_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2a4a71be37d13bcdf5a3ee7d62e8ed68e1ccab3a93c199d64aec9ca11f0add3b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "digital_beijing_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

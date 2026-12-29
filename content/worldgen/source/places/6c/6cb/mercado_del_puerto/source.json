@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mercado_del_puerto",
+  "kind": "static-structure",
+  "title": "Mercado del Puerto",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mercado_del_puerto",
+        "output": "assets/places/6c/6cb/mercado_del_puerto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21a2d5569c75793537e96f3d3cdb30d42b462cba642d7a030f4a4f74323871ae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mercado_del_puerto",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

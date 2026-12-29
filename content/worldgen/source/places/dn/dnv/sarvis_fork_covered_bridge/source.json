@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sarvis_fork_covered_bridge",
+  "kind": "static-structure",
+  "title": "Sarvis Fork Covered Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sarvis_fork_covered_bridge",
+        "output": "assets/places/dn/dnv/sarvis_fork_covered_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21e03272b959a18fa1a0bf7f0450d567f98e64a5ff1f53cb18e70eb0c349d896"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sarvis_fork_covered_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

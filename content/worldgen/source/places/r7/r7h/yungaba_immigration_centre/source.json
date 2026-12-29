@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yungaba_immigration_centre",
+  "kind": "static-structure",
+  "title": "Yungaba Immigration Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yungaba_immigration_centre",
+        "output": "assets/places/r7/r7h/yungaba_immigration_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ecf1b373c276df55d72a984fcaeab46aef8298c16f68e5a050f130f8d64a8e8c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yungaba_immigration_centre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

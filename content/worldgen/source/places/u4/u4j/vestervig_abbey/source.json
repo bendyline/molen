@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vestervig_abbey",
+  "kind": "static-structure",
+  "title": "Vestervig Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vestervig_abbey",
+        "output": "assets/places/u4/u4j/vestervig_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70d436e076ffe2bb9899d58ed4d577590367b5c74ce83171d9ccd0b1b8954804"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vestervig_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

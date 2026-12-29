@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.butler_arms_hotel",
+  "kind": "static-structure",
+  "title": "Butler Arms Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.butler_arms_hotel",
+        "output": "assets/places/gc/gc0/butler_arms_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3407d764655bdb31347afc7abc806995fa23e8e620cd768ddcb42daf7136bf22"
+      }
+    ],
+    "generators": [
+      {
+        "id": "butler_arms_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

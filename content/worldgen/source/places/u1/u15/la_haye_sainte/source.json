@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_haye_sainte",
+  "kind": "static-structure",
+  "title": "La Haye Sainte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_haye_sainte",
+        "output": "assets/places/u1/u15/la_haye_sainte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37cecdd114f637cedaae0d1807a5df084c94a1b3e57a6ee72aa0263f2dd3cf50"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_haye_sainte",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

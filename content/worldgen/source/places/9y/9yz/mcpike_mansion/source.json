@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mcpike_mansion",
+  "kind": "static-structure",
+  "title": "McPike Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mcpike_mansion",
+        "output": "assets/places/9y/9yz/mcpike_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73baf219ea4c7c683e8f2d0df12eac47753d2ebe27205e5ae2af50f85ad8663c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mcpike_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

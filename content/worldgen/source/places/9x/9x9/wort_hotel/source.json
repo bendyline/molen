@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wort_hotel",
+  "kind": "static-structure",
+  "title": "Wort Hotel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wort_hotel",
+        "output": "assets/places/9x/9x9/wort_hotel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1a840746b5d605f35778a4a15300ddd183ec9b6e4a6b447dd49aa496781133c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wort_hotel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

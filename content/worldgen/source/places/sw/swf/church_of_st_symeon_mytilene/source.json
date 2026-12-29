@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_st_symeon_mytilene",
+  "kind": "static-structure",
+  "title": "Church of St. Symeon, Mytilene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_st_symeon_mytilene",
+        "output": "assets/places/sw/swf/church_of_st_symeon_mytilene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9483441ef6b3a4aaf1427ab2067a12a5a6bda1a487a94cd964b608254b39a79"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_st_symeon_mytilene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

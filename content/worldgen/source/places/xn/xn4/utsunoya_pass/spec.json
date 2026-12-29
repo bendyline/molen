@@ -1,0 +1,172 @@
+{
+  "id": "utsunoya_pass",
+  "title": "Utsunoya Pass",
+  "assetId": "molen.worldgen.structure.utsunoya_pass",
+  "quallaRank": 4176,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.30305555555557,
+    "latitude": 34.93333333333333
+  },
+  "visualBrief": "Utsunoya Pass. Pale winding valley roads enter a narrow forest saddle. The wooded pass overlooks closely spaced hills across a steep drop.",
+  "referencePages": [
+    "https://qualla.com/a/utsunoya-pass-wp",
+    "https://qualla.com/utsunoya-pass/",
+    "https://commons.wikimedia.org/wiki/File:Tsuta_no_Hosomichi_(Utsunoya_Pass).JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=138.2890300,34.9218349,138.3170811,34.9448318",
+    "https://www.openstreetmap.org/#map=15/34.933333/138.303056",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14485/6492.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14485/6493.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14485/6494.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14486/6492.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14486/6493.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/14486/6494.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/xn/xn4/utsunoya_pass/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2560 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1280,
+      -150.97000122070312,
+      -1280
+    ],
+    "max": [
+      1280,
+      230.6999969482422,
+      1280
+    ]
+  },
+  "size": [
+    2560,
+    381.6699981689453,
+    2560
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f7fc2b990895f6e2ebb962d630658424dd3ee0ae7ea7fcdd2a3dc23fb846c0e9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1091.9898619518208,
+        1780.6649978637697,
+        2733.988687137246
+      ],
+      "lookAt": [
+        0,
+        39.86499786376953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2342.4893444514655,
+        679.8649978637695,
+        2142.32561277023
+      ],
+      "lookAt": [
+        0,
+        39.86499786376953,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -96.24038748086147,
+        3675.0649978637693,
+        736.1355498938586
+      ],
+      "lookAt": [
+        0,
+        39.86499786376953,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -150.97000122070312,
+    "scale": 18,
+    "focus": {
+      "center": [
+        0,
+        39.86499786376953,
+        0
+      ]
+    },
+    "cameraYaw": -0.8300000000000001
+  }
+}

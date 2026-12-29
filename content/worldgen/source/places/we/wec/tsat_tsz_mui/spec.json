@@ -1,0 +1,171 @@
+{
+  "id": "tsat_tsz_mui",
+  "title": "Tsat Tsz Mui",
+  "assetId": "molen.worldgen.structure.tsat_tsz_mui",
+  "quallaRank": 4169,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.19694444444,
+    "latitude": 22.294444444444
+  },
+  "visualBrief": "Tsat Tsz Mui. An embanked waterfront turns around North Point with densely gridded blocks immediately inland. The old feature is no longer discernible. Tsat Tsz Mui Road is now a densely built urban street flanked by shop signs. The former shoreline is buried.",
+  "referencePages": [
+    "https://qualla.com/a/tsat-tsz-mui-wp",
+    "https://qualla.com/tsat-tsz-mui/",
+    "https://commons.wikimedia.org/wiki/File:Tsat_Tsz_Mui_Road_west_section.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=114.1877210,22.2859104,114.2061679,22.3029784",
+    "https://www.openstreetmap.org/#map=15/22.294444/114.196944",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13388/7150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13388/7151.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13389/7150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13389/7151.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/we/wec/tsat_tsz_mui/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1900 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 93 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -950,
+      -5.320000171661377,
+      -950
+    ],
+    "max": [
+      950,
+      185.27777099609375,
+      950
+    ]
+  },
+  "size": [
+    1900,
+    190.59777116775513,
+    1900
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:4bb85105605e5d36692457251662825373b2e1befd7f2a8d7ce8bff3d0ae430e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2182.3555894830947,
+        1381.9788854122162,
+        -107.46665088246266
+      ],
+      "lookAt": [
+        0,
+        89.97888541221619,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        2169.2884082663354,
+        564.9788854122162,
+        919.19736823019
+      ],
+      "lookAt": [
+        0,
+        89.97888541221619,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        526.519905785972,
+        2787.978885412216,
+        -162.41240350149081
+      ],
+      "lookAt": [
+        0,
+        89.97888541221619,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -5.320000171661377,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        89.97888541221619,
+        0
+      ]
+    },
+    "cameraYaw": 1.1700000000000002
+  }
+}

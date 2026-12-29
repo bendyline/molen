@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.valldemossa_charterhouse",
+  "kind": "static-structure",
+  "title": "Valldemossa Charterhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.valldemossa_charterhouse",
+        "output": "assets/places/sp/sp1/valldemossa_charterhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d3a033bdedc701cdf9023d26849871c76df084ec5c10446349173f0dbe0d1e09"
+      }
+    ],
+    "generators": [
+      {
+        "id": "valldemossa_charterhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

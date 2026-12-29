@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wulai_hot_spring",
+  "kind": "static-structure",
+  "title": "Wulai Hot Spring",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wulai_hot_spring",
+        "output": "assets/places/ws/wsq/wulai_hot_spring/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02404f09be42987e927220a7f1855de2e8e9f28c9f95c2c1ea87342c7e203054"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wulai_hot_spring",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "id": "phong_nha_cave",
+  "title": "Phong Nha Cave",
+  "assetId": "molen.worldgen.structure.phong_nha_cave",
+  "quallaRank": 3372,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.28307504,
+    "latitude": 17.5813664
+  },
+  "visualBrief": "Phong Nha opens on the river with water filling nearly the whole entrance. A grey cliff streaked with pale mineral bands rises steeply above the right-sloping opening. Exposed portal and lip only.",
+  "referencePages": [
+    "https://qualla.com/a/phong-nha-cave-wp",
+    "https://qualla.com/phong-nha-cave/",
+    "https://commons.wikimedia.org/wiki/File:Phongnhakebang2.jpg",
+    "https://www.openstreetmap.org/node/3093700681",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26057/14757.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26057/14758.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26058/14757.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26058/14758.png",
+    "https://www.openstreetmap.org/way/343003888",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13029/7378.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/w7/w75/phong_nha_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Aspect inferred from the surrounding slope.",
+    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -35.99251937866211,
+      -1.276106595993042,
+      -50.65132522583008
+    ],
+    "max": [
+      35.44023132324219,
+      38.344459533691406,
+      11.583000183105469
+    ]
+  },
+  "size": [
+    71.4327507019043,
+    39.62056612968445,
+    62.23432540893555
+  ],
+  "mesh": {
+    "triangles": 60608,
+    "vertices": 179976,
+    "materials": 1,
+    "bytes": 7207968,
+    "sha256": "sha256:98fec0cc5d00168634b4eb9d1be8e3ae6f28923bdcc8d45ce9ea7bd013d56fbc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        24.783710127796496,
+        42.82131170749665,
+        58.697814933743516
+      ],
+      "lookAt": [
+        -0.27614402770996094,
+        18.534176468849182,
+        -19.534162521362305
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -12.636400193190717,
+        36.392364144325256,
+        68.17581445277165
+      ],
+      "lookAt": [
+        -0.27614402770996094,
+        18.534176468849182,
+        -19.534162521362305
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        10.727642435478748,
+        119.96868246555327,
+        -1.9828512148409807
+      ],
+      "lookAt": [
+        -0.27614402770996094,
+        18.534176468849182,
+        -19.534162521362305
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.276106595993042,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.27614402770996094,
+        18.534176468849182,
+        -19.534162521362305
+      ]
+    },
+    "cameraYaw": -0.14
+  }
+}

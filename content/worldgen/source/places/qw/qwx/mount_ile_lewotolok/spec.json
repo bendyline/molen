@@ -1,0 +1,170 @@
+{
+  "id": "mount_ile_lewotolok",
+  "title": "Mount Ile Lewotolok",
+  "assetId": "molen.worldgen.structure.mount_ile_lewotolok",
+  "quallaRank": 5645,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.505,
+    "latitude": -8.272
+  },
+  "visualBrief": "Mount Ile Lewotolok. Pale bare material surrounds a small bright hollow near the highest ridge. A high oval cone has sharp radial drainage and an exposed summit.",
+  "referencePages": [
+    "https://qualla.com/a/mount-ile-lewotolok-wp",
+    "https://qualla.com/mount-ile-lewotolok/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=123.4734554,-8.3032165,123.5365446,-8.2407835",
+    "https://www.openstreetmap.org/#map=13/-8.272000/123.505000",
+    "https://www.openstreetmap.org/node/1070193467",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3452/2142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3453/2142.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13812/8569.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qw/qwx/mount_ile_lewotolok/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 6950 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3475,
+      -1353.06005859375,
+      -3475
+    ],
+    "max": [
+      3475,
+      114.80529022216797,
+      3475
+    ]
+  },
+  "size": [
+    6950,
+    1467.865348815918,
+    6950
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:275ce858440204f19a4744118e746344d634d462657c3b4a859d21accfa77d5e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4643.923520594411,
+        4106.872615814209,
+        6504.923564875302
+      ],
+      "lookAt": [
+        0,
+        -619.127384185791,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1458.0134842593716,
+        1118.372615814209,
+        8493.769521226593
+      ],
+      "lookAt": [
+        0,
+        -619.127384185791,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1540.5049725749054,
+        9249.872615814209,
+        1299.6479059622225
+      ],
+      "lookAt": [
+        0,
+        -619.127384185791,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1353.06005859375,
+    "scale": 48,
+    "focus": {
+      "center": [
+        0,
+        -619.127384185791,
+        0
+      ]
+    },
+    "cameraYaw": 0.16999999999999998
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "id": "marsden_grotto",
+  "title": "Marsden Grotto",
+  "assetId": "molen.worldgen.structure.marsden_grotto",
+  "quallaRank": 5017,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.37754138,
+    "latitude": 54.97704584
+  },
+  "visualBrief": "A tall concrete lift shaft set into the cliff, short aerial walkway and ochre arches around the seaward terrace.",
+  "referencePages": [
+    "https://qualla.com/a/marsden-grotto-wp",
+    "https://qualla.com/marsden-grotto/",
+    "https://commons.wikimedia.org/wiki/File:Marsden_grotto_durham_uk.jpg",
+    "https://www.openstreetmap.org/way/236136500",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8129/5184.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcz/marsden_grotto/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Only lift and exposed terrace architecture. Overhead cliff form stays terrain, no underground interior. Unseen detail, levels and trim inferred. For medium-fidelity visualization only."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.170000076293945,
+      -2.799999952316284,
+      -18.479999542236328
+    ],
+    "max": [
+      24.579999923706055,
+      26.1299991607666,
+      5.695000171661377
+    ]
+  },
+  "size": [
+    47.75,
+    28.929999113082886,
+    24.174999713897705
+  ],
+  "mesh": {
+    "triangles": 15762,
+    "vertices": 31524,
+    "materials": 3,
+    "bytes": 1326456,
+    "sha256": "sha256:6e0c8467611fe33f029660b8c3d026c3f7119bd39fb955f35a9d6c10b4a44b07"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -22.18641801468798,
+        30.28749960422516,
+        43.521082043734644
+      ],
+      "lookAt": [
+        0.7049999237060547,
+        11.664999604225159,
+        -6.392499685287476
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -44.93044909590192,
+        23.60249960422516,
+        31.333219562710454
+      ],
+      "lookAt": [
+        0.7049999237060547,
+        11.664999604225159,
+        -6.392499685287476
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1.7741120943080455,
+        79.46999960422515,
+        7.231275850596036
+      ],
+      "lookAt": [
+        0.7049999237060547,
+        11.664999604225159,
+        -6.392499685287476
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -2.799999952316284,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.7049999237060547,
+        11.664999604225159,
+        -6.392499685287476
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

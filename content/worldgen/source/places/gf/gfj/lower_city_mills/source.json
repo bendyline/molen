@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lower_city_mills",
+  "kind": "static-structure",
+  "title": "Lower City Mills",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lower_city_mills",
+        "output": "assets/places/gf/gfj/lower_city_mills/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96d5f0cb42a71ab634f9a60a4f213df868bc982dc67818602f7e3350c74b3d9d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lower_city_mills",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

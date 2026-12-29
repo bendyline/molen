@@ -1,0 +1,173 @@
+{
+  "id": "mount_sutro",
+  "title": "Mount Sutro",
+  "assetId": "molen.worldgen.structure.mount_sutro",
+  "quallaRank": 3476,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.4571814,
+    "latitude": 37.7581107
+  },
+  "visualBrief": "Mount Sutro. A dark rounded canopy is bordered by sharply curving streets. Dense glossy foliage covers this urban hill.",
+  "referencePages": [
+    "https://qualla.com/a/mount-sutro-wp",
+    "https://qualla.com/mount-sutro/",
+    "https://commons.wikimedia.org/wiki/File:N20141108-0001%E2%80%94Clivia_miniata%E2%80%94Mt_Sutro,_SF_(15865738456).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.4634875,37.7531251,-122.4508753,37.7630963",
+    "https://www.openstreetmap.org/#map=15/37.758111/-122.457181",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5237/12666.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5237/12667.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5237/12668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5238/12666.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5238/12667.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5238/12668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2618/6333.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q8/mount_sutro/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1110 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -555,
+      -188.41000366210938,
+      -555
+    ],
+    "max": [
+      555,
+      0.39653685688972473,
+      555
+    ]
+  },
+  "size": [
+    1110,
+    188.8065405189991,
+    1110
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:91646851a67537a7ae73fc9441906983a160fec8c3a4a560fd6dc3885d79e0df"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -89.28204462636057,
+        660.7932665973902,
+        1273.3738518233113
+      ],
+      "lookAt": [
+        0,
+        -94.00673340260983,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -683.9058217281193,
+        183.49326659739017,
+        1194.4663189083174
+      ],
+      "lookAt": [
+        0,
+        -94.00673340260983,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        57.629619685772795,
+        1482.19326659739,
+        316.6992847084963
+      ],
+      "lookAt": [
+        0,
+        -94.00673340260983,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -188.41000366210938,
+    "scale": 8,
+    "focus": {
+      "center": [
+        0,
+        -94.00673340260983,
+        0
+      ]
+    },
+    "cameraYaw": -0.52
+  }
+}

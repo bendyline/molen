@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eugene_field_house_st_louis",
+  "kind": "static-structure",
+  "title": "Eugene Field House (St. Louis)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eugene_field_house_st_louis",
+        "output": "assets/places/9y/9yz/eugene_field_house_st_louis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:63f1b214d1fd48ae0d67297e2e3fa1cbbd65dc0fff77028438f9f6b64d05d4f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eugene_field_house_st_louis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

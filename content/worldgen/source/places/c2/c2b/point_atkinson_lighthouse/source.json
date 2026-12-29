@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.point_atkinson_lighthouse",
+  "kind": "static-structure",
+  "title": "Point Atkinson Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.point_atkinson_lighthouse",
+        "output": "assets/places/c2/c2b/point_atkinson_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39a779ab08dfe3c23793e75cbc5a3cc7a1b8bc599a51381626b5aaaafb6a1db8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "point_atkinson_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.balat_fountain",
+  "kind": "static-structure",
+  "title": "Balat Fountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.balat_fountain",
+        "output": "assets/places/sx/sxk/balat_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:131a314c8cdc2453db10df0be20ecc0a91e5e2a56ef1e31cea39589cf2d7e0fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "balat_fountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

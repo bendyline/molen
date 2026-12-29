@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_jolla_playhouse",
+  "kind": "static-structure",
+  "title": "Where Hollywood Came Home to Make Theater",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_jolla_playhouse",
+        "output": "assets/places/9m/9mu/la_jolla_playhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70aa8e9365e99afdd8a76a68bc68a2a2213f898148fd45800522892787b9d60c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_jolla_playhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cinderella_castle",
+  "kind": "static-structure",
+  "title": "Cinderella Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cinderella_castle",
+        "output": "assets/places/dj/djj/cinderella_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ced5b4576e9e4397a8323efdaa9567f0fa00e89f204d941903a490beaf9c330b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cinderella_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bangor_abbey",
+  "kind": "static-structure",
+  "title": "Bangor Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bangor_abbey",
+        "output": "assets/places/gc/gce/bangor_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0415714cbaea7f3a905c1404595ba94d618e05f8a332787ac5ffc2db6c343ed2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bangor_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.commissariat_store_brisbane",
+  "kind": "static-structure",
+  "title": "Commissariat Store, Brisbane",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.commissariat_store_brisbane",
+        "output": "assets/places/r7/r7h/commissariat_store_brisbane/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:26f5f9a3eff352ed46a31fc0f33fe1db0ca4728d9bb4ee7d5dec5a86f77fee86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "commissariat_store_brisbane",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

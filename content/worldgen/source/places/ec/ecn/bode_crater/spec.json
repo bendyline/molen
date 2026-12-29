@@ -1,0 +1,167 @@
+{
+  "id": "bode_crater",
+  "title": "Bode Crater",
+  "assetId": "molen.worldgen.structure.bode_crater",
+  "quallaRank": 5354,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.4,
+    "latitude": 6.7
+  },
+  "visualBrief": "The Orbiter frame shows a sharply illuminated western rim, dark inner wall, an irregular sloping floor and a smaller crater just south.",
+  "referencePages": [
+    "https://qualla.com/a/bode-crater-wp",
+    "https://qualla.com/bode-crater/",
+    "https://commons.wikimedia.org/wiki/File:Bode_crater_4109_h1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Normal_Bode_LO-IV-109H_LTVT.jpg",
+    "https://en.wikipedia.org/wiki/Bode_(crater)",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8082/7886.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ec/ecn/bode_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Reconstructed rim and interior based on published dimensions and an orbital view. The smaller impact, ridges, wall profiles and plains are illustrative."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17200,
+      -85,
+      -17200
+    ],
+    "max": [
+      17200,
+      3622.050048828125,
+      17200
+    ]
+  },
+  "size": [
+    34400,
+    3707.050048828125,
+    34400
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589324,
+    "sha256": "sha256:844e7b09fcf33666983adf7b5db008d37be95c7b71d35b947fa4ea452655abbc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -23306.566624196177,
+        31696.525024414062,
+        31965.568228828728
+      ],
+      "lookAt": [
+        0,
+        1768.5250244140625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -37620.79221048432,
+        10368.525024414062,
+        20104.98270219505
+      ],
+      "lookAt": [
+        0,
+        1768.5250244140625,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -3700.3026028639147,
+        50616.52502441406,
+        9264.358404511266
+      ],
+      "lookAt": [
+        0,
+        1768.5250244140625,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -85,
+    "scale": 238,
+    "focus": {
+      "center": [
+        0,
+        1768.5250244140625,
+        0
+      ]
+    },
+    "cameraYaw": -1.08
+  }
+}

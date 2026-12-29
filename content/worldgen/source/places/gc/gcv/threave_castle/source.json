@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.threave_castle",
+  "kind": "static-structure",
+  "title": "Threave Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.threave_castle",
+        "output": "assets/places/gc/gcv/threave_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1710c9fb7888639349e98cb8b1450713a5c1f0a9a8c7514e2ef902c205654f9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "threave_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

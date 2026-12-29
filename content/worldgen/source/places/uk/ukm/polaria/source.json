@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.polaria",
+  "kind": "static-structure",
+  "title": "Polaria",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.polaria",
+        "output": "assets/places/uk/ukm/polaria/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c831750423f8e4dad6a906097001a7f690153a910706a148289bef3d1547db1a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "polaria",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

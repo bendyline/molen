@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.crescent_shipyard",
+  "kind": "static-structure",
+  "title": "Crescent Shipyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.crescent_shipyard",
+        "output": "assets/places/dr/dr5/crescent_shipyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9fa1f9d3ed1736ffa820b74c5d89f6805d3d6c1a412d8fae4294b059e31ca6cc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "crescent_shipyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

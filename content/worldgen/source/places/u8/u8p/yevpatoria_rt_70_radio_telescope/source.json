@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yevpatoria_rt_70_radio_telescope",
+  "kind": "static-structure",
+  "title": "Yevpatoria RT-70 Radio Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yevpatoria_rt_70_radio_telescope",
+        "output": "assets/places/u8/u8p/yevpatoria_rt_70_radio_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:715cbcfe1511440a4d36ad51b868339f906c0bd0b0ea04129bd4e9cb50bf8b36"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yevpatoria_rt_70_radio_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

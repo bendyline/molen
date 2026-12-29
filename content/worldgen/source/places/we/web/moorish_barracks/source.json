@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.moorish_barracks",
+  "kind": "static-structure",
+  "title": "Moorish Barracks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.moorish_barracks",
+        "output": "assets/places/we/web/moorish_barracks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a480748f985fcb0ea2a9e2de58890167efa36a33e009821d9d751f2a0b5d83c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "moorish_barracks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_ellis",
+  "kind": "static-structure",
+  "title": "Fort Ellis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_ellis",
+        "output": "assets/places/c8/c81/fort_ellis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d7113b47a830e6178320ccdb111aedf3c10f869976fcffdf868f6e6dcecbf9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_ellis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.diocese_of_raleigh",
+  "kind": "static-structure",
+  "title": "Diocese of Raleigh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.diocese_of_raleigh",
+        "output": "assets/places/dq/dq2/diocese_of_raleigh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be79fea6f9ed99d6248bffe8037ecfb7eb35de693922fa87c2d2b9fc860dda87"
+      }
+    ],
+    "generators": [
+      {
+        "id": "diocese_of_raleigh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

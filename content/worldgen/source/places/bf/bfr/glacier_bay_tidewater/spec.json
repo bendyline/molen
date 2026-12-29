@@ -1,0 +1,172 @@
+{
+  "id": "glacier_bay_tidewater",
+  "title": "Glacier Bay",
+  "assetId": "molen.worldgen.structure.glacier_bay_tidewater",
+  "quallaRank": 5502,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -136,
+    "latitude": 58.5
+  },
+  "visualBrief": "Glacier Bay. A broad channel is divided by many small rocky islands and highly indented bays. Low forested islands stand before distant snow-covered coastal hills.",
+  "referencePages": [
+    "https://qualla.com/a/glacier-bay-tidewater-wk",
+    "https://qualla.com/glacier-bay-tidewater/",
+    "https://commons.wikimedia.org/wiki/File:Bartlett_Cove_sunset_and_nearly-full_moon_(6b0615df-e9f3-4413-aa6e-f33a03adb85c).JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-136.1330714,58.4304704,-135.8669286,58.5695296",
+    "https://www.openstreetmap.org/#map=11/58.500000/-136.000000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/124/305.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/124/306.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/125/305.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/125/306.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2002/4891.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/bf/bfr/glacier_bay_tidewater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 15480 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 2 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7740,
+      -43.34000015258789,
+      -7740
+    ],
+    "max": [
+      7740,
+      604.633544921875,
+      7740
+    ]
+  },
+  "size": [
+    15480,
+    647.9735450744629,
+    15480
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f9f3972a53e9a3d120a8322b6703b21154fc214981d6b8380c77897684a0d521"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6768.114166022519,
+        10807.046772384645,
+        16465.231083579885
+      ],
+      "lookAt": [
+        0,
+        280.64677238464355,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1151.021097174235,
+        4150.646772384644,
+        19160.659004164234
+      ],
+      "lookAt": [
+        0,
+        280.64677238464355,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2680.929775364051,
+        22262.246772384642,
+        3600.7682762941663
+      ],
+      "lookAt": [
+        0,
+        280.64677238464355,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -43.34000015258789,
+    "scale": 107,
+    "focus": {
+      "center": [
+        0,
+        280.64677238464355,
+        0
+      ]
+    },
+    "cameraYaw": -0.06
+  }
+}

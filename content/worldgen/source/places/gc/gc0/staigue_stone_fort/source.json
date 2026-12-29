@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.staigue_stone_fort",
+  "kind": "static-structure",
+  "title": "Staigue stone fort",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.staigue_stone_fort",
+        "output": "assets/places/gc/gc0/staigue_stone_fort/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:30bc9351f2b980cbee00b109c49c1874f2e6ae5d65f5e1572897d8330e9737f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "staigue_stone_fort",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

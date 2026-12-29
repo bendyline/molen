@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_andrew_s_church_kowloon",
+  "kind": "static-structure",
+  "title": "St Andrew's Church, Kowloon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_andrew_s_church_kowloon",
+        "output": "assets/places/we/wec/st_andrew_s_church_kowloon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:908d61d152890004c5cc115be80891ea1595e54e2f92f39d0a6804372d74f628"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_andrew_s_church_kowloon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

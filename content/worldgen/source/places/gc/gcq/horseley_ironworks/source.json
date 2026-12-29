@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.horseley_ironworks",
+  "kind": "static-structure",
+  "title": "Horseley Ironworks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.horseley_ironworks",
+        "output": "assets/places/gc/gcq/horseley_ironworks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49e4ada55aba9f13aefc62f64a837e9a3d974ffcbe5b7406d6c233b1edad11d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "horseley_ironworks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

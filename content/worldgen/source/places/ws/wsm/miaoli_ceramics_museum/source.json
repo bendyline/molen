@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.miaoli_ceramics_museum",
+  "kind": "static-structure",
+  "title": "Miaoli Ceramics Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.miaoli_ceramics_museum",
+        "output": "assets/places/ws/wsm/miaoli_ceramics_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71910c4d6b93408f48cddc277f5247537b9ded37e4fc46e801604b099e9bbd08"
+      }
+    ],
+    "generators": [
+      {
+        "id": "miaoli_ceramics_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

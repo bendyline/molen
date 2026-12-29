@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wanhe_temple",
+  "kind": "static-structure",
+  "title": "Wanhe Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wanhe_temple",
+        "output": "assets/places/ws/wsm/wanhe_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:168cce881edfe883b29efe34528a2f10c07c6d2a0cc4e101dc954cf027be12fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wanhe_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

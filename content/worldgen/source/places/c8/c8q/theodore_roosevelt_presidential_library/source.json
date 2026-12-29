@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.theodore_roosevelt_presidential_library",
+  "kind": "static-structure",
+  "title": "Theodore Roosevelt Presidential Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.theodore_roosevelt_presidential_library",
+        "output": "assets/places/c8/c8q/theodore_roosevelt_presidential_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39a8bf6a47f83d22facfeaf87b090465b81095fc89389966e68425402c133ff4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "theodore_roosevelt_presidential_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

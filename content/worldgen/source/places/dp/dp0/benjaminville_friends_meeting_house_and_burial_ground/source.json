@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.benjaminville_friends_meeting_house_and_burial_ground",
+  "kind": "static-structure",
+  "title": "Benjaminville Friends Meeting House and Burial Ground",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.benjaminville_friends_meeting_house_and_burial_ground",
+        "output": "assets/places/dp/dp0/benjaminville_friends_meeting_house_and_burial_ground/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:caab93003f4c8021b5bdcf26178cf52057d9f5b97f5abd6989b60b649cd839c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "benjaminville_friends_meeting_house_and_burial_ground",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.red_mountain_birmingham",
+  "kind": "static-structure",
+  "title": "Red Mountain (Birmingham)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.red_mountain_birmingham",
+        "output": "assets/places/dj/djf/red_mountain_birmingham/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d28d1460e7b79ddb0d000dbe097a985cd15d1cec0e0dca682cc4420558849bf1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "red_mountain_birmingham",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

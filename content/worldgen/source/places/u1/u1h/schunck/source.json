@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schunck",
+  "kind": "static-structure",
+  "title": "Schunck",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schunck",
+        "output": "assets/places/u1/u1h/schunck/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ad82711572fdc96f6f519304bab2723450cd60e6e90f673f00ab164c4b66bfd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schunck",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

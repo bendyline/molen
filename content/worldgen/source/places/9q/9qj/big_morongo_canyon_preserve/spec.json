@@ -1,0 +1,169 @@
+{
+  "id": "big_morongo_canyon_preserve",
+  "title": "Big Morongo Canyon Preserve",
+  "assetId": "molen.worldgen.structure.big_morongo_canyon_preserve",
+  "quallaRank": 5188,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -116.559,
+    "latitude": 34.001
+  },
+  "visualBrief": "Big Morongo Canyon Preserve. Buff alluvial flats lead into converging narrow canyon mouths. Dark exposed gullies rise sharply beyond low pale scrub.",
+  "referencePages": [
+    "https://qualla.com/a/big-morongo-canyon-preserve-wp",
+    "https://qualla.com/big-morongo-canyon-preserve/",
+    "https://commons.wikimedia.org/wiki/File:Big_Morongo_Canyon,_Canyon_Trail.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-116.5737366,33.9887829,-116.5442634,34.0132171",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2886/6544.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2886/6545.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2887/6544.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2887/6545.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9qj/big_morongo_canyon_preserve/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2720 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1360,
+      -68.62000274658203,
+      -1360
+    ],
+    "max": [
+      1360,
+      317,
+      1360
+    ]
+  },
+  "size": [
+    2720,
+    385.62000274658203,
+    2720
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589320,
+    "sha256": "sha256:d861b8018225542703ab15fc34cbb352d4d1d0760117a30b5c0b72e88697793e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1842.8448028434188,
+        1973.7899986267091,
+        2527.510046000411
+      ],
+      "lookAt": [
+        0,
+        124.18999862670898,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2974.6672910615507,
+        804.189998626709,
+        1589.6963066851902
+      ],
+      "lookAt": [
+        0,
+        124.18999862670898,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -292.58206627296073,
+        3986.5899986267086,
+        732.5306645427512
+      ],
+      "lookAt": [
+        0,
+        124.18999862670898,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -68.62000274658203,
+    "scale": 19,
+    "focus": {
+      "center": [
+        0,
+        124.18999862670898,
+        0
+      ]
+    },
+    "cameraYaw": -1.08
+  }
+}

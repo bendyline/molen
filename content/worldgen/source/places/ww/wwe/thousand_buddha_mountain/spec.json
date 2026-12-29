@@ -1,0 +1,171 @@
+{
+  "id": "thousand_buddha_mountain",
+  "title": "Thousand Buddha Mountain",
+  "assetId": "molen.worldgen.structure.thousand_buddha_mountain",
+  "quallaRank": 3397,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.0295975,
+    "latitude": 36.6364476
+  },
+  "visualBrief": "Thousand Buddha Mountain. The green hillside is flanked by dense development. Pale stone steps reach a wooded lookout clearing.",
+  "referencePages": [
+    "https://qualla.com/a/thousand-buddha-mountain-wp",
+    "https://qualla.com/thousand-buddha-mountain/",
+    "https://commons.wikimedia.org/wiki/File:Mountain_of_One_Thousand_Buddhas-20150520-RM-110702.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=117.0206976,36.6293060,117.0384974,36.6435892",
+    "https://www.openstreetmap.org/#map=15/36.636448/117.029597",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13517/6397.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13517/6398.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13518/6397.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13518/6398.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ww/wwe/thousand_buddha_mountain/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1590 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -795,
+      -227.0500030517578,
+      -795
+    ],
+    "max": [
+      795,
+      70.61111450195312,
+      795
+    ]
+  },
+  "size": [
+    1590,
+    297.66111755371094,
+    1590
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:3881b4d27d4098a0ff5ebbbb49bf48189adb330d26003ba915d6c34b668b0e1f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -381.168926868593,
+        1002.9805557250977,
+        1788.329527573105
+      ],
+      "lookAt": [
+        0,
+        -78.21944427490234,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1208.821185350822,
+        319.28055572509766,
+        1557.548683620205
+      ],
+      "lookAt": [
+        0,
+        -78.21944427490234,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        18.439081993457012,
+        2179.5805557250974,
+        460.73116918137686
+      ],
+      "lookAt": [
+        0,
+        -78.21944427490234,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -227.0500030517578,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        -78.21944427490234,
+        0
+      ]
+    },
+    "cameraYaw": -0.66
+  }
+}

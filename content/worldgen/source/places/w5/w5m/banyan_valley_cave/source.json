@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.banyan_valley_cave",
+  "kind": "static-structure",
+  "title": "Banyan Valley Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.banyan_valley_cave",
+        "output": "assets/places/w5/w5m/banyan_valley_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dbaddd1ebaf4326ac5c251def4b281194463a8b545adaeebbe9971b3b5ff889d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "banyan_valley_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

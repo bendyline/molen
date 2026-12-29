@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_the_counts_of_cocentaina",
+  "kind": "static-structure",
+  "title": "Palace of the Counts of Cocentaina",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_the_counts_of_cocentaina",
+        "output": "assets/places/ey/eyz/palace_of_the_counts_of_cocentaina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd96ba9a9478a326c853eb2f52b2e557af6143eed64cb66ab20f5c10f60811de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_the_counts_of_cocentaina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

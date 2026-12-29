@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_old_taiwan_tiles",
+  "kind": "static-structure",
+  "title": "Museum of Old Taiwan Tiles",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_old_taiwan_tiles",
+        "output": "assets/places/ws/wsj/museum_of_old_taiwan_tiles/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a4ba26160707bbd3ed44b00c49b796ca16ae1c2da25c07ed35434bda4eb2e974"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_of_old_taiwan_tiles",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

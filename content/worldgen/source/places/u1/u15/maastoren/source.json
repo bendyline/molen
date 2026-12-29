@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maastoren",
+  "kind": "static-structure",
+  "title": "Maastoren",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maastoren",
+        "output": "assets/places/u1/u15/maastoren/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c8652a0b7a85ba2b7e5d96a2b713b315c3986a8213af6768505b85a77f9d48e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maastoren",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

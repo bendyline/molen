@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_dutch_hospital_galle",
+  "kind": "static-structure",
+  "title": "Old Dutch Hospital, Galle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_dutch_hospital_galle",
+        "output": "assets/places/tc/tc1/old_dutch_hospital_galle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d2eb34eb65b36428269ba29bde062834d66a29e4f667edde1785a79fe73262e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_dutch_hospital_galle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

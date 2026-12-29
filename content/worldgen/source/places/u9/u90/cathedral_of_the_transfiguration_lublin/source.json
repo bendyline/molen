@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_of_the_transfiguration_lublin",
+  "kind": "static-structure",
+  "title": "Cathedral of the Transfiguration, Lublin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_of_the_transfiguration_lublin",
+        "output": "assets/places/u9/u90/cathedral_of_the_transfiguration_lublin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40e4abed11e7e11716df61a63ecd51b4419a56bd837166299305fe247cb059d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cathedral_of_the_transfiguration_lublin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

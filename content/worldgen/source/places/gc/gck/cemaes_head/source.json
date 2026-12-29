@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cemaes_head",
+  "kind": "static-structure",
+  "title": "Cemaes Head",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cemaes_head",
+        "output": "assets/places/gc/gck/cemaes_head/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04c59628f34962d51f55746d3cc27ea28760f0406710920ba3089d1c02016c23"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cemaes_head",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

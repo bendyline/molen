@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mitchell_falls_australia",
+  "kind": "static-structure",
+  "title": "Mitchell Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mitchell_falls_australia",
+        "output": "assets/places/qv/qv3/mitchell_falls_australia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5995e6aa4cb073faf0f367a912556e154ba4a9f84d32b46c383c216dcf4424bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mitchell_falls_australia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quinault_canyon",
+  "kind": "static-structure",
+  "title": "Quinault Canyon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quinault_canyon",
+        "output": "assets/places/c0/c0r/quinault_canyon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c63548b4ca2a220702d47a62538355ad195985f9da29d8edcdda905d63504537"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quinault_canyon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

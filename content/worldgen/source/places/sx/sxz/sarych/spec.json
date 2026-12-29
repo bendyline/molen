@@ -1,0 +1,169 @@
+{
+  "id": "sarych",
+  "title": "Cape Sarych",
+  "assetId": "molen.worldgen.structure.sarych",
+  "quallaRank": 5747,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 33.738055555556,
+    "latitude": 44.387222222222
+  },
+  "visualBrief": "Cape Sarych. Narrow pale roads and breaks in the woodland converge at a rounded tip. A forested slope descends in rocky ledges to a short point and a small pier.",
+  "referencePages": [
+    "https://qualla.com/a/sarych-wp",
+    "https://qualla.com/sarych/",
+    "https://commons.wikimedia.org/wiki/File:Sarych_(Crimea).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=33.7284392,44.3803501,33.7476719,44.3940943",
+    "https://www.openstreetmap.org/#map=15/44.387222/33.738056",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9727/5932.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9727/5933.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sx/sxz/sarych/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1530 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 29 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -765,
+      -4.28000020980835,
+      -765
+    ],
+    "max": [
+      765,
+      199.3333282470703,
+      765
+    ]
+  },
+  "size": [
+    1530,
+    203.61332845687866,
+    1530
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:c70eb3ce203d34f64c543b39dc40883f7fcfa690dac137c4aaf1c107e678e9c7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -812.5004593652391,
+        1137.926664018631,
+        1560.6675666301505
+      ],
+      "lookAt": [
+        0,
+        97.52666401863098,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1520.8333518447018,
+        480.026664018631,
+        1134.2106311954622
+      ],
+      "lookAt": [
+        0,
+        97.52666401863098,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -101.15362719256308,
+        2270.126664018631,
+        432.0157794638848
+      ],
+      "lookAt": [
+        0,
+        97.52666401863098,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -4.28000020980835,
+    "scale": 11,
+    "focus": {
+      "center": [
+        0,
+        97.52666401863098,
+        0
+      ]
+    },
+    "cameraYaw": -0.9299999999999999
+  }
+}

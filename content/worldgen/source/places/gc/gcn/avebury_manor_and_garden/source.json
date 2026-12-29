@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avebury_manor_and_garden",
+  "kind": "static-structure",
+  "title": "Avebury Manor and Garden",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avebury_manor_and_garden",
+        "output": "assets/places/gc/gcn/avebury_manor_and_garden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:82d7128b3123779303ef3460d895eb0c7139b164febd26ec68b6a710dee9ca16"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avebury_manor_and_garden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

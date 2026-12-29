@@ -1,0 +1,169 @@
+{
+  "id": "cave_of_the_barranc_del_migdia",
+  "title": "Cave of the Barranc del Migdia",
+  "assetId": "molen.worldgen.structure.cave_of_the_barranc_del_migdia",
+  "quallaRank": 4881,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.125,
+    "latitude": 38.7978
+  },
+  "visualBrief": "Cave of the Barranc del Migdia. Pale incised bedrock descends into an apron of darker woodland and an abrupt transition to streets. The article point is in the town, so the study uses the mapped ravine on the southern flank of Montgó.",
+  "referencePages": [
+    "https://qualla.com/a/cave-of-the-barranc-del-migdia-wp",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=0.1088632,38.7852236,0.1411368,38.8103764",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4098/3136.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4098/3137.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4099/3136.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4099/3137.png",
+    "https://qualla.com/cave-of-the-barranc-del-migdia/",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8197/6273.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sn/snb/cave_of_the_barranc_del_migdia/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2800 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1400,
+      -147.24000549316406,
+      -1400
+    ],
+    "max": [
+      1400,
+      556.1949462890625,
+      1400
+    ]
+  },
+  "size": [
+    2800,
+    703.4349517822266,
+    2800
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:35927099d6ce85d81934078254042cc63488c35c3c08a852f2344f9148304fc6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -639.7152451600971,
+        2108.477470397949,
+        3155.814380648798
+      ],
+      "lookAt": [
+        0,
+        204.47747039794922,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2101.2072007155293,
+        904.4774703979492,
+        2764.0029485623218
+      ],
+      "lookAt": [
+        0,
+        204.47747039794922,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        40.58308544779079,
+        4180.477470397949,
+        810.9852114407126
+      ],
+      "lookAt": [
+        0,
+        204.47747039794922,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -147.24000549316406,
+    "scale": 20,
+    "focus": {
+      "center": [
+        0,
+        204.47747039794922,
+        0
+      ]
+    },
+    "cameraYaw": -0.65
+  }
+}

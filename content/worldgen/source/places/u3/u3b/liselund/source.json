@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.liselund",
+  "kind": "static-structure",
+  "title": "Liselund",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.liselund",
+        "output": "assets/places/u3/u3b/liselund/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:380c83889aa4e76296f1e47b17d3d1ef11ade8e34365153534e241baa7025333"
+      }
+    ],
+    "generators": [
+      {
+        "id": "liselund",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

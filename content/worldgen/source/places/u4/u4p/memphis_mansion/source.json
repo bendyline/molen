@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.memphis_mansion",
+  "kind": "static-structure",
+  "title": "Memphis Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.memphis_mansion",
+        "output": "assets/places/u4/u4p/memphis_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aeb8170fc9f454dc0a1dda509c4bd7d95e543f1b83f1ee3e5c5556ebe1fb7dc8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "memphis_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

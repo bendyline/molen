@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ashford_castle",
+  "kind": "static-structure",
+  "title": "Ashford Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ashford_castle",
+        "output": "assets/places/gc/gc9/ashford_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ed93f78425a1390f8a67d775bd3c396c25c5967119caf125871500d3c2f11fb4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ashford_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

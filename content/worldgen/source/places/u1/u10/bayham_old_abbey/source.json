@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bayham_old_abbey",
+  "kind": "static-structure",
+  "title": "Bayham Old Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bayham_old_abbey",
+        "output": "assets/places/u1/u10/bayham_old_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:545cd7d00a5de9ddb528bfb75f414d2242c2ac9df8ea2775636ebbf5f57cce86"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bayham_old_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.astoria_victory_monument",
+  "kind": "static-structure",
+  "title": "Astoria Victory Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.astoria_victory_monument",
+        "output": "assets/places/c0/c0p/astoria_victory_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8864c6f41fcfb8ea2487bbee1224086eab31d97ebb5f365f72c0ffaa6911769a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "astoria_victory_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

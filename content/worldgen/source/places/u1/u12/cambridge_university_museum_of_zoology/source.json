@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cambridge_university_museum_of_zoology",
+  "kind": "static-structure",
+  "title": "Cambridge University Museum of Zoology",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cambridge_university_museum_of_zoology",
+        "output": "assets/places/u1/u12/cambridge_university_museum_of_zoology/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:817dcf43dd9b0f61879a5602a81e400837b26b0ca6b6a2b0de15ac1b0e32cb3e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cambridge_university_museum_of_zoology",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

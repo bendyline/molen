@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.interorthodox_centre_of_the_church_of_greece",
+  "kind": "static-structure",
+  "title": "Interorthodox Centre of the Church of Greece",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.interorthodox_centre_of_the_church_of_greece",
+        "output": "assets/places/sw/swb/interorthodox_centre_of_the_church_of_greece/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4fd45a6d7d1334120af2f3216991a482d91bb3eddfd89aa8862de6c3b5848627"
+      }
+    ],
+    "generators": [
+      {
+        "id": "interorthodox_centre_of_the_church_of_greece",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

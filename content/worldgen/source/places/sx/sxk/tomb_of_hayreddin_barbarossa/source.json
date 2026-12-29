@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tomb_of_hayreddin_barbarossa",
+  "kind": "static-structure",
+  "title": "Tomb of Hayreddin Barbarossa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tomb_of_hayreddin_barbarossa",
+        "output": "assets/places/sx/sxk/tomb_of_hayreddin_barbarossa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77e9a8c34e16742d5c062b04b8b6e72bb607a1dec09fd2914b8cd059fffffdd0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tomb_of_hayreddin_barbarossa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

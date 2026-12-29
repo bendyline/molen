@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cua_ong_temple",
+  "kind": "static-structure",
+  "title": "Cửa Ông Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cua_ong_temple",
+        "output": "assets/places/w7/w7s/cua_ong_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53d329ba0243403b5739496c5ebf06ef5af59f197e2c0a3541cbc687ed892176"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cua_ong_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

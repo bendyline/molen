@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monastery_of_santa_maria_de_la_valldigna",
+  "kind": "static-structure",
+  "title": "Monastery of Santa María de la Valldigna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monastery_of_santa_maria_de_la_valldigna",
+        "output": "assets/places/ey/eyz/monastery_of_santa_maria_de_la_valldigna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a16fdfb42a946e5a63cb721df5c448575bb2103bcd6bb5759a7aabb4f4e3180a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monastery_of_santa_maria_de_la_valldigna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

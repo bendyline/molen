@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hibernian_hall_charleston_south_carolina",
+  "kind": "static-structure",
+  "title": "Hibernian Hall (Charleston, South Carolina)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hibernian_hall_charleston_south_carolina",
+        "output": "assets/places/dj/djz/hibernian_hall_charleston_south_carolina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c15e9276c5373a6e457b4fc918f89c5e328cb6415ca6a6b4de6dcf4e1c9e4826"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hibernian_hall_charleston_south_carolina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

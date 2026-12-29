@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_st_thomas_aquinas_and_the_dominican_monastery_in_minsk",
+  "kind": "static-structure",
+  "title": "Church of St. Thomas Aquinas and the Dominican monastery in Minsk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_st_thomas_aquinas_and_the_dominican_monastery_in_minsk",
+        "output": "assets/places/u9/u9e/church_of_st_thomas_aquinas_and_the_dominican_monastery_in_minsk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb80d6ec585daef6522536ffb6ce66c636c28f24cc5386ab3215cbfee4d936dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_st_thomas_aquinas_and_the_dominican_monastery_in_minsk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

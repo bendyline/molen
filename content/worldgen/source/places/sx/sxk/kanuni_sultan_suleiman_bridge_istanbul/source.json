@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kanuni_sultan_suleiman_bridge_istanbul",
+  "kind": "static-structure",
+  "title": "Kanuni Sultan Suleiman Bridge (Istanbul)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kanuni_sultan_suleiman_bridge_istanbul",
+        "output": "assets/places/sx/sxk/kanuni_sultan_suleiman_bridge_istanbul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9cefc707adc340afc429f9f874083eddd3d4d9d5e2655cfedde60617866076e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kanuni_sultan_suleiman_bridge_istanbul",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_de_chartres",
+  "kind": "static-structure",
+  "title": "Fort de Chartres",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_de_chartres",
+        "output": "assets/places/9y/9yz/fort_de_chartres/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4edfe5e0f60ec3603d83a59b0242920ed7fff5f011236a464f5edaac5b1aef8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_de_chartres",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.norwich_castle",
+  "kind": "static-structure",
+  "title": "Norwich Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.norwich_castle",
+        "output": "assets/places/u1/u12/norwich_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04dfee3896997dd246f9a5322e319f92fe71d1eac29eab1a047cd5e9c310e380"
+      }
+    ],
+    "generators": [
+      {
+        "id": "norwich_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

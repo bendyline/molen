@@ -1,0 +1,173 @@
+{
+  "id": "llovizna_falls",
+  "title": "Llovizna Falls",
+  "assetId": "molen.worldgen.structure.llovizna_falls",
+  "quallaRank": 4063,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -62.674166666667,
+    "latitude": 8.3158333333333
+  },
+  "visualBrief": "Llovizna Falls. The falls occupy a broad branch of the Caroní. The model depicts a principal curtain. A series of wide low white curtains flows around broken green islets and dark horizontal ledges.",
+  "referencePages": [
+    "https://qualla.com/a/llovizna-falls-wp",
+    "https://qualla.com/llovizna-falls/",
+    "https://commons.wikimedia.org/wiki/File:Parque_La_Llovizna_(2011-05)_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Llovizna_falls_venezuela_1.jpg",
+    "https://www.openstreetmap.org/way/688425358",
+    "https://www.openstreetmap.org/way/688228098",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-62.6783882,8.3116562,-62.6699451,8.3200105",
+    "https://www.openstreetmap.org/#map=15/8.315833/-62.674167",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10678/15624.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10679/15624.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/5339/7812.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/d9/d97/llovizna_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 930 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 25 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -465,
+      -16.5,
+      -465
+    ],
+    "max": [
+      465,
+      30.700000762939453,
+      465
+    ]
+  },
+  "size": [
+    930,
+    47.20000076293945,
+    930
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170520,
+    "sha256": "sha256:61134f01e86ac3d961f1ea60f42ea5b5f55d396fba4bc9ea6ac4b0d03d97a5c4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        193.14770851288208,
+        639.5000003814698,
+        -1051.9145462898698
+      ],
+      "lookAt": [
+        0,
+        7.100000381469727,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        680.8849347689644,
+        239.60000038146973,
+        -930.7340896328355
+      ],
+      "lookAt": [
+        0,
+        7.100000381469727,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -18.435075450846586,
+        1327.7000003814696,
+        -269.06920669805675
+      ],
+      "lookAt": [
+        0,
+        7.100000381469727,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -16.5,
+    "scale": 7,
+    "focus": {
+      "center": [
+        0,
+        7.100000381469727,
+        0
+      ]
+    },
+    "cameraYaw": 2.51
+  }
+}

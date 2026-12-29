@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jameh_mosque_of_saveh",
+  "kind": "static-structure",
+  "title": "Jameh Mosque of Saveh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jameh_mosque_of_saveh",
+        "output": "assets/places/tn/tn5/jameh_mosque_of_saveh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:85f31646f9d530bb332e6e629a132a7f5aef343ae39009058213e55a82601b3d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jameh_mosque_of_saveh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bronx_museum_of_the_arts",
+  "kind": "static-structure",
+  "title": "Bronx Museum of the Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bronx_museum_of_the_arts",
+        "output": "assets/places/dr/dr7/bronx_museum_of_the_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9f13b65103bc127da3e55c1bd03b6d4ce94e5431099a45fdb5aefb12e63085b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bronx_museum_of_the_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

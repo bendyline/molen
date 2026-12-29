@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.westin_st_francis",
+  "kind": "static-structure",
+  "title": "Westin St. Francis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.westin_st_francis",
+        "output": "assets/places/9q/9q8/westin_st_francis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e614f8e340f930545b1febdabce4a6d613fe8bdff13e2f377572cf9c85b8fa7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "westin_st_francis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.labuan_museum",
+  "kind": "static-structure",
+  "title": "Labuan Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.labuan_museum",
+        "output": "assets/places/w8/w8c/labuan_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:12e63f6d4187ac760433e0288e3344ca133708c801760ae1873d8820b8230e29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "labuan_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

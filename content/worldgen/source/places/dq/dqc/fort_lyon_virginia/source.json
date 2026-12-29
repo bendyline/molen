@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_lyon_virginia",
+  "kind": "static-structure",
+  "title": "Fort Lyon (Virginia)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_lyon_virginia",
+        "output": "assets/places/dq/dqc/fort_lyon_virginia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6f7ec8c8902bcd4cf80e08d2a082562142ef0017eddc22f46877955995ca103"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_lyon_virginia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

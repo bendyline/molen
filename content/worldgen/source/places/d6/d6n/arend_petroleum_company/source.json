@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arend_petroleum_company",
+  "kind": "static-structure",
+  "title": "Arend Petroleum Company",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arend_petroleum_company",
+        "output": "assets/places/d6/d6n/arend_petroleum_company/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:701c01ed0de41b8635d4ff0a496041952142265967e229b79b2fdd06935a5f32"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arend_petroleum_company",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

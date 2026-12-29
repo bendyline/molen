@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cut_meutia_mosque",
+  "kind": "static-structure",
+  "title": "The Office That Became a Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cut_meutia_mosque",
+        "output": "assets/places/qq/qqg/cut_meutia_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e254dd9b5145c1f506acec17ca3889a233260d4aa6a09798986ceb0e025bfe0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cut_meutia_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

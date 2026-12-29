@@ -1,0 +1,171 @@
+{
+  "id": "trollfjord",
+  "title": "Trollfjord",
+  "assetId": "molen.worldgen.structure.trollfjord",
+  "quallaRank": 2691,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.9775,
+    "latitude": 68.36416667
+  },
+  "visualBrief": "Trollfjord. The thin western arm opens abruptly into a much wider north-south waterway. Steep olive and charcoal rock walls pinch a dark, narrow channel beneath sharp upper ridges.",
+  "referencePages": [
+    "https://qualla.com/a/trollfjord-wp",
+    "https://qualla.com/trollfjord/",
+    "https://commons.wikimedia.org/wiki/File:Fiordo_de_Troll,_Lofoten,_Noruega,_2019-09-05,_DD_66.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=14.9330357,68.3477724,15.0219643,68.3805609",
+    "https://www.openstreetmap.org/#map=13/68.364167/14.977500",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2217/968.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2217/969.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2218/968.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2218/969.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8873/3876.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/uk/uk4/trollfjord/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3650 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1825,
+      -10.220000267028809,
+      -1825
+    ],
+    "max": [
+      1825,
+      885.0748291015625,
+      1825
+    ]
+  },
+  "size": [
+    3650,
+    895.2948293685913,
+    3650
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:3745e03816a205e8e38c8d1c096411318a94e74645720327bd1eeba98246efa0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        4086.201363766103,
+        2919.427414417267,
+        960.1899107760083
+      ],
+      "lookAt": [
+        0,
+        437.42741441726685,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        3517.0267293064053,
+        1349.9274144172668,
+        2848.718832272552
+      ],
+      "lookAt": [
+        0,
+        437.42741441726685,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        1058.3048286196467,
+        5620.427414417267,
+        -20.325838736441668
+      ],
+      "lookAt": [
+        0,
+        437.42741441726685,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -10.220000267028809,
+    "scale": 26,
+    "focus": {
+      "center": [
+        0,
+        437.42741441726685,
+        0
+      ]
+    },
+    "cameraYaw": 0.8900000000000001
+  }
+}

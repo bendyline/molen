@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.point_of_honor",
+  "kind": "static-structure",
+  "title": "Point of Honor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.point_of_honor",
+        "output": "assets/places/dn/dnx/point_of_honor/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c186edf3c0e6b63ec99ef071e30039da6fbc9703326d2d0d9331922ced28605b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "point_of_honor",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.woolwich_dockyard",
+  "kind": "static-structure",
+  "title": "Woolwich Dockyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.woolwich_dockyard",
+        "output": "assets/places/u1/u10/woolwich_dockyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3af19af4f9243a9f690b6146371ddf5165abeb902c003d82de6920b985b6b839"
+      }
+    ],
+    "generators": [
+      {
+        "id": "woolwich_dockyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

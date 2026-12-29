@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.prudhoe_castle",
+  "kind": "static-structure",
+  "title": "Prudhoe Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.prudhoe_castle",
+        "output": "assets/places/gc/gcy/prudhoe_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4924347c7f5e098a49e38480a65778ca6bba2f3e702847beddb3c5a49d990c79"
+      }
+    ],
+    "generators": [
+      {
+        "id": "prudhoe_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

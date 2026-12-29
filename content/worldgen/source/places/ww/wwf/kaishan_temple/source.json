@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaishan_temple",
+  "kind": "static-structure",
+  "title": "Kaishan Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaishan_temple",
+        "output": "assets/places/ww/wwf/kaishan_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d4054eab78c9a5b8d77743ce9e804d9e9fc82830fe02b0450b750b2d9f71093"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaishan_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

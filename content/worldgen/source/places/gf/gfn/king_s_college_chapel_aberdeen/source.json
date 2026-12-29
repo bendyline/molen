@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.king_s_college_chapel_aberdeen",
+  "kind": "static-structure",
+  "title": "King's College Chapel, Aberdeen",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.king_s_college_chapel_aberdeen",
+        "output": "assets/places/gf/gfn/king_s_college_chapel_aberdeen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:898e28f18e3b1cffc42879a27737c663e73037ed4088a121b57b2b0c51bb6d6a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "king_s_college_chapel_aberdeen",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

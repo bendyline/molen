@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bourn_mansion",
+  "kind": "static-structure",
+  "title": "Bourn Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bourn_mansion",
+        "output": "assets/places/9q/9q8/bourn_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f6cde5ae15234fa5a179c16c337839ded1dae0b45b486191a83edb3c09275fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bourn_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_blood_of_wilsnack",
+  "kind": "static-structure",
+  "title": "Holy Blood of Wilsnack",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_blood_of_wilsnack",
+        "output": "assets/places/u3/u32/holy_blood_of_wilsnack/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23d60c11c72ce1fd7dbafdb8042a07b3b8f4354979be651da7fe2ecf70374ba0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_blood_of_wilsnack",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

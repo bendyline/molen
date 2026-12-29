@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.elgood_s_brewery",
+  "kind": "static-structure",
+  "title": "Elgood's Brewery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.elgood_s_brewery",
+        "output": "assets/places/u1/u12/elgood_s_brewery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c9fc57f1206f777c6796c842810ff9bebd060a1fe630b90c64fc15c776e2da81"
+      }
+    ],
+    "generators": [
+      {
+        "id": "elgood_s_brewery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

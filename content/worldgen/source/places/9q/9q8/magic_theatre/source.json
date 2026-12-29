@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.magic_theatre",
+  "kind": "static-structure",
+  "title": "Magic Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.magic_theatre",
+        "output": "assets/places/9q/9q8/magic_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d8164afa30c3ecb48402f9b064a13df0532eb44b55f7a4dc4d17d544e868792"
+      }
+    ],
+    "generators": [
+      {
+        "id": "magic_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

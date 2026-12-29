@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.douglas_southern_electric_tramway",
+  "kind": "static-structure",
+  "title": "Douglas Southern Electric Tramway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.douglas_southern_electric_tramway",
+        "output": "assets/places/gc/gcs/douglas_southern_electric_tramway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad419382f8ed120030d5051eed3d1856be28a2b71a36868fa264beecb4d1c33f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "douglas_southern_electric_tramway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_anne_s_cathedral_belfast",
+  "kind": "static-structure",
+  "title": "St Anne's Cathedral, Belfast",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_anne_s_cathedral_belfast",
+        "output": "assets/places/gc/gce/st_anne_s_cathedral_belfast/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a5d494cd8bdf1c1c1a503f52e3b28091d9a69687bf64e8f489aecfb7f7e5e3e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_anne_s_cathedral_belfast",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

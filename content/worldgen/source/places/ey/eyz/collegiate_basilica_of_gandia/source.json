@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.collegiate_basilica_of_gandia",
+  "kind": "static-structure",
+  "title": "Collegiate Basilica of Gandia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.collegiate_basilica_of_gandia",
+        "output": "assets/places/ey/eyz/collegiate_basilica_of_gandia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88a1838101b5d8927788cf5cb367979f9016152185a0038631f67bd7b0cfc820"
+      }
+    ],
+    "generators": [
+      {
+        "id": "collegiate_basilica_of_gandia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

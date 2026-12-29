@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tahquamenon_falls",
+  "kind": "static-structure",
+  "title": "Tahquamenon Falls",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tahquamenon_falls",
+        "output": "assets/places/f0/f07/tahquamenon_falls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aac819e8353bcf82f5338bb4c926f7b9959ebd6ff884699eb1453b1787541c65"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tahquamenon_falls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

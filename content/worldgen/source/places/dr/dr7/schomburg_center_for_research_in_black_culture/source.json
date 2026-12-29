@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schomburg_center_for_research_in_black_culture",
+  "kind": "static-structure",
+  "title": "Schomburg Center for Research in Black Culture",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schomburg_center_for_research_in_black_culture",
+        "output": "assets/places/dr/dr7/schomburg_center_for_research_in_black_culture/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f8b1892958312247119089d78f32bbb8a2662c420314010d148afd84899c63e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schomburg_center_for_research_in_black_culture",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

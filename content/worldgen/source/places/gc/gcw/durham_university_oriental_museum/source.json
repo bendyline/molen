@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.durham_university_oriental_museum",
+  "kind": "static-structure",
+  "title": "Durham University Oriental Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.durham_university_oriental_museum",
+        "output": "assets/places/gc/gcw/durham_university_oriental_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e295907359088b62d8522b91a082833d27ebc1e3bcd1a4bc58e142563b326241"
+      }
+    ],
+    "generators": [
+      {
+        "id": "durham_university_oriental_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

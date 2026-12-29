@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palazzo_corpi",
+  "kind": "static-structure",
+  "title": "Palazzo Corpi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palazzo_corpi",
+        "output": "assets/places/sx/sxk/palazzo_corpi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1dca4f9b29525b028ea8606fecb227f0033f4dc4e4837639a45e7b73552c0c2e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palazzo_corpi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

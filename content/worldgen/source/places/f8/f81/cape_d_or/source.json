@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cape_d_or",
+  "kind": "static-structure",
+  "title": "Cape d'Or",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cape_d_or",
+        "output": "assets/places/f8/f81/cape_d_or/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:91bce87c77e3e46c28342d0f61ecaa383afda85e09e629707b83acc61a7d5488"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cape_d_or",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

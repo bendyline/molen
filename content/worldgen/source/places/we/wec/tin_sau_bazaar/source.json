@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tin_sau_bazaar",
+  "kind": "static-structure",
+  "title": "Tin Sau Bazaar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tin_sau_bazaar",
+        "output": "assets/places/we/wec/tin_sau_bazaar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b559a7c68947f3cc8da87bb238475b536f06d74bd803a17f3fffec8f58fc5bc2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tin_sau_bazaar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

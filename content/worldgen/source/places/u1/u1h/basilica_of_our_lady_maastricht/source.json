@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_our_lady_maastricht",
+  "kind": "static-structure",
+  "title": "Basilica of Our Lady, Maastricht",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_our_lady_maastricht",
+        "output": "assets/places/u1/u1h/basilica_of_our_lady_maastricht/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb4df98bfc8f789461b1fa977efd9c19acdc7fbfddcca5cbaae7a583eccdb780"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_our_lady_maastricht",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

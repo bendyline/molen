@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xiluo_bridge",
+  "kind": "static-structure",
+  "title": "Xiluo Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xiluo_bridge",
+        "output": "assets/places/ws/wsj/xiluo_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d96170257d848c2da114c224371f2f7eb7a60db318e4f49b8241ece3611d2ba9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xiluo_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

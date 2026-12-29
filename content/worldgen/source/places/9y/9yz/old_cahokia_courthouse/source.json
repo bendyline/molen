@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_cahokia_courthouse",
+  "kind": "static-structure",
+  "title": "Old Cahokia Courthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_cahokia_courthouse",
+        "output": "assets/places/9y/9yz/old_cahokia_courthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9420376bedd5d1c33ff0ab370fe0f8d99ee67bfa64716f19fe934d70a115f0a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_cahokia_courthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

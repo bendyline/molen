@@ -1,0 +1,173 @@
+{
+  "id": "the_naze",
+  "title": "The Naze",
+  "assetId": "molen.worldgen.structure.the_naze",
+  "quallaRank": 4786,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 1.279564,
+    "latitude": 51.868966
+  },
+  "visualBrief": "The Naze. The coast bends south beside a rectilinear patchwork of fields and pools. A beach and low planted dunes back onto standing marsh water.",
+  "referencePages": [
+    "https://qualla.com/a/the-naze-wp",
+    "https://qualla.com/the-naze/",
+    "https://commons.wikimedia.org/wiki/File:Naze_landscape.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=1.2653792,51.8602074,1.2937488,51.8777246",
+    "https://www.openstreetmap.org/#map=15/51.868966/1.279564",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8249/5420.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8249/5421.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8249/5422.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8250/5420.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8250/5421.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8250/5422.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/u1/u10/the_naze/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1950 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 184 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -975,
+      -10.0600004196167,
+      -975
+    ],
+    "max": [
+      975,
+      19.100000381469727,
+      975
+    ]
+  },
+  "size": [
+    1950,
+    29.160000801086426,
+    1950
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:84cc4548ad0746c3feb6b7e3895393a1fc7514b6f7e1fef03869e2461277c344"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1998.5325049377686,
+        1330.5199999809265,
+        1017.1893022968571
+      ],
+      "lookAt": [
+        0,
+        4.519999980926514,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        1463.340729069744,
+        492.0199999809265,
+        1924.9306248916168
+      ],
+      "lookAt": [
+        0,
+        4.519999980926514,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        551.7715588509757,
+        2773.5199999809265,
+        123.84828155111497
+      ],
+      "lookAt": [
+        0,
+        4.519999980926514,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -10.0600004196167,
+    "scale": 14,
+    "focus": {
+      "center": [
+        0,
+        4.519999980926514,
+        0
+      ]
+    },
+    "cameraYaw": 0.6500000000000001
+  }
+}

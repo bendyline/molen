@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.china_millennium_monument",
+  "kind": "static-structure",
+  "title": "China Millennium Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.china_millennium_monument",
+        "output": "assets/places/wx/wx4/china_millennium_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd4a9ad1e461d1dcea214a3ec308cedb07125128deeadc0bbba6daefa171d9c9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "china_millennium_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

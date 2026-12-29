@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_titus",
+  "kind": "static-structure",
+  "title": "Fort Titus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_titus",
+        "output": "assets/places/9y/9yu/fort_titus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2727e5e15dce9aff0c017be63dd00a746737bb496b86fc5bcfed7ae822d76477"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_titus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

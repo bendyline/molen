@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wu_tao_chishang_lunch_box_cultural_history_museum",
+  "kind": "static-structure",
+  "title": "Wu Tao Chishang Lunch Box Cultural History Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wu_tao_chishang_lunch_box_cultural_history_museum",
+        "output": "assets/places/ws/wsn/wu_tao_chishang_lunch_box_cultural_history_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0faccecb4c27c30ddea826846aa701b6d88e87c43760efb4fb1ba857cdd3fc0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wu_tao_chishang_lunch_box_cultural_history_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_beuno_s_church_clynnog_fawr",
+  "kind": "static-structure",
+  "title": "St Beuno's Church, Clynnog Fawr",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_beuno_s_church_clynnog_fawr",
+        "output": "assets/places/gc/gck/st_beuno_s_church_clynnog_fawr/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:27b9f919786da7286087ec270d6379bf997aef9cb4cbdc6995c347a3ff7ed622"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_beuno_s_church_clynnog_fawr",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

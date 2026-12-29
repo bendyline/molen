@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archaeological_museum_of_tegea",
+  "kind": "static-structure",
+  "title": "Archaeological Museum of Tegea",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archaeological_museum_of_tegea",
+        "output": "assets/places/sq/sqx/archaeological_museum_of_tegea/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e00cbc278d3a8c0f574284ee66aa5c2b1dde06f69d59cfa91bbc6e4b5fdb2d18"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archaeological_museum_of_tegea",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

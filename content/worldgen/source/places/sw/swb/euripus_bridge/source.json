@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.euripus_bridge",
+  "kind": "static-structure",
+  "title": "Euripus Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.euripus_bridge",
+        "output": "assets/places/sw/swb/euripus_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bccfd2f679d79d1a85c1f3d809319c559eafc3389eb6c3986c4759f26a44f5f5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "euripus_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

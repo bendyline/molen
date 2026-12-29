@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.storming_of_farnham_castle",
+  "kind": "static-structure",
+  "title": "Storming of Farnham Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.storming_of_farnham_castle",
+        "output": "assets/places/gc/gcp/storming_of_farnham_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9272b235e3aa72d5624c076b6685f59a8d98daf220c0d369b636ad6c2ea3deaa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "storming_of_farnham_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

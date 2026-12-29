@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pico_canyon_oilfield",
+  "kind": "static-structure",
+  "title": "Pico Canyon Oilfield",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pico_canyon_oilfield",
+        "output": "assets/places/9q/9q5/pico_canyon_oilfield/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ebd35a2ebc7fac2aa15120dd6de4717583379172e1d922aa03fbec660f4aaa0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pico_canyon_oilfield",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

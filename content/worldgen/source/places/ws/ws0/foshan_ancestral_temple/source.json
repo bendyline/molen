@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.foshan_ancestral_temple",
+  "kind": "static-structure",
+  "title": "Foshan Ancestral Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.foshan_ancestral_temple",
+        "output": "assets/places/ws/ws0/foshan_ancestral_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6050f45e28507232c652d4691a45ccc5101fa399c479d252f0a8ceaedfec579c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "foshan_ancestral_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

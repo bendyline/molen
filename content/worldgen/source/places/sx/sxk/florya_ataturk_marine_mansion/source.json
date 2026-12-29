@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.florya_ataturk_marine_mansion",
+  "kind": "static-structure",
+  "title": "Florya Atatürk Marine Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.florya_ataturk_marine_mansion",
+        "output": "assets/places/sx/sxk/florya_ataturk_marine_mansion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4618fbbed678b0d193a016449e09fcb2bb58815b4f3c1296ab565f6de09c9556"
+      }
+    ],
+    "generators": [
+      {
+        "id": "florya_ataturk_marine_mansion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

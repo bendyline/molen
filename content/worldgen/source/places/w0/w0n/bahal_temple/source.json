@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bahal_temple",
+  "kind": "static-structure",
+  "title": "Bahal Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bahal_temple",
+        "output": "assets/places/w0/w0n/bahal_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2bbde6d2d7a93efda46fbd23239381a4b94040dfbf6738933e065f70f5b07df7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bahal_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

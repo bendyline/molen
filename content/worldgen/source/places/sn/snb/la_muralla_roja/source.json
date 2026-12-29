@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_muralla_roja",
+  "kind": "static-structure",
+  "title": "La Muralla Roja",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_muralla_roja",
+        "output": "assets/places/sn/snb/la_muralla_roja/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8c27e29817605abfdf28be0587b30b199ca9f77c1e43673df22d1f2e8ef09a4d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_muralla_roja",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

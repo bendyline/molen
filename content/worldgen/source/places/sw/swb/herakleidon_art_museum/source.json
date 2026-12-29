@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.herakleidon_art_museum",
+  "kind": "static-structure",
+  "title": "Herakleidon Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.herakleidon_art_museum",
+        "output": "assets/places/sw/swb/herakleidon_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dce9ce83004f8dcb67d5bd54fd0d8dcb8c8f0da57d40610dfff4ff1243f49ed8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "herakleidon_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

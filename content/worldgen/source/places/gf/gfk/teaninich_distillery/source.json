@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teaninich_distillery",
+  "kind": "static-structure",
+  "title": "Teaninich Distillery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teaninich_distillery",
+        "output": "assets/places/gf/gfk/teaninich_distillery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a9fe1e9aeffd3b22ce63a7f09e626c03988d028353ed8ebae7a77df8e7c3fae1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "teaninich_distillery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

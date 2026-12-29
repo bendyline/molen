@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.elizabeth_harden_gilmore_house",
+  "kind": "static-structure",
+  "title": "Elizabeth Harden Gilmore House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.elizabeth_harden_gilmore_house",
+        "output": "assets/places/dn/dnv/elizabeth_harden_gilmore_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07cc9f459c2c37034f1400f9c94286c9b35929431a57ed69b27c7dd6c85a0ac4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "elizabeth_harden_gilmore_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

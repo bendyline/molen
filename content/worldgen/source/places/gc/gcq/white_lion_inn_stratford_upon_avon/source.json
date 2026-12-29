@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.white_lion_inn_stratford_upon_avon",
+  "kind": "static-structure",
+  "title": "White Lion Inn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.white_lion_inn_stratford_upon_avon",
+        "output": "assets/places/gc/gcq/white_lion_inn_stratford_upon_avon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1dc304fa8ede589e2f77e6a4664e4b24ec44fd9e4a4bc7c48c50e176dc6c864d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "white_lion_inn_stratford_upon_avon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

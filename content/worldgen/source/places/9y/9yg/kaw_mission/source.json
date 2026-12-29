@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaw_mission",
+  "kind": "static-structure",
+  "title": "Kaw Mission",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaw_mission",
+        "output": "assets/places/9y/9yg/kaw_mission/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:891fa2611d5a5fddc389f0edd0adff22427363e44ff9151aa66c1565846e1db5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaw_mission",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

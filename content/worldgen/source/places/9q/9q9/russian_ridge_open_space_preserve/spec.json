@@ -1,0 +1,169 @@
+{
+  "id": "russian_ridge_open_space_preserve",
+  "title": "Russian Ridge Open Space Preserve",
+  "assetId": "molen.worldgen.structure.russian_ridge_open_space_preserve",
+  "quallaRank": 4740,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.217,
+    "latitude": 37.3194
+  },
+  "visualBrief": "Russian Ridge Open Space Preserve. Rust-brown slopes descend in broad fingers between wooded ravines. Golden grass shoulders alternate with lower dark forest beyond the ridge.",
+  "referencePages": [
+    "https://qualla.com/a/russian-ridge-open-space-preserve-wp",
+    "https://qualla.com/russian-ridge-open-space-preserve/",
+    "https://commons.wikimedia.org/wiki/File:Russian_Ridge_Open_Space_Preserve_Ancient_Oaks_Trail_Looking_West.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.2367111,37.3037244,-122.1972889,37.3350756",
+    "https://www.openstreetmap.org/#map=14/37.319400/-122.217000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1314/3179.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/1315/3179.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2629/6358.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q9/russian_ridge_open_space_preserve/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3490 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1745,
+      -194.07000732421875,
+      -1745
+    ],
+    "max": [
+      1745,
+      317.88201904296875,
+      1745
+    ]
+  },
+  "size": [
+    3490,
+    511.9520263671875,
+    3490
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:da3a42b2f45e76c2bf5acf089506fd2867fe3a2e8ffdb444070df4c5353dc840"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1562.9305168557687,
+        2435.1060058593753,
+        3696.6782994305786
+      ],
+      "lookAt": [
+        0,
+        61.906005859375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3251.241081285131,
+        934.406005859375,
+        2856.143062131848
+      ],
+      "lookAt": [
+        0,
+        61.906005859375,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -151.24633387652977,
+        5017.706005859375,
+        1000.7352079790684
+      ],
+      "lookAt": [
+        0,
+        61.906005859375,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -194.07000732421875,
+    "scale": 25,
+    "focus": {
+      "center": [
+        0,
+        61.906005859375,
+        0
+      ]
+    },
+    "cameraYaw": -0.8500000000000001
+  }
+}

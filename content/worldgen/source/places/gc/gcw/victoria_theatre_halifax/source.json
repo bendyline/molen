@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.victoria_theatre_halifax",
+  "kind": "static-structure",
+  "title": "Victoria Theatre, Halifax",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.victoria_theatre_halifax",
+        "output": "assets/places/gc/gcw/victoria_theatre_halifax/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e9e6192aa773e9b2bf5f6e34c350476084b388814e61988a3652cd56399216c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "victoria_theatre_halifax",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

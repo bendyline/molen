@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sri_mariamman_temple_medan",
+  "kind": "static-structure",
+  "title": "Sri Mariamman Temple, Medan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sri_mariamman_temple_medan",
+        "output": "assets/places/w0/w0w/sri_mariamman_temple_medan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8c5dd64eccacc83936e5e9e05b7b36114fbb0bec9246bc45f0c00594aecd89c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sri_mariamman_temple_medan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

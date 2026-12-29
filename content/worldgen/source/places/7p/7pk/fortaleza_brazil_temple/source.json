@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fortaleza_brazil_temple",
+  "kind": "static-structure",
+  "title": "Fortaleza Brazil Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fortaleza_brazil_temple",
+        "output": "assets/places/7p/7pk/fortaleza_brazil_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72249875f5e928f84fdcea86579e6bf10c11c33964df81768ee70d95ae39ad7c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fortaleza_brazil_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

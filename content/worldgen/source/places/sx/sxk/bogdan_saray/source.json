@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bogdan_saray",
+  "kind": "static-structure",
+  "title": "Bogdan Saray",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bogdan_saray",
+        "output": "assets/places/sx/sxk/bogdan_saray/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e374c5307b8824ede46df5ac6c9acafae4dec414cee37f99065e0f46ab83c9f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bogdan_saray",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

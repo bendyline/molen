@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tonbridge_priory",
+  "kind": "static-structure",
+  "title": "Tonbridge Priory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tonbridge_priory",
+        "output": "assets/places/u1/u10/tonbridge_priory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:609f4a10a2d120cfcbb283b5ec812f959aec3f906cb40a7da0e5312bb203890b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tonbridge_priory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

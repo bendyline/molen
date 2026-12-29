@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sultanahmet_jail",
+  "kind": "static-structure",
+  "title": "Sultanahmet Jail",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sultanahmet_jail",
+        "output": "assets/places/sx/sxk/sultanahmet_jail/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2d920d73a670963f35d21fb9c7dae59be17a2a1db9c7f6f83d7f800a46c9754b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sultanahmet_jail",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

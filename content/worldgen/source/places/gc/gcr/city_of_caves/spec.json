@@ -1,0 +1,224 @@
+{
+  "id": "city_of_caves",
+  "title": "City of Caves",
+  "assetId": "molen.worldgen.structure.city_of_caves",
+  "quallaRank": 4548,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.14604653,
+    "latitude": 52.95029576
+  },
+  "visualBrief": "A deep shadowed portal framed in concrete, with outer security rails and a pair of colourful display panels at the visitor entry.",
+  "referencePages": [
+    "https://qualla.com/a/city-of-caves-wp",
+    "https://qualla.com/city-of-caves/",
+    "https://commons.wikimedia.org/wiki/File:City_of_Caves,_Nottingham_-_31_July_2026.jpg",
+    "https://www.openstreetmap.org/node/6301287041",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8139/5340.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gc/gcr/city_of_caves/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Entrance bay only, including the concrete soffit. No underground streets or cave figures. Heights, trim and unseen elevations inferred from the visible exterior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.9200000762939453,
+      -0.10000000149011612,
+      -2.194999933242798
+    ],
+    "max": [
+      3.9200000762939453,
+      5.900000095367432,
+      2.7899999618530273
+    ]
+  },
+  "size": [
+    7.840000152587891,
+    6.000000096857548,
+    4.984999895095825
+  ],
+  "mesh": {
+    "triangles": 3000,
+    "vertices": 6000,
+    "materials": 3,
+    "bytes": 254436,
+    "sha256": "sha256:badddc1b75e1be61ad6b6e39961dbf19cb2a644b51bce70ba9d560506001d16a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -3.7585072278526157,
+        6.271200112551451,
+        8.49273537287562
+      ],
+      "lookAt": [
+        0,
+        2.9000000469386578,
+        0.29750001430511475
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -7.492815230934941,
+        4.86000008508563,
+        6.491628698300753
+      ],
+      "lookAt": [
+        0,
+        2.9000000469386578,
+        0.29750001430511475
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -0.40704164606309984,
+        14.032800263613462,
+        2.5343670777637515
+      ],
+      "lookAt": [
+        0,
+        2.9000000469386578,
+        0.29750001430511475
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.10000000149011612,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.9000000469386578,
+        0.29750001430511475
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

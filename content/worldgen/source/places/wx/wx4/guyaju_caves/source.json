@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guyaju_caves",
+  "kind": "static-structure",
+  "title": "Guyaju Caves",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guyaju_caves",
+        "output": "assets/places/wx/wx4/guyaju_caves/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74d7116913407e474e0c68ff713993b8f600128cc251a792fa27be7972551372"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guyaju_caves",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

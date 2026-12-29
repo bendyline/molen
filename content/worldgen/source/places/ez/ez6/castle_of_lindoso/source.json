@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_lindoso",
+  "kind": "static-structure",
+  "title": "Castle of Lindoso",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_lindoso",
+        "output": "assets/places/ez/ez6/castle_of_lindoso/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a47f14418f635030aad1d78f8bd6639a07a551e9c3b270dc0b68c0243fbf59c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_lindoso",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

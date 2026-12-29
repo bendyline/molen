@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hikawa_shrine_kawagoe",
+  "kind": "static-structure",
+  "title": "Hikawa Shrine (Kawagoe)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hikawa_shrine_kawagoe",
+        "output": "assets/places/xn/xn7/hikawa_shrine_kawagoe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fdd605a10d601f7140cd679be19065886e5e22204a44aaf42656441d24d58f4d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hikawa_shrine_kawagoe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

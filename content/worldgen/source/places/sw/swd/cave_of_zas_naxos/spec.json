@@ -1,0 +1,216 @@
+{
+  "id": "cave_of_zas_naxos",
+  "title": "Cave of Zas",
+  "assetId": "molen.worldgen.structure.cave_of_zas_naxos",
+  "quallaRank": 5386,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 25.49891131,
+    "latitude": 37.0349061
+  },
+  "visualBrief": "Loose pale blocks lie under a low horizontal, cream and grey ceiling at Zas. The lip dips almost to the rubble on the left. Exposed portal and lip only.",
+  "referencePages": [
+    "https://qualla.com/a/cave-of-zas-naxos-wp",
+    "https://qualla.com/cave-of-zas-naxos/",
+    "https://commons.wikimedia.org/wiki/File:CaveofZas_Naxos_Greece_2005082117120N00367.jpg",
+    "https://www.openstreetmap.org/node/288042258",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9352/6374.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9352/6375.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sw/swd/cave_of_zas_naxos/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Aspect inferred from the surrounding slope.",
+    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.282230377197266,
+      -0.30839279294013977,
+      -11.919431686401367
+    ],
+    "max": [
+      9.122421264648438,
+      5.871633529663086,
+      1.5191571712493896
+    ]
+  },
+  "size": [
+    18.404651641845703,
+    6.180026322603226,
+    13.438588857650757
+  ],
+  "mesh": {
+    "triangles": 57824,
+    "vertices": 169464,
+    "materials": 1,
+    "bytes": 6796128,
+    "sha256": "sha256:c7741477239e51e26d85bf14ed1b9cd91cebc8dff9e66e11a7d93c602274bf6e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        6.376768067915324,
+        9.039201926589012,
+        14.956335483093167
+      ],
+      "lookAt": [
+        -0.07990455627441406,
+        2.781620368361473,
+        -5.200137257575989
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3.264525149690599,
+        7.382783278822899,
+        17.398342513415233
+      ],
+      "lookAt": [
+        -0.07990455627441406,
+        2.781620368361473,
+        -5.200137257575989
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        2.755221553335791,
+        28.91622569978237,
+        -0.6780410582831724
+      ],
+      "lookAt": [
+        -0.07990455627441406,
+        2.781620368361473,
+        -5.200137257575989
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.30839279294013977,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.07990455627441406,
+        2.781620368361473,
+        -5.200137257575989
+      ]
+    },
+    "cameraYaw": -0.14
+  }
+}

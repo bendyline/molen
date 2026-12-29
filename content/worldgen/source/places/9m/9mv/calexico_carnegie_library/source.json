@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.calexico_carnegie_library",
+  "kind": "static-structure",
+  "title": "Calexico Carnegie Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.calexico_carnegie_library",
+        "output": "assets/places/9m/9mv/calexico_carnegie_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f29860bc3b6f64cbbc5eba7551b8e7144ac6dd65af52e7989b61b1f0ff54ff8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "calexico_carnegie_library",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

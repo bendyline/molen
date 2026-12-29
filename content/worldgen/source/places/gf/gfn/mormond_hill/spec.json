@@ -1,0 +1,170 @@
+{
+  "id": "mormond_hill",
+  "title": "Mormond Hill",
+  "assetId": "molen.worldgen.structure.mormond_hill",
+  "quallaRank": 4084,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.0666666666667,
+    "latitude": 57.6
+  },
+  "visualBrief": "Mormond Hill. Patchwork fields give way to darker rough ground near the crest. A long low grassy ridge rises behind a small settlement.",
+  "referencePages": [
+    "https://qualla.com/a/mormond-hill-wp",
+    "https://qualla.com/mormond-hill/",
+    "https://commons.wikimedia.org/wiki/File:Bridge_Street,_Strichen_-_geograph.co.uk_-_7158094.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-2.1056454,57.5791142,-2.0276880,57.6208858",
+    "https://www.openstreetmap.org/#map=13/57.600000/-2.066667",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2024/1241.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2024/1242.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8097/4968.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gf/gfn/mormond_hill/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 4650 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2325,
+      -150.9199981689453,
+      -2325
+    ],
+    "max": [
+      2325,
+      45.9337158203125,
+      2325
+    ]
+  },
+  "size": [
+    4650,
+    196.8537139892578,
+    4650
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:bc854dc488e8e148a60d1c20052a1b9349f953ab0760f135fdff84e1c0219906"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -693.2185776588182,
+        3109.5068588256836,
+        5302.377226639829
+      ],
+      "lookAt": [
+        0,
+        -52.493141174316406,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -3159.906019541943,
+        1110.0068588256836,
+        4823.043639410967
+      ],
+      "lookAt": [
+        0,
+        -52.493141174316406,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        161.43191152910774,
+        6550.506858825684,
+        1338.8024454489384
+      ],
+      "lookAt": [
+        0,
+        -52.493141174316406,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -150.9199981689453,
+    "scale": 33,
+    "focus": {
+      "center": [
+        0,
+        -52.493141174316406,
+        0
+      ]
+    },
+    "cameraYaw": -0.5800000000000001
+  }
+}

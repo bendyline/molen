@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sadberk_han_m_museum",
+  "kind": "static-structure",
+  "title": "Sadberk Hanım Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sadberk_han_m_museum",
+        "output": "assets/places/sx/sxk/sadberk_han_m_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b95c0fd633b0d1330a4288c15edc222af38095bee385d6ada94b2e45d1a043f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sadberk_han_m_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

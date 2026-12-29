@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kylmapihlaja_lighthouse",
+  "kind": "static-structure",
+  "title": "Kylmäpihlaja Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kylmapihlaja_lighthouse",
+        "output": "assets/places/u6/u6z/kylmapihlaja_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d532e533c097db9c2d9aa515a7c45313be5d5683ca3124baae81f1e324cdba12"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kylmapihlaja_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

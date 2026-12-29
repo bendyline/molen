@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leopard_cave_namibia",
+  "kind": "static-structure",
+  "title": "Leopard Cave, Namibia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leopard_cave_namibia",
+        "output": "assets/places/kk/kk5/leopard_cave_namibia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff923220cdd0a2bcfc121d9b4261c0505007d4fce6a991932e5adab79be9e482"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leopard_cave_namibia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

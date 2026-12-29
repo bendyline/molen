@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.illinois_state_museum",
+  "kind": "static-structure",
+  "title": "Illinois State Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.illinois_state_museum",
+        "output": "assets/places/dp/dp0/illinois_state_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:866498a115f459293bc527d2fc6b39a8ae5fa875ea04953b3863120a4c3d7429"
+      }
+    ],
+    "generators": [
+      {
+        "id": "illinois_state_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

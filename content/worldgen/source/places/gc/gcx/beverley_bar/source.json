@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beverley_bar",
+  "kind": "static-structure",
+  "title": "Beverley Bar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beverley_bar",
+        "output": "assets/places/gc/gcx/beverley_bar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:84fdc374fee413cd0e68971539d531dc7493238a9ce554985fe5f8fc8f69a7d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beverley_bar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

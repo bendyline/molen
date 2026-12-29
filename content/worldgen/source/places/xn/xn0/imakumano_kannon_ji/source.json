@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.imakumano_kannon_ji",
+  "kind": "static-structure",
+  "title": "Imakumano Kannon-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.imakumano_kannon_ji",
+        "output": "assets/places/xn/xn0/imakumano_kannon_ji/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc38c2e81c2a5ace77a7c058a59c58b42c5783c4bfd41c6359c6085c54ce1f85"
+      }
+    ],
+    "generators": [
+      {
+        "id": "imakumano_kannon_ji",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hog_island_light",
+  "kind": "static-structure",
+  "title": "Hog Island Light",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hog_island_light",
+        "output": "assets/places/dq/dqd/hog_island_light/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4236ff58925276ffe64845b3bf8b3fdd07ff5bbc2591a005d2e3b0b398c6025d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hog_island_light",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.adrian_temple_of_tehran",
+  "kind": "static-structure",
+  "title": "Adrian Temple of Tehran",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.adrian_temple_of_tehran",
+        "output": "assets/places/tn/tnk/adrian_temple_of_tehran/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86b53e0b325cf1aa374fd6cec72e6149ac65e42d59faffef36d8c371dacc6fd9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "adrian_temple_of_tehran",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

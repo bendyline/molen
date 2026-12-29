@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_edward_johnson",
+  "kind": "static-structure",
+  "title": "Fort Edward Johnson",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_edward_johnson",
+        "output": "assets/places/dn/dnz/fort_edward_johnson/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aebc6ae5749d013a6c904566b1028ce809cc11531fc38aed20b815d70fb1cf6c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_edward_johnson",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

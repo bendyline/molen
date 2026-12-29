@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hualin_temple_guangzhou",
+  "kind": "static-structure",
+  "title": "Hualin Temple (Guangzhou)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hualin_temple_guangzhou",
+        "output": "assets/places/ws/ws0/hualin_temple_guangzhou/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6a4e3d13bbc3b14455d29ef9e727a57de97231271052d9b85ffd226056b011e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hualin_temple_guangzhou",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

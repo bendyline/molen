@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tado_taisha",
+  "kind": "static-structure",
+  "title": "Tado Taisha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tado_taisha",
+        "output": "assets/places/xn/xn1/tado_taisha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:459738bbaf71f16f8c71ecd429d48bebe3e1a94eabb9f62ee55eee3bb04c03ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tado_taisha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

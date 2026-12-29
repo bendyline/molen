@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.joaquin_miller_house",
+  "kind": "static-structure",
+  "title": "Joaquin Miller House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.joaquin_miller_house",
+        "output": "assets/places/9q/9q9/joaquin_miller_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ce78a58b407284e73bf6344df12f2ccdc0dd2ca6d8e27cf7a0572ab0161439d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "joaquin_miller_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

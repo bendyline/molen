@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cine_olympia",
+  "kind": "static-structure",
+  "title": "Cine Olympia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cine_olympia",
+        "output": "assets/places/6z/6zt/cine_olympia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:121e21aa03ae6708b33543440973bc7edefcc948f3a27e2f72f62807eb105fde"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cine_olympia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

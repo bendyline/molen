@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.norwegian_aviation_museum",
+  "kind": "static-structure",
+  "title": "Norwegian Aviation Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.norwegian_aviation_museum",
+        "output": "assets/places/u7/u7f/norwegian_aviation_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:072ad1de059d032e57faee791c8c89ec5782d054c680d1b8f60ccae16b7cf8c5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "norwegian_aviation_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ethnographic_museum_artis",
+  "kind": "static-structure",
+  "title": "Ethnographic Museum Artis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ethnographic_museum_artis",
+        "output": "assets/places/u1/u17/ethnographic_museum_artis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a797891fe9fe13662eaf703aa926ac63cc5b0cc8ddceaef25e2847e3e487c2f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ethnographic_museum_artis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

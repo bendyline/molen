@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palm_springs_art_museum",
+  "kind": "static-structure",
+  "title": "Palm Springs Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palm_springs_art_museum",
+        "output": "assets/places/9q/9qj/palm_springs_art_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39b950595daaafb9cbb9e756b345c5a3bd8f57da117bde2777bdae6b2d6621fb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palm_springs_art_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

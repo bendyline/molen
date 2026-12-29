@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amrum_lighthouse",
+  "kind": "static-structure",
+  "title": "Amrum Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amrum_lighthouse",
+        "output": "assets/places/u1/u1t/amrum_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0a5e77ade1c434defec3748a815f4ab86498d8e1e2307dcb7f38d50b0c41f6f9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "amrum_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

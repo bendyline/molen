@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dingzhou_examinational_hall",
+  "kind": "static-structure",
+  "title": "Dingzhou Examinational Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dingzhou_examinational_hall",
+        "output": "assets/places/ww/wwc/dingzhou_examinational_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:901b5421c93e881c07e8d4caee3b2f380ce0824707147d46b4d7696db94282c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dingzhou_examinational_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

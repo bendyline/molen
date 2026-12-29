@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_st_anthony_of_padua_istanbul",
+  "kind": "static-structure",
+  "title": "Church of St. Anthony of Padua, Istanbul",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_st_anthony_of_padua_istanbul",
+        "output": "assets/places/sx/sxk/church_of_st_anthony_of_padua_istanbul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:060d675ca65abf6fb0bf420644aec38bf6397a833538153558ebde9989b2cdc1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_st_anthony_of_padua_istanbul",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json"
+    ]
+  }
+}

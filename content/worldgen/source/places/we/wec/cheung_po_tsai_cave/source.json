@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cheung_po_tsai_cave",
+  "kind": "static-structure",
+  "title": "Cheung Po Tsai Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cheung_po_tsai_cave",
+        "output": "assets/places/we/wec/cheung_po_tsai_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:47fb569b776b0dcbe7f6b825d5a71b2b9174dddaeb327345e452353ea97cc083"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cheung_po_tsai_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

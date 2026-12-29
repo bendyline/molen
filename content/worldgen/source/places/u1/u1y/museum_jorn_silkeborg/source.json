@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_jorn_silkeborg",
+  "kind": "static-structure",
+  "title": "Museum Jorn, Silkeborg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_jorn_silkeborg",
+        "output": "assets/places/u1/u1y/museum_jorn_silkeborg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a79714ae48841895bcde1e160b0a34cb1bb21f58acfef3554db5af9f1ebeedd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum_jorn_silkeborg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

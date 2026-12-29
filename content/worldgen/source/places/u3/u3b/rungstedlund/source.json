@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rungstedlund",
+  "kind": "static-structure",
+  "title": "Rungstedlund",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rungstedlund",
+        "output": "assets/places/u3/u3b/rungstedlund/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:777e912e979dd718d9cb87d442f6d8ed26e9fe796706db62e22782f9e30e2a98"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rungstedlund",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

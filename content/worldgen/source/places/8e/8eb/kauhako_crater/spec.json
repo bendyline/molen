@@ -1,0 +1,171 @@
+{
+  "id": "kauhako_crater",
+  "title": "Kauhako Crater",
+  "assetId": "molen.worldgen.structure.kauhako_crater",
+  "quallaRank": 5581,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -156.9657501,
+    "latitude": 21.1878623
+  },
+  "visualBrief": "Kauhako Crater. A dark oval rim and surrounding vegetation define a narrow funnel. A round, densely vegetated deep pit interrupts an almost level green surface.",
+  "referencePages": [
+    "https://qualla.com/a/kauhako-crater-wp",
+    "https://qualla.com/kauhako-crater/",
+    "https://commons.wikimedia.org/wiki/File:Starr-141025-2369-Casuarina_equisetifolia-aerial_view_Kalaupapa_and_Kauhako_Crater-North_Coast-Molokai_(25247592885).jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-156.9717716,21.1822478,-156.9597286,21.1934768",
+    "https://www.openstreetmap.org/#map=15/21.187862/-156.965750",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2096/14409.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2096/14410.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2097/14409.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2097/14410.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1048/7204.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/8e/8eb/kauhako_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1250 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -625,
+      -11.600000381469727,
+      -625
+    ],
+    "max": [
+      625,
+      105.01710510253906,
+      625
+    ]
+  },
+  "size": [
+    1250,
+    116.61710548400879,
+    1250
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:bcd999455607321a1be90b00e372b21b9d07772b806714763e46440e6b4793b3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        663.8075648408816,
+        896.7085523605348,
+        1275.055201495221
+      ],
+      "lookAt": [
+        0,
+        46.70855236053467,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        46.49302531386823,
+        359.20855236053467,
+        1549.3025523109309
+      ],
+      "lookAt": [
+        0,
+        46.70855236053467,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        241.74024268884045,
+        1821.7085523605347,
+        270.1257208500155
+      ],
+      "lookAt": [
+        0,
+        46.70855236053467,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -11.600000381469727,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        46.70855236053467,
+        0
+      ]
+    },
+    "cameraYaw": 0.02999999999999997
+  }
+}

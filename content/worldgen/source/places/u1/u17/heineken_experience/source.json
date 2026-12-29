@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.heineken_experience",
+  "kind": "static-structure",
+  "title": "Heineken Experience",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.heineken_experience",
+        "output": "assets/places/u1/u17/heineken_experience/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74fdb245e2d4cb63821cd9f7aef1bd34cf912a56a380f73d01caf281c905d9a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "heineken_experience",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

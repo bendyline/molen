@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beomeosa",
+  "kind": "static-structure",
+  "title": "Beomeosa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beomeosa",
+        "output": "assets/places/wy/wy7/beomeosa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6fbbe471c88186efc2cf3f567c6e6d234b8fcb3462ebe7bc2312b4a0f724d75f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beomeosa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

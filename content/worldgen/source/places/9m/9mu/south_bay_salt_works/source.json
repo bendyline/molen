@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.south_bay_salt_works",
+  "kind": "static-structure",
+  "title": "South Bay Salt Works",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.south_bay_salt_works",
+        "output": "assets/places/9m/9mu/south_bay_salt_works/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd09c53c7f1afdc1d4717a8a0ca3b9acc089deef4e18ea5ac1746cf7d40d6363"
+      }
+    ],
+    "generators": [
+      {
+        "id": "south_bay_salt_works",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

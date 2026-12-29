@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palace_of_the_marques_de_dos_aguas",
+  "kind": "static-structure",
+  "title": "Palace of the Marqués de Dos Aguas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palace_of_the_marques_de_dos_aguas",
+        "output": "assets/places/ez/ezp/palace_of_the_marques_de_dos_aguas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d6bca7293e38c33c2d488cd98b1dfec6e3fae30fbfa933223634b0369c8e131"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palace_of_the_marques_de_dos_aguas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

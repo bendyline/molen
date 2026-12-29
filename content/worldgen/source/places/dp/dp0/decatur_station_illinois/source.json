@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.decatur_station_illinois",
+  "kind": "static-structure",
+  "title": "The Nerve Center of the Wabash",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.decatur_station_illinois",
+        "output": "assets/places/dp/dp0/decatur_station_illinois/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0abb22b9a80195fb7429e445d38b84e2955fca16ab327859e93c6c669cef88f0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "decatur_station_illinois",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

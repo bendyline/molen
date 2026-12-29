@@ -1,0 +1,169 @@
+{
+  "id": "hickman_crater",
+  "title": "Hickman Crater",
+  "assetId": "molen.worldgen.structure.hickman_crater",
+  "quallaRank": 5534,
+  "category": "crater or volcano",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 119.683,
+    "latitude": -23.0371
+  },
+  "visualBrief": "Hickman Crater. A ring of bare stone interrupts darker rust-coloured low scrub. The low circular rim surrounds a dark centre in reddish country.",
+  "referencePages": [
+    "https://qualla.com/a/hickman-crater-wp",
+    "https://qualla.com/hickman-crater/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=119.6800227,-23.0398399,119.6859773,-23.0343601",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27277/18539.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27277/18540.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27278/18539.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27278/18540.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13638/9269.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/qe/qev/hickman_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 610 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -305,
+      -8.8100004196167,
+      -305
+    ],
+    "max": [
+      305,
+      29.94521713256836,
+      305
+    ]
+  },
+  "size": [
+    610,
+    38.75521755218506,
+    610
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589328,
+    "sha256": "sha256:708cd6b3e9523abead51f88af3fd866733731038f56751dfecabdd4d29b8b962"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        360.6663981446589,
+        425.36760835647584,
+        601.6826399767226
+      ],
+      "lookAt": [
+        0,
+        10.56760835647583,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        67.98413461337557,
+        163.06760835647583,
+        753.3386472502724
+      ],
+      "lookAt": [
+        0,
+        10.56760835647583,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        125.66149389067482,
+        876.7676083564758,
+        124.51023633888056
+      ],
+      "lookAt": [
+        0,
+        10.56760835647583,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -8.8100004196167,
+    "scale": 5,
+    "focus": {
+      "center": [
+        0,
+        10.56760835647583,
+        0
+      ]
+    },
+    "cameraYaw": 0.09000000000000002
+  }
+}

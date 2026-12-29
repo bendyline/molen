@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.didymoteicho_fortress",
+  "kind": "static-structure",
+  "title": "Didymoteicho Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.didymoteicho_fortress",
+        "output": "assets/places/sx/sx6/didymoteicho_fortress/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e824960ded71944d594a4379282fc7e37539acc541052d5d03f15457a73250e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "didymoteicho_fortress",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

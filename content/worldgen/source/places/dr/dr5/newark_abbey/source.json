@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.newark_abbey",
+  "kind": "static-structure",
+  "title": "Newark Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.newark_abbey",
+        "output": "assets/places/dr/dr5/newark_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4e726285a647be6d8b02e4c27da15bd4ed9f5dc3f85e554f39f3c4895e27e4a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "newark_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_park",
+  "kind": "static-structure",
+  "title": "Villa Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_park",
+        "output": "assets/places/gc/gcq/villa_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a14edb6962da65fc59bf3b69a15ea2bfa3995d3dbbd74533a6244dc6b489a91d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_park",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

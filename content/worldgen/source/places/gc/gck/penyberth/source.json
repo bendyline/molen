@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.penyberth",
+  "kind": "static-structure",
+  "title": "Penyberth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.penyberth",
+        "output": "assets/places/gc/gck/penyberth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69b9ca0a70d7e5d4f1b4286097483353f5d70f1fb8376a5e43e27be2a4c52f0f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "penyberth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

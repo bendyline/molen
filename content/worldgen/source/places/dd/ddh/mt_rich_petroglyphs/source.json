@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mt_rich_petroglyphs",
+  "kind": "static-structure",
+  "title": "Mt. Rich Petroglyphs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mt_rich_petroglyphs",
+        "output": "assets/places/dd/ddh/mt_rich_petroglyphs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62dd60a03b724f45585df5137150df64f4d82e0cc812f916e1d6fb4993994777"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mt_rich_petroglyphs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

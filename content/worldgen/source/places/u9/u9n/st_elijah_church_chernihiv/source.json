@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_elijah_church_chernihiv",
+  "kind": "static-structure",
+  "title": "St. Elijah Church, Chernihiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_elijah_church_chernihiv",
+        "output": "assets/places/u9/u9n/st_elijah_church_chernihiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d4f2cbaade1e0432cb9d91a52384fdcfa8fa5edef32e76981390c4cb80f5b36a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_elijah_church_chernihiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

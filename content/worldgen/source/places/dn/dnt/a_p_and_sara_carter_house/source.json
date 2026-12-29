@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.a_p_and_sara_carter_house",
+  "kind": "static-structure",
+  "title": "A. P. and Sara Carter House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.a_p_and_sara_carter_house",
+        "output": "assets/places/dn/dnt/a_p_and_sara_carter_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e27310cd8b8ed363eccf1521412d816226ef356c80d67e95224f34f41ef1788f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a_p_and_sara_carter_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

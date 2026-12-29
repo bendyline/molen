@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.panjiakou_dam",
+  "kind": "static-structure",
+  "title": "Panjiakou Dam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.panjiakou_dam",
+        "output": "assets/places/wx/wxh/panjiakou_dam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d27e56c10056621d3c78b6ffe1ee6e7da5e56d3c3a587a93b8be2a95fdc59c17"
+      }
+    ],
+    "generators": [
+      {
+        "id": "panjiakou_dam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

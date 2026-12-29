@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wong_tai_sin_temple_hong_kong",
+  "kind": "static-structure",
+  "title": "Wong Tai Sin Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wong_tai_sin_temple_hong_kong",
+        "output": "assets/places/we/wec/wong_tai_sin_temple_hong_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37c7ff08e8e082fb0893e08d7a4cadc76ef6394f345cfe1f105075805ae17d29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wong_tai_sin_temple_hong_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.isted_lion",
+  "kind": "static-structure",
+  "title": "Isted Lion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.isted_lion",
+        "output": "assets/places/u1/u1w/isted_lion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49995004f685d5e45be9a04c31b58227c9566543572ad5aa1b5051047990ebd5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "isted_lion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

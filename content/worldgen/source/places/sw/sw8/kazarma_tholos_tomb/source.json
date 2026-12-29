@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kazarma_tholos_tomb",
+  "kind": "static-structure",
+  "title": "Kazarma Tholos Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kazarma_tholos_tomb",
+        "output": "assets/places/sw/sw8/kazarma_tholos_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8d685db43b2444094450ca50204303894115a66c0e2fa19b4e83da317edde56"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kazarma_tholos_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

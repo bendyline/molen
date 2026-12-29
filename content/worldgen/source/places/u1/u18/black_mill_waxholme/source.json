@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.black_mill_waxholme",
+  "kind": "static-structure",
+  "title": "Black Mill, Waxholme",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.black_mill_waxholme",
+        "output": "assets/places/u1/u18/black_mill_waxholme/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3dde70cb532615387e4e65a4bb19f78a70de199b7c11cf58a8759a1e4ff4f524"
+      }
+    ],
+    "generators": [
+      {
+        "id": "black_mill_waxholme",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

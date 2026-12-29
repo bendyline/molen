@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gordon_highlanders_museum",
+  "kind": "static-structure",
+  "title": "Gordon Highlanders Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gordon_highlanders_museum",
+        "output": "assets/places/gf/gfn/gordon_highlanders_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fcf212db2a1e89e3e0aad4b75a774bb9dc565fd141d681a488e8a6e928fa5554"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gordon_highlanders_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

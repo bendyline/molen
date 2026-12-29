@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_kelpies",
+  "kind": "static-structure",
+  "title": "The Kelpies",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_kelpies",
+        "output": "assets/places/gc/gcv/the_kelpies/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec5387bb0d29cc63801bd98f00c6302eaf7fe152cb77a9ede3cb1413448d71a0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "the_kelpies",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

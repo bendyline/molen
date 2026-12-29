@@ -1,0 +1,173 @@
+{
+  "id": "baiyun_mountain_guangdong",
+  "title": "Baiyun Mountain",
+  "assetId": "molen.worldgen.structure.baiyun_mountain_guangdong",
+  "quallaRank": 5329,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.29474722222,
+    "latitude": 23.186641666667
+  },
+  "visualBrief": "Baiyun Mountain. Deep green cover and scattered light openings remain visible under broken cloud. Tall trees bound an open visitor area on the urban mountain.",
+  "referencePages": [
+    "https://qualla.com/a/baiyun-mountain-guangdong-wp",
+    "https://qualla.com/baiyun-mountain-guangdong/",
+    "https://commons.wikimedia.org/wiki/File:BYMountain1.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=113.2787203,23.1719093,113.3107741,23.2013740",
+    "https://www.openstreetmap.org/#map=14/23.186642/113.294747",
+    "https://www.openstreetmap.org/node/5016408122",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6673/3552.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6673/3553.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6674/3552.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6674/3553.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13348/7106.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ws/ws0/baiyun_mountain_guangdong/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 3280 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1640,
+      -331.7799987792969,
+      -1640
+    ],
+    "max": [
+      1640,
+      48.24873352050781,
+      1640
+    ]
+  },
+  "size": [
+    3280,
+    380.0287322998047,
+    3280
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:586e721131091ffc57cfdaa1d9a75d1af195f997c1242e594d0dd7333540dc24"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        1572.436666762983,
+        2088.6343673706056,
+        3428.618807773666
+      ],
+      "lookAt": [
+        0,
+        -141.76563262939453,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -81.33857717512437,
+        678.2343673706055,
+        4066.3865871143053
+      ],
+      "lookAt": [
+        0,
+        -141.76563262939453,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        598.1079244463672,
+        4515.834367370605,
+        739.6271700758826
+      ],
+      "lookAt": [
+        0,
+        -141.76563262939453,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -331.7799987792969,
+    "scale": 23,
+    "focus": {
+      "center": [
+        0,
+        -141.76563262939453,
+        0
+      ]
+    },
+    "cameraYaw": -0.020000000000000018
+  }
+}

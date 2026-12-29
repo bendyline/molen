@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tsurphu_monastery",
+  "kind": "static-structure",
+  "title": "Tsurphu Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tsurphu_monastery",
+        "output": "assets/places/wj/wj2/tsurphu_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e41984b6af26e2892f55e2e7a453b688e6db7dee56060e18b3a7f1e6061ef378"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tsurphu_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

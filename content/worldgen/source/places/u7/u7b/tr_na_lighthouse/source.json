@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tr_na_lighthouse",
+  "kind": "static-structure",
+  "title": "Træna Lighthouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tr_na_lighthouse",
+        "output": "assets/places/u7/u7b/tr_na_lighthouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:29b1b196e416a61b3b5a959c308d2fa75699253b4c59ee727591b6fa7b9a3c95"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tr_na_lighthouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phra_that_dum",
+  "kind": "static-structure",
+  "title": "Phra That Dum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phra_that_dum",
+        "output": "assets/places/w7/w74/phra_that_dum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f1a2e142734802c7610eb0490b631a5e3d5f585a7be59a83d5acaa6a4433f3a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "phra_that_dum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

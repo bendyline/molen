@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.elcho_castle",
+  "kind": "static-structure",
+  "title": "Elcho Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.elcho_castle",
+        "output": "assets/places/gf/gfj/elcho_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:660bb0e6f3b633ed0165a45e6880fe696745b190233eb2566a5c451ca73ef248"
+      }
+    ],
+    "generators": [
+      {
+        "id": "elcho_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

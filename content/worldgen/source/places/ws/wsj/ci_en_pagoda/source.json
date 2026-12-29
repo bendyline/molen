@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ci_en_pagoda",
+  "kind": "static-structure",
+  "title": "Ci En Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ci_en_pagoda",
+        "output": "assets/places/ws/wsj/ci_en_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7492bc4984beb812160e96b20265462ddb5dc661cec8874ec4defc8e029813ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ci_en_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

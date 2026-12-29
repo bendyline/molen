@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_to_the_peaceful_liberation_of_tibet",
+  "kind": "static-structure",
+  "title": "Monument to the Peaceful Liberation of Tibet",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_to_the_peaceful_liberation_of_tibet",
+        "output": "assets/places/wj/wj2/monument_to_the_peaceful_liberation_of_tibet/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a45af3ad182c7671ff622ee56816b75708c05d72220ea887568f266ad0d8b48e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monument_to_the_peaceful_liberation_of_tibet",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kayford_mountaintop_removal",
+  "kind": "static-structure",
+  "title": "Kayford Mountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kayford_mountaintop_removal",
+        "output": "assets/places/dn/dny/kayford_mountaintop_removal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:89c561f081720aac944ed3a99663790ba3ccb8bccad1099ac250d3ab4028aab5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kayford_mountaintop_removal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

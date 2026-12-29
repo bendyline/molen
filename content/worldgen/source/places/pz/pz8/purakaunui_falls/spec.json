@@ -1,0 +1,172 @@
+{
+  "id": "purakaunui_falls",
+  "title": "Purakaunui Falls",
+  "assetId": "molen.worldgen.structure.purakaunui_falls",
+  "quallaRank": 2825,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 169.56321111111,
+    "latitude": -46.520405555556
+  },
+  "visualBrief": "Purakaunui Falls. The river bends east below the principal drops. Three low broad steps carry separate ribbons between dark, nearly level ledges beneath dense trees.",
+  "referencePages": [
+    "https://qualla.com/a/purakaunui-falls-wp",
+    "https://qualla.com/purakaunui-falls/",
+    "https://commons.wikimedia.org/wiki/File:Purakaunui_Falls_In_Caitlins_New_Zealand.jpg",
+    "https://www.openstreetmap.org/way/704091828",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=169.5616576,-46.5214746,169.5647647,-46.5193366",
+    "https://www.openstreetmap.org/#map=15/-46.520406/169.563211",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31817/21178.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31817/21179.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31818/21178.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/31818/21179.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/15909/10589.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/pz/pz8/purakaunui_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 238 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -119,
+      -14.175389289855957,
+      -119
+    ],
+    "max": [
+      119,
+      53.29999923706055,
+      119
+    ]
+  },
+  "size": [
+    238,
+    67.4753885269165,
+    238
+  ],
+  "mesh": {
+    "triangles": 59740,
+    "vertices": 179220,
+    "materials": 1,
+    "bytes": 7170292,
+    "sha256": "sha256:cc8cb486bdd0e49a93a16351b0a8d4f6a1e0e85ddae74d055b3236634e2e2f1d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        67.71446364796292,
+        181.4023049736023,
+        265.19132982220344
+      ],
+      "lookAt": [
+        0,
+        19.562304973602295,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -58.631292904238464,
+        79.0623049736023,
+        289.23724845250723
+      ],
+      "lookAt": [
+        0,
+        19.562304973602295,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        33.08995067446209,
+        357.5223049736023,
+        60.57074842167352
+      ],
+      "lookAt": [
+        0,
+        19.562304973602295,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -14.175389289855957,
+    "scale": 2,
+    "focus": {
+      "center": [
+        0,
+        19.562304973602295,
+        0
+      ]
+    },
+    "cameraYaw": -0.2
+  }
+}

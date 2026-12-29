@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_joaquin_church_iloilo",
+  "kind": "static-structure",
+  "title": "San Joaquin Church (Iloilo)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_joaquin_church_iloilo",
+        "output": "assets/places/w9/w9y/san_joaquin_church_iloilo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46676f98a292d9e04ee57b6e03e1de54d399856f683c5169a06934828a09b159"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_joaquin_church_iloilo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

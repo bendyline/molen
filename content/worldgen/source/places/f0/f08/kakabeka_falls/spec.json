@@ -1,0 +1,172 @@
+{
+  "id": "kakabeka_falls",
+  "title": "Kakabeka Falls",
+  "assetId": "molen.worldgen.structure.kakabeka_falls",
+  "quallaRank": 3604,
+  "category": "waterfall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.6256,
+    "latitude": 48.4029
+  },
+  "visualBrief": "Kakabeka Falls. The river narrows before swinging southeast below the ledge. A wide pale crest spans a heavily forested gorge just before the main plunge.",
+  "referencePages": [
+    "https://qualla.com/a/kakabeka-falls-wp",
+    "https://qualla.com/kakabeka-falls/",
+    "https://commons.wikimedia.org/wiki/File:Looking_down_the_falls.jpg",
+    "https://www.openstreetmap.org/way/295570758",
+    "https://www.openstreetmap.org/node/602890076",
+    "https://www.openstreetmap.org/node/10936480461",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-89.6291857,48.4005195,-89.6220143,48.4052805",
+    "https://www.openstreetmap.org/#map=15/48.402900/-89.625600",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8225/11335.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/8226/11335.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4113/5667.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/f0/f08/kakabeka_falls/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 530 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -265,
+      -27.675390243530273,
+      -265
+    ],
+    "max": [
+      265,
+      35.20000076293945,
+      265
+    ]
+  },
+  "size": [
+    530,
+    62.87539100646973,
+    530
+  ],
+  "mesh": {
+    "triangles": 59742,
+    "vertices": 179226,
+    "materials": 1,
+    "bytes": 7170532,
+    "sha256": "sha256:63b20d14af5b38514eac9632a7c152580b07cc9c8960b51d394a785d54752334"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        318.5778660332368,
+        364.1623052597046,
+        519.6136961952686
+      ],
+      "lookAt": [
+        0,
+        3.76230525970459,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        65.61052142029548,
+        136.2623052597046,
+        653.9167374207185
+      ],
+      "lookAt": [
+        0,
+        3.76230525970459,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        110.25763117125663,
+        756.3623052597045,
+        107.08382122665931
+      ],
+      "lookAt": [
+        0,
+        3.76230525970459,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -27.675390243530273,
+    "scale": 4,
+    "focus": {
+      "center": [
+        0,
+        3.76230525970459,
+        0
+      ]
+    },
+    "cameraYaw": 0.10000000000000003
+  }
+}

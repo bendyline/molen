@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schnellenberg_castle",
+  "kind": "static-structure",
+  "title": "Schnellenberg Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schnellenberg_castle",
+        "output": "assets/places/u1/u1j/schnellenberg_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f380c7ec19e13e040a3bdb088ff70fc434037677d7985b266250e7071b0827d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schnellenberg_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

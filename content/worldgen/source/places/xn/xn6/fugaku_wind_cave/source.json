@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fugaku_wind_cave",
+  "kind": "static-structure",
+  "title": "Fugaku Wind Cave",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fugaku_wind_cave",
+        "output": "assets/places/xn/xn6/fugaku_wind_cave/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2158e04e4ce861a7c94528902e3d33342cf216cab9ac9d3d7ca81b446174f344"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fugaku_wind_cave",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

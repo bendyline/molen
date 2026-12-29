@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.winkel_van_sinkel",
+  "kind": "static-structure",
+  "title": "Winkel van Sinkel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.winkel_van_sinkel",
+        "output": "assets/places/u1/u17/winkel_van_sinkel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d523bc4ba5f574a74de2733f0de3cd4d7e9b559fd1d7f2b0e10a08a38458b0f1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "winkel_van_sinkel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

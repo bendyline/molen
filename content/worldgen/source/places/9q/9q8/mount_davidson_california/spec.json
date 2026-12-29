@@ -1,0 +1,172 @@
+{
+  "id": "mount_davidson_california",
+  "title": "Mount Davidson (California)",
+  "assetId": "molen.worldgen.structure.mount_davidson_california",
+  "quallaRank": 3351,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.453305,
+    "latitude": 37.738264
+  },
+  "visualBrief": "Mount Davidson (California). A dark curved summit wood adjoins a small brown opening. Pale housing surrounds a rounded wooded crown.",
+  "referencePages": [
+    "https://qualla.com/a/mount-davidson-california-wp",
+    "https://qualla.com/mount-davidson-california/",
+    "https://commons.wikimedia.org/wiki/File:Mount_Davidson_from_Edgehill_Mountain,_August_2020.JPG",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-122.4582463,37.7343563,-122.4483637,37.7421717",
+    "https://www.openstreetmap.org/#map=15/37.738264/-122.453305",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5237/12669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5237/12670.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5238/12669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5238/12670.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2619/6334.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/9q/9q8/mount_davidson_california/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 870 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "A local taper adjusts the sampled summit to the mapped spot height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -435,
+      -167.24000549316406,
+      -435
+    ],
+    "max": [
+      435,
+      1.0304347276687622,
+      435
+    ]
+  },
+  "size": [
+    870,
+    168.27044022083282,
+    870
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:e1601a6709ab3225262d4f56c431bf248d32aed121ed7ba561841056286d8049"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        644.5397960813099,
+        508.4952146172524,
+        765.2246083781307
+      ],
+      "lookAt": [
+        0,
+        -83.10478538274765,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        266.8993912437793,
+        134.39521461725235,
+        1045.2627205414435
+      ],
+      "lookAt": [
+        0,
+        -83.10478538274765,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        205.22473185835898,
+        1152.2952146172522,
+        146.7586434717378
+      ],
+      "lookAt": [
+        0,
+        -83.10478538274765,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -167.24000549316406,
+    "scale": 6,
+    "focus": {
+      "center": [
+        0,
+        -83.10478538274765,
+        0
+      ]
+    },
+    "cameraYaw": 0.24999999999999994
+  }
+}

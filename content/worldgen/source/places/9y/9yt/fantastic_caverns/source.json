@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fantastic_caverns",
+  "kind": "static-structure",
+  "title": "Fantastic Caverns",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fantastic_caverns",
+        "output": "assets/places/9y/9yt/fantastic_caverns/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1add56c02a2bd7da1a7469e4b3b8c5b1f28d5a12c79976b571fe1e2a9a6daed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fantastic_caverns",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "id": "canelobre_cave",
+  "title": "Canelobre Cave",
+  "assetId": "molen.worldgen.structure.canelobre_cave",
+  "quallaRank": 3083,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.41184809,
+    "latitude": 38.51034965
+  },
+  "visualBrief": "At Canelobre a long low white building with a shadowed, apparently open terrace stands against the hillside below a natural rock window.",
+  "referencePages": [
+    "https://qualla.com/a/canelobre-cave-wp",
+    "https://qualla.com/canelobre-cave/",
+    "https://commons.wikimedia.org/wiki/File:Coves_del_Canelobre.JPG",
+    "https://www.openstreetmap.org/node/1142145730",
+    "https://www.openstreetmap.org/node/391257456",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8173/6290.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ey/eyz/canelobre_cave/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "The cafe and shop points constrain placement. Only the low entrance terrace is modelled. Heights, trim and unseen elevations inferred from the visible exterior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15,
+      -0.30000001192092896,
+      -5
+    ],
+    "max": [
+      15,
+      3.7739999294281006,
+      5.175000190734863
+    ]
+  },
+  "size": [
+    30,
+    4.0739999413490295,
+    10.175000190734863
+  ],
+  "mesh": {
+    "triangles": 4280,
+    "vertices": 8560,
+    "materials": 3,
+    "bytes": 361912,
+    "sha256": "sha256:acc3b8c0a476ef00929a436c3933c61cfd8ea5f7c7a7a6afea204420a3fdd1e2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -14.38204268380777,
+        14.636999958753586,
+        31.446818459150965
+      ],
+      "lookAt": [
+        0,
+        1.7369999587535858,
+        0.08750009536743164
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -28.671486295041657,
+        9.236999958753586,
+        23.789522659554613
+      ],
+      "lookAt": [
+        0,
+        1.7369999587535858,
+        0.08750009536743164
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -1.55755728880467,
+        44.33699995875358,
+        8.646940222624089
+      ],
+      "lookAt": [
+        0,
+        1.7369999587535858,
+        0.08750009536743164
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.30000001192092896,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.7369999587535858,
+        0.08750009536743164
+      ]
+    },
+    "cameraYaw": -0.88
+  }
+}

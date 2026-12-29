@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.edgar_thomson_steel_works",
+  "kind": "static-structure",
+  "title": "Edgar Thomson Steel Works",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.edgar_thomson_steel_works",
+        "output": "assets/places/dp/dpp/edgar_thomson_steel_works/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ec7b2742906b789bd5fd58821b845b985a1688d02974174c18a3e111e0a97f72"
+      }
+    ],
+    "generators": [
+      {
+        "id": "edgar_thomson_steel_works",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

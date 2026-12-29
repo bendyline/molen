@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_pier_weston_super_mare",
+  "kind": "static-structure",
+  "title": "Grand Pier, Weston-super-Mare",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_pier_weston_super_mare",
+        "output": "assets/places/gc/gcj/grand_pier_weston_super_mare/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bfe375731a5d87829c028065116716792775136c112cbb663f7ec4f02cd91fda"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_pier_weston_super_mare",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

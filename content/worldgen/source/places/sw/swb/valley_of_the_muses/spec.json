@@ -1,0 +1,168 @@
+{
+  "id": "valley_of_the_muses",
+  "title": "Valley of the Muses",
+  "assetId": "molen.worldgen.structure.valley_of_the_muses",
+  "quallaRank": 3906,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.0587,
+    "latitude": 38.3208
+  },
+  "visualBrief": "Valley of the Muses. Pale paths descend between darker slopes toward sparse agricultural strips. Low rough rock and open grass flank a broad rising valley.",
+  "referencePages": [
+    "https://qualla.com/a/valley-of-the-muses-wp",
+    "https://qualla.com/valley-of-the-muses/",
+    "https://commons.wikimedia.org/wiki/File:ValleyOfMuses.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=23.0418684,38.3075948,23.0755316,38.3340052",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4620/3150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4621/3150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9241/6301.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/sw/swb/valley_of_the_muses/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2940 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1470,
+      -108.12999725341797,
+      -1470
+    ],
+    "max": [
+      1470,
+      743.0888671875,
+      1470
+    ]
+  },
+  "size": [
+    2940,
+    851.218864440918,
+    2940
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:7641f36f6d274792da8f92fb7bd4a438b6b74ba9c78450d3f63cca9a8e41c3f8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1470.6184708300693,
+        2316.679434967041,
+        3044.4116530544
+      ],
+      "lookAt": [
+        0,
+        317.479434967041,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -2855.6965817379537,
+        1052.479434967041,
+        2266.1413003275343
+      ],
+      "lookAt": [
+        0,
+        317.479434967041,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -169.38547143586916,
+        4492.279434967041,
+        835.6047642674426
+      ],
+      "lookAt": [
+        0,
+        317.479434967041,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -108.12999725341797,
+    "scale": 21,
+    "focus": {
+      "center": [
+        0,
+        317.479434967041,
+        0
+      ]
+    },
+    "cameraYaw": -0.9
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "promontory_forts_of_cornwall",
+  "title": "Promontory forts of Cornwall",
+  "assetId": "molen.worldgen.structure.promontory_forts_of_cornwall",
+  "quallaRank": 5715,
+  "category": "headland",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.754,
+    "latitude": 50.301
+  },
+  "visualBrief": "Promontory forts of Cornwall. The study selects the narrow projecting spur at the story location, flanked by deeply indented coves. Grassy defensive sites sit over steep rocky promontories.",
+  "referencePages": [
+    "https://qualla.com/a/promontory-forts-of-cornwall-wp",
+    "https://qualla.com/promontory-forts-of-cornwall/",
+    "https://commons.wikimedia.org/wiki/File:Gurnards_head_cornwall_01.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-4.7693293,50.2912084,-4.7386707,50.3107916",
+    "https://www.openstreetmap.org/#map=15/50.301000/-4.754000",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7974/5534.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7974/5535.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7975/5534.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7975/5535.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7976/5534.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7976/5535.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/gb/gbu/promontory_forts_of_cornwall/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 2180 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
+    "Negative or anomalous terrain outliers in 14 lattice samples were interpolated from adjoining elevations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1090,
+      -6.099999904632568,
+      -1090
+    ],
+    "max": [
+      1090,
+      108.5999984741211,
+      1090
+    ]
+  },
+  "size": [
+    2180,
+    114.69999837875366,
+    2180
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589336,
+    "sha256": "sha256:f1e398b95aa7438172db1fe317279ffd89b4f84d45eacb43ddbb30cf854fad28"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        644.5009435936328,
+        1533.6499992847444,
+        2422.7396751832243
+      ],
+      "lookAt": [
+        0,
+        51.24999928474426,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -510.52336490047634,
+        596.2499992847443,
+        2654.5538483690048
+      ],
+      "lookAt": [
+        0,
+        51.24999928474426,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        308.62565547937413,
+        3146.849999284744,
+        551.749077733644
+      ],
+      "lookAt": [
+        0,
+        51.24999928474426,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -6.099999904632568,
+    "scale": 16,
+    "focus": {
+      "center": [
+        0,
+        51.24999928474426,
+        0
+      ]
+    },
+    "cameraYaw": -0.19
+  }
+}

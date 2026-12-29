@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.culloden_viaduct",
+  "kind": "static-structure",
+  "title": "Culloden Viaduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.culloden_viaduct",
+        "output": "assets/places/gf/gfj/culloden_viaduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:30f69f09db9752ab896b07ec75b571d740a8cff664b1685ccac39a4a4e788e1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "culloden_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "id": "cave_of_valporquero",
+  "title": "Cave of Valporquero",
+  "assetId": "molen.worldgen.structure.cave_of_valporquero",
+  "quallaRank": 3565,
+  "category": "cave",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.56105739,
+    "latitude": 42.90719915
+  },
+  "visualBrief": "Low broad Valporquero lip with arched right end, broken left shoulder and a shallow watercourse threading between boulders. Exposed portal and lip only.",
+  "referencePages": [
+    "https://qualla.com/a/cave-of-valporquero-wp",
+    "https://qualla.com/cave-of-valporquero/",
+    "https://commons.wikimedia.org/wiki/File:Valporqueroentrada.jpg",
+    "https://www.openstreetmap.org/node/1913257557",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7938/6025.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7938/6026.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7939/6025.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/7939/6026.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.15
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/ez/ezs/cave_of_valporquero/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.15
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Aspect inferred from the surrounding slope.",
+    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.575044631958008,
+      -0.652767539024353,
+      -23.741792678833008
+    ],
+    "max": [
+      16.693218231201172,
+      10.266973495483398,
+      8.464500427246094
+    ]
+  },
+  "size": [
+    33.26826286315918,
+    10.919741034507751,
+    32.2062931060791
+  ],
+  "mesh": {
+    "triangles": 62448,
+    "vertices": 183336,
+    "materials": 1,
+    "bytes": 7351008,
+    "sha256": "sha256:d1865f35b6f8a1c93170e5a5bc6d0a3273b1f70dfd412103d8b21dd4a7f31386"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -9.406218142724079,
+        16.118312351703644,
+        29.43049198158389
+      ],
+      "lookAt": [
+        0.05908679962158203,
+        4.807102978229523,
+        -7.638646125793457
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -26.516597366927183,
+        13.124168694019318,
+        23.913117834119888
+      ],
+      "lookAt": [
+        0.05908679962158203,
+        4.807102978229523,
+        -7.638646125793457
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        0.05908679962158203,
+        52.048036243915554,
+        2.009150104522705
+      ],
+      "lookAt": [
+        0.05908679962158203,
+        4.807102978229523,
+        -7.638646125793457
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.652767539024353,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.05908679962158203,
+        4.807102978229523,
+        -7.638646125793457
+      ]
+    },
+    "cameraYaw": -0.7
+  }
+}

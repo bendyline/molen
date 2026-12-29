@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.peter_i_monument_in_taganrog",
+  "kind": "static-structure",
+  "title": "Peter I Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.peter_i_monument_in_taganrog",
+        "output": "assets/places/ub/ub7/peter_i_monument_in_taganrog/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a69d0fa73e6fd9e2552250acbd322ab50cd733b798f493acd5a54516b1ca56aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "peter_i_monument_in_taganrog",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json"
+    ]
+  }
+}

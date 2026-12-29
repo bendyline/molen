@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.capela_dourada",
+  "kind": "static-structure",
+  "title": "Capela Dourada",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.capela_dourada",
+        "output": "assets/places/7n/7nx/capela_dourada/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b46e6356de0729f9b2755ad643ef7bb33d07453cadbab277f74efccdc4f7b22"
+      }
+    ],
+    "generators": [
+      {
+        "id": "capela_dourada",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_asaph_cathedral",
+  "kind": "static-structure",
+  "title": "St Asaph Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_asaph_cathedral",
+        "output": "assets/places/gc/gcm/st_asaph_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:386616d1b61dee21b68b5ae22a49647c4042da59364e46df3ca7d71cfd2ef309"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_asaph_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

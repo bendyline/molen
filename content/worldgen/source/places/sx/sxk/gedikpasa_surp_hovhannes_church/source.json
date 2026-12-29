@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gedikpasa_surp_hovhannes_church",
+  "kind": "static-structure",
+  "title": "Gedikpaşa Surp Hovhannes Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gedikpasa_surp_hovhannes_church",
+        "output": "assets/places/sx/sxk/gedikpasa_surp_hovhannes_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c1c9f4bb71985a0d57a6d74bda6ad54ba6e3116037e967fa7d2d1a4c69de450"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gedikpasa_surp_hovhannes_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

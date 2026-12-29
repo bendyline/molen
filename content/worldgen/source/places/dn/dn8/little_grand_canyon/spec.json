@@ -1,0 +1,169 @@
+{
+  "id": "little_grand_canyon",
+  "title": "Little Grand Canyon",
+  "assetId": "molen.worldgen.structure.little_grand_canyon",
+  "quallaRank": 5236,
+  "category": "cliff or canyon",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.3984,
+    "latitude": 37.6864
+  },
+  "visualBrief": "Little Grand Canyon. A shallow branching drainage divides the dense green forest east of the floodplain. The dark canopy conceals much of the cleft and its smaller rock faces.",
+  "referencePages": [
+    "https://qualla.com/a/little-grand-canyon-wp",
+    "https://qualla.com/little-grand-canyon/",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-89.4083892,37.6784948,-89.3884108,37.6943052",
+    "https://www.openstreetmap.org/#map=15/37.686400/-89.398400",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4122/6337.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4122/6338.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4123/6337.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4123/6338.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/dn/dn8/little_grand_canyon/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1760 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -880,
+      -61.630001068115234,
+      -880
+    ],
+    "max": [
+      880,
+      69.71414184570312,
+      880
+    ]
+  },
+  "size": [
+    1760,
+    131.34414291381836,
+    1760
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:779edba84d7b28988f7dc8b8cf9a7cfbbd4365c7fad2c53684d64679a4be456f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -598.1328982825512,
+        1200.8420703887941,
+        1933.6010539902263
+      ],
+      "lookAt": [
+        0,
+        4.042070388793945,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        -1487.6084298749245,
+        444.04207038879395,
+        1596.8377874302266
+      ],
+      "lookAt": [
+        0,
+        4.042070388793945,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        -25.50936799575421,
+        2503.2420703887938,
+        509.7621329055908
+      ],
+      "lookAt": [
+        0,
+        4.042070388793945,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -61.630001068115234,
+    "scale": 13,
+    "focus": {
+      "center": [
+        0,
+        4.042070388793945,
+        0
+      ]
+    },
+    "cameraYaw": -0.75
+  }
+}

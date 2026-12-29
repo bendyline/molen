@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jefferson_barracks_military_post",
+  "kind": "static-structure",
+  "title": "Jefferson Barracks Military Post",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jefferson_barracks_military_post",
+        "output": "assets/places/9y/9yz/jefferson_barracks_military_post/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45aaf22eeeccf833e1449ac1ff00cdc093b707eb6982bd340916f0d9583a3dc2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jefferson_barracks_military_post",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

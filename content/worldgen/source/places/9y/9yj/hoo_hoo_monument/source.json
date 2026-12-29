@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hoo_hoo_monument",
+  "kind": "static-structure",
+  "title": "Hoo-Hoo Monument",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hoo_hoo_monument",
+        "output": "assets/places/9y/9yj/hoo_hoo_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3620f4c39c88e5cd912f07feb41a7148e68535dc438f99d7ad16e75e7ec7ee8e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hoo_hoo_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

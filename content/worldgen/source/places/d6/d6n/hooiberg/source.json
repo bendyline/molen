@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hooiberg",
+  "kind": "static-structure",
+  "title": "Hooiberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hooiberg",
+        "output": "assets/places/d6/d6n/hooiberg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72386582dd3acc844d5d86373cf5570c1e5a8eb1ce7eb2a0a2556440ee2d7ca5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hooiberg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

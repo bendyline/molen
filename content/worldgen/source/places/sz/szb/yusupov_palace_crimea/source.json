@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yusupov_palace_crimea",
+  "kind": "static-structure",
+  "title": "Yusupov Palace (Crimea)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yusupov_palace_crimea",
+        "output": "assets/places/sz/szb/yusupov_palace_crimea/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9afee0aa67d704488eb4a3e3b8a2054d74adb31898dc8675b62c0d28a9b88055"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yusupov_palace_crimea",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

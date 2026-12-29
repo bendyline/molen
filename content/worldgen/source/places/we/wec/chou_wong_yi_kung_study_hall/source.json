@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chou_wong_yi_kung_study_hall",
+  "kind": "static-structure",
+  "title": "Chou Wong Yi Kung Study Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chou_wong_yi_kung_study_hall",
+        "output": "assets/places/we/wec/chou_wong_yi_kung_study_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9670968b648876926f05f9b5d3357403a33c7d538e2d2725332ec32944e2ab6f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chou_wong_yi_kung_study_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

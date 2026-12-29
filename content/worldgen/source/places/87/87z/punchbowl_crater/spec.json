@@ -1,0 +1,173 @@
+{
+  "id": "punchbowl_crater",
+  "title": "Punchbowl Crater",
+  "assetId": "molen.worldgen.structure.punchbowl_crater",
+  "quallaRank": 3496,
+  "category": "mountain",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -157.84611111111,
+    "latitude": 21.3125
+  },
+  "visualBrief": "Punchbowl Crater. A distinct interior opening and access line are enclosed by a nearly complete tree belt. The green rim stands above a dense pale city.",
+  "referencePages": [
+    "https://qualla.com/a/punchbowl-crater-wp",
+    "https://qualla.com/punchbowl-crater/",
+    "https://commons.wikimedia.org/wiki/File:Oahu-DiamondHead-Punchbowl-Honolulu.jpg",
+    "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-157.8523788,21.3066610,-157.8398434,21.3183390",
+    "https://www.openstreetmap.org/#map=15/21.312500/-157.846111",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2015/14397.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2015/14398.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2016/14397.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2016/14398.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2017/14397.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/2017/14398.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/1008/7198.png"
+  ],
+  "runtimeLodOverlay": {
+    "export": "skyline",
+    "surfaces": {
+      "relief": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/87/87z/punchbowl_crater/models/recipe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "district",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "closeup",
+        "surfaces": {
+          "relief": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0
+      }
+    }
+  },
+  "limitations": [
+    "Terrain study of the 1300 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -650,
+      -95.23999786376953,
+      -650
+    ],
+    "max": [
+      650,
+      42.94120407104492,
+      650
+    ]
+  },
+  "size": [
+    1300,
+    138.18120193481445,
+    1300
+  ],
+  "mesh": {
+    "triangles": 63232,
+    "vertices": 189696,
+    "materials": 1,
+    "bytes": 7589332,
+    "sha256": "sha256:bdbf4ebb9601c9903ec7e2acb521bb20219807d0d8d01277a0f55334e457fe8c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        974.4914876771973,
+        857.8506031036378,
+        1133.7510046058096
+      ],
+      "lookAt": [
+        0,
+        -26.149396896362305,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "profile",
+      "position": [
+        414.413849650154,
+        298.8506031036377,
+        1557.8206447528355
+      ],
+      "lookAt": [
+        0,
+        -26.149396896362305,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "above",
+      "position": [
+        308.8352212494763,
+        1819.8506031036377,
+        216.21703474931616
+      ],
+      "lookAt": [
+        0,
+        -26.149396896362305,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -95.23999786376953,
+    "scale": 9,
+    "focus": {
+      "center": [
+        0,
+        -26.149396896362305,
+        0
+      ]
+    },
+    "cameraYaw": 0.25999999999999995
+  }
+}

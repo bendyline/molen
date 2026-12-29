@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_vladimir_s_cathedral_sevastopol",
+  "kind": "static-structure",
+  "title": "St. Vladimir's Cathedral, Sevastopol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_vladimir_s_cathedral_sevastopol",
+        "output": "assets/places/sx/sxz/st_vladimir_s_cathedral_sevastopol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a05adce1be091f69aefb7bc0e832e65261bc5ed3e9e649c671b226ca0bf051d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_vladimir_s_cathedral_sevastopol",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

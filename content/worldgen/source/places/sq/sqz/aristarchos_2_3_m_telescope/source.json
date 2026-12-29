@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aristarchos_2_3_m_telescope",
+  "kind": "static-structure",
+  "title": "Aristarchos 2.3 m Telescope",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aristarchos_2_3_m_telescope",
+        "output": "assets/places/sq/sqz/aristarchos_2_3_m_telescope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:891902c80ef7964f2618ddff1e76ce65efad96cc7ad9e863934194c8c7843eb1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aristarchos_2_3_m_telescope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

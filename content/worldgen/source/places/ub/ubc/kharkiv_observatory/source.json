@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kharkiv_observatory",
+  "kind": "static-structure",
+  "title": "Kharkiv Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kharkiv_observatory",
+        "output": "assets/places/ub/ubc/kharkiv_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb7bbb09f6e5fa66e6b72e42af8d87beeac935b722cd6ec77c8376eb191f4a77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kharkiv_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "recipe",
+        "path": "models/recipe.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}
