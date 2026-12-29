@@ -126,6 +126,36 @@ export function agricultureCrops() {
     });
   return result;
 }
+/**
+ * The usual field, in meters, where the map outlines none (molen-worldgen-earth's
+ * `inferredFields`). Visual priors by how a country farms, in the classes of the crowdsourced
+ * global field-size map (Lesiv et al., Global Change Biology, 2019): over 16 hectares on the
+ * grasslands settled by survey and machine, 2.5 to 16 over most of Europe (molen's default,
+ * 160 x 320 m), under 2.5 round the Mediterranean and in the Andes, and well under one across
+ * monsoon Asia and tropical Africa. North America's Midwest and prairies were surveyed in square miles,
+ * and their fields lie on the compass still.
+ */
+const FIELD_SIZES = {
+  sections: { width: 400, length: 800, compass: true },
+  broadacre: { width: 450, length: 900 },
+  small: { width: 90, length: 180 },
+  smallholding: { width: 45, length: 100 },
+};
+const FIELDS_OF = Object.fromEntries(
+  Object.entries({
+    sections: `prairie_parkland northwoods american_desert sonoran california_chaparral corn_belt`,
+    broadacre: `steppe siberian_boreal pampas savanna australian_woodland australian_heath
+      cerrado_pampas australian_wheatbelt australian_tropical`,
+    small: `mediterranean mediterranean_basin desert montane_grassland rainforest dry_forest
+      tropical_conifers caribbean_dry_forest oceanic_tropical atlantic_lowland atlantic_pasture
+      japanese_smallholding`,
+    smallholding: `african_moist_forest african_mangrove african_savanna african_desert
+      sahelian_savanna sudanian_savanna madagascar_spiny mangrove aravalli_thorn asian_moist_forest
+      south_asian_monsoon bengal_delta east_asian_evergreen east_asian_deciduous african_moist
+      south_asian_lowland indus_gangetic east_asian_lowland east_african_highland`,
+  }).flatMap(([size, names]) => names.split(/\s+/).map((name) => [name, FIELD_SIZES[size]])),
+);
+const usualFields = (name) => (FIELDS_OF[name] ? { fields: FIELDS_OF[name] } : {});
 const mix = (...entries) => entries.map(([name, weight]) => ({ crop: cropId(name), weight }));
 export function agricultureForHabitat(name) {
   let crops = mix(['maize', 5], ['soybean', 3], ['wheat', 2], ['pasture', 1]);
@@ -163,7 +193,7 @@ export function agricultureForHabitat(name) {
     crops = mix(['pasture', 5], ['wheat', 3], ['rapeseed', 1], ['sugarcane', 1]);
     orchards = mix(['fruit', 4], ['grapes', 1]);
   }
-  return { crops, orchards, tropical };
+  return { crops, orchards, tropical, ...usualFields(name) };
 }
 
 /** The habitat whose measured cropland (ground-colors.mjs) each farming region's soil is. */
@@ -198,7 +228,13 @@ export function agricultureOverrides(regions) {
     title,
     match,
     priority,
-    agriculture: { crops: mix(...crops), orchards: mix(...orchards), tropical, ...farming },
+    agriculture: {
+      crops: mix(...crops),
+      orchards: mix(...orchards),
+      tropical,
+      ...usualFields(name),
+      ...farming,
+    },
   });
   const zone = (name, title, names, crops, orchards, tropical = false, farming = {}) => {
     const ecoregions = names.map((name) => {

@@ -842,7 +842,7 @@ export function* sampleScatterSteps(
         if (nearWater !== undefined && nearWater.get(x, z) === 0) continue;
         if (waterTooNear !== undefined && waterTooNear.get(x, z) !== 0) continue;
         const u = unit01(hash, 2);
-        let factor = request.polygons[polygonIndex]?.density ?? 1;
+        let factor = (polygon?.density ?? 1) * (polygon?.layers?.[layer] ?? 1);
         if (row !== undefined)
           factor *= Math.min(1, (rule.densityPerHectare * row.spacing * row.interval) / 10_000);
         if (rule.clustering !== undefined) {

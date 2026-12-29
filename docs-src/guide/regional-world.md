@@ -122,7 +122,13 @@ The bundled catalog's colors and densities are measured, not guessed, in its aut
 Sunlight yellows what it falls on, and the paler a surface the more: about b* 4 on leaves, 6 on grass
 and 8 on dry pasture, in the bundled catalog's own light. A color measured as reflectance would be
 drawn that much too warm, so the sources take it off first (`SUNLIGHT` in `ground-colors.mjs`, and
-the ground tone grid's `TERRAIN_GROUND_TONE.sunlight`).
+the ground tone grid's `TERRAIN_GROUND_TONE.sunlight`). A lawn keeps at least as much yellow as green:
+with all of it off, the deep green of Korea's towns came out teal.
+
+A habitat's parks are painted from parks. Read from the same pictures over open grass inside mapped
+parks (`measuredParks` in `ground-colors.mjs`), most are greener than the town's lawns and drier than a
+golf course, so a park is drawn halfway from its reading to watered turf. A reading greener than a
+course would be drawn as read; none of the 45 is (December 2026).
 
 A catalog's `waters` name rivers, lakes and bays whose color is not their habitat's. Each has a
 `path` of `[longitude, latitude]` points, a `reach` in meters to either side of it, and a `water`
@@ -313,8 +319,25 @@ therefore differs from the next, and the few trees and hedges are not crowded ou
 Lists are nearly flat for the same reason.
 
 Limits: hedge runs are placed like any other plant, at a random bearing, and do not follow a lot
-line or a fence. Blossom on shrubs and beds does not follow the month. Planting follows mapped
-land use, so a yard mapped as nothing in particular gets verge grass, not a garden.
+line or a fence. Blossom on shrubs and beds does not follow the month.
+
+### Town trees
+
+Much of the world's towns have buildings on the map and no land use beneath them, and the wild
+plants of the country round them are not what grows there: over central Medellín, forest on the
+basemap's zoom-7 cover, stood a thousand rainforest trees to each zoom-15 tile, crowns wider than the
+houses. So unmapped ground where buildings cover 6% or more (`TOWN_GROUND_COVERAGE`; a hamlet's
+street is 4–5%, a village 8–15%) is planted as `residential`: the region's town trees at the share
+seen over built-up ground, and a quarter of a garden's shrubs and beds (`TOWN_GARDEN`), since much
+of that ground is courts, lots and streets the map lacks. It thins as the ground is paved over, down
+to nothing in a dense block; where a canopy grid saw the trees, they stand as seen. Mapped land, and woods a
+land-cover grid saw between the houses, keep their own plants, and the ground's color is unchanged.
+
+A forest habitat names its towns' trees apart from its woods' (`parkTrees`, `homeTrees` in
+`build-catalog.mjs`). Meta and WRI's canopy height map over the built-up ground of 850 zoom-12 tiles
+finds a town's taller trees much the same everywhere: 6 to 10 m in the middle case, 10 to 18 m in the
+leafiest tenth. So a tropical town plants avenue evergreens, fruit trees and palms, with a rain tree
+or a fig here and there in its parks, whatever stands in the forest beyond it.
 
 ### Tufts of grass
 
@@ -555,6 +578,13 @@ render and rubble stone under barrel tile; the Cyclades' limewash under
 flat roofs; the Maghreb's and South Asia's render under roof terraces; sub-Saharan Africa's and
 the Pacific's under corrugated sheet.
 
+A flat roof has the color of its deck (`deck` in `architecture-styles.mjs`). The named styles below
+that American, Japanese and new city centres are made of have white coatings, pale membranes and
+gravel, in the shares read roof by roof in Washington, St. Louis and Nara; terraces are limed or tiled
+round the Mediterranean and in Arabia, earth in Iran and the Sahel, dusty concrete in South Asia,
+weathered concrete in Latin America and Southeast Asia, some of it sealed in red in Mexico (Sentinel-2
+over quarters that are nearly all roof); and the rest keep the middling greys of a northern block.
+
 A family also says which roof forms its houses take, whether they carry a front gable, and what
 they are glazed with, since a street's silhouette and its windows place it as surely as its
 walls. Houses are hipped more often than gabled in Florida, California, Hawaii, Australia and
@@ -664,6 +694,32 @@ public buildings and two rows in five are, and detached houses stay the family's
 map gives a use (a bank, a hotel, a museum, a ministry) are built in the place's styles too; a
 station, a mall or a sports hall keeps an exterior of its own.
 
+A place's mix goes by the age of its whole region's housing, and most of the world's housing is
+young, which is right for a street picked at random and wrong inside Évora's walls or on Lijiang's
+lanes. So 268 historic centres that still stand (UNESCO's inscribed centres, and others widely
+described as preserved) have mixes of their own, made from their region's: the same styles, two thirds
+of the buildings from before 1919, and little that is plainly modern among the rest. Their circles
+are drawn close round the walls or the old grid, and are `centre` from edge to edge: a small house in
+an old quarter is a house of its center, not of its suburbs. The table is `architecture-old-towns.mjs`;
+a town needs only a name, a position and a reach there, unless the houses its region builds today are
+not its old ones: then the entry names those (`old`), and what has been built in their form since (`since`).
+
+Old streets are often mapped a block at a time, one outline with no name, height or use round a dozen
+houses and their courts: half of the building area in York and Edinburgh, two fifths in Venice and
+Matera, a third in Mexico City. Drawn as mapped, each was a hall under one flat roof. In a dense
+centre whose town is not tall, such an outline is cut into plots about as large as the houses round it
+(`divideBlocks` in `block-plots.ts`), and every plot is a building from there on, with its own style,
+color, storeys, roof and party walls, stepping down a hill on its own ground. Cuts run back from the
+street and fall on the outline's own jogs where it has some near; plots with no street or court are
+low back buildings. An outline that is named, has building parts inside it, or stands on a works' or a
+school's land, stays whole; a few houses mapped inside one keep their ground, and the rest is cut
+round them. One with a height or a floor count stays whole too, unless the town is mapped by the
+block. In Toledo and York large jogged outlines are half of all building area, and "4 floors" on one
+says how tall the street is; in Paris, Milan or Prague they are 10 to 20 % of it, palaces and other
+large buildings. A block too large for any one map tile to hold (a hillside of Matera, a quarter of
+Toledo) is cut by each tile for its own side, up to the tile's edge, where both close it with a blank
+wall.
+
 The shares are an estimate, built from two parts that can be corrected apart. How old a place's
 buildings are comes from a census where an open one was read (the 2021 EU census for much of
 Europe, the American Community Survey for the United States) and is a judgement elsewhere. Which
@@ -758,7 +814,28 @@ The pure `prepareAgricultureTile` adapter derives matching surface and scatter p
 workers and the renderer. It retains holes, rejects roads/buildings/water and steep slopes,
 reserves headlands, aligns plants to world-anchored rows, and excludes competing wild brush
 inside cultivated fields. Known field identifiers retain their variation across clipping;
-a supplied full-field anchor also stabilizes regional selection. Unnamed polygons are divided
+a supplied full-field anchor also stabilizes regional selection.
+
+Farmland that only a land-cover classification saw has no fields in it: it is a stain cut at the
+tile's edge. From zoom 13 it is divided the way farmed country looks from the air (`inferredFields`):
+neighborhoods some four fields across, each with fields lying its own way, or all on the compass
+where the land was surveyed in square miles. A profile's `fields` (`{ width, length, compass }` in
+meters) is the region's usual field, 160 × 320 m by default: 400 × 800 m on the compass in the
+Midwest, 45 × 100 m across monsoon Asia. Neighborhoods are a world grid with its corners moved, so
+tiles agree across an edge, and a tile that would hold more than some 400 fields joins them in blocks. Fields are
+cut round the woods, scrub and water inside the farmland, and a scrap of farmland under a hectare is
+left as the ground round it.
+A coarser tile keeps the farmland's color. What a land-cover grid calls farmland was seen plowed, so it
+draws no pasture.
+
+A mapped outline is divided the same way when it is far larger than a field: four of the region's
+usual fields, or, where fields are too large for a fine tile to hold that many, nine tenths of the
+tile. Mappers often draw the farmland of a whole commune as one shape: in Beauce, Picardy,
+Lincolnshire and Skåne a single outline fills a zoom-15 tile, and was one crop to the horizon.
+Outlines the size of a field, an authority's parcels (`agriculture.fieldId`), orchards, vineyards and
+the smallholdings' own plots stay as they are.
+
+Other unnamed polygons are divided
 on a fixed projected grid, clipped to agricultural land. These visual divisions are not surveyed
 parcels. Derived `cultivation` metadata records recipe, `mapped`/`classified`/`inferred` evidence,
 source, observation year where known, growth stage and row angle.

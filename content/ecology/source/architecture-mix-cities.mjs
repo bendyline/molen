@@ -2795,17 +2795,18 @@ export const cityMixes = [
     source: 'estimate',
     old: built(
       {
-        spanish_colonial: 56,
+        mexican_terrace: 46,
+        spanish_colonial: 10,
         spanish_portales: 26,
         rioplatense_italianate: 10,
         neoclassical_street: 8,
       },
-      { spanish_colonial: 88, local: 12 },
+      { mexican_terrace: 74, spanish_colonial: 14, local: 12 },
       { spanish_portales: 60, neoclassical_palace: 40 },
     ),
     mid: built(
-      { spanish_colonial: 45, art_deco: 25, mission_revival: 30 },
-      { spanish_colonial: 60, local: 40 },
+      { mexican_terrace: 45, art_deco: 25, mission_revival: 30 },
+      { mexican_terrace: 60, local: 40 },
       { spanish_portales: 55, stripped_classical: 45 },
     ),
     post: postLatin,

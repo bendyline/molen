@@ -45,7 +45,8 @@ function hasEdgeOnLine(ring: readonly TerrainSemanticPoint[], axis: 0 | 1, value
   return false;
 }
 
-function seamEdgesOf(ring: readonly TerrainSemanticPoint[]): number[] {
+/** The edges of a ring clipped to the tile that lie on the tile's sides. */
+export function seamEdgesOf(ring: readonly TerrainSemanticPoint[]): number[] {
   const seams: number[] = [];
   for (let index = 0; index < ring.length; index++) {
     const a = ring[index] as TerrainSemanticPoint;

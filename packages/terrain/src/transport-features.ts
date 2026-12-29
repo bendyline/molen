@@ -12,6 +12,12 @@ export type TransportKind = 'street' | 'service' | 'path' | 'rail' | 'motorway';
 export const ROAD_SURFACE_LIFT = 0.32;
 /** Height of a painted path surface above the rendered terrain, in metres. */
 export const PATH_SURFACE_LIFT = 0.43;
+/**
+ * Height of water mapped as a line (a stream, a ditch, a narrow canal) above the rendered terrain,
+ * in metres: over the land cover (0.18), so it lies in the grass, and under every street and path,
+ * so one that crosses it with no bridge mapped carries over it as over a culvert.
+ */
+export const WATERWAY_SURFACE_LIFT = 0.24;
 /** Extra height the painter adds to a bridge road's nominal elevation, in metres. */
 export const BRIDGE_SURFACE_LIFT = 4;
 
@@ -98,7 +104,8 @@ export function isArterialRoad(category: string, width: number): boolean {
 }
 
 /**
- * Merge features whose properties are identical (ignoring `id`), concatenating their lines.
+ * Merge features whose properties are identical (ignoring `id`, and `access`, which says who may
+ * use a way and not what it looks like), concatenating their lines.
  * Protomaps splits one road into many features; grouping lets fragments join end to end.
  */
 export function groupTransportationFeatures(
@@ -106,7 +113,7 @@ export function groupTransportationFeatures(
 ): TerrainTransportationFeature[] {
   const groups = new Map<string, TerrainTransportationFeature>();
   for (const feature of features) {
-    const { id: _id, lines, ...properties } = feature;
+    const { id: _id, access: _access, lines, ...properties } = feature;
     const key = JSON.stringify(properties);
     const group = groups.get(key);
     if (group) group.lines.push(...lines);

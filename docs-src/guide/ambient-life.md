@@ -102,6 +102,13 @@ The network is built into a lane graph when it is added:
   and one is a major road. An arm with a `stop` or `yield` sign gives way, and so does a service
   road or a link where it joins a street. Elsewhere cars take the junction in arrival order, one
   conflicting movement at a time.
+- **Airports.** In map tiles, traffic keeps off an airfield's own roads, which maps draw as service
+  roads beside, across and along the taxiways. A service road, or a minor road whose `access` is
+  closed to the public (`no`, `private`), carries no lanes within an aircraft's clearance of a
+  runway (`terrainRunwayStripHalfWidth`) or a taxiway (`terrainTaxiwayReach`). Nor do the closed
+  roads it leads to, or any part no public road reaches. Terminal loops, car parks and public roads
+  keep their traffic, even a street that crosses a taxiway at grade, and so does a tunnel under one.
+  `network.airsideRoadAt(x, z, radius)` still finds the nearest airside road for a host's own car.
 - **Tunnels** keep their traffic. A tile's `tunnelFloorAt(x, z)` gives the floor of the bore the
   host draws for a tunnel way (the Earth view passes `sampleTerrainTunnelFloor`): that way's
   edge is `bored`, its heights are the bore's floor, and its agents are drawn in it like any

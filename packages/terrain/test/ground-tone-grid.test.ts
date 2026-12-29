@@ -72,8 +72,8 @@ describe('ground tone grid', () => {
       THREE.LinearSRGBColorSpace,
     );
     // Reflectance of L* 40, a* 4, b* 20 is #705b3e; a palette holds it lighter and more colorful,
-    // less the yellow sunlight adds.
-    expect(color.getHexString()).toBe('877156');
+    // less the yellow and the little red sunlight adds.
+    expect(color.getHexString()).toBe('847256');
     expect(() => decodeGroundToneGrid({ ...grid(2, 4), runs: [2, 40] })).toThrow(
       'Incomplete ground tone RLE',
     );
@@ -245,7 +245,7 @@ describe('painting with ground tone', () => {
 
   it('moves a palette color toward the one seen, by its class', () => {
     const [plain, seen] = [false, true].map((on) => paint({ class: 'grassland' }, on));
-    const brown = new THREE.Color('#877156').toArray();
+    const brown = new THREE.Color('#847256').toArray();
     const share = terrainGroundToneShare('grassland');
     for (let i = 0; i < 3; i++) {
       const [from, to] = [plain?.[i] as number, brown[i] as number];
@@ -257,13 +257,14 @@ describe('painting with ground tone', () => {
     expect(terrainGroundToneShare('toString')).toBe(0);
   });
 
-  it('leaves a crop its own color', () => {
+  it('takes a crop half way, so fields keep apart in the color of their country', () => {
     const cultivation = {
       cropId: 'wheat',
       color: '#a09040',
     } as unknown as NonNullable<TerrainLandcoverFeature['cultivation']>;
-    expect(paint({ class: 'farmland', cultivation }, true)).toEqual(
-      paint({ class: 'farmland', cultivation }, false),
-    );
+    const [own, seen] = [false, true].map((on) => paint({ class: 'farmland', cultivation }, on));
+    const brown = new THREE.Color('#847256').toArray();
+    for (let i = 0; i < 3; i++)
+      expect(seen?.[i]).toBeCloseTo(((own?.[i] as number) + (brown[i] as number)) / 2, 2);
   });
 });

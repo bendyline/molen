@@ -10,6 +10,7 @@ import {
   type VehicleEnvironment,
   VehicleInput,
   type VehicleInputData,
+  VehicleState,
   type VehicleStateData,
   vehicleMounts,
   vehicleRotation,
@@ -319,5 +320,39 @@ describe('car tire and chassis dynamics', () => {
     w.stepN(120);
     expect(heard.length).toBeGreaterThan(0);
     expect(w.get('car', Transform)?.pos[2]).toBeLessThan(6);
+  });
+
+  it.each([
+    ['level ground', () => 0],
+    // Held on its brakes on a hill, a car leans on its springs at rest.
+    ['a hill', (_x: number, z: number) => 0.1 * z],
+  ])('sleeps on %s only once its body has come to rest on its springs', (_name, groundHeight) => {
+    const w = new World({ tickRate: 60 });
+    installVehicles(w, { groundHeight });
+    w.spawnRaw(
+      {
+        transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
+        vehicle: molenVehicle('molen.entities.vehicle.sedan'),
+        vehicleState: { ...initialVehicleState(), speed: 8 },
+      },
+      'car',
+    );
+    // Nobody aboard: it brakes to a stand by itself.
+    let stoppedAt = 0;
+    for (let tick = 1; tick <= 600 && stoppedAt === 0; tick++) {
+      w.step();
+      if (w.get('car', VehicleState)?.speed === 0) stoppedAt = tick;
+    }
+    expect(stoppedAt).toBeGreaterThan(0);
+    const diving = w.get('car', VehicleState)?.bodyPitch ?? 0;
+    // A stopped car rocks back within a couple of seconds, and is stepped no more after that.
+    w.stepN(180);
+    const rested = w.get('car', VehicleState);
+    expect(Math.abs((rested?.bodyPitch ?? 0) - diving)).toBeGreaterThan(0.005);
+    expect(rested?.bodyHeaveRate).toBe(0);
+    expect(rested?.bodyPitchRate).toBe(0);
+    expect(rested?.bodyRollRate).toBe(0);
+    w.stepN(60);
+    expect(w.get('car', VehicleState)).toBe(rested);
   });
 });

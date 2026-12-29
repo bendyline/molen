@@ -121,6 +121,9 @@ interface TileRecord {
   pois: WorldPoi[];
   runways: TransportRunway[];
   crossings: string[];
+  /** Roads behind an airport's fence, which carry no lanes, and the ground under them. */
+  airside: Point2[][];
+  heightAt: (x: number, z: number) => number;
   degraded: boolean;
   rect?: [number, number, number, number];
 }
@@ -332,7 +335,10 @@ export class TransportNetwork implements GraphStore {
       this.gradedTiles.set(input.features, graded);
     }
     const features = graded.features;
-    const { drafts, runways } = featureDrafts({ ...input, features }, { tunnels: this.tunnels });
+    const { drafts, runways, airside } = featureDrafts(
+      { ...input, features },
+      { tunnels: this.tunnels },
+    );
     for (const draft of drafts) draft.drivingSide = input.drivingSide ?? this.traffic;
     const pois = tilePois(input.pois, input.origin, input.tileSize, input.bounds);
     const rect: [number, number, number, number] = input.bounds
@@ -352,6 +358,7 @@ export class TransportNetwork implements GraphStore {
       input.sidewalks !== false,
       rect,
       input.tunnelFloorAt,
+      airside,
     );
   }
 
@@ -452,6 +459,7 @@ export class TransportNetwork implements GraphStore {
     sidewalksWanted: boolean,
     rect: [number, number, number, number] | undefined,
     tunnelFloorAt?: (x: number, z: number) => number | undefined,
+    airside: Point2[][] = [],
   ): void {
     // Sidewalks and crossings ride on road edges, so walkers need the road graph too.
     const drafts = allDrafts.filter(
@@ -473,6 +481,8 @@ export class TransportNetwork implements GraphStore {
         y: heightAt((r.a[0] + r.b[0]) / 2, (r.a[1] + r.b[1]) / 2),
       })),
       crossings: [],
+      airside,
+      heightAt,
       degraded: split.degraded,
       ...(rect !== undefined ? { rect } : {}),
     };
@@ -916,6 +926,38 @@ export class TransportNetwork implements GraphStore {
       }
     }
     return best;
+  }
+
+  /**
+   * The nearest point, within `radius`, of a road behind an airport's fence (airside.ts): its
+   * surface height, the road's direction and how far away it is. No lane runs there, so traffic
+   * never does; a host putting a player's own car on the nearest road may still use it.
+   */
+  airsideRoadAt(
+    x: number,
+    z: number,
+    radius = 20,
+  ): { x: number; y: number; z: number; dx: number; dz: number; distance: number } | undefined {
+    let best:
+      | { x: number; z: number; dx: number; dz: number; distance: number; tile: TileRecord }
+      | undefined;
+    for (const tile of this.tiles.values())
+      for (const line of tile.airside)
+        for (let i = 1; i < line.length; i++) {
+          const [ax, az] = line[i - 1] as Point2;
+          const [bx, bz] = line[i] as Point2;
+          const length = dmath.hypot(bx - ax, bz - az);
+          if (length < 1e-6) continue;
+          const dx = (bx - ax) / length;
+          const dz = (bz - az) / length;
+          const along = dmath.clamp((x - ax) * dx + (z - az) * dz, 0, length);
+          const distance = dmath.hypot(x - ax - dx * along, z - az - dz * along);
+          if (distance > radius || (best !== undefined && distance >= best.distance)) continue;
+          best = { x: ax + dx * along, z: az + dz * along, dx, dz, distance, tile };
+        }
+    if (best === undefined) return undefined;
+    const { tile, ...road } = best;
+    return { ...road, y: tile.heightAt(road.x, road.z) + ROAD_SURFACE_LIFT };
   }
 
   /** The network's sizes, without the walks `stats()` makes. */

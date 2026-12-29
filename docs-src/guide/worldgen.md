@@ -368,7 +368,9 @@ style version, or the seed scheme is the only way to re-roll a world.
 
 A scatter rule set maps land labels to weighted species with density per hectare, clustering noise,
 slope and altitude limits, clearances from roads, buildings, and water, and a keep fraction per
-detail tier. It also carries the surface colors the land-classification layer paints. Rules bind
+detail tier. A polygon may ask for more or less of everything (`density`) or of one layer's rules
+(`layers`), as a town's yards hold their trees and few garden plants. The set also carries the surface
+colors the land-classification layer paints. Rules bind
 builtin procedural species, model ids from the pack, or an imported namespace such as `molen.entities`.
 
 A road's clearance is for traffic and sight lines, so exclusions of kind `paths` (footpaths,
@@ -725,7 +727,7 @@ The lower-level renderer and tile generator opt in with the same option. The exp
 Infill makes one row of lots on each side of residential, minor and collector streets. Frontage
 anchors repeat every 16 projected meters, with small gaps and varied widths. Every lot reserves an
 unobstructed approach from its street to its entrance or garage; homes never form landlocked rows
-inside a block. Visible ground-following paths and driveways connect the entrances to the roadside.
+inside a block, but for the packed quarters below. Visible ground-following paths and driveways connect the entrances to the roadside.
 Separately mapped sidewalks move the building setback behind the sidewalk while retaining access.
 Inferred homes without an attached garage also receive a simple driveway to the front of the
 house when the corridor is clear. Garage approaches and paths connect to the roadside. Weighted
@@ -795,6 +797,17 @@ are party walls (`partyEdges`), and its style is the one the region's rules give
 `terrace`. The default catalog builds rows in most of the world: a Moroccan medina, a British
 terrace, Hanoi's tube houses and a Mexican street of continuous fronts are not suburbs. North
 America, Australia and the Pacific keep houses in yards.
+
+Blocks of rows may also have **rows behind the street's own** (`BACK_ROWS`), one behind the other
+across courts of 3 to 6 m: one row where the built-up evidence has 20% more of the ground built
+than the map, two from 27% and three from 35%. A walled quarter is houses from lane to lane, and
+some of the largest are hardly mapped: satellites have 33 to 43% of old Yazd, Kashan and Isfahan
+built and the map 2 to 6% (December 2026), and a row to each street left them rings of houses round
+bare ground. The same blocks have houses along their **lanes** (`LANES`: footways, pedestrian ways,
+alleys and service lanes), wall to wall and about 4 m apart, since those are the streets of a quarter
+older than cars: one zoom-15 tile of Fez has 27 km of them and 5 km of streets. A lot on a street
+comes before one on a lane, and both before a row behind; all give way to whatever is mapped. A
+suburb's paths still run between back gardens, and a tile without evidence has only its streets' lots.
 
 The regional style's optional `lotPlans` weights select reusable, resizable plans: `cottage`
 (recessed porch), `ranch` (L-shaped), `front-garage`, `side-garage`, `courtyard`, `compact`, and

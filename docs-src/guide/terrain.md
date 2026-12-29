@@ -584,7 +584,9 @@ ancestor's natural cover (forest, wood, scrub, grassland, barren, glacier) clipp
 land use (`createClassifiedCoverTileEnricher`, on by default for `protomaps-basemap@1` land cover;
 `classifiedCover: false` turns it off, `{ level, classes }` sets another sidecar's level or the
 classes). Mapped outlines and retrieved agriculture cells win wherever they lie: the painter's
-`orderLandcover` puts classified cover beneath every mapped class, scatter places by list order,
+`orderLandcover` puts classified cover beneath every mapped class (a land-cover grid's above the
+basemap's, its classes in the grid's own order and not by size, since each lies on the one before it),
+scatter places by list order,
 and wildlife reads it only where nothing mapped names the ground. Classified farmland and urban
 areas stay at the coarse levels (fields would be ruled across villages from a kilometre-scale
 raster), and human-feature tiles never get the cover: building infill keeps clear of non-open land,
@@ -592,7 +594,9 @@ and a kilometre-scale polygon over a village would stop its houses being invente
 woodland (`TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES`: forest, wood) also paves over with building
 coverage, as unmapped ground does (`urbanGround`): the zoom-7 cover over a city in a wooded region
 says forest (all of Seattle, downtown included), and drawn as forest it left a green margin
-between every sidewalk and building line. Classified scrub and grassland keep their class, since
+between every sidewalk and building line. Plants follow: where buildings stand close enough to be a
+town, scatter plants the unmapped ground as residential land, over the zoom-7 cover and under a
+land-cover grid's finer woods (`isTerrainCoverGridFeature`; [town trees](regional-world.md#town-trees)). Classified scrub and grassland keep their class, since
 scatter's shrub crowns and the turf mask read a polygon's class alone.
 
 The zoom-7 classification is generalized too, and its polygons stop short of the coast: on Oʻahu
@@ -709,6 +713,15 @@ stride from the quay. A shore whose land side lies inside another of the tile's 
 mouth drawn over the sea) is no shore. Ground wholly under a water body's lowest surface is left
 uncut only when it is more than 2 m down, deeper than anyone stands. Streams drawn as ribbons are
 tagged `waterway`, not `water`: waded on the ground beneath them, and never sailed.
+
+Water mapped as a line (streams, ditches, narrow canals) is draped on the rendered ground like a
+road, `WATERWAY_SURFACE_LIFT` (0.24 m) above it: over the land cover (0.18 m), so it lies in the
+grass, and under every street and path (0.32 m and up), so one that crosses it with no bridge mapped
+carries over it as over a culvert. `waterwayOffset` sets another lift; `waterOffset` lifts only
+water mapped as an area, over its own level. With distance the ribbon is drawn a little higher
+(`WATERWAY_DISTANCE_LIFT`, 0.2 mm a metre, about a quarter of a pixel): a GPU cannot tell the
+ribbon's few centimetres over the land cover apart from far away, and streams on a distant hillside
+broke into dashes.
 
 For the standard path, `createTerrainPackageSemanticLayers` opens every optional sidecar and returns
 classification, hydrology, and human-feature layers ready for
@@ -979,6 +992,8 @@ palette still tell a field from a hedge.
 
 The painter moves open ground toward it by class (`terrainGroundToneShare`): grass and fields 85% of
 the way, scrub and bare ground 60%, gardens and parks 40%, a golf course 20%, and paving not at all.
+A cultivated field goes half way from its crop's color (`TERRAIN_FIELD_TONE_SHARE`): a crop has one
+color for the world, and the tone is what the fields of that country look like together.
 Turf tufts follow, or a dry hill would grow green ones. Reflectance is darker and duller than a
 palette's colors, which leave the shade between plants to the renderer, and the World's own sun
 yellows what it lights, so `TERRAIN_GROUND_TONE` lifts a tone and takes that yellow off first. Tiles coarser than the grid's level keep the palette.
@@ -1028,6 +1043,19 @@ palette's `urban_ground` color. Nobody paves under a closed canopy, so where the
 evidence sees the ground more than half under crowns (all of it by 85%, `TERRAIN_SHADED_GROUND`) it
 stays unpaved, and grey unmapped ground takes the palette's `park` color (`urbanGround.shaded`): a
 temple's wood in a Japanese city is not a plaza.
+
+Between its paving and its lawns a town has worn ground: drives, patios, trodden paths, thin grass. On
+residential and unmapped land that ground takes the palette's `yard` color where it has one, a share
+rising with the building coverage to 45% (`TERRAIN_YARD_GROUND`; the table there compares 1,401
+zoom-15 tiles in towns of every region with ESA WorldCover). A mapped works, shopping center, school
+or base is not one slab either: a palette gives those classes the color of their yards, and
+`TERRAIN_WORKING_GROUND` says how much of the open ground is yard, from a quarter of a quarry with
+nothing built on it to all of a built-up works. The rest is the town's ground (`residential`).
+`urbanGround.yards` and `urbanGround.working` name other palette labels for the two, or `false` to
+leave the ground as mapped.
+
+A palette may also color a class its appearance does not show (`landcoverColorLabel`): a golf course
+is grass to walk and drive on, and `golf_course` in a palette keeps it watered in a dry country.
 
 Steep ground (`steepGround`, on in Earth views) shows rock: past 34 degrees every other land cover
 gives way to the palette's `bare_rock`, and by 48 it is all rock (`TERRAIN_STEEP_GROUND`; 8 degrees

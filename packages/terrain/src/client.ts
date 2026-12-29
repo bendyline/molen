@@ -492,6 +492,7 @@ export { createGroundToneTileEnricher } from './ground-tone-client';
 export {
   decodeGroundToneGrid,
   sampleTerrainGroundTone,
+  TERRAIN_FIELD_TONE_SHARE,
   TERRAIN_GROUND_TONE,
   type TerrainGroundTone,
   type TerrainGroundToneGrid,

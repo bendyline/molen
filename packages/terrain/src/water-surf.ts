@@ -10,6 +10,7 @@ import type * as THREE from 'three';
 import type { Node } from 'three/webgpu';
 import {
   WATER_CALM_ATTRIBUTE,
+  WATER_CALM_LINE,
   WATER_SHORE_ATTRIBUTE,
   WATER_SHORE_DETAIL,
   WATER_SHORE_RANGE,
@@ -99,6 +100,18 @@ export function updateWaterSurf(
   );
 }
 
+/**
+ * How much higher a waterway's ribbon is drawn for each metre it is from the camera, in metres. Up
+ * close it lies a few centimetres over the land cover (WATERWAY_SURFACE_LIFT), which is less than a
+ * GPU can tell apart far away: corners snap to a sixteenth of a pixel on some (Apple's), and on a
+ * ribbon a pixel wide that shifts its depth by more than the gap, so streams on a hillside a
+ * kilometre off were drawn as dashes (December 2026). This stays about a quarter of a pixel at any
+ * distance, too little to see as height, and keeps a stream under the road over it to some 400 m.
+ */
+export const WATERWAY_DISTANCE_LIFT = 0.0002;
+/** Between still water's calm (1) and a line's (WATER_CALM_LINE). */
+const LINE_CALM = (1 + WATER_CALM_LINE) / 2;
+
 /** Declarations, and the assignments to make after `#include <begin_vertex>`. */
 export const WATER_SURF_VERTEX_GLSL: string = /* glsl */ `
   attribute vec4 ${WATER_SHORE_ATTRIBUTE};
@@ -109,7 +122,21 @@ export const WATER_SURF_VERTEX_GLSL: string = /* glsl */ `
 export const WATER_SURF_VERTEX_MAIN_GLSL: string = /* glsl */ `
   vTerrainWaterShore = ${WATER_SHORE_ATTRIBUTE};
   vTerrainWaterCalm = ${WATER_CALM_ATTRIBUTE};
+  if (${WATER_CALM_ATTRIBUTE} > ${literal(LINE_CALM)})
+    transformed.y += ${literal(WATERWAY_DISTANCE_LIFT)} * length((modelViewMatrix * vec4(transformed, 1.0)).xyz);
 `;
+
+/** The same lift for a node material: its `positionNode`. */
+export function waterwayPositionNode(tsl: Tsl): Node<'vec3'> {
+  const { attribute, modelViewMatrix, positionLocal, step, vec3, vec4 } = tsl;
+  const calm = attribute(WATER_CALM_ATTRIBUTE, 'float') as unknown as Node<'float'>;
+  // Not `positionView`: it is computed once, and the vertex's own must be the lifted one.
+  const distance = modelViewMatrix.mul(vec4(positionLocal, 1)).xyz.length();
+  // No `select`: three would first read the position inside its branch, and all other water, on
+  // the other one, was left without a position and not drawn.
+  const lift = step(LINE_CALM, calm).mul(distance).mul(WATERWAY_DISTANCE_LIFT);
+  return positionLocal.add(vec3(0, lift, 0)) as unknown as Node<'vec3'>;
+}
 
 /**
  * Needs WATER_RIPPLES_GLSL (its texture) first. `terrainWaterSurf` returns foam cover, the

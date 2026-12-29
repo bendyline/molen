@@ -858,6 +858,27 @@ describe('scatter sampling', () => {
     for (const models of byQuarter.values()) expect(models.size).toBeLessThanOrEqual(2);
     // And the pool caps its own instances.
     expect(count(garden(run({ maxGardenInstances: 50, maxGardenModels: 16 })))).toBe(50);
+    // Ground may hold its trees and few garden plants: a layer's share is that layer's alone.
+    // A hectare of it, so no count reaches the document's own cap.
+    const [full, sparse] = [1, 0.25].map((share) => {
+      const plot = request([0, 0, 100, 100]);
+      return samplePlacements({
+        request: {
+          ...plot,
+          polygons: plot.polygons.map((polygon) => ({ ...polygon, layers: { garden: share } })),
+        },
+        doc: planted,
+        pack: identity,
+        ground: FLAT_GROUND,
+        budget: { ...budget, maxGardenInstances: 100_000, maxGardenModels: 16 },
+        tier: 0,
+      });
+    }) as [PlacementSet[], PlacementSet[]];
+    const share = count(garden(sparse)) / count(garden(full));
+    expect(share).toBeGreaterThan(0.2);
+    expect(share).toBeLessThan(0.3);
+    const rest = (sets: PlacementSet[]) => positions(sets.filter((set) => !garden([set]).length));
+    expect(rest(sparse)).toEqual(rest(full));
   });
 });
 

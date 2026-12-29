@@ -27,7 +27,7 @@ import { createRegionalEnvironment } from '../src/kernel/regional-environment';
 import { createRegionalStyles, styleMixRules } from '../src/kernel/regional-styles';
 import { semanticTileToBatch } from '../src/kernel/semantic-adapter';
 import { streetFronts } from '../src/kernel/street-fronts';
-import { CORE_SETTING, townSettings } from '../src/kernel/town-setting';
+import { CORE_SETTING, DOWNTOWN_SETTING, townSettings } from '../src/kernel/town-setting';
 import { loadDefaultAtlas, loadDefaultPack } from './helpers/pack';
 
 const pack = await loadDefaultPack();
@@ -332,7 +332,7 @@ describe('the world’s architectural styles', () => {
     ['Singapore', 103.844, 1.283, 'straits_shophouse', 0.15, ['haussmann', 'georgian_terrace']],
     ['Chicago', -87.63, 41.881, 'chicago_commercial', 0.1, ['haussmann', 'straits_shophouse']],
     ['San Francisco', -122.42, 37.76, 'bay_victorian', 0.2, ['triple_decker', 'haussmann']],
-    ['Mexico City', -99.137, 19.433, 'spanish_portales', 0.1, ['bay_victorian', 'brownstone_row']],
+    ['Mexico City', -99.137, 19.433, 'mexican_terrace', 0.2, ['bay_victorian', 'brownstone_row']],
     ['Lima', -77.032, -12.047, 'limeno_balcony', 0.15, ['bay_victorian', 'victorian_commercial']],
     ['Cairo', 31.243, 30.049, 'pera_apartment', 0.15, ['roshan_house', 'brownstone_row']],
     ['Yerevan', 44.513, 40.179, 'armenian_tuff', 0.35, ['roshan_house', 'glass_tower']],
@@ -348,6 +348,30 @@ describe('the world’s architectural styles', () => {
     expect(found.size).toBeGreaterThan(4);
     expect(Math.max(...found.values())).toBeLessThan(0.75);
     expect(found.get('local') ?? 0).toBeLessThan(0.5);
+  });
+
+  // An old centre's small houses in a region whose towns are modern stood as its suburbs do.
+  it.each([
+    ['Évora', -7.908, 38.571],
+    ['Puebla', -98.198, 19.044],
+    ['York', -1.082, 53.96],
+    ['Bukhara', 64.414, 39.775],
+    ['Kathmandu', 85.307, 27.704],
+    ['Lijiang', 100.234, 26.873],
+    ['Havana', -82.352, 23.138],
+  ])('keeps the old houses inside the old streets of %s', (_, lon, lat) => {
+    const [x, z] = projectWgs84(lon, lat);
+    expect(environment.downtownAt(x, z)).toBe(true);
+    for (const over of [{}, { levels: 2, areaM2: 110, perimeterM: 43 }]) {
+      const found = shares(rulesAt(lon, lat), { setting: DOWNTOWN_SETTING, ...over });
+      const all = [...found.values()].reduce((sum, share) => sum + share, 0);
+      expect(all).toBeCloseTo(1, 3);
+      const modern = ['postwar_modern', 'contemporary_infill', 'danwei_block', 'glass_tower'];
+      const late = modern.reduce((sum, style) => sum + (found.get(style) ?? 0), 0);
+      expect(late, JSON.stringify([...found])).toBeLessThan(0.2);
+      // Its own styles, not only the plain houses of the region.
+      expect(found.get('local') ?? 0).toBeLessThan(0.75);
+    }
   });
 
   it('builds towers in styles that reach them, wherever the city', () => {
@@ -600,7 +624,7 @@ describe('a mapped town through the adapter', () => {
     };
     const named = (lots: ReturnType<typeof lotsAt>) =>
       lots.filter((entry) => entry.style?.includes('.world.'));
-    const downtown = lotsAt(77.23, 28.655);
+    const downtown = lotsAt(80.935, 26.838);
     const suburb = lotsAt(77.45, 28.5);
     expect(downtown.length).toBeGreaterThan(30);
     expect(suburb.length).toBeGreaterThan(30);

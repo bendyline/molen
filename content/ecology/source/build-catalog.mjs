@@ -31,7 +31,9 @@ import {
   mixed,
   paintedGround,
   paintedSoil,
+  turfColor,
 } from './ground-colors.mjs';
+import { fromLab, toLab } from './lab.mjs';
 import { croppedTones, plantedTones } from './leaf-tones.mjs';
 import { plantVariants } from './plant-variants.mjs';
 import { measuredCourses, measuredPond, measuredWater, waterTint } from './water-colors.mjs';
@@ -1570,6 +1572,26 @@ const sahelTowns = africanEarth(dry, {
   paved: '#936b57',
 });
 const cold = colors('#929b81', '#57745d', '#9eaa85');
+// What towns plant where the wild canopy is a forest's. Meta and WRI's 1 m canopy map over the
+// built-up ground of 850 zoom-12 tiles (December 2026) finds the taller trees of a town, the 95th
+// percentile in each 150 m, much the same everywhere: 6 to 10 m in the middle case (12 m in the
+// northeastern United States and round Puget Sound) and 10 to 18 m in the leafiest tenth. The
+// rainforest's own trees stood 24 m and 35 m high over tropical streets, crowns wider than the
+// houses. Rain trees and figs keep a small part in the parks.
+const TROPICAL_TOWNS = {
+  parkTrees: [
+    ['avenue_evergreen', 4],
+    ['tropical_understory', 4],
+    ['coconut', 1.5],
+    ['tropical_canopy', 0.5],
+  ],
+  homeTrees: [
+    ['tropical_understory', 4],
+    ['avenue_evergreen', 2],
+    ['fruit_tree', 2],
+    ['coconut', 1.5],
+  ],
+};
 habitat('ice', 'Bare rock and ice', { biomes: [0] }, [], [], [], {
   forestDensity: 0,
   openDensity: 0,
@@ -1584,7 +1606,7 @@ habitat(
   [['tropical_canopy', 5], 'tropical_emergent', 'forest_palm'],
   ['tropical_understory'],
   ['fern'],
-  { surface: wet, forestDensity: 190 },
+  { surface: wet, forestDensity: 190, ...TROPICAL_TOWNS },
 );
 // The rainforest's plants with the earth of Africa's humid towns (africanHumidTowns): the moist
 // forest ecoregions of the west, the Congo basin, the east coast and Madagascar. South Africa's
@@ -1616,7 +1638,12 @@ habitat(
   ['pine'],
   ['scrub'],
   ['grass'],
-  { forestDensity: 145 },
+  {
+    forestDensity: 145,
+    // Mexico City, Guadalajara's hills, Tegucigalpa: ash, jacaranda, privet and Indian laurel.
+    parkTrees: [['street_maple', 3], ['avenue_evergreen', 2], 'pine'],
+    homeTrees: [['street_maple', 3], ['tropical_understory', 3], 'avenue_evergreen'],
+  },
 );
 habitat(
   'temperate',
@@ -1636,7 +1663,12 @@ habitat(
   ],
   ['scrub'],
   ['fern'],
-  { surface: cold },
+  {
+    surface: cold,
+    // Mountain towns plant maple, ash and birch among the conifers they kept.
+    parkTrees: [['street_maple', 2], ['pine', 2], 'fir', 'birch'],
+    homeTrees: [['street_maple', 4], ['pine', 2], 'fir', 'birch'],
+  },
 );
 habitat(
   'boreal',
@@ -1737,7 +1769,11 @@ habitat('mangrove', 'Mangrove habitat', { biomes: [14] }, ['mangrove'], ['mangro
   inlandTrees: [['tropical_canopy', 5], 'tropical_emergent', 'forest_palm'],
   inlandShrubs: ['tropical_understory'],
   inlandDensity: 190,
-  parkTrees: [['tropical_canopy', 2], ['tropical_understory', 2], 'coconut'],
+  parkTrees: [
+    ['avenue_evergreen', 3],
+    ['tropical_understory', 3],
+    ['coconut', 2],
+  ],
   homeTrees: [['tropical_understory', 3], 'coconut'],
   orchard: [],
 });
@@ -1885,9 +1921,21 @@ habitat(
     forestDensity: 100,
     grasslandTrees: 4,
     parkTrees: [['eucalyptus', 4], 'warm_evergreen'],
+    // Suburban gardens and streets: brush box, lilly pilly and jacaranda under a few tall gums.
+    homeTrees: [['tropical_understory', 3], ['eucalyptus', 1.5], 'warm_evergreen'],
     crownScale: 1.25,
   },
 );
+// Hobart, Wellington, Auckland, Concepción: planes, oaks and pohutukawa or other evergreens, with a
+// native giant here and there, not the southern rainforest's 21-24 m stand.
+const SOUTHERN_TOWNS = {
+  parkTrees: [['warm_evergreen', 2], ['oak', 2], ['street_maple', 2], 'southern_beech'],
+  homeTrees: [
+    ['street_maple', 3],
+    ['warm_evergreen', 2],
+    ['tropical_understory', 2],
+  ],
+};
 habitat(
   'southern_beech_forest',
   'Southern beech and wet temperate forest',
@@ -1895,7 +1943,7 @@ habitat(
   [['southern_beech', 4], 'podocarp'],
   ['scrub'],
   ['fern'],
-  { priority: 40, surface: wet, forestDensity: 170 },
+  { priority: 40, surface: wet, forestDensity: 170, ...SOUTHERN_TOWNS },
 );
 habitat(
   'nz_northern_forest',
@@ -1905,7 +1953,13 @@ habitat(
   ['scrub'],
   ['fern'],
   // New Zealand DOC's Investigating Alpine Environments guide puts the northern treeline at ~1,500 m.
-  { priority: 40, surface: wet, forestDensity: 170, treeAltitude: { max: 1500 } },
+  {
+    priority: 40,
+    surface: wet,
+    forestDensity: 170,
+    treeAltitude: { max: 1500 },
+    ...SOUTHERN_TOWNS,
+  },
 );
 habitat(
   'nz_tussock',
@@ -1939,10 +1993,16 @@ habitat(
     surface: wet,
     surfacePalette: pacificDrySummer,
     forestDensity: 175,
-    // Eastside yards and greenbelts keep their retained Douglas-fir and cedar; planted maples
-    // are the minority that colours in October.
+    // Yards, parks and greenbelts keep their retained Douglas-fir and cedar. Planted maples are a
+    // minority that colours in October: a fifth of the trees between houses, fewer in the parks.
     parkTrees: [['douglas_fir', 4], ['cedar', 3], 'hemlock', 'bigleaf_maple', 'street_maple'],
-    homeTrees: [['douglas_fir', 6], ['cedar', 4], 'hemlock', 'street_maple'],
+    homeTrees: [
+      ['douglas_fir', 4],
+      ['cedar', 3],
+      ['street_maple', 1.5],
+      'hemlock',
+      ['bigleaf_maple', 0.5],
+    ],
     riparian: [['alder', 4], ['cottonwood', 2], 'bigleaf_maple', 'cedar'],
     residentialTrees: 80,
     openTrees: 90,
@@ -2127,7 +2187,7 @@ habitat(
   [['tropical_canopy', 5], 'forest_palm', 'tropical_emergent'],
   ['tropical_understory', 'bamboo'],
   ['fern'],
-  { priority: 20, surface: wet, forestDensity: 190 },
+  { priority: 20, surface: wet, forestDensity: 190, ...TROPICAL_TOWNS },
 );
 // The Gangetic plains and the East Deccan are monsoon country: moist deciduous forest where any
 // is left (sal stands), and otherwise farmland, village groves and avenues of mango, neem, peepal
@@ -2164,7 +2224,7 @@ habitat(
   ['southern_beech'],
   ['scrub'],
   ['fern'],
-  { priority: 20, surface: wet, forestDensity: 170 },
+  { priority: 20, surface: wet, forestDensity: 170, ...SOUTHERN_TOWNS },
 );
 habitat(
   'siberian_boreal',
@@ -2330,7 +2390,7 @@ habitat(
     surface: dry,
     forestDensity: 130,
     openTrees: 14,
-    parkTrees: [['avenue_evergreen', 3], ['tropical_canopy', 2], 'coconut'],
+    parkTrees: [['avenue_evergreen', 3], ['tropical_canopy', 0.5], 'coconut'],
     homeTrees: [['avenue_evergreen', 2], ['fruit_tree', 2], 'coconut'],
     riparian: ['avenue_evergreen'],
     crownScale: 1.25,
@@ -2550,8 +2610,12 @@ const matchedYards = new Set([
 // Lawns take the color of the habitat's own town grass, so a park in Delhi is not a park in Dublin.
 // Not `fixed`: how green its turf is stays a host's to say. Labels a palette fixes are not lawn there.
 const withLawns = (name, surface) => {
-  if (name === 'aravalli_thorn') return surface;
-  const lawns = lawnColors(name);
+  const turf = turfColor(surface.colors.grass);
+  // Delhi's lawns were matched to photographs of their own; its courses are watered like any.
+  const lawns =
+    name === 'aravalli_thorn'
+      ? { golf_course: turf, pitch: turf }
+      : { golf_course: turf, pitch: turf, ...lawnColors(name) };
   if (matchedYards.has(name)) delete lawns.residential;
   // Straw belongs to its own season; the rest of the year that grass is as green as a park's.
   if (lawns.park && surface.seasons?.some(({ colors: season }) => season.grass))
@@ -2594,6 +2658,34 @@ for (const profile of profiles) {
     withLawns(name, measuredGround[name] ? measuredSurface(name, surface) : surface),
     matched,
   );
+}
+// Worn ground round houses (molen-terrain's `TERRAIN_YARD_GROUND`): the drives, patios, trodden
+// paths and thin grass that satellites see between the houses of every town, where a residential
+// color alone is all lawn. Over 30 neighbourhoods on six continents (Copernicus Sentinel-2, where
+// ESA WorldCover says built; December 2026) it is a warm neutral a little lighter than the lawn, and
+// leans only slightly toward the country round it: a -2, b 8 in Dortmund and Hilversum, 0, 9 in
+// Cupertino, 1, 10 in Cairo, 2, 7 in Nairobi, 6, 11 in Ankara. So most of the color is the same
+// everywhere, with a fifth of the lawn's cast and a quarter of the open ground's. Residential
+// ground that is earth or paving already (a desert's, an African or a Japanese town's) needs none.
+const YARD_LIGHTER = 4;
+const yardColor = (lawn, open) => {
+  const [l, a, b] = toLab(lawn);
+  const [, openA, openB] = toLab(open);
+  return fromLab([l + YARD_LIGHTER, 0.2 * a + 0.25 * openA, 3.5 + 0.2 * b + 0.12 * openB]);
+};
+for (const entry of [...scatters, ...profiles]) {
+  const { surface } = entry;
+  if (!surface?.colors?.residential || surface.fixed?.includes('residential')) continue;
+  const lawn = surface.colors.residential;
+  const [, a] = toLab(lawn);
+  if (a > -1 && lawn !== surface.colors.grass) continue;
+  entry.surface = {
+    ...surface,
+    colors: {
+      ...surface.colors,
+      yard: yardColor(lawn, surface.colors.open_ground ?? surface.default),
+    },
+  };
 }
 // Town ground north of the Mediterranean. In orthophotos of 46 zoom-15 tiles of Dutch, German, Swiss
 // and Belgian towns the ground between buildings (courts, setts, sheds' roofs, their shade) reads

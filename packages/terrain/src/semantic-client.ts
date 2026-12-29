@@ -16,10 +16,13 @@ import {
   TERRAIN_SHADED_GROUND,
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
+  TERRAIN_WORKING_GROUND,
+  TERRAIN_YARD_GROUND,
   type TerrainBuildingCoverage,
   type TerrainUrbanGroundRamp,
   terrainUrbanGroundCoverage,
   terrainUrbanGroundRamp,
+  terrainWorkingGround,
 } from './building-coverage';
 import { sampleTerrainBuiltUp } from './built-up-grid';
 import { interpolateTerrainCanopy } from './canopy-grid';
@@ -35,9 +38,13 @@ import {
   createTerrainGroundTextureMaterial,
   terrainGroundFarDetail,
 } from './ground-material';
-import { sampleTerrainGroundTone, terrainGroundToneShare } from './ground-tone-grid';
-import { hypot2, hypot3 } from './hypot';
-import { landcoverAppearance, orderLandcover } from './landcover-appearance';
+import {
+  sampleTerrainGroundTone,
+  TERRAIN_FIELD_TONE_SHARE,
+  terrainGroundToneShare,
+} from './ground-tone-grid';
+import { hypot2 } from './hypot';
+import { landcoverAppearance, landcoverColorLabel, orderLandcover } from './landcover-appearance';
 import { applyLandcoverBlend, type LandcoverBlendRange } from './landcover-blend';
 import {
   createLandcoverRasterMesh,
@@ -52,7 +59,7 @@ import {
 } from './landcover-raster';
 import { visibleLandcoverPolygons } from './landcover-surface';
 import { appendTerrainSurfaceArea, TerrainSurfaceMeshBuilder } from './linear-features';
-import { terrainPavedAreaTone, terrainPavedShare } from './paving-tone';
+import { terrainBareShare, terrainPavedAreaTone, terrainPavedShare } from './paving-tone';
 import {
   clampBounds,
   convexTrianglePieces,
@@ -87,6 +94,8 @@ import {
 } from './surface-client';
 import type { TerrainSurfaceOptions } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
+import { type TerrainDrapeEmit, terrainSurfaceDraper } from './terrain-drape';
+import { WATERWAY_SURFACE_LIFT } from './transport-features';
 import { setTerrainWaterShores } from './water-depth';
 import {
   WATER_NORMAL_VARIANCE,
@@ -101,6 +110,7 @@ import {
 import {
   openWaterShoreAttribute,
   WATER_CALM_ATTRIBUTE,
+  WATER_CALM_LINE,
   WATER_SHORE_ATTRIBUTE,
   WaterShore,
   type WaterShoreBody,
@@ -120,6 +130,7 @@ import {
   WATER_SURF_VERTEX_MAIN_GLSL,
   type WaterSurfState,
   waterSurfNodes,
+  waterwayPositionNode,
 } from './water-surf';
 import type { WaterWakeField } from './water-wakes';
 import { weldVertices } from './weld-vertices';
@@ -505,7 +516,7 @@ export function createTerrainWaterMaterial(
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-water@11:${options.wakes ? 'wakes:' : ''}${options.sky ? 'sky:' : ''}${options.stillColor ? 'still:' : ''}${options.pondColor ? 'pond:' : ''}${JSON.stringify(swells)}`;
+    `terrain-water@12:${options.wakes ? 'wakes:' : ''}${options.sky ? 'sky:' : ''}${options.stillColor ? 'still:' : ''}${options.pondColor ? 'pond:' : ''}${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -643,6 +654,7 @@ export async function createTerrainWaterMaterialAsync(
   const material = new MeshPhysicalNodeMaterial(terrainWaterParameters(options));
   material.name = 'terrain-water';
   material.userData.terrainWaterMaterial = true;
+  material.positionNode = waterwayPositionNode(tsl);
   // r184 declares these TSL accessors as bare MaterialNodes rather than their shader value
   // types. Their implementations are already proxied nodes; this adds only the missing types.
   const baseColor = materialColor as unknown as Node<'vec4'>;
@@ -915,6 +927,20 @@ export interface TerrainUrbanGround {
    */
   ramps?: Readonly<Record<string, TerrainUrbanGroundRamp>>;
   /**
+   * The worn ground round houses (`TERRAIN_YARD_GROUND`): the palette label its color stands under
+   * (default `yard`), in place of the lawn that residential and unmapped ground is. A palette that
+   * names no such label keeps its own colors, so a host's palette is drawn as it always was. False
+   * leaves it out.
+   */
+  yards?: string | false;
+  /**
+   * The appearance whose color shows on works, shopping centers, campuses and bases where little is
+   * built (`TERRAIN_WORKING_GROUND`), in place of the paving their own colors are; default
+   * `residential`, a town's mown and trodden ground. A class the palette paints as grown ground
+   * keeps its color. False leaves it out.
+   */
+  working?: string | false;
+  /**
    * The appearance whose color ground takes in place of paving where the tile's canopy evidence
    * (`canopy`) sees it under trees (`TERRAIN_SHADED_GROUND`); default `park`. A temple's wood or a
    * hotel's garden in a Japanese city, where unmapped ground is grey, stood on a plaza. False
@@ -1067,7 +1093,13 @@ export interface TerrainSemanticMeshOptions {
    * the windows of distant shells at night.
    */
   onBuildingWalls?: (mesh: THREE.Mesh, walls: readonly TerrainBuildingWalls[]) => void;
+  /** Lift of water mapped as an area over its level, meters. Lines take `waterwayOffset`. */
   waterOffset?: number;
+  /**
+   * Lift of water mapped as a line (streams, ditches, narrow canals) over the rendered ground,
+   * meters; `WATERWAY_SURFACE_LIFT` without it.
+   */
+  waterwayOffset?: number;
   /** Supply consistent water levels across tiles and control duplicate waterway ribbons. */
   waterFeatureStyle?: (
     feature: TerrainWaterFeature,
@@ -1298,21 +1330,38 @@ function addTrees(
   group.add(trunk, canopy);
 }
 
-/** `covered`: points whose water is drawn by an area; a stretch between two of them is left out. */
+/** Whether four corners in order turn one way all round. */
+function isConvexQuad(quad: readonly TerrainSemanticPoint[]): boolean {
+  let turns = 0;
+  for (let i = 0; i < 4; i++) {
+    const a = quad[i] as TerrainSemanticPoint;
+    const b = quad[(i + 1) % 4] as TerrainSemanticPoint;
+    const c = quad[(i + 2) % 4] as TerrainSemanticPoint;
+    turns += Math.sign((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]));
+  }
+  return Math.abs(turns) === 4;
+}
+
+/**
+ * A waterway's ribbon laid on the ground the tile draws, cut along its grid like a road's bands
+ * (terrain-drape.ts), so it follows every dip and crest. Placed only at its own samples, 24 m or
+ * more apart, it hung over the dips between them and went under the crests. `covered`: points
+ * whose water is drawn by an area; a stretch between two of them is left out.
+ */
 function appendRibbonLine(
   line: TerrainSemanticLine,
   width: number,
-  verticalOffset: number,
+  lift: number,
   context: TerrainPyramidTileLayerContext,
   positions: number[],
-  indices: number[],
   normals: number[],
   covered: (point: TerrainSemanticPoint) => boolean,
 ): void {
   if (line.length < 2) return;
   const sampled: TerrainSemanticPoint[] = [line[0] as TerrainSemanticPoint];
-  // No finer than the ground's own grid, which a ribbon cannot follow more closely: a coarse
-  // tile's rivers were sampled every 24 m, many times its grid, at 10-15 ms a tile.
+  // Fine enough to tell where the line enters an area; the draping follows the ground by itself.
+  // No finer than the ground's own grid: a coarse tile's rivers were sampled every 24 m, many
+  // times its grid, at 10-15 ms a tile.
   const spacing =
     context.tileSize / Math.max(1, (context.surfaceResolution ?? context.heightfield.cols) - 1);
   const maxSegmentLength = Math.max(24, width * 2.5, spacing);
@@ -1327,50 +1376,48 @@ function appendRibbonLine(
     }
   }
   const under = sampled.map(covered);
-  // Whether the stretch from `index` to the next sample is drawn.
-  const open = (index: number): boolean =>
-    index >= 0 && index < sampled.length - 1 && !(under[index] && under[index + 1]);
-  for (let index = 0; index < sampled.length; index++) {
-    if (!open(index) && !open(index - 1)) continue;
+  // The ribbon's two edges at a sample, square to the course through it.
+  const edges = (index: number): [TerrainSemanticPoint, TerrainSemanticPoint] => {
     const previous = sampled[Math.max(0, index - 1)] as TerrainSemanticPoint;
     const next = sampled[Math.min(sampled.length - 1, index + 1)] as TerrainSemanticPoint;
     const point = sampled[index] as TerrainSemanticPoint;
-    const dx = (next[0] - previous[0]) * context.tileSize;
-    const dz = (next[1] - previous[1]) * context.tileSize;
+    const dx = next[0] - previous[0];
+    const dz = next[1] - previous[1];
     const length = hypot2(dx, dz) || 1;
     const sideX = (-dz / length) * (width / 2);
     const sideZ = (dx / length) * (width / 2);
     const x = point[0] * context.tileSize;
     const z = point[1] * context.tileSize;
-    const leftX = x + sideX;
-    const leftZ = z + sideZ;
-    const rightX = x - sideX;
-    const rightZ = z - sideZ;
-    const leftY =
-      context.heightfield.sampleHeight(context.origin[0] + leftX, context.origin[1] + leftZ) +
-      verticalOffset;
-    const rightY =
-      context.heightfield.sampleHeight(context.origin[0] + rightX, context.origin[1] + rightZ) +
-      verticalOffset;
-    positions.push(leftX, leftY, leftZ, rightX, rightY, rightZ);
-    // The surface normal from the ribbon's own frame: across (right to left, with its bank-to-bank
-    // tilt) crossed with along. computeVertexNormals over a city's canals took 10-20 ms a tile.
-    const acrossX = leftX - rightX,
-      acrossY = leftY - rightY,
-      acrossZ = leftZ - rightZ;
-    let nx = acrossY * dz,
-      ny = acrossZ * dx - acrossX * dz,
-      nz = -acrossY * dx;
-    if (ny < 0) {
-      nx = -nx;
-      ny = -ny;
-      nz = -nz;
+    return [
+      [x + sideX, z + sideZ],
+      [x - sideX, z - sideZ],
+    ];
+  };
+  const draper = terrainSurfaceDraper(context);
+  const emit: TerrainDrapeEmit = (vertices, a, b, c) => {
+    for (const at of [a, b, c]) {
+      positions.push(
+        vertices[at] as number,
+        (vertices[at + 1] as number) + lift,
+        vertices[at + 2] as number,
+      );
+      normals.push(
+        vertices[at + 3] as number,
+        vertices[at + 4] as number,
+        vertices[at + 5] as number,
+      );
     }
-    const n = hypot3(nx, ny, nz) || 1;
-    normals.push(nx / n, ny / n, nz / n, nx / n, ny / n, nz / n);
-    if (open(index)) {
-      const left = positions.length / 3 - 2;
-      indices.push(left, left + 2, left + 1, left + 1, left + 2, left + 3);
+  };
+  for (let index = 0; index + 1 < sampled.length; index++) {
+    if (under[index] && under[index + 1]) continue;
+    const [left, right] = edges(index);
+    const [nextLeft, nextRight] = edges(index + 1);
+    const quad = [left, nextLeft, nextRight, right];
+    if (isConvexQuad(quad)) draper.polygon(quad, emit);
+    else {
+      // Past a hairpin bend the edges cross, and the draper takes convex pieces only.
+      draper.polygon([left, nextLeft, right], emit);
+      draper.polygon([right, nextLeft, nextRight], emit);
     }
   }
 }
@@ -1403,40 +1450,48 @@ function waterAreaTest(
     );
 }
 
-function createWaterwayMesh(
+/**
+ * A tile's streams, ditches and canals mapped as lines, as ribbons on its ground; pauses between
+ * lines when a slice is up (see SliceClock).
+ */
+function* waterwayMeshSteps(
   tile: TerrainSemanticTile,
   context: TerrainPyramidTileLayerContext,
   options: TerrainSemanticMeshOptions,
-): THREE.Mesh | undefined {
+  clock: SliceClock,
+): Generator<void, THREE.Mesh | undefined> {
   const positions: number[] = [];
-  const indices: number[] = [];
   const normals: number[] = [];
   let covered: ((point: TerrainSemanticPoint) => boolean) | undefined;
   for (const feature of tile.water) {
     if (!feature.lines?.length || options.waterFeatureStyle?.(feature)?.hideLines) continue;
     covered ??= waterAreaTest(tile, options);
-    for (const line of feature.lines ?? []) {
+    for (const line of feature.lines) {
+      yield* pauseWhenDue(clock);
       appendRibbonLine(
         line,
         waterwayWidth(feature.class, feature.width),
-        options.waterOffset ?? 0.35,
+        options.waterwayOffset ?? WATERWAY_SURFACE_LIFT,
         context,
         positions,
-        indices,
         normals,
         covered,
       );
     }
   }
-  if (indices.length === 0) return undefined;
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  if (positions.length === 0) return undefined;
+  yield* pauseWhenDue(clock);
+  const loose = new THREE.BufferGeometry();
+  loose.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  loose.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  // The draper gives every triangle corners of its own; its neighbours share most of them.
+  const geometry = weldVertices(loose, 1e-4);
+  loose.dispose();
+  const count = geometry.getAttribute('position').count;
   // Open water to the shaders: ribbons carry no shores of their own. Streams, ditches and canals
   // drawn as lines are still: no swell.
-  geometry.setAttribute(WATER_SHORE_ATTRIBUTE, openWaterShoreAttribute(positions.length / 3));
-  geometry.setAttribute(WATER_CALM_ATTRIBUTE, waterCalmAttribute(positions.length / 3, 1));
-  geometry.setIndex(indices);
+  geometry.setAttribute(WATER_SHORE_ATTRIBUTE, openWaterShoreAttribute(count));
+  geometry.setAttribute(WATER_CALM_ATTRIBUTE, waterCalmAttribute(count, WATER_CALM_LINE));
   const mesh = new THREE.Mesh(geometry, options.materials?.water ?? DEFAULT_WATER_MATERIAL);
   mesh.name = 'semantic:waterways';
   markTerrainWaterSurface(mesh);
@@ -1570,8 +1625,8 @@ function pavedAreaColor(color: THREE.Color, tone: number, out: THREE.Color): THR
 
 /**
  * Open ground's palette color moved toward the color seen there (`TerrainSemanticTile.groundTone`),
- * by its class: `color` itself where there is no evidence, for crops, and for what is not open
- * ground. A mapped golf course or a pitch is watered, whatever the country round it.
+ * by its class, and a field's crop half way: `color` itself where there is no evidence and for what
+ * is not open ground. A mapped golf course or a pitch is watered, whatever the country round it.
  */
 function measuredGround(
   color: LandcoverPaint['colorAt'],
@@ -1581,8 +1636,8 @@ function measuredGround(
   tileSize: number,
 ): LandcoverPaint['colorAt'] {
   const share =
-    seen === undefined || feature.cultivation !== undefined
-      ? 0
+    feature.cultivation !== undefined
+      ? TERRAIN_FIELD_TONE_SHARE
       : terrainGroundToneShare(appearance, feature.subclass || feature.class);
   if (seen === undefined || share <= 0) return color;
   const measured = new THREE.Color();
@@ -1599,6 +1654,9 @@ function measuredGround(
     );
   };
 }
+
+/** The palette label of worn ground round houses (`TerrainUrbanGround.yards`). */
+const TERRAIN_YARD = 'yard';
 
 /**
  * How each feature of `tile` is colored: its class or crop color, a world-space palette area's in
@@ -1634,19 +1692,24 @@ function landcoverPainter(
     const appearance = landcoverAppearance(feature);
     const color = feature.cultivation
       ? new THREE.Color(feature.cultivation.color)
-      : landcoverColor(appearance, options);
+      : landcoverColor(landcoverColorLabel(feature, options.landcoverColors), options);
     const paint = (
       areas: readonly TerrainLandcoverPaletteArea[] | undefined,
       defaultDetail?: TerrainSemanticMeshOptions['landcoverDetail'],
-      as: string = appearance,
+      as?: string,
     ) =>
-      areas?.map((area) => ({
-        bounds: area.bounds,
-        color: landcoverColor(as, {
-          landcoverColors: { ...options.landcoverColors, ...area.colors },
-        }),
-        detail: feature.cultivation ? undefined : (area.detail ?? defaultDetail)?.[as],
-      }));
+      areas?.map((area) => {
+        const landcoverColors = { ...options.landcoverColors, ...area.colors };
+        return {
+          bounds: area.bounds,
+          color: landcoverColor(as ?? landcoverColorLabel(feature, landcoverColors), {
+            landcoverColors,
+          }),
+          detail: feature.cultivation
+            ? undefined
+            : (area.detail ?? defaultDetail)?.[as ?? appearance],
+        };
+      });
     const palettes = paint(options.landcoverPaletteAreas, options.landcoverDetail);
     const nativePalettes = paint(feature.landcoverPaletteAreas);
     // Asked for every vertex: a loop, where `find` made a closure each time.
@@ -1799,17 +1862,98 @@ function landcoverPainter(
         : paint(options.landcoverPaletteAreas, options.landcoverDetail, garden);
     const gardenNative =
       shade === undefined ? undefined : paint(feature.landcoverPaletteAreas, undefined, garden);
+    const yard = urban?.yards ?? TERRAIN_YARD;
+    const names = (colors: Readonly<Record<string, string>> | undefined): boolean =>
+      yard !== false && colors !== undefined && Object.hasOwn(colors, yard);
+    const yardRamp = Object.hasOwn(TERRAIN_YARD_GROUND.ramps, appearance)
+      ? TERRAIN_YARD_GROUND.ramps[appearance]
+      : undefined;
+    const yards =
+      pavedAt !== undefined &&
+      yard !== false &&
+      yardRamp !== undefined &&
+      (names(options.landcoverColors) ||
+        options.landcoverPaletteAreas?.some((area) => names(area.colors)) === true ||
+        feature.landcoverPaletteAreas?.some((area) => names(area.colors)) === true);
+    // Only the areas that name the label: another's residential ground is what it says it is.
+    const yardAreas = yards
+      ? paint(
+          options.landcoverPaletteAreas?.filter((area) => names(area.colors)),
+          undefined,
+          yard,
+        )
+      : undefined;
+    const yardNative = yards
+      ? paint(
+          feature.landcoverPaletteAreas?.filter((area) => names(area.colors)),
+          undefined,
+          yard,
+        )
+      : undefined;
+    const yardOwn =
+      yards && names(options.landcoverColors) ? landcoverColor(yard, options) : undefined;
+    const yardAt = (x: number, z: number): THREE.Color | undefined =>
+      areaAt(yardNative, x, z)?.color ?? areaAt(yardAreas, x, z)?.color ?? yardOwn;
+    const wornAt = (x: number, z: number): number =>
+      coverage === undefined || yardRamp === undefined
+        ? 0
+        : TERRAIN_YARD_GROUND.share *
+          THREE.MathUtils.smoothstep(
+            sampleTerrainBuildingCoverage(coverage, x / context.tileSize, z / context.tileSize),
+            yardRamp.from,
+            yardRamp.full,
+          );
+    // Working land's open ground: what lies between a town's buildings there, or as a satellite saw it.
+    const openLabel = urban?.working ?? 'residential';
+    const works =
+      urban !== undefined &&
+      openLabel !== false &&
+      feature.cultivation === undefined &&
+      Object.hasOwn(TERRAIN_WORKING_GROUND, appearance);
+    const openColor = works ? landcoverColor(openLabel, options) : color;
+    const openAreas = works
+      ? paint(options.landcoverPaletteAreas, undefined, openLabel)
+      : undefined;
+    const openNative = works
+      ? paint(feature.landcoverPaletteAreas, undefined, openLabel)
+      : undefined;
+    const openAt = works
+      ? measuredGround(
+          (x, z) => areaAt(openNative, x, z)?.color ?? areaAt(openAreas, x, z)?.color ?? openColor,
+          tile.groundTone,
+          { ...feature, class: openLabel, subclass: undefined },
+          openLabel,
+          context.tileSize,
+        )
+      : undefined;
+    const grownAt = (x: number, z: number): number =>
+      1 -
+      terrainWorkingGround(
+        appearance,
+        coverage === undefined
+          ? 0
+          : sampleTerrainBuildingCoverage(coverage, x / context.tileSize, z / context.tileSize),
+      );
     const colorAt =
-      pavedAt === undefined
+      pavedAt === undefined && !works
         ? natural
         : (x: number, z: number): THREE.Color => {
             const base = typeof natural === 'function' ? natural(x, z) : natural;
             const shaded = shadedAt(x, z);
-            const t = pavedAt(x, z) * (1 - shaded);
+            const t = pavedAt === undefined ? 0 : pavedAt(x, z) * (1 - shaded);
             // Ground the palette already grows on (a lawn, a meadow) keeps its own color.
             const grey = shaded > 0 ? shaded * terrainPavedShare(base.r, base.g, base.b) : 0;
-            if (t <= 0 && grey <= 0) return base;
+            const worn = yards && t < 1 ? wornAt(x, z) * (1 - shaded) : 0;
+            const grown =
+              works && t < 1 ? grownAt(x, z) * terrainBareShare(base.r, base.g, base.b) : 0;
+            if (t <= 0 && grey <= 0 && worn <= 0 && grown <= 0) return base;
             paved.copy(base);
+            if (grown > 0 && openAt !== undefined)
+              paved.lerp(typeof openAt === 'function' ? openAt(x, z) : openAt, grown);
+            if (worn > 0) {
+              const ground = yardAt(x, z);
+              if (ground !== undefined) paved.lerp(ground, worn);
+            }
             if (grey > 0)
               paved.lerp(
                 areaAt(gardenNative, x, z)?.color ??
@@ -2560,7 +2704,7 @@ function* semanticObjectSteps(
   if (options.renderWater ?? true) {
     const water = yield* waterMeshSteps(tile, context, options, clock);
     if (water !== undefined) group.add(water);
-    const waterways = createWaterwayMesh(tile, context, options);
+    const waterways = yield* waterwayMeshSteps(tile, context, options, clock);
     if (waterways !== undefined) group.add(waterways);
     yield* pauseWhenDue(clock);
   }

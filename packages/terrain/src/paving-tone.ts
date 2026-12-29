@@ -199,3 +199,15 @@ export function terrainPavedShare(r: number, g: number, b: number): number {
   const t = Math.min(1, Math.max(0, (saturation - from) / (to - from)));
   return 1 - t * t * (3 - 2 * t);
 }
+
+/** How much greener than red a ground color gets, as a share of its brightest channel, before it is grown over. */
+const BARE_GREEN = 0.08;
+
+/**
+ * How much of a land cover color is ground nothing grows on: 1 for paving, sand and earth, falling
+ * to 0 as it turns the green of a lawn. `terrainPavedShare` tells paving alone, by its grey.
+ */
+export function terrainBareShare(r: number, g: number, b: number): number {
+  const t = Math.min(1, Math.max(0, (g - r) / Math.max(r, g, b, 0.001) / BARE_GREEN));
+  return Math.max(terrainPavedShare(r, g, b), 1 - t * t * (3 - 2 * t));
+}

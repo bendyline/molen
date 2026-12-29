@@ -125,8 +125,15 @@ const CO_LEVEL = 0.1;
  * canal, river or dock, or water narrower than CALM_WIDTH bank to bank), 0 where it is as exposed
  * as its class. Geometry without the attribute reads 0: open water, as before. A pond (see
  * waterPond) is still too, too small for the sea's swell, and reads -1 so its color can be its own.
+ * Water mapped as a line reads WATER_CALM_LINE: as still as a canal, and lifted with distance.
  */
 export const WATER_CALM_ATTRIBUTE = 'waterCalm';
+/**
+ * The calm of water mapped as a line (a stream, a ditch, a narrow canal), laid on the ground as a
+ * ribbon. The shaders clamp stillness to 1, so it is still; past 1 it also marks what the vertex
+ * shader lifts with distance (WATERWAY_DISTANCE_LIFT in water-surf.ts).
+ */
+export const WATER_CALM_LINE = 2;
 
 /**
  * Whether a body's shores face the open sea's surf, not a lake's ripples: water at the sea's
@@ -1224,7 +1231,7 @@ export function openWaterShoreAttribute(count: number): THREE.BufferAttribute {
   return new THREE.BufferAttribute(new Float32Array(count * 4), 4);
 }
 
-/** A calm attribute of one value for every vertex: 1 for still water (river ribbons). */
+/** A calm attribute of one value for every vertex: WATER_CALM_LINE for a waterway's ribbon. */
 export function waterCalmAttribute(count: number, calm: number): THREE.BufferAttribute {
   return new THREE.BufferAttribute(new Float32Array(count).fill(calm), 1);
 }

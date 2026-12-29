@@ -24,10 +24,12 @@
  *   tower is never drawn in a style that stops below it.
  * - `bay`, `window: [width, height, sill]`, `glazing`: rhythm of the front, meters.
  * - `balconies`: those of single flats, stacked at every so many bays (`ornament.balconies.stacks`).
- * - `roof`: see the roof helpers. `props`: chimneys (a probability), `hvac`, `tanks`, `solar`.
+ * - `roof`: see the roof helpers; `flat` takes the colors of its deck. `props`: chimneys (a probability), `hvac`, `tanks`, `solar`.
  */
 
 /** Below this footprint a building is a house plot, above it a block, m². */
+import { flatRoofs } from './aerial-palettes.mjs';
+
 export const SMALL_PLOT = 140;
 
 // Walls. A few shared sets, so the blocks of one street draw from few materials (a tile has a
@@ -104,7 +106,34 @@ const glazedGreen = ['tile_glazed', ['#5f7d63', '#54735e', '#6b8468']];
  * A flat roof behind a parapet of `parapet` meters: the wall carried on up under a coping, or of
  * dressed stone where `ornament.parapet` dresses it.
  */
-const flat = (parapet = [0.8, 1.1]) => ({ form: 'flat', parapet });
+const flat = (parapet = [0.8, 1.1], deck = undefined) => ({
+  form: 'flat',
+  parapet,
+  ...(deck ? { deck } : {}),
+});
+/**
+ * Decks other than the middling greys of a northern block (`flatRoofColors` in the kit: Antwerp's,
+ * aerial-palettes.mjs). Until December 2026 every style had one near-black bitumen, the old quarters
+ * of Fez and Jaipur with Chicago's. It was not Chicago's either: `paleDeck` is the mix of white
+ * coatings, pale membranes and gravel read roof by roof in Washington, St. Louis and Nara, for the
+ * styles that American, Japanese and new city centres are made of. With the bitumen, a sixth of
+ * downtown Seattle seen from above was pale in the orthophoto and a sixteenth in the World. Sentinel-2 over fifty quarters that are nearly all roof (five points each, their
+ * lanes and shade included) reads them warm everywhere outside the wet north, b* 4 to 14:
+ *
+ * - limed, tiled or plastered terraces: L* 46 to 64 from Casablanca to Tunis, 52 in Cairo and
+ *   Alexandria, 55 in Jeddah and Tel Aviv, 58 to 70 in Athens and Riyadh;
+ * - earth: L* 51 to 60, b* 9 to 13 in Iran and Iraq, 44 to 56, b* 8 to 14 in the Sahel;
+ * - dusty concrete: L* 40 to 49, b* 3 to 8 from Karachi to Dhaka (Jaisalmer's stone 62);
+ * - weathered concrete, brick and red sealant: L* 37 to 50, b* 4 to 10 across Latin America, and
+ *   36 to 45, b* 4 to 12 in Bangkok, Taipei, Manila, Hanoi and Guangzhou.
+ */
+const paleDeck = flatRoofs;
+const limedDeck = ['#e4dccb', '#d6ccb6', '#c8bda5', '#ece6d8', '#b9ad95'];
+const earthDeck = ['#c7ae88', '#b9a07a', '#d2bb96', '#ad946e'];
+const dustyDeck = ['#a8987c', '#988a73', '#b8a88d', '#82786a', '#c6b79c'];
+const weatheredDeck = ['#c9c2b2', '#b9b1a0', '#d6d0c2', '#a8a092', '#bfa98f'];
+/** Mexican flat roofs are sealed in red as often as they are left bare. */
+const sealedDeck = [...weatheredDeck, '#b98a70', '#a9745c'];
 /** Slopes of `tiles` at `pitch` degrees, hipped or gabled, over `eaves` meters. */
 const pitched = (tiles, pitch, eaves, forms = { hip: 3, gable: 1 }, partyRidge = 'between') => ({
   form: 'pitched',
@@ -514,7 +543,7 @@ export const architectureStyles = [
     window: [1.7, 2.8, 0.6],
     glazing: 'casement',
     base: 1,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], paleDeck),
     entrance: grandDoor,
     ornament: {
       material: 'wall',
@@ -761,7 +790,7 @@ export const architectureStyles = [
     window: [1.6, 2.4, 0.7],
     glazing: 'sash',
     base: 0.9,
-    roof: flat([0.8, 1.1]),
+    roof: flat([0.8, 1.1], paleDeck),
     entrance: grandDoor,
     ornament: {
       material: 'wall',
@@ -1000,6 +1029,31 @@ export const architectureStyles = [
     },
   },
   {
+    id: 'alentejo_whitewash',
+    title: 'Whitewashed house of southern Portugal',
+    era: '1500-1930',
+    doc: 'Limewashed walls with a painted band and frames, ochre or blue, few openings, and a low clay roof: Évora, Elvas and the towns of the Alentejo.',
+    walls: [at(lime, 5), at(white, 4)],
+    trim: ['#d8a94a', '#cfa04a', '#4f78a6', '#d9d4c8'],
+    floors: [3.6, 3.1],
+    levels: [
+      [1, 2],
+      [2, 3],
+    ],
+    bay: 3.3,
+    window: [1, 1.7, 0.2],
+    glazing: 'casement',
+    base: 0.7,
+    roof: pitched([barrel], [18, 25], [0.2, 0.4], { gable: 3, hip: 2 }),
+    entrance: door,
+    ornament: {
+      heads: { principal: ['lintel'], upper: ['lintel'] },
+      cornice: { form: 'plain', height: 0.3, depth: 0.25 },
+      balconies: { form: 'iron', runs: 'principal', windows: true },
+      portal: 'arch',
+    },
+  },
+  {
     id: 'hanseatic_gothic',
     title: 'Hanseatic brick Gothic',
     era: '1300-1600',
@@ -1125,7 +1179,7 @@ export const architectureStyles = [
     window: [1.5, 2, 0.8],
     glazing: 'sash',
     base: 0.8,
-    roof: flat([0.9, 1.2]),
+    roof: flat([0.9, 1.2], paleDeck),
     entrance: grandDoor,
     ornament: {
       heads: { principal: ['none'], upper: ['none'] },
@@ -1153,7 +1207,7 @@ export const architectureStyles = [
     window: [1.5, 2, 0.8],
     glazing: 'sash',
     base: 1.2,
-    roof: flat([1, 1.4]),
+    roof: flat([1, 1.4], paleDeck),
     setbacks: [
       { aboveHeight: 32, inset: 3 },
       { aboveHeight: 60, inset: 3 },
@@ -1184,7 +1238,7 @@ export const architectureStyles = [
     window: [1.7, 1.45, 0.9],
     glazing: 'sash',
     base: 0.4,
-    roof: flat([0.8, 1.2]),
+    roof: flat([0.8, 1.2], paleDeck),
     entrance: lobbyDoor,
     ornament: {
       heads: { principal: ['none'], upper: ['none'] },
@@ -1265,7 +1319,7 @@ export const architectureStyles = [
     window: [1.6, 2.5, 0.6],
     glazing: 'sash',
     base: 1,
-    roof: flat([0.8, 1.1]),
+    roof: flat([0.8, 1.1], paleDeck),
     entrance: grandDoor,
     ornament: {
       material: 'wall',
@@ -1346,7 +1400,7 @@ export const architectureStyles = [
     window: [1.8, 2.1, 0.12],
     glazing: 'sliding',
     base: 0.4,
-    roof: flat([0.6, 0.9]),
+    roof: flat([0.6, 0.9], limedDeck),
     entrance: lobbyDoor,
     balconies: { depth: 1.35, railing: 'solid', every: 1, awnings: 0.45 },
     paint: ['#a9b39a', '#c9b48a', '#b0755a', '#7d97a8', '#dcd6c6', '#8f9a86'],
@@ -1425,7 +1479,7 @@ export const architectureStyles = [
     window: [2.4, 2.4, 0.6],
     window_style: 'grid',
     base: 0.3,
-    roof: flat([0.8, 1.2]),
+    roof: flat([0.8, 1.2], paleDeck),
     entrance: lobbyDoor,
     storefront: true,
     props: { hvac: 0.85 },
@@ -1452,7 +1506,7 @@ export const architectureStyles = [
     window: [2.6, 2.6, 0.5],
     window_style: 'grid',
     base: 0.3,
-    roof: flat([1, 1.6]),
+    roof: flat([1, 1.6], paleDeck),
     entrance: lobbyDoor,
     storefront: true,
     props: { hvac: 0.9 },
@@ -1482,7 +1536,7 @@ export const architectureStyles = [
     window: [1.9, 1.9, 0.75],
     glazing: 'punched',
     base: 0.9,
-    roof: flat([0.9, 1.3]),
+    roof: flat([0.9, 1.3], paleDeck),
     entrance: grandDoor,
     props: { hvac: 0.7 },
     ornament: {
@@ -1514,7 +1568,7 @@ export const architectureStyles = [
     window: [1.8, 2.3, 0.2],
     glazing: 'sliding',
     base: 0.3,
-    roof: flat([0.7, 1.1]),
+    roof: flat([0.7, 1.1], paleDeck),
     entrance: lobbyDoor,
     balconies: { depth: 1.3, railing: 'open', every: 2 },
     props: { hvac: 0.5 },
@@ -1543,7 +1597,7 @@ export const architectureStyles = [
     window: [2.8, 3.2, 0.2],
     window_style: 'grid',
     base: 0.2,
-    roof: flat([1.2, 2]),
+    roof: flat([1.2, 2], paleDeck),
     entrance: lobbyDoor,
     storefront: true,
     props: { hvac: 0.9 },
@@ -1569,7 +1623,7 @@ export const architectureStyles = [
     window: [2.2, 1.9, 0.7],
     glazing: 'louvre',
     base: 0.4,
-    roof: flat([0.7, 1]),
+    roof: flat([0.7, 1], weatheredDeck),
     entrance: lobbyDoor,
     props: { tanks: 0.4 },
     ornament: {
@@ -1597,7 +1651,7 @@ export const architectureStyles = [
     window: [2.9, 2, 0.8],
     glazing: 'sash',
     base: 0.6,
-    roof: flat([0.8, 1.2]),
+    roof: flat([0.8, 1.2], paleDeck),
     entrance: grandDoor,
     ornament: {
       heads: { principal: ['none'], upper: ['none'] },
@@ -1625,7 +1679,7 @@ export const architectureStyles = [
     window: [1, 2.1, 0.65],
     glazing: 'sash',
     base: 0.4,
-    roof: flat([0.7, 1.1]),
+    roof: flat([0.7, 1.1], paleDeck),
     entrance: door,
     ornament: {
       heads: {
@@ -1656,7 +1710,7 @@ export const architectureStyles = [
     window: [1.05, 2.1, 0.55],
     glazing: 'sash',
     base: 0.8,
-    roof: flat([0.5, 0.8]),
+    roof: flat([0.5, 0.8], paleDeck),
     entrance: door,
     paint: ['#3a2a22', '#1f2224', '#5b2f28'],
     ornament: {
@@ -1723,6 +1777,33 @@ export const architectureStyles = [
     },
   },
   {
+    id: 'mexican_terrace',
+    title: 'Mexican terrace-roofed town house',
+    era: '1600-1910',
+    doc: 'The Spanish colonial house of the dry highlands and Yucatán: the same thick painted walls, stone portal and grilled windows round a courtyard, under a flat walled terrace (azotea) instead of tiles. Puebla, Querétaro, Guanajuato, Zacatecas, Mérida.',
+    walls: [at(bright, 6), at(roman, 3), at(white, 2)],
+    trim: ['#e8e0cf', '#cdbfa8', '#a8917a'],
+    floors: [4.4, 4],
+    levels: [
+      [1, 2],
+      [2, 2],
+    ],
+    bay: 3.2,
+    window: [1.2, 2.4, 0.35],
+    glazing: 'casement',
+    base: 0.8,
+    roof: flat([0.7, 1.2], sealedDeck),
+    entrance: { width: 1.9, height: 3.2, style: 'double' },
+    ornament: {
+      heads: { principal: ['none', 'cornice'], upper: ['none'] },
+      quoins: true,
+      belts: 'ground',
+      cornice: { form: 'dentil', height: 0.4, depth: 0.35 },
+      balconies: { form: 'iron', runs: 'principal', windows: true },
+      portal: 'segmental',
+    },
+  },
+  {
     id: 'spanish_portales',
     title: 'Plaza arcade',
     era: '1600-1850',
@@ -1738,7 +1819,7 @@ export const architectureStyles = [
     window: [1.3, 2.5, 0.3],
     glazing: 'casement',
     base: 0.6,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], weatheredDeck),
     entrance: grandDoor,
     ornament: {
       heads: { principal: ['cornice', 'segmental'], upper: ['cornice'] },
@@ -1795,7 +1876,7 @@ export const architectureStyles = [
     window: [1.15, 2.6, 0.3],
     glazing: 'casement',
     base: 0.7,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], weatheredDeck),
     entrance: { width: 1.5, height: 3.2, style: 'double' },
     ornament: {
       heads: { principal: ['segmental', 'cornice', 'pediment'], upper: ['cornice', 'keystone'] },
@@ -1823,7 +1904,7 @@ export const architectureStyles = [
     window: [1.2, 2.6, 0.2],
     glazing: 'louvre',
     base: 0.4,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], weatheredDeck),
     entrance: door,
     ornament: {
       heads: { principal: ['cornice', 'segmental'], upper: ['cornice', 'none'] },
@@ -1910,7 +1991,7 @@ export const architectureStyles = [
     window: [1.1, 2.15, 0.5],
     glazing: 'casement',
     base: 0.6,
-    roof: flat([0.8, 1]),
+    roof: flat([0.8, 1], limedDeck),
     entrance: door,
     ornament: {
       heads: {
@@ -1961,7 +2042,7 @@ export const architectureStyles = [
     title: 'Medina house',
     era: '1300-1900',
     doc: 'A nearly blank limewashed wall with small grilled windows and a horseshoe-arched door: Fez, Tunis, Marrakesh, Granada.',
-    walls: [at(lime, 5), ['plaster_lime', 3, ['#d9a77c', '#cf9668', '#e3c49a']]],
+    walls: [at(lime, 5), ['plaster_lime', 3, ['#d9b48f', '#cfa67f', '#e3cba6']]],
     trim: ['#7a5a40', '#5f7f8a', '#6b4f3a'],
     floors: [3.6, 3.3],
     levels: [
@@ -1973,7 +2054,7 @@ export const architectureStyles = [
     glazing: 'casement',
     windows: 0.45,
     base: 0.3,
-    roof: flat([0.9, 1.3]),
+    roof: flat([0.9, 1.3], limedDeck),
     entrance: { width: 1.3, height: 2.5, style: 'double' },
     ornament: {
       heads: { principal: ['none'], upper: ['none'] },
@@ -1999,7 +2080,7 @@ export const architectureStyles = [
     window: [1.25, 2.3, 0.35],
     glazing: 'casement',
     base: 0.5,
-    roof: flat([0.8, 1.1]),
+    roof: flat([0.8, 1.1], limedDeck),
     entrance: door,
     ornament: {
       heads: { principal: ['none'], upper: ['none', 'cornice'] },
@@ -2029,7 +2110,7 @@ export const architectureStyles = [
     window: [1.6, 1.9, 0.75],
     glazing: 'sliding',
     base: 0.5,
-    roof: flat([1, 1.4]),
+    roof: flat([1, 1.4], limedDeck),
     entrance: lobbyDoor,
     props: { tanks: 0.5 },
     ornament: {
@@ -2060,7 +2141,7 @@ export const architectureStyles = [
     window: [1.6, 1.8, 0.75],
     glazing: 'casement',
     base: 0.6,
-    roof: flat([0.8, 1.1]),
+    roof: flat([0.8, 1.1], earthDeck),
     entrance: door,
     props: { tanks: 0.4 },
     ornament: {
@@ -2090,7 +2171,7 @@ export const architectureStyles = [
     glazing: 'casement',
     windows: 0.6,
     base: 0.2,
-    roof: flat([0.7, 1]),
+    roof: flat([0.7, 1], earthDeck),
     entrance: { width: 1.1, height: 2.1, style: 'single' },
     ornament: {
       material: 'wall',
@@ -2172,7 +2253,7 @@ export const architectureStyles = [
     window: [1.8, 3, 0.35],
     glazing: 'casement',
     base: 1,
-    roof: flat([0.9, 1.2]),
+    roof: flat([0.9, 1.2], dustyDeck),
     entrance: grandDoor,
     ornament: {
       heads: { principal: ['none'], upper: ['none'] },
@@ -2207,7 +2288,7 @@ export const architectureStyles = [
     window: [1, 1.7, 0.6],
     glazing: 'casement',
     base: 0.6,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], dustyDeck),
     entrance: door,
     props: { tanks: 0.4 },
     ornament: {
@@ -2237,7 +2318,7 @@ export const architectureStyles = [
     window: [1.2, 2.5, 0.25],
     glazing: 'louvre',
     base: 0.6,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], dustyDeck),
     entrance: door,
     shutters: ['#5f7d6a', '#4f6a5a', '#7a5a44'],
     props: { tanks: 0.45 },
@@ -2269,7 +2350,7 @@ export const architectureStyles = [
     window: [1.5, 1.4, 0.85],
     glazing: 'sliding',
     base: 0.4,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], dustyDeck),
     entrance: door,
     balconies: { depth: 1.1, railing: 'solid', every: 2 },
     props: { tanks: 0.8 },
@@ -2326,7 +2407,7 @@ export const architectureStyles = [
     window: [1.75, 1.6, 0.8],
     glazing: 'sliding',
     base: 0.2,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], weatheredDeck),
     entrance: door,
     props: { tanks: 0.7 },
     ornament: {
@@ -2384,7 +2465,7 @@ export const architectureStyles = [
     window: [1.6, 2.2, 0.15],
     glazing: 'sliding',
     base: 0.2,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], weatheredDeck),
     entrance: door,
     props: { tanks: 0.8 },
     ornament: {
@@ -2413,7 +2494,7 @@ export const architectureStyles = [
     window: [1.15, 2, 0.6],
     glazing: 'casement',
     base: 0.2,
-    roof: flat([0.9, 1.2]),
+    roof: flat([0.9, 1.2], weatheredDeck),
     entrance: door,
     props: { tanks: 0.5 },
     ornament: {
@@ -2497,7 +2578,7 @@ export const architectureStyles = [
     window: [1.6, 1.4, 0.85],
     glazing: 'sliding',
     base: 0.4,
-    roof: flat([0.5, 0.9]),
+    roof: flat([0.5, 0.9], weatheredDeck),
     entrance: { width: 1.4, height: 2.2, style: 'double' },
     balconies: { depth: 1.1, railing: 'solid', every: 2 },
     props: { solar: 0.5 },
@@ -2553,7 +2634,7 @@ export const architectureStyles = [
     window: [2, 1.6, 0.8],
     glazing: 'sliding',
     base: 0.2,
-    roof: flat([0.9, 1.2]),
+    roof: flat([0.9, 1.2], paleDeck),
     entrance: door,
     balconies: { depth: 1.15, railing: 'solid', every: 2 },
     props: { hvac: 0.6 },
@@ -2607,7 +2688,7 @@ export const architectureStyles = [
     window: [1.1, 2.1, 0.65],
     glazing: 'sash',
     base: 0.3,
-    roof: flat([1, 1.4]),
+    roof: flat([1, 1.4], weatheredDeck),
     entrance: door,
     awnings: 1.8,
     ornament: {
@@ -2668,7 +2749,7 @@ export const architectureStyles = [
     window: [1.1, 1.95, 0.65],
     glazing: 'sash',
     base: 0.6,
-    roof: flat([0.8, 1.1]),
+    roof: flat([0.8, 1.1], paleDeck),
     entrance: houseDoor,
     paint: ['#3f4f5c', '#6b3a34', '#3d5247', '#5a4a3a'],
     ornament: {
@@ -2696,7 +2777,7 @@ export const architectureStyles = [
     window: [1, 1.6, 0.7],
     glazing: 'sash',
     base: 0.6,
-    roof: flat([0.3, 0.6]),
+    roof: flat([0.3, 0.6], paleDeck),
     entrance: houseDoor,
     balconies: { depth: 1.8, railing: 'open', every: 3 },
     ornament: {
@@ -2723,7 +2804,7 @@ export const architectureStyles = [
     window: [1.1, 1.95, 0.55],
     glazing: 'sash',
     base: 0.5,
-    roof: flat([0.8, 1.2]),
+    roof: flat([0.8, 1.2], paleDeck),
     entrance: houseDoor,
     balconies: { depth: 1.4, railing: 'open', every: 2 },
     ornament: {
@@ -2779,7 +2860,7 @@ export const architectureStyles = [
     glazing: 'casement',
     windows: 0.75,
     base: 0.2,
-    roof: flat([0.5, 0.9]),
+    roof: flat([0.5, 0.9], earthDeck),
     entrance: { width: 1.4, height: 2.3, style: 'double' },
     paint: ['#4f8a92', '#5b7d8c', '#6b4a33'],
     ornament: {
@@ -2805,7 +2886,7 @@ export const architectureStyles = [
     window: [1.2, 2.4, 0.4],
     glazing: 'casement',
     base: 0.5,
-    roof: flat([0.8, 1.1]),
+    roof: flat([0.8, 1.1], weatheredDeck),
     entrance: grandDoor,
     paint: ['#5b3f2c', '#3f5244', '#6b4a33'],
     ornament: {
@@ -2866,7 +2947,7 @@ export const architectureStyles = [
     window: [2.2, 1.6, 0.7],
     glazing: 'sliding',
     base: 0.4,
-    roof: flat([0.9, 1.2]),
+    roof: flat([0.9, 1.2], weatheredDeck),
     entrance: lobbyDoor,
     balconies: { depth: 0.9, railing: 'solid', every: 3 },
     ornament: {
@@ -2896,7 +2977,7 @@ export const architectureStyles = [
     glazing: 'sliding',
     windows: 0.85,
     base: 0.2,
-    roof: flat([0.3, 0.8]),
+    roof: flat([0.3, 0.8], weatheredDeck),
     entrance: { width: 1.1, height: 2.2, style: 'single' },
     props: { tanks: 0.6 },
     ornament: {
@@ -2954,7 +3035,7 @@ export const architectureStyles = [
     window: [1.3, 2.2, 0.5],
     glazing: 'louvre',
     base: 0.4,
-    roof: flat([1, 1.4]),
+    roof: flat([1, 1.4], limedDeck),
     entrance: { width: 1.5, height: 2.8, style: 'double' },
     ornament: {
       heads: { principal: ['none'], upper: ['none'] },
@@ -3041,7 +3122,7 @@ export const architectureStyles = [
     window: [1.2, 1.55, 0.7],
     glazing: 'casement',
     base: 0.3,
-    roof: flat([0.6, 0.9]),
+    roof: flat([0.6, 0.9], earthDeck),
     entrance: { width: 1.4, height: 2.4, style: 'double' },
     paint: ['#7a3a2a', '#5a2b22', '#3a2a24'],
     ornament: {
@@ -3096,7 +3177,7 @@ export const architectureStyles = [
     window: [2.1, 1.5, 0.8],
     glazing: 'sliding',
     base: 0.2,
-    roof: flat([0.9, 1.1]),
+    roof: flat([0.9, 1.1], weatheredDeck),
     entrance: { width: 1.2, height: 2.3, style: 'single' },
     balconies: { depth: 1.1, railing: 'solid', every: 2 },
     props: { tanks: 0.5, hvac: 0.3 },
@@ -3153,7 +3234,7 @@ export const architectureStyles = [
     window: [1.9, 1.9, 0.35],
     glazing: 'sliding',
     base: 0.4,
-    roof: flat([1, 1.3]),
+    roof: flat([1, 1.3], weatheredDeck),
     entrance: lobbyDoor,
     balconies: { depth: 1.4, railing: 'solid', every: 3 },
     props: { tanks: 0.6, hvac: 0.3 },
@@ -3219,7 +3300,7 @@ export const worldStyleId = (id) => `molen.worldgen.world.${id}`;
 /**
  * The archstyle document of an entry. `kit` holds the generator's own helpers and the recipe
  * documents it reads (build-architecture.mjs): `materialChoices`, `palette`, `material`,
- * `flatRoofColors`, `base` (an apartment block) and `props`.
+ * `flatRoofColors`, `deckColors` (a deck's tints), `base` (an apartment block) and `props`.
  */
 export function worldStyleDocument(entry, kit) {
   const style = structuredClone(kit.base);
@@ -3300,7 +3381,9 @@ export function worldStyleDocument(entry, kit) {
     ];
     style.massing.wings.split = 'none';
     style.materials.roof = membrane;
-    style.palettes.flat_roof = kit.palette(kit.flatRoofColors);
+    style.palettes.flat_roof = kit.palette(
+      roof.deck ? kit.deckColors(roof.deck) : kit.flatRoofColors,
+    );
   } else {
     style.roof.perWing = true;
     style.roof.complexFootprint = 'wings';

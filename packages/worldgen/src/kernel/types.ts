@@ -8,6 +8,7 @@
 
 import type { ArchRoofType } from './archstyle-types';
 import type { InteriorSite } from './interior-types';
+import type { ScatterRule } from './scatter-types';
 import type { SignEffect, SignHours, SignLight } from './sign-night';
 
 export type Vec2 = [x: number, z: number];
@@ -594,6 +595,11 @@ export interface ScatterPolygon {
   holes?: Vec2[][];
   /** Density multiplier for this polygon (default 1). */
   density?: number;
+  /**
+   * A further multiplier for the rules of one layer (default 1): ground that holds its trees and
+   * few garden plants, as between the houses of a town nobody mapped the land of.
+   */
+  layers?: { readonly [layer in NonNullable<ScatterRule['layer']>]?: number };
   /** Optional owner seed for acceptance and appearance; the shared placement grid stays fixed. */
   seed?: number;
   /**

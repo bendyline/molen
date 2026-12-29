@@ -5,12 +5,24 @@
  * is divided again into plots laid along its own edges, each with its own crop; plots sown alike
  * share one `planting`, so one scatter rule plants them all.
  *
+ * Farmland that only a land-cover classification saw (`evidence: 'classified'`) is a stain with no
+ * fields in it, cut at the tile's edge. It is divided into fields of the region's usual size
+ * (`inferredFields`). Taken as one field a tile, as a mapped outline is, it drew a square of one
+ * crop to each tile, and the same crop in every tile of a country.
+ *
+ * So is a mapped outline far larger than a field (`WIDE_OUTLINE`): a mapper drew the farmland of a
+ * whole commune, not a farm. In Beauce, Picardy, Lincolnshire and Skåne one outline fills a zoom-15
+ * tile (December 2026), and open plains of small fields were one crop to the horizon.
+ *
+ * A scrap of it under a hectare is left as the ground around it (`farmedStretches`).
+ *
  * Which mapped fields are grass and which are crops is read from the tile's classified land cover
  * where it has any (`fieldCover`). Gotcha: a tile sees only its own part of a field, so one lying
  * across an edge may be pasture on one side and corn on the other. It reads as a field boundary. */
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
+  isTerrainCoverGridFeature,
   polygonBounds,
   polygonPointTest,
   type TerrainCultivation,
@@ -28,7 +40,12 @@ import {
   type WorldgenBatchInput,
 } from '@bendyline/molen-worldgen/kernel';
 import polygonClipping from 'polygon-clipping';
-import type { AgricultureCrop, AgriculturePlots, AgricultureProfile } from './agriculture-types';
+import type {
+  AgricultureCrop,
+  AgricultureFields,
+  AgriculturePlots,
+  AgricultureProfile,
+} from './agriculture-types';
 import { projectWgs84 } from './projection';
 import type { RegionalEnvironment } from './regional-environment';
 import type { TileGeometry } from './semantic-adapter';
@@ -182,6 +199,41 @@ function fieldCover(
 /** Plots are laid on the finest tiles only: a coarser tile draws each field whole. */
 export const AGRICULTURE_PLOT_MIN_LEVEL = 14;
 
+/** Farmland no map outlines is divided into fields from this level; a coarser tile draws its color. */
+export const AGRICULTURE_FIELD_MIN_LEVEL = 13;
+
+/** The usual field where a profile names none: about 5 hectares, as over much of Europe. */
+export const AGRICULTURE_FIELDS: AgricultureFields = { width: 160, length: 320 };
+
+/** Fields in a tile past which they are laid larger, so a coarse tile of small fields stays cheap. */
+const MAX_TILE_FIELDS = 400;
+
+/** A neighborhood whose fields lie one way is about this many field lengths across. */
+const NEIGHBORHOOD = 4;
+
+/** The least piece of a neighborhood that is ground, in squares of the tile: a meter or so. */
+const SMALLEST_PIECE = 1e-6;
+
+/**
+ * The least stretch a land-cover grid calls farmland that is farmed, in square meters. A classifier
+ * reads bare diggings and paths as crops a few cells at a time; divided into fields, such a scrap is
+ * a wedge of straight edges alone in the scrub (the excavated reservoirs of Dholavira).
+ */
+const SMALLEST_FARMLAND = 10_000;
+
+/** Land of annual fields, which are divided; a wide orchard or vineyard is one planting. */
+const FIELD_LAND = new Set(['farmland', 'crop', 'cropland']);
+
+/**
+ * A mapped outline this many times the region's usual field is no field but the farmland round a
+ * village, and is divided as classified farmland is. Where fields are so large that no fine tile
+ * holds that many, it is one that takes this share of a tile at least a field in size.
+ */
+const WIDE_OUTLINE = { fields: 4, tile: 0.9 };
+
+/** How far a neighborhood's corners stray from a square grid's, as a share of its size. */
+const NEIGHBORHOOD_STRAY = 0.2;
+
 /**
  * The stages of a `continuous` crop's plots: a market garden is always part sown, part growing,
  * part ready and part cleared. Indexed by a hash of the plot, so a plot keeps its stage.
@@ -291,6 +343,63 @@ function clipRing(
   return points;
 }
 
+/** One ring clipped to a convex quad given clockwise as drawn (x east, z south). */
+function clipRingToQuad(
+  ring: TerrainSemanticRing,
+  quad: readonly TerrainSemanticPoint[],
+): TerrainSemanticRing {
+  let points = ring;
+  for (let side = 0; side < quad.length && points.length > 0; side++) {
+    const p = quad[side] as TerrainSemanticPoint;
+    const q = quad[(side + 1) % quad.length] as TerrainSemanticPoint;
+    const depth = (point: TerrainSemanticPoint) =>
+      (q[0] - p[0]) * (point[1] - p[1]) - (q[1] - p[1]) * (point[0] - p[0]);
+    const next: TerrainSemanticPoint[] = [];
+    points.forEach((a, index) => {
+      const b = points[(index + 1) % points.length] as TerrainSemanticPoint;
+      const [da, db] = [depth(a), depth(b)];
+      if (da >= 0) next.push(a);
+      if (da >= 0 !== db >= 0) {
+        const t = da / (da - db);
+        next.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      }
+    });
+    points = next;
+  }
+  return points;
+}
+
+/**
+ * A clipped piece of ground less its holes. A wood in the fields is cut with them, so its ring runs
+ * along the piece's edge or is the whole of it, and triangulating such a ring as a hole fills it:
+ * fields were drawn over the floor of every wood larger than one of them. Pieces under `smallest`
+ * are dropped: a sliver with no area fails the whole tile's ground.
+ */
+function lessHoles(
+  outer: TerrainSemanticRing,
+  holes: readonly TerrainSemanticRing[],
+  smallest: number,
+): TerrainSemanticPolygon[] {
+  const ground = (ring: TerrainSemanticRing | undefined): ring is TerrainSemanticRing =>
+    ring !== undefined && ring.length >= 3 && ringArea(ring) >= smallest;
+  if (!ground(outer)) return [];
+  const cut = holes.filter(ground);
+  if (!cut.length) return [{ outer }];
+  try {
+    return polygonClipping
+      .difference([outer], ...cut.map((hole) => [hole]))
+      .flatMap(([ring, ...inside]) => {
+        if (!ground(ring)) return [];
+        const kept = inside.filter(ground);
+        return [{ outer: ring, ...(kept.length ? { holes: kept } : {}) }];
+      });
+  } catch {
+    // Nearly coincident corners can defeat the sweep.
+    const left = cut.reduce((area, hole) => area - ringArea(hole), ringArea(outer));
+    return left > ringArea(outer) * 0.01 ? [{ outer, holes: cut }] : [];
+  }
+}
+
 function ringArea(ring: TerrainSemanticRing): number {
   let area = 0;
   ring.forEach((a, index) => {
@@ -317,11 +426,11 @@ interface Parcel {
  * the field's (`<field>/plot:<angle>:<strip>:<plot>`).
  */
 export function agriculturePlots(
-  field: Pick<Parcel, 'feature' | 'id'>,
+  field: Pick<Parcel, 'feature' | 'id' | 'angle'>,
   plots: AgriculturePlots,
   geom: Pick<TileGeometry, 'originX' | 'originZ' | 'size'>,
 ): Parcel[] {
-  const orientation = fieldOrientation(field.feature.polygons) ?? 0;
+  const orientation = field.angle ?? fieldOrientation(field.feature.polygons) ?? 0;
   // Plots run along the field's main direction or across it, a choice made once per field.
   const angle = orientation + (plotDraw(field.id, 4) < 0.5 ? 0 : 90);
   const radians = (angle * Math.PI) / 180;
@@ -358,6 +467,7 @@ export function agriculturePlots(
   const result: Parcel[] = [];
   if (!(maxA > minA && maxB > minB)) return result;
   const smallest = width * length * 1e-4;
+  const boxed = polygons.map(({ outer }) => polygonBounds({ outer }));
   for (let strip = Math.floor(minB / width); strip * width < maxB; strip++) {
     const offset = plotDraw(`${angle}:${strip}`, 3) * length;
     for (let plot = Math.floor((minA + offset) / length); plot * length - offset < maxA; plot++) {
@@ -368,16 +478,16 @@ export function agriculturePlots(
         (strip + 1) * width,
       ] as const;
       const parts: TerrainSemanticPolygon[] = [];
-      for (const polygon of polygons) {
+      for (const [index, polygon] of polygons.entries()) {
+        const [a0, b0, a1, b1] = boxed[index] as (typeof boxed)[number];
+        if (a0 > box[2] || a1 < box[0] || b0 > box[3] || b1 < box[1]) continue;
         const outer = clipRing(polygon.outer, box);
-        if (outer.length < 3 || ringArea(outer) < smallest) continue;
-        const holes = polygon.holes
-          .map((hole) => clipRing(hole, box))
-          .filter((hole) => hole.length >= 3 && ringArea(hole) >= smallest);
-        parts.push({
-          outer: outer.map(toTile),
-          ...(holes.length ? { holes: holes.map((hole) => hole.map(toTile)) } : {}),
-        });
+        const holes = polygon.holes.map((hole) => clipRing(hole, box));
+        for (const part of lessHoles(outer, holes, smallest))
+          parts.push({
+            outer: part.outer.map(toTile),
+            ...(part.holes ? { holes: part.holes.map((hole) => hole.map(toTile)) } : {}),
+          });
       }
       if (!parts.length) continue;
       const centre = toTile([box[0] + length / 2, box[1] + width / 2]);
@@ -390,6 +500,107 @@ export function agriculturePlots(
       });
     }
   }
+  return result;
+}
+
+/**
+ * A land-cover grid's farmland less its scraps. The ground under one is the class the grid's own
+ * outlines hold beneath it. A stretch that reaches the tile's edge is kept: its size is unknown.
+ */
+function farmedStretches(
+  feature: TerrainLandcoverFeature,
+  { size }: Pick<TileGeometry, 'size'>,
+): TerrainLandcoverFeature | undefined {
+  if (!isTerrainCoverGridFeature(feature)) return feature;
+  const least = SMALLEST_FARMLAND / size ** 2;
+  const polygons = feature.polygons.filter((polygon) => {
+    const [west, north, east, south] = polygonBounds(polygon);
+    return west <= 0 || north <= 0 || east >= 1 || south >= 1 || ringArea(polygon.outer) >= least;
+  });
+  return polygons.length ? { ...feature, polygons } : undefined;
+}
+
+/** A mapped feature's outlines that hold many fields, and the rest (see `WIDE_OUTLINE`). */
+function wideOutlines(
+  polygons: readonly TerrainSemanticPolygon[],
+  fields: AgricultureFields,
+  { size }: Pick<TileGeometry, 'size'>,
+): { wide: TerrainSemanticPolygon[]; rest: TerrainSemanticPolygon[] } {
+  const field = (fields.width * fields.length) / size ** 2;
+  const least = Math.min(WIDE_OUTLINE.fields * field, Math.max(WIDE_OUTLINE.tile, field));
+  const wide: TerrainSemanticPolygon[] = [];
+  const rest: TerrainSemanticPolygon[] = [];
+  for (const polygon of polygons) {
+    const holes = (polygon.holes ?? []).reduce((sum, hole) => sum + ringArea(hole), 0);
+    (ringArea(polygon.outer) - holes >= least ? wide : rest).push(polygon);
+  }
+  return { wide, rest };
+}
+
+/** A stretch of farmland whose fields lie one way, and the size they are divided to. */
+type Neighborhood = Parcel & { angle: number; plots: AgriculturePlots };
+
+/**
+ * Farmland with no field mapped in it, divided the way farmed country looks from the air:
+ * neighborhoods some four fields across, each with fields of the region's usual size lying its own
+ * way (`agriculturePlots` lays them), or all on the compass where the land was surveyed so. The
+ * neighborhoods are a grid of the world's with its corners moved, so tiles agree across an edge.
+ */
+export function inferredFields(
+  feature: TerrainLandcoverFeature,
+  fields: AgricultureFields,
+  geom: Pick<TileGeometry, 'originX' | 'originZ' | 'size'>,
+): Neighborhood[] {
+  const { size, originX, originZ } = geom;
+  const reach = Math.max(fields.width, fields.length) * NEIGHBORHOOD;
+  // Whole multiples of the field, so a level's fields are the next one's joined in blocks.
+  const joined = Math.ceil(
+    Math.sqrt((size * size) / (fields.width * fields.length) / MAX_TILE_FIELDS),
+  );
+  const plots = { width: fields.width * joined, length: fields.length * joined };
+  const stray = fields.compass ? 0 : NEIGHBORHOOD_STRAY;
+  const moved = (i: number, j: number, stream: number): number =>
+    (plotDraw(`corner:${i}:${j}`, stream) * 2 - 1) * stray;
+  /** A corner of the grid, tile-local. */
+  const corner = (i: number, j: number): TerrainSemanticPoint => [
+    ((i + moved(i, j, 6)) * reach - originX) / size,
+    ((j + moved(i, j, 7)) * reach - originZ) / size,
+  ];
+  const result: Neighborhood[] = [];
+  const bounds = feature.polygons.map(polygonBounds);
+  const [i0, j0] = [originX, originZ].map((at) => Math.floor(at / reach - stray)) as [
+    number,
+    number,
+  ];
+  const [i1, j1] = [originX, originZ].map((at) => Math.ceil((at + size) / reach + stray)) as [
+    number,
+    number,
+  ];
+  for (let j = j0; j < j1; j++)
+    for (let i = i0; i < i1; i++) {
+      const quad = [corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)];
+      const [west, north, east, south] = polygonBounds({ outer: quad });
+      const polygons = feature.polygons.flatMap((polygon, index) => {
+        const [a, b, c, d] = bounds[index] as (typeof bounds)[number];
+        if (a > east || c < west || b > south || d < north) return [];
+        return lessHoles(
+          clipRingToQuad(polygon.outer, quad),
+          (polygon.holes ?? []).map((hole) => clipRingToQuad(hole, quad)),
+          SMALLEST_PIECE,
+        );
+      });
+      if (!polygons.length) continue;
+      const id = `inferred:${fields.width}x${fields.length}:${i}:${j}`;
+      result.push({
+        feature: { ...feature, polygons },
+        id: joined > 1 ? `${id}*${joined}` : id,
+        x: (i + 0.5) * reach,
+        z: (j + 0.5) * reach,
+        // In steps, so a tile has few distinct plantings: each is a scatter rule of its own.
+        angle: fields.compass ? 0 : Math.floor(plotDraw(id, 5) * 6) * 15,
+        plots,
+      });
+    }
   return result;
 }
 
@@ -408,20 +619,54 @@ export function prepareAgricultureTile(
   const landcover: TerrainLandcoverFeature[] = [];
   const coverOf = fieldCover(tile);
   const isPasture = (id: string): boolean => crops.get(id)?.kind === 'pasture';
-  for (const feature of tile.landcover) {
+  const local = environment.agricultureAt(
+    geom.originX + geom.size / 2,
+    geom.originZ + geom.size / 2,
+  ).agriculture;
+  const usual = local?.fields ?? AGRICULTURE_FIELDS;
+  const small = geom.level >= AGRICULTURE_PLOT_MIN_LEVEL ? local?.plots : undefined;
+  for (const source of tile.landcover) {
+    let feature = source;
     const kind =
       feature.subclass && CULTIVATED.has(feature.subclass) ? feature.subclass : feature.class;
     if (!CULTIVATED.has(kind)) {
       landcover.push(feature);
       continue;
     }
-    const fields: Array<{ feature: TerrainLandcoverFeature; id: string; x: number; z: number }> =
-      [];
+    const fields: Array<Parcel & { plots?: AgriculturePlots }> = [];
     const anchor = feature.agriculture?.anchor;
     // A plot prepared before keeps its own identity (it is not divided again).
     const plot =
       feature.cultivation?.planting !== undefined ? feature.cultivation.fieldId : undefined;
+    // Smallholdings lay their plots along the outline's own edges, however large it is.
     if (
+      plot === undefined &&
+      feature.agriculture === undefined &&
+      feature.evidence !== 'classified' &&
+      local?.plots === undefined &&
+      geom.level >= AGRICULTURE_FIELD_MIN_LEVEL &&
+      FIELD_LAND.has(kind)
+    ) {
+      const { wide, rest } = wideOutlines(feature.polygons, usual, geom);
+      if (wide.length) fields.push(...inferredFields({ ...feature, polygons: wide }, usual, geom));
+      feature = { ...feature, polygons: rest };
+    }
+    if (!feature.polygons.length) {
+      // All of it was wide.
+    } else if (
+      plot === undefined &&
+      feature.agriculture === undefined &&
+      feature.evidence === 'classified'
+    ) {
+      if (geom.level < AGRICULTURE_FIELD_MIN_LEVEL) {
+        landcover.push(feature);
+        continue;
+      }
+      const farmed = farmedStretches(feature, geom);
+      if (!farmed) continue;
+      for (const field of inferredFields(farmed, usual, geom))
+        fields.push(small ? { ...field, plots: small } : field);
+    } else if (
       plot !== undefined ||
       feature.agriculture?.fieldId !== undefined ||
       feature.id !== undefined
@@ -480,15 +725,18 @@ export function prepareAgricultureTile(
       const profile = selection.agriculture;
       const prior = field.feature.cultivation;
       // A smallholding field is divided once; its plots come back whole when prepared again.
-      const plotted = profile?.plots !== undefined && geom.level >= AGRICULTURE_PLOT_MIN_LEVEL;
+      const plots =
+        field.plots ?? (geom.level >= AGRICULTURE_PLOT_MIN_LEVEL ? profile?.plots : undefined);
+      const plotted = plots !== undefined || prior?.planting !== undefined;
       const parcels: Parcel[] =
-        plotted && profile?.plots && prior?.planting === undefined
-          ? agriculturePlots(field, profile.plots, geom)
+        plots !== undefined && prior?.planting === undefined
+          ? agriculturePlots(field, plots, geom)
           : [{ ...field, ...(prior?.planting !== undefined ? { angle: prior.rowAngle } : {}) }];
-      // A smallholding's plots are finer than any classification; a whole field is not. Cover that
-      // is itself the classification's says nothing more of a field than that it is farmed.
-      const cover =
-        profile && !plotted && kind === 'farmland' && feature.evidence !== 'classified'
+      // A smallholding's plots are finer than any classification; a whole field is not. A land-cover
+      // grid's farmland is the ground it saw plowed, and its grass is another class.
+      const cover = isTerrainCoverGridFeature(feature)
+        ? 'crop'
+        : profile && !plotted && kind === 'farmland' && feature.evidence !== 'classified'
           ? coverOf(field.feature.polygons)
           : undefined;
       for (const parcel of parcels) {

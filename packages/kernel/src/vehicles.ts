@@ -3254,6 +3254,49 @@ function riderInput(input: VehicleInputData): Pick<VehicleInputData, 'dig' | 'pi
 function mechanismInput(input?: VehicleInputData): Pick<VehicleInputData, 'actuators'> {
   return input?.actuators ? { actuators: { ...input.actuators } } : {};
 }
+/**
+ * A car's body is at rest on its springs once it moves no faster than the first of these (m/s,
+ * rad/s) and is pushed no harder than the second (m/s², rad/s²): within a fraction of a
+ * millimetre of where they hold it. The rate alone is not enough, since it also passes through
+ * zero at each end of a bounce.
+ */
+const BODY_STILL_RATE = 1e-3;
+const BODY_STILL_PUSH = 1e-2;
+
+/** Whether a vehicle has stopped dead: along its way, sideways and turning. */
+function stopped(state: VehicleStateData): boolean {
+  return state.speed === 0 && (state.lateralSpeed ?? 0) === 0 && (state.yawRate ?? 0) === 0;
+}
+/** Whether a car's body has come to rest on its springs, as {@link restBody} leaves it. */
+function bodyRests(state: VehicleStateData): boolean {
+  return (
+    (state.bodyHeaveRate ?? 0) === 0 &&
+    (state.bodyPitchRate ?? 0) === 0 &&
+    (state.bodyRollRate ?? 0) === 0
+  );
+}
+/**
+ * `next`, with its body brought to rest where the springs hold it if the step from `state` hardly
+ * moved it. Exactly at rest, as a stopped car's speed is exactly zero: the state alone then says
+ * that the car can sleep.
+ */
+function restBody(state: VehicleStateData, next: VehicleStateData, dt: number): VehicleStateData {
+  if (!stopped(next) || bodyRests(next)) return next;
+  const still = (rate = 0, before = 0): boolean =>
+    m.abs(rate) < BODY_STILL_RATE && m.abs(rate - before) < BODY_STILL_PUSH * dt;
+  if (
+    !still(next.bodyHeaveRate, state.bodyHeaveRate) ||
+    !still(next.bodyPitchRate, state.bodyPitchRate) ||
+    !still(next.bodyRollRate, state.bodyRollRate)
+  )
+    return next;
+  return {
+    ...next,
+    ...(next.bodyHeaveRate === undefined ? {} : { bodyHeaveRate: 0 }),
+    bodyPitchRate: 0,
+    bodyRollRate: 0,
+  };
+}
 export function installVehicles(world: World, environment?: VehicleEnvironment): void {
   installGlass(world);
   const env = environment ?? {
@@ -3315,6 +3358,10 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
         const t = w.get(id, Transform);
         if (t === undefined) continue;
         // Dormant parked vehicles cost no physics work. Their placement already includes support.
+        // A car sleeps only once its body has come to rest on its springs too. Put to sleep as
+        // soon as its wheels stopped, a car left right after hard braking stood nose down until
+        // somebody drove it again, and one set down a little below its pavement stood on its
+        // bump stops.
         if (
           !manned &&
           !state.debris?.length &&
@@ -3323,14 +3370,13 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
             state.actuators,
             w.get(id, VehicleInput)?.actuators,
           ) &&
-          state.speed === 0 &&
-          (state.lateralSpeed ?? 0) === 0 &&
-          (state.yawRate ?? 0) === 0 &&
-          (vehicle.spec.cycle === undefined ||
-            m.abs(state.bodyRoll ?? 0) +
-              m.abs(state.bodyRollRate ?? 0) +
-              m.abs(state.bodyPitch ?? 0) +
-              m.abs(state.bodyPitchRate ?? 0) <
+          stopped(state) &&
+          (vehicle.spec.cycle === undefined
+            ? bodyRests(state)
+            : m.abs(state.bodyRoll ?? 0) +
+                m.abs(state.bodyRollRate ?? 0) +
+                m.abs(state.bodyPitch ?? 0) +
+                m.abs(state.bodyPitchRate ?? 0) <
               1e-5)
         ) {
           dormant.set(state, vehicle);
@@ -3377,7 +3423,13 @@ export function installVehicles(world: World, environment?: VehicleEnvironment):
         }
         const result = stepVehicle(t, state, input, vehicle.spec, ctx.dt, here, id);
         w.set(id, Transform, result.transform);
-        w.set(id, VehicleState, result.state);
+        w.set(
+          id,
+          VehicleState,
+          manned || vehicle.spec.cycle !== undefined
+            ? result.state
+            : restBody(state, result.state, ctx.dt),
+        );
         for (const crash of result.impacts) applyGlassCrash(w, id, crash);
         // Sound and effects hear about real hits, not a car resting against a wall.
         if (result.impact >= 1.5)

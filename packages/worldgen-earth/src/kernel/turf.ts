@@ -7,6 +7,7 @@
 
 import {
   landcoverAppearance,
+  landcoverColorLabel,
   orderLandcover,
   TERRAIN_AIRFIELD_GROUND_CLASSES,
   type TerrainSemanticTile,
@@ -142,13 +143,13 @@ export function turfRequestFromTile(
 ): TurfRequest | undefined {
   const swards: TurfSward[] = [];
   const indexOf = new Map<string, number | undefined>();
-  const swardFor = (appearance: string): number | undefined => {
-    if (indexOf.has(appearance)) return indexOf.get(appearance);
+  // `label` is the ground's color there, which the tufts take.
+  const swardFor = (appearance: string, label: string = appearance): number | undefined => {
+    if (indexOf.has(label)) return indexOf.get(label);
     const sward =
       GRASS[appearance] ?? (green(colors?.[appearance]) ? WHERE_GREEN[appearance] : undefined);
-    const index =
-      sward === undefined ? undefined : swards.push({ label: appearance, ...sward }) - 1;
-    indexOf.set(appearance, index);
+    const index = sward === undefined ? undefined : swards.push({ label, ...sward }) - 1;
+    indexOf.set(label, index);
     return index;
   };
   const ground: TurfRequest['ground'] = [];
@@ -173,7 +174,7 @@ export function turfRequestFromTile(
     const sward =
       feature.cultivation !== undefined || isLandcoverDesignation(feature)
         ? undefined
-        : swardFor(landcoverAppearance(feature));
+        : swardFor(landcoverAppearance(feature), landcoverColorLabel(feature, colors));
     for (const polygon of feature.polygons)
       ground.push({
         ring: polygon.outer.map((point): Vec2 => [point[0] * size, point[1] * size]),

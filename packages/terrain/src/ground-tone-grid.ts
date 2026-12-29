@@ -73,11 +73,11 @@ export interface TerrainGroundToneGrid {
 }
 
 /**
- * From reflectance to a palette color: `lift` L* lighter, `chroma` times as colorful, and less the
- * b* the World's own sun adds, `sunlight` for white and its lightness's share of that for darker
- * ground.
+ * From reflectance to a palette color: `lift` L* lighter, `chroma` times as colorful, and less what
+ * the World's own sun adds, `sunlight` b* and `red` a* for white and its lightness's share of that
+ * for darker ground (a* only where it is warm already).
  */
-export const TERRAIN_GROUND_TONE = { lift: 9, chroma: 1.2, sunlight: 12 } as const;
+export const TERRAIN_GROUND_TONE = { lift: 9, chroma: 1.2, sunlight: 12, red: 4 } as const;
 
 /** A document's cells: linear RGB as a palette would hold it, three a cell, −1 where none was seen. */
 export interface TerrainGroundToneCells {
@@ -118,14 +118,16 @@ export function decodeGroundToneGrid(grid: TerrainGroundToneGrid): TerrainGround
   for (let i = 0; i < lightness.length; i++) {
     const l = lightness[i] as number;
     if (l === 0) continue;
-    const { lift, chroma, sunlight } = TERRAIN_GROUND_TONE;
-    const yellow = ((blue[i] as number) - 50) * chroma;
-    const added = (sunlight * (l + lift)) / 100;
+    const { lift, chroma, sunlight, red } = TERRAIN_GROUND_TONE;
+    const unlit = (value: number, white: number): number => {
+      const added = (white * (l + lift)) / 100;
+      return value - added * Math.min(1, Math.max(0, value) / (2 * added));
+    };
     colors.set(
       linearRgb(
         Math.min(100, l + lift),
-        ((green[i] as number) - 50) * chroma,
-        yellow - added * Math.min(1, Math.max(0, yellow) / (2 * added)),
+        unlit(((green[i] as number) - 50) * chroma, red),
+        unlit(((blue[i] as number) - 50) * chroma, sunlight),
       ),
       i * 3,
     );
@@ -250,6 +252,13 @@ const SHARES: Readonly<Record<string, number>> = {
   cemetery: 0.4,
   golf_course: 0.2,
 };
+
+/**
+ * The share of a measured tone that a field takes from its crop's own color. A crop's color is one
+ * for the world, and the tone is what the fields of that country look like together: half of each
+ * keeps one field apart from the next, and the plain round Zaragoza browner than the Weald.
+ */
+export const TERRAIN_FIELD_TONE_SHARE = 0.5;
 
 /**
  * The share, 0..1, of a measured tone that ground takes, by its appearance

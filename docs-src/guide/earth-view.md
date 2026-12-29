@@ -2699,7 +2699,9 @@ States and Canada have a table of widths of their own. `streetFit: false` draws 
 The `molen.earth` content pack supplies a lazy worldwide runway catalog and a detailed Boeing
 Field layout. Both Earth hosts use measured runway endpoints and widths, draw runway numbers,
 thresholds and centre lines, and keep airport pavement visible from flight altitude. Mapped
-taxiways and aprons have airport markings; airside areas do not become car parks or city streets.
+taxiways and aprons have airport markings; airside areas do not become car parks or city streets,
+and ambient traffic keeps off the airfield's own roads
+([The transport network](ambient-life.md#the-transport-network)).
 Where runways cross, the wider (or, as wide, the longer) runway's pavement and markings carry on
 through the crossing and the other's markings stop at its edges; overlapping runways, taxiways
 and mapped apron, taxiway and runway areas each lie a few millimetres apart, so no two share a

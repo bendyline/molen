@@ -317,7 +317,10 @@ describe('wild plants on paved ground', () => {
     };
     const lawn = planted(undefined);
     expect(lawn).toBeGreaterThan(100);
-    expect(planted(0.1)).toBe(lawn);
+    expect(planted(0.05)).toBe(lawn);
+    // A tenth built is a town's edge: garden trees and shrubs, not the wild ones.
+    expect(planted(0.1)).not.toBe(lawn);
+    expect(planted(0.1)).toBeGreaterThan(0);
     expect(planted(0.45)).toBe(0);
   });
 

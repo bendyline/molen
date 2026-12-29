@@ -72,7 +72,9 @@ const material = (name, part, scale = MATERIAL_REPEAT_METERS[name] ?? [2, 2]) =>
 const roofColors = {
   tile_ceramic: '#b98668',
   tile_flat: '#a98a73',
-  tile_glazed: '#717b77',
+  // East Asia's grey tile, a little blue as slate is: sunlight yellows a roof, and the greener grey
+  // that was here drew Lijiang's lanes under teal roofs.
+  tile_glazed: '#747b83',
   tile_mosaic: '#aaa68c',
   shingle_cedar: '#9b8b6e',
   thatch: '#beab7f',

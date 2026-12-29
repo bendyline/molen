@@ -5,6 +5,7 @@
  */
 
 import {
+  isTerrainCoverGridFeature,
   landcoverAppearance,
   polygonArea,
   polygonBounds,
@@ -39,6 +40,7 @@ import {
   type WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
 import { prepareAgricultureTile, withAgricultureRules } from './agriculture';
+import { divideBlocks, isBlockPlot } from './block-plots';
 import { identityFor, streetIdentityFor } from './building-identity';
 import {
   type BuildingInfillOptions,
@@ -111,8 +113,11 @@ import {
   analyzeTileEdge,
   analyzeWholeFootprint,
   buildingClipBuffer,
+  type EdgeDecision,
   PROTOMAPS_TILE_BUFFER,
+  seamEdgesOf,
 } from './tile-edges';
+import { townGroundPolygons } from './town-ground';
 import { CORE_SETTING, DOWNTOWN_SETTING, townSettings } from './town-setting';
 import { turfRequestFromTile } from './turf';
 import { worshipCrowns, worshipLabels, worshipReligion } from './worship';
@@ -262,12 +267,18 @@ export const OPEN_GROUND_LABEL = 'open_ground';
  */
 export const BUILDING_FOCUS_RADIUS = 140;
 
-/** Build the scatter request: land polygons with labels plus road, water, and building exclusions. */
+/**
+ * Build the scatter request: land polygons with labels plus road, water, and building exclusions.
+ * `town` is ground to plant as a town's (town-ground.ts): it lies over the tile's unmapped ground
+ * and over a basemap's kilometer-scale classification, which draws the country's forest across the
+ * towns in it, and under every mapped polygon and the finer woods of a land-cover grid.
+ */
 export function scatterRequestFromTile(
   tile: TerrainSemanticTile,
   geom: TileGeometry,
   avoid: { roads: number; buildings: number; water: number },
   keep: number,
+  town: readonly ScatterPolygon[] = [],
 ): ScatterRequest {
   const size = geom.size;
   // Land no map polygon covers is still ground: verges, unmapped meadows, rough yards. A tile-wide
@@ -284,6 +295,8 @@ export function scatterRequestFromTile(
       ],
     },
   ];
+  const country: ScatterPolygon[] = [];
+  const extents: ScatterPolygon[] = [];
   const physicalCover: ScatterPolygon[] = [];
   for (const feature of tile.landcover) {
     if (isLandcoverDesignation(feature)) continue;
@@ -291,7 +304,11 @@ export function scatterRequestFromTile(
     // The class the ground material paints this polygon as, for `crowns` rules.
     const appearance = landcoverAppearance(feature);
     // A cemetery's administrative extent may overlay a patch of woodland or a garden.
-    const layer = isCemeteryOutline(feature) ? polygons : physicalCover;
+    const layer = isCemeteryOutline(feature)
+      ? extents
+      : feature.evidence === 'classified' && !isTerrainCoverGridFeature(feature)
+        ? country
+        : physicalCover;
     for (const polygon of feature.polygons) {
       const { outline, holes } = toMeters(polygon, size);
       layer.push({
@@ -349,7 +366,7 @@ export function scatterRequestFromTile(
     }
   }
   return {
-    polygons: polygons.concat(physicalCover),
+    polygons: polygons.concat(country, town, extents, physicalCover),
     exclusions,
     emitBounds: [0, 0, size, size],
     // global = (local - origin) * unitsPerMeter puts cells on the projected world grid.
@@ -640,7 +657,9 @@ function splitStandIns(
   let clipped = 0;
   for (let at = cut; at < ranked.length; at++) {
     const { piece } = ranked[at] as (typeof ranked)[number];
-    const decision = analyzeTileEdge(piece.polygon, buffer);
+    const decision: EdgeDecision = isBlockPlot(piece.feature)
+      ? { mode: 'whole' }
+      : analyzeTileEdge(piece.polygon, buffer);
     if (decision.mode === 'skip') {
       skipped++;
       continue;
@@ -718,10 +737,18 @@ export function semanticTileToBatch(
   const coreStoreys = coreGuessStoreys(options, middle[0], middle[1], regionalStoreys);
   const storeyCeiling = guessCeiling(tile, geom.size, regionalStoreys);
   const coreCeiling = Math.max(storeyCeiling, coreStoreys);
-  tile = withDistrictLevels(tile, [geom.originX, geom.originZ], geom.size, coreStoreys);
-  const infillById = new Map(inferred.map((feature) => [feature.id, feature.infill]));
   const buffer = buildingClipBuffer(tile, geom.level, options.buffer ?? PROTOMAPS_TILE_BUFFER);
   const size = geom.size;
+  // A block of an old town mapped as one outline is its houses (block-plots.ts).
+  if (options.features?.buildings !== false)
+    tile = divideBlocks(tile, {
+      size,
+      buffer,
+      settingAt: townSettings(mappedTile, geom),
+      storeyCeiling: coreCeiling,
+    });
+  tile = withDistrictLevels(tile, [geom.originX, geom.originZ], size, coreStoreys);
+  const infillById = new Map(inferred.map((feature) => [feature.id, feature.infill]));
   const tileBounds: [number, number, number, number] = [
     geom.originX,
     geom.originZ,
@@ -827,13 +854,25 @@ export function semanticTileToBatch(
       const { feature, labels, polygon: source, polygonIndex } = piece;
       const host = isMapOverrideFeature(feature);
       // Every tile a host's footprint reaches holds all of it: its center's tile renders it.
-      const decision = host ? analyzeWholeFootprint(source) : analyzeTileEdge(source, buffer);
+      // Nor are a divided block's plots judged one by one: their tile owns the block.
+      const decision: EdgeDecision = host
+        ? analyzeWholeFootprint(source)
+        : isBlockPlot(feature)
+          ? { mode: 'whole' }
+          : analyzeTileEdge(source, buffer);
       if (decision.mode === 'skip') {
         skippedByOwnership++;
         continue;
       }
       const polygon = decision.mode === 'clipped' ? decision.polygon : source;
       if (decision.mode === 'clipped') clippedPieces++;
+      // The half of a divided block the next tile draws stands against its plots here.
+      const seamEdges =
+        decision.mode === 'clipped'
+          ? decision.seamEdges
+          : isBlockPlot(feature)
+            ? seamEdgesOf(polygon.outer)
+            : [];
       const { outline, holes } = toMeters(polygon, size);
       if (outline.length < 3) continue;
       const centroidUv = ringCentroid(polygon.outer);
@@ -869,12 +908,8 @@ export function semanticTileToBatch(
         ...(height !== undefined && height > (feature.minHeight ?? 0) ? { height } : {}),
         ...(levels !== undefined && levels > 0 ? { levels } : {}),
         ...(feature.minHeight !== undefined ? { minHeight: feature.minHeight } : {}),
-        ...(decision.mode === 'clipped'
-          ? {
-              clipped: true,
-              ...(decision.seamEdges.length > 0 ? { seamEdges: decision.seamEdges } : {}),
-            }
-          : {}),
+        ...(decision.mode === 'clipped' ? { clipped: true } : {}),
+        ...(seamEdges.length > 0 ? { seamEdges } : {}),
         ...(host ? hostBuildingChoices(feature, options.pack.archstyles) : {}),
       };
       // A building raised off the ground (a skybridge) has nothing at street level to keep back.
@@ -1157,7 +1192,13 @@ export function semanticTileToBatch(
   });
   let scatter: ScatterRequest | undefined;
   if (options.features?.scatter !== false && scatterDoc !== undefined) {
-    scatter = scatterRequestFromTile(tile, geom, scatterDoc.defaults.avoid, options.keep ?? 1);
+    scatter = scatterRequestFromTile(
+      tile,
+      geom,
+      scatterDoc.defaults.avoid,
+      options.keep ?? 1,
+      options.environment?.hasEcology === true ? townGroundPolygons(tile, size) : [],
+    );
     scatter.exclusions.push(...yards.exclusions);
     for (const polygon of options.landmarkGround ?? []) {
       const { outline, holes } = toMeters(polygon, size);

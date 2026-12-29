@@ -505,6 +505,49 @@ describe('earth ambient life', () => {
     expect(ambient.blocks(box)).toBe(false);
     ambient.dispose();
   });
+
+  it("puts a player's car on an airfield's own road, which traffic keeps off", () => {
+    const root = new THREE.Group();
+    const layer = new THREE.Group();
+    root.add(layer);
+    const ambient = new EarthAmbient({ parent: root, settings: {} });
+    const airfield = tile();
+    const line = (subclass: string, x: number): (typeof airfield.transportation)[number] => ({
+      class: subclass === 'taxiway' ? 'aeroway' : 'minor_road',
+      subclass,
+      lines: [
+        [
+          [x, 0],
+          [x, 0.4],
+        ],
+      ],
+    });
+    airfield.transportation = [
+      ...airfield.transportation.slice(0, 1),
+      line('taxiway', 0.2),
+      { ...line('service', 0.25), access: 'no' },
+    ];
+    ambient.added(layer, airfield, context());
+    const at = (u: number, v: number): [number, number] => [
+      ORIGIN[0] + u * SIZE,
+      ORIGIN[1] + v * SIZE,
+    ];
+    const [ox, oz] = at(0.5, 0.5);
+    ambient.sync(1000, { position: [ox, 2, oz], direction: [0, 0, 1] });
+    for (let i = 0; i < 10; i++) ambient.world.step();
+    const { network } = ambient.handle;
+    expect(network.laneAt(ox, oz, { class: 'road', radius: 10 })).toBeDefined();
+    const [x, z] = at(0.26, 0.1);
+    expect(network.laneAt(x, z, { class: 'road', radius: 60 })).toBeUndefined();
+    // The road four metres off, not the public one over the fence.
+    const road = ambient.nearestRoad(x, z, 200);
+    expect(road?.position[0]).toBeCloseTo(at(0.25, 0)[0], 3);
+    expect(road?.position[2]).toBeCloseTo(z, 3);
+    // Beside the public road, the public road.
+    const [px, pz] = at(0.8, 0.48);
+    expect(ambient.nearestRoad(px, pz, 200)?.position[2]).toBeGreaterThan(at(0, 0.48)[1]);
+    ambient.dispose();
+  });
 });
 
 describe('ambient rolling stock from an entity library', () => {

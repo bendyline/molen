@@ -136,6 +136,11 @@ export interface TerrainTransportationFeature extends TerrainStructureIdentity {
   link?: boolean;
   /** Source service subtype, for example parking_aisle or driveway. */
   service?: string;
+  /**
+   * Who may use the way (OSM `access`: no, private, permissive, …). Traffic reads it to tell an
+   * airfield's own roads from public ones; it never changes how a way is drawn.
+   */
+  access?: string;
   /** Grade separation; different layers do not form junctions. */
   layer?: number;
   lines: TerrainSemanticLine[];
@@ -723,6 +728,7 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
       'shieldText',
       'junctionRef',
       'maxspeed',
+      'access',
     ] as const)
       if (feature[key] !== undefined) assertClass(feature[key], `/transportation/${index}/${key}`);
     if (feature.lanes !== undefined && (!Number.isSafeInteger(feature.lanes) || feature.lanes <= 0))

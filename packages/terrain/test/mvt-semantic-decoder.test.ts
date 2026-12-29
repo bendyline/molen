@@ -4,6 +4,8 @@ import {
   createProtomapsTerrainMvtDecoder,
   createTerrainMvtSemanticDecoder,
 } from '../src/mvt-semantic-decoder';
+import { assertTerrainSemanticTile } from '../src/semantic-types';
+import { groupTransportationFeatures } from '../src/transport-features';
 
 interface TestPoint {
   x: number;
@@ -548,6 +550,37 @@ describe('MVT terrain semantic decoder', () => {
 });
 
 describe('MVT decoder subclass, layer, and name', () => {
+  it('keeps who may use a road, which does not split roads that look alike', () => {
+    const road = (id: number, y: number, access: Record<string, string>) => ({
+      id,
+      type: 2 as const,
+      properties: { kind: 'minor_road', kind_detail: 'service', ...access },
+      geometry: [
+        [
+          { x: 0, y },
+          { x: 4096, y },
+        ],
+      ],
+    });
+    const decoded = createProtomapsTerrainMvtDecoder().decode(
+      encodeTile([
+        { name: 'roads', features: [road(1, 1024, { access: 'no' }), road(2, 2048, {})] },
+      ]),
+      {
+        address: { level: 1, x: 0, z: 0 },
+        content: 'features',
+        encoding: 'mvt',
+        layers: ['transportation'],
+      },
+    );
+    if (decoded instanceof Promise) throw new Error('expected synchronous MVT decoding');
+    assertTerrainSemanticTile(decoded);
+    expect(decoded.transportation.map((f) => f.access)).toEqual(['no', undefined]);
+    const grouped = groupTransportationFeatures(decoded.transportation);
+    expect(grouped).toHaveLength(1);
+    expect(grouped[0]?.lines).toHaveLength(2);
+  });
+
   it('decodes kind_detail, layer, and name when present', () => {
     const tile = encodeTile([
       {

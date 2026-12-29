@@ -43,6 +43,26 @@ describe('aerial land-cover precedence', () => {
     ])
       expect(orderLandcover(input)).toEqual([open, forest, homes, wood]);
   });
+  it("keeps a land-cover grid's classes in their own order, a wood over the fields round it", () => {
+    const seen = (kind: string, size: number): TerrainLandcoverFeature => ({
+      ...feature(kind, size),
+      id: `cover:${kind}`,
+      evidence: 'classified',
+    });
+    // Farmland divided into fields smaller than the wood that stands in it.
+    const country: TerrainLandcoverFeature = { ...feature('forest', 1), evidence: 'classified' },
+      grass = seen('grassland', 0.9),
+      fields = [seen('farmland', 0.1), seen('farmland', 0.2)],
+      wood = seen('forest', 0.6),
+      homes = feature('residential', 0.3);
+    expect(orderLandcover([homes, country, grass, ...fields, wood])).toEqual([
+      country,
+      grass,
+      ...fields,
+      wood,
+      homes,
+    ]);
+  });
   it('does not blend pavement, fields or courts into neighboring natural cover', () => {
     for (const id of ['farmland', 'gravel', 'parking', 'pavement'])
       expect(crispLandcover(feature(id, 1))).toBe(true);

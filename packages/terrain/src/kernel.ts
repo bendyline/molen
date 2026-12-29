@@ -11,6 +11,7 @@ export {
   type TerrainAirfieldPavingOptions,
   terrainAirfieldPaving,
   terrainRunwayStripHalfWidth,
+  terrainTaxiwayReach,
 } from './airfield-ground';
 export {
   createTerrainArchiveSetRouter,
@@ -44,6 +45,8 @@ export {
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
   TERRAIN_URBAN_GROUND_RAMPS,
+  TERRAIN_WORKING_GROUND,
+  TERRAIN_YARD_GROUND,
   type TerrainBuildingCoverage,
   type TerrainUrbanGroundRamp,
   terrainBuildingCoverage,
@@ -51,6 +54,7 @@ export {
   terrainUrbanGroundCoverage,
   terrainUrbanGroundPaved,
   terrainUrbanGroundRamp,
+  terrainWorkingGround,
 } from './building-coverage';
 export {
   implausibleTerrainBuildingMeasures,
@@ -107,6 +111,7 @@ export {
 } from './cliff-lines';
 export {
   decodeCoverGrid,
+  isTerrainCoverGridFeature,
   TERRAIN_COVER_CLASSES,
   type TerrainCoverGrid,
   type TerrainCoverSource,
@@ -171,6 +176,7 @@ export {
 export {
   decodeGroundToneGrid,
   sampleTerrainGroundTone,
+  TERRAIN_FIELD_TONE_SHARE,
   TERRAIN_GROUND_TONE,
   type TerrainGroundTone,
   type TerrainGroundToneGrid,
@@ -187,7 +193,7 @@ export {
   type TerrainKeptFeatures,
   type TerrainPackedLines,
 } from './kept-features';
-export { landcoverAppearance, orderLandcover } from './landcover-appearance';
+export { landcoverAppearance, landcoverColorLabel, orderLandcover } from './landcover-appearance';
 export {
   joinTerrainLines,
   lineSegmentIndex,
@@ -392,6 +398,7 @@ export {
   transportKind,
   transportSurfaceLift,
   transportWidth,
+  WATERWAY_SURFACE_LIFT,
 } from './transport-features';
 export {
   findTerrainTunnelPortals,
