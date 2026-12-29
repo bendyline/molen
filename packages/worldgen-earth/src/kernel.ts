@@ -4,6 +4,24 @@ export {
   prepareAgricultureTile,
 } from './kernel/agriculture';
 export type { AgricultureCrop, AgricultureProfile } from './kernel/agriculture-types';
+export type { AirportBuildingKind, StandAircraft } from './kernel/airport-tags';
+export {
+  AIRPORT_BRIDGE_CAB_TAG,
+  AIRPORT_BRIDGE_SUBCLASS,
+  AIRPORT_BUILDING_TAG,
+  AIRPORT_HALL_CLASS,
+  AIRPORT_HALL_TAG,
+  AIRPORT_MAST_CLASS,
+  AIRPORT_STAND_AIRCRAFT_TAG,
+  AIRPORT_STAND_BRIDGED_TAG,
+  AIRPORT_STAND_SUBCLASS,
+  AIRPORT_STAND_TAG,
+  AIRPORT_TOWER_CLASS,
+  AIRPORT_WINDSOCK_CLASS,
+  airportBuildingKind,
+  STAND_AIRCRAFT,
+  standAircraftFor,
+} from './kernel/airport-tags';
 export type { BuildingInfillOptions } from './kernel/building-infill';
 export { inferBuildingFootprints } from './kernel/building-infill';
 export {

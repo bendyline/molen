@@ -10,6 +10,7 @@ import {
   type TerrainSemanticDecoderWorker,
 } from '../src/semantic-decoder-worker';
 import { createEmptyTerrainSemanticTile } from '../src/semantic-types';
+import { TRAIL_WIDTH } from '../src/trails';
 
 /** A worker and its scope joined in memory: what one posts, the other's listeners hear. */
 function workerPair(): { main: TerrainSemanticDecoderWorker; scope: TerrainSemanticDecoderWorker } {
@@ -530,6 +531,60 @@ describe('terrain package semantic layer wiring', () => {
           signal: new AbortController().signal,
         } as TerrainPyramidTileLayerContext);
     expect(seen).toEqual({ classification: ['parking'], 'human-feature': ['parking'] });
+  });
+
+  it('tells a trail by the land of the other sidecar, for both visual layers alike', async () => {
+    const pkg = descriptor();
+    if (pkg.landcover) pkg.landcover.source = { kind: 'pmtiles', path: 'land.pmtiles' };
+    const tiles: TerrainTileArchive = {
+      ...archive,
+      async getZxy() {
+        return { data: new Uint8Array([1]).buffer };
+      },
+    };
+    const seen: Record<string, unknown[]> = {};
+    const record = (name: string) => ({
+      createTile(tile: ReturnType<typeof createEmptyTerrainSemanticTile>) {
+        seen[name] = tile.transportation.map((feature) => [feature.surface, feature.width]);
+        return undefined;
+      },
+    });
+    const opened = await createTerrainPackageSemanticLayers(pkg, {
+      landcoverArchive: tiles,
+      featuresArchive: { ...tiles },
+      decoder: {
+        decode: (_data, context) => {
+          const tile = createEmptyTerrainSemanticTile();
+          const outer = [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ] as [number, number][];
+          const lines = [
+            [
+              [0, 0.5],
+              [1, 0.5],
+            ],
+          ] as [number, number][][];
+          if (context.content === 'landcover')
+            tile.landcover.push({ class: 'forest', polygons: [{ outer }] });
+          else tile.transportation.push({ class: 'path', subclass: 'path', lines });
+          return tile;
+        },
+      },
+      landcoverLayer: { renderer: record('classification') },
+      featuresLayer: { renderer: record('human-feature') },
+    });
+    for (const category of ['classification', 'human-feature'])
+      await opened.layers
+        .find((layer) => layer.category === category)
+        ?.createTile({
+          address: { level: 8, x: 0, z: 0 },
+          signal: new AbortController().signal,
+        } as TerrainPyramidTileLayerContext);
+    const trail = [['ground', TRAIL_WIDTH]];
+    expect(seen).toEqual({ classification: trail, 'human-feature': trail });
   });
 
   it('extends distant coverage through the available map levels and preserves explicit bounds', async () => {

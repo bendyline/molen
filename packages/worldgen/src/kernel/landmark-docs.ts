@@ -68,6 +68,28 @@ export const landmarkSchema: z.ZodType<LandmarkDoc> = z.discriminatedUnion('gene
           size: z.tuple([z.number().positive(), z.number().positive(), z.number().positive()]),
           color,
           yaw: z.number().finite().optional(),
+          pitch: z
+            .number()
+            .finite()
+            .optional()
+            .describe(
+              "Tips the part about its own X before yaw, radians, its +Z end up: a ramp's slope.",
+            ),
+          sides: z
+            .int()
+            .min(3)
+            .max(24)
+            .optional()
+            .describe(
+              'Faces of a prism round `axis` in place of a box: a column, a wheel, a tank.',
+            ),
+          axis: z.enum(['x', 'y', 'z']).optional().describe('What a prism lies along (default y).'),
+          top: z
+            .number()
+            .min(0)
+            .max(4)
+            .optional()
+            .describe('Width of the far (+) end along `axis` over the near one: 0 a cone.'),
           tiers: z
             .array(z.union([z.literal(0), z.literal(1), z.literal(2)]))
             .min(1)

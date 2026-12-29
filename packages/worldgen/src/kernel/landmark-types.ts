@@ -51,6 +51,14 @@ export interface LandmarkBoxPart {
   size: Vec3;
   color: string;
   yaw?: number;
+  /** Tips the part about its own X before `yaw`, radians, its +Z end up: a ramp, a conveyor. */
+  pitch?: number;
+  /** A prism with this many faces round `axis` in place of a box: a column, a wheel, a tank. */
+  sides?: number;
+  /** The axis a prism stands or lies along (default `y`). */
+  axis?: 'x' | 'y' | 'z';
+  /** How wide the part's far (+) end along `axis` is beside its near one: 0 a cone, 1 straight. */
+  top?: number;
   tiers?: Array<0 | 1 | 2>;
   light?: LandmarkPartLight;
 }

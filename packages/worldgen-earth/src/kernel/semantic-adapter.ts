@@ -41,6 +41,9 @@ import {
   type WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
 import { prepareAgricultureTile, withAgricultureRules } from './agriculture';
+import { airportHallRequests, applyAirportBuilding } from './airport-buildings';
+import { airportBuildingKind } from './airport-tags';
+import { airsideKit } from './airside-kit';
 import { divideBlocks, isBlockPlot } from './block-plots';
 import { identityFor, streetIdentityFor } from './building-identity';
 import {
@@ -817,11 +820,16 @@ export function semanticTileToBatch(
     const mapped = pieces.some((piece) => isMapOverrideFeature(piece.feature))
       ? pieces.filter((piece) => !isMapOverrideFeature(piece.feature))
       : pieces;
+    // An airport's own buildings are known for what they are; a terminal's shops and offices do
+    // not turn it into one of theirs.
+    const occupied = mapped.some((piece) => airportBuildingKind(piece.feature) !== undefined)
+      ? mapped.filter((piece) => airportBuildingKind(piece.feature) === undefined)
+      : mapped;
     const businesses =
       geom.levelBelowMax === 0 && !tile.buildingsGeneralized && options.places !== undefined
         ? associateBusinesses(
             tile,
-            mapped.filter((piece) => piece.feature.tags?.['molen:inferred'] === undefined),
+            occupied.filter((piece) => piece.feature.tags?.['molen:inferred'] === undefined),
             options.places.businesses,
           )
         : new Map();
@@ -831,7 +839,7 @@ export function semanticTileToBatch(
         : new Map();
     const finest = geom.levelBelowMax === 0 && !tile.buildingsGeneralized;
     const buildingUses: ReadonlyMap<BuildingPiece, BuildingUseEvidence> = finest
-      ? associateBuildingUses(tile, mapped, size, (piece) =>
+      ? associateBuildingUses(tile, occupied, size, (piece) =>
           contextLabelForPolygon(piece.polygon, ringCentroid(piece.polygon.outer), tile.landcover),
         )
       : new Map();
@@ -859,7 +867,7 @@ export function semanticTileToBatch(
         : new Set();
     // Houses moored out on the water, read before any use or tenant: a floating home with an
     // office or a shop on it is still a houseboat.
-    const floatingHomes = associateFloatingHomes(tile, mapped, size, ground, options.water);
+    const floatingHomes = associateFloatingHomes(tile, occupied, size, ground, options.water);
     const floatingStyle =
       options.pack.archstyles[FLOATING_HOME_STYLE] !== undefined ? FLOATING_HOME_STYLE : undefined;
     // The roads near each footprint, which what its style builds out from the walls (verandas,
@@ -976,6 +984,12 @@ export function semanticTileToBatch(
       if (walls !== undefined) {
         request.partyEdges = walls.edges;
         if (attached) request.labels = [...request.labels, ATTACHED_LABEL];
+      }
+      const airside = host ? undefined : airportBuildingKind(feature);
+      if (airside !== undefined) {
+        applyAirportBuilding(request, airside, options.pack.archstyles);
+        buildings.push(request);
+        continue;
       }
       const floating = floatingHomes.get(piece);
       if (floating !== undefined) {
@@ -1156,6 +1170,7 @@ export function semanticTileToBatch(
           ...(levelsFromHeight ? { levelsFromHeight } : {}),
         });
     }
+    buildings.push(...airportHallRequests(tile, geom, options.pack.archstyles));
     // A tower's stages and a church's parts are each one building (building-stacks.ts).
     const regions = options.regions;
     joinBuildingStacks(
@@ -1309,7 +1324,12 @@ export function semanticTileToBatch(
       // Stand-in boxes are drawn with the buildings, so that pass alone asks for them; so are the
       // models a host (a map override) places by ref.
       ...(options.features?.buildings !== false
-        ? [...landSiteProps(tile, geom), ...yards.props, ...overridePropRequests(tile, geom)]
+        ? [
+            ...landSiteProps(tile, geom),
+            ...yards.props,
+            ...airsideKit(tile, geom),
+            ...overridePropRequests(tile, geom),
+          ]
         : []),
     ],
     ...(scatter !== undefined ? { scatter } : {}),

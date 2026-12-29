@@ -68,10 +68,15 @@ import { createRoadDetailTerrainSemanticSource } from './semantic-road-detail';
 import type { TerrainSemanticTile, TerrainWaterFeature } from './semantic-types';
 import { withTerrainStreetsFittedSliced } from './street-fit';
 import type { TerrainStreetWidths } from './street-widths';
+import { withTerrainTrails } from './trails';
 import type { TerrainTunnelPortalResolver } from './tunnel-portal';
 import { withTerrainTunnels } from './tunnels';
 import { withTerrainUnderpasses } from './underpasses';
-import { createTerrainWaterStages, type TerrainWaterStages } from './water-stages';
+import {
+  createTerrainWaterStages,
+  type TerrainInlandSea,
+  type TerrainWaterStages,
+} from './water-stages';
 
 export interface TerrainPackageSemanticLayerStyle {
   id?: string;
@@ -138,6 +143,8 @@ export interface CreateTerrainPackageSemanticLayersOptions
   waterStages?: {
     heights?: TerrainPyramidHeightSource;
     seaLevel?: number;
+    /** Seas mapped as the ocean that stand at a level of their own (the Caspian). */
+    inlandSeas?: readonly TerrainInlandSea[];
     exclude?: (feature: TerrainWaterFeature) => boolean;
   };
   /**
@@ -570,7 +577,9 @@ export async function createTerrainPackageSemanticLayers(
   // pedestrian area) and was paved on the ground under the deck. Dropped from the joined tiles
   // both visual layers read, so land colors, paved areas and scatter all go without it. A
   // building height nothing built could have (a house near Pecatu mapped with 211 storeys) is
-  // set aside on the same tiles, so the building is drawn as tall as an unmeasured one.
+  // set aside on the same tiles, so the building is drawn as tall as an unmeasured one. And a
+  // hiking trail, which a basemap files with a town's paved walks, is told by the ground it
+  // crosses (trails.ts), so the painter and everything that keeps off a path read one answer.
   const tilePyramid = terrainPyramidDescriptorFromPackage(pkg);
   const prepare = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
     enrichAgriculture({
@@ -578,7 +587,10 @@ export async function createTerrainPackageSemanticLayers(
         const tile = await source.load(address, signal);
         if (tile === undefined) return undefined;
         const size = terrainPyramidTileSize(tilePyramid, address.level);
-        return withPlausibleTerrainBuildingHeights(withoutTerrainBridgeOutlines(tile, size), size);
+        return withTerrainTrails(
+          withPlausibleTerrainBuildingHeights(withoutTerrainBridgeOutlines(tile, size), size),
+          size,
+        );
       },
     });
   const enrich = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>

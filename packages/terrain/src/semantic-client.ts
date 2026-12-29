@@ -2216,16 +2216,17 @@ export function terrainWaterSurfaceHeight(
   at?: TerrainSemanticPoint,
 ): number {
   if (elevation !== undefined && Number.isFinite(elevation)) return elevation;
-  // Coastal DEM artifacts can raise the entire floor of a mapped ocean tile above the sea band.
-  if (seaLevel !== undefined && (waterClass === 'ocean' || waterClass === 'sea'))
-    return seaLevel + SEA_MARGIN + offset;
   // A body staged whole (water-stages.ts): one level in every tile that draws it.
   const stage = terrainWaterStageOf(polygon);
+  // Coastal DEM artifacts can raise the entire floor of a mapped ocean tile above the sea band.
+  // An inland sea's polygons carry its own level.
+  if (seaLevel !== undefined && (waterClass === 'ocean' || waterClass === 'sea'))
+    return (stage?.sea ? stage.level : seaLevel) + SEA_MARGIN + offset;
   if (stage?.surface !== undefined) return stage.surface;
   if (stage?.flow !== undefined && at !== undefined) return stage.flow(...at) + offset;
   if (stage !== undefined)
     return stage.sea && seaLevel !== undefined
-      ? seaLevel + SEA_MARGIN + offset
+      ? stage.level + SEA_MARGIN + offset
       : stage.level + offset;
   // Shoreline vertices often sample the bank, especially on coarse DEM tiles. Taking
   // their median can lift a whole lake above its bridges. Prefer interior water samples;
@@ -2627,7 +2628,7 @@ function* waterMeshSteps(
           !fixedStage &&
           flow === undefined &&
           options.seaLevel !== undefined &&
-          height === options.seaLevel + SEA_MARGIN + offset,
+          (stage?.sea === true || height === options.seaLevel + SEA_MARGIN + offset),
         ...(feature.class !== undefined ? { class: feature.class } : {}),
         ...(feature.subclass !== undefined ? { subclass: feature.subclass } : {}),
       });

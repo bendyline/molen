@@ -584,6 +584,7 @@ export {
   createTerrainWaterStages,
   inheritTerrainWaterStage,
   isTerrainStandingWater,
+  type TerrainInlandSea,
   type TerrainWaterStage,
   type TerrainWaterStageSamples,
   type TerrainWaterStages,

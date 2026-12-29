@@ -319,6 +319,7 @@ export {
   type EarthHarborsOptions,
   type EarthMooredBoat,
 } from './client/harbors';
+export { earthInlandSeas } from './client/inland-seas';
 export {
   type EarthLandcoverPatches,
   withEarthLandcoverPatches,

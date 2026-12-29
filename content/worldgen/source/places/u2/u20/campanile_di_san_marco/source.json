@@ -1,0 +1,41 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.campanile_di_san_marco",
+  "kind": "static-structure",
+  "title": "St Mark's Campanile",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.campanile_di_san_marco",
+        "output": "assets/places/u2/u20/campanile_di_san_marco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b72bc6a525d52330bcad3e6554351df04d5dce477cbaddd17c65cea0c10ff46c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "campanile_di_san_marco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json"
+    ]
+  }
+}

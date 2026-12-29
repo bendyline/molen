@@ -130,6 +130,7 @@ import {
   terrainGroundCapsCorrection,
   terrainGroundCapsReader,
 } from './ground-caps';
+import { groundFloorsOf, setGroundFloors } from './ground-floors';
 import { Heightfield } from './heightfield';
 import {
   type TerrainLevelGround,
@@ -200,6 +201,14 @@ export interface TerrainWaterStageSamples {
   shore: readonly number[];
 }
 
+/** A sea with no way to the ocean, which the map has as part of it. */
+export interface TerrainInlandSea {
+  /** What holds all of it and no other sea: west, north, east and south, in `pyramid`'s frame. */
+  bounds: readonly [minX: number, minZ: number, maxX: number, maxZ: number];
+  /** Its height, as `seaLevel` is the ocean's. */
+  level: number;
+}
+
 export interface TerrainWaterStagesOptions {
   /**
    * The feature tiles at their own levels (not overzoomed): a body's outline is read from them,
@@ -228,6 +237,11 @@ export interface TerrainWaterStagesOptions {
    * Ground under mapped sea that stands above it is brought down to it.
    */
   seaLevel?: number;
+  /**
+   * Seas the map draws as the ocean that stand at a level of their own (the Caspian, 29 m below
+   * it). A tile's sea is one of these where the tile's middle lies in it.
+   */
+  inlandSeas?: readonly TerrainInlandSea[];
   /**
    * Low, flat towns whose water all stands at one level (level-ground.ts); the elevation source is
    * given the same ones. Read as places on the Web Mercator square, which `pyramid` must tile.
@@ -380,6 +394,13 @@ const BED_SLOPE = 0.1;
 const BED_SPILL_CELLS = 3;
 /** On that land, ground this far (metres) under the water or more is sounded, all of it. */
 const BED_SOUNDED = 6;
+/**
+ * How far a mapped shore may lie down the hillside from the height a host draws the water at, in
+ * finest elevation cells: a gap of up to this between the water and ground at its height is closed
+ * (`meetHillsides`), the last part of it less and less.
+ */
+const HILLSIDE_CELLS = 5;
+const HILLSIDE_FADE = 0.4;
 
 function quantile(sorted: readonly number[], q: number): number {
   return sorted[Math.floor((sorted.length - 1) * q)] as number;
@@ -1125,6 +1146,8 @@ interface TileWater {
   /** Every water polygon of the tile but the sea's. */
   water: readonly WorldPolygon[];
   seas: readonly WorldPolygon[];
+  /** The stage of the sea there (`seaOver`), whether or not the tile has any of it. */
+  sea: TerrainWaterStage | undefined;
   /** The ground the tile's own levels are read from, once asked for. */
   ground?: Promise<((x: number, z: number) => number) | undefined>;
 }
@@ -1151,6 +1174,54 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
   /** The sea's stage: reefs in the sea take it, and ground under the sea is leveled to it. */
   const sea: TerrainWaterStage | undefined =
     seaLevel === undefined ? undefined : { level: seaLevel, sea: true };
+  const inlandSeas = (options.inlandSeas ?? []).map(({ bounds, level }) => {
+    if (!bounds.every(Number.isFinite) || !Number.isFinite(level))
+      throw new RangeError('an inland sea needs finite bounds and a finite level');
+    return { bounds, stage: { level, sea: true } satisfies TerrainWaterStage };
+  });
+  /** The stage of the sea that holds all of `bounds`: an inland one's, else the ocean's. */
+  const seaIn = ([minX, minZ, maxX, maxZ]: readonly number[]): TerrainWaterStage | undefined => {
+    if (sea === undefined) return undefined;
+    const inland = inlandSeas.find(
+      ({ bounds: [west, north, east, south] }) =>
+        (minX as number) >= west &&
+        (minZ as number) >= north &&
+        (maxX as number) <= east &&
+        (maxZ as number) <= south,
+    );
+    return inland?.stage ?? sea;
+  };
+  /** A tile's place in `pyramid`'s frame, which a stream's own may shift and scale. */
+  const placeOf = ({ level, x, z }: TerrainPyramidTileAddress) => {
+    const size = terrainPyramidTileSize(pyramid, level);
+    const origin: [number, number] = [pyramid.origin[0] + x * size, pyramid.origin[1] + z * size];
+    return { origin, size };
+  };
+  /** The sea of a tile, by its middle: one on an inland sea's edge reaches past its bounds. */
+  const seaOver = (address: TerrainPyramidTileAddress): TerrainWaterStage | undefined => {
+    const { origin, size } = placeOf(address);
+    const [x, z] = [origin[0] + size / 2, origin[1] + size / 2];
+    return seaIn([x, z, x, z]);
+  };
+  /** A tile's water without what it has of any sea but `its`: a coarse tile reaches over two. */
+  const waterOfSea = (
+    water: readonly TerrainWaterFeature[],
+    address: TerrainPyramidTileAddress,
+    its: TerrainWaterStage | undefined,
+  ): readonly TerrainWaterFeature[] => {
+    if (inlandSeas.length === 0) return water;
+    const { origin, size } = placeOf(address);
+    return water.map((feature) =>
+      isSea(feature) && feature.polygons !== undefined
+        ? {
+            ...feature,
+            polygons: feature.polygons.filter(
+              (polygon) => seaIn(toWorld(polygon, origin, size).bounds) === its,
+            ),
+          }
+        : feature,
+    );
+  };
   if (!(cacheScale > 0) || !Number.isFinite(cacheScale))
     throw new RangeError('water staging cacheScale must be a positive number');
   const kept = (size: number): number => Math.max(12, Math.round(size * cacheScale));
@@ -1570,18 +1641,19 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       elevation,
     );
     if (ground === undefined) return undefined;
+    const its = seaIn(bounds);
     const stage = terrainWaterStageFromSamples(
       {
         interior: interior.map(([x, z]) => ground(x, z)),
         shore: shore.map(([x, z]) => ground(x, z)),
       },
-      seaLevel,
+      its?.level,
     );
     // Open to the sea: a cove, a dock, a lagoon with no bar the map knows.
-    if (stage === undefined || stage.sea || sea === undefined || !samples.sea) return stage;
+    if (stage === undefined || stage.sea || its === undefined || !samples.sea) return stage;
     return stage.bank === undefined
-      ? { ...sea }
-      : { ...sea, bank: Math.max(sea.level, stage.bank) };
+      ? { ...its }
+      : { ...its, bank: Math.max(its.level, stage.bank) };
   };
 
   /**
@@ -1813,11 +1885,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     address: TerrainPyramidTileAddress,
     water: readonly { sea: boolean; polygons: readonly WorldPolygon[] }[],
   ): TileWater => {
-    const size = terrainPyramidTileSize(pyramid, address.level);
-    const origin: [number, number] = [
-      pyramid.origin[0] + address.x * size,
-      pyramid.origin[1] + address.z * size,
-    ];
+    const { origin, size } = placeOf(address);
     return {
       address,
       origin,
@@ -1825,6 +1893,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       bounds: [origin[0], origin[1], origin[0] + size, origin[1] + size],
       water: water.filter((feature) => !feature.sea).flatMap((feature) => feature.polygons),
       seas: water.filter((feature) => feature.sea).flatMap((feature) => feature.polygons),
+      sea: seaOver(address),
     };
   };
 
@@ -1864,6 +1933,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     const inside = pointsInside(polygon);
     const [seed] = inside;
     if (seed === undefined) return undefined;
+    const { sea } = tile;
     if (sea !== undefined && tile.seas.some((other) => containsPoint(other, ...seed)))
       return { ...sea };
     const ground = await tileGround(tile);
@@ -1933,6 +2003,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       if (stage !== undefined) surfaceOnly.add(stage);
       return stage;
     }
+    const { sea } = tile;
     if (sea === undefined || !isReef(feature)) return resolve(feature, shape, tile);
     // A reef in the sea: the sea's level. One the sea does not lie over keeps the bank its own
     // shore reads where the ground under it is a fill: the land beside a fringing reef is capped
@@ -2010,7 +2081,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       if (features === undefined || disposed) return undefined;
       const address = { level, x, z };
       const tile = tileWaterOf(address, features);
-      const { origin, size } = tile;
+      const { origin, size, sea } = tile;
       const flowing: { polygon: WorldPolygon; feature: TerrainWaterFeature }[] = [];
       const still: { polygon: WorldPolygon; feature: TerrainWaterFeature }[] = [];
       const inTown = terrainLevelGroundNear(towns, address).length > 0;
@@ -2144,7 +2215,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
           })),
           cell: finestCell,
           ground,
-          ...(seaLevel === undefined ? {} : { seaLevel }),
+          ...(sea === undefined ? {} : { seaLevel: sea.level }),
         }),
       );
       if (flows === undefined) return undefined;
@@ -2171,7 +2242,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
   /** The stage of a polygon of flowing water in a tile, from its native tile's flows. */
   const flowStage = (
     shape: WorldPolygon,
-    { origin, size }: TileWater,
+    { origin, size, sea }: TileWater,
     { polygons, flows }: TileFlows,
   ): TerrainWaterStage | undefined => {
     const inside = interiorPoint(shape);
@@ -2208,11 +2279,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     const known = staged.get(tile);
     if (known) return known;
     const work = (async (): Promise<void> => {
-      const size = terrainPyramidTileSize(pyramid, address.level);
-      const origin: [number, number] = [
-        pyramid.origin[0] + address.x * size,
-        pyramid.origin[1] + address.z * size,
-      ];
+      const { origin, size } = placeOf(address);
       const world = tile.water.map((feature) => ({
         sea: isSea(feature),
         polygons: (feature.polygons ?? []).map((polygon) => toWorld(polygon, origin, size)),
@@ -2234,7 +2301,12 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
             stages.set(polygon, town);
             continue;
           }
-          if (isSea(feature)) continue;
+          if (isSea(feature)) {
+            // The ocean's needs no stage: every reader knows its level.
+            const its = seaIn(shape.bounds);
+            if (its !== undefined && its !== sea) stages.set(polygon, its);
+            continue;
+          }
           // Flowing water a host stages in part keeps its own level past that part.
           const flow = falling && flowStage(shape, own, falling);
           if (flow !== undefined) {
@@ -2242,9 +2314,9 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
             continue;
           }
           if (isFlowingWater(feature) || options.exclude?.(feature)) continue;
-          if (sea !== undefined && isReef(feature) && reefUnderSea(shape, own.seas)) {
+          if (own.sea !== undefined && isReef(feature) && reefUnderSea(shape, own.seas)) {
             seaReefs.add(polygon);
-            stages.set(polygon, sea);
+            stages.set(polygon, own.sea);
             continue;
           }
           pending.push(
@@ -2283,6 +2355,70 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
   // The same tiles unstaged, for the sea in tiles coarser than the finest.
   const unstaged = options.ground ?? options.tiles;
 
+  /** Whether a host draws any of a feature's water in a tile at a height of its own. */
+  const heldHere = (feature: TerrainWaterFeature, address: TerrainPyramidTileAddress): boolean => {
+    if (options.authored === undefined || options.exclude?.(feature) !== true) return false;
+    const { origin, size } = placeOf(address);
+    return (feature.polygons ?? []).some(
+      (polygon) =>
+        options.authored?.(feature, polygon, { origin, tileSize: size, pyramid }) !== undefined,
+    );
+  };
+
+  /** The ground at the height a host draws a polygon at, where it draws it at one of its own. */
+  const heldLevel = (
+    feature: TerrainWaterFeature,
+    polygon: TerrainSemanticPolygon,
+    address: TerrainPyramidTileAddress,
+  ): number | undefined => {
+    if (options.authored === undefined || isSea(feature) || options.exclude?.(feature) !== true)
+      return undefined;
+    const { origin, size } = placeOf(address);
+    return options.authored(feature, polygon, { origin, tileSize: size, pyramid });
+  };
+
+  /**
+   * The unleveled ground of a stream's tile (4) and of each tile beside it that `polygons` come
+   * within `pad` samples of, by (dz + 1) * 3 + dx + 1, their water handed to `visit` with the
+   * corner the tile stands at. One that cannot be read leaves its side to this tile's own data.
+   */
+  const beside = async (
+    { address, heightfield, origin, tileSize, signal }: TerrainPyramidTileLayerContext,
+    polygons: readonly WorldPolygon[],
+    pad: number,
+    visit: (
+      water: readonly TerrainWaterFeature[],
+      neighbor: TerrainPyramidTileAddress,
+      corner: [number, number],
+    ) => void,
+  ): Promise<Map<number, Heightfield>> => {
+    const margin = pad * Math.max(heightfield.cellSize[0], heightfield.cellSize[1]);
+    const count = terrainPyramidTileCount(address.level);
+    const fields = new Map<number, Heightfield>([[4, heightfield]]);
+    const around: Promise<void>[] = [];
+    for (let dz = -1; dz <= 1; dz++)
+      for (let dx = -1; dx <= 1; dx++) {
+        const x = address.x + dx,
+          z = address.z + dz;
+        if ((dx === 0 && dz === 0) || x < 0 || z < 0 || x >= count || z >= count) continue;
+        const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
+        const square = [corner[0], corner[1], corner[0] + tileSize, corner[1] + tileSize];
+        if (!polygons.some((polygon) => boundsTouch(polygon.bounds, square, margin))) continue;
+        const neighbor = { level: address.level, x, z };
+        around.push(
+          unstaged.load(neighbor, signal).then(
+            (next) => visit(next?.water ?? [], neighbor, corner),
+            () => undefined,
+          ),
+          fieldOf(neighbor).then((field) => {
+            if (field) fields.set((dz + 1) * 3 + dx + 1, field);
+          }),
+        );
+      }
+    await Promise.all(around);
+    return fields;
+  };
+
   return {
     source,
     async transformHeightfield(context, heightSource) {
@@ -2292,6 +2428,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       }
       const { heightfield, address, origin, tileSize, signal } = context;
       if (disposed || signal.aborted) return heightfield;
+      const sea = seaOver(address);
       // From the feature tiles' finest level on, a terrain tile waits here for its feature tile
       // staged. Coarser ones, a city's dense tiles a view loads first, waited up to 2.7 s each
       // over Seattle and held its arrival 10 s: they level only the sea, read from the tile as
@@ -2306,18 +2443,31 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       // `exclude` is read by feature, which the whole sea shares: Protomaps' ocean is feature 1
       // everywhere, and the Earth pack's stage for the Saint Petersburg flood barrier, keyed 1,
       // excluded the sea around Oʻahu. The reefs in the sea are leveled with it.
-      const seaPolygons = sea === undefined ? [] : seaOfTile(tile.water, origin, tileSize);
+      const seaPolygons =
+        sea === undefined ? [] : seaOfTile(waterOfSea(tile.water, address, sea), origin, tileSize);
       const beds: WaterBed[] =
         sea === undefined
           ? []
-          : seaPolygons.map((polygon) => ({ polygon, level: () => sea.level, low: true }));
+          : seaPolygons.map((polygon) => ({
+              polygon,
+              level: () => sea.level,
+              low: true,
+              held: tile.water.some((feature) => isSea(feature) && heldHere(feature, address)),
+            }));
+      const held: HeldWater[] = [];
       for (const feature of tile.water) {
         if (sea !== undefined && isSea(feature)) continue;
         // A coarser tile's lakes are left be: whether one was staged yet would be timing.
         if (!fine) continue;
         for (const polygon of feature.polygons ?? []) {
           const stage = stages.get(polygon);
-          if (stage === undefined || seaReefs.has(polygon)) continue;
+          if (stage === undefined) {
+            const level = heldLevel(feature, polygon, address);
+            if (level !== undefined)
+              held.push({ polygon: toWorld(polygon, origin, tileSize), level });
+            continue;
+          }
+          if (seaReefs.has(polygon)) continue;
           const shape = toWorld(polygon, origin, tileSize);
           const quay = townStages.has(stage);
           if (!surfaceOnly.has(stage)) pieces.push({ polygon: shape, stage, quay });
@@ -2332,7 +2482,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
           });
         }
       }
-      if (pieces.length === 0 && beds.length === 0) return heightfield;
+      if (pieces.length === 0 && beds.length === 0 && held.length === 0) return heightfield;
       // A filled body's shore band, read from its pieces in this tile and the eight around it,
       // so tiles that share an edge band it alike. Pieces are matched by their stage's values: a
       // body measured again after its level left the cache is the same body.
@@ -2379,35 +2529,10 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
         heightfield.heightExtent().max > sea.level + LEVEL_TOLERANCE
       ) {
         const { pad } = seaShoreReach(heightfield, cell);
-        const margin = pad * Math.max(heightfield.cellSize[0], heightfield.cellSize[1]);
-        const count = terrainPyramidTileCount(address.level);
         const polygons = [...seaPolygons];
-        const fields = new Map<number, Heightfield>([[4, heightfield]]);
-        const around: Promise<void>[] = [];
-        for (let dz = -1; dz <= 1; dz++)
-          for (let dx = -1; dx <= 1; dx++) {
-            const x = address.x + dx,
-              z = address.z + dz;
-            if ((dx === 0 && dz === 0) || x < 0 || z < 0 || x >= count || z >= count) continue;
-            const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
-            const square = [corner[0], corner[1], corner[0] + tileSize, corner[1] + tileSize];
-            if (!seaPolygons.some((polygon) => boundsTouch(polygon.bounds, square, margin)))
-              continue;
-            const neighbor = { level: address.level, x, z };
-            // A neighbor that cannot be read leaves its side of the band to this tile's own data.
-            around.push(
-              unstaged.load(neighbor, signal).then(
-                (next) => {
-                  polygons.push(...seaOfTile(next?.water ?? [], corner, tileSize));
-                },
-                () => undefined,
-              ),
-              fieldOf(neighbor).then((field) => {
-                if (field) fields.set((dz + 1) * 3 + dx + 1, field);
-              }),
-            );
-          }
-        await Promise.all(around);
+        const fields = await beside(context, seaPolygons, pad, (water, neighbor, corner) => {
+          polygons.push(...seaOfTile(waterOfSea(water, neighbor, sea), corner, tileSize));
+        });
         if (signal.aborted) return heightfield;
         shore = { level: sea.level, polygons, fields };
       }
@@ -2415,7 +2540,29 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
         pieces.length === 0 && shore === undefined
           ? heightfield
           : levelGround(heightfield, pieces, [...banks.values()], cell, shore);
-      return shelveBeds(leveled, beds, cell);
+      const lowest = heightfield.heightExtent().min;
+      let met = leveled;
+      if (held.some(({ level }) => lowest < level - LEVEL_TOLERANCE)) {
+        // The water a host draws at a height of its own, here and in the tiles beside this one.
+        const pad = hillsidePad(heightfield, cell);
+        const waters = [...held];
+        const fields = await beside(
+          context,
+          held.map(({ polygon }) => polygon),
+          pad,
+          (water, neighbor, corner) => {
+            for (const feature of water)
+              for (const polygon of feature.polygons ?? []) {
+                const level = heldLevel(feature, polygon, neighbor);
+                if (level !== undefined)
+                  waters.push({ polygon: toWorld(polygon, corner, tileSize), level });
+              }
+          },
+        );
+        if (signal.aborted) return heightfield;
+        met = meetHillsides(leveled, waters, fields, cell);
+      }
+      return shelveBeds(met, beds, cell);
     },
     async prepareReferenceGround(streamPyramid, bounds, signal) {
       if (filled.size === 0 || disposed || signal?.aborted) return;
@@ -2480,12 +2627,164 @@ function windowOver(
   return c1 < c0 || r1 < r0 ? undefined : { c0, r0, cols: c1 - c0 + 1, rows: r1 - r0 + 1 };
 }
 
+/** Water a host draws at a height of its own (`authored`), which its ground is brought up to. */
+interface HeldWater {
+  polygon: WorldPolygon;
+  level: number;
+}
+
+/** Samples past a field's edges `meetHillsides` reads. */
+function hillsidePad(heightfield: Heightfield, cell: number): number {
+  const [x, z] = heightfield.cellSize;
+  return Math.ceil((HILLSIDE_CELLS * cell + Math.max(x, z)) / Math.min(x, z)) + 1;
+}
+
+/**
+ * Close the gap between water a host draws at a height of its own and the hillside at that height.
+ *
+ * A reservoir filled since the elevation was surveyed lies over its dry valley, and its mapped shore
+ * comes down a little low on the valley's side: on a slope of 1 in 2, a shore 40 m out stood its
+ * water on a wall 20 m high, along most of the Three Gorges. Ground between the two, with the water
+ * on one side of it and ground as high as the water within reach on the other, is raised to the
+ * water; and the bed under the water there starts at the shore and slopes down, as a sounded one
+ * does. The valley below a dam has no such ground beyond it, only to its sides, and stays.
+ */
+function meetHillsides(
+  heightfield: Heightfield,
+  waters: readonly HeldWater[],
+  fields: ReadonlyMap<number, Heightfield>,
+  cell: number,
+): Heightfield {
+  const { cols, rows, origin, worldSize, heightRange } = heightfield;
+  const xStep = worldSize[0] / (cols - 1);
+  const zStep = worldSize[1] / (rows - 1);
+  const step = Math.max(xStep, zStep);
+  const pad = hillsidePad(heightfield, cell);
+  const wide = cols + 2 * pad,
+    deep = rows + 2 * pad;
+  const size = wide * deep;
+  const lattice: Lattice = {
+    x0: origin[0] - pad * xStep,
+    z0: origin[1] - pad * zStep,
+    step: xStep,
+    zStep,
+    cols: wide,
+    rows: deep,
+  };
+  const levels = new Float32Array(size).fill(Number.NEGATIVE_INFINITY);
+  const wet = new Uint8Array(size);
+  for (const { polygon, level } of waters) {
+    const window = windowOver(lattice, [polygon], 0);
+    if (window === undefined) continue;
+    const { c0, r0, cols: across, rows: down } = window;
+    const inside = new Uint8Array(across * down);
+    rasterize(lattice, [polygon], inside, INSIDE, window);
+    for (let r = 0; r < down; r++)
+      for (let c = 0; c < across; c++) {
+        if (inside[r * across + c] !== INSIDE) continue;
+        const i = (r + r0) * wide + c + c0;
+        wet[i] = INSIDE;
+        if (level > (levels[i] as number)) levels[i] = level;
+      }
+  }
+  const index = (): Float32Array => {
+    const carried = new Float32Array(size);
+    for (let i = 0; i < size; i++) carried[i] = i;
+    return carried;
+  };
+  const reach = HILLSIDE_CELLS * cell + step;
+  const water = index();
+  const toWater = distanceFrom(wet, wide, deep, xStep, zStep, water);
+  // The dry ground within reach of the water, and where it stands as high.
+  const ground = new Float32Array(size).fill(Number.NEGATIVE_INFINITY);
+  const high = new Uint8Array(size);
+  for (let r = 0; r < deep; r++)
+    for (let c = 0; c < wide; c++) {
+      const i = r * wide + c;
+      if (wet[i] !== 0 || (toWater[i] as number) > reach) continue;
+      ground[i] = groundAround(fields, cols, rows, c - pad, r - pad);
+      if ((ground[i] as number) >= (levels[water[i] as number] as number) - BED_LIP)
+        high[i] = INSIDE;
+    }
+  const hill = index();
+  const toHigh = distanceFrom(high, wide, deep, xStep, zStep, hill);
+  // The shore as it stands, or is brought up: how far each sample of the gap is raised.
+  const shares = new Float32Array(size);
+  const shore = high.slice();
+  for (let i = 0; i < size; i++) {
+    const from = toWater[i] as number;
+    if (wet[i] !== 0 || from > reach || high[i] !== 0) continue;
+    const gap = from + (toHigh[i] as number);
+    if (gap >= reach) continue;
+    // The hillside lies beyond the ground from the water, not along the shore from it.
+    const w = water[i] as number,
+      h = hill[i] as number;
+    const c = i % wide,
+      r = (i - c) / wide;
+    const wx = ((w % wide) - c) * xStep,
+      wz = (Math.floor(w / wide) - r) * zStep;
+    const hx = ((h % wide) - c) * xStep,
+      hz = (Math.floor(h / wide) - r) * zStep;
+    if (wx * hx + wz * hz >= 0) continue;
+    shares[i] = Math.min(1, (reach - gap) / (HILLSIDE_FADE * reach));
+    if (shares[i] === 1) shore[i] = INSIDE;
+  }
+  const toShore = distanceFrom(shore, wide, deep, xStep, zStep);
+  const toLand = distanceFrom(
+    wet.map((mark) => (mark === 0 ? INSIDE : 0)),
+    wide,
+    deep,
+    xStep,
+    zStep,
+  );
+  const span = heightRange.max - heightRange.min;
+  const grid = heightfield.copySamples();
+  const floors = new Float32Array(cols * rows).fill(Number.NEGATIVE_INFINITY);
+  let moved = false;
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      const i = (r + pad) * wide + c + pad;
+      const at = r * cols + c;
+      const height = heightRange.min + (grid[at] as number) * span;
+      let target: number;
+      if (wet[i] !== 0) {
+        // Under the water, out from a shore that is ground: not from a dam's face.
+        const out = toShore[i] as number;
+        if (out > (toLand[i] as number) + step) continue;
+        target = (levels[i] as number) - BED_LIP - BED_SLOPE * Math.max(0, out - step);
+        // And the bed as the data has it, further out.
+        if (out > reach) target -= out - reach;
+      } else {
+        const level = levels[water[i] as number] as number;
+        if (high[i] !== 0) floors[at] = Math.min(height, level);
+        const share = shares[i] as number;
+        if (share === 0) continue;
+        target = height + (level - height) * share;
+      }
+      if (target <= height + LEVEL_TOLERANCE) continue;
+      floors[at] = target;
+      grid[at] = Math.min(1, (target - heightRange.min) / span);
+      moved = true;
+    }
+  if (!moved) return heightfield;
+  const met = new Heightfield(grid, cols, rows, {
+    origin: heightfield.origin,
+    worldSize: heightfield.worldSize,
+    height: heightfield.heightRange,
+    validated: true,
+  });
+  setGroundFloors(met, floors);
+  return met;
+}
+
 /** Water whose bed is shaped (`shelveBeds`), and the height of the ground at its surface. */
 interface WaterBed {
   polygon: WorldPolygon;
   level(x: number, z: number): number;
   /** About as low as the sea, or lower: soundings may lie on the land beside it. */
   low: boolean;
+  /** Drawn at a host's own height, whose edge does not come down to a bed a little way under it. */
+  held?: boolean;
 }
 
 /**
@@ -2514,10 +2813,14 @@ function shelveBeds(
   let levels: Float32Array | undefined;
   const wet = new Uint8Array(size);
   const LOW = 2;
+  // The edge of water whose level is staged comes down to a bed this far under it (water-shore.ts).
+  const [deep, sunk] = beds.some((bed) => bed.held)
+    ? [BED_LIP, 2 * BED_LIP]
+    : [BED_DEPTH, BED_SOUNDED];
   for (const { polygon, level, low } of beds) {
     const middle = interiorPoint(polygon);
     // Mostly nothing in the tile lies that far under its water.
-    if (middle === undefined || lowest >= level(...middle) - BED_DEPTH) continue;
+    if (middle === undefined || lowest >= level(...middle) - deep) continue;
     const window = windowOver(field, [polygon], 0);
     if (window === undefined) continue;
     const { c0, r0, cols: across, rows: down } = window;
@@ -2541,7 +2844,7 @@ function shelveBeds(
   let any = false;
   for (let i = 0; i < size; i++) {
     if (wet[i] === LOW) any = true;
-    if (wet[i] !== 0 && heightOf(i) < (levels[i] as number) - BED_DEPTH) sounded[i] = 1;
+    if (wet[i] !== 0 && heightOf(i) < (levels[i] as number) - deep) sounded[i] = 1;
     if (sounded[i] === 1) any = true;
   }
   if (!any) return heightfield;
@@ -2564,6 +2867,9 @@ function shelveBeds(
   );
   const step = Math.max(xStep, zStep);
   const raised = grid.slice();
+  // How low a road's grading may leave the ground here: it reads the soundings themselves.
+  const floors =
+    groundFloorsOf(heightfield)?.slice() ?? new Float32Array(size).fill(Number.NEGATIVE_INFINITY);
   let moved = false;
   for (let i = 0; i < size; i++) {
     const height = heightOf(i);
@@ -2572,32 +2878,38 @@ function shelveBeds(
       if (sounded[i] === 0) continue;
       const past = Math.max(0, (toLand[i] as number) - step);
       target = (levels[i] as number) - BED_LIP - BED_SLOPE * past;
+      floors[i] = Math.max(floors[i] as number, height, target);
     } else {
       const from = toWater[i] as number;
       if (from === Infinity) continue;
       const water = nearest[i] as number;
       const level = levels[water] as number;
-      const under = level - height;
-      if (under <= BED_DEPTH) continue;
       const low = wet[water] === LOW;
       if (!low && sounded[water] === 0) continue;
       const reach = (low ? BED_SPILL_CELLS : 1) * cell + step;
       const shelf = level - BED_LIP - Math.max(0, from - reach);
-      const share = Math.min(1, (under - BED_DEPTH) / (BED_SOUNDED - BED_DEPTH));
+      const under = level - height;
+      if (under <= deep) {
+        floors[i] = Math.max(floors[i] as number, Math.min(height, shelf));
+        continue;
+      }
+      const share = Math.min(1, (under - deep) / (sunk - deep));
       target = height + (shelf - height) * share;
+      floors[i] = Math.max(floors[i] as number, height, target);
     }
     if (target <= height + LEVEL_TOLERANCE) continue;
     raised[i] = Math.min(1, (target - heightRange.min) / span);
     moved = true;
   }
-  return moved
-    ? new Heightfield(raised, cols, rows, {
-        origin: heightfield.origin,
-        worldSize: heightfield.worldSize,
-        height: heightfield.heightRange,
-        validated: true,
-      })
-    : heightfield;
+  if (!moved) return heightfield;
+  const shelved = new Heightfield(raised, cols, rows, {
+    origin: heightfield.origin,
+    worldSize: heightfield.worldSize,
+    height: heightfield.heightRange,
+    validated: true,
+  });
+  setGroundFloors(shelved, floors);
+  return shelved;
 }
 
 /**
@@ -3054,6 +3366,29 @@ function seaShoreReach(
   return { spill, reach, window, pad: window + Math.ceil(reach / fine) };
 }
 
+/**
+ * The unleveled ground at a sample of a tile's lattice, which runs on past its edges into the
+ * tiles beside it: from the field of the tile that holds it, at its place within that tile.
+ * -Infinity where that tile could not be read.
+ */
+function groundAround(
+  fields: ReadonlyMap<number, Heightfield>,
+  cols: number,
+  rows: number,
+  c: number,
+  r: number,
+): number {
+  const dx = c < 0 ? -1 : c > cols - 1 ? 1 : 0,
+    dz = r < 0 ? -1 : r > rows - 1 ? 1 : 0;
+  const field = fields.get((dz + 1) * 3 + dx + 1);
+  return field === undefined
+    ? Number.NEGATIVE_INFINITY
+    : field.sampleHeight(
+        field.origin[0] + ((c - dx * (cols - 1)) / (cols - 1)) * field.worldSize[0],
+        field.origin[1] + ((r - dz * (rows - 1)) / (rows - 1)) * field.worldSize[1],
+      );
+}
+
 /** A staged polygon in world X/Z whose ground is leveled. */
 interface LeveledPiece {
   polygon: WorldPolygon;
@@ -3190,19 +3525,8 @@ function levelGround(
     // Unleveled ground, each sample from the field of the tile that holds it, at its place within
     // that tile: the sea's own along its edge, and the dry ground behind the spill. Elsewhere, or
     // where that tile could not be read, nothing.
-    const ground = (c: number, r: number): number => {
-      const fc = c - pad,
-        fr = r - pad;
-      const dx = fc < 0 ? -1 : fc > cols - 1 ? 1 : 0,
-        dz = fr < 0 ? -1 : fr > rows - 1 ? 1 : 0;
-      const field = shore.fields.get((dz + 1) * 3 + dx + 1);
-      return field === undefined
-        ? Number.NEGATIVE_INFINITY
-        : field.sampleHeight(
-            field.origin[0] + ((fc - dx * (cols - 1)) / (cols - 1)) * field.worldSize[0],
-            field.origin[1] + ((fr - dz * (rows - 1)) / (rows - 1)) * field.worldSize[1],
-          );
-    };
+    const ground = (c: number, r: number): number =>
+      groundAround(shore.fields, cols, rows, c - pad, r - pad);
     // The dry ground behind the spill, and the sea's own samples along its edge.
     const edge = new Float32Array(wide * deep).fill(Number.NEGATIVE_INFINITY);
     const dry = new Float32Array(wide * deep).fill(Number.NEGATIVE_INFINITY);

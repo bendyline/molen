@@ -14,6 +14,9 @@ export interface TerrainSurfaceStyle {
   parking: string;
   dirt: string;
   path: string;
+  /** Trodden earth of a hiking trail or another footpath surfaced with bare ground (trails.ts);
+   * `path` where a style names none. */
+  trail?: string;
   plaza: string;
   shoulder: string;
   sidewalk: string;
@@ -80,6 +83,7 @@ const MODERN: Readonly<TerrainSurfaceStyle> = Object.freeze({
   parking: '#81817f',
   dirt: '#a18a64',
   path: '#bab3a3',
+  trail: '#8a785c',
   plaza: '#afa89b',
   shoulder: '#918974',
   sidewalk: '#c6c4b9',
@@ -111,6 +115,7 @@ export const TERRAIN_SURFACE_STYLES: Readonly<
     parking: '#ad9875',
     dirt: '#a18b68',
     path: '#bca681',
+    trail: '#94805f',
     plaza: '#a49a86',
     shoulder: '#8c8866',
     roadWidthScale: 0.8,

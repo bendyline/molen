@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { type TerrainGroundCaps, terrainGroundCapsCorrection } from '../src/ground-caps';
+import { groundFloorsOf } from '../src/ground-floors';
 import { Heightfield } from '../src/heightfield';
 import type { TerrainPackageSemanticSource } from '../src/package-client';
 import type {
@@ -23,6 +24,7 @@ import {
   createTerrainWaterStages,
   isTerrainStandingWater,
   slidingMax,
+  type TerrainInlandSea,
   terrainWaterBankCaps,
   terrainWaterStageFromSamples,
   terrainWaterStageOf,
@@ -130,6 +132,7 @@ function stagesFor(
   features: TerrainPackageSemanticSource = featuresFor(),
   options: {
     seaLevel?: number;
+    inlandSeas?: readonly TerrainInlandSea[];
     exclude?: (feature: TerrainWaterFeature) => boolean;
     heights?: TerrainPyramidHeightSource;
   } = {},
@@ -672,6 +675,15 @@ describe('createTerrainWaterStages', () => {
     // The land is the data's, and the bed goes down from the shore.
     expect(shaped.sampleHeight(960, LAKE.north - 3.5)).toBeCloseTo(3, 2);
     expect(shaped.sampleHeight(960, 876)).toBeLessThan(shaped.sampleHeight(960, 810));
+    // A road graded over the soundings may not cut the shore back down to them.
+    const floors = groundFloorsOf(shaped) as Float32Array;
+    const samples = shaped.copySamples();
+    const { min, max } = shaped.heightRange;
+    expect(floors).toHaveLength(samples.length);
+    expect(floors.some((floor) => floor > -1)).toBe(true);
+    floors.forEach((floor, i) => {
+      expect(floor).toBeLessThanOrEqual(min + (samples[i] as number) * (max - min) + 0.06);
+    });
   });
 
   it('leaves the valley below a dam where it is', async () => {
@@ -1056,6 +1068,38 @@ describe('createTerrainWaterStages', () => {
       expect(west.sampleHeight(1024, z)).toBe(east.sampleHeight(1024, z));
       expect(west.sampleHeight(1024, z)).toBeLessThan(8);
     }
+  });
+
+  it('stands a sea with no way to the ocean at a level of its own', async () => {
+    // The Caspian: mapped as the ocean, 29 m below it, the land round it at -28 m.
+    const caspian = (x: number, z: number): number => coast(x, z) - 28;
+    const inlandSeas = [{ bounds: [700, 700, 1100, 1100], level: -29 }] as const;
+    const signal = new AbortController().signal;
+    const address = { level: LEVEL, x: 3, z: 3 };
+    const seaOf = async (stages: ReturnType<typeof stagesFor>): Promise<TerrainSemanticPolygon> => {
+      const tile = await stages.source.load(address, signal);
+      return tile?.water.find((feature) => feature.class === 'ocean')
+        ?.polygons?.[0] as TerrainSemanticPolygon;
+    };
+    // A stream places its fields in a frame of its own: the sea is told by the tile's address.
+    const heights = heightsFor(caspian, [5000, 0]);
+    const ctx = await contextFor(heights, address);
+    const own = stagesFor(caspian, seaFor(), { seaLevel: 0, inlandSeas });
+    const inland = await seaOf(own);
+    expect(terrainWaterStageOf(inland)).toMatchObject({ level: -29, sea: true });
+    expect(terrainWaterSurfaceHeight(inland, ctx, 0.65, 0, undefined, 'ocean')).toBeCloseTo(-26.85);
+    const placed = { ...ctx, origin: [ctx.origin[0] + 5000, ctx.origin[1]] as [number, number] };
+    const leveled = await own.transformHeightfield(placed, heights);
+    expect(ctx.heightfield.sampleHeight(6000, 876)).toBeCloseTo(20, 1);
+    expect(leveled.sampleHeight(6000, 876)).toBeCloseTo(-29, 1);
+    // Elsewhere the sea is the ocean.
+    const away = stagesFor(caspian, seaFor(), {
+      seaLevel: 0,
+      inlandSeas: [{ bounds: [2000, 700, 2400, 1100], level: -29 }],
+    });
+    const ocean = await seaOf(away);
+    expect(terrainWaterStageOf(ocean)).toBeUndefined();
+    expect(terrainWaterSurfaceHeight(ocean, ctx, 0.65, 0, undefined, 'ocean')).toBeCloseTo(2.15);
   });
 
   it('waits for no feature tile where a coarser tile never reaches the sea', async () => {

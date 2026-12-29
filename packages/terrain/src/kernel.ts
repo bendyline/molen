@@ -387,6 +387,15 @@ export {
   terrainTileOrigin,
 } from './tile';
 export {
+  BRIDLEWAY_WIDTH,
+  FIELD_PATH_WIDTH,
+  type TerrainTrailGround,
+  TRAIL_WIDTH,
+  terrainTrailGround,
+  WOODS_WAY_TONE,
+  withTerrainTrails,
+} from './trails';
+export {
   BRIDGE_SURFACE_LIFT,
   groupTransportationFeatures,
   inferLaneCount,

@@ -1,0 +1,314 @@
+{
+  "format": "molen/archstyle@1",
+  "id": "molen.worldgen.airport.lantern",
+  "title": "Terminal roof lantern",
+  "doc": "The strip of high windows that lights the middle of a pier, under a shallow metal roof.",
+  "version": 1,
+  "applicability": {
+    "classes": [
+      "airport_hall"
+    ]
+  },
+  "massing": {
+    "floorHeight": {
+      "min": 3,
+      "max": 5
+    },
+    "heightFallback": [
+      {
+        "levels": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    ],
+    "groundFit": "platform-average",
+    "foundation": {
+      "height": {
+        "min": 0.15,
+        "max": 0.25
+      },
+      "exposeOnSlope": true
+    },
+    "wings": {
+      "split": "none",
+      "maxWingSpan": 90,
+      "minWingArea": 200,
+      "secondaryHeightScale": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "setbacks": [],
+    "respectMinHeight": true
+  },
+  "roof": {
+    "perWing": false,
+    "ridge": "long-axis",
+    "overhang": {
+      "min": 1,
+      "max": 1.6
+    },
+    "complexFootprint": "flat",
+    "choices": [
+      {
+        "type": "gable",
+        "weight": 2,
+        "pitchDeg": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      {
+        "type": "shed",
+        "weight": 1,
+        "pitchDeg": {
+          "min": 5,
+          "max": 7
+        }
+      }
+    ],
+    "fallback": "flat"
+  },
+  "facade": {
+    "bays": {
+      "width": {
+        "min": 3,
+        "max": 3.4
+      },
+      "cornerMargin": 0.3
+    },
+    "windows": {
+      "style": "ribbon",
+      "width": {
+        "min": 2.6,
+        "max": 3
+      },
+      "height": {
+        "min": 3,
+        "max": 5
+      },
+      "sill": {
+        "min": 0.8,
+        "max": 0.9
+      },
+      "probabilityPerBay": 1,
+      "groundFloor": "same"
+    },
+    "bands": {
+      "base": {
+        "height": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "floorLines": false
+    }
+  },
+  "materials": {
+    "wall": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.metal_painted",
+          "weight": 3
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_panel",
+          "weight": 2
+        }
+      ],
+      "palette": "wall",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        3,
+        2.6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "roof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+          "weight": 1
+        }
+      ],
+      "palette": "roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        4,
+        4
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "trim": {
+      "choices": [
+        {
+          "ref": "palette:#ffffff",
+          "weight": 1
+        }
+      ],
+      "palette": "trim",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvOffset": "none",
+      "uvMirror": false
+    },
+    "foundation": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
+          "weight": 1
+        }
+      ],
+      "palette": "foundation",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        2
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "window": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.window_grid",
+          "weight": 1
+        }
+      ],
+      "tint": "none",
+      "uv": "cell",
+      "uvOffset": "none",
+      "uvMirror": false
+    }
+  },
+  "palettes": {
+    "wall": {
+      "entries": [
+        {
+          "color": "#eceeee",
+          "weight": 5
+        },
+        {
+          "color": "#dfe3e5",
+          "weight": 4
+        },
+        {
+          "color": "#d3d8db",
+          "weight": 3
+        },
+        {
+          "color": "#e6e2d8",
+          "weight": 2
+        },
+        {
+          "color": "#c4cbd0",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    },
+    "roof": {
+      "entries": [
+        {
+          "color": "#eef1f2",
+          "weight": 4
+        },
+        {
+          "color": "#dde2e4",
+          "weight": 3
+        },
+        {
+          "color": "#c3cbcf",
+          "weight": 2
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    },
+    "trim": {
+      "entries": [
+        {
+          "color": "#f2f4f4",
+          "weight": 4
+        },
+        {
+          "color": "#cfd5d8",
+          "weight": 3
+        },
+        {
+          "color": "#8d969c",
+          "weight": 2
+        },
+        {
+          "color": "#5d666d",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    },
+    "foundation": {
+      "entries": [
+        {
+          "color": "#b9b7b0",
+          "weight": 1
+        },
+        {
+          "color": "#a9a8a3",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.012,
+        "lightness": 0.025
+      }
+    }
+  },
+  "props": [],
+  "lod": {
+    "tiers": [
+      {
+        "minTier": 0,
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
+      },
+      {
+        "minTier": 1,
+        "keep": [
+          "roof-shape",
+          "facade-texture",
+          "facade-bands"
+        ]
+      },
+      {
+        "minTier": 2,
+        "keep": [
+          "roof-shape",
+          "facade-texture"
+        ]
+      }
+    ]
+  }
+}

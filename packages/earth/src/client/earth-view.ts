@@ -294,6 +294,7 @@ import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
 import { EarthGroundSurface } from './ground-surface';
 import { type EarthHarborStats, EarthHarbors } from './harbors';
+import { earthInlandSeas } from './inland-seas';
 import { withEarthLandcoverPatches } from './landcover-patches';
 import {
   type EarthLocality,
@@ -3409,6 +3410,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(pkg.coordinateSpace.kind === 'geospatial' || pkg.surface?.seaLevel !== undefined
                   ? { seaLevel: pkg.surface?.seaLevel ?? 0 }
                   : {}),
+                inlandSeas: earthInlandSeas(pkg),
                 ...(content?.levelGround ? { levelGround: content.levelGround } : {}),
                 ...(waterFeatures?.size
                   ? {

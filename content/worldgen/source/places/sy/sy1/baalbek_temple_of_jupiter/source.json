@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baalbek_temple_of_jupiter",
+  "kind": "static-structure",
+  "title": "Temple of Jupiter and its courts, Baalbek",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baalbek_temple_of_jupiter",
+        "output": "assets/places/sy/sy1/baalbek_temple_of_jupiter/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fdb4fcfe9d70a5f53021831340f2920e078db3ece95927b848f2c56e6ee87381"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baalbek_temple_of_jupiter",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -89168,6 +89168,66 @@
       ]
     },
     {
+      "id": "worldgen-place-u20-campanile-di-san-marco",
+      "command": [
+        "node",
+        "content/worldgen/source/places/u2/u20/campanile_di_san_marco/models/generate.mjs"
+      ],
+      "implementation": [
+        "content/worldgen/source/places/u2/u20/campanile_di_san_marco/models/building.mjs",
+        "content/worldgen/source/places/u2/u20/campanile_di_san_marco/models/generate.mjs",
+        "packages/worldgen/scripts/architectural-surface-authoring.mjs",
+        "packages/worldgen/scripts/authored-structure-mesh.mjs",
+        "packages/worldgen/scripts/deterministic-math.mjs",
+        "packages/worldgen/scripts/deterministic-pow.mjs",
+        "packages/worldgen/scripts/evidence-text-hash.mjs",
+        "packages/worldgen/scripts/format-json.mjs",
+        "packages/worldgen/scripts/install-deterministic-math.mjs",
+        "packages/worldgen/scripts/joined-path.mjs",
+        "packages/worldgen/scripts/landmark-model-helpers.mjs",
+        "packages/worldgen/scripts/layered-faces.mjs",
+        "packages/worldgen/scripts/outward-faces.mjs",
+        "packages/worldgen/scripts/place-recipe-kit.mjs",
+        "packages/worldgen/scripts/polygon-triangulation.mjs",
+        "packages/worldgen/scripts/standard-materials.mjs",
+        "packages/worldgen/scripts/structure-collections.mjs",
+        "packages/worldgen/scripts/structure-identity.mjs",
+        "packages/worldgen/scripts/structure-mesh.mjs",
+        "packages/worldgen/scripts/structure-model-files.mjs",
+        "packages/worldgen/scripts/structure-source-paths.mjs"
+      ]
+    },
+    {
+      "id": "worldgen-place-sy1-baalbek-temple-of-jupiter",
+      "command": [
+        "node",
+        "content/worldgen/source/places/sy/sy1/baalbek_temple_of_jupiter/models/generate.mjs"
+      ],
+      "implementation": [
+        "content/worldgen/source/places/sy/sy1/baalbek_temple_of_jupiter/models/building.mjs",
+        "content/worldgen/source/places/sy/sy1/baalbek_temple_of_jupiter/models/generate.mjs",
+        "packages/worldgen/scripts/architectural-surface-authoring.mjs",
+        "packages/worldgen/scripts/authored-structure-mesh.mjs",
+        "packages/worldgen/scripts/deterministic-math.mjs",
+        "packages/worldgen/scripts/deterministic-pow.mjs",
+        "packages/worldgen/scripts/evidence-text-hash.mjs",
+        "packages/worldgen/scripts/format-json.mjs",
+        "packages/worldgen/scripts/install-deterministic-math.mjs",
+        "packages/worldgen/scripts/joined-path.mjs",
+        "packages/worldgen/scripts/landmark-model-helpers.mjs",
+        "packages/worldgen/scripts/layered-faces.mjs",
+        "packages/worldgen/scripts/outward-faces.mjs",
+        "packages/worldgen/scripts/place-recipe-kit.mjs",
+        "packages/worldgen/scripts/polygon-triangulation.mjs",
+        "packages/worldgen/scripts/standard-materials.mjs",
+        "packages/worldgen/scripts/structure-collections.mjs",
+        "packages/worldgen/scripts/structure-identity.mjs",
+        "packages/worldgen/scripts/structure-mesh.mjs",
+        "packages/worldgen/scripts/structure-model-files.mjs",
+        "packages/worldgen/scripts/structure-source-paths.mjs"
+      ]
+    },
+    {
       "id": "worldgen-place-9q8-sutro-tower",
       "command": [
         "node",
@@ -172106,6 +172166,28 @@
       ]
     },
     {
+      "assetId": "molen.worldgen.structure.baalbek_temple_of_jupiter",
+      "candidateId": "baalbek_temple_of_jupiter",
+      "title": "Temple of Jupiter and its courts, Baalbek",
+      "sourceBundle": "content/worldgen/source/places/sy/sy1/baalbek_temple_of_jupiter/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.baalbek_temple_of_jupiter",
+          "output": "assets/places/sy/sy1/baalbek_temple_of_jupiter/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:fdb4fcfe9d70a5f53021831340f2920e078db3ece95927b848f2c56e6ee87381"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-place-sy1-baalbek-temple-of-jupiter",
+        "worldgen-runtime-lods"
+      ],
+      "recipes": [
+        "content/worldgen/source/places/sy/sy1/baalbek_temple_of_jupiter/models/building.mjs"
+      ]
+    },
+    {
       "assetId": "molen.worldgen.structure.bab_bou_jeloud_fez",
       "candidateId": "bab_bou_jeloud_fez",
       "title": "Bab Bou Jeloud at Fez",
@@ -184061,6 +184143,28 @@
       ],
       "recipes": [
         "content/worldgen/source/places/sp/sp3/camp_nou/models/building.mjs"
+      ]
+    },
+    {
+      "assetId": "molen.worldgen.structure.campanile_di_san_marco",
+      "candidateId": "campanile_di_san_marco",
+      "title": "St Mark's Campanile",
+      "sourceBundle": "content/worldgen/source/places/u2/u20/campanile_di_san_marco/source.json",
+      "models": [
+        {
+          "path": "models/source.glb",
+          "assetId": "molen.worldgen.structure.campanile_di_san_marco",
+          "output": "assets/places/u2/u20/campanile_di_san_marco/asset.json",
+          "pipeline": "import",
+          "sha256": "sha256:b72bc6a525d52330bcad3e6554351df04d5dce477cbaddd17c65cea0c10ff46c"
+        }
+      ],
+      "generatorCandidates": [
+        "worldgen-place-u20-campanile-di-san-marco",
+        "worldgen-runtime-lods"
+      ],
+      "recipes": [
+        "content/worldgen/source/places/u2/u20/campanile_di_san_marco/models/building.mjs"
       ]
     },
     {
@@ -295807,7 +295911,7 @@
           "assetId": "molen.worldgen.structure.skara_brae_settlement",
           "output": "assets/places/gf/gfm/skara_brae_settlement/asset.json",
           "pipeline": "import",
-          "sha256": "sha256:ffd0d22d9ecb7f2d299be03eb40f0977643d6e8ec60a1de6f964f2006a260a40"
+          "sha256": "sha256:eed24794461f1672f0b9cfd78847963533ff3d8aeb1c5c3e698fa18acd4ef57e"
         }
       ],
       "generatorCandidates": [

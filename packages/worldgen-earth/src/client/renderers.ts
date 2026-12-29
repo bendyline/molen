@@ -190,8 +190,9 @@ const FOOTPRINT_SIZE_RATIO = 1.6;
 /** Share of the plant scatter a compact scene keeps (see `compact`). */
 const COMPACT_SCATTER_KEEP = 0.5;
 /**
- * How far balanced quality draws each level of a closed wood, against high's: it has as many crowns, and
- * at the same distances over the Amazon took 60% more of the GPU's time than its single trees had.
+ * How far balanced quality draws each level of a closed wood, against high's. At high's distances the
+ * Amazon seen from 600 m took 11.5 ms of an M4 Max's GPU at 1080p, where its single trees had taken 6.5
+ * (60 m, 160 m and 2.7 km cost about what they had).
  */
 const BALANCED_STAND_REACH = 0.62;
 

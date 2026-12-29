@@ -433,8 +433,18 @@ await surfaces.setOptions({
   them with footpaths (`kind: path`, `kind_detail: track`), OpenMapTiles as class `track`; both
   are paths to the painter and the transport graphs (`transportKind`; `isTrackTransport`). Tiles
   rarely carry `surface`, so an untagged track is unpaved; one tagged paved (`concrete:plates`,
-  `asphalt`, …) keeps a path's paving (`isUnpavedTransport`). A footpath is unpaved only when
-  tagged so, and never rutted.
+  `asphalt`, …) keeps a path's paving (`isUnpavedTransport`). A footpath is never rutted.
+- Hiking trails are told from a town's walks by the ground they cross (`withTerrainTrails`,
+  `trails.ts`), since a basemap files both as paths without a `surface`. Read against the land and
+  buildings along it, a `highway=path` through woods or open country is trodden earth 1.2 m wide
+  (the style's `trail` color), a bridleway 2 m; a footway out there, which in Britain is a public
+  footpath over the fields, is gravel 1.6 m wide; a path through a park is gravel without a
+  sidewalk's slabs; and in town, by its houses or its land use, each stays the paved walk it was.
+  The answer is written as the tile's `surface` and `width`, so plants, turf, walkers and footsteps
+  read the same path the painter draws; a mapped surface or width always stands. Until December
+  2026 every trail was a sidewalk of pale concrete 2.4 m wide, a row of cream-colored chips
+  through a forest from the air. Unpaved ways are painted darker in the woods (`WOODS_WAY_TONE`),
+  where litter lies on them and crowns past the sun's shadow map cast no shade.
 - `unpavedAlleys: true` on a style draws residential back alleys as dirt lanes, with wheel ruts
   and ragged edges, for regions where most alleys are unpaved (the world explorer sets it for
   Yuma). Few tiles say which service road is an alley: the Protomaps basemap keeps OpenStreetMap's

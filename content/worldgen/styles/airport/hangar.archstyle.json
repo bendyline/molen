@@ -3,7 +3,7 @@
   "id": "molen.worldgen.airport.hangar",
   "title": "Airport hangar",
   "doc": "Mapped hangar footprints: broad shallow metal roofs and blank corrugated walls, without shop fronts. Heights are mapped when available, otherwise interpreted.",
-  "version": 1,
+  "version": 2,
   "applicability": {
     "classes": [
       "hangar"
@@ -94,7 +94,10 @@
           "max": 0.8
         }
       },
-      "floorLines": false
+      "floorLines": false,
+      "cornice": {
+        "height": 0.6
+      }
     }
   },
   "materials": {
@@ -179,11 +182,19 @@
     "wall": {
       "entries": [
         {
+          "color": "#dde1e2",
+          "weight": 4
+        },
+        {
           "color": "#c8cfd1",
           "weight": 3
         },
         {
           "color": "#aab9c3",
+          "weight": 1
+        },
+        {
+          "color": "#d9d2c1",
           "weight": 1
         }
       ],
@@ -196,8 +207,12 @@
     "roof": {
       "entries": [
         {
+          "color": "#d3d9dc",
+          "weight": 3
+        },
+        {
           "color": "#b4bfc6",
-          "weight": 1
+          "weight": 2
         }
       ],
       "jitter": {
@@ -209,7 +224,19 @@
     "trim": {
       "entries": [
         {
-          "color": "#3b3e42",
+          "color": "#33567a",
+          "weight": 2
+        },
+        {
+          "color": "#6f7a80",
+          "weight": 3
+        },
+        {
+          "color": "#e8eaea",
+          "weight": 2
+        },
+        {
+          "color": "#8f3b2c",
           "weight": 1
         }
       ],

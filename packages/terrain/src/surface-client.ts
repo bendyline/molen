@@ -106,6 +106,7 @@ import {
   type TerrainSurfaceOptions,
 } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
+import { terrainTrailGround, WOODS_WAY_TONE } from './trails';
 import { inferLaneCount, isArterialRoad, isTrackTransport } from './transport-features';
 import { setTerrainTunnelNight } from './tunnel-fittings';
 
@@ -135,6 +136,9 @@ export interface TerrainSurfaceStats {
   railSignals: number;
   detailLimited: boolean;
 }
+
+/** `surface` tags of bare ground, trodden rather than laid (gravel is laid). */
+const EARTHEN = /ground|dirt|earth|mud/;
 
 /** Dispose tile-owned buffers and GPU instance attributes, retaining shared materials. */
 export function disposeTerrainSurfaceObject(object: THREE.Object3D): void {
@@ -366,6 +370,12 @@ export function createTerrainSurfaceObject(
       roadTones.set(road, tone);
     }
     return tone;
+  };
+  // An unpaved way lies in the woods' shade and litter where it runs through them.
+  let trailGround: ReturnType<typeof terrainTrailGround> | undefined;
+  const woodsTone = (x: number, z: number): number => {
+    trailGround ??= terrainTrailGround(tile, context.tileSize);
+    return trailGround(x, z) === 'woods' ? WOODS_WAY_TONE : 1;
   };
   // What a road mark fades into: the stretch of the road it is painted on (`toneFor` the arm's
   // road while a junction's marks are drawn), else the unnamed street tone.
@@ -979,7 +989,9 @@ export function createTerrainSurfaceObject(
       // Markings fade into the stretch of road they lie on, at its tone.
       ...(spec.surface === TERRAIN_SURFACE_KIND.paint && spec.beneath === roadBeneath
         ? { tone: toneFor(road) }
-        : {}),
+        : spec.surface === TERRAIN_SURFACE_KIND.dirt && !road.feature.bridge
+          ? { tone: woodsTone }
+          : {}),
       ...(bridgeProfiles.has(road)
         ? { heightAt: bridgeProfiles.get(road), followGrid: !road.feature.bridge }
         : {}),
@@ -1279,14 +1291,17 @@ export function createTerrainSurfaceObject(
             .flatMap((piece) => (level ? level(piece) : [piece])),
       };
     };
-    // A dirt track is earth-coloured and rutted (below); a dirt footpath keeps the path's colour.
+    // A dirt track is earth-coloured and rutted (below). A footpath over bare ground is a trail
+    // of trodden earth (trails.ts); one of gravel keeps the path's colour, without its slabs.
     const track = isTrackTransport(road.feature);
     const color =
       road.unpaved && (track || road.kind !== 'path')
         ? style.dirt
-        : road.kind === 'path'
-          ? style.path
-          : style.road;
+        : road.kind !== 'path'
+          ? style.road
+          : road.unpaved && EARTHEN.test(road.feature.surface ?? '')
+            ? (style.trail ?? style.path)
+            : style.path;
     // Mapped footways are mostly poured concrete: slabs along the path, like a sidewalk.
     const surface = road.unpaved
       ? TERRAIN_SURFACE_KIND.dirt
@@ -1316,15 +1331,19 @@ export function createTerrainSurfaceObject(
         ...clipFor(false),
         heightAt: bridgeProfiles.get(road),
         followGrid: !road.feature.bridge,
-        ...(surface === TERRAIN_SURFACE_KIND.road ? { tone: toneFor(road) } : {}),
+        ...(surface === TERRAIN_SURFACE_KIND.road
+          ? { tone: toneFor(road) }
+          : road.unpaved && grounded
+            ? { tone: woodsTone }
+            : {}),
       },
     );
     // Draw only the exposed shoulder edges, avoiding a second sheet beneath the asphalt. They
     // are a few decimeters wide: below a pixel on coarser tiles, which are kilometers away, yet
     // draped segment by segment they were most of those tiles' memory.
     const shoulderWidth = shoulder(road);
-    // A dirt track has none: its verges are the field or forest floor its frayed edges meet.
-    if (detailed && !(track && road.unpaved))
+    // A dirt track or trail has none: its verges are the field or forest floor its frayed edges meet.
+    if (detailed && !(road.unpaved && road.kind === 'path'))
       for (const sign of [-1, 1])
         appendTerrainLineBand(
           edges,
