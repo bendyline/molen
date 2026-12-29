@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:2f49ae51bef68e0e33dbc3724db2ee4410e3b31cda379ec2b50682515fef48e9",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:f08236279d87209c57679f600759758755eea0919ec8cd12883a5456c1fdf76a",
+    "sourceHash": "sha256:cc1321502ff0d9fa9eff1a42cca50499f94a26c98752c58c32c845a48dcb918f",
+    "runtimeHash": "sha256:182e554466f84d21aa3241a419d31ffacaa18c81c9bac343b51288e7fb5253d7",
+    "captureReportHash": "sha256:a559c9694480aa7b88a3f9725c44ad80cb6705066d11a448603e0ab914042f4c",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Blue seating and reddish perimeter define the curved stadium."
+    "notes": "Pale blue stands surround a green marked pitch with rounded outer corners. Floodlight poles rise above the rim."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:5a8b9ec06525a86d6839bc6cb4cdda869385c31683e7f9c5d0f700fd9d5e62c4",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:48d41c132ca95e3aef3a946be65c20bff691de9d87ea3c006c1b4eea5f2ccce6",
-    "sourceHash": "sha256:27f4c64d6fab4e65dab590ed9d80ffcab98d6255b5dce1d6a8acf3c4ca5a0a4f",
-    "runtimeHash": "sha256:cc8843e1ffa8090afc915246a6a4e2d1219a317c01d3bf09a440b765da8e2a33",
-    "placementHash": "sha256:38008e670dca340df9c97d3a10e8230dfba3556ac9e95fac787883e34b74f06d",
-    "placementId": "estadio-presidente-vargas-ceara",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:f08236279d87209c57679f600759758755eea0919ec8cd12883a5456c1fdf76a",
+    "sourceHash": "sha256:cc1321502ff0d9fa9eff1a42cca50499f94a26c98752c58c32c845a48dcb918f",
+    "runtimeHash": "sha256:182e554466f84d21aa3241a419d31ffacaa18c81c9bac343b51288e7fb5253d7",
+    "placementId": "estadio-presidente-vargas-ceara",
+    "placementHash": "sha256:e17f30028aa4107db60cc827cadf1287e2bd021adfc7cf8e6557f8fbd3c6a9d9",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/627144484 is the plan control. Field or venue control near the story. Use an estimated envelope around the sports surface. The anchor sample is 25.8 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Seat the base on the existing estadio-presidente-vargas-ceara terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Pale blue stands surround a green marked pitch with rounded outer corners. Floodlight poles rise above the rim. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/627144484"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Schematic sports or performance site. Field dimensions, seats, roof depth, structural rhythm and elevation are estimated. Plan proportions are illustrative."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:2f49ae51bef68e0e33dbc3724db2ee4410e3b31cda379ec2b50682515fef48e9",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Blue seating and reddish perimeter define the curved stadium."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:48d41c132ca95e3aef3a946be65c20bff691de9d87ea3c006c1b4eea5f2ccce6",
+        "sourceHash": "sha256:27f4c64d6fab4e65dab590ed9d80ffcab98d6255b5dce1d6a8acf3c4ca5a0a4f",
+        "runtimeHash": "sha256:cc8843e1ffa8090afc915246a6a4e2d1219a317c01d3bf09a440b765da8e2a33",
+        "placementHash": "sha256:38008e670dca340df9c97d3a10e8230dfba3556ac9e95fac787883e34b74f06d",
+        "placementId": "estadio-presidente-vargas-ceara",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/627144484 is the plan control. Field or venue control near the story. Use an estimated envelope around the sports surface. The anchor sample is 25.8 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

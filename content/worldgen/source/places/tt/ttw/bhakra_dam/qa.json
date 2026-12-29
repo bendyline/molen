@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c0da8349010692917af8b3ee93e346957128c16942a96f9cb7d973351b7d14d0",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:9ff3b0f9efa8178cefa9e0bf473c9c73483cf6006ca22877e3aa9496fa255cfe",
+    "sourceHash": "sha256:876d7147c93fb0b845e5f63fba0458989164e1dec4c4f6cc80e634e971b4ac05",
+    "runtimeHash": "sha256:d929586db26f1b77d743886b8f70ac9987a1c6ad217d9850facb6a98b34f96a3",
+    "captureReportHash": "sha256:863ed827a24bc0ce2c1d207777e954dff3f1e5df5b535c826cc91521610edd9a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The tall sloping concrete face is punctuated by a central group of spillways and paired blocks at the toe. The closer frames show the spillway ribs and darkening under late light. The isolated model exposes both ends."
+    "notes": "A central bank of four chutes separates two small buildings. The sloping face is visible in profile, with some cropping in the closer oblique view."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:e22cc07c2d94829aa36410d715d1fc5930a3176b2fd8770c9478dd75f92c70d4",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:b07b1b03f4952dc9d243bc173abf24f44caccbef1255fb65b479e24d83bbcab4",
-    "sourceHash": "sha256:6b5d7978eb2ac55361ca9c9abbb472d484ee379f210860005c2a71f77bfe1f5b",
-    "runtimeHash": "sha256:16c5ee4ae3b1eff4843c2c168fbcbe819ab6312836a2072c4a9f042d63740730",
-    "placementHash": "sha256:694c61ac4a621597ca8216a9a27f4cc7dc6e3bde36648d9a2bae5566e3da84da",
-    "placementId": "bhakra-dam",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:9ff3b0f9efa8178cefa9e0bf473c9c73483cf6006ca22877e3aa9496fa255cfe",
+    "sourceHash": "sha256:876d7147c93fb0b845e5f63fba0458989164e1dec4c4f6cc80e634e971b4ac05",
+    "runtimeHash": "sha256:d929586db26f1b77d743886b8f70ac9987a1c6ad217d9850facb6a98b34f96a3",
+    "placementId": "bhakra-dam",
+    "placementHash": "sha256:641dd9cad058f2d20178ba920c17c1ee37d868800b80f88c4148003ed0633245",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/120587569 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184492676401, dam bounds -120, -344, 95, 119 m in local east and south offsets from story. The anchor sample is 489.22 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Bhakra’s tall concrete gravity wall beneath a narrow roadway, with sloping spillway bays. Offset from the story by -3 m east and -55 m south using the mapped reference. Local X heads 63 degrees clockwise from east. Fit local zero to terrain at the anchor. Live terrain fit (Qualla world 2026-10). Bhakra Beas Management Board, p. 8. Dam top 518.16 m. https://bbmb.gov.in/writereaddata/images/drip/bbmb_drip_pptt_for_mojs_12072022.pdf#page=8 Geographic overview, plan and oblique views use a flat reference. A central bank of four chutes separates two small buildings. The sloping face is visible in profile, with some cropping in the closer oblique view. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/120587569"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by -3 m east and -55 m south using the mapped reference. Local X heads 63 degrees clockwise from east. Fit local zero to terrain at the anchor.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:c0da8349010692917af8b3ee93e346957128c16942a96f9cb7d973351b7d14d0",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The tall sloping concrete face is punctuated by a central group of spillways and paired blocks at the toe. The closer frames show the spillway ribs and darkening under late light. The isolated model exposes both ends."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:b07b1b03f4952dc9d243bc173abf24f44caccbef1255fb65b479e24d83bbcab4",
+        "sourceHash": "sha256:6b5d7978eb2ac55361ca9c9abbb472d484ee379f210860005c2a71f77bfe1f5b",
+        "runtimeHash": "sha256:16c5ee4ae3b1eff4843c2c168fbcbe819ab6312836a2072c4a9f042d63740730",
+        "placementHash": "sha256:694c61ac4a621597ca8216a9a27f4cc7dc6e3bde36648d9a2bae5566e3da84da",
+        "placementId": "bhakra-dam",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/120587569 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184492676401, dam bounds -120, -344, 95, 119 m in local east and south offsets from story. The anchor sample is 489.22 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

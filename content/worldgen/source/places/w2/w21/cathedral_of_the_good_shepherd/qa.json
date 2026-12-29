@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:36b626d91fe6b5af59697146fcec59c8a4c494d8b14d8731189cf91042df7762",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0be09655e4cace648a8d802668863c501b4ba963356d3d3a0f2dde0f1e59d7a3",
+    "sourceHash": "sha256:2c007c21a77f6d2c63a1ecd478ccb5d17534e31e57d6e8f5784b8f317bd2ac73",
+    "runtimeHash": "sha256:9d3e95715a298234f0e837420fd07983a09c617abf4ec87853e5e27d8b578902",
+    "captureReportHash": "sha256:b6308af0323e733b9127566a331a4f2f4e8d73a26ba7d70b0e19d7e31944ea4f",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "I checked the wall returns and overall plan in the overhead frames. The principal volumes hold together through the context transitions. Closer oblique views show the masonry or cladding and entrance treatment."
+    "notes": "A slender dark spire rises above the pale portico. The overhead views show the crossing roofs and the long windowed nave clearly."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:be0142553ef84bf18dc1c7c136e127b4a59388e5f0d7213e0648e365c6cc2263",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:b10f737a479b6c9e77cce77ae8df6506bf2adb301593329750b46a6ee1affd6e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0be09655e4cace648a8d802668863c501b4ba963356d3d3a0f2dde0f1e59d7a3",
     "sourceHash": "sha256:2c007c21a77f6d2c63a1ecd478ccb5d17534e31e57d6e8f5784b8f317bd2ac73",
     "runtimeHash": "sha256:9d3e95715a298234f0e837420fd07983a09c617abf4ec87853e5e27d8b578902",
-    "placementHash": "sha256:0bc869994836a1f7e4425faad15ef8d9fc9cdfab8e2fad8fad7d5f2592356b76",
     "placementId": "cathedral-of-the-good-shepherd",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:01a35b02e190cd3fffef98a72fd76ae32ddc0518dd20fe581169320ff75b38e5",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/155986466. Plan control Cathedral of the Good Shepherd, major extent 62.0 × 37.8 m. Model center -177.5 m east and 38.0 m south of story coordinate. The anchor sample is 19.91 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. A slender dark spire rises above the pale portico. The overhead views show the crossing roofs and the long windowed nave clearly. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/155986466"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:36b626d91fe6b5af59697146fcec59c8a4c494d8b14d8731189cf91042df7762",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "I checked the wall returns and overall plan in the overhead frames. The principal volumes hold together through the context transitions. Closer oblique views show the masonry or cladding and entrance treatment."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:b10f737a479b6c9e77cce77ae8df6506bf2adb301593329750b46a6ee1affd6e",
+        "sourceHash": "sha256:2c007c21a77f6d2c63a1ecd478ccb5d17534e31e57d6e8f5784b8f317bd2ac73",
+        "runtimeHash": "sha256:9d3e95715a298234f0e837420fd07983a09c617abf4ec87853e5e27d8b578902",
+        "placementHash": "sha256:0bc869994836a1f7e4425faad15ef8d9fc9cdfab8e2fad8fad7d5f2592356b76",
+        "placementId": "cathedral-of-the-good-shepherd",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/155986466. Plan control Cathedral of the Good Shepherd, major extent 62.0 × 37.8 m. Model center -177.5 m east and 38.0 m south of story coordinate. The anchor sample is 19.91 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

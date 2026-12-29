@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:9f7c290c5a8ee63fe90960143176b1a60fbeb1c29148fc3120380e2f69740d81",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:3160dd86c5fcfbef03784873299ff053de3f1cfaaa8a8ab776c1f169c7fc1e6f",
+    "sourceHash": "sha256:948674f59c5136e8a10d933723557ba4e9c03ec70cf6d59a617133d69e62567a",
+    "runtimeHash": "sha256:09591d830e86db96f6879ea9a951f3b045d3204f112428656da1fb72444c07c3",
+    "captureReportHash": "sha256:676150d375a4ac0428c88756b7301272d7112b7726ae203f7d4bafc45885040c",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Gifu stepback, Karel V wings, Hampton Terrace rooftop towers, military museum courtyard, Cherbourg civic block and tiny spite house dimensions read. Several interior or sign references limit facade confidence."
+    "notes": "A curved green roof shelters red lanterns and pale entrance steps in six views against blue. One overhead panel is empty, and the relationship to ground is unclear. The eight additional views with the plane at the local terrain offset (-29.597 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:d74660ead99a13c6d8d122feece88c1038812fd4021590b910eb78b90cd7e8e1",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:ebf99d970fc58769e58a14d0a733348ede6ce90d40efed938a16965350f69c33",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:3160dd86c5fcfbef03784873299ff053de3f1cfaaa8a8ab776c1f169c7fc1e6f",
     "sourceHash": "sha256:948674f59c5136e8a10d933723557ba4e9c03ec70cf6d59a617133d69e62567a",
     "runtimeHash": "sha256:09591d830e86db96f6879ea9a951f3b045d3204f112428656da1fb72444c07c3",
-    "placementHash": "sha256:9943777d43de546eb95e69a84cb5071eb0e271758ee695dbb7d62cfb43bebed7",
     "placementId": "hung-shing-temple",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:e4e360d1c9acb97c040e507a29c6149294e82023ff8609fd9849ee698208bf14",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/743546706. Plan control near story point, major extent 9.4 × 8.9 m. Model center 0.8 m east and -2.1 m south of story coordinate. The anchor sample is 37.61 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. A curved green roof shelters red lanterns and pale entrance steps in six views against blue. One overhead panel is empty, and the relationship to ground is unclear. The eight additional views with the plane at the local terrain offset (-29.597 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/743546706"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:9f7c290c5a8ee63fe90960143176b1a60fbeb1c29148fc3120380e2f69740d81",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Gifu stepback, Karel V wings, Hampton Terrace rooftop towers, military museum courtyard, Cherbourg civic block and tiny spite house dimensions read. Several interior or sign references limit facade confidence."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:ebf99d970fc58769e58a14d0a733348ede6ce90d40efed938a16965350f69c33",
+        "sourceHash": "sha256:948674f59c5136e8a10d933723557ba4e9c03ec70cf6d59a617133d69e62567a",
+        "runtimeHash": "sha256:09591d830e86db96f6879ea9a951f3b045d3204f112428656da1fb72444c07c3",
+        "placementHash": "sha256:9943777d43de546eb95e69a84cb5071eb0e271758ee695dbb7d62cfb43bebed7",
+        "placementId": "hung-shing-temple",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/743546706. Plan control near story point, major extent 9.4 × 8.9 m. Model center 0.8 m east and -2.1 m south of story coordinate. The anchor sample is 37.61 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:31fa6fe78311e16bdaa2a75f11280b3531922c03a2b23bec9c19052bdf2c172e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:b9adc23757bb103afdce791c93fb2a78cb2b0af056c9ad137913bb7bea8297c9",
+    "sourceHash": "sha256:27a15aa5f0e3bfe157c7222fe10ead6f4826b35656648398ed4a5e95f3661cf8",
+    "runtimeHash": "sha256:46275b46cca55affab83323a4202354c596e68004c63b93610d644277de917d9",
+    "captureReportHash": "sha256:bd52e6c2ff028abc6d4a4011deeaafe2fec170ef358375d91cd3f26d7c33501e",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The red terraces turn cleanly below the cantilevered pale rim."
+    "notes": "A pale rectangular roof with rounded corners encloses red tiers. The open center shows the flat preview plane through the stadium. The eight additional views with the plane at the local terrain offset (-12.796 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:b7d1195addebeae8c6bea27d9f38d9d0c71cc475f53878e1fe09850c1fee28cb",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:15ba67187a4b3561b0e2585d760a19d9da2e49a2588a8c77437d34f968e9b04d",
-    "sourceHash": "sha256:7f016a32f73655f219dab6d0c6d2b141f1a9b244536bbfad94362adfccb17573",
-    "runtimeHash": "sha256:0f53ee419a751753f77e94165958c854c9d2963a0f87396dc7e50592633e7f89",
-    "placementHash": "sha256:7d2a6b87fa84029085186d0ed07f6aa2bde88e87379e0b5ad9b77bce49b2cf11",
-    "placementId": "stadium-of-light",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:b9adc23757bb103afdce791c93fb2a78cb2b0af056c9ad137913bb7bea8297c9",
+    "sourceHash": "sha256:27a15aa5f0e3bfe157c7222fe10ead6f4826b35656648398ed4a5e95f3661cf8",
+    "runtimeHash": "sha256:46275b46cca55affab83323a4202354c596e68004c63b93610d644277de917d9",
+    "placementId": "stadium-of-light",
+    "placementHash": "sha256:aaf3700a4b975a52880b6025b3cce21cbe40ce855ed4bf61c0d161ce7c73862d",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap relation/1698592 is the plan control. Plan control near the story, approximately 204 × 184 metres. The anchor sample is 26.24 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Seat the base on the existing stadium-of-light terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A pale rectangular roof with rounded corners encloses red tiers. The open center shows the flat preview plane through the stadium. The eight additional views with the plane at the local terrain offset (-12.796 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/relation/1698592"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Schematic sports or performance site. Field dimensions, seats, roof depth, structural rhythm and elevation are estimated. Plan proportions are illustrative."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:31fa6fe78311e16bdaa2a75f11280b3531922c03a2b23bec9c19052bdf2c172e",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The red terraces turn cleanly below the cantilevered pale rim."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:15ba67187a4b3561b0e2585d760a19d9da2e49a2588a8c77437d34f968e9b04d",
+        "sourceHash": "sha256:7f016a32f73655f219dab6d0c6d2b141f1a9b244536bbfad94362adfccb17573",
+        "runtimeHash": "sha256:0f53ee419a751753f77e94165958c854c9d2963a0f87396dc7e50592633e7f89",
+        "placementHash": "sha256:7d2a6b87fa84029085186d0ed07f6aa2bde88e87379e0b5ad9b77bce49b2cf11",
+        "placementId": "stadium-of-light",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap relation/1698592 is the plan control. Plan control near the story, approximately 204 × 184 metres. The anchor sample is 26.24 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

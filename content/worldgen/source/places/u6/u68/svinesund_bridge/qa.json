@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8b3f07c3100d08e2c2add775160356264f3183decfdbf7e8d80cff767dc142b9",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:08c220be1adb8785b19c56f723fe8d72f634722d1c5d8985f8618ba0ead4a4fc",
+    "sourceHash": "sha256:b3936e5b45b862ba8e5c4cdc48eb63d37e0195f002717dccb53b9b894f0ec4f8",
+    "runtimeHash": "sha256:1b72b7fbd84f78b551e230482b84d4114f8cab82029c2677855386eca0615d41",
+    "captureReportHash": "sha256:5ed385227943c9463ab01c94ca29b96cf58d333b89b048b435357185a4138918",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Curving viaduct and regular piers."
+    "notes": "A shallow arch crosses the deck near the middle. The overhead view shows the slight bend and the split between the roadways."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:e9bc839c68c95e50836ed636023d8d8282c8f91debdf9d0c822e0a51758d1ea3",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:08c220be1adb8785b19c56f723fe8d72f634722d1c5d8985f8618ba0ead4a4fc",
     "sourceHash": "sha256:b3936e5b45b862ba8e5c4cdc48eb63d37e0195f002717dccb53b9b894f0ec4f8",
     "runtimeHash": "sha256:1b72b7fbd84f78b551e230482b84d4114f8cab82029c2677855386eca0615d41",
-    "placementHash": "sha256:4e445eaa6e75bf221be7bfc8b7098c0e480cb86cbddbf3d864c3c8958f92f2d1",
     "placementId": "svinesund-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:93225143c4bace1e12c7ca08b7c4e8b01721c63bceeff4e3b599dc5db76a6966",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/4817718 and https://commons.wikimedia.org/wiki/File:Svinesund_bridge_and_the_old_customs_check_point.jpg. Expanded placement bounds by up to 0.070 m to enclose the rotated extents of the four levels. Existing cutout retained. The concrete arch curves up to a comparatively thin light deck with dark recesses between the spans. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A shallow arch crosses the deck near the middle. The overhead view shows the slight bend and the split between the roadways. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/4817718"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -2.5 m east and 120 m south using the mapped reference. Local X heads 84.91504 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:8b3f07c3100d08e2c2add775160356264f3183decfdbf7e8d80cff767dc142b9",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Curving viaduct and regular piers."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:08c220be1adb8785b19c56f723fe8d72f634722d1c5d8985f8618ba0ead4a4fc",
+        "sourceHash": "sha256:b3936e5b45b862ba8e5c4cdc48eb63d37e0195f002717dccb53b9b894f0ec4f8",
+        "runtimeHash": "sha256:1b72b7fbd84f78b551e230482b84d4114f8cab82029c2677855386eca0615d41",
+        "placementHash": "sha256:4e445eaa6e75bf221be7bfc8b7098c0e480cb86cbddbf3d864c3c8958f92f2d1",
+        "placementId": "svinesund-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/4817718 and https://commons.wikimedia.org/wiki/File:Svinesund_bridge_and_the_old_customs_check_point.jpg. Expanded placement bounds by up to 0.070 m to enclose the rotated extents of the four levels. Existing cutout retained. The concrete arch curves up to a comparatively thin light deck with dark recesses between the spans. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

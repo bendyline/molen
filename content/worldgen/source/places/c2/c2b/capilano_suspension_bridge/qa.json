@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:7d816d216013d825d292c4d4326d2bcbc0d35f9b8e92ea8a31f1f51ff374dfac",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:63604041f386a7f17bd5f0ba75de04dbbc33324de8cf51440a8437a707946704",
+    "sourceHash": "sha256:66aca20f6fc64d4cfb9c3862f03762ddcfa384661cf6882dad74235c2a2a7ef5",
+    "runtimeHash": "sha256:dcda1bdc4555445bbd37a2b0d4aac414e5d611045045de5997ad39c56abdf95d",
+    "captureReportHash": "sha256:8a9f6cb1f81758af66ed58ae41d0e73c071abc7e6d7f21118bf566f5c6390159",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The timber deck and guards follow a continuous sag between paired anchors. The mesh becomes darker at close range. Transition frames retain the midpoint and both landing heights. The thin span is faint in the silhouette test. Synthetic buildings obscure the landings from a few angles."
+    "notes": "The suspended deck dips between two short end supports. Profile crops both ends, but placement shows the full walkway."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:76015dd2c2e8c044b92ff4bdc354d2002b5d0c7a985a83b109323befa49caf9f",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:63604041f386a7f17bd5f0ba75de04dbbc33324de8cf51440a8437a707946704",
     "sourceHash": "sha256:66aca20f6fc64d4cfb9c3862f03762ddcfa384661cf6882dad74235c2a2a7ef5",
     "runtimeHash": "sha256:dcda1bdc4555445bbd37a2b0d4aac414e5d611045045de5997ad39c56abdf95d",
-    "placementHash": "sha256:d973a1316f5cded77c41ae2696f27b23d124f700da50ad4e6166fa6390d407e5",
     "placementId": "capilano-suspension-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:221a728aca4ac0f30445da06e9171386e7e26a1496be15813d378ff1feb57cb9",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/168949344 and https://commons.wikimedia.org/wiki/File:Canyon_Lights_at_Capilano_Suspension_Bridge_(15956012060).jpg. Two anchors terminate the suspended timber walkway, with sag visible in profile. Light glints along a slender upper cable above a tight wire lattice and timber deck. The walkway sags between forested abutments. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Deeply sagging forest footbridge with a slatted timber walkway, wire mesh guards, bundled edge cables and paired anchorage frames. Mapped 120 m footway between landings, shorter than reported overall length of about 140 m which may include approaches. Midpoint and alignment fitted to the mapped endpoints. Connect the short eastern footpath to the end of the suspended walkway. Geographic overview, plan and oblique views use a flat reference. The suspended deck dips between two short end supports. Profile crops both ends, but placement shows the full walkway. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/168949344"
   },
   "fidelityReview": {
     "status": "passed",
@@ -147,5 +152,37 @@
     "Datum is the lowest plank at midspan, about 70 m above river. The modeled deck rises 5.8 m to both ends. Short landing foundations embed in each bank.",
     "Generic dimensions for walkway width, cable and guard profiles, timber frames, spacing, finish and sag. Mesh is simplified to spaced wires.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:7d816d216013d825d292c4d4326d2bcbc0d35f9b8e92ea8a31f1f51ff374dfac",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The timber deck and guards follow a continuous sag between paired anchors. The mesh becomes darker at close range. Transition frames retain the midpoint and both landing heights. The thin span is faint in the silhouette test. Synthetic buildings obscure the landings from a few angles."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:63604041f386a7f17bd5f0ba75de04dbbc33324de8cf51440a8437a707946704",
+        "sourceHash": "sha256:66aca20f6fc64d4cfb9c3862f03762ddcfa384661cf6882dad74235c2a2a7ef5",
+        "runtimeHash": "sha256:dcda1bdc4555445bbd37a2b0d4aac414e5d611045045de5997ad39c56abdf95d",
+        "placementHash": "sha256:d973a1316f5cded77c41ae2696f27b23d124f700da50ad4e6166fa6390d407e5",
+        "placementId": "capilano-suspension-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/168949344 and https://commons.wikimedia.org/wiki/File:Canyon_Lights_at_Capilano_Suspension_Bridge_(15956012060).jpg. Two anchors terminate the suspended timber walkway, with sag visible in profile. Light glints along a slender upper cable above a tight wire lattice and timber deck. The walkway sags between forested abutments. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

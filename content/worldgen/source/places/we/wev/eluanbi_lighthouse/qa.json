@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:74024f21b4dd0ca0222bf6a209af064b28a99208cc413b6bd959b955abf6a781",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:068433396e08c71803f9acfc35a59a4194506eadbfd1796ae14041feb141c351",
+    "sourceHash": "sha256:2bf9ded8aa778e6ab9e581be47c0d8c2c9f5e8499dc0776cffe231ec1f8332f9",
+    "runtimeHash": "sha256:f789b132ffacd9858b2ac619880ac6e0006c8193de924834b75d85337214c059",
+    "captureReportHash": "sha256:4cf0433b0e510fea4c95285003754fc71e274e5830f94919147f363dcf7029af",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The overview and turntable preserve the main vertical accents against the long wings. In the overhead placement the roof and tower remain aligned. Small trim falls away before the profile changes at distance."
+    "notes": "The tall white tower stands against one corner of a low rectangular building. Its dark lantern and ring gallery are easy to distinguish, though the flat plane masks some lower wall detail."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:24ab3f87fef703ef1d4a465e32821801a730aeb45b385216f4faac4ed9598a8c",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:068433396e08c71803f9acfc35a59a4194506eadbfd1796ae14041feb141c351",
     "sourceHash": "sha256:2bf9ded8aa778e6ab9e581be47c0d8c2c9f5e8499dc0776cffe231ec1f8332f9",
     "runtimeHash": "sha256:f789b132ffacd9858b2ac619880ac6e0006c8193de924834b75d85337214c059",
-    "placementHash": "sha256:a839c6d5a9d2ece820c687457ffffa8ce17a0ed681e4c61b6730f31cc32ceab0",
     "placementId": "eluanbi-lighthouse",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:60ce8dbeb8fbb9748fddfe1bd9f40ae2b66b12f7adcd0a25d59ac3af8568ead7",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/310320724. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 41.36 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #401. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. The tall white tower stands against one corner of a low rectangular building. Its dark lantern and ring gallery are easy to distinguish, though the flat plane masks some lower wall detail. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/310320724"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Centre on the 7.2 × 6.7 m map envelope, allowing for tile rounding. Local X runs -26.565° clockwise from east. Unrecorded orientation is approximate.",
     "Use a 21.4 m overall study with base radius 3.68 m. Estimate dimensions not reported for the selected tower, interpolate the taper and space fittings evenly. Service rooms, doors, colours and course spacing are indicative."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:74024f21b4dd0ca0222bf6a209af064b28a99208cc413b6bd959b955abf6a781",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The overview and turntable preserve the main vertical accents against the long wings. In the overhead placement the roof and tower remain aligned. Small trim falls away before the profile changes at distance."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:068433396e08c71803f9acfc35a59a4194506eadbfd1796ae14041feb141c351",
+        "sourceHash": "sha256:2bf9ded8aa778e6ab9e581be47c0d8c2c9f5e8499dc0776cffe231ec1f8332f9",
+        "runtimeHash": "sha256:f789b132ffacd9858b2ac619880ac6e0006c8193de924834b75d85337214c059",
+        "placementHash": "sha256:a839c6d5a9d2ece820c687457ffffa8ce17a0ed681e4c61b6730f31cc32ceab0",
+        "placementId": "eluanbi-lighthouse",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/310320724. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 41.36 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

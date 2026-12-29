@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f4bdb3dc924fed5805e6dfe5edab37121f9d4f5ee4084b651763760f8818a120",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:54e5122d6ce26a850f28517bdc73ad4440eb2b62ea5e35ed99637015b495c549",
+    "sourceHash": "sha256:3a5b3189b5b1ed98be8723fb1b6d5d73bc4644250c5f5d986543356191be8c1e",
+    "runtimeHash": "sha256:893843af2bd46739379558ca7a731c6d1ac2f44ffe550f7601091a734cf63f0e",
+    "captureReportHash": "sha256:d83b901224a0001e9ffc2040abf0f0b0492057c2b3c30639725283f202f2e598",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Pale amphitheater descending to stage."
+    "notes": "A brown fan of stepped seating wraps around a circular stage. The full back wall is exposed because the preview omits the cliff."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:82ad7c60b4fa3503ac58ef239fee45f02afa66d8209d04af3f433d75815b2612",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:54e5122d6ce26a850f28517bdc73ad4440eb2b62ea5e35ed99637015b495c549",
     "sourceHash": "sha256:3a5b3189b5b1ed98be8723fb1b6d5d73bc4644250c5f5d986543356191be8c1e",
     "runtimeHash": "sha256:893843af2bd46739379558ca7a731c6d1ac2f44ffe550f7601091a734cf63f0e",
-    "placementHash": "sha256:af45add3181e4392d8e7fc08c6debe690f29494995a138996d401a8067bc07b6",
     "placementId": "minack-theatre",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:a99d37683094cd1fcfae9f4a959bbdaf05945705d854b66adeebc33673751894",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://qualla.com/a/minack-theatre-wp and https://commons.wikimedia.org/wiki/File:Minack_Theatre_2.jpg. Expanded placement bounds by up to 0.443 m to enclose the rotated extents of the four levels. Existing cutout retained. Small broken stone walls and stairs around the steep tiers above the broad stage. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing minack-theatre terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A brown fan of stepped seating wraps around a circular stage. The full back wall is exposed because the preview omits the cliff. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/minack-theatre-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Estimated play area, risers, structural supports, lighting, seating and colors. Outer edge and its bearing follow the principal field where available."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:f4bdb3dc924fed5805e6dfe5edab37121f9d4f5ee4084b651763760f8818a120",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Pale amphitheater descending to stage."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:54e5122d6ce26a850f28517bdc73ad4440eb2b62ea5e35ed99637015b495c549",
+        "sourceHash": "sha256:3a5b3189b5b1ed98be8723fb1b6d5d73bc4644250c5f5d986543356191be8c1e",
+        "runtimeHash": "sha256:893843af2bd46739379558ca7a731c6d1ac2f44ffe550f7601091a734cf63f0e",
+        "placementHash": "sha256:af45add3181e4392d8e7fc08c6debe690f29494995a138996d401a8067bc07b6",
+        "placementId": "minack-theatre",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://qualla.com/a/minack-theatre-wp and https://commons.wikimedia.org/wiki/File:Minack_Theatre_2.jpg. Expanded placement bounds by up to 0.443 m to enclose the rotated extents of the four levels. Existing cutout retained. Small broken stone walls and stairs around the steep tiers above the broad stage. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

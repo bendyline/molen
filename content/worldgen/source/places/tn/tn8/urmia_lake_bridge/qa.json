@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:19e2108af8e5b2083e1e08cd20df51af59fafcd2b53ad678652c3a5720cb4a11",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:103d13825d8fcae5625e48f227958ac128a0f4efada86292320fc932b93c97dc",
+    "sourceHash": "sha256:0682e0ca3f5b6aec8a63d4b9ee5920dbc41d15be8c3ab05d766ee80e0014fca1",
+    "runtimeHash": "sha256:fbb9e639d530ae4f15c9aeae9a5131c7af52140334b0ad2b8d3efba1c852ba1a",
+    "captureReportHash": "sha256:74ad01aaeff39327a20a2b282a56e584f36afe4a77084fe132ffc25140b7cd90",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The small red tied arch is visible above a long regular line of piers. Street views resolve its chord and approaches. End-on and distant views compress the span considerably."
+    "notes": "The long, narrow crossing has regular piers and a slightly raised central span. The end views compress the deck to a thin line."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:6860993d820c45c8036e20e8e8222232680c0809b8891b87a45886cd7b009894",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:103d13825d8fcae5625e48f227958ac128a0f4efada86292320fc932b93c97dc",
     "sourceHash": "sha256:0682e0ca3f5b6aec8a63d4b9ee5920dbc41d15be8c3ab05d766ee80e0014fca1",
     "runtimeHash": "sha256:fbb9e639d530ae4f15c9aeae9a5131c7af52140334b0ad2b8d3efba1c852ba1a",
-    "placementHash": "sha256:b652d9a816a6aca47e5594de30b4a26ca1594c809ae80ee5f35817477f9de246",
     "placementId": "urmia-lake-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:5a047aa80653e08205a7c858ce224540c47fdd468f35f8f6cb0c42bc554d18fc",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/68221438 and https://commons.wikimedia.org/wiki/File:ISS052-E-8381_-_View_of_Iran.jpg. Expanded placement bounds by up to 0.040 m to enclose the rotated extents of the four levels. Existing cutout retained. The long causeways narrow to a short exposed span across the darker channel. Overhead view constrains alignment only. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The long, narrow crossing has regular piers and a slightly raised central span. The end views compress the deck to a thin line. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/68221438"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -54.5 m east and 23 m south using the mapped reference. Local X heads -28.10403 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:19e2108af8e5b2083e1e08cd20df51af59fafcd2b53ad678652c3a5720cb4a11",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The small red tied arch is visible above a long regular line of piers. Street views resolve its chord and approaches. End-on and distant views compress the span considerably."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:103d13825d8fcae5625e48f227958ac128a0f4efada86292320fc932b93c97dc",
+        "sourceHash": "sha256:0682e0ca3f5b6aec8a63d4b9ee5920dbc41d15be8c3ab05d766ee80e0014fca1",
+        "runtimeHash": "sha256:fbb9e639d530ae4f15c9aeae9a5131c7af52140334b0ad2b8d3efba1c852ba1a",
+        "placementHash": "sha256:b652d9a816a6aca47e5594de30b4a26ca1594c809ae80ee5f35817477f9de246",
+        "placementId": "urmia-lake-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/68221438 and https://commons.wikimedia.org/wiki/File:ISS052-E-8381_-_View_of_Iran.jpg. Expanded placement bounds by up to 0.040 m to enclose the rotated extents of the four levels. Existing cutout retained. The long causeways narrow to a short exposed span across the darker channel. Overhead view constrains alignment only. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

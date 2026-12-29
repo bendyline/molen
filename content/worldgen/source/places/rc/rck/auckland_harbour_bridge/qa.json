@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d9a3ef3d3062c441c28bccc958cd60ebdc0d46af6237be1ac4e7437be69e82e8",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e579c9de5f287cab72c9016751a8a405ab02437b098b953b8188eae4b2613659",
+    "sourceHash": "sha256:659adab2ff7d214c63737daadd2f8bcb1a8b13d18efa18a1587ba3b47b844b4b",
+    "runtimeHash": "sha256:1e4ba37166546502ede8d8f445054231c3a8e4dd2e963ea05150cab2f8771804",
+    "captureReportHash": "sha256:02bb8f07252e298fea90227419bc36341faf14eddc8b64fc68fa495db8113b2a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Elevated center truss stands out in profile between widely spaced approach piers. The long span makes individual members very fine in distant frames."
+    "notes": "A low central truss rises above the roadway between two heavier supports. The approaches step down slightly to either side."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:05d500ac646011c80dc28a24e401ceb02b466c95ab57801c6e81aa299c9f0b3b",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:89e639767cf8132135301fed873910c6e880f629d1c2c2d39085d06005f73c18",
-    "sourceHash": "sha256:425d107be26d8f03bf1e2026f9644439896f1826c177878738981f7cfa149bf0",
-    "runtimeHash": "sha256:095c1e5437f608645db3984caa5411d1ac826ab9a4a794aa1e2ffd877ddd4f81",
-    "placementHash": "sha256:775cb9e29377314ed9d2e20980091296b63f79fc8916d349491b2845bedc9cf2",
-    "placementId": "auckland-harbour-bridge",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:e579c9de5f287cab72c9016751a8a405ab02437b098b953b8188eae4b2613659",
+    "sourceHash": "sha256:659adab2ff7d214c63737daadd2f8bcb1a8b13d18efa18a1587ba3b47b844b4b",
+    "runtimeHash": "sha256:1e4ba37166546502ede8d8f445054231c3a8e4dd2e963ea05150cab2f8771804",
+    "placementId": "auckland-harbour-bridge",
+    "placementHash": "sha256:2e13b1f2234522f2f504795f9cbe82220c2476d29d4017313cd04c4578836483",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/4371908 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184376460740, Auckland Northern Motorway bounds -372, -301, 178, 696 m in local east and south offsets from story. The anchor sample is 4.98 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A low central truss rises above the roadway between two heavier supports. The approaches step down slightly to either side. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/4371908"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -21 m east and 43 m south using the mapped reference. Local X heads -62.34741 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:d9a3ef3d3062c441c28bccc958cd60ebdc0d46af6237be1ac4e7437be69e82e8",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Elevated center truss stands out in profile between widely spaced approach piers. The long span makes individual members very fine in distant frames."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:89e639767cf8132135301fed873910c6e880f629d1c2c2d39085d06005f73c18",
+        "sourceHash": "sha256:425d107be26d8f03bf1e2026f9644439896f1826c177878738981f7cfa149bf0",
+        "runtimeHash": "sha256:095c1e5437f608645db3984caa5411d1ac826ab9a4a794aa1e2ffd877ddd4f81",
+        "placementHash": "sha256:775cb9e29377314ed9d2e20980091296b63f79fc8916d349491b2845bedc9cf2",
+        "placementId": "auckland-harbour-bridge",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/4371908 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184376460740, Auckland Northern Motorway bounds -372, -301, 178, 696 m in local east and south offsets from story. The anchor sample is 4.98 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

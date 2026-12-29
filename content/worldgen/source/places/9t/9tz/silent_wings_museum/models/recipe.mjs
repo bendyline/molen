@@ -6,7 +6,7 @@ import {abox, fbox, facade, wallFace, lathe, rgb, quad4, tri, fan} from '../../.
  * Each pass emits whole components. In particular a curved roof or window won't be truncated
  * halfway through a course when a distant LOD reaches its geometric limit.
  */
-export function build(sink,level){
+function draw(sink,level){
  const {rings,faces,w,d,H,floors,flags,roofType,roofN,boxes,blocks,modules,tone,roofTone,trimTone}=layout
  const has=f=>flags.includes(f),value=f=>Number(flags.split(f)[1]?.match(/^\d+/)?.[0]),bayCount=value('n')
  const wall=rgb(tone),roof=rgb(roofTone),stone=rgb(trimTone),shade=(a,q)=>a.map(c=>Math.min(1,c*q))
@@ -69,7 +69,7 @@ export function build(sink,level){
    let at=(a,b)=>F.P((5.05+b)*cos(a),T+(2.5+b)*sin(a),2.52)
    quad4(out,'stone',at(r,0),at(r,.39),at(r+.145,.39),at(r+.145,0),shade(stone,i%2?.89:1))
   })
- } else if(!has('J'))stage(0,()=>shell({rings,faces},-.65,H,wall))
+ } else if(!has('J'))stage(0,()=>shell({rings,faces},-2,H,wall))
 
 
  // Ruins retain gaps between surviving courses. Springs use rows of open wooden raceways.
@@ -561,7 +561,7 @@ export function build(sink,level){
   const bay=W/n,ribbon=has('w'),cw=min(bay*(plain?.24:ribbon?.966:modern?.802:has('a')?.565:.45),plain?1.7:ribbon?7.5:modern?4.6:2.48),ch=wallFrame*(plain?.32:modern?.649:has('a')?.645:.546)
   const eave=roofType==='f'?.21:.13
   stage(2.92+offset,()=>strip(F,W/2,H-.29,W+.065,.295+eave,-.08,.19,stone))
-  stage(5.64+offset,()=>strip(F,W/2,-.42,W+.04,.95,-.09,.107,plinth,'sill'))
+  stage(5.64+offset,()=>strip(F,W/2,-2,W+.04,2.53,-.09,.107,plinth,'sill'))
   if(level>0){
    stage(8.76+offset,()=>strip(F,W/2,H-.44,W+.039,.101,-.063,.129,shade(stone,.83)))
    if(!plain)for(let i=1;i<floors;i++){
@@ -712,6 +712,9 @@ export function build(sink,level){
 
 
 
+// Face the exposed backs of the shell and supports toward the viewer.
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+export const build = outward(draw, { maxTriangles: [1000,4000,16000,64000], dropUnseen: true });
 export const skyline = (out)=>build(out,0);
 export const district = (out)=>build(out,1);
 export const street = (out)=>build(out,2);

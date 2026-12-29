@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:bd80a92f7691a6e771e40c3e961a59ba6f0e50f31b3bccff1f4d482bfb6357de",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1052ef75bdaf33031b171515e68066f67150ec953649b473cd64ba6a14d18fd0",
+    "sourceHash": "sha256:cc0b0e7d80d1d1ad8c00b8d12baf1911ba8c84083ff68d3194af91dedb2ca44a",
+    "runtimeHash": "sha256:965353138a8bc6a53a646b4e317968436963646396dc147240e866d33c332edc",
+    "captureReportHash": "sha256:f94dbdd37c48e2cbf7e421d3043aeb8aaa5c798512e70b488ce35a9241df2bd1",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "A sheltered gallery and inset display occupy the front of the brick wing. The terrace, projecting eaves and roof lights separate cleanly across the transitions."
+    "notes": "Tall brick fins divide the glazed frontage. Parallel blue strips cross the pale roof, while the opposite long wall is mostly solid."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:d8cd4e6b473ba81e99cacce73e2841203a8e0049598ac9fb012f18209695a070",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:90dc339da1d0a6be40abada28f30bf30f9990705d05819c5c851aab53f3f5fc9",
-    "sourceHash": "sha256:05098fca05543a81300400124188552c556b86c1154b9bb07ca665e6251e3993",
-    "runtimeHash": "sha256:dbb8673045a28501dfcb45ca1f27c876cf31e547f7f65f8e6d8fa8cd44347b02",
-    "placementHash": "sha256:c7b62d4b16f872b58fcb72a5a354ec9da1e57eeae47dbc639c5014551a288937",
-    "placementId": "museo-popol-vuh",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:1052ef75bdaf33031b171515e68066f67150ec953649b473cd64ba6a14d18fd0",
+    "sourceHash": "sha256:cc0b0e7d80d1d1ad8c00b8d12baf1911ba8c84083ff68d3194af91dedb2ca44a",
+    "runtimeHash": "sha256:965353138a8bc6a53a646b4e317968436963646396dc147240e866d33c332edc",
+    "placementId": "museo-popol-vuh",
+    "placementHash": "sha256:744c428502a5dc6d5f21da05642adf8aae569b61227369bb9cb0cde86b014dcd",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap node/2074064510 is the plan control. The museum marker at Universidad Francisco Marroquín and the northeastern wing containing the museum. The anchor sample is 1471.62 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Seat the base on the existing museo-popol-vuh terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Tall brick fins divide the glazed frontage. Parallel blue strips cross the pale roof, while the opposite long wall is mostly solid. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/node/2074064510"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Models the museum section of the shared building. Rear partition, floor elevations, recessed glazing, colors and the ceramic display are interpretive."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:bd80a92f7691a6e771e40c3e961a59ba6f0e50f31b3bccff1f4d482bfb6357de",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "A sheltered gallery and inset display occupy the front of the brick wing. The terrace, projecting eaves and roof lights separate cleanly across the transitions."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:90dc339da1d0a6be40abada28f30bf30f9990705d05819c5c851aab53f3f5fc9",
+        "sourceHash": "sha256:05098fca05543a81300400124188552c556b86c1154b9bb07ca665e6251e3993",
+        "runtimeHash": "sha256:dbb8673045a28501dfcb45ca1f27c876cf31e547f7f65f8e6d8fa8cd44347b02",
+        "placementHash": "sha256:c7b62d4b16f872b58fcb72a5a354ec9da1e57eeae47dbc639c5014551a288937",
+        "placementId": "museo-popol-vuh",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap node/2074064510 is the plan control. The museum marker at Universidad Francisco Marroquín and the northeastern wing containing the museum. The anchor sample is 1471.62 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

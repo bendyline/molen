@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e6cb4490b6f4e6e0a60895531d7905ef64b478da99f05943428f3a81fb5096f3",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:b7956bf908d103571463ab32c0456ee85bbc143eda347c4f94c7e7378def02f8",
+    "sourceHash": "sha256:e3f900afe188cf379112245ec38f5fabeaaa3d0c4e9aa4b00085a0a3fe44979f",
+    "runtimeHash": "sha256:0f61f8e6076c13a3036f9e4a735f86dd0eb3a190e107a2d6ac39d2c8137897b0",
+    "captureReportHash": "sha256:e02a38763c7c801418b012d87e25e4e0c1364d793fb70a61005261191d8b1e04",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "A short arch and a much wider opening share a thick central support. The overhead view shows the track bending slightly."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:8417291c41ce7631d2f1a62ff9c046e896c10222fbba7185faf08062d83483f0",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:2d07b610380abc34a198a160370f117f28abbeda935ef29260a0259e2242d5e4",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:b7956bf908d103571463ab32c0456ee85bbc143eda347c4f94c7e7378def02f8",
     "sourceHash": "sha256:e3f900afe188cf379112245ec38f5fabeaaa3d0c4e9aa4b00085a0a3fe44979f",
     "runtimeHash": "sha256:0f61f8e6076c13a3036f9e4a735f86dd0eb3a190e107a2d6ac39d2c8137897b0",
-    "placementHash": "sha256:83fc972f526ff820bac4c7271fd69e8fb094fd12aaadf071f0878b479b846c48",
     "placementId": "carrollton-viaduct",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:109aa34da89a012592e943b8d05f788c4ecaf4f7fd377638917d2e4530d4f425",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/70649048. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 13.99 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A short arch and a much wider opening share a thick central support. The overhead view shows the track bending slightly. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/70649048"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 95 m.",
     "Approximate model envelope 95 × 8 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:e6cb4490b6f4e6e0a60895531d7905ef64b478da99f05943428f3a81fb5096f3",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:2d07b610380abc34a198a160370f117f28abbeda935ef29260a0259e2242d5e4",
+        "sourceHash": "sha256:e3f900afe188cf379112245ec38f5fabeaaa3d0c4e9aa4b00085a0a3fe44979f",
+        "runtimeHash": "sha256:0f61f8e6076c13a3036f9e4a735f86dd0eb3a190e107a2d6ac39d2c8137897b0",
+        "placementHash": "sha256:83fc972f526ff820bac4c7271fd69e8fb094fd12aaadf071f0878b479b846c48",
+        "placementId": "carrollton-viaduct",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/70649048. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 13.99 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

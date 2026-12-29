@@ -93,7 +93,9 @@ function build(out, level) {
   const linked = has("ribbon") || has("glass") || has("office");
   const hasPitch = pitch > 0;
   const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
+  // Continue the main walls below the downhill side of the graded airfield.
+  const footing = -4.7;
+  mass(footing, h, body);
   if (pts.length > 0) {
     mass(h, h + eave, roof, "roof");
   }
@@ -146,13 +148,15 @@ function build(out, level) {
   }
   if (front) {
     const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
+    // Set the threshold independently at the local apron level.
+    const landing = -3.626;
+    panel(front, mid, footing, s, 0.84 * unit - footing, 0.25, -0.037, accent);
+    panel(front, mid, landing + 0.035, 0.81 * s, 0.76 * unit - landing, 0.18, 0.135, glass);
+    if (L) for (let j = 0; j < 4; j++) panel(front, mid, footing, s + 1.3, landing + 0.34 - 0.073 * j - footing, 0.51 + j * 0.31, 0.176, trim);
     if (has("canopy") || has("glass") || has("hotel")) {
       const u = Math.min(W * 0.78, unit * 3.24);
       panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
+      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, footing, 0.32, unit * 0.88 - footing, 0.36, unit * 0.72, accent);
     }
     if (has("portico") || has("veranda")) {
       const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
@@ -172,7 +176,7 @@ function build(out, level) {
     const R = Math.max(1.06, Math.min(edge * q, 10)), H = has("tower") ? h * 1.03 : has("spire") ? h * 1.63 : Math.min(h * 0.54, 2.97 * R);
     for (let s of has("twin") ? [-1, 1] : [has("tower") || has("clock") ? 1 : 0]) {
       const x = 31.72, z = 3.99, y = top + H;
-      box(x, -0.32, z, R * 2, y + 0.32, R * 2, body);
+      box(x, footing, z, R * 2, y - footing, R * 2, body);
       box(x, y - 0.47, z, 2.21 * R, 0.48, R * 2.21, trim);
       const t = has("spire") ? Math.min(4 * R, h * 1.65) : 1.68 * R;
       profile(x, z, [[y - 0.04, 1.18 * R], [y + 0.22 * t, 1.03 * R], [y + 0.87 * t, 0.24 * R], [y + t, 0.1 * R]], roof, S(5, 8, 14, 22));
@@ -199,6 +203,18 @@ function build(out, level) {
       if(L>=2)lathe(x,y,q,[[-.15,t*.57],[.15,t*.57]],"9b9691",false)
     }
     if(has("plane")){
+      // The outdoor aircraft stands on a different part of the apron. Roll it as a
+      // single rigid object to match the two main wheels, including transformed normals.
+      const original = out;
+      const angle = Math.atan(.061), C = Math.cos(angle), S = Math.sin(angle);
+      const roll = ([a,b,c])=>[a,b*C-c*S,b*S+c*C];
+      const seat = ([a,b,c])=>{
+        const [u,v,w] = roll([a,b,c-z]);
+        return [u,v-4.377,w+z];
+      };
+      const emit = method => (slot,m,vertices,normal,...rest) =>
+        original[method](slot,m,vertices.map(seat),roll(normal),...rest);
+      out = { addTriangle: emit('addTriangle'), addQuad: emit('addQuad') };
       lathe(0,2.04,z,[[-6,.16],[-2,.64],[2.38,.85],[4.9,.67],[5.83,.24]],accent)
       box(-5.1,2,z,1.11,2.15,.16,body)
       box(-4.82,2.27,z,1.33,.13,4.4,body)
@@ -210,7 +226,7 @@ function build(out, level) {
         for(let j=0;j<4;j++){const k=(j+1)%4;quad4(out,"stone",A[j],B[j],B[k],A[k],rgb(body))}
         quad4(out,"stone",...A,rgb(accent))
         quad4(out,"stone",...B.reverse(),rgb(accent))
-        box(.28,.17,z+side*1.61,.15,1.72,.16,"575d63")
+        box(.28,L?.17:0,z+side*1.61,.15,L?1.72:1.89,.16,"575d63")
         if(L)wheel(.28,.39,z+side*1.71,.39)
         if(L>=2){
           lathe(.92,1.85,z+3.14*side,[[-1,.18],[1.67,.43],[2.21,.33]],roof)
@@ -218,8 +234,9 @@ function build(out, level) {
           for(let k=0;k<6;k++)box(-1.7+k*.49,2.18,z+side*(.665+k*.019),.26,.29,.091,glass)
         }
       }
-      box(4,.14,z,.13,1.64,.14,"45474e")
+      box(4,L?.14:0,z,.13,L?1.64:1.78,.14,"45474e")
       if(L)wheel(4,.31,z,.31)
+      out = original;
     }else if(has("train")){
       box(0,.83,z,12, .39,2.79,accent)
       lathe(0,1.96,z,[[-2.21,.93],[5.3,.93]],"303c3f")

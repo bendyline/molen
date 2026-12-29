@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:dd02cb2c05b6a90e41391287ebc6ade14f1de9c3234b40dc1c061b0f1f93b8c0",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:49c429aa42a02c20819dc1e462fc4182b6a835c561c0fb6cedf8b8372a450ed4",
+    "sourceHash": "sha256:24d62783a3c94354840ba5f8170240fe17956325cf07a1ebf5edd19bfc0f1243",
+    "runtimeHash": "sha256:798720b972b580400dc383a7bb7848c577afe7f225620771c84cda82e769e12a",
+    "captureReportHash": "sha256:a6981635d40156f7cbfc10de43d7684e33a2638d13a29b6e7e71ffc223794ea7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Circular turret with paired short projections remains centered between lower pale shoulders. Raised parapet and concentric bands show in close angles."
+    "notes": "The twin barrels extend from a dark round turret between pale raised pads. Its brick platform is isolated from the rest of the pier."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:c29e49e691be674900f8657d694fff5a99b2760c048798b080ebbd8848c0ed5a",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:f8d98b4f1a3f377919c00d183587a312372537267ec1a82f0639c36a8264e53b",
-    "sourceHash": "sha256:d2508921e5d1cf5c7c0398135045058824e92f7d960134bace4830064d6e0a60",
-    "runtimeHash": "sha256:664591508ddb857e2b94ac02df766f2edf56439e26a36c0627ed6422a784c36e",
-    "placementHash": "sha256:fecca639850b3f176a9679df672118ca6866397cff8e87ab6160e6b794a6150a",
-    "placementId": "admiralty-pier-turret",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:49c429aa42a02c20819dc1e462fc4182b6a835c561c0fb6cedf8b8372a450ed4",
+    "sourceHash": "sha256:24d62783a3c94354840ba5f8170240fe17956325cf07a1ebf5edd19bfc0f1243",
+    "runtimeHash": "sha256:798720b972b580400dc383a7bb7848c577afe7f225620771c84cda82e769e12a",
+    "placementId": "admiralty-pier-turret",
+    "placementHash": "sha256:83ecfc4b2e1050aba5b92ad8975e44e39b010387c12db8e72effb9b671be0ddc",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/1219028422 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185591117254, building bounds 1, -14, 12, -3 m in local east and south offsets from story. The anchor sample is 6.01 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Set the foundation against the rendered pier. Geographic overview, plan and oblique views use a flat reference. The twin barrels extend from a dark round turret between pale raised pads. Its brick platform is isolated from the rest of the pier. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1219028422"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by 5 m east and -4 m south using the mapped reference. Local X heads -19 degrees clockwise from east. Fit local zero to terrain at the anchor.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:dd02cb2c05b6a90e41391287ebc6ade14f1de9c3234b40dc1c061b0f1f93b8c0",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Circular turret with paired short projections remains centered between lower pale shoulders. Raised parapet and concentric bands show in close angles."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:f8d98b4f1a3f377919c00d183587a312372537267ec1a82f0639c36a8264e53b",
+        "sourceHash": "sha256:d2508921e5d1cf5c7c0398135045058824e92f7d960134bace4830064d6e0a60",
+        "runtimeHash": "sha256:664591508ddb857e2b94ac02df766f2edf56439e26a36c0627ed6422a784c36e",
+        "placementHash": "sha256:fecca639850b3f176a9679df672118ca6866397cff8e87ab6160e6b794a6150a",
+        "placementId": "admiralty-pier-turret",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/1219028422 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185591117254, building bounds 1, -14, 12, -3 m in local east and south offsets from story. The anchor sample is 6.01 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

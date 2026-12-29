@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:2eb4fbfd89494c3423139c3bb9bd5910e166769d59d7656c0a61f6c9b33aef43",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1eae293f8873aa9b902c80dd9c4b6c88f18d887e64a8a91eae1d9655498267e4",
+    "sourceHash": "sha256:4b171f074783a521fe82ce91e0dd6a2dabfbcab7063f544b69caaac00d75dc83",
+    "runtimeHash": "sha256:aa25fda26363856a2c1f8395192b0c2cbdeb1d82e979fab707256c1f33574d6a",
+    "captureReportHash": "sha256:788de825e5dbe993530b79e52f4bb09abe056f85fa0b2e053c2188fd8edf2cf7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed curved eaves, plinths, domes and monument forms in portable, shared and transition views. Small sculpture details simplify markedly in the distance."
+    "notes": "A tan roof with curved eaves shelters a low veranda and centered gabled entry. The perimeter posts appear to meet the raised platform."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:427807361fc9a594b451e8c602b256ed4b6391f450b041032065b1e30d0938b2",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:919b91293a3d8bdbf8e885195f48e719c431cd7d3d5447e9a5548bdab17c8939",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1eae293f8873aa9b902c80dd9c4b6c88f18d887e64a8a91eae1d9655498267e4",
     "sourceHash": "sha256:4b171f074783a521fe82ce91e0dd6a2dabfbcab7063f544b69caaac00d75dc83",
     "runtimeHash": "sha256:aa25fda26363856a2c1f8395192b0c2cbdeb1d82e979fab707256c1f33574d6a",
-    "placementHash": "sha256:eb5ae368e2b5d17b8e252ab78bbf6c1693b6bb042349b29c224f0942d697579b",
     "placementId": "kifune-shrine",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:28fe7372f43e7ea4527619273d0d7806248a878a62a470e7816ddc2591595f6c",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/296197983. Plan control near story point, major extent 37.0 × 18.0 m. Model center 11.0 m east and -0.5 m south of story coordinate. The anchor sample is 308.45 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #1338. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. A tan roof with curved eaves shelters a low veranda and centered gabled entry. The perimeter posts appear to meet the raised platform. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/296197983"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:2eb4fbfd89494c3423139c3bb9bd5910e166769d59d7656c0a61f6c9b33aef43",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed curved eaves, plinths, domes and monument forms in portable, shared and transition views. Small sculpture details simplify markedly in the distance."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:919b91293a3d8bdbf8e885195f48e719c431cd7d3d5447e9a5548bdab17c8939",
+        "sourceHash": "sha256:4b171f074783a521fe82ce91e0dd6a2dabfbcab7063f544b69caaac00d75dc83",
+        "runtimeHash": "sha256:aa25fda26363856a2c1f8395192b0c2cbdeb1d82e979fab707256c1f33574d6a",
+        "placementHash": "sha256:eb5ae368e2b5d17b8e252ab78bbf6c1693b6bb042349b29c224f0942d697579b",
+        "placementId": "kifune-shrine",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/296197983. Plan control near story point, major extent 37.0 × 18.0 m. Model center 11.0 m east and -0.5 m south of story coordinate. The anchor sample is 308.45 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

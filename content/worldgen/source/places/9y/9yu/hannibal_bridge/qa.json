@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:380282bd1ab771b6d4473561d073d7525aadea8f12a0f71eec26cba93a23f55d",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:3e3a811ccbc1bf70e5ec3c40fc7b91dddbd4e2ab4b9a922fb03625471007dd96",
+    "sourceHash": "sha256:a5a2ea3080400ffc0f904ab2b27ab93e67c25a70b10a31b0bad7d2157bdf6e3b",
+    "runtimeHash": "sha256:5744cf9b6f260b25ca58e12ad8f64c48a6519cb510c56109e71e37f8fc7ddd25",
+    "captureReportHash": "sha256:966054d05303f2daced878c0804c74c178cb395d09f1221e98883bcb7d89be4b",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Trusses run above a slender rail deck with a broad central support. The interpreted successor alignment and end approaches are continuous through transitions."
+    "notes": "The brown truss rises over the central part of a long straight crossing, with open approaches beyond it."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:562ef100aef54c1011c58f12e5c12028dc07dab413a678ec3abb5b038e2baffa",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:3e3a811ccbc1bf70e5ec3c40fc7b91dddbd4e2ab4b9a922fb03625471007dd96",
     "sourceHash": "sha256:a5a2ea3080400ffc0f904ab2b27ab93e67c25a70b10a31b0bad7d2157bdf6e3b",
     "runtimeHash": "sha256:5744cf9b6f260b25ca58e12ad8f64c48a6519cb510c56109e71e37f8fc7ddd25",
-    "placementHash": "sha256:1f38b4d5aa345081762aae5db2aa07fc33274e82d621147f7aeadac1a3c59b28",
     "placementId": "hannibal-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:08ecb16b8260e49e29cd26a4634d12cfa420430739fc7c7afebe1be101874210",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/1029494938 and https://commons.wikimedia.org/wiki/File:Second_Hannibal_Bridge_2025a.jpg. Expanded placement bounds by up to 1.096 m to enclose the rotated extents of the four levels. Existing cutout retained. The modern replacement has polygonal top chords over an open rail deck. Round piers narrow above the water and dark end posts frame the track. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The brown truss rises over the central part of a long straight crossing, with open approaches beyond it. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1029494938"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -33.5 m east and -30 m south using the mapped reference. Local X heads 63.11155 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:380282bd1ab771b6d4473561d073d7525aadea8f12a0f71eec26cba93a23f55d",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Trusses run above a slender rail deck with a broad central support. The interpreted successor alignment and end approaches are continuous through transitions."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:3e3a811ccbc1bf70e5ec3c40fc7b91dddbd4e2ab4b9a922fb03625471007dd96",
+        "sourceHash": "sha256:a5a2ea3080400ffc0f904ab2b27ab93e67c25a70b10a31b0bad7d2157bdf6e3b",
+        "runtimeHash": "sha256:5744cf9b6f260b25ca58e12ad8f64c48a6519cb510c56109e71e37f8fc7ddd25",
+        "placementHash": "sha256:1f38b4d5aa345081762aae5db2aa07fc33274e82d621147f7aeadac1a3c59b28",
+        "placementId": "hannibal-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/1029494938 and https://commons.wikimedia.org/wiki/File:Second_Hannibal_Bridge_2025a.jpg. Expanded placement bounds by up to 1.096 m to enclose the rotated extents of the four levels. Existing cutout retained. The modern replacement has polygonal top chords over an open rail deck. Round piers narrow above the water and dark end posts frame the track. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

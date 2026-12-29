@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f3506b8877f47a2703d0328570e1eeea178822b47001ebf0c7976e002bd557cb",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:2a7f881f0aa72e3bbd0dd10821a6eb5aa2f4c21bb0654df4be664e838ef9d475",
+    "sourceHash": "sha256:b062f3186e74af89c3b3279cb48f6d7512f392db6cbde08ca1cf49f8ca2678db",
+    "runtimeHash": "sha256:b0b327adf6cfbdf624159c2d9bd444780147acb9a3f7cde7dac9cd1cf7729182",
+    "captureReportHash": "sha256:f3e708ab3e7f548a7bed0d4cd3c5db335c13e11ca51f16b4f17d70cfc981b49a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The paired taller green spans and single separate one stand out against the long approach. Deck and pier rhythm hold across transitions."
+    "notes": "Two low raised spans interrupt the long row of closely spaced piers. Individual bearing details are too small to see."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:e17748ed9b938cb67ed875258bfc9419fa6aa6f47440ff2867b2ec90b79c08b3",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:819e7ebf94daf6d9792c8a21664609e0419230af616e0863ac20800775f2b262",
-    "sourceHash": "sha256:a2f653317daf971dabafc69b964033ff5407fd67448a437c545b079bc61e1da4",
-    "runtimeHash": "sha256:94d318cd0f88e3f6ff38c45e38359b9e10e8940def84eafb01d9ebade4d6832a",
-    "placementHash": "sha256:e07d458bb021e9ccc5e6480ea901ba93bd642bd425da97bd3e7327b505e0df5f",
-    "placementId": "sault-ste-marie-international-bridge",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:2a7f881f0aa72e3bbd0dd10821a6eb5aa2f4c21bb0654df4be664e838ef9d475",
+    "sourceHash": "sha256:b062f3186e74af89c3b3279cb48f6d7512f392db6cbde08ca1cf49f8ca2678db",
+    "runtimeHash": "sha256:b0b327adf6cfbdf624159c2d9bd444780147acb9a3f7cde7dac9cd1cf7729182",
+    "placementId": "sault-ste-marie-international-bridge",
+    "placementHash": "sha256:baf4f18f3375f891555a5c2531691305f5418ef8e0d57cdf4feebb923d804635",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/17765499 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184389854331, major_road bounds -220, 107, -31, 774 m in local east and south offsets from story. The anchor sample is 176.04 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Steel arches in two groups, one in Canada and two clearing the Soo Locks in Michigan. Follow the straight section of ways 17365421 and 17765499, with the northern join at the mapped bend. Based on the Qualla world 2026-10 transport layer. Include the rotated, scaled model extrema in the streaming bounds. Geographic overview, plan and oblique views use a flat reference. Two low raised spans interrupt the long row of closely spaced piers. Individual bearing details are too small to see. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/17765499"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by 1 m east and 37 m south using the mapped reference. Local X heads 105.88891 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:f3506b8877f47a2703d0328570e1eeea178822b47001ebf0c7976e002bd557cb",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The paired taller green spans and single separate one stand out against the long approach. Deck and pier rhythm hold across transitions."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:819e7ebf94daf6d9792c8a21664609e0419230af616e0863ac20800775f2b262",
+        "sourceHash": "sha256:a2f653317daf971dabafc69b964033ff5407fd67448a437c545b079bc61e1da4",
+        "runtimeHash": "sha256:94d318cd0f88e3f6ff38c45e38359b9e10e8940def84eafb01d9ebade4d6832a",
+        "placementHash": "sha256:e07d458bb021e9ccc5e6480ea901ba93bd642bd425da97bd3e7327b505e0df5f",
+        "placementId": "sault-ste-marie-international-bridge",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/17765499 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184389854331, major_road bounds -220, 107, -31, 774 m in local east and south offsets from story. The anchor sample is 176.04 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

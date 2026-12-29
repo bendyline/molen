@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d0e4ca952c985c3e54876309f7ddaf3fe51eee8f2b51b40f02454d3947a110dc",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0f6547b8bb9c789d94a2fd45cfdc850f125cf028e81d8cc3cf78c04b608fe5b9",
+    "sourceHash": "sha256:e2f1eb01da5c509f52a3b0e45fe933d87e3c9c3144e6e697df927dad5960f91e",
+    "runtimeHash": "sha256:06bfd12b2bc9f4c9bfb31f57f357de3a1a5f3a141c8ef37be4644b12da0f9d93",
+    "captureReportHash": "sha256:cde5b469d48a3de43d31564e00a711088e9b4d58e4137c2d3b7c024ee2e5cd30",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected venue stand and fly-tower silhouettes, theatre projections, bridge clearances, ruin outlines and roof transitions. The market vault, paired arena stands, open abbey ground plans and rotunda roofs read cleanly at overview scale."
+    "notes": "A shallow barrel roof extends the length of the rectangular hall. The pale ribbing is faint overhead but the curve is clear in side views."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:0635110de8e3c2fe75f8dcd0b22ca647203c05ca6d0a345e5d91d038a2167b6d",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:6e0b9ae6aed958749cecf23efaee894346f4655939739cb7de9c7c34ae5df356",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0f6547b8bb9c789d94a2fd45cfdc850f125cf028e81d8cc3cf78c04b608fe5b9",
     "sourceHash": "sha256:e2f1eb01da5c509f52a3b0e45fe933d87e3c9c3144e6e697df927dad5960f91e",
     "runtimeHash": "sha256:06bfd12b2bc9f4c9bfb31f57f357de3a1a5f3a141c8ef37be4644b12da0f9d93",
-    "placementHash": "sha256:5eb8be896668b419900b530c62b862a9b68db551651c0c0e2c6fd48778ff0191",
     "placementId": "cow-palace",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:cc1e8d39b7d5b1618bc4394482e852373e6cf2c5eca5e594136bd7bc4b057274",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/29397734. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 31.04 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #3670. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. A shallow barrel roof extends the length of the rectangular hall. The pale ribbing is faint overhead but the curve is clear in side views. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/29397734"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Centre on the 185.7 × 154.6 m map envelope, allowing for tile rounding. Local X runs -70.821° clockwise from east. Unrecorded orientation is approximate.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:d0e4ca952c985c3e54876309f7ddaf3fe51eee8f2b51b40f02454d3947a110dc",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Inspected venue stand and fly-tower silhouettes, theatre projections, bridge clearances, ruin outlines and roof transitions. The market vault, paired arena stands, open abbey ground plans and rotunda roofs read cleanly at overview scale."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:6e0b9ae6aed958749cecf23efaee894346f4655939739cb7de9c7c34ae5df356",
+        "sourceHash": "sha256:e2f1eb01da5c509f52a3b0e45fe933d87e3c9c3144e6e697df927dad5960f91e",
+        "runtimeHash": "sha256:06bfd12b2bc9f4c9bfb31f57f357de3a1a5f3a141c8ef37be4644b12da0f9d93",
+        "placementHash": "sha256:5eb8be896668b419900b530c62b862a9b68db551651c0c0e2c6fd48778ff0191",
+        "placementId": "cow-palace",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/29397734. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 31.04 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

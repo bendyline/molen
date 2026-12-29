@@ -1,6 +1,6 @@
 # Ruskin Dam and Powerhouse
 
-Buttressed pale crest behind a long powerhouse with repetitive dark arched windows.
+Five spillway gates and six pale piers along the mapped Hayward Street crest, with a separate stepped powerhouse on the downstream bank.
 
 Qualla ruskin-dam-and-powerhouse-wp. Named physical feature
 

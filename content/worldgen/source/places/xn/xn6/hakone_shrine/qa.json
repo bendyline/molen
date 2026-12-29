@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:04cd568dd60159130e4eb7254772ca1eb245d863e2105b29fdd0c5867a6f480b",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:dc6066f4501f1b4b33dec76ecae8073a7e78de080c471118f11d820792ba2b1d",
+    "sourceHash": "sha256:f160c1f18078e56ef73cf4e6b1475230bdcf50d3329ecbd8454a0522af093b79",
+    "runtimeHash": "sha256:9f7130bbd1e0e729d3510a9fb461f0f7b7e847e99659a61ab7c8bc77fa9c97d6",
+    "captureReportHash": "sha256:f8546a1fe7495b01a358c573384f0d2637b5a666a0667dc7e696b27599997730",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed curved eaves, plinths, domes and monument forms in portable, shared and transition views. Small sculpture details simplify markedly in the distance."
+    "notes": "The roof sweeps up over a red colonnade and a small projecting front gable. The raised rectangular platform and front steps are visible in the obliques."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:916fc9ca2179939885c471c028f5037bd75c5bd041e0830b97916563cae541cc",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:afeb556cb9c29b223eabc8fe4b5bb9162780f875a358d8f42f90de5c10c61c41",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:dc6066f4501f1b4b33dec76ecae8073a7e78de080c471118f11d820792ba2b1d",
     "sourceHash": "sha256:f160c1f18078e56ef73cf4e6b1475230bdcf50d3329ecbd8454a0522af093b79",
     "runtimeHash": "sha256:9f7130bbd1e0e729d3510a9fb461f0f7b7e847e99659a61ab7c8bc77fa9c97d6",
-    "placementHash": "sha256:cb435de0b0052b036afce29336837f83fe4346ba49e29d5777044063373b91c4",
     "placementId": "hakone-shrine",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:fb2a4c382bf2ebb4489a29669e3506be8bdb0bfb22a2cc4412ef5d53e5ea62ff",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/1221010816. Plan control near story point, major extent 17.3 × 11.2 m. Model center 7.0 m east and -21.5 m south of story coordinate. The anchor sample is 759.44 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #2516. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. The roof sweeps up over a red colonnade and a small projecting front gable. The raised rectangular platform and front steps are visible in the obliques. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1221010816"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:04cd568dd60159130e4eb7254772ca1eb245d863e2105b29fdd0c5867a6f480b",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed curved eaves, plinths, domes and monument forms in portable, shared and transition views. Small sculpture details simplify markedly in the distance."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:afeb556cb9c29b223eabc8fe4b5bb9162780f875a358d8f42f90de5c10c61c41",
+        "sourceHash": "sha256:f160c1f18078e56ef73cf4e6b1475230bdcf50d3329ecbd8454a0522af093b79",
+        "runtimeHash": "sha256:9f7130bbd1e0e729d3510a9fb461f0f7b7e847e99659a61ab7c8bc77fa9c97d6",
+        "placementHash": "sha256:cb435de0b0052b036afce29336837f83fe4346ba49e29d5777044063373b91c4",
+        "placementId": "hakone-shrine",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/1221010816. Plan control near story point, major extent 17.3 × 11.2 m. Model center 7.0 m east and -21.5 m south of story coordinate. The anchor sample is 759.44 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

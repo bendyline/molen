@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:dfa47cef0566f85bcc5b3c455c7f5f59e4a8be2214637b4efe50b36b319e20c7",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:57b4c5d3861ff0858f151e9fdd3e76065aad341039c104f71ae6ada9892f6e4f",
+    "sourceHash": "sha256:21adeffa2864684a6900eda4eff745c036d8275b4b516f4eeb9380eedd474e2f",
+    "runtimeHash": "sha256:e3742ba4780fa9df2ddc47bcf03af3e5cc0f89f482369372fc71fcc56b8d6ddb",
+    "captureReportHash": "sha256:971ecbe13aeb35fd884ac0ced3d42943d0121765601bfb0475eaa8b965021916",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Black open base under short white tower."
+    "notes": "A flared white lattice frame supports the cylindrical tower. Dark windows and an open railing circle the lantern gallery."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:93c63e5e03b9634588683a5db05d8ff800dd13d650dd1e3a8fcb6e929deb1981",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:16455fa9483a1b993d83e756d285c6f456af80705c84d0d1a17cda08aef02cef",
-    "sourceHash": "sha256:2c23068efdbadccf6ebf7a0bd2cd1722e4b1dfb53a682baa84fc2d7c465b7a6d",
-    "runtimeHash": "sha256:4e16aaf9280c9ee64801ffe09c6e8ba451410cd1bff9aedfb6c5b384e919e953",
-    "placementHash": "sha256:480a78e2a256370ea6d6d13919ed76c8c1613fd46d8666fb9a46e783af2913ef",
-    "placementId": "peninnis-lighthouse",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:57b4c5d3861ff0858f151e9fdd3e76065aad341039c104f71ae6ada9892f6e4f",
+    "sourceHash": "sha256:21adeffa2864684a6900eda4eff745c036d8275b4b516f4eeb9380eedd474e2f",
+    "runtimeHash": "sha256:e3742ba4780fa9df2ddc47bcf03af3e5cc0f89f482369372fc71fcc56b8d6ddb",
+    "placementId": "peninnis-lighthouse",
+    "placementHash": "sha256:221ea5ed23e1ecbd052b80eaf9bb5298c6853d559244b119f19c07969802b004",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap relation/20780187 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 52776578913435, building bounds -16, -13, -5, 1 m in local east and south offsets from story. The anchor sample is 15.27 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #4716. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. A flared white lattice frame supports the cylindrical tower. Dark windows and an open railing circle the lantern gallery. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/relation/20780187"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by 0 m east and 0 m south using the mapped reference. Local X heads -33 degrees clockwise from east. Fit local zero to terrain at the anchor.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:dfa47cef0566f85bcc5b3c455c7f5f59e4a8be2214637b4efe50b36b319e20c7",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Black open base under short white tower."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:16455fa9483a1b993d83e756d285c6f456af80705c84d0d1a17cda08aef02cef",
+        "sourceHash": "sha256:2c23068efdbadccf6ebf7a0bd2cd1722e4b1dfb53a682baa84fc2d7c465b7a6d",
+        "runtimeHash": "sha256:4e16aaf9280c9ee64801ffe09c6e8ba451410cd1bff9aedfb6c5b384e919e953",
+        "placementHash": "sha256:480a78e2a256370ea6d6d13919ed76c8c1613fd46d8666fb9a46e783af2913ef",
+        "placementId": "peninnis-lighthouse",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap relation/20780187 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 52776578913435, building bounds -16, -13, -5, 1 m in local east and south offsets from story. The anchor sample is 15.27 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

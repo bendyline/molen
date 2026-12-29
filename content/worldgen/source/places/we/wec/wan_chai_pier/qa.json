@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c324c54e5a8add8d5462d9bd8e6d2cbfadbc07bc7d1292c4c053aa84c8724799",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:40ba849161e0ebbe166ee3b5d158d531d169a4b80845ac84ef45c182730bf062",
+    "sourceHash": "sha256:c82a49d2ab6bde9d51b734e879a78cf9cca93b92a83a06b3149e5f94deb7f9f7",
+    "runtimeHash": "sha256:7ff54bf0e3e26b2dab99b66652240410f885a949d627952cccde8cd1cda0e70b",
+    "captureReportHash": "sha256:d4f03f8590f3699c3dcb52705c216dd56c9c3ebcbdb043587dcfe6c1e3a1c870",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked crane, tower, gate and headhouse silhouettes and placement previews at multiple scales. Rechecked Ruskin, Stave Falls, festival theatre and Sherwood. Historic wharf and tram traces remain very fine at wide framing."
+    "notes": "A low white shelter occupies part of a pale green rectangular deck. Its underside and supports are faint, and the shoreline connection is outside the preview. The eight additional views with the plane at the local terrain offset (-11.4259 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:63e1e04e6eea39d7468b89899e1713cf8bbb77876cc5a5d7d522430d2201e480",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:0b2587028cb7d076e92ceaaf7b665faa44eddc7b99da12e49b4ffdcdc2b0ee01",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:40ba849161e0ebbe166ee3b5d158d531d169a4b80845ac84ef45c182730bf062",
     "sourceHash": "sha256:c82a49d2ab6bde9d51b734e879a78cf9cca93b92a83a06b3149e5f94deb7f9f7",
     "runtimeHash": "sha256:7ff54bf0e3e26b2dab99b66652240410f885a949d627952cccde8cd1cda0e70b",
-    "placementHash": "sha256:5662bf68c0ade5b9c098c6429577726cea267c869fcd338eda763e95b56ddda2",
     "placementId": "wan-chai-pier",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:e04c90054ea9c1ade54d66bfe89d4b5e2f5d5b2ec853eea44a2d0f0c80e948e6",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 21.14 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Set the piles on the rendered quay instead of the high source sample. Geographic overview, plan and oblique views use a flat reference. A low white shelter occupies part of a pale green rectangular deck. Its underside and supports are faint, and the shoreline connection is outside the preview. The eight additional views with the plane at the local terrain offset (-11.4259 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/wan-chai-pier-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Use the story point as an approximate anchor. Local X runs 2° clockwise from east. Unrecorded orientation is approximate.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:c324c54e5a8add8d5462d9bd8e6d2cbfadbc07bc7d1292c4c053aa84c8724799",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked crane, tower, gate and headhouse silhouettes and placement previews at multiple scales. Rechecked Ruskin, Stave Falls, festival theatre and Sherwood. Historic wharf and tram traces remain very fine at wide framing."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:0b2587028cb7d076e92ceaaf7b665faa44eddc7b99da12e49b4ffdcdc2b0ee01",
+        "sourceHash": "sha256:c82a49d2ab6bde9d51b734e879a78cf9cca93b92a83a06b3149e5f94deb7f9f7",
+        "runtimeHash": "sha256:7ff54bf0e3e26b2dab99b66652240410f885a949d627952cccde8cd1cda0e70b",
+        "placementHash": "sha256:5662bf68c0ade5b9c098c6429577726cea267c869fcd338eda763e95b56ddda2",
+        "placementId": "wan-chai-pier",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 21.14 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

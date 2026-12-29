@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:79b68101aadc0c78d19a852ba08bb53238ddb1b5810a9864744d6e60665f7465",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:06cff6d67a181b9097328a0106288a17ec69bce646229bc536167c05e881df4c",
+    "sourceHash": "sha256:9745ee18d3135b97f6d70929a0eae0618022c82fb1248246dd7f198311ef6c91",
+    "runtimeHash": "sha256:b2bc25e06e8a76f611ebb5ba8b20588300877275e53ab5b4e39e5bf7980f311e",
+    "captureReportHash": "sha256:c0db883775c9fd05006676878bc931060aa79bc6b6b0396c846609737a305bcf",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "A dark lattice girder spans four exceptionally slim, tall piers. The middle supports divide the crossing into three sections."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:1d0a3e2d20f5fe11b00d9c4de2cac88676ca2240761b8a6d35051d8fe5d487b3",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:faa78b766ca66006481ef7192256376cf7a32e1bc7616cdac41e6f800f97c9e4",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:06cff6d67a181b9097328a0106288a17ec69bce646229bc536167c05e881df4c",
     "sourceHash": "sha256:9745ee18d3135b97f6d70929a0eae0618022c82fb1248246dd7f198311ef6c91",
     "runtimeHash": "sha256:b2bc25e06e8a76f611ebb5ba8b20588300877275e53ab5b4e39e5bf7980f311e",
-    "placementHash": "sha256:53c55c4dc2c71fd239cc1d6e581cf168ca48a311fca9c36be8a8267fd30f610b",
     "placementId": "high-bridge-of-kentucky",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:2630476b5f6d4d206bb9867923337f4289fb81ceaf4d5513d980ae010392e91b",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/24548228. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 217 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A dark lattice girder spans four exceptionally slim, tall piers. The middle supports divide the crossing into three sections. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/24548228"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 343 m.",
     "Approximate model envelope 343 × 9.5 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 227 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:79b68101aadc0c78d19a852ba08bb53238ddb1b5810a9864744d6e60665f7465",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:faa78b766ca66006481ef7192256376cf7a32e1bc7616cdac41e6f800f97c9e4",
+        "sourceHash": "sha256:9745ee18d3135b97f6d70929a0eae0618022c82fb1248246dd7f198311ef6c91",
+        "runtimeHash": "sha256:b2bc25e06e8a76f611ebb5ba8b20588300877275e53ab5b4e39e5bf7980f311e",
+        "placementHash": "sha256:53c55c4dc2c71fd239cc1d6e581cf168ca48a311fca9c36be8a8267fd30f610b",
+        "placementId": "high-bridge-of-kentucky",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/24548228. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 217 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

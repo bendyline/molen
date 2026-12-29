@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:60a776e60131c420112b7aa45e69e88e3e0130ab3ec12e345da554c0c45afbfb",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:83dff7cb7e8ca5f530ce0a3c12587404bf81522950e509a988a5122955391d2d",
+    "sourceHash": "sha256:80908b6978d4ccdd4d9a1cc7a15e519951dd4c19f2027b057b45cd05bb403362",
+    "runtimeHash": "sha256:b19ac9d84de6296ebb98294bf8c899cc4ff1268fdf58a6bccaa9846a97c09373",
+    "captureReportHash": "sha256:92d0b184021d50178c0adc84f14081a908de716f9c591f057d70825e72e2c96b",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked crane, tower, gate and headhouse silhouettes and placement previews at multiple scales. Rechecked Ruskin, Stave Falls, festival theatre and Sherwood. Historic wharf and tram traces remain very fine at wide framing."
+    "notes": "A short straight track runs alongside the low gray-roofed station and its smaller projecting room. The flat plane shows their spacing without the summit grade."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:f0bbcfbcf7c848b9194c55b91bf406f12d702dd8ec5334b3b5e814764ac929d8",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:458dc0aedbe038b4e82edcb4596c672aaf0aca61920184656667fc0cdaf929e7",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:83dff7cb7e8ca5f530ce0a3c12587404bf81522950e509a988a5122955391d2d",
     "sourceHash": "sha256:80908b6978d4ccdd4d9a1cc7a15e519951dd4c19f2027b057b45cd05bb403362",
     "runtimeHash": "sha256:b19ac9d84de6296ebb98294bf8c899cc4ff1268fdf58a6bccaa9846a97c09373",
-    "placementHash": "sha256:1e7e921e6bb6d9b4976acd039147909a54658bea6afa58fbf7b7322a78a38ced",
     "placementId": "snaefell-summit-railway-station",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:f14fb233323a3bb41dbd9f1f1a9d9a3d4610178b00bc444365c3f436bc52d9e4",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/136226759. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 601.34 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #2506. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. A short straight track runs alongside the low gray-roofed station and its smaller projecting room. The flat plane shows their spacing without the summit grade. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/136226759"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Centre on the 30.8 × 16.7 m map envelope, allowing for tile rounding. Local X runs -21.801° clockwise from east. Unrecorded orientation is approximate.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:60a776e60131c420112b7aa45e69e88e3e0130ab3ec12e345da554c0c45afbfb",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked crane, tower, gate and headhouse silhouettes and placement previews at multiple scales. Rechecked Ruskin, Stave Falls, festival theatre and Sherwood. Historic wharf and tram traces remain very fine at wide framing."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:458dc0aedbe038b4e82edcb4596c672aaf0aca61920184656667fc0cdaf929e7",
+        "sourceHash": "sha256:80908b6978d4ccdd4d9a1cc7a15e519951dd4c19f2027b057b45cd05bb403362",
+        "runtimeHash": "sha256:b19ac9d84de6296ebb98294bf8c899cc4ff1268fdf58a6bccaa9846a97c09373",
+        "placementHash": "sha256:1e7e921e6bb6d9b4976acd039147909a54658bea6afa58fbf7b7322a78a38ced",
+        "placementId": "snaefell-summit-railway-station",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/136226759. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 601.34 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

@@ -76,7 +76,7 @@ export const site={
     {
       "url": "https://en.wikipedia.org/w/index.php?oldid=1362056338",
       "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Santo Antônio Dam identification and published description. Use dimensions where published. Modelled crest length 3100 m and structural height 13.9 m are approximate."
+      "facts": "Santo Antônio Dam identification and published description. Use dimensions where published."
     },
     {
       "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=322&height=322&bbox=-63.9646504,-8.815321,-63.9370163,-8.7880123",
@@ -89,43 +89,99 @@ export const site={
       "license": "CC BY 2.0",
       "creator": "Luiz Alexandre from Porto Velho, Brasil",
       "facts": "Concrete turbine and spillway runs turning at the river island. Approximate exterior interpretation, including inferred details."
+    },
+    {
+      "url": "https://www.openstreetmap.org/relation/9413892",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Follow the dam footprint and crest service roads from the 2026-10-21 Protomaps snapshot. Infer obscured gate and turbine hall details."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/511332519",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Follow the dam footprint and crest service roads from the 2026-10-21 Protomaps snapshot. Infer obscured gate and turbine hall details."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/698038954",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Follow the dam footprint and crest service roads from the 2026-10-21 Protomaps snapshot. Infer obscured gate and turbine hall details."
+    },
+    {
+      "url": "https://www.jusbrasil.com.br/jurisprudencia/tj-ro/1671389242/inteiro-teor-1671389247",
+      "license": "Public regulatory facts only.",
+      "facts": "Article 2, section VII gives a 75.5 m dam crest."
     }
   ],
   "estimates": [
-    "Study centred on the story point. Read reservoir and downstream context from the north-up Sentinel-2 composite, with approximate orientation where the crest is unresolved or postdates the mosaic.",
-    "Use a crest datum of about 72 m above sea level. Where unrecorded, estimate freeboard above the reservoir or bank. Extend the wall into local terrain and infer gate spacing, curvature and armouring. Hidden foundations and hydraulic works are schematic."
+    "Trace the two gravity sections and central turbine hall through the river island. The outer embankments beyond the mapped concrete works belong to terrain.",
+    "Approximate the crest at 75.5 m and extend the concealed footing below the local tailrace.",
+    "Dimensions of fittings, hydraulic works, foundations, turbine house height and gate spacing are estimates."
   ],
   "orientationPolicy": "approximate-visualization",
-  "elevation": 72,
-  "groundY": -13.9,
+  "elevation": 75.5,
+  "groundY": -25.5,
   "camera": [
     0.24,
     0.45
   ],
   "controlPoints": [
     [
-      -1550,
+      -1131,
       0,
-      116
+      -411
     ],
     [
+      -840,
       0,
-      0,
-      0
+      -201
     ],
     [
-      1550,
+      -670,
       0,
-      116
+      -86
     ],
     [
+      -595,
       0,
-      -13.9,
-      8.34
+      -40
+    ],
+    [
+      -478,
+      0,
+      -4
+    ],
+    [
+      -308,
+      0,
+      17
+    ],
+    [
+      314,
+      0,
+      54
+    ],
+    [
+      390,
+      0,
+      55
+    ],
+    [
+      780,
+      0,
+      45
+    ],
+    [
+      1432,
+      0,
+      9
+    ],
+    [
+      1520,
+      0,
+      4
     ]
   ]
 };
-const form={"L":3100,"H":13.9,"w":11,"q":116,"toe":0.32,"paint":"bca994","m":15,"bay":15,"start":-112.5,"kind":"gravity"};
+const form={"L":2776.16210322301,"H":25.5,"w":11,"q":0,"toe":0.32,"paint":"bca994","m":15,"bay":15,"start":1115,"kind":"gravity"};
 export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
@@ -147,10 +203,29 @@ export function build(out,d){
  const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
 
  const {L,H,w,q,toe,paint,m,bay,start,kind}=form;
- const earth=kind==='earth',rock=kind==='rock',crest=C(paint),curve=x=>q*(x*2/L)**2;
- const pt=(x,y=0,z=0)=>{let a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,curve(x)+cos(a)*z]};
- const stride=q?[9,21,46,83][d]:2;
- const path=Array.from({length:stride+1},(_,i)=>pt((i/stride-.5)*L));
+ const earth=false,rock=false,crest=C(paint);
+ // Use distance along the mapped crest for gates, beams, joints and rails. Keep
+ // each major bend in the distant mesh, subdividing long runs first.
+ const axis=site.controlPoints;
+ const stations=[-L/2];
+ for(let i=1;i<axis.length;i++)stations.push(stations.at(-1)+Math.hypot(axis[i][0]-axis[i-1][0],axis[i][2]-axis[i-1][2]));
+ const atStation=x=>{
+  let i=1;while(i<axis.length-1&&stations[i]<x)i++;
+  const a=axis[i-1],b=axis[i],t=(x-stations[i-1])/(stations[i]-stations[i-1]);
+  return [a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t];
+ };
+ const pt=(x,y=0,z=0)=>{
+  const [u,v]=atStation(x),a=atStation(x-13),b=atStation(x+13);
+  const t=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  return [u-sin(t)*z,y,v+cos(t)*z];
+ };
+ const stride=[9,21,46,83][d];
+ const cuts=d?stations.slice():[0,1,2,3,4,5,7,8,9,10].map(i=>stations[i]);
+ while(cuts.length<stride+1){
+  let k=1;for(let i=2;i<cuts.length;i++)if(cuts[i]-cuts[i-1]>cuts[k]-cuts[k-1])k=i;
+  cuts.splice(k,0,(cuts[k-1]+cuts[k])/2);
+ }
+ const path=cuts.map(x=>pt(x));
  const upstream=earth?w*.49+H*1.17:w*.55+H*.073;
  let section=[[w*.5+H*toe,-H],[-upstream,-H],[-w/2,-.26],[w/2,-.26]];
  sweep(out,path,section,'base',[I,earth?P:S,A,crest]);
@@ -161,7 +236,7 @@ export function build(out,d){
  if(d>1)ribbon(out,path,'steel',.092,w*.477*s,.88,.973,I)
  }
  const gates=(u,v)=>{
- const a=pt(u,0,w/2),h=Math.min(H*.27,12),angle=Math.atan(8*q*u/L/L);
+ const h=Math.min(H*.27,12);
  const high=-h,offset=h*toe;
  if(v){let p=pt(u,-h,w*.42+offset*.62);
  b(...p,1.55,h+2.65,3.11+offset*1.39,P,'stone')
@@ -238,25 +313,29 @@ export function build(out,d){
  defer(6,12,()=>beam(out,'base',pt(x0,y,z+lift),pt(x1,y,z+lift),.27,(H-.26)/rows*.978,shade(crest,.919+(earth?.173:.083)*sin(j*26+i*61))))
  }
  }
- const office=(x,z,wid,dep,hgt,c=P,top=I)=>{
- let y=-H+.12;
- b(x,y,z,wid,hgt,dep,c);roof(out,x,y+hgt-.12,z,wid,dep,hgt*.12,top);
- let count=Math.min(36,Math.max(5,Math.round(wid/5)));
- for(let i=0;i<count;i++){
- let u=x+wid*((i+.5)/count-.5);
- for(let s of sides){
- defer(0,12,()=>b(u,y+hgt*.24,z+s*dep*.5,wid/count*.647,hgt*.54,.39,G,'glass'))
- defer(2,24,()=>{b(u,y+hgt*.24,z+s*(dep*.5+.19),.156,hgt*.54,.12,Q);b(u,y+hgt*.49,z+s*(dep*.5+.19),wid/count*.675,.18,.17,Q)})
- }
- }
+ // The long powerhouse sits parallel to the adjoining crest, with a buried
+ // footing and windows high on its exposed face.
+ const hall=(u,v,length,depth,angle)=>{
+  const point=(s,y,z)=>[u+s*cos(angle)-z*sin(angle),y,v+s*sin(angle)+z*cos(angle)];
+  const band=(x,y,z,w,h,t,color,material)=>beam(out,material,point(x-w/2,y,z),point(x+w/2,y,z),t,h,color);
+  band(0,(7-H)/2,0,length,H+7,depth,Q,'wall');
+  band(0,7.33,0,length+.7,.73,depth+.7,I,'roof');
+  const bays=Math.round(length/5);
+  for(let i=0;i<bays;i++){
+   const x=((i+.5)/bays-.5)*length;
+   for(let side of sides){
+    defer(0,12,()=>band(x,3.8,side*depth/2,length/bays*.73,3.36,.28,G,'glass'));
+    defer(2,12,()=>band(x,3.8,side*(depth/2+.14),.14,3.45,.16,P,'steel'));
+    defer(2,12,()=>band(x,3.8,side*(depth/2+.14),length/bays*.78,.15,.19,P,'steel'));
+   }
+  }
  };
-
-office(-L*.21,w*.53+0.32*H+19,Math.min(233,L*.24),33,Math.min(32,H*.49),Q,I);
-fill()
+ hall(-50,16.3,468,22,.0585);
+ fill();
 }
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
-export const buildMaster = closeup;
+export const skyline=(out)=>build(out,0);
+export const district=(out)=>build(out,1);
+export const street=(out)=>build(out,2);
+export const closeup=(out)=>build(out,3);
+export const buildMaster=closeup;

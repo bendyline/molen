@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:4a488d12b6bc60bcfac60f7e6380f489fc3e018923ad677c1ad9eab7a9e17753",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4155c8d7a5be30804c23ccd65dc696c9075e00d4f644ee83a436c500a12e8306",
+    "sourceHash": "sha256:88cd63553494034026344b0ebaf90532e647e6fac48f380a882dc0cced43f3ad",
+    "runtimeHash": "sha256:c9a75a82899d4c6f96948e8a7706d8ec66fba816e9c7caf407dc4e43da2b919e",
+    "captureReportHash": "sha256:fcf09ac7ff0b68ad1372c00b46c1c4ed33dd52a27929163715e1ccfbc27fd692",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed canyon forms, the approach to the tholos, statue supports and layered roof ridges. Palitana represents the mapped central group and the Odesa figure is an offline historical study."
+    "notes": "The slender stone obelisk tapers evenly from a stepped square pedestal. Its dark inset panels and pyramidal tip are visible in the wider views."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:8d77e9852d23e12e77b4c156af03cac1e31ca2021cd6357795370fa1d95ff7a8",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:d1e39e49d8a47070d004508ac1b93ffa3c5a547d7d309937cd81d2e00e1b2434",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4155c8d7a5be30804c23ccd65dc696c9075e00d4f644ee83a436c500a12e8306",
     "sourceHash": "sha256:88cd63553494034026344b0ebaf90532e647e6fac48f380a882dc0cced43f3ad",
     "runtimeHash": "sha256:c9a75a82899d4c6f96948e8a7706d8ec66fba816e9c7caf407dc4e43da2b919e",
-    "placementHash": "sha256:34336ece49facab99ff11bc42bd728bf41d25fe7d664fdabdf8f08cebfc7bed1",
     "placementId": "dover-patrol-monument",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:454cd345c9f324c02c2037b0c61efc6d970961a3974392d5afc3917b364ac550",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/1219759175. Point of interest or mapped plan. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 85.38 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #5878. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. The slender stone obelisk tapers evenly from a stepped square pedestal. Its dark inset panels and pyramidal tip are visible in the wider views. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1219759175"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Use the mapped Dover Patrol Monument location as the approximate centre.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:4a488d12b6bc60bcfac60f7e6380f489fc3e018923ad677c1ad9eab7a9e17753",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed canyon forms, the approach to the tholos, statue supports and layered roof ridges. Palitana represents the mapped central group and the Odesa figure is an offline historical study."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:d1e39e49d8a47070d004508ac1b93ffa3c5a547d7d309937cd81d2e00e1b2434",
+        "sourceHash": "sha256:88cd63553494034026344b0ebaf90532e647e6fac48f380a882dc0cced43f3ad",
+        "runtimeHash": "sha256:c9a75a82899d4c6f96948e8a7706d8ec66fba816e9c7caf407dc4e43da2b919e",
+        "placementHash": "sha256:34336ece49facab99ff11bc42bd728bf41d25fe7d664fdabdf8f08cebfc7bed1",
+        "placementId": "dover-patrol-monument",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/1219759175. Point of interest or mapped plan. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 85.38 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

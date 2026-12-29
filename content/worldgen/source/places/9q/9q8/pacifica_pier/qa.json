@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:5d622d7e61a85c65188a5d8cb95ddf07903a060c8f3acc56c95004251edc5ccc",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e137964a188d7ae69a3cc508827b5933b045730f6ede22393f9f69ed40da8400",
+    "sourceHash": "sha256:ca3534defc55ded3e9c18ce49f1920bfd3dac6952fd9d6c585fc6be89cf3e6a7",
+    "runtimeHash": "sha256:b8a22f0f6c012504026b2b11c183a5640221a70cd3ce7fca77d534224a635aa7",
+    "captureReportHash": "sha256:57366d6f3ed950493677a15ec4b921a3cafd647d03bb4bf11cee82e737d85ea3",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked crane, tower, gate and headhouse silhouettes and placement previews at multiple scales. Rechecked Ruskin, Stave Falls, festival theatre and Sherwood. Historic wharf and tram traces remain very fine at wide framing."
+    "notes": "The deck makes a clear right-angle turn at one end. Closely spaced supports show in side views, but their relationship to the water is outside the preview."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:e7d513f1b5e522c1a63b58302f86f7ff2960d3117b6272b9f99d0a56ec13f6d8",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:5523e4a08523db5de3d549ee88120ba6a01a0995294bf241397d6887118e4527",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e137964a188d7ae69a3cc508827b5933b045730f6ede22393f9f69ed40da8400",
     "sourceHash": "sha256:ca3534defc55ded3e9c18ce49f1920bfd3dac6952fd9d6c585fc6be89cf3e6a7",
     "runtimeHash": "sha256:b8a22f0f6c012504026b2b11c183a5640221a70cd3ce7fca77d534224a635aa7",
-    "placementHash": "sha256:14bb012275f382f2ddc07835c0e67f9b9823e19d569ab3f55d7de8a519d147e0",
     "placementId": "pacifica-pier",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:27c5de30e40f0a39cb14932852b72bbc0f758aeab25620682d1eb0d4e246d995",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/27524930. Mapped axis and approximate site centre. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is -3.12 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Allow for deck clearance and pile immersion at the rendered waterline. Geographic overview, plan and oblique views use a flat reference. The deck makes a clear right-angle turn at one end. Closely spaced supports show in side views, but their relationship to the water is outside the preview. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/27524930"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped axis and approximate site centre.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:5d622d7e61a85c65188a5d8cb95ddf07903a060c8f3acc56c95004251edc5ccc",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked crane, tower, gate and headhouse silhouettes and placement previews at multiple scales. Rechecked Ruskin, Stave Falls, festival theatre and Sherwood. Historic wharf and tram traces remain very fine at wide framing."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:5523e4a08523db5de3d549ee88120ba6a01a0995294bf241397d6887118e4527",
+        "sourceHash": "sha256:ca3534defc55ded3e9c18ce49f1920bfd3dac6952fd9d6c585fc6be89cf3e6a7",
+        "runtimeHash": "sha256:b8a22f0f6c012504026b2b11c183a5640221a70cd3ce7fca77d534224a635aa7",
+        "placementHash": "sha256:14bb012275f382f2ddc07835c0e67f9b9823e19d569ab3f55d7de8a519d147e0",
+        "placementId": "pacifica-pier",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/27524930. Mapped axis and approximate site centre. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is -3.12 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

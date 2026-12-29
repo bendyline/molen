@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a372076ee1ee3e9887c817d46625c6781fbe660b499ab6c31d4f5ee3781760db",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0dc05b8b280e292b5686deac1e55b357fc5aa34fbcc1b205df6b7af5b5e65211",
+    "sourceHash": "sha256:62db64c1c2b1ae3f2fd72e7798a0ac748610693e1e3ad85b57fe448465167a6f",
+    "runtimeHash": "sha256:84945b9d512612e9b7372700575324253e65d6108733ec4afa2d2f7272dd4e63",
+    "captureReportHash": "sha256:334181ec08a9cb00373b18215376f324b6a71fb35022985ca931e193bb5505c5",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Belem double courtyard, Capitol pediment, Berlaymont curved sleeves, Bois Forte paired barrel rooms and Captain Flavel corner tower read well. Map outlines carry smaller museum wings."
+    "notes": "Only the front close-up shows the pale, symmetrical building with projecting end wings. The other seven panels are blank apart from the preview plane, so the footprint is unconfirmed. The eight additional views with the plane at the local terrain offset (-30.418 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:ad2981826194956a8320857a139e6a21830d617b6bbf62324eb973cee7275d39",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:c84e8260e966ef3bbad196895485b7787eea461bdcd78b35dfdbd66d8bc804d5",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0dc05b8b280e292b5686deac1e55b357fc5aa34fbcc1b205df6b7af5b5e65211",
     "sourceHash": "sha256:62db64c1c2b1ae3f2fd72e7798a0ac748610693e1e3ad85b57fe448465167a6f",
     "runtimeHash": "sha256:84945b9d512612e9b7372700575324253e65d6108733ec4afa2d2f7272dd4e63",
-    "placementHash": "sha256:ae77ecbb1be3fafa9007049ffdd4bcc6248fb20ab93bbad0ef1b709540091c12",
     "placementId": "central-police-station-hong-kong",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:df54e3c7c3e739343ebbaf8640a7ff4dfc10506a568db2b204865985d5d1ba07",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/148461596. Footprint, alignment and plan centre. Mapped bounds 61 × 24 m, height tag 14 m. The anchor sample is 74.81 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. Only the front close-up shows the pale, symmetrical building with projecting end wings. The other seven panels are blank apart from the preview plane, so the footprint is unconfirmed. The eight additional views with the plane at the local terrain offset (-30.418 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/148461596"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Unlabelled footprint selected by proximity and form. 61 × 24 m plan, 14 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:a372076ee1ee3e9887c817d46625c6781fbe660b499ab6c31d4f5ee3781760db",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Belem double courtyard, Capitol pediment, Berlaymont curved sleeves, Bois Forte paired barrel rooms and Captain Flavel corner tower read well. Map outlines carry smaller museum wings."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:c84e8260e966ef3bbad196895485b7787eea461bdcd78b35dfdbd66d8bc804d5",
+        "sourceHash": "sha256:62db64c1c2b1ae3f2fd72e7798a0ac748610693e1e3ad85b57fe448465167a6f",
+        "runtimeHash": "sha256:84945b9d512612e9b7372700575324253e65d6108733ec4afa2d2f7272dd4e63",
+        "placementHash": "sha256:ae77ecbb1be3fafa9007049ffdd4bcc6248fb20ab93bbad0ef1b709540091c12",
+        "placementId": "central-police-station-hong-kong",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/148461596. Footprint, alignment and plan centre. Mapped bounds 61 × 24 m, height tag 14 m. The anchor sample is 74.81 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

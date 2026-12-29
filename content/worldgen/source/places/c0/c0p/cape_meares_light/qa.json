@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b92b64b1d8edca965a686f22d3f6fc806ced61a741d418e0cf2cd6f241a8b1a8",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:3ab40c8f74ccacd4ea60feaf2948e62205d92009bd1cea1eb31b804156b85152",
+    "sourceHash": "sha256:13b8f5438414aa7f26635f640c0b56c449997e70cbacdc291ff0b191172c6924",
+    "runtimeHash": "sha256:a6f5f01da843c55b51345b6fe76e0082e18858d7cafb721f4273486c78e641ca",
+    "captureReportHash": "sha256:602dd92fa03a5a90723f70ba287b4cfcb8a22ba76ab80958eee16a1ba03e001e",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The pale octagonal body, gallery and workroom remain distinct through all four transitions. Shared close views show vertical seams and dark gallery rails. The portable profile includes the complete roof cropped in several close views. The lantern is small in the synthetic skyline."
+    "notes": "A compact white keeper’s building adjoins the tapered octagonal tower below a wide black lantern gallery. The flat preview omits the cliff."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:ab8d037bb29278cfc0cd79afb2832b29f08701cd25469f920b382dd95547a0d2",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:3ab40c8f74ccacd4ea60feaf2948e62205d92009bd1cea1eb31b804156b85152",
     "sourceHash": "sha256:13b8f5438414aa7f26635f640c0b56c449997e70cbacdc291ff0b191172c6924",
     "runtimeHash": "sha256:a6f5f01da843c55b51345b6fe76e0082e18858d7cafb721f4273486c78e641ca",
-    "placementHash": "sha256:52189e3dbe2e3a2e8d5751edb037cb6fabef8624a6276a7bf133464fa9a3e9ff",
     "placementId": "cape-meares-light",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:4fcff1aee9f0fde1f923fd4af1a1506b54f86e2bd36d57607011c13632c7b0ca",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/661653959 and https://commons.wikimedia.org/wiki/File:Cape_Meares_Lighthouse_(2014).jpg. Expanded placement bounds by up to 0.035 m to enclose the rotated extents of the four levels. Existing cutout retained. The white octagonal tower has an unusually broad black collar, a ball finial and a red light visible through the panes. The attached room has a dark gable facing its door. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #4236. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. A compact white keeper’s building adjoins the tapered octagonal tower below a wide black lantern gallery. The flat preview omits the cliff. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/661653959"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Use the mapped tower center with the workroom due east. Datum is the bluff surface and the stepped base extends below it.",
     "Fit the gallery at the top of the mapped 8 m tower body. A 3.9 m lantern brings the total near the reported 12 m. Apertures, roof pitch, rail spacing and colors are simplified estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:b92b64b1d8edca965a686f22d3f6fc806ced61a741d418e0cf2cd6f241a8b1a8",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The pale octagonal body, gallery and workroom remain distinct through all four transitions. Shared close views show vertical seams and dark gallery rails. The portable profile includes the complete roof cropped in several close views. The lantern is small in the synthetic skyline."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:3ab40c8f74ccacd4ea60feaf2948e62205d92009bd1cea1eb31b804156b85152",
+        "sourceHash": "sha256:13b8f5438414aa7f26635f640c0b56c449997e70cbacdc291ff0b191172c6924",
+        "runtimeHash": "sha256:a6f5f01da843c55b51345b6fe76e0082e18858d7cafb721f4273486c78e641ca",
+        "placementHash": "sha256:52189e3dbe2e3a2e8d5751edb037cb6fabef8624a6276a7bf133464fa9a3e9ff",
+        "placementId": "cape-meares-light",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/661653959 and https://commons.wikimedia.org/wiki/File:Cape_Meares_Lighthouse_(2014).jpg. Expanded placement bounds by up to 0.035 m to enclose the rotated extents of the four levels. Existing cutout retained. The white octagonal tower has an unusually broad black collar, a ball finial and a red light visible through the panes. The attached room has a dark gable facing its door. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

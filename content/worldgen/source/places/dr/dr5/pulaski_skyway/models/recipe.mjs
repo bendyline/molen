@@ -51,8 +51,8 @@ export const site={
   "id": "pulaski_skyway",
   "title": "Pulaski Skyway",
   "anchor": [
-    -74.0965595,
-    40.7350239
+    -74.09740590792065,
+    40.734940238416954
   ],
   "heading": -7.432,
   "description": "Black through trusses over two river channels with an elevated steel causeway.",
@@ -69,72 +69,226 @@ export const site={
       "facts": "Black through trusses over two river channels with an elevated steel causeway. Approximate exterior interpretation, including inferred details."
     },
     {
-      "url": "https://www.openstreetmap.org/way/416819418",
+      "url": "https://www.openstreetmap.org/way/961960818",
+      "date": "2026-12-29",
       "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
     },
     {
-      "url": "https://www.openstreetmap.org/way/26923998",
+      "url": "https://www.openstreetmap.org/way/51510150",
+      "date": "2026-12-29",
       "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
     },
     {
-      "url": "https://www.openstreetmap.org/way/26923578",
+      "url": "https://www.openstreetmap.org/way/26924002",
+      "date": "2026-12-29",
       "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/966399513",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/416819422",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26923582",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26967076",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1282092957",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/60436717",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
     }
   ],
   "estimates": [
-    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 5600 m.",
-    "Approximate model envelope 5600 × 16 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 28 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+    "Follow the divided highway through its western bend and across both river sections. Keep interchange ramps separate.",
+    "The modeled deck follows 5539 m of the crossing, with an estimated width of 16 m. The vertical profile is interpolated from the original authored controls. Structural depths, repeated bays, pier embedment and hidden details remain estimates."
   ],
   "orientationPolicy": "approximate-visualization",
   "width": 16,
   "deck": [
     [
-      -2800,
+      -2728.003,
       0,
-      -67.254
+      -65
     ],
     [
-      -2100,
-      5.25,
-      -284.139
+      -2606.003,
+      1.049,
+      -122
     ],
     [
-      -1400,
-      9,
-      -164.478
+      -2488.003,
+      2.019,
+      -186
     ],
     [
-      -700,
-      11.25,
-      -37.301
+      -2408.003,
+      2.65,
+      -227
     ],
     [
+      -2338.003,
+      3.186,
+      -256
+    ],
+    [
+      -2278.003,
+      3.632,
+      -271
+    ],
+    [
+      -2210.003,
+      4.125,
+      -283
+    ],
+    [
+      -2138.003,
+      4.629,
+      -289
+    ],
+    [
+      -2073.003,
+      5.071,
+      -290
+    ],
+    [
+      -2023.003,
+      5.401,
+      -286
+    ],
+    [
+      -1958.002,
+      5.818,
+      -276
+    ],
+    [
+      -1356.002,
+      9.035,
+      -165.7
+    ],
+    [
+      -723.001,
+      11.157,
+      -51
+    ],
+    [
+      -558.001,
+      11.498,
+      -22.3
+    ],
+    [
+      -442.001,
+      11.685,
+      -12.1
+    ],
+    [
+      -379,
+      11.768,
+      -2
+    ],
+    [
+      -294,
+      11.861,
+      0
+    ],
+    [
+      -185,
+      11.945,
+      4.5
+    ],
+    [
+      477.001,
+      11.633,
+      14.5
+    ],
+    [
+      590.001,
+      11.439,
+      14.1
+    ],
+    [
+      666.001,
+      11.285,
+      10.9
+    ],
+    [
+      737.001,
+      11.124,
+      4.1
+    ],
+    [
+      986.001,
+      10.432,
+      -23.4
+    ],
+    [
+      1237.002,
+      9.533,
+      -50.5
+    ],
+    [
+      1432.002,
+      8.693,
+      -73
+    ],
+    [
+      2122.003,
+      4.739,
+      -150
+    ],
+    [
+      2202.003,
+      4.181,
+      -155.2
+    ],
+    [
+      2292.003,
+      3.529,
+      -154.7
+    ],
+    [
+      2382.003,
+      2.851,
+      -149.8
+    ],
+    [
+      2492.003,
+      1.986,
+      -144
+    ],
+    [
+      2622.003,
+      0.914,
+      -137
+    ],
+    [
+      2728.003,
       0,
-      12,
-      7.61
-    ],
-    [
-      700,
-      11.25,
-      3.942
-    ],
-    [
-      1400,
-      9,
-      -81.402
-    ],
-    [
-      2100,
-      5.25,
-      -155.997
-    ],
-    [
-      2800,
-      0,
-      -120.107
+      -129.7
     ]
   ],
   "fitEndpoints": false,
@@ -148,7 +302,19 @@ export const site={
     35184399012830,
     26923998,
     35184399012410,
-    26923578
+    26923578,
+    35184399012834,
+    26924002,
+    35184788908254,
+    416819422,
+    35184399012414,
+    26923582,
+    35185334049650,
+    961960818,
+    35184423598982,
+    51510150,
+    35185338488345,
+    966399513
   ],
   "elevation": 28
 };
@@ -333,7 +499,7 @@ const lifted=(span,H,carrier=false)=>{
  }
  }
  };
-supports(72,3.78);for(let x of [-1250,1260])truss(x-168*.5,x+168*.5,-3,15,16,[4,15,30,48],1.6);
+supports(72,3.78);for(let x of [-1178,1332])truss(x-168*.5,x+168*.5,-3,15,16,[4,15,30,48],1.6);
 fittings();fill();
 }
 export const skyline = (out)=>build(out,0);

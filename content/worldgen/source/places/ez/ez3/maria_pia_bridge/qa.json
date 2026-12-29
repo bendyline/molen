@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b2050baaff7aad3e47d27dfd2e7443cd0b1492018af21555075380eee8f1f99b",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4195203cb50eb24189c248941b5f18b4087a3ee9af79ef37e317c72f0e6372d7",
+    "sourceHash": "sha256:083aad2082192dc04d3673785e7a9d785cc901b878fd8ae15ddad56472ed8f75",
+    "runtimeHash": "sha256:acc6310df515a12d180111e4337fe1d8bd827ee22f969ce54945f59e1f8607a0",
+    "captureReportHash": "sha256:3db363cbfe7652a8d173942e05fc427a638d3964231d299dcb412071bd3255f3",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Rechecked the lattice piers and transverse bars below the deck. The central arch and paired approach supports remain aligned in profile across transitions. The long span reads clearly against the synthetic test ground, which does not show the river valley."
+    "notes": "The large central arch is visible between approach piers. Profile and plan show a single narrow deck."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:a3b97fa371573f19e1d4ad10329e832c19890513f77b42d45fe5530e70b001f7",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:4195203cb50eb24189c248941b5f18b4087a3ee9af79ef37e317c72f0e6372d7",
     "sourceHash": "sha256:083aad2082192dc04d3673785e7a9d785cc901b878fd8ae15ddad56472ed8f75",
     "runtimeHash": "sha256:acc6310df515a12d180111e4337fe1d8bd827ee22f969ce54945f59e1f8607a0",
-    "placementHash": "sha256:d918830d98d1702715ebdbd21d47fe84a2ddfcf3ab90411b30781672497c97a7",
     "placementId": "maria-pia-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:f4268be5d5f57117a0a4b671e78a8f533a191aab6fa67eb5757cd3aab9022ea6",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/97721378 and https://commons.wikimedia.org/wiki/File:Ponte_Maria_Pia_-_Porto.JPG. Expanded the placement bounds by up to 0.009 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Silver-gray crescent arch with delicate crossed steel webbing between its two curved ribs. Tall narrow lattice towers support the level track. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Maria Pia's crescent iron arch below a fine trussed railway deck with broad open lattice piers. Follow the railway alignment of way 97721378 and balance its slight bend between terminal controls. Based on the Qualla world 2026-10 transport layer. Include the rotated, scaled model extrema in the streaming bounds. Geographic overview, plan and oblique views use a flat reference. The large central arch is visible between approach piers. Profile and plan show a single narrow deck. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/97721378"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -8.5 m east and 5 m south using the mapped reference. Local X heads -36.12289 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:b2050baaff7aad3e47d27dfd2e7443cd0b1492018af21555075380eee8f1f99b",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Rechecked the lattice piers and transverse bars below the deck. The central arch and paired approach supports remain aligned in profile across transitions. The long span reads clearly against the synthetic test ground, which does not show the river valley."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:4195203cb50eb24189c248941b5f18b4087a3ee9af79ef37e317c72f0e6372d7",
+        "sourceHash": "sha256:083aad2082192dc04d3673785e7a9d785cc901b878fd8ae15ddad56472ed8f75",
+        "runtimeHash": "sha256:acc6310df515a12d180111e4337fe1d8bd827ee22f969ce54945f59e1f8607a0",
+        "placementHash": "sha256:d918830d98d1702715ebdbd21d47fe84a2ddfcf3ab90411b30781672497c97a7",
+        "placementId": "maria-pia-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/97721378 and https://commons.wikimedia.org/wiki/File:Ponte_Maria_Pia_-_Porto.JPG. Expanded the placement bounds by up to 0.009 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Silver-gray crescent arch with delicate crossed steel webbing between its two curved ribs. Tall narrow lattice towers support the level track. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

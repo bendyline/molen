@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:230580b2792b6bd56483696814730ea85f85b818a1f502327ec056869838791e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:895f303dd7ca023c48451bcd790d99157412f16b7e27736397908a4016bf0538",
+    "sourceHash": "sha256:d3930937c0c35ebe4644d596678746a4f7299dfcd03ea7ff5b7a03f330b0eb8c",
+    "runtimeHash": "sha256:f775073592b37190188f7c27d6640a33d1beacf04cfcad42b3901dbf0ee2598d",
+    "captureReportHash": "sha256:8842fb9b9f8cdc7c57d719b1618dbafb7cdd5423dae3badcb3e0ed766b68a4b3",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+    "notes": "The green upturned roof and red ridge ornaments stand out above a pale platform. Red lanterns mark the entrance side and the rear wall is plain."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:0220cc5e0548b0f9b4b7382a610e5fbf0148f85172b45251467d3b0e3f9c2de6",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:f510bbc044657c230206df23d242778e5bffcc8c23d2174f720a22facc33950f",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:895f303dd7ca023c48451bcd790d99157412f16b7e27736397908a4016bf0538",
     "sourceHash": "sha256:d3930937c0c35ebe4644d596678746a4f7299dfcd03ea7ff5b7a03f330b0eb8c",
     "runtimeHash": "sha256:f775073592b37190188f7c27d6640a33d1beacf04cfcad42b3901dbf0ee2598d",
-    "placementHash": "sha256:51480cf88e5ba2a6a992cbe23d4150503fb3cb4268115969587916338d90b6a7",
     "placementId": "tin-hau-temple-causeway-bay",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:2cace8e5805380a4044588e4611a024b216b66acac3cb817d8839b8434f94b48",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/266353492. Plan control near story point, major extent 18.7 × 16.5 m. Model center -27.9 m east and -0.7 m south of story coordinate. The anchor sample is 28.97 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. The green upturned roof and red ridge ornaments stand out above a pale platform. Red lanterns mark the entrance side and the rear wall is plain. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/266353492"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:230580b2792b6bd56483696814730ea85f85b818a1f502327ec056869838791e",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:f510bbc044657c230206df23d242778e5bffcc8c23d2174f720a22facc33950f",
+        "sourceHash": "sha256:d3930937c0c35ebe4644d596678746a4f7299dfcd03ea7ff5b7a03f330b0eb8c",
+        "runtimeHash": "sha256:f775073592b37190188f7c27d6640a33d1beacf04cfcad42b3901dbf0ee2598d",
+        "placementHash": "sha256:51480cf88e5ba2a6a992cbe23d4150503fb3cb4268115969587916338d90b6a7",
+        "placementId": "tin-hau-temple-causeway-bay",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/266353492. Plan control near story point, major extent 18.7 × 16.5 m. Model center -27.9 m east and -0.7 m south of story coordinate. The anchor sample is 28.97 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

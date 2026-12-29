@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ae68f968aea7828c9760f25d0e17f3eb6a2de3ba92366c86e4e5dee9e196dc69",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0b210febbff0be07a82f155a4203ebb3e2f0923511cf7444ae87c4c7c2204494",
+    "sourceHash": "sha256:137f114c4a747b3962e3811b41666663493e8705c75b551c1d7d7b5759d30a2c",
+    "runtimeHash": "sha256:95421d7f70a6c2cc2ae8a011abd252f1d49c46cc45267a9f24cec80e64a36f39",
+    "captureReportHash": "sha256:a11c70697421ee6837112815c668d9b2a5bb5b9cefc57268253634ccc47b1c21",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "I compared tower outline, gallery and lamp in the overview and side views. The plan remains centred in the overhead view. Narrow guardrails and window bars recede at block and skyline range."
+    "notes": "A tall pale shaft carries a dark circular rim above several small windows. The doorway and stepped base are distinct in the wider views."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:4c2ba6d75d8aae44b25d15983edc97a18fcde5becdf17a80db06bb39f69bcb19",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:0b210febbff0be07a82f155a4203ebb3e2f0923511cf7444ae87c4c7c2204494",
     "sourceHash": "sha256:137f114c4a747b3962e3811b41666663493e8705c75b551c1d7d7b5759d30a2c",
     "runtimeHash": "sha256:95421d7f70a6c2cc2ae8a011abd252f1d49c46cc45267a9f24cec80e64a36f39",
-    "placementHash": "sha256:ca1698fcbb7bf905735ba87e2c6a06cd26a42fc05506f308f576cc52d2f3b37e",
     "placementId": "old-lower-lighthouse",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:ec5cefba59a93098a6ed4376da6de250fcd7f3aa7faa6c70435eb0bd6593551a",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/147258941. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 19.67 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #1595. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. A tall pale shaft carries a dark circular rim above several small windows. The doorway and stepped base are distinct in the wider views. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/147258941"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Centre on the 4.9 × 4.9 m map envelope, allowing for tile rounding. Local X runs -45° clockwise from east. Unrecorded orientation is approximate.",
     "Use a 25 m overall study with base radius 2.65 m. Estimate dimensions not reported for the selected tower, interpolate the taper and space fittings evenly. Service rooms, doors, colours and course spacing are indicative."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:ae68f968aea7828c9760f25d0e17f3eb6a2de3ba92366c86e4e5dee9e196dc69",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "I compared tower outline, gallery and lamp in the overview and side views. The plan remains centred in the overhead view. Narrow guardrails and window bars recede at block and skyline range."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:0b210febbff0be07a82f155a4203ebb3e2f0923511cf7444ae87c4c7c2204494",
+        "sourceHash": "sha256:137f114c4a747b3962e3811b41666663493e8705c75b551c1d7d7b5759d30a2c",
+        "runtimeHash": "sha256:95421d7f70a6c2cc2ae8a011abd252f1d49c46cc45267a9f24cec80e64a36f39",
+        "placementHash": "sha256:ca1698fcbb7bf905735ba87e2c6a06cd26a42fc05506f308f576cc52d2f3b37e",
+        "placementId": "old-lower-lighthouse",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/147258941. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 19.67 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

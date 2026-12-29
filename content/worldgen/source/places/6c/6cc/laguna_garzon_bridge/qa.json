@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a36908e58719e5fe037ba4c43e9eb6933449d63521dbb73df59fafeb03929c70",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:b18677348e3c4c4b577cc2fce0924dd99dbdfd55104fad3200cfc95ee408c360",
+    "sourceHash": "sha256:44401990e409453483fd3d83d64dcce91859d0de35093ac0ba5a96232af9a249",
+    "runtimeHash": "sha256:047718b75a153effbeef29993c4d477f178cc5fcadaecbbb3b0432edd2d4355e",
+    "captureReportHash": "sha256:878242fa4c36d3de613bba54b9dc1b2f955a458fae733c401b152188bc377c26",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Rechecked the diverging approaches after shortening the inner rails. Overhead shots show a continuous open ring and two clear forked junctions. Fixture cottages sit close to the outside of the deck."
+    "notes": "A circular deck joins two opposing approaches. Low piers follow the curve, and the overhead view shows both junctions clearly."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:85065ddf4aa6f066466ad0eee73ca3a48d1bd7d5f5ecc7c0511c08d97ec1be6d",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:56bcaa56d68a7264b0ba927327947aaf7d30bff0343fab3c22ef5a7c5aa7825f",
-    "sourceHash": "sha256:c22f53ede0b21634f5cf79b0d6d990147581b6a23b88a5b33f4c7cc6a9d9c2e5",
-    "runtimeHash": "sha256:07ef53ee28f7614fe6fedd9322062ed85af84467907c63b6be24c85f35c38f66",
-    "placementHash": "sha256:9c784c105240f973e1e67e3b75be8e84ab0efb1dca20f7322959cdeef618dfd9",
-    "placementId": "laguna-garzon-bridge",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:b18677348e3c4c4b577cc2fce0924dd99dbdfd55104fad3200cfc95ee408c360",
+    "sourceHash": "sha256:44401990e409453483fd3d83d64dcce91859d0de35093ac0ba5a96232af9a249",
+    "runtimeHash": "sha256:047718b75a153effbeef29993c4d477f178cc5fcadaecbbb3b0432edd2d4355e",
+    "placementId": "laguna-garzon-bridge",
+    "placementHash": "sha256:5401a25157ba48c3a09b4a20e8e81eb49bbc7f88d85fa279385c25798f9ed129",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/611320418 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184983409250, Ruta 10 Juan Diaz de Solís bounds -64, -52, 74, 50 m in local east and south offsets from story. The anchor sample is 0.44 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A circular deck joins two opposing approaches. Low piers follow the curve, and the overhead view shows both junctions clearly. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/611320418"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by 2.5 m east and -1 m south using the mapped reference. Local X heads 19.93542 degrees clockwise from east. Origin height 5.4 m above sea datum.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:a36908e58719e5fe037ba4c43e9eb6933449d63521dbb73df59fafeb03929c70",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Rechecked the diverging approaches after shortening the inner rails. Overhead shots show a continuous open ring and two clear forked junctions. Fixture cottages sit close to the outside of the deck."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:56bcaa56d68a7264b0ba927327947aaf7d30bff0343fab3c22ef5a7c5aa7825f",
+        "sourceHash": "sha256:c22f53ede0b21634f5cf79b0d6d990147581b6a23b88a5b33f4c7cc6a9d9c2e5",
+        "runtimeHash": "sha256:07ef53ee28f7614fe6fedd9322062ed85af84467907c63b6be24c85f35c38f66",
+        "placementHash": "sha256:9c784c105240f973e1e67e3b75be8e84ab0efb1dca20f7322959cdeef618dfd9",
+        "placementId": "laguna-garzon-bridge",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/611320418 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184983409250, Ruta 10 Juan Diaz de Solís bounds -64, -52, 74, 50 m in local east and south offsets from story. The anchor sample is 0.44 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

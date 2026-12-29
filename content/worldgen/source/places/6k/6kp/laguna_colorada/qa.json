@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:01c5654236e4ce833536eb74853912408b7b7df4078abb8f95bd37ccb4903b36",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:c48b745e2c2c540d96495ff5d6f4f53a0c3e2e59976c8380169a65a2368f117a",
+    "sourceHash": "sha256:ccd19110a2ec4c7fa7f7fa0ad7faf1fa227c9f8eb05d51d40b4e1a634f2a9f58",
+    "runtimeHash": "sha256:bb27d07e31d18296ed4440e0008f4c718e05a224ff8a0da64fc13561933cafeb",
+    "captureReportHash": "sha256:f04976979c59a2392942863a948e1fdff511597179096e395291bd20c1389f57",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The corrected water retains its red tint across portable, shared and medium views. White borax shoals contrast with the darker late-light bands. The polygonal color bands refine through all four transitions. Buildings on the water belong to the synthetic scale test. The flock is too small to identify in these wide views."
+    "notes": "The flat preview shows a broad pink lake with pale patches. Its low edge appears raised above the plane in profile. Check shoreline contact on the terrain."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:8b79d5f9f62b681b2d5ca6f2b95c68015f7a21ca3b56320d3e32cf4186e620ba",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:c48b745e2c2c540d96495ff5d6f4f53a0c3e2e59976c8380169a65a2368f117a",
     "sourceHash": "sha256:ccd19110a2ec4c7fa7f7fa0ad7faf1fa227c9f8eb05d51d40b4e1a634f2a9f58",
     "runtimeHash": "sha256:bb27d07e31d18296ed4440e0008f4c718e05a224ff8a0da64fc13561933cafeb",
-    "placementHash": "sha256:c8f21ce5704adf57e033efc12b086dc96d586b035bdeb47d720071ea97306fb0",
     "placementId": "laguna-colorada",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:e28656529782b51e51a3e8d05fe7db1008cb28354f07091602a2d65849c8a481",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/#map=19/-22.198611/-67.781111 and https://commons.wikimedia.org/wiki/File:James%27s_Flamingoes_in_Laguna_Colorada,_Bolivia.jpg. Expanded placement bounds by up to 0.105 m to enclose the rotated extents of the four levels. Existing cutout retained. The rippled shallows appear dusty rose and mauve with salmon birds clustered at the waterline. Small white patches break the red water. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Match the mineral surface to the rendered lake stage. Geographic overview, plan and oblique views use a flat reference. The flat preview shows a broad pink lake with pale patches. Its low edge appears raised above the plane in profile. Check shoreline contact on the terrain. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/#map=19/-22.198611/-67.781111"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Representative local scene in open water at the story coordinate. A water skin about 380 by 240 m sits just above lake datum at the center. Its edge tapers into the surrounding lake.",
     "Borax shoal placement, outline and relief, plankton color zones, flamingo morphology, number and locations are illustrative. Depiction is independent of seasonal water level."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:01c5654236e4ce833536eb74853912408b7b7df4078abb8f95bd37ccb4903b36",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The corrected water retains its red tint across portable, shared and medium views. White borax shoals contrast with the darker late-light bands. The polygonal color bands refine through all four transitions. Buildings on the water belong to the synthetic scale test. The flock is too small to identify in these wide views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:c48b745e2c2c540d96495ff5d6f4f53a0c3e2e59976c8380169a65a2368f117a",
+        "sourceHash": "sha256:ccd19110a2ec4c7fa7f7fa0ad7faf1fa227c9f8eb05d51d40b4e1a634f2a9f58",
+        "runtimeHash": "sha256:bb27d07e31d18296ed4440e0008f4c718e05a224ff8a0da64fc13561933cafeb",
+        "placementHash": "sha256:c8f21ce5704adf57e033efc12b086dc96d586b035bdeb47d720071ea97306fb0",
+        "placementId": "laguna-colorada",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/#map=19/-22.198611/-67.781111 and https://commons.wikimedia.org/wiki/File:James%27s_Flamingoes_in_Laguna_Colorada,_Bolivia.jpg. Expanded placement bounds by up to 0.105 m to enclose the rotated extents of the four levels. Existing cutout retained. The rippled shallows appear dusty rose and mauve with salmon birds clustered at the waterline. Small white patches break the red water. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:824356f0ea37d0eb4396c603f290f897b2a6a385bdbda95a1822e912b3c32c1a",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:479ba4694a618eb2a7874bd82271b7346af30296c80484bb56ad2fb81e1db8a6",
+    "sourceHash": "sha256:e6d30c8a2df116b68c9e5e764dbc09b12b34b89e35297d29d11fa2b31cf598eb",
+    "runtimeHash": "sha256:6f6cb0eff1f6571f91494840f712f2a501c83d9e240a2fb0a0b0a93c81b69ed6",
+    "captureReportHash": "sha256:ce586b17d9cafb9419f8a5d42400fbde86b1eae0a350820663990fd3531908cf",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The dark tapered cap keeps the tall pale lookout visible at skyline scale."
+    "notes": "A dark onion dome marks the round corner tower. The two pale wings meet at an angle beneath a stepped grey roof."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:6fdefdd284800307727f55196f2e1e2797b3f4e95b21e26bb8dbc9da611ca5a5",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:479ba4694a618eb2a7874bd82271b7346af30296c80484bb56ad2fb81e1db8a6",
     "sourceHash": "sha256:e6d30c8a2df116b68c9e5e764dbc09b12b34b89e35297d29d11fa2b31cf598eb",
     "runtimeHash": "sha256:6f6cb0eff1f6571f91494840f712f2a501c83d9e240a2fb0a0b0a93c81b69ed6",
-    "placementHash": "sha256:bcaed9af9da44f81e29fbba1a853d9516ddfe8d92d76df1a1ae924eec8ee0a27",
     "placementId": "ole-bull-museum-lys-en",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:c95bb9eea30794b30480c53028fe812575fd6574ce4ab557f02af9d93c20d0dd",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/911536344 and https://commons.wikimedia.org/wiki/File:Ole_Bull%27s_villa.jpg. Compared the overhead plan to the local OSM building outline. Footprint overlap (intersection over union) improved from 64.7% to 100.0%. The replacement outline follows this same trace. Eaves, entrances and roof heights remain approximate. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing ole-bull-museum-lys-en terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A dark onion dome marks the round corner tower. The two pale wings meet at an angle beneath a stepped grey roof. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/911536344"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 8 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:824356f0ea37d0eb4396c603f290f897b2a6a385bdbda95a1822e912b3c32c1a",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The dark tapered cap keeps the tall pale lookout visible at skyline scale."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:479ba4694a618eb2a7874bd82271b7346af30296c80484bb56ad2fb81e1db8a6",
+        "sourceHash": "sha256:e6d30c8a2df116b68c9e5e764dbc09b12b34b89e35297d29d11fa2b31cf598eb",
+        "runtimeHash": "sha256:6f6cb0eff1f6571f91494840f712f2a501c83d9e240a2fb0a0b0a93c81b69ed6",
+        "placementHash": "sha256:bcaed9af9da44f81e29fbba1a853d9516ddfe8d92d76df1a1ae924eec8ee0a27",
+        "placementId": "ole-bull-museum-lys-en",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/911536344 and https://commons.wikimedia.org/wiki/File:Ole_Bull%27s_villa.jpg. Compared the overhead plan to the local OSM building outline. Footprint overlap (intersection over union) improved from 64.7% to 100.0%. The replacement outline follows this same trace. Eaves, entrances and roof heights remain approximate. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

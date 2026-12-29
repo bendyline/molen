@@ -101,7 +101,9 @@ function build(out, level) {
   const linked = has("ribbon") || has("glass") || has("office");
   const hasPitch = pitch > 0;
   const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
+  // Continue the main walls below the downhill side of the graded airfield.
+  const footing = -2.4;
+  mass(footing, h, body);
   if (pts.length > 0) {
     mass(h, h + eave, roof, "roof");
   }
@@ -154,13 +156,15 @@ function build(out, level) {
   }
   if (front) {
     const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
+    // Set the threshold independently at the local apron level.
+    const landing = -1.824;
+    panel(front, mid, footing, s, 0.84 * unit - footing, 0.25, -0.037, accent);
+    panel(front, mid, landing + 0.035, 0.81 * s, 0.76 * unit - landing, 0.18, 0.135, glass);
+    if (L) for (let j = 0; j < 4; j++) panel(front, mid, footing, s + 1.3, landing + 0.34 - 0.073 * j - footing, 0.51 + j * 0.31, 0.176, trim);
     if (has("canopy") || has("glass") || has("hotel")) {
       const u = Math.min(W * 0.78, unit * 3.24);
       panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
+      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, footing, 0.32, unit * 0.88 - footing, 0.36, unit * 0.72, accent);
     }
     if (has("portico") || has("veranda")) {
       const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
@@ -175,67 +179,6 @@ function build(out, level) {
     }
   }
   const top = h + Math.max(pitch, eave);
-  {
-    const z=d/2+10.8
-    const n=S(5,9,17,32)
-    // Rotate a surface of revolution onto the longitudinal or transverse axis.
-    function lathe(x,y,q,rows,c,axial=true) {
-      const target=out
-      const point=([u,v,w0])=>axial?[x+v,y-u,q+w0]:[x+u,y-w0,q+v]
-      out={addTriangle:(slot,m,points,[nx,ny,nz],...tail)=>target.addTriangle(slot,m,points.map(point),axial?[ny,-nx,nz]:[nx,-nz,ny],...tail)}
-      profile(0,0,rows,c,n)
-      out=target
-    }
-    function wheel(x,y,q,t){
-      lathe(x,y,q,[[-.12,t],[.12,t]],"1d2528",false)
-      if(L>=2)lathe(x,y,q,[[-.15,t*.57],[.15,t*.57]],"9b9691",false)
-    }
-    if(has("plane")){
-      lathe(0,2.04,z,[[-6,.16],[-2,.64],[2.38,.85],[4.9,.67],[5.83,.24]],accent)
-      box(-5.1,2,z,1.11,2.15,.16,body)
-      box(-4.82,2.27,z,1.33,.13,4.4,body)
-      if(L)profile(1.37,z,[[2.62,1.78,.51],[3.29,1.09,.46],[3.48,.62,.24]],glass,n)
-      for(const side of [-1,1]){
-        const end=side*7.72
-        const cross=(u)=>[[2.45-1.98*u,1.79+u*.5],[-.87-u*.29,1.79+u*.5],[-.87-u*.29,1.97+u*.47],[2.45-1.98*u,1.97+u*.47]].map(([x,y])=>[x,y,z+side*.1+end*u])
-        const A=cross(side>0?0:1),B=cross(side>0?1:0)
-        for(let j=0;j<4;j++){const k=(j+1)%4;quad4(out,"stone",A[j],B[j],B[k],A[k],rgb(body))}
-        quad4(out,"stone",...A,rgb(accent))
-        quad4(out,"stone",...B.reverse(),rgb(accent))
-        box(.28,.17,z+side*1.61,.15,1.72,.16,"575d63")
-        if(L)wheel(.28,.39,z+side*1.71,.39)
-        if(L>=2){
-          lathe(.92,1.85,z+3.14*side,[[-1,.18],[1.67,.43],[2.21,.33]],roof)
-          box(3.2,.61,z+3.14*side,.09,2.55,.13,glass)
-          for(let k=0;k<6;k++)box(-1.7+k*.49,2.18,z+side*(.665+k*.019),.26,.29,.091,glass)
-        }
-      }
-      box(4,.14,z,.13,1.64,.14,"45474e")
-      if(L)wheel(4,.31,z,.31)
-    }else if(has("train")){
-      box(0,.83,z,12, .39,2.79,accent)
-      lathe(0,1.96,z,[[-2.21,.93],[5.3,.93]],"303c3f")
-      box(-3.86,1.12,z,3.82,2.91,2.8,accent)
-      box(-3.86,4,z,4.16,.23,3.09,roof)
-      profile(4.45,z,[[2.76,.31],[3.68,.28],[4.15,.49]],glass,n)
-      for(let sign of [-1,1]){
-        box(0,.01,z+sign*.94,16,.165,.12,trim)
-        box(-3.5,2.48,z+sign*1.4,2.03,1.09,.08,glass)
-        if(L)for(let j=0;j<6;j++)wheel(-4.81+j*1.85,.88,z+sign*.96,.74)
-        if(L>1)beam([-4.81,.85,z+sign*1.18],[4.55,.85,z+sign*1.18],.09,accent)
-      }
-      if(L>1)for(let j=0;j<23;j++)box(-7.7+j*.7,-.04,z,.31,.12,2.65,"66584a")
-    }else{
-      box(0,.58,z,6.41,1.19,3.72,accent)
-      profile(0,z,[[1.6,2,1.62],[2.51,1.59,1.21]],body,n)
-      beam([1,2.21,z],[6,2.69,z],.14,accent)
-      for(let sign of [-1,1]){
-        box(0,.02,z+sign*1.49,6.85,.89,1.02,"333333")
-        if(L)for(let j=0;j<6;j++)wheel(-2.6+j*1.04,.42,z+sign*2,.42)
-      }
-    }
-  }
-
   {
   // The visible facade follows the original exterior wall. All offsets are local metres.
   const tagged=k=>["gablefront","canopyroof"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
@@ -266,7 +209,7 @@ function build(out, level) {
     const B=Math.min(W*.37,7.628)
     slab(M,3.361,B,.331,2.476,body)
     for(const s of sides){
-     slab(M+s*B*.441,.01,.172,3.417,.212,trim,2.12)
+     slab(M+s*B*.441,footing,.172,3.427-footing,.212,trim,2.12)
      ridge(M+s*B*.441,2.461,2.227,M+s*(B*.441-.912),3.366,2.227,.101,trim)
     }
   }

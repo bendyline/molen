@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:17dd9cdb9f56c1f5574246f93dcec6f066c487b546416ea039e939ddbb235730",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:66474a8a1ff6c5a0bb05a67c94b44b8666cf53a6469ec7716b26a7ebe1888ddd",
+    "sourceHash": "sha256:42622324c481aea79209867765e0bc31289e11965c90c0bd5f1183a88d744016",
+    "runtimeHash": "sha256:b3ef0f012979d6d8d1239c8320aba28e5cc4589a66cf58f25ffa085c3332accf",
+    "captureReportHash": "sha256:63d57ae7a7dc0dde270d224df48c8a6da7ec77e643de3f9cee04591a28cf6367",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Dark lantern and flared base."
+    "notes": "The masonry shaft, white gallery and lantern share a common axis over a circular base. The preview omits the surrounding pier."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:76a812c87ce350b0e16a09b5c4637269c9de2268bd0baddae4554ec176f7d40b",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:ab1d117ded330628dddc130b237a22856cd94b700af5073da7266f6ea1a18a0b",
-    "sourceHash": "sha256:53e2c361af11dfe787ae2e76c3a7cea5bf3fafcaa7bb13e8395172ea4d6ebb37",
-    "runtimeHash": "sha256:0b25ab5e84e103ec1b09977ef62c3cf090ed0cbd833f3ecc282484a749ef5bf7",
-    "placementHash": "sha256:57dc886d63a84bb5d7d3f5f831340cb7410abdec00c26504e32688ce823770c2",
-    "placementId": "holyhead-mail-pier-lighthouse",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:66474a8a1ff6c5a0bb05a67c94b44b8666cf53a6469ec7716b26a7ebe1888ddd",
+    "sourceHash": "sha256:42622324c481aea79209867765e0bc31289e11965c90c0bd5f1183a88d744016",
+    "runtimeHash": "sha256:b3ef0f012979d6d8d1239c8320aba28e5cc4589a66cf58f25ffa085c3332accf",
+    "placementId": "holyhead-mail-pier-lighthouse",
+    "placementHash": "sha256:c4f5374c719de72cf95b49065052ec540ae57bffbd4a6936931ad6ce68981ebd",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 1.59 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Set the foundation against the rendered pier. Geographic overview, plan and oblique views use a flat reference. The masonry shaft, white gallery and lantern share a common axis over a circular base. The preview omits the surrounding pier. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/holyhead-mail-pier-lighthouse-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Use the public story point as the approximate center. Local X heads -10 degrees clockwise from east. Fit local zero to terrain at the anchor.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:17dd9cdb9f56c1f5574246f93dcec6f066c487b546416ea039e939ddbb235730",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Dark lantern and flared base."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:ab1d117ded330628dddc130b237a22856cd94b700af5073da7266f6ea1a18a0b",
+        "sourceHash": "sha256:53e2c361af11dfe787ae2e76c3a7cea5bf3fafcaa7bb13e8395172ea4d6ebb37",
+        "runtimeHash": "sha256:0b25ab5e84e103ec1b09977ef62c3cf090ed0cbd833f3ecc282484a749ef5bf7",
+        "placementHash": "sha256:57dc886d63a84bb5d7d3f5f831340cb7410abdec00c26504e32688ce823770c2",
+        "placementId": "holyhead-mail-pier-lighthouse",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 1.59 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:66053dc967c0ea4d38e452f9113469568d1f73e02f45ef30dac2305f9c6cf9d3",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:30419f04086d1d4d8dc5905fceedfa1e4052eb090d237f9e3db271c378c05b48",
+    "sourceHash": "sha256:f2564d1ff600860079244eb4b98c387194c36a6f392fefb6005cd522efaa3d55",
+    "runtimeHash": "sha256:af0d9bc25b95c665334fa07d9c64975a3d83dc1b14f23053dd13f77fd27d94d7",
+    "captureReportHash": "sha256:a2f14fba070e5e2bead84b55b6f9f84bd9a7133f9d86c1b2ee0a814d6ff1d676",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The small cupola stays centered over the hipped roof and porch."
+    "notes": "A small pointed cupola crowns the hipped roof. A white curved porch spans both storeys at the center of the facade."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:d0ccde74fbce55abac30e7662d8b5f0847249f9a48f58cb97b869fc9cbd3c7a6",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:30419f04086d1d4d8dc5905fceedfa1e4052eb090d237f9e3db271c378c05b48",
     "sourceHash": "sha256:f2564d1ff600860079244eb4b98c387194c36a6f392fefb6005cd522efaa3d55",
     "runtimeHash": "sha256:af0d9bc25b95c665334fa07d9c64975a3d83dc1b14f23053dd13f77fd27d94d7",
-    "placementHash": "sha256:eb05b141a724a0775309dea34d5db9dff8686fdfa16b18a64254cb2cd61ca323",
     "placementId": "hillforest",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:2423cfd7ba2afe419b8416257008d37e51b73e8319ed4a8036e4e67bc9f12bf0",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/486644670 and https://commons.wikimedia.org/wiki/File:Hillforest_Mansion_(Thomas_Gaff_House),_Aurora,_IN_(48353560426).jpg. Expanded the placement bounds by up to 1.231 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Round two-level center porch with white balustrades and thin columns against yellow siding. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing hillforest terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A small pointed cupola crowns the hipped roof. A white curved porch spans both storeys at the center of the facade. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/486644670"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 8 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:66053dc967c0ea4d38e452f9113469568d1f73e02f45ef30dac2305f9c6cf9d3",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The small cupola stays centered over the hipped roof and porch."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:30419f04086d1d4d8dc5905fceedfa1e4052eb090d237f9e3db271c378c05b48",
+        "sourceHash": "sha256:f2564d1ff600860079244eb4b98c387194c36a6f392fefb6005cd522efaa3d55",
+        "runtimeHash": "sha256:af0d9bc25b95c665334fa07d9c64975a3d83dc1b14f23053dd13f77fd27d94d7",
+        "placementHash": "sha256:eb05b141a724a0775309dea34d5db9dff8686fdfa16b18a64254cb2cd61ca323",
+        "placementId": "hillforest",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/486644670 and https://commons.wikimedia.org/wiki/File:Hillforest_Mansion_(Thomas_Gaff_House),_Aurora,_IN_(48353560426).jpg. Expanded the placement bounds by up to 1.231 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Round two-level center porch with white balustrades and thin columns against yellow siding. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f90093c8bf07d243613e620b4552e1b94297e365953c14e75c6c61244d69d873",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:2b189b01fcfee7fbb0af0219e0f671e5c938b84cc231f81b8ec3da0b11261427",
+    "sourceHash": "sha256:7d28423ffc3c5deedfd8fbe6118ad8fd10456d1e89fd1caf930c61a74c72ddb2",
+    "runtimeHash": "sha256:c9c25dc881b0d6320463ef66d8afa82f1261815ff8c258388fdf81c093c6c18f",
+    "captureReportHash": "sha256:eac9afc0d9daba5784b12d1e336c6f92816de4feb85661d5c9b079c874899581",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Pale raised ridge and gold brackets contrast with muted brown roof."
+    "notes": "Dark columns flank wide pale steps beneath a tiled hipped roof. A light ridge and fine gold trim outline the roof and eaves."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:f237b05029682f85e4d43f326b451fdd939464b89ffdde26feba603f96cf382f",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:2b189b01fcfee7fbb0af0219e0f671e5c938b84cc231f81b8ec3da0b11261427",
     "sourceHash": "sha256:7d28423ffc3c5deedfd8fbe6118ad8fd10456d1e89fd1caf930c61a74c72ddb2",
     "runtimeHash": "sha256:c9c25dc881b0d6320463ef66d8afa82f1261815ff8c258388fdf81c093c6c18f",
-    "placementHash": "sha256:cca4ace3b7f746cbbe079f244bced9c232b2a509feeae6d1dadbae86e76d1ed4",
     "placementId": "bishan-temple",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:8746943d299a7cacce2dc542123532aaca7c712a0497f83fd7c7bd17718ff219",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/1021020843 and https://commons.wikimedia.org/wiki/File:Wutai_2009_458.jpg. Compared replacement area to the OSM outline. Mask overlap rose from 96.1% to 100.0%. This measures the cutout only. A grey ornamental entrance has three framed passages and a raised central bay with a dark sign and gold edging. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #206. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. Dark columns flank wide pale steps beneath a tiled hipped roof. A light ridge and fine gold trim outline the roof and eaves. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1021020843"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:f90093c8bf07d243613e620b4552e1b94297e365953c14e75c6c61244d69d873",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Pale raised ridge and gold brackets contrast with muted brown roof."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:2b189b01fcfee7fbb0af0219e0f671e5c938b84cc231f81b8ec3da0b11261427",
+        "sourceHash": "sha256:7d28423ffc3c5deedfd8fbe6118ad8fd10456d1e89fd1caf930c61a74c72ddb2",
+        "runtimeHash": "sha256:c9c25dc881b0d6320463ef66d8afa82f1261815ff8c258388fdf81c093c6c18f",
+        "placementHash": "sha256:cca4ace3b7f746cbbe079f244bced9c232b2a509feeae6d1dadbae86e76d1ed4",
+        "placementId": "bishan-temple",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/1021020843 and https://commons.wikimedia.org/wiki/File:Wutai_2009_458.jpg. Compared replacement area to the OSM outline. Mask overlap rose from 96.1% to 100.0%. This measures the cutout only. A grey ornamental entrance has three framed passages and a raised central bay with a dark sign and gold edging. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

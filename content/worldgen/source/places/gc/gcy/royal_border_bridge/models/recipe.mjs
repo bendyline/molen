@@ -51,8 +51,8 @@ export const site={
   "id": "royal_border_bridge",
   "title": "Royal Border Bridge",
   "anchor": [
-    -2.014,
-    55.772
+    -2.014787396946884,
+    55.771126720367945
   ],
   "heading": -63.107,
   "description": "Long gently curving masonry railway arcade of 28 round arches.",
@@ -74,62 +74,74 @@ export const site={
       "facts": "Long gently curving masonry railway arcade of 28 round arches. Approximate exterior interpretation, including inferred details."
     },
     {
-      "url": "https://www.openstreetmap.org/way/3991968",
+      "url": "https://www.openstreetmap.org/way/3991970",
+      "date": "2026-12-29",
       "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
     }
   ],
   "estimates": [
-    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 659 m.",
-    "Approximate model envelope 659 × 9 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 28 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+    "Center the 28 masonry arches on the continuous pair of rail tracks over the Tweed. Leave the separate short crossing beyond the north abutment to the railway layer.",
+    "The modeled deck follows 652 m of the crossing, with an estimated width of 9 m. The vertical profile is interpolated from the original authored controls. Structural depths, repeated bays, pier embedment and hidden details remain estimates.",
+    "Set the estimated end elevation to 28.95 m to clear the installed bank at the eastern track ends. Interpolate the retained crown between these controls."
   ],
   "orientationPolicy": "approximate-visualization",
   "width": 9,
   "deck": [
     [
-      -329.5,
+      -323.007,
       0,
-      0
+      17.3
     ],
     [
-      -247.125,
-      2.595,
-      0
+      -277.006,
+      1.569,
+      6.1
     ],
     [
-      -164.75,
-      4.448,
-      0
+      -234.005,
+      2.818,
+      -0.8
     ],
     [
-      -82.375,
-      5.56,
-      0
+      -196.004,
+      3.747,
+      -6.3
     ],
     [
+      -141.003,
+      4.801,
+      -10
+    ],
+    [
+      -85.002,
+      5.52,
+      -9.2
+    ],
+    [
+      -37.001,
+      5.853,
+      -7.2
+    ],
+    [
+      45.001,
+      5.816,
+      2.3
+    ],
+    [
+      211.005,
+      3.4,
+      23.501
+    ],
+    [
+      276.006,
+      1.6,
+      31.701
+    ],
+    [
+      323.007,
       0,
-      5.931,
-      0
-    ],
-    [
-      82.375,
-      5.56,
-      0
-    ],
-    [
-      164.75,
-      4.448,
-      0
-    ],
-    [
-      247.125,
-      2.595,
-      0
-    ],
-    [
-      329.5,
-      0,
-      0
+      40.201
     ]
   ],
   "fitEndpoints": false,
@@ -139,9 +151,11 @@ export const site={
   ],
   "bridgeFeatureIds": [
     35184376080800,
-    3991968
+    3991968,
+    35184376080802,
+    3991970
   ],
-  "elevation": 28
+  "elevation": 28.95
 };
 const form={"h":40,"g":1.85,"mode":"rail","paint":"947e6c"};
 export function build(out,d){
@@ -345,7 +359,7 @@ const lifted=(span,H,carrier=false)=>{
  start+=dl;
  }
  };
-arcade([23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285,23.535714285714285],10.356,g,w,h,0,.175);
+arcade(Array(28).fill(L/28),10.356,g,w,h,0,.175);
 fittings();fill();
 }
 export const skyline = (out)=>build(out,0);

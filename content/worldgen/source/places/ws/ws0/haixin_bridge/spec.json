@@ -7,16 +7,16 @@
   "quality": "medium-fi-exterior",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 113.3135591,
-    "latitude": 23.1111414
+    "longitude": 113.31357334638628,
+    "latitude": 23.110982938919832
   },
   "visualBrief": "Asymmetric inclined white rib and slender suspended pedestrian deck.",
   "referencePages": [
     "https://qualla.com/a/haixin-bridge-wp",
     "https://en.wikipedia.org/w/index.php?oldid=1312332418",
     "https://commons.wikimedia.org/wiki/File:Haixin_Bridge_(20210630).jpg",
-    "https://www.openstreetmap.org/way/1024168458",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/13349/7110.png"
+    "https://www.openstreetmap.org/way/1024168459",
+    "https://en.thnet.gov.cn/2025-03/13/c_1078481.htm"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
@@ -191,36 +191,36 @@
     }
   },
   "limitations": [
-    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 353 m.",
-    "Approximate model envelope 353 × 9 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
-    "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+    "Align the inclined rib and suspended walk with the mapped curved main span. Keep the landward ramps and parallel footpaths on their existing alignments.",
+    "The modeled deck follows 274 m of the crossing, with an estimated width of 15 m. The vertical profile is interpolated from the original authored controls. Structural depths, repeated bays, pier embedment and hidden details remain estimates.",
+    "The primary deck uses the documented maximum width. Set the estimated 6.7 m end elevation from the nearby Molen path and terrain heights. The remainder of the 488 m crossing is represented by native paths."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -176.5,
+      -122.3084716796875,
       -17.1299991607666,
-      -33.76008987426758
+      -67.81001281738281
     ],
     "max": [
-      177.3551483154297,
-      55.93986129760742,
-      4.042160987854004
+      122.515380859375,
+      55.92929458618164,
+      8.43278694152832
     ]
   },
   "size": [
-    353.8551483154297,
-    73.06986045837402,
-    37.80225086212158
+    244.8238525390625,
+    73.05929374694824,
+    76.24279975891113
   ],
   "mesh": {
-    "triangles": 49476,
-    "vertices": 99176,
-    "materials": 2,
-    "bytes": 4166040,
-    "sha256": "sha256:a0d4494680b2a2319fbce7036c01674da5957f971145bfc725b179ae53949d8d"
+    "triangles": 58224,
+    "vertices": 117344,
+    "materials": 3,
+    "bytes": 4925540,
+    "sha256": "sha256:e0d10a67fcfd81aa5dc9a3fa1cff4cf8d5affec3f5a17fbc280b7e1f7c101357"
   },
   "sharedSurfaces": [
     {
@@ -231,6 +231,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
       "uv": "repeats"
     }
   ],

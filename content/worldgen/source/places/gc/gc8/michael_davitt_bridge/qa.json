@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e369d36478f58305afb37bb8a02c288834a89b41fe7e134860627e0c4c9e0db6",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:ed73390ff5baa4d8c23d2ab9046e8d2301dce6db9ef62c9749bbb4733d19bfe2",
+    "sourceHash": "sha256:eacb64e006fa4baf54a730448054cf18d79e61321c2e7985c5708a606df7479c",
+    "runtimeHash": "sha256:c43860c6d173290527a6d1e0ae65d81b9ba5912ba2381a410f4ff22c398f2614",
+    "captureReportHash": "sha256:082160649ce85b67e460d3ec2737641ac324ae9791bbca68001a379739737f70",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "Two pale lattice arches flank the marked roadway. Both ends sit on wide block supports with darker feet."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:6f163de0e78efe95f4942fc240317442d9d6c6930c3d818f15fea26175cada52",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:8e62e20d85526bc548a2f5be047fc9c7f58a3251e09e4f231a10cffa265df72b",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:ed73390ff5baa4d8c23d2ab9046e8d2301dce6db9ef62c9749bbb4733d19bfe2",
     "sourceHash": "sha256:eacb64e006fa4baf54a730448054cf18d79e61321c2e7985c5708a606df7479c",
     "runtimeHash": "sha256:c43860c6d173290527a6d1e0ae65d81b9ba5912ba2381a410f4ff22c398f2614",
-    "placementHash": "sha256:3fea7764a8698fa4c5929fae3023516373dc674fbd14a1d8223620f61016b999",
     "placementId": "michael-davitt-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:347858ffa9054ac15dad4594a7c59cf779c7579860f30f79b1369317e6e78ed6",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/24669498. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is -1.21 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. Two pale lattice arches flank the marked roadway. Both ends sit on wide block supports with darker feet. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/24669498"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 66 m.",
     "Approximate model envelope 66 × 9 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 5 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:e369d36478f58305afb37bb8a02c288834a89b41fe7e134860627e0c4c9e0db6",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:8e62e20d85526bc548a2f5be047fc9c7f58a3251e09e4f231a10cffa265df72b",
+        "sourceHash": "sha256:eacb64e006fa4baf54a730448054cf18d79e61321c2e7985c5708a606df7479c",
+        "runtimeHash": "sha256:c43860c6d173290527a6d1e0ae65d81b9ba5912ba2381a410f4ff22c398f2614",
+        "placementHash": "sha256:3fea7764a8698fa4c5929fae3023516373dc674fbd14a1d8223620f61016b999",
+        "placementId": "michael-davitt-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/24669498. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is -1.21 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

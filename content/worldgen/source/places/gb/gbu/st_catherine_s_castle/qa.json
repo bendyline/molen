@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ab3077772b2f04786773ce0805608d9e47cc6bd3093735ecda89b936ebd80a8b",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4b9f68fa5ca50925577595f080657470c1e4117b71a5387e2a5483c1afb8429f",
+    "sourceHash": "sha256:64d6bc30c08a95458d386ce2896cb1e209228d65a3c8342bee9e2631de653c86",
+    "runtimeHash": "sha256:b56cbfb1ab9fc2fcf48caf05c5ee0323a6a93234d202bbf565468aa9427a5450",
+    "captureReportHash": "sha256:225678c3aec258e69208c7891be441616f0f53f6d68715e5705691e43a9ab0cd",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The D-shaped shell retains a curved head and flat rear. A transversal wall divides the two open areas, with a visible portal in the front views."
+    "notes": "A thick crenellated wall rounds one end of the enclosure. An inner partition has a dark arch facing the open yard."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:5f68178a6a4dc01ab9a408dabe64c7676ced20aaabad2ec11a67b8a9005b4878",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:4b9f68fa5ca50925577595f080657470c1e4117b71a5387e2a5483c1afb8429f",
     "sourceHash": "sha256:64d6bc30c08a95458d386ce2896cb1e209228d65a3c8342bee9e2631de653c86",
     "runtimeHash": "sha256:b56cbfb1ab9fc2fcf48caf05c5ee0323a6a93234d202bbf565468aa9427a5450",
-    "placementHash": "sha256:9ceeedf8ac5a875227b69cab52d2d86981c08487c5d0ef17fd38263f7af4e33f",
     "placementId": "st-catherine-s-castle",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:a889ec244160ab69b067a353d755a001f4a06f05146e47011ece4f8d8ce20504",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/245872264 and https://commons.wikimedia.org/wiki/File:Stcatherinescastle.jpg. Compared replacement area to the OSM outline. Mask overlap rose from 70.7% to 100.0%. This measures the cutout only. Grey-brown convex wall with distinct rectangular gun openings, standing above a much lower sloping terrace. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing st-catherine-s-castle terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A thick crenellated wall rounds one end of the enclosure. An inner partition has a dark arch facing the open yard. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/245872264"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:ab3077772b2f04786773ce0805608d9e47cc6bd3093735ecda89b936ebd80a8b",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The D-shaped shell retains a curved head and flat rear. A transversal wall divides the two open areas, with a visible portal in the front views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:4b9f68fa5ca50925577595f080657470c1e4117b71a5387e2a5483c1afb8429f",
+        "sourceHash": "sha256:64d6bc30c08a95458d386ce2896cb1e209228d65a3c8342bee9e2631de653c86",
+        "runtimeHash": "sha256:b56cbfb1ab9fc2fcf48caf05c5ee0323a6a93234d202bbf565468aa9427a5450",
+        "placementHash": "sha256:9ceeedf8ac5a875227b69cab52d2d86981c08487c5d0ef17fd38263f7af4e33f",
+        "placementId": "st-catherine-s-castle",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/245872264 and https://commons.wikimedia.org/wiki/File:Stcatherinescastle.jpg. Compared replacement area to the OSM outline. Mask overlap rose from 70.7% to 100.0%. This measures the cutout only. Grey-brown convex wall with distinct rectangular gun openings, standing above a much lower sloping terrace. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

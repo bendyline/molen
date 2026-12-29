@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:87aef80d7d3378757973376565fa159f69e30df9e5caedd18a5bc9e6b5df5582",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:c213ea96d0d8da03433a92b919e6d1ba7def0f4ada9bdb3fe53ae0824f30b79a",
+    "sourceHash": "sha256:d9fe1d924ea28c48ab457900d7f6509d166aa48cc61d0256778cae88b0903497",
+    "runtimeHash": "sha256:174e2a7d1ba16cf74b95d74a115082514f7ba4214c0c6c7114bca00873485e6e",
+    "captureReportHash": "sha256:381ca5cb476dedd39d56ecd1c70c2aa270e244aecb8733fd6932eb98b3a7a33f",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed the raised silhouette and ground plans of the castle and abbey revisions, the Dagu hangers, stadium trim, dome and spire transitions and museum and industrial rooflines. Interior cavern cutaways shown for library study only. Kirkstall arcade and tower are legible on the revised axis."
+    "notes": "Two unequal white arches flank a broad grey roadway. Straight hangers descend to the deck, and both ends rest on blocks."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:af78f36c344467af705f8e2ef81a977f7a1b3f676625ba25d30ade2f334d10c8",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:3cbea2523811006204e075c0b30d3bf58ac902a1baa9ec7212b823762cc024a4",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:c213ea96d0d8da03433a92b919e6d1ba7def0f4ada9bdb3fe53ae0824f30b79a",
     "sourceHash": "sha256:d9fe1d924ea28c48ab457900d7f6509d166aa48cc61d0256778cae88b0903497",
     "runtimeHash": "sha256:174e2a7d1ba16cf74b95d74a115082514f7ba4214c0c6c7114bca00873485e6e",
-    "placementHash": "sha256:af1a5ae24c6193a2552bb0a3e8d31383dee6fa8dea25dd5488d9a69e0572da93",
     "placementId": "dagu-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:47e0c74b1b28d5a20c6530fc25bd81bb8db6afe3098c4103835bd8c26c476635",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/96958208. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 7.09 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. Two unequal white arches flank a broad grey roadway. Straight hangers descend to the deck, and both ends rest on blocks. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/96958208"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 106 m.",
     "Approximate model envelope 106 × 30 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:87aef80d7d3378757973376565fa159f69e30df9e5caedd18a5bc9e6b5df5582",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed the raised silhouette and ground plans of the castle and abbey revisions, the Dagu hangers, stadium trim, dome and spire transitions and museum and industrial rooflines. Interior cavern cutaways shown for library study only. Kirkstall arcade and tower are legible on the revised axis."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:3cbea2523811006204e075c0b30d3bf58ac902a1baa9ec7212b823762cc024a4",
+        "sourceHash": "sha256:d9fe1d924ea28c48ab457900d7f6509d166aa48cc61d0256778cae88b0903497",
+        "runtimeHash": "sha256:174e2a7d1ba16cf74b95d74a115082514f7ba4214c0c6c7114bca00873485e6e",
+        "placementHash": "sha256:af1a5ae24c6193a2552bb0a3e8d31383dee6fa8dea25dd5488d9a69e0572da93",
+        "placementId": "dagu-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/96958208. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 7.09 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

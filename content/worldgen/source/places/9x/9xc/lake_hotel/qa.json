@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:857f1da20533f62bc14bd21e04cebeda76184ee3b6072b13e3c07f91c28ea06e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4252f39c7e8028b88a3b2901b7b1cdef7756cc808974f65659b2051aee2f3c57",
+    "sourceHash": "sha256:736e7dce98a82b15ffe17ee0f90929c2369e7340b8b8e20c7826ca8363867549",
+    "runtimeHash": "sha256:ad34cd080403d275849f261827da6f1469a10cef40717b5c39d89399effaad8d",
+    "captureReportHash": "sha256:613114b91af8e6e3526ea28c2fd40526da4fb9ce0227beb8e1a3c6b50332a61c",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked courtyard voids, continuous roof envelopes, museum elevations, and the plan and transition strips. Particularly clear profiles on Hilversum, Integratron and Devipuram."
+    "notes": "A long narrow wing extends well beyond a cluster of gables and shorter cross wings. Its window rows and roofline remain aligned along the length."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:46a3c53be76abfecdca762ae888ef9b80e4c0da86ded410e65954bb022ff4a60",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:57d02f0da58b7068900cf5bcae7c49f7d5007066aaf06541304d47758bffd2bd",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4252f39c7e8028b88a3b2901b7b1cdef7756cc808974f65659b2051aee2f3c57",
     "sourceHash": "sha256:736e7dce98a82b15ffe17ee0f90929c2369e7340b8b8e20c7826ca8363867549",
     "runtimeHash": "sha256:ad34cd080403d275849f261827da6f1469a10cef40717b5c39d89399effaad8d",
-    "placementHash": "sha256:3ddc3f1981628569be560a0a91125d80181e9ce967104110a447976c6de2f752",
     "placementId": "lake-hotel",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:4db9ae94c0ccde38dd8b532ec623f4b28b130ad5226ed88faf087a0ad4771380",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/198707070. Footprint, alignment and plan centre. Mapped bounds 220 × 74 m, label Lake Yellowstone Hotel. The anchor sample is 2368.12 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #238. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. A long narrow wing extends well beyond a cluster of gables and shorter cross wings. Its window rows and roofline remain aligned along the length. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/198707070"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Use the nearby mapped outline as plan control. 220 × 74 m plan, 12 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:857f1da20533f62bc14bd21e04cebeda76184ee3b6072b13e3c07f91c28ea06e",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked courtyard voids, continuous roof envelopes, museum elevations, and the plan and transition strips. Particularly clear profiles on Hilversum, Integratron and Devipuram."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:57d02f0da58b7068900cf5bcae7c49f7d5007066aaf06541304d47758bffd2bd",
+        "sourceHash": "sha256:736e7dce98a82b15ffe17ee0f90929c2369e7340b8b8e20c7826ca8363867549",
+        "runtimeHash": "sha256:ad34cd080403d275849f261827da6f1469a10cef40717b5c39d89399effaad8d",
+        "placementHash": "sha256:3ddc3f1981628569be560a0a91125d80181e9ce967104110a447976c6de2f752",
+        "placementId": "lake-hotel",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/198707070. Footprint, alignment and plan centre. Mapped bounds 220 × 74 m, label Lake Yellowstone Hotel. The anchor sample is 2368.12 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

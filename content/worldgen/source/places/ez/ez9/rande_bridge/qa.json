@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:35238fcd4b7cc0799e8de25ff3be93a81136de8630919a14162c808eebe6749a",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:7eca291de4e84208bb1451bf688a1da2eff905784cc8b7185d43d273221831a4",
+    "sourceHash": "sha256:325159e13b809f85e51dd16d260c333f4699f168c2c2a9d7e27f78c0e03d9d4d",
+    "runtimeHash": "sha256:c1f609565243f95ac2f158135c31c38680638384e10fa06c842dbfd2b0168d02",
+    "captureReportHash": "sha256:acd0dc6fec8a5d35bc62da889e70f439cc1e416dc176830923a717980ac2aa8c",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Two taller pylons distinguish the main crossing from the low curved approach. Fine stays are subtle in the light background and read best in profile."
+    "notes": "The long approach curves near one end. Two taller uprights stand along the straighter portion, with an open span between them."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:50137c1c2b5e2578ae8b3830890f9cff25a520d9b608717b7bb5eb13c5e87d33",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:9ab1fea67f16fd35f4c603e633be2155f383c05f24c85f5af1dda3af710b4eaf",
-    "sourceHash": "sha256:01920c7b32b2eb7d0842f8d224b49a17185fcadfc3470c86494253de8f85bd34",
-    "runtimeHash": "sha256:5b3036853cec748d890e39e22c8eddab960298008fe7e1f89380665b90df77ff",
-    "placementHash": "sha256:fea3914fb26fd17d6ee550f11512c4f3fe95225a70d016182de56d6179d9c414",
-    "placementId": "rande-bridge",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:7eca291de4e84208bb1451bf688a1da2eff905784cc8b7185d43d273221831a4",
+    "sourceHash": "sha256:325159e13b809f85e51dd16d260c333f4699f168c2c2a9d7e27f78c0e03d9d4d",
+    "runtimeHash": "sha256:c1f609565243f95ac2f158135c31c38680638384e10fa06c842dbfd2b0168d02",
+    "placementId": "rande-bridge",
+    "placementHash": "sha256:acf21cf1f4e9e76244bc8bda0c5a2e12c5803ae562ace621de8f8e41bb690b54",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/29016028 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184401104860, Ponte de Rande bounds -31, -473, 53, 308 m in local east and south offsets from story. The anchor sample is 55.1 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The long approach curves near one end. Two taller uprights stand along the straighter portion, with an open span between them. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/29016028"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -101.5 m east and 275 m south using the mapped reference. Local X heads 101.30257 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:35238fcd4b7cc0799e8de25ff3be93a81136de8630919a14162c808eebe6749a",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Two taller pylons distinguish the main crossing from the low curved approach. Fine stays are subtle in the light background and read best in profile."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:9ab1fea67f16fd35f4c603e633be2155f383c05f24c85f5af1dda3af710b4eaf",
+        "sourceHash": "sha256:01920c7b32b2eb7d0842f8d224b49a17185fcadfc3470c86494253de8f85bd34",
+        "runtimeHash": "sha256:5b3036853cec748d890e39e22c8eddab960298008fe7e1f89380665b90df77ff",
+        "placementHash": "sha256:fea3914fb26fd17d6ee550f11512c4f3fe95225a70d016182de56d6179d9c414",
+        "placementId": "rande-bridge",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/29016028 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184401104860, Ponte de Rande bounds -31, -473, 53, 308 m in local east and south offsets from story. The anchor sample is 55.1 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:5ccf6979626331ad1d80e436ac94fff98283c7ef8122c794b9805c5c0a6884d9",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d70045fe63ef869320d879fbb4974d332df3caa3c430b25eb624bdcff5e3b72a",
+    "sourceHash": "sha256:18e2185d3f6520c424dee6f6e9265b0ec09f23f7ef9eae5d3cd0c5381c7556a6",
+    "runtimeHash": "sha256:e9d9853612e95b4856657b1a0baa0758f2164138cc19ba2fd5adf34da37be5c2",
+    "captureReportHash": "sha256:a916096e7b2d1858ea1d0d82b3de59062f83033177ae11ecd3ebfcbe71be9008",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked falls with terrain courses, confirmed the fine white streams at Bridalveil, Della and Piedra Volada via larger frames. Compared roof plans, lighthouse bases, court and tower positions in the architecture views."
+    "notes": "Only the long red roof and central clock feature are conspicuous above the flat plane. The sheet gives little evidence of the wall heights or base. The eight additional views with the plane at the local terrain offset (-8.903 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:9cf7ceea05ac531b24e5ecbe50a74faa213575fba1b564e5f1d43ea8ec00fde4",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:119e34b97cae4303b330312c37d3f2ee8b632f0fbbea662bc007daf1b4e399f3",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d70045fe63ef869320d879fbb4974d332df3caa3c430b25eb624bdcff5e3b72a",
     "sourceHash": "sha256:18e2185d3f6520c424dee6f6e9265b0ec09f23f7ef9eae5d3cd0c5381c7556a6",
     "runtimeHash": "sha256:e9d9853612e95b4856657b1a0baa0758f2164138cc19ba2fd5adf34da37be5c2",
-    "placementHash": "sha256:400ff81f52ea8e16f8a70751e219f49f06d4813751cfbf17fa831a86f0bb19e0",
     "placementId": "wellington-barracks-hong-kong",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:461050be143ff823fbdedfc13f7aa45b9417859674648cfc5bd24ff487b1f342",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 14.75 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. Only the long red roof and central clock feature are conspicuous above the flat plane. The sheet gives little evidence of the wall heights or base. The eight additional views with the plane at the local terrain offset (-8.903 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/wellington-barracks-hong-kong-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Building extent estimated around the story point or nearest site axis. 110 × 21 m plan, 9 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:5ccf6979626331ad1d80e436ac94fff98283c7ef8122c794b9805c5c0a6884d9",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked falls with terrain courses, confirmed the fine white streams at Bridalveil, Della and Piedra Volada via larger frames. Compared roof plans, lighthouse bases, court and tower positions in the architecture views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:119e34b97cae4303b330312c37d3f2ee8b632f0fbbea662bc007daf1b4e399f3",
+        "sourceHash": "sha256:18e2185d3f6520c424dee6f6e9265b0ec09f23f7ef9eae5d3cd0c5381c7556a6",
+        "runtimeHash": "sha256:e9d9853612e95b4856657b1a0baa0758f2164138cc19ba2fd5adf34da37be5c2",
+        "placementHash": "sha256:400ff81f52ea8e16f8a70751e219f49f06d4813751cfbf17fa831a86f0bb19e0",
+        "placementId": "wellington-barracks-hong-kong",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 14.75 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

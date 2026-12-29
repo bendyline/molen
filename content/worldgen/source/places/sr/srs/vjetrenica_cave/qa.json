@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e9d386e446c51c5a67c964f2376f74c3ee987bd57a9bcce48e4d418c77691021",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1974f8f29b6a1ff23118a87df7286c8d806b6eca6e8cd5245bb946b8df77c84c",
+    "sourceHash": "sha256:720f692f52f850da1b03f47ee109baaf430b51ac4d6c832c8a409a1ae56f14f6",
+    "runtimeHash": "sha256:89f5782f89707e6d0afdb7666f7928726b5e70ad2556e4a2a882f9b4d989cf58",
+    "captureReportHash": "sha256:b62bff1073165909953103ba8303d0cef16b4bb149104afd76d04d997e71e913",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The path, rails and steps lead into a recessed gate. Behind the entry rocks the stepped pale sheet is visible from the upper views. Trees and boulders merge at coarse levels."
+    "notes": "A low, rippled rock surface has a wavy green fringe and dark underside. The flat view gives little sense of the hillside or entrance depth. The eight additional views with the plane at the local terrain offset (-3.716 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:c24bb116d98620698fbe7ff5fb716281a2b9823a3425dc3604b514ee4ec15ded",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:1974f8f29b6a1ff23118a87df7286c8d806b6eca6e8cd5245bb946b8df77c84c",
     "sourceHash": "sha256:720f692f52f850da1b03f47ee109baaf430b51ac4d6c832c8a409a1ae56f14f6",
     "runtimeHash": "sha256:89f5782f89707e6d0afdb7666f7928726b5e70ad2556e4a2a882f9b4d989cf58",
-    "placementHash": "sha256:d41a6c9051fc2803d0c98fbc831f8d21f3521fea7137a02517fd218d8654ace5",
     "placementId": "vjetrenica-cave",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:da508e8619b00329992f64d35a778d2129303baa44ae027481118c62a0310d84",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/node/1607521748 and https://commons.wikimedia.org/wiki/File:Vjetrenica_Cave.JPG. The opening sits behind the paved approach on a low irregular brow. The rear must blend into the bank. Gate position and slope are estimates. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing vjetrenica-cave terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A low, rippled rock surface has a wavy green fringe and dark underside. The flat view gives little sense of the hillside or entrance depth. The eight additional views with the plane at the local terrain offset (-3.716 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/node/1607521748"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Assume a 9 m opening with a broad vault and a 2.6 m visitor path. The gate, rails and step counts illustrate the threshold."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:e9d386e446c51c5a67c964f2376f74c3ee987bd57a9bcce48e4d418c77691021",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The path, rails and steps lead into a recessed gate. Behind the entry rocks the stepped pale sheet is visible from the upper views. Trees and boulders merge at coarse levels."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:1974f8f29b6a1ff23118a87df7286c8d806b6eca6e8cd5245bb946b8df77c84c",
+        "sourceHash": "sha256:720f692f52f850da1b03f47ee109baaf430b51ac4d6c832c8a409a1ae56f14f6",
+        "runtimeHash": "sha256:89f5782f89707e6d0afdb7666f7928726b5e70ad2556e4a2a882f9b4d989cf58",
+        "placementHash": "sha256:d41a6c9051fc2803d0c98fbc831f8d21f3521fea7137a02517fd218d8654ace5",
+        "placementId": "vjetrenica-cave",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/node/1607521748 and https://commons.wikimedia.org/wiki/File:Vjetrenica_Cave.JPG. The opening sits behind the paved approach on a low irregular brow. The rear must blend into the bank. Gate position and slope are estimates. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

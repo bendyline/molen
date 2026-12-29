@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a8969f6f77173e3caf9ccbed2c6995f19065d80a3322186b24f309b6aeb8264d",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:11211f515a363dc136b08ead8c2c8bfb6697993106a800320ddbaf8e9dff241f",
+    "sourceHash": "sha256:ddef1cea83243960e7cd67e4710e38fb9267d396a62022465a6047c9f68866f4",
+    "runtimeHash": "sha256:808e6c9381c7627ac00092c6f77fd3ad6240352666f8cbe30597cc8feddf334f",
+    "captureReportHash": "sha256:ce6278142ffa64f507720cabc2e7fad67f2a2646e9d294d9a265b67a944fc231",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Compared the stadium, track and theatrical roof outlines against the overhead placement and oblique views, including the double pyramids, clock turrets, sign blades and pitched roofs. Checked cutbacks between detail tiers."
+    "notes": "A small central tower rises from what looks like a thin white comb-shaped outline. The main building walls are largely hidden by the preview plane. The eight additional views with the plane at the local terrain offset (-12.118 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:a5eb56110510fdede0246668e8bc339df6d8e58e976ce6d4de6fb4f043a98eac",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:26389160b718c289f165cca398d0cbcaf37572ae1eb8c243e32a8e3eaec44a3d",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:11211f515a363dc136b08ead8c2c8bfb6697993106a800320ddbaf8e9dff241f",
     "sourceHash": "sha256:ddef1cea83243960e7cd67e4710e38fb9267d396a62022465a6047c9f68866f4",
     "runtimeHash": "sha256:808e6c9381c7627ac00092c6f77fd3ad6240352666f8cbe30597cc8feddf334f",
-    "placementHash": "sha256:71b3abf3d2c3bf620080445bb694f2d7a49ec75fd872e85d43d57ff862a5d745",
     "placementId": "po-leung-kuk-museum",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:d6479d8cd7b351c4262fb88ecbc99be6b349fa02180a7fbbf215311afbe38564",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/199306861. Footprint, alignment and plan centre. Mapped bounds 83 × 37 m, height tag 8 m. The anchor sample is 29.89 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. A small central tower rises from what looks like a thin white comb-shaped outline. The main building walls are largely hidden by the preview plane. The eight additional views with the plane at the local terrain offset (-12.118 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/199306861"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Unlabelled footprint selected by proximity and form. 83 × 37 m plan, 12 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:a8969f6f77173e3caf9ccbed2c6995f19065d80a3322186b24f309b6aeb8264d",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Compared the stadium, track and theatrical roof outlines against the overhead placement and oblique views, including the double pyramids, clock turrets, sign blades and pitched roofs. Checked cutbacks between detail tiers."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:26389160b718c289f165cca398d0cbcaf37572ae1eb8c243e32a8e3eaec44a3d",
+        "sourceHash": "sha256:ddef1cea83243960e7cd67e4710e38fb9267d396a62022465a6047c9f68866f4",
+        "runtimeHash": "sha256:808e6c9381c7627ac00092c6f77fd3ad6240352666f8cbe30597cc8feddf334f",
+        "placementHash": "sha256:71b3abf3d2c3bf620080445bb694f2d7a49ec75fd872e85d43d57ff862a5d745",
+        "placementId": "po-leung-kuk-museum",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/199306861. Footprint, alignment and plan centre. Mapped bounds 83 × 37 m, height tag 8 m. The anchor sample is 29.89 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

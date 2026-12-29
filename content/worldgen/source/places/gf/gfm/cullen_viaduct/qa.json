@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d1c2c77ee933c78f7f5bb21b209035ed73d1e6d3fa5bf7422299b1d9e07d3e4b",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:3287156200e213095579c4e575aad9d7add74d7ef6d06d7f6fa8850f48b9b8ef",
+    "sourceHash": "sha256:4f4c4733f368b452445a3ca1992ae0ded4c8daac58cfb008612c603f6ad9cd5c",
+    "runtimeHash": "sha256:3c95a682cf7d5ced60088571b20ec06d247b3bd4d21fbe07c0b40f05802428e5",
+    "captureReportHash": "sha256:e78507d8fa1b338a8d02421cbe81f609382fc82d46c7807965e80fc58483112e",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "The long brown arcade has repeated clear openings below a straight deck. Both terminal piers appear in profile. Checked the updated footprint bounds in the geographic frames."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:b17abc6e8c74dc5f91e6b86992ca396023262ecf467036abf79435d37684a00e",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:c808dbcaf15e2845f0c041a29eece838a940aa8f7dbb1b5028d06059d2cd1935",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:3287156200e213095579c4e575aad9d7add74d7ef6d06d7f6fa8850f48b9b8ef",
     "sourceHash": "sha256:4f4c4733f368b452445a3ca1992ae0ded4c8daac58cfb008612c603f6ad9cd5c",
     "runtimeHash": "sha256:3c95a682cf7d5ced60088571b20ec06d247b3bd4d21fbe07c0b40f05802428e5",
-    "placementHash": "sha256:f4140e0d0e5dd26f1338ede1e275c298e9aa1138f1ebb5ff9a7a80aacf5feff3",
     "placementId": "cullen-viaduct",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:d2909687e0c683dc82ba0c026d50945c0074e5c909dc1f9e5543b942ee351c16",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/39860178. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 11.05 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Warm stone coastal railway viaduct converted to a path. Follow the main path along the stone viaduct and retain its approach paths. Mapped controls from Qualla world 2026-10. Geographic overview, plan and oblique views use a flat reference. The long brown arcade has repeated clear openings below a straight deck. Both terminal piers appear in profile. Checked the updated footprint bounds in the geographic frames. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/39860178"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,107 @@
   "limitations": [
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 204 m.",
     "Approximate model envelope 204 × 5.4 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 24 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:d1c2c77ee933c78f7f5bb21b209035ed73d1e6d3fa5bf7422299b1d9e07d3e4b",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:c808dbcaf15e2845f0c041a29eece838a940aa8f7dbb1b5028d06059d2cd1935",
+        "sourceHash": "sha256:4f4c4733f368b452445a3ca1992ae0ded4c8daac58cfb008612c603f6ad9cd5c",
+        "runtimeHash": "sha256:3c95a682cf7d5ced60088571b20ec06d247b3bd4d21fbe07c0b40f05802428e5",
+        "placementHash": "sha256:f4140e0d0e5dd26f1338ede1e275c298e9aa1138f1ebb5ff9a7a80aacf5feff3",
+        "placementId": "cullen-viaduct",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/39860178. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 11.05 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:3287156200e213095579c4e575aad9d7add74d7ef6d06d7f6fa8850f48b9b8ef",
+        "sourceHash": "sha256:4f4c4733f368b452445a3ca1992ae0ded4c8daac58cfb008612c603f6ad9cd5c",
+        "runtimeHash": "sha256:3c95a682cf7d5ced60088571b20ec06d247b3bd4d21fbe07c0b40f05802428e5",
+        "captureReportHash": "sha256:2dd9c8c4985c0b0746bb55f33e58de85ae514eba5bf194991df82a007d7b1067",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "A sequence of round masonry arches carries the narrow deck. The piers broaden at their feet and follow a nearly straight alignment."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:3287156200e213095579c4e575aad9d7add74d7ef6d06d7f6fa8850f48b9b8ef",
+        "sourceHash": "sha256:4f4c4733f368b452445a3ca1992ae0ded4c8daac58cfb008612c603f6ad9cd5c",
+        "runtimeHash": "sha256:3c95a682cf7d5ced60088571b20ec06d247b3bd4d21fbe07c0b40f05802428e5",
+        "placementId": "cullen-viaduct",
+        "placementHash": "sha256:2d8d6437f3a0f6138c80436d31bda2c055d27e31d0cadce17967c2df59d35b1f",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A sequence of round masonry arches carries the narrow deck. The piers broaden at their feet and follow a nearly straight alignment. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/39860178"
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:3287156200e213095579c4e575aad9d7add74d7ef6d06d7f6fa8850f48b9b8ef",
+        "sourceHash": "sha256:4f4c4733f368b452445a3ca1992ae0ded4c8daac58cfb008612c603f6ad9cd5c",
+        "runtimeHash": "sha256:3c95a682cf7d5ced60088571b20ec06d247b3bd4d21fbe07c0b40f05802428e5",
+        "captureReportHash": "sha256:da8dfe8bedbd58f30724dc3689686c62c0490712ba2a0fdab35cb9dd28e33d52",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The long brown arcade has repeated clear openings below a straight deck. Both terminal piers appear in profile."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:3287156200e213095579c4e575aad9d7add74d7ef6d06d7f6fa8850f48b9b8ef",
+        "sourceHash": "sha256:4f4c4733f368b452445a3ca1992ae0ded4c8daac58cfb008612c603f6ad9cd5c",
+        "runtimeHash": "sha256:3c95a682cf7d5ced60088571b20ec06d247b3bd4d21fbe07c0b40f05802428e5",
+        "placementId": "cullen-viaduct",
+        "placementHash": "sha256:5b5497f39afc797d5b0fa075d96937ec3361f429c7fd18ce0f439d42e38a8543",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Warm stone coastal railway viaduct converted to a path. Follow the main path along the stone viaduct and retain its approach paths. Mapped controls from Qualla world 2026-10. Geographic overview, plan and oblique views use a flat reference. The long brown arcade has repeated clear openings below a straight deck. Both terminal piers appear in profile. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/39860178"
+      }
+    }
   ]
 }

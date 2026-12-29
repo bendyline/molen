@@ -52,13 +52,13 @@ export const site={
   "title": "Mağlova Aqueduct",
   "description": "Mağlova's two tiers of eight stone arches, deep tapered buttresses and upper channel.",
   "anchor": [
-    28.89338829,
-    41.1359441
+    28.89337731019596,
+    41.13594601851191
   ],
-  "heading": -76.93845,
+  "heading": -76.57644816868309,
   "estimates": [
-    "Offset from the story by -4 m east and -6 m south using the mapped reference. Local X heads -76.93845 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+    "Retain the full water channel and its two tiers of eight arches. Separate the pedestrian crossing from the roof in both the model and the transport controls.",
+    "Use an estimated 43 m crown elevation above sea level and put the walk 13.35 m below. Retain the original arch dimensions. The tunnel steps on way 963345859 meet transverse paths at both ends. Portal clearances, tread counts, elevations and stone details are estimated."
   ],
   "sources": [
     {
@@ -72,14 +72,33 @@ export const site={
       "facts": "Reference article identified in the Qualla story for Mağlova Aqueduct."
     },
     {
-      "url": "https://www.openstreetmap.org/way/1033475878",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185405564710, path bounds -25, -90, 15, 79 m in local east and south offsets from story."
+      "url": "https://www.openstreetmap.org/way/1033475879",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped path and intermediate connectors in Qualla world 2026-10. The vector tile does not supply the element revision."
     },
     {
-      "url": "https://www.openstreetmap.org/way/1033475871",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185405564703, Mağlova Kemeri bounds 1, -33, 1, -33 m in local east and south offsets from story."
+      "url": "https://www.openstreetmap.org/way/1033475883",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped path and intermediate connectors in Qualla world 2026-10. The vector tile does not supply the element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/963345859",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped path and intermediate connectors in Qualla world 2026-10. The vector tile does not supply the element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/963345861",
+      "date": "2026-12-29",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped path and intermediate connectors in Qualla world 2026-10. The vector tile does not supply the element revision."
+    },
+    {
+      "url": "https://islamansiklopedisi.org.tr/moglova-kemeri",
+      "license": "Descriptive geographic facts only.",
+      "facts": "The historic aqueduct has a pedestrian passage and small entry and exit openings. The dam reservoir covers the lower part."
     }
   ],
   "deck": [
@@ -95,14 +114,17 @@ export const site={
     ]
   ],
   "width": 4.7,
-  "fitEndpoints": true,
+  "fitEndpoints": false,
   "bridgeFeatureIds": [
+    35185405564711,
+    1033475879,
     35185405564710,
     1033475878
-  ]
+  ],
+  "elevation": 43
 };
 const form={"h":35,"g":1.73,"mode":"stone","paint":"ae9271"};
-export function build(out,d){
+function draw(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -111,7 +133,56 @@ export function build(out,d){
 
  // Measure generated triangles while choosing the number of real fittings at each distance.
  let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
+ // Remove only the stair interiors. The outer portals meet two transverse
+ // paths at the ends of the mapped tunnel stairs. Cut the masonry along
+ // the clear envelope of each run before adding the treads and jambs.
+ const bores=[
+  [-99,-13.6,-1.17,-87.8,-6.18,1.17],
+  [-99,-8.69,-12,-96.44,-6.18,12],
+  [86.3,-19.38,-1.17,104.67,-10.69,1.17],
+  [102.1,-19.16,-12,104.67,-16.59,12]
+ ];
+ const clip=(ring,idx,axis,limit,sign)=>{
+   const a=[],b=[];
+   for(let i=0;i<ring.length;i++){
+    const p=ring[i],q=ring[(i+1)%ring.length],v=(p[axis]-limit)*sign,w=(q[axis]-limit)*sign;
+    if(v>=0)a.push(p);
+    if(v<=0)b.push(p);
+    if(v*w<0){
+      const x=p.map((u,j)=>j===axis?limit:u+(q[j]-u)*v/(v-w));
+      a.push(x);b.push(x)
+    }
+   }
+   return [a,b]
+ };
+ const cut=(ring,hole)=>{
+   if([0,1,2].some(i=>ring.every(p=>p[i]<hole[i])||ring.every(p=>p[i]>hole[i+3])))return [ring]
+   let visible=[];
+   for(let i=0;i<6&&ring.length>2;i++){
+    let [inside,outside]=clip(ring,i,i%3,hole[i],i<3?1:-1);
+    if(outside.length>2)visible.push(outside);
+    ring=inside
+   }
+   return visible
+ };
+ const count=name=>(slot,ref,pts,n,uv,col)=>{
+  // At skyline distance the outside buttresses establish the silhouette.
+  // Omit internal surfaces between the arch heads, pier bases and deck.
+  if(d===0 && (pts.every(p=>p[1]===-35)||pts.every(p=>p[1]===-14.31)||pts.every(p=>Math.abs(p[1]+1.64)<1e-7)))return
+  if(open){
+    let polygons=[pts]
+    for(let bore of bores)polygons=polygons.flatMap(ring=>cut(ring,bore))
+    for(let ring of polygons){
+      if(ring===pts){used+=pts.length-2;writer[name](slot,ref,pts,n,uv,col);continue}
+      for(let i=2;i<ring.length;i++){
+       const t=[ring[0],ring[i-1],ring[i]],a=t[1].map((x,j)=>x-t[0][j]),b=t[2].map((x,j)=>x-t[0][j]);
+       if(Math.hypot(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])<.0001)continue;
+       used++;writer.addTriangle(slot,ref,t,n,[[0,0],[1,0],[1,1]],col)
+      }
+    }
+  }else{used+=pts.length-2;writer[name](slot,ref,pts,n,uv,col)}
+ };
+ let open=true;
  out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
  const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
  
@@ -135,9 +206,15 @@ export function build(out,d){
  line(w,0,-g,g,canal?G:wood?oak:stone?Q:S,'base')
  const pier=(x,dx,depth=w*.83,height=h,drop=g,stone=false)=>{
  let [u,y,z]=at(x),top=y-drop,slot=stone?'stone':'base';
- b(u,-height,z,dx,height+top+.09,depth,stone?ink:A,slot)
+ if(drop===g && Math.abs(x)<115){
+   // Stone jambs and lintel around the traversable opening. The deck rests
+   // on the lower arcade so no solid wall intersects the pedestrian line.
+   const throat=2.34,side=(depth-throat)/2
+   for(const sign of sides)b(u,-height,z+sign*(throat+side)*.5,dx,3.62,side,ink,slot)
+   b(u,-10.71,z,dx,10.71+top+.09,depth,ink,slot)
+  }else b(u,-height,z,dx,height+top+.09,depth,stone?ink:A,slot)
  let step=Math.min(1.36,dx*.31);
- defer(0,24,()=>{b(u,top-step,z,dx*1.26,step+.12,depth*1.16,stone?P:Q,slot);b(u,-height-.13,z,dx*1.34,step,depth*1.19,I,slot)})
+ defer(0,24,()=>{b(u,top-step,z,dx*1.26,step+.12,depth*1.16,stone?P:Q,slot);b(u,-height-.13,z,dx*1.34,drop===g?.48:step,depth*1.19,I,slot)})
  for(let s of sides){
  defer(2,12,()=>b(u,-height,z+s*depth*.496,dx*.66,height+top,.23,stone?P:S,slot))
  let M=Math.min(66,Math.ceil((height+top)/(stone?.51:1.38)));
@@ -194,7 +271,7 @@ export function build(out,d){
  const arcade=(widths,rise,drop=g,depth=w,foot=h,pointed=0,heavy=.19,kind='stone')=>{
  let total=widths.reduce((a,b)=>a+b,0),start=-total/2;
  const big=widths.length>=5;
- let n=big?[4,10,21,35][d]:[8,16,29,47][d];
+ let n=big?[2,10,21,35][d]:[8,16,29,47][d];
  for(let i=0;i<widths.length;i++){
  let dl=widths[i],x0=start,dh=Array.isArray(rise)?rise[i]:rise,t=dh+drop,pr=pointed===2&&i===1?1:pointed===1?.4:0;
  const edge=(i,j=0,s=1,u=0)=>{
@@ -204,9 +281,9 @@ export function build(out,d){
  const P=j=>[edge(j,0,1),edge(j,0,-1),at(x0+dl*j/n,-drop+.058,-depth*.5),at(x0+dl*j/n,-drop+.058,depth*.5)];
  for(let j=0;j<n;j++){
  let a=P(j),c=P(j+1);
- for(let u=0;u<4;u++){let k=(u+1)%4;tri(out,kind,a[u],a[k],c[k],ink);tri(out,kind,a[u],c[k],c[u],ink)}
- if(!j)quad4(out,kind,...a.reverse(),ink);
- if(j===n-1)quad4(out,kind,...c,ink);
+ for(let u=0;u<4;u++){if(d===0&&u===2&&drop===g)continue;let k=(u+1)%4;tri(out,kind,a[u],a[k],c[k],ink);tri(out,kind,a[u],c[k],c[u],ink)}
+ if(d>0&&!j)quad4(out,kind,...a.reverse(),ink);
+ if(d>0&&j===n-1)quad4(out,kind,...c,ink);
  for(let s of sides){
  let H=Math.min(.73,dl*.037+.117);
  defer(3,12,()=>bar(edge(j,H*.36,s,.041),edge(j+1,H*.36,s,.041),.214,shade(ink,1.24),kind,H))
@@ -238,7 +315,7 @@ export function build(out,d){
  }
  let thick=dl*heavy;
  pier(x0,thick,depth*1.039,foot,drop,kind==='stone')
- if(i>0)for(let s of sides){
+ if(i>0 && drop!==g)for(let s of sides){
  let [x,y,z]=at(x0,0,s*depth*.486);
  let low=-foot,high=Math.max(low+.411,y-drop-dh*.58);
  defer(1,28,()=>l(x,z,[[low-.125,thick*.62,thick*.78],[high,thick*.571,thick*.68],[high+.65,thick*.421,thick*.44]],shade(ink,.87),kind,5))
@@ -248,8 +325,30 @@ export function build(out,d){
  }
  };
 let W0=[28,29.8,34.6,36.1,36.1,34.6,29.8,28];arcade(W0,[6.81,7.43,8.2,8.5,8.5,8.2,7.43,6.81],g,w,14.31,0,.39);arcade(W0,[9.1,8.84,11.8,12.25,12.25,11.8,8.84,9.1],13.56,w*1.18,h,0,.4);
- let u=-L/2;for(let i=0;i<7;i++){u+=W0[i];for(let s of sides){let x=u;bar(at(x,-h,s*6.11),at(x,-10,s*1.57),6.72,P,'stone',4.41)}}
+ let u=-L/2;for(let i=0;i<7;i++){u+=W0[i];for(let s of sides){let x=u;bar(at(x,-h,s*6.11),at(x,-13.64,s*2.86),6.72,P,'stone',4.41)}}
  
+ // Lower walkway between the stone jambs. Stone edging appears on
+ // the open spans. Keep the outer channel and its parapets above.
+ b(-.75,-13.77,0,174.6,.42,2.25,Q,'stone')
+ for(const sign of sides){
+  defer(1,12,()=>b(-.75,-13.38,sign*1.075,174.6,.41,.11,P,'stone'))
+  defer(2,12,()=>b(-.75,-13,sign*1.075,174.6,.1,.14,Q,'stone'))
+ }
+// Each run meets the mapped bank path at its own terrain elevation.
+ // The outermost tread extends through the two sides of the stone pier.
+ open=false;
+ for(const [a,h,v,w,t] of [[-88.05,-8.53,-96.44,-97.72,28],[86.55,-19,102.1,103.385,33]]){
+   const rise=(h+13.35)/t,dx=(v-a)/t
+   const edge=d===0?0:.195
+   bar([a,-13.53-edge,0],[v,h-.18-edge,0],2.26,Q,'stone',.36)
+   if(d>0)for(let i=0;i<t;i++)b(a+dx*(i+.5),-13.69+(i+.5)*rise,0,Math.abs(dx)+.002,.34,2.26,P,'stone')
+   b(w,h-1.17,0,2*Math.abs(w-v),1.17,5.8,P,'stone')
+   if(d>0){
+     for(let sign of sides)b((v+a)*.5,-19.26,sign*1.15,Math.abs(v-a),h< -13?8.64:13.08,.137,ink,'stone')
+     b((v+a)*.5,h< -13?-10.79:-6.28,0,Math.abs(v-a),.19,2.33,P,'stone')
+   }
+ }
+ open=true;
  // Photo-referenced detailing relative to the mapped deck alignment.
  {
  const flange=C('d5c4aa'),primary=ink,depth0=g;
@@ -271,6 +370,9 @@ let W0=[28,29.8,34.6,36.1,36.1,34.6,29.8,28];arcade(W0,[6.81,7.43,8.2,8.5,8.5,8.
  fittings();fill()
 }
 
+// Face the exposed backs of the shell and supports toward the viewer.
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+export const build = outward(draw, { maxTriangles: [1000,4000,16000,64000], dropUnseen: true });
 export const skyline = (out)=>build(out,0);
 export const district = (out)=>build(out,1);
 export const street = (out)=>build(out,2);

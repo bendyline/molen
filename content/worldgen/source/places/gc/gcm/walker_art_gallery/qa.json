@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:6aa95fa026dbcaf3c8da212411973ce49f6b16dd9c964f586b283e4d90524bd7",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:629eed2645386c16eb94cc606534c7771828a6c1991717f91cf0ff375b0461b7",
+    "sourceHash": "sha256:fc6df240e846336a94266723894c6aa534ab431df588483e333e6f8752ca80f8",
+    "runtimeHash": "sha256:d9610cf01d223f2cfb27e75afa042ae49b5830f9110c4550983474e8f657296e",
+    "captureReportHash": "sha256:6ae68c454a3fa4e575e6751eccb819a81b9ae327eaa825f74610553853f681c6",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Multiple ranges around narrow gaps."
+    "notes": "The stepped gray wings read as a cluster around open gaps. In plan, the long rear section appears separated from the larger front volumes. The eight additional views with the plane at the local terrain offset (-8.501 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:e1561112447153844f28a86b94316e7a1224cd3ba10f28d2f65615828cd2d9f7",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:629eed2645386c16eb94cc606534c7771828a6c1991717f91cf0ff375b0461b7",
     "sourceHash": "sha256:fc6df240e846336a94266723894c6aa534ab431df588483e333e6f8752ca80f8",
     "runtimeHash": "sha256:d9610cf01d223f2cfb27e75afa042ae49b5830f9110c4550983474e8f657296e",
-    "placementHash": "sha256:432ff9d16784e5b5d74e1ad211065fcf834361adea45b267a97370b5811f05b5",
     "placementId": "walker-art-gallery",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:66fca890dc6916b3ac6835da5f2d35b1bfb930757ac4d4620fc47e1fa69ec56c",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/974801231 and https://commons.wikimedia.org/wiki/File:Front_of_Walker_Art_Gallery_2017.jpg. Expanded placement bounds by up to 0.269 m to enclose the rotated extents of the four levels. Existing cutout retained. Strong dark triangular pediment above a large gray stone four-column portico. Deeply banded lower wings frame the steps. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Adopt the shared ground height at the overlapping bases with Qualla #1425. Geographic overview, plan and oblique views use a flat reference. The stepped gray wings read as a cluster around open gaps. In plan, the long rear section appears separated from the larger front volumes. The eight additional views with the plane at the local terrain offset (-8.501 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/974801231"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 16 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:6aa95fa026dbcaf3c8da212411973ce49f6b16dd9c964f586b283e4d90524bd7",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Multiple ranges around narrow gaps."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:629eed2645386c16eb94cc606534c7771828a6c1991717f91cf0ff375b0461b7",
+        "sourceHash": "sha256:fc6df240e846336a94266723894c6aa534ab431df588483e333e6f8752ca80f8",
+        "runtimeHash": "sha256:d9610cf01d223f2cfb27e75afa042ae49b5830f9110c4550983474e8f657296e",
+        "placementHash": "sha256:432ff9d16784e5b5d74e1ad211065fcf834361adea45b267a97370b5811f05b5",
+        "placementId": "walker-art-gallery",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/974801231 and https://commons.wikimedia.org/wiki/File:Front_of_Walker_Art_Gallery_2017.jpg. Expanded placement bounds by up to 0.269 m to enclose the rotated extents of the four levels. Existing cutout retained. Strong dark triangular pediment above a large gray stone four-column portico. Deeply banded lower wings frame the steps. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

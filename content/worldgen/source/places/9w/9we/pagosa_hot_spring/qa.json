@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e55770a573e79b74223fb977f33fc76277df8b8bc01e0ea833151375fc1f6302",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d0719c3436abd1b0ba7c329f784e7e9d1901d185221d2e04dabd46b462f6d532",
+    "sourceHash": "sha256:796adf280655dd73945ea66119f7ee994b32a88cdbfbd620c258d3e595db0d97",
+    "runtimeHash": "sha256:7df5e37169a333ae21fdac2d7a1aa7256cf48fdb260675a63a61c4ff67612c75",
+    "captureReportHash": "sha256:c1d3571df9bdae9c830ecd94875d8b753fcaaa3a28f3709bf37863bd3feb242a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The central upwelling, irregular pale rim, and short outlet read clearly above and at street distance. The close frame shows successive tiers of blue. At distance the bubbles merge with the dark center."
+    "notes": "Nested turquoise bands surround a cluster of pale bubbles. A stepped outlet crosses the low rim, with no adjoining terrain to show drainage."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:43d491501a7f09d95c12ef809d33e139d1d79da8b90dbc28ffaf1ee60acf1aaa",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:d0719c3436abd1b0ba7c329f784e7e9d1901d185221d2e04dabd46b462f6d532",
     "sourceHash": "sha256:796adf280655dd73945ea66119f7ee994b32a88cdbfbd620c258d3e595db0d97",
     "runtimeHash": "sha256:7df5e37169a333ae21fdac2d7a1aa7256cf48fdb260675a63a61c4ff67612c75",
-    "placementHash": "sha256:d638c25a5180183442565ab34301fb483df6a33c7554ea0fc0f35bb87388af62",
     "placementId": "pagosa-hot-spring",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:67bb5920a57de01e269e3f9437ead15cc0f4872115becfa2764c167831d37baf",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/node/5673809772 and https://commons.wikimedia.org/wiki/File:Pagosa_Hot_Springs_-_The_Mother_Spring.jpg. Expanded placement bounds by up to 0.003 m to enclose the rotated extents of the four levels. Existing cutout retained. A turquoise pool receives water over stepped pale mineral rims with darker ochre streaks, ridged faces and small overhanging lips. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing pagosa-hot-spring terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Nested turquoise bands surround a cluster of pale bubbles. A stepped outlet crosses the low rim, with no adjoining terrain to show drainage. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/node/5673809772"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "The basin and upwelling illustrate the local springs at the mapped source. Assume a 12 m surface pool with several thin mineral rims. No subsurface depth or bath facilities are modeled."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:e55770a573e79b74223fb977f33fc76277df8b8bc01e0ea833151375fc1f6302",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The central upwelling, irregular pale rim, and short outlet read clearly above and at street distance. The close frame shows successive tiers of blue. At distance the bubbles merge with the dark center."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:d0719c3436abd1b0ba7c329f784e7e9d1901d185221d2e04dabd46b462f6d532",
+        "sourceHash": "sha256:796adf280655dd73945ea66119f7ee994b32a88cdbfbd620c258d3e595db0d97",
+        "runtimeHash": "sha256:7df5e37169a333ae21fdac2d7a1aa7256cf48fdb260675a63a61c4ff67612c75",
+        "placementHash": "sha256:d638c25a5180183442565ab34301fb483df6a33c7554ea0fc0f35bb87388af62",
+        "placementId": "pagosa-hot-spring",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/node/5673809772 and https://commons.wikimedia.org/wiki/File:Pagosa_Hot_Springs_-_The_Mother_Spring.jpg. Expanded placement bounds by up to 0.003 m to enclose the rotated extents of the four levels. Existing cutout retained. A turquoise pool receives water over stepped pale mineral rims with darker ochre streaks, ridged faces and small overhanging lips. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

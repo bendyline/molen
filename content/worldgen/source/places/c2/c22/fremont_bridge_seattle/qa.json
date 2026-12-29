@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:004dbd4cf1371d43efb76b3afb3c9a00bac8d2ab821b735d4a93b3c60edd6d83",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0f8a66db70464251f46bbcadcc8d9e602beec0a56b6552660d21a5819bd1af98",
+    "sourceHash": "sha256:e448e6c778f426900af69cc8f57e778e1c4d239a23eca71361e0214c7c72fb22",
+    "runtimeHash": "sha256:a80a88a0c328c6661c08cc015030eaa2a151fbe148ea5e036b06535abb6b52ae",
+    "captureReportHash": "sha256:5a9c1c8562975c22c967fe4296f765e3aac79403afc9067a83a680c021324787",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "Small red control houses flank the shallow rise in the blue-grey deck. Both support pairs are visible in the angled views."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:72d665a28b4514886e5cda8eb71fe0f87cef4ddf7ac238fe90d438c1259733e7",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:a0aed8799d819e8f5be6193213c9eb1b82f6fde937449ffdbb62cefcd102462f",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0f8a66db70464251f46bbcadcc8d9e602beec0a56b6552660d21a5819bd1af98",
     "sourceHash": "sha256:e448e6c778f426900af69cc8f57e778e1c4d239a23eca71361e0214c7c72fb22",
     "runtimeHash": "sha256:a80a88a0c328c6661c08cc015030eaa2a151fbe148ea5e036b06535abb6b52ae",
-    "placementHash": "sha256:7320c74a65b9b805768103756f6cda25a54692481ad6673713f4971ca766a862",
     "placementId": "fremont-bridge-seattle",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:b414b95e55029e0c3425741d7ca70a940b766949a50f624d855ee62fa74ea857",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/290257888. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 17.28 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Twin folding steel leaves with blue girder work and orange trim. Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 198 m. Include the approach crossing south of the lifting deck. Geographic overview, plan and oblique views use a flat reference. Small red control houses flank the shallow rise in the blue-grey deck. Both support pairs are visible in the angled views. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/290257888"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,72 @@
   "limitations": [
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 198 m.",
     "Approximate model envelope 198 × 16 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 13 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:004dbd4cf1371d43efb76b3afb3c9a00bac8d2ab821b735d4a93b3c60edd6d83",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:a0aed8799d819e8f5be6193213c9eb1b82f6fde937449ffdbb62cefcd102462f",
+        "sourceHash": "sha256:e448e6c778f426900af69cc8f57e778e1c4d239a23eca71361e0214c7c72fb22",
+        "runtimeHash": "sha256:a80a88a0c328c6661c08cc015030eaa2a151fbe148ea5e036b06535abb6b52ae",
+        "placementHash": "sha256:7320c74a65b9b805768103756f6cda25a54692481ad6673713f4971ca766a862",
+        "placementId": "fremont-bridge-seattle",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/290257888. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 17.28 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:0f8a66db70464251f46bbcadcc8d9e602beec0a56b6552660d21a5819bd1af98",
+        "sourceHash": "sha256:e448e6c778f426900af69cc8f57e778e1c4d239a23eca71361e0214c7c72fb22",
+        "runtimeHash": "sha256:a80a88a0c328c6661c08cc015030eaa2a151fbe148ea5e036b06535abb6b52ae",
+        "captureReportHash": "sha256:d757d6eba892bdec12948c37342cfa1047ce844d3f4489cd95f43338f1d00613",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The slender blue roadway rests on two main supports. Small dark structures project from the sides near the supports."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:0f8a66db70464251f46bbcadcc8d9e602beec0a56b6552660d21a5819bd1af98",
+        "sourceHash": "sha256:e448e6c778f426900af69cc8f57e778e1c4d239a23eca71361e0214c7c72fb22",
+        "runtimeHash": "sha256:a80a88a0c328c6661c08cc015030eaa2a151fbe148ea5e036b06535abb6b52ae",
+        "placementId": "fremont-bridge-seattle",
+        "placementHash": "sha256:68d4b7090e518ee110673a63a27cd7a449951f4f72e0dc2b316e89a85e3f28e0",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The slender blue roadway rests on two main supports. Small dark structures project from the sides near the supports. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/290257888"
+      }
+    }
   ]
 }

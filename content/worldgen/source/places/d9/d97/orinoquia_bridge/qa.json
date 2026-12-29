@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:9be9e96cdeb0b8dc0742c4531010fb320955c373e45d9705fcbdfcc0dfd996e9",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:682739f989d2b2ecc975b577afbe55ce4d36840a44a2d09f787d84e6a533b801",
+    "sourceHash": "sha256:13536d99c312c6dd49d18c197ac66694b94aa63983e8498ebf6c4c10aa64d83e",
+    "runtimeHash": "sha256:8d0369e00c673cd980d0ecd3ee26472e1edb6dc90df338ea8b1daa8c272e5978",
+    "captureReportHash": "sha256:f29c02c0289fe455102cb8cf15d6b195c2a68a68de771211c82600747f5be9b4",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The central tower pairs remain distinct above the long pier runs. Approaches exceed the synthetic floor and become very fine lines in distant views."
+    "notes": "The deck and small piers form a very thin line at this scale. The central details are difficult to resolve in the previews."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:45ef3051b427e8781dc3801dc691ad6663250336903f036bb43802b68bc45aef",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:682739f989d2b2ecc975b577afbe55ce4d36840a44a2d09f787d84e6a533b801",
     "sourceHash": "sha256:13536d99c312c6dd49d18c197ac66694b94aa63983e8498ebf6c4c10aa64d83e",
     "runtimeHash": "sha256:8d0369e00c673cd980d0ecd3ee26472e1edb6dc90df338ea8b1daa8c272e5978",
-    "placementHash": "sha256:9dc70187268d583095f91227132e36586df78612f3569f9f2d894836d77eb5ec",
     "placementId": "orinoquia-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:428c258f94f0eabc6529109412d6c8961aebc4937d022364950537d6b11d3aa6",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/1485676328 and https://commons.wikimedia.org/wiki/File:Orinoco_Bridge.jpg. Expanded placement bounds by up to 2.526 m to enclose the rotated extents of the four levels. Existing cutout retained. Repeated paired pylons with light fans of narrow stays, alternating with long level approaches. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The deck and small piers form a very thin line at this scale. The central details are difficult to resolve in the previews. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1485676328"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by 14 m east and -156 m south using the mapped reference. Local X heads 89.92807 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:9be9e96cdeb0b8dc0742c4531010fb320955c373e45d9705fcbdfcc0dfd996e9",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The central tower pairs remain distinct above the long pier runs. Approaches exceed the synthetic floor and become very fine lines in distant views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:682739f989d2b2ecc975b577afbe55ce4d36840a44a2d09f787d84e6a533b801",
+        "sourceHash": "sha256:13536d99c312c6dd49d18c197ac66694b94aa63983e8498ebf6c4c10aa64d83e",
+        "runtimeHash": "sha256:8d0369e00c673cd980d0ecd3ee26472e1edb6dc90df338ea8b1daa8c272e5978",
+        "placementHash": "sha256:9dc70187268d583095f91227132e36586df78612f3569f9f2d894836d77eb5ec",
+        "placementId": "orinoquia-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/1485676328 and https://commons.wikimedia.org/wiki/File:Orinoco_Bridge.jpg. Expanded placement bounds by up to 2.526 m to enclose the rotated extents of the four levels. Existing cutout retained. Repeated paired pylons with light fans of narrow stays, alternating with long level approaches. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

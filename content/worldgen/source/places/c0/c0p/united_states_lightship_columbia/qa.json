@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b4c1f1a7b8dfe7623f7d222d4da31bd5b629cb09772dce7415daad2c2ee90e11",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e3f4b019e6329a5e6e6803121e6c5c36f783396e5eefb33b00e6fd6d512a2a18",
+    "sourceHash": "sha256:a683ad98c72253af71b8173bf04ed493b24f0d64c0edb670cd43dd8800c1f818",
+    "runtimeHash": "sha256:25f3d8b9245c468846ffd8b9a8a1a3ca5080576628386f699aad87dec16295fb",
+    "captureReportHash": "sha256:2e6de8d8a8adbc9d6db59be89bf36f28cd63e630d7f82a875a25cd6aaadad32c",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Two lantern masts, rigging, bridge house and funnel stay aligned over the red hull. COLUMBIA reads correctly in the close side profile."
+    "notes": "White lettering spans the red hull beneath two light masts. A dark band remains visible along the waterline."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:d17c684e0272ec1ed9ad770ca874c9cf5fa2620269ef6a4b1d0cbfc412e94f08",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:dfa1e3aacffe44df3b04a54316f9761e87978bcebb6bb22280d6e1bfa93b1101",
-    "sourceHash": "sha256:83881e96ea32767a8828403047e4a0c85eb4e9a42ecbcdece1955f103ec1a4b0",
-    "runtimeHash": "sha256:44b68e75e9c0f7f963bc17ba769afa06aa9bdf7a157e8666b07c815dd48bdf03",
-    "placementHash": "sha256:32ed5926c0d18030ed151f851cfd435b50924f2895ed4e160c9939c47f0d38e2",
-    "placementId": "united-states-lightship-columbia",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:e3f4b019e6329a5e6e6803121e6c5c36f783396e5eefb33b00e6fd6d512a2a18",
+    "sourceHash": "sha256:a683ad98c72253af71b8173bf04ed493b24f0d64c0edb670cd43dd8800c1f818",
+    "runtimeHash": "sha256:25f3d8b9245c468846ffd8b9a8a1a3ca5080576628386f699aad87dec16295fb",
+    "placementId": "united-states-lightship-columbia",
+    "placementHash": "sha256:a1e506927a0d631a18e90f11f1da38de195c3608ed5dfde3822ce150293fd8cf",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/665531953 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185037620785, Lightship WAL-604 \"Columbia\" bounds 18, 1, 18, 1 m in local east and south offsets from story. The anchor sample is 1.02 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the rendered ocean waterline at the site. Geographic overview, plan and oblique views use a flat reference. White lettering spans the red hull beneath two light masts. A dark band remains visible along the waterline. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/665531953"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by 18 m east and 1 m south using the mapped reference. Local X heads -8 degrees clockwise from east. Origin height 0 m above sea datum.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:b4c1f1a7b8dfe7623f7d222d4da31bd5b629cb09772dce7415daad2c2ee90e11",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Two lantern masts, rigging, bridge house and funnel stay aligned over the red hull. COLUMBIA reads correctly in the close side profile."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:dfa1e3aacffe44df3b04a54316f9761e87978bcebb6bb22280d6e1bfa93b1101",
+        "sourceHash": "sha256:83881e96ea32767a8828403047e4a0c85eb4e9a42ecbcdece1955f103ec1a4b0",
+        "runtimeHash": "sha256:44b68e75e9c0f7f963bc17ba769afa06aa9bdf7a157e8666b07c815dd48bdf03",
+        "placementHash": "sha256:32ed5926c0d18030ed151f851cfd435b50924f2895ed4e160c9939c47f0d38e2",
+        "placementId": "united-states-lightship-columbia",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/665531953 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185037620785, Lightship WAL-604 \"Columbia\" bounds 18, 1, 18, 1 m in local east and south offsets from story. The anchor sample is 1.02 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

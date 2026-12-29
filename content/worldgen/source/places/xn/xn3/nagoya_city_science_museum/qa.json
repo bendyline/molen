@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e6bc825fa4b8b2cf04581b1d16c5696e60b1b708e972a960b557b86f8af2342e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1c7c54a7721726ab4b1f8b0372ba5efd021da2cb96480d3beaf586dff8296fdc",
+    "sourceHash": "sha256:0ade9dc4ede709ac5e66e93ba6b7fabf94c1c2ee689a1a91290c6e49597bfd95",
+    "runtimeHash": "sha256:d50562ae8868f92ac0039c58ad1cb3609ac09fd9d53927e452de1d5121b34fbc",
+    "captureReportHash": "sha256:ff35d8498138ce081ecd9fd1cb16d267af4cbcf305f88891baadd228385bd37a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The silver sphere fits between two striped towers above the glazed base."
+    "notes": "A large pale sphere fills the gap between two striped wings. The wings share a gridded podium with a projecting entrance canopy."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:98def45a1a0a7d7f9813e481157023089c82a915b2ed8704374d1dd743fcfd23",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:1c7c54a7721726ab4b1f8b0372ba5efd021da2cb96480d3beaf586dff8296fdc",
     "sourceHash": "sha256:0ade9dc4ede709ac5e66e93ba6b7fabf94c1c2ee689a1a91290c6e49597bfd95",
     "runtimeHash": "sha256:d50562ae8868f92ac0039c58ad1cb3609ac09fd9d53927e452de1d5121b34fbc",
-    "placementHash": "sha256:46df9e74694f3ad27cd08ea893da8a8af0b6bcba9e0fb91937e0d5da3219b67d",
     "placementId": "nagoya-city-science-museum",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:a765025a22e3b71da7e30779fd294869be39d05b53bffadda38fc5ae9702e274",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/233065186 and https://commons.wikimedia.org/wiki/File:Nagoya_City_Science_Museum-june_2011.jpg. Expanded the placement bounds by up to 0.192 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Silver sphere beside grids of blue-green glazing and pale structural piers. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing nagoya-city-science-museum terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A large pale sphere fills the gap between two striped wings. The wings share a gridded podium with a projecting entrance canopy. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/233065186"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 17 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:e6bc825fa4b8b2cf04581b1d16c5696e60b1b708e972a960b557b86f8af2342e",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The silver sphere fits between two striped towers above the glazed base."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:1c7c54a7721726ab4b1f8b0372ba5efd021da2cb96480d3beaf586dff8296fdc",
+        "sourceHash": "sha256:0ade9dc4ede709ac5e66e93ba6b7fabf94c1c2ee689a1a91290c6e49597bfd95",
+        "runtimeHash": "sha256:d50562ae8868f92ac0039c58ad1cb3609ac09fd9d53927e452de1d5121b34fbc",
+        "placementHash": "sha256:46df9e74694f3ad27cd08ea893da8a8af0b6bcba9e0fb91937e0d5da3219b67d",
+        "placementId": "nagoya-city-science-museum",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/233065186 and https://commons.wikimedia.org/wiki/File:Nagoya_City_Science_Museum-june_2011.jpg. Expanded the placement bounds by up to 0.192 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Silver sphere beside grids of blue-green glazing and pale structural piers. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

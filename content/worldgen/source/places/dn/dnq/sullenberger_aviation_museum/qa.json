@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:7c88dcf5d491458591f44d75d167d7d790c010527d43b1ad67d9cdd78414ee0c",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:6dbd695afc12203e74d8858db2d60f18d81835ec56ad2c28f154d385d5046620",
+    "sourceHash": "sha256:5eb4ca188143988db9ac021965a7e359a210631f578800684ee7089f72bed4e8",
+    "runtimeHash": "sha256:fe730fe7e1bf2cc72433d6c1ccafac206dbeb3d0e892433c99855bf79919b4ff",
+    "captureReportHash": "sha256:fe956ed2647b8d00a06414eb4b32ae5813dc0bb07a956225de08cb5ac6330a64",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The angular glazed frontage and stylized aircraft stay separate."
+    "notes": "A glazed, faceted frontage curves around the pale roof. A narrow entrance canopy reaches forward on two thin posts."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:be76085133ca7274e62950a5ca2f51c6baae9bf419004997e07cf4ac54aa2027",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:6dbd695afc12203e74d8858db2d60f18d81835ec56ad2c28f154d385d5046620",
     "sourceHash": "sha256:5eb4ca188143988db9ac021965a7e359a210631f578800684ee7089f72bed4e8",
     "runtimeHash": "sha256:fe730fe7e1bf2cc72433d6c1ccafac206dbeb3d0e892433c99855bf79919b4ff",
-    "placementHash": "sha256:d956cc2bb26926013193e934f1d59d8699f2cd396ce35079c4060fc598d6413a",
     "placementId": "sullenberger-aviation-museum",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:a66ec70749c46fa466fcdfd5acc606e45239fbd17291eaa52efd98db39fde165",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/303566122 and https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-80.9335991,35.2168231,-80.9271335,35.2221052. Sullenberger Aviation Museum — Fit this mapped building only, using the full OpenStreetMap perimeter in the original local frame. Preserve surrounding structures and open ground. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. The 2016 image shows roofs grouped alongside runway paving. Use it only for setting. Trace the mapped building and keep the forecourt clear of the illustrative aircraft. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Fit the lowest sampled foundation edge to the runway-graded surface. Preserve airport grading. Geographic overview, plan and oblique views use a flat reference. A glazed, faceted frontage curves around the pale roof. A narrow entrance canopy reaches forward on two thin posts. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/303566122"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 11 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:7c88dcf5d491458591f44d75d167d7d790c010527d43b1ad67d9cdd78414ee0c",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The angular glazed frontage and stylized aircraft stay separate."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:6dbd695afc12203e74d8858db2d60f18d81835ec56ad2c28f154d385d5046620",
+        "sourceHash": "sha256:5eb4ca188143988db9ac021965a7e359a210631f578800684ee7089f72bed4e8",
+        "runtimeHash": "sha256:fe730fe7e1bf2cc72433d6c1ccafac206dbeb3d0e892433c99855bf79919b4ff",
+        "placementHash": "sha256:d956cc2bb26926013193e934f1d59d8699f2cd396ce35079c4060fc598d6413a",
+        "placementId": "sullenberger-aviation-museum",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/303566122 and https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-80.9335991,35.2168231,-80.9271335,35.2221052. Sullenberger Aviation Museum — Fit this mapped building only, using the full OpenStreetMap perimeter in the original local frame. Preserve surrounding structures and open ground. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. The 2016 image shows roofs grouped alongside runway paving. Use it only for setting. Trace the mapped building and keep the forecourt clear of the illustrative aircraft. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

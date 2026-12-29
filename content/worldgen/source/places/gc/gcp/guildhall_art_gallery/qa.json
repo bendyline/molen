@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:410558cf6f8bf980bb8d82915b04f2247f22c4b37d6d8bbeec3503be34c88602",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:df4b35b488a2f111430f22db7d909f5a727aa5ffbe241594194240bcd8171a0f",
+    "sourceHash": "sha256:14ff70e90600270fd11d20b10a2c62ca6476559239dd0e3f654071ff216d2ca2",
+    "runtimeHash": "sha256:2f562ae919a5dc10ef401be24f334d4644613057bf0f4e005c411ba0a909d888",
+    "captureReportHash": "sha256:7e8060deade5252d0db9f6c35952a896ff7961dbdc85fb756a333b80a0b04d04",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked courtyard voids, continuous roof envelopes, museum elevations, and the plan and transition strips. Particularly clear profiles on Hilversum, Integratron and Devipuram."
+    "notes": "The pale hipped roof covers a two-story block with a recessed entry and rounded end. The light walls have little contrast against the preview plane."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:d326e08a5ee0692e6532c04efe3962f6e909093855d7a24f73e75439aa241c0f",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:bdea0b3d5f785061e0744760e348c1a68354e1551a9b51aec90aa886a04a0636",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:df4b35b488a2f111430f22db7d909f5a727aa5ffbe241594194240bcd8171a0f",
     "sourceHash": "sha256:14ff70e90600270fd11d20b10a2c62ca6476559239dd0e3f654071ff216d2ca2",
     "runtimeHash": "sha256:2f562ae919a5dc10ef401be24f334d4644613057bf0f4e005c411ba0a909d888",
-    "placementHash": "sha256:6f9985d8bcbd791157146eae0f5050f9792ab7d78d0d1fb091e826ae8dea4c57",
     "placementId": "guildhall-art-gallery",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:d5af347dbe154dae55e29900b449217fcdc1e36002491c172a6a5a2d2daebf1c",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/156172966. Footprint, alignment and plan centre. Mapped bounds 49 × 31 m, label Guildhall Art Gallery. The anchor sample is 14.47 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Adopt the shared ground height at the overlapping bases with Qualla #2568. Geographic overview, plan and oblique views use a flat reference. The pale hipped roof covers a two-story block with a recessed entry and rounded end. The light walls have little contrast against the preview plane. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/156172966"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Use the nearby mapped outline as plan control. 49 × 31 m plan, 13 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:410558cf6f8bf980bb8d82915b04f2247f22c4b37d6d8bbeec3503be34c88602",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked courtyard voids, continuous roof envelopes, museum elevations, and the plan and transition strips. Particularly clear profiles on Hilversum, Integratron and Devipuram."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:bdea0b3d5f785061e0744760e348c1a68354e1551a9b51aec90aa886a04a0636",
+        "sourceHash": "sha256:14ff70e90600270fd11d20b10a2c62ca6476559239dd0e3f654071ff216d2ca2",
+        "runtimeHash": "sha256:2f562ae919a5dc10ef401be24f334d4644613057bf0f4e005c411ba0a909d888",
+        "placementHash": "sha256:6f9985d8bcbd791157146eae0f5050f9792ab7d78d0d1fb091e826ae8dea4c57",
+        "placementId": "guildhall-art-gallery",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/156172966. Footprint, alignment and plan centre. Mapped bounds 49 × 31 m, label Guildhall Art Gallery. The anchor sample is 14.47 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

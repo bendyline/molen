@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:77f71b04c701e1866ffb40c076a771b7ffce567045180169e0322e4cd4cd7b59",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4a4aec4fbb42107568ac535ee5d1225a07ab0842d499b657fd47beb608ea8a3f",
+    "sourceHash": "sha256:86a757b26b551a3717d1c1c7154b9695e12142356be516431fc5cb02df66d489",
+    "runtimeHash": "sha256:33df84d3cb460ad6d19f7bd7e3ad123181a74ebc70b463291acd245b7a1c6d26",
+    "captureReportHash": "sha256:636b53eeef3ceaa390a957daf44202ab10cf29d2eb25dd070440f8921a1652e9",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Rechecked four abstract cooling towers and their rim sections. The dark openings now read cleanly in the overhead view. Taper and base profile hold through transitions."
+    "notes": "Only two widely separated pairs of flared cooling towers are visible in the preview. The rest of the plant is absent from these views. The eight additional views with the plane at the local terrain offset (-5.4 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:56c95098b083403c9cd33f1bda24cf016698409c95a9e8d266bc598f0604262e",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:4a4aec4fbb42107568ac535ee5d1225a07ab0842d499b657fd47beb608ea8a3f",
     "sourceHash": "sha256:86a757b26b551a3717d1c1c7154b9695e12142356be516431fc5cb02df66d489",
     "runtimeHash": "sha256:33df84d3cb460ad6d19f7bd7e3ad123181a74ebc70b463291acd245b7a1c6d26",
-    "placementHash": "sha256:7a331091a359a37b891e2b25b0bd123c150f33c9c595b76e0185fd0f56fe5a86",
     "placementId": "kalinin-nuclear-power-plant",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:dee10ae67d760c84dd70d21b1f2b8da6182bdcd8ddb87ec59d16bf79a39014de",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://qualla.com/a/kalinin-nuclear-power-plant-wp and https://commons.wikimedia.org/wiki/File:Udomlya_Kalinin_AES.jpg. Kalinin Nuclear Power Plant — The image shows a muted gray flared tower rising to a darker rim. The mapped cooling towers form two widely separated pairs, not a row through the plant. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. The image shows a muted gray flared tower rising to a darker rim. The mapped cooling towers form two widely separated pairs, not a row through the plant. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Use the sampled facility terrace instead of the story point in the reservoir. Geographic overview, plan and oblique views use a flat reference. Only two widely separated pairs of flared cooling towers are visible in the preview. The rest of the plant is absent from these views. The eight additional views with the plane at the local terrain offset (-5.4 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/kalinin-nuclear-power-plant-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Use the public story point as the approximate center. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:77f71b04c701e1866ffb40c076a771b7ffce567045180169e0322e4cd4cd7b59",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Rechecked four abstract cooling towers and their rim sections. The dark openings now read cleanly in the overhead view. Taper and base profile hold through transitions."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:4a4aec4fbb42107568ac535ee5d1225a07ab0842d499b657fd47beb608ea8a3f",
+        "sourceHash": "sha256:86a757b26b551a3717d1c1c7154b9695e12142356be516431fc5cb02df66d489",
+        "runtimeHash": "sha256:33df84d3cb460ad6d19f7bd7e3ad123181a74ebc70b463291acd245b7a1c6d26",
+        "placementHash": "sha256:7a331091a359a37b891e2b25b0bd123c150f33c9c595b76e0185fd0f56fe5a86",
+        "placementId": "kalinin-nuclear-power-plant",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://qualla.com/a/kalinin-nuclear-power-plant-wp and https://commons.wikimedia.org/wiki/File:Udomlya_Kalinin_AES.jpg. Kalinin Nuclear Power Plant — The image shows a muted gray flared tower rising to a darker rim. The mapped cooling towers form two widely separated pairs, not a row through the plant. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. The image shows a muted gray flared tower rising to a darker rim. The mapped cooling towers form two widely separated pairs, not a row through the plant. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

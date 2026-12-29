@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e69bef76fd6eb5d16add9ef7b5d43f739c2c8360b12e76c948285bea94c31b05",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:f1d10bb6181995fbeb7e978ecbfc95555dbe02bcd4449f72ff77737b1f353302",
+    "sourceHash": "sha256:b8da22b3ceff9e76cc2ca19949c5ff487a7e992e0eb371a8fc5ea68da0c62d8b",
+    "runtimeHash": "sha256:5924554e2f3b0ea7181a196655798bcd2bd80182758e207b268184463a0e6004",
+    "captureReportHash": "sha256:595674d453d463468baf182e954d4a3ecfc95fdba73b59ee2767efa9be42802c",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Valley form is expressed by varying lattice pier heights under the narrow rail deck. Outer supports terminate above the flat test floor, intended for the slopes."
+    "notes": "The slim track bed rests on tall open lattice towers. Their lengths vary, with shorter supports at the ends."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:7e4f03b8047c65986dbd24e715551cd5c699e6e917f975b4091e596376382514",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:2bf068c3dbc83dc9f338c162402f0236858aa20939282ac26cccf0cfb0148b57",
-    "sourceHash": "sha256:09cb046c42f0a62aca8c661ed40013eaacbdb73b9e6adf8d1efdeacdcf61f57e",
-    "runtimeHash": "sha256:19f147fa0584ec250389993115edf9aef6d0d776e9961542578685b8cf46df8f",
-    "placementHash": "sha256:f11c3b10f03013992959e800e30eebf9a1c8d0e08a6fc43d0b5b3b1b533ddb2b",
-    "placementId": "cikubang-railway-bridge",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:f1d10bb6181995fbeb7e978ecbfc95555dbe02bcd4449f72ff77737b1f353302",
+    "sourceHash": "sha256:b8da22b3ceff9e76cc2ca19949c5ff487a7e992e0eb371a8fc5ea68da0c62d8b",
+    "runtimeHash": "sha256:5924554e2f3b0ea7181a196655798bcd2bd80182758e207b268184463a0e6004",
+    "placementId": "cikubang-railway-bridge",
+    "placementHash": "sha256:e523480445ca6bc14c9feffa82f6d6b4f09059d3d3576a7ad8cf1b0fe2218fd5",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/1236492725 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185608581557, pedestrian bounds -136, -92, 140, 104 m in local east and south offsets from story. The anchor sample is 550.48 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The slim track bed rests on tall open lattice towers. Their lengths vary, with shorter supports at the ends. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1236492725"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by 2.5 m east and 6 m south using the mapped reference. Local X heads 35.03457 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:e69bef76fd6eb5d16add9ef7b5d43f739c2c8360b12e76c948285bea94c31b05",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Valley form is expressed by varying lattice pier heights under the narrow rail deck. Outer supports terminate above the flat test floor, intended for the slopes."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:2bf068c3dbc83dc9f338c162402f0236858aa20939282ac26cccf0cfb0148b57",
+        "sourceHash": "sha256:09cb046c42f0a62aca8c661ed40013eaacbdb73b9e6adf8d1efdeacdcf61f57e",
+        "runtimeHash": "sha256:19f147fa0584ec250389993115edf9aef6d0d776e9961542578685b8cf46df8f",
+        "placementHash": "sha256:f11c3b10f03013992959e800e30eebf9a1c8d0e08a6fc43d0b5b3b1b533ddb2b",
+        "placementId": "cikubang-railway-bridge",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/1236492725 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185608581557, pedestrian bounds -136, -92, 140, 104 m in local east and south offsets from story. The anchor sample is 550.48 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

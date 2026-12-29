@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a1ef24c253432d0e102ade558f06c60e3e46063655c83de33ec635aabe58dc9b",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:ad884e251a3407859c647b671d622f4c89526596472465e7735c5126fc90fbea",
+    "sourceHash": "sha256:fb8604f65ad72788b7a8f9950caad75d1714a876f5e2f8ef239247685d26c7da",
+    "runtimeHash": "sha256:f0383b0f4e7eff68f86f0201722d0c5dda45851c946267ea78fb50b5120c89dd",
+    "captureReportHash": "sha256:1f4ced4f4be82b884319cec1b476132169747ecbdf0231c3dc414ce3a79fd9f7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The broad divided deck rests on widely spaced thin supports. Street views show the post lines and edges without obvious breaks in the travel lanes."
+    "notes": "A pale center line divides the broad road deck. Fine uprights line its edges, with groups of slim supports underneath."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:da052ccb7842db745529c04a4372a39946be58959bd0e9be791a1b7b5aa565f7",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:ad884e251a3407859c647b671d622f4c89526596472465e7735c5126fc90fbea",
     "sourceHash": "sha256:fb8604f65ad72788b7a8f9950caad75d1714a876f5e2f8ef239247685d26c7da",
     "runtimeHash": "sha256:f0383b0f4e7eff68f86f0201722d0c5dda45851c946267ea78fb50b5120c89dd",
-    "placementHash": "sha256:fcb72633905ded64f2e9353547fa8afa77332a2026190592a72fdc4718767082",
     "placementId": "lake-hodges-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:0f7fa47a941aaca16fd1c4fc94bb79ffaa1394a568bac5466e8f05349715cc0f",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/71277278 and https://commons.wikimedia.org/wiki/File:Lake_Hodges_Bridge.jpg. Expanded placement bounds by up to 0.075 m to enclose the rotated extents of the four levels. Existing cutout retained. Long low tan crossing over open ground. Distant aerial view gives broad proportions only. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A pale center line divides the broad road deck. Fine uprights line its edges, with groups of slim supports underneath. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/71277278"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by 0.5 m east and 11.5 m south using the mapped reference. Local X heads 108.27031 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:a1ef24c253432d0e102ade558f06c60e3e46063655c83de33ec635aabe58dc9b",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The broad divided deck rests on widely spaced thin supports. Street views show the post lines and edges without obvious breaks in the travel lanes."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:ad884e251a3407859c647b671d622f4c89526596472465e7735c5126fc90fbea",
+        "sourceHash": "sha256:fb8604f65ad72788b7a8f9950caad75d1714a876f5e2f8ef239247685d26c7da",
+        "runtimeHash": "sha256:f0383b0f4e7eff68f86f0201722d0c5dda45851c946267ea78fb50b5120c89dd",
+        "placementHash": "sha256:fcb72633905ded64f2e9353547fa8afa77332a2026190592a72fdc4718767082",
+        "placementId": "lake-hodges-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/71277278 and https://commons.wikimedia.org/wiki/File:Lake_Hodges_Bridge.jpg. Expanded placement bounds by up to 0.075 m to enclose the rotated extents of the four levels. Existing cutout retained. Long low tan crossing over open ground. Distant aerial view gives broad proportions only. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

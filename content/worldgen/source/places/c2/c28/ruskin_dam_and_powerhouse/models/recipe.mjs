@@ -6,7 +6,7 @@ export const site={
     49.1949079
   ],
   "heading": 83.911,
-  "description": "Buttressed pale crest behind a long powerhouse with repetitive dark arched windows.",
+  "description": "Five spillway gates and six pale piers along the mapped Hayward Street crest, with a separate stepped powerhouse on the downstream bank.",
   "sources": [
     {
       "url": "https://qualla.com/a/ruskin-dam-and-powerhouse-wp",
@@ -28,10 +28,25 @@ export const site={
       "license": "CC BY 2.0",
       "creator": "Jeff Hitchcock from Seattle, WA, USA",
       "facts": "Buttressed pale crest behind a long powerhouse with repetitive dark arched windows. Approximate exterior interpretation, including inferred details."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/335036643",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Mapped concrete dam polygon, Protomaps landuse in the live Molen terrain package."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/61995913",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Hayward Street crossing from local (−174.2, −43.5) to (−70, −86.5) on the upstream edge of the dam. Coordinates rounded from the Protomaps road vector."
+    },
+    {
+      "url": "https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/community/lower-mainland-annual-report-2018.pdf#page=2",
+      "license": "BC Hydro, factual reference only",
+      "facts": "Five replacement spillway gates and six new piers in the completed upgrade."
     }
   ],
   "estimates": [
-    "Centre on the 75.8 × 38.1 m map envelope, allowing for tile rounding. Local X runs 83.911° clockwise from east. Unrecorded orientation is approximate.",
+    "The main powerhouse follows the 76 × 25 m main wing and rear step of OSM 335036644. The separate dam follows the mapped crest, leaving the roadway unobstructed. Apron sections, pier heights, machinery and stepped foundation depths are visual estimates fitted to Molen terrain. No surveyed elevations implied.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
   ],
   "orientationPolicy": "approximate-visualization"
@@ -323,30 +338,98 @@ export function build(out, d) {
       f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
     }
   };
-  hall(0, 0, 76, 32, 19, 2, A, S, 1.3, "arch");
-
- for(let i=-6;i<=6;i++){
- let x=i*5.43
- b(x,-.28,16.4,1.13,15.1,1.8,W)
- b(x+2.52,4.33,16.39,3.57,8.44,.64,G)
- b(x+2.52,15.34,16.47,1.57,1.74,.76,K)
- }
- for(let i=0;i<6;i++){
- let x=-39-15*i
- b(x,-1.18,-9,3.23,32.3,22,A)
- b(x,29.91,-9,14.93,1.36,6.71,P)
- if(i===5)continue
- b(x-7.5,12,-10,12.1,16.9,4,I)
- f(x-7.5,15,-8,x-7.5,0,8,12.01,2.91,A)
- for(let j=0;j<9;j++)defer(0,12,()=>b(x-7.5,12+j*1.93,-7.94,11.66,.46,.63,S))
- for(let k of sides)defer(1,24,()=>{b(x+k*3,30.96,-8,.32,3.4,.39,W);b(x+k*3,34,-8,5.83,.51,2.37,A)})
- }
- b(-72,30,-12,79,1.92,2.46,W)
- b(0,18.95,-9,73,3.51,11.7,S)
- fill()
+  // Maintain the original building origin. The long front faces the tailrace.
+  // Main hall and rear block follow the stepped OSM footprint of way 335036644.
+  hall(0, 6.3, 75.6, 25, 19, 2, A, S, 1.3, "arch");
+  b(11, -0.45, -12.4, 17.5, 22.91, 13.2, S);
+  // A concrete substructure follows the steeply falling west bank. The two
+  // deep strips end beneath the visible river edge instead of grading the DEM.
+  b(0, -10, 0, 75.6, 10.12, 12.4, S, "base");
+  b(0, -17.95, 12.48, 75.6, 18.08, 12.76, shade(A, .84), "base");
+  b(0, -.44, 18.97, 75.75, .58, .92, A, "base");
+  if(!d) b(0,4.33,18.91,70,8.44,.64,G,"glass");
+  for(let i=-6;i<=6;i++){
+    let x=i*5.43;
+    if (d || i%2===0) b(x,-.28,19.13,1.13,15.1,1.8,W);
+    if(d){
+      b(x+2.52,4.33,19.05,3.57,8.44,.64,G,"glass");
+      b(x+2.52,15.34,19.13,1.57,1.74,.76,K);
+      b(x,-17.95,19.15,1.33,17.89,.63,shade(A,.95),"base");
+    }
+  }
+  // Independent local frame along the dam crest. s=0 … 112.724 follows
+  // Hayward Street (OSM 61995913), +z is downstream. Leave the road intact.
+  // Heights here are Molen site elevations relative to the fixed source origin.
+  const cs=.9243838644339665, sn=-.38146359088925685, origin=25.30495;
+  const point=([s,y,z])=>[-174.2+cs*s-sn*z,y-origin,-43.5+sn*s+cs*z];
+  const frame={addQuad:(slot,ref,pts,normal,uv,color)=>quad4(out,slot,...pts.map(point),color)};
+  const box=(s,y,z,w,h,t,color,slot="base")=>abox(frame,slot,[s-w/2,y,z-t/2],[s+w/2,y+h,z+t/2],color);
+  const link=(s,y,z,a,h,t,w,q,color,slot="steel")=>beam(frame,slot,[s,y,z],[a,h,t],w,q,color);
+  // Ogee apron, from the downstream gate lip to the channel. Each panel
+  // has a solid buried skirt and closed ends at every detail level.
+  const panel=(s0,s1,y0,y1,z0,z1,c)=>{
+    const V=[[5.65,z0],[y0,z0],[y1,z1],[5.65,z1]];
+    const side=s=>V.map(([y,z])=>point([s,y,z]));
+    const a=side(s0), b=side(s1);
+    quad4(out,"base",...a.slice().reverse(),c);
+    quad4(out,"base",...b,c);
+    for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,"base",a[i],a[j],b[j],b[i],c)}
+  };
+  const ashlar=C("b5afa2"), apron=C("a29f93"), wet=C("7d807a"), gate=C("536165");
+  box(56.36,26.6,5.95,112.72,22.35,4.2,A);
+  box(56.36,48.87,4.2,112.72,.77,.53,W);
+  // Five replacement gates between six piers, per BC Hydro's 2018 report.
+  for(let i=0;i<6;i++){
+    const s=12+16*i;
+    box(s,12,10.75,3.16,37.5,13.2,ashlar);
+    box(s,48.97,9.8,4.12,1.2,11.54,W);
+    panel(s-1.54,s+1.54,48.15,11.96,15.6,37.9,ashlar);
+    box(s,50.1,9.6,3.6,2.35,4.7,S,"steel");
+    box(s,52.37,9.6,4.01,.32,5.01,W);
+    if(d){
+      for(let side of sides) box(s+side*1.37,32.9,17.38,.27,15.3,.34,W);
+    }
+    if(i===5)continue;
+    box(s+8,36.7,10.1,13.04,12.1,3.91,gate,"steel");
+    panel(s+1.45,s+14.55,42.4,17.4,11.5,31,apron);
+    panel(s+1.45,s+14.55,17.4,8.12,31,43,wet);
+    if (d){
+      for(let j=0;j<7;j++)box(s+8,42.47+j*.94,12.15,12.85,.24,.37,S,"steel");
+      for(let side of sides)box(s+8+side*5.95,42.3,12.34,.32,6.58,.55,K,"steel");
+      box(s+8,48.66,11.8,13.17,.61,1.95,W);
+    }
+    if(d>1){
+      for(let side of sides)for(let j=0;j<6;j++){
+        let x=s+8+side*(.46+j*.91);
+        box(x,42.41,12.14,.095,6.18,.22,K,"steel");
+        link(x,42.43,11.53,x,17.44,31,.033,.055,S,"base");
+        link(x,17.44,31,x,8.16,42.98,.033,.055,S,"base");
+      }
+    }
+  }
+  // Retaining faces at both abutments finish the top beside the bridge.
+  box(5.69,18,9.8,11.56,31.46,10.75,A);
+  box(103,21,10.32,19.9,28.61,12.4,A);
+  if(d>1)for(let y of [50.39,50.88]){
+    box(56.36,y,4.22,112.71,.075,.075,G,"steel");
+    if(y<50.5)for(let i=0;i<57;i++)box(.35+i*2,49.55,4.22,.081,1.39,.081,G,"steel");
+  }
+  if(d>2){
+    for(let i=0;i<6;i++){
+      let s=12+16*i;
+      for(let y of [50.72,51.15])for(let a of sides){
+        box(s+a*1.99,y,9.76,.061,.064,10.94,G,"steel");
+        if(y<51)for(let j=0;j<7;j++)box(s+a*1.99,50.15,4.5+1.74*j,.069,1.05,.069,G,"steel");
+      }
+    }
+  }
+  fill();
 }
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
-export const buildMaster = closeup;
+
+
+
+export const skyline=(out)=>build(out,0);
+export const district=(out)=>build(out,1);
+export const street=(out)=>build(out,2);
+export const closeup=(out)=>build(out,3);
+export const buildMaster=closeup;

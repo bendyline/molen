@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:85df5ffbf86935db111641afa3ea1e5d1961d3851d05db77a34816e9976c8356",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:b78eed2b99853e88062de6b1ffabfd050cc537665ce56f16d6ec553d07a745c7",
+    "sourceHash": "sha256:21cee87e39db9d188f395ff8629e6a976a72dec935e083e71f402bb9df0b46a3",
+    "runtimeHash": "sha256:99978df62d7c66f211bb9f541fa9b1176e7e7646605791e5d1badba2919baddd",
+    "captureReportHash": "sha256:93ba91b32f1416460322a45a02334597fda28b99baf914fb863790d165f8e714",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The offset roof plates and chimney retain their low outline. Recessed windows and perforated band are visible along the front, with a separate open carport on the right."
+    "notes": "Low overlapping roofs shade long bands of windows. A chimney rises near their junction, and a canopy projects to one side."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:5583b1c97afa0c442720f5f30703b84adfc0b955c6abd6d83a3c78bd3853db5d",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:607cf9b1b598312044b21f8964ead4255a1f1532f5eaf0a851a83bd1a08b8d1c",
-    "sourceHash": "sha256:7073fc593e672da6aaa44fef2bb607c79b9b1235086e959267cb5920d5d555c3",
-    "runtimeHash": "sha256:9c59eecb280211c9788d46d2fb79bd0ebf4e7d1e21998b090ae99df024cd9d26",
-    "placementHash": "sha256:fa06e5655d2e34001cb27201f94c8c99fe2f0f14ecf3a76df9d0c56ec39dcae1",
-    "placementId": "theodore-pappas-house",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:b78eed2b99853e88062de6b1ffabfd050cc537665ce56f16d6ec553d07a745c7",
+    "sourceHash": "sha256:21cee87e39db9d188f395ff8629e6a976a72dec935e083e71f402bb9df0b46a3",
+    "runtimeHash": "sha256:99978df62d7c66f211bb9f541fa9b1176e7e7646605791e5d1badba2919baddd",
+    "placementId": "theodore-pappas-house",
+    "placementHash": "sha256:1466584d158147d326ca976c9117f5b92390425604bbca81c67feeea6f42c681",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 192.77 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Seat the base on the existing theodore-pappas-house terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Low overlapping roofs shade long bands of windows. A chimney rises near their junction, and a canopy projects to one side. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/theodore-a-pappas-house-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Conceptual massing at the Qualla coordinate. No separate mapped footprint identified in the local tiles. Orientation, unit count and stagger, perforations, color, roof terraces and carport are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:85df5ffbf86935db111641afa3ea1e5d1961d3851d05db77a34816e9976c8356",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The offset roof plates and chimney retain their low outline. Recessed windows and perforated band are visible along the front, with a separate open carport on the right."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:607cf9b1b598312044b21f8964ead4255a1f1532f5eaf0a851a83bd1a08b8d1c",
+        "sourceHash": "sha256:7073fc593e672da6aaa44fef2bb607c79b9b1235086e959267cb5920d5d555c3",
+        "runtimeHash": "sha256:9c59eecb280211c9788d46d2fb79bd0ebf4e7d1e21998b090ae99df024cd9d26",
+        "placementHash": "sha256:fa06e5655d2e34001cb27201f94c8c99fe2f0f14ecf3a76df9d0c56ec39dcae1",
+        "placementId": "theodore-pappas-house",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 192.77 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

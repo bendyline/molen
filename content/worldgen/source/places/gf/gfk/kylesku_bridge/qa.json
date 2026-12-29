@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:5d82e6c7e8bcc30233293fc76d8949dcd7471c675d7b3a56b19409ccb05805f7",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:bd705a36270d360d8ad10c0aaf16c4222b6e94f88785e56d0b957b7f763ba174",
+    "sourceHash": "sha256:aa1dc13cbeef0afa708355cc5a07935dfd91dae51ec0a76b9456aaed246a8692",
+    "runtimeHash": "sha256:02341f47430020e65839b0ee64f4fdbb1dae16c88e280519408af46c8b720bfc",
+    "captureReportHash": "sha256:75f34398bd053c5f75e5964a990d1ee7820a4ddf0d034c0fa72047f590ceb1c7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Sweeping road curve is especially clear from above. The two splayed V supports and their pads stay aligned below the deck."
+    "notes": "The curved roadway continues over two V-shaped supports and the upright end piers. The bend is clearest from above."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:90cfac7bfe76d3bb713bb8f9b84f67a7abcf3e153fd636417574b5c21bb4554c",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:bd705a36270d360d8ad10c0aaf16c4222b6e94f88785e56d0b957b7f763ba174",
     "sourceHash": "sha256:aa1dc13cbeef0afa708355cc5a07935dfd91dae51ec0a76b9456aaed246a8692",
     "runtimeHash": "sha256:02341f47430020e65839b0ee64f4fdbb1dae16c88e280519408af46c8b720bfc",
-    "placementHash": "sha256:6e94393edb84ca89b29a5b2f98b5923b8125e3fc07e03b5219360ebaec1bfd3d",
     "placementId": "kylesku-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:0a59c1a8e09399ea6cfd90655d23bc652a6ba5ac302cae957218ac10f3e0f876",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/670919442 and https://commons.wikimedia.org/wiki/File:Le_pont_de_Kylesku.jpg. Expanded placement bounds by up to 0.063 m to enclose the rotated extents of the four levels. Existing cutout retained. Curved pale crossing with a thin outer lip and two dark triangular supports. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Kylesku's raking V piers beneath a single curved concrete box deck. Offset from the story by -16.5 m east and 48 m south using the mapped reference. Local X heads 47.60879 degrees clockwise from east. Fit to the two terrain samples at the approaches. Fit the small overlap of both approach roads at the curved deck ends. Geographic overview, plan and oblique views use a flat reference. The curved roadway continues over two V-shaped supports and the upright end piers. The bend is clearest from above. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/670919442"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -16.5 m east and 48 m south using the mapped reference. Local X heads 47.60879 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:5d82e6c7e8bcc30233293fc76d8949dcd7471c675d7b3a56b19409ccb05805f7",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Sweeping road curve is especially clear from above. The two splayed V supports and their pads stay aligned below the deck."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:bd705a36270d360d8ad10c0aaf16c4222b6e94f88785e56d0b957b7f763ba174",
+        "sourceHash": "sha256:aa1dc13cbeef0afa708355cc5a07935dfd91dae51ec0a76b9456aaed246a8692",
+        "runtimeHash": "sha256:02341f47430020e65839b0ee64f4fdbb1dae16c88e280519408af46c8b720bfc",
+        "placementHash": "sha256:6e94393edb84ca89b29a5b2f98b5923b8125e3fc07e03b5219360ebaec1bfd3d",
+        "placementId": "kylesku-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/670919442 and https://commons.wikimedia.org/wiki/File:Le_pont_de_Kylesku.jpg. Expanded placement bounds by up to 0.063 m to enclose the rotated extents of the four levels. Existing cutout retained. Curved pale crossing with a thin outer lip and two dark triangular supports. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

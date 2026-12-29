@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3787a18276ff2bad0c9b7e34f59d5d1e46c0b7e71ff33303b05bc39670a909ce",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:884517edb3bb4a9d06636d112c0e1c95a9e2ef16a7ff3dbaaedc2e7d84194350",
+    "sourceHash": "sha256:a696491c268d3ab000e0b284f3a64ac11262b02e2bc7f69c44be9c45e788e77d",
+    "runtimeHash": "sha256:af3651e3c68d840a0f262a03c6b4932a146907ccb740384814ea159f4076c554",
+    "captureReportHash": "sha256:5d576f697b53e92459c2fb6e8518f1d630b153f411d832d136c61f07b5946728",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+    "notes": "Low sandy wall outlines and scattered stubs mark a succession of courts. Contrast is weak overhead, but the open layout is legible in the obliques."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:98a6fd28b080f93d6e1a89356f4e7ad2c2b918cc3692567f9cbec69a239686b0",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:29a5dd079b2a77db7bbfc810e54fc48b79eb6101e043b2efcbca441d2a376ed3",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:884517edb3bb4a9d06636d112c0e1c95a9e2ef16a7ff3dbaaedc2e7d84194350",
     "sourceHash": "sha256:a696491c268d3ab000e0b284f3a64ac11262b02e2bc7f69c44be9c45e788e77d",
     "runtimeHash": "sha256:af3651e3c68d840a0f262a03c6b4932a146907ccb740384814ea159f4076c554",
-    "placementHash": "sha256:67c2bada81d77ccefe938e9f25f172cf4d1638aa3fe1adc6a385a25738778fbc",
     "placementId": "temple-of-amun-jebel-barkal",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:f79be8480fc4b8ac97fef714d0d6d0e60d0d62ddd6faca4d1078c161e46dd147",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/853994456. Site position from the mapped label for معبد آمون. The anchor sample is 254.77 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #67. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. Low sandy wall outlines and scattered stubs mark a succession of courts. Contrast is weak overhead, but the open layout is legible in the obliques. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/853994456"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:3787a18276ff2bad0c9b7e34f59d5d1e46c0b7e71ff33303b05bc39670a909ce",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:29a5dd079b2a77db7bbfc810e54fc48b79eb6101e043b2efcbca441d2a376ed3",
+        "sourceHash": "sha256:a696491c268d3ab000e0b284f3a64ac11262b02e2bc7f69c44be9c45e788e77d",
+        "runtimeHash": "sha256:af3651e3c68d840a0f262a03c6b4932a146907ccb740384814ea159f4076c554",
+        "placementHash": "sha256:67c2bada81d77ccefe938e9f25f172cf4d1638aa3fe1adc6a385a25738778fbc",
+        "placementId": "temple-of-amun-jebel-barkal",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/853994456. Site position from the mapped label for معبد آمون. The anchor sample is 254.77 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

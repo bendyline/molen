@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e21a5513f1f09d1fb1e3d97eba6c22aba24e5f0cef345ad78ebbed6ca6f05a57",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:fd365fbb0f6a7e8af81bde15f5537f7dbef604b86ee6d8351f12ced87f4dac27",
+    "sourceHash": "sha256:d68954707d50fcab77ac6fbb3adee635d5980caaf5352647b03b81b19f0ed69c",
+    "runtimeHash": "sha256:f1276958781ddca5aea878ee443e2b50fcfd9406889fa2500f95b67ee1cb7535",
+    "captureReportHash": "sha256:0a7ab5e14d17ee497df23fcf05f7234ed4a4f3f2886546d1a17399cda88e572e",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+    "notes": "A broad gray roof with lifted corners covers red walls and a lantern-lined entrance. Several thin posts are visible, but the base of the entrance is difficult to see."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:3aabc4faa5fa88cfe208006145e31825db2fb29d83268e9c4d30e7e2e1044b7e",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:0c62c9fb16ef3027cd8c2366e1a43f203e49117d0487e413c373c993b5441034",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:fd365fbb0f6a7e8af81bde15f5537f7dbef604b86ee6d8351f12ced87f4dac27",
     "sourceHash": "sha256:d68954707d50fcab77ac6fbb3adee635d5980caaf5352647b03b81b19f0ed69c",
     "runtimeHash": "sha256:f1276958781ddca5aea878ee443e2b50fcfd9406889fa2500f95b67ee1cb7535",
-    "placementHash": "sha256:ed65f8949ec3696799b3ff34111fb494ce819888b00dd033dd5c551865ffc6a1",
     "placementId": "sanyuan-palace",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:bf402f2e8346584bed68b26d112a9f47d3c05b1d53ed5655411f2a6daf001b7d",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/1251504505. Plan control near story point, major extent 22.5 × 17.1 m. Model center -15.0 m east and 2.0 m south of story coordinate. The anchor sample is 23.19 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. A broad gray roof with lifted corners covers red walls and a lantern-lined entrance. Several thin posts are visible, but the base of the entrance is difficult to see. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1251504505"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:e21a5513f1f09d1fb1e3d97eba6c22aba24e5f0cef345ad78ebbed6ca6f05a57",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:0c62c9fb16ef3027cd8c2366e1a43f203e49117d0487e413c373c993b5441034",
+        "sourceHash": "sha256:d68954707d50fcab77ac6fbb3adee635d5980caaf5352647b03b81b19f0ed69c",
+        "runtimeHash": "sha256:f1276958781ddca5aea878ee443e2b50fcfd9406889fa2500f95b67ee1cb7535",
+        "placementHash": "sha256:ed65f8949ec3696799b3ff34111fb494ce819888b00dd033dd5c551865ffc6a1",
+        "placementId": "sanyuan-palace",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/1251504505. Plan control near story point, major extent 22.5 × 17.1 m. Model center -15.0 m east and 2.0 m south of story coordinate. The anchor sample is 23.19 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

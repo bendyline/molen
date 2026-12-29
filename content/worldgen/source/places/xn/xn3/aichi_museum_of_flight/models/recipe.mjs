@@ -6,7 +6,7 @@ import {abox, fbox, facade, wallFace, lathe, rgb, quad4, tri, fan} from '../../.
  * Each pass emits whole components. In particular a curved roof or window won't be truncated
  * halfway through a course when a distant LOD reaches its geometric limit.
  */
-export function build(sink,level){
+function draw(sink,level){
  const {rings,faces,w,d,H,floors,flags,roofType,roofN,boxes,blocks,modules,tone,roofTone,trimTone}=layout
  const has=f=>flags.includes(f),value=f=>Number(flags.split(f)[1]?.match(/^\d+/)?.[0]),bayCount=value('n')
  const wall=rgb(tone),roof=rgb(roofTone),stone=rgb(trimTone),shade=(a,q)=>a.map(c=>Math.min(1,c*q))
@@ -38,7 +38,7 @@ export function build(sink,level){
    tri(out,'sill',v(a,y0),v(b,y0),v(q,y0),plinth)
   }
  }
- if(!has('J'))stage(0,()=>shell({rings,faces},-.65,H,wall))
+ if(!has('J'))stage(0,()=>shell({rings,faces},-1.5,H,wall))
 
  // Ruins retain gaps between surviving courses. Springs use rows of open wooden raceways.
  if(has('J')){
@@ -411,16 +411,16 @@ export function build(sink,level){
  }
  const L=front.length,U=L/2,entrance=min(L*.65,max(1.32,min(4.8,L*.22))),entryHt=min(wallFrame*.83,4.1)
  if(!has('Q')&&L>1.52){
-  stage(2.33,()=>strip(front,U,.05,entrance,entryHt,-.05,.112,door,'joinery'))
-  stage(4.2,()=>frame(front,U,0,entrance,entryHt+.05,.068,stone,.21,.22))
+  stage(2.33,()=>strip(front,U,-.85,entrance,entryHt+.9,-.05,.112,door,'joinery'))
+  stage(4.2,()=>frame(front,U,-.85,entrance,entryHt+.9,.068,stone,.21,.22))
   if(level>=1){
-   stage(6.27,()=>{for(let i=0;i<4;i++)strip(front,U,i*.112,entrance+1.27-i*.17,.113,.02,1.5-i*.28,stone)})
+   stage(6.27,()=>{for(let i=0;i<4;i++)strip(front,U,i*.112-.85,entrance+1.27-i*.17,.113,.02,1.5-i*.28,stone)})
    stage(7.26,()=>{
     for(let s of [-1,1]) {
      panel(front,U+s*.232*entrance,entryHt*.37,.363*entrance,entryHt*.54,.128,glass,'light')
      strip(front,U+s*entrance*.044,entryHt*.33,.048,entryHt*.19,.1,.193,silver,'joinery')
     }
-    strip(front,U,.48,.057,entryHt-.43,.097,.164,stone)
+    strip(front,U,-.37,.057,entryHt+.42,.097,.164,stone)
    })
   }
   if(level>=2)stage(15,()=>{
@@ -486,7 +486,7 @@ export function build(sink,level){
   const bay=W/n,ribbon=has('w'),cw=min(bay*(plain?.24:ribbon?.966:modern?.802:has('a')?.565:.45),plain?1.7:ribbon?7.5:modern?4.6:2.48),ch=wallFrame*(plain?.32:modern?.649:has('a')?.645:.546)
   const eave=roofType==='f'?.21:.13
   stage(2.92+offset,()=>strip(F,W/2,H-.29,W+.065,.295+eave,-.08,.19,stone))
-  stage(5.64+offset,()=>strip(F,W/2,-.42,W+.04,.95,-.09,.107,plinth,'sill'))
+  stage(5.64+offset,()=>strip(F,W/2,-1.5,W+.04,2.03,-.09,.107,plinth,'sill'))
   if(level>0){
    stage(8.76+offset,()=>strip(F,W/2,H-.44,W+.039,.101,-.063,.129,shade(stone,.83)))
    if(!plain)for(let i=1;i<floors;i++){
@@ -616,6 +616,9 @@ export function build(sink,level){
 
 
 
+// Face the exposed backs of the shell and supports toward the viewer.
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+export const build = outward(draw, { maxTriangles: [1000,4000,16000,64000], dropUnseen: true });
 export const skyline = (out)=>build(out,0);
 export const district = (out)=>build(out,1);
 export const street = (out)=>build(out,2);

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b7c54f70fdcaa91549b6b25d186c28d1dfd8f93e6cc880e97ba962f228b905c6",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:83af2519375ac8dd18173c1688f34a93ffce1ac0dadfce49473c2b902c5ac517",
+    "sourceHash": "sha256:ae6b48e79a0922caeaaf36e29cf6d1a107c6b5355c8524163003445d9c005786",
+    "runtimeHash": "sha256:6a426e2d23a75d981ae9be0f6312fc651d37cec6f184a245feafb9a5c7bd3e04",
+    "captureReportHash": "sha256:c5db13a2c21a460dd60d8f080176e96f59b514195340792d3f37d7b48d50cce0",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Rechecked the revised district truss. The center lattice and approaches stay continuous through the lower detail tiers. Fine pier shadows are most visible in the lit side views."
+    "notes": "The rail crossing is slender and nearly level. A slightly thicker section and repeated piers are visible in profile."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:8c2320cefe1b087f6066ddbf4dbb7365721e617172fed1e6c9f4885ec46f6940",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:83af2519375ac8dd18173c1688f34a93ffce1ac0dadfce49473c2b902c5ac517",
     "sourceHash": "sha256:ae6b48e79a0922caeaaf36e29cf6d1a107c6b5355c8524163003445d9c005786",
     "runtimeHash": "sha256:6a426e2d23a75d981ae9be0f6312fc651d37cec6f184a245feafb9a5c7bd3e04",
-    "placementHash": "sha256:d4af19dfb9cc7dee89b46639c308a85801f9e72f34470e51651d8c2149910f36",
     "placementId": "duisburg-hochfeld-railway-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:1efb6e0e43537180bd6bf007272c1099257992bdd4af125966df3b7d355f440b",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/24041518 and https://commons.wikimedia.org/wiki/File:Duisburg,_Hochfelder_Eisenbahnbr%C3%BCcke,_2011-01_CN-01.jpg. Expanded placement bounds by up to 0.228 m to enclose the rotated extents of the four levels. Existing cutout retained. Long dark straight approach spans with a rhythmic sequence of light narrow supports. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The rail crossing is slender and nearly level. A slightly thicker section and repeated piers are visible in profile. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/24041518"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -172 m east and 41 m south using the mapped reference. Local X heads -15.79593 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:b7c54f70fdcaa91549b6b25d186c28d1dfd8f93e6cc880e97ba962f228b905c6",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Rechecked the revised district truss. The center lattice and approaches stay continuous through the lower detail tiers. Fine pier shadows are most visible in the lit side views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:83af2519375ac8dd18173c1688f34a93ffce1ac0dadfce49473c2b902c5ac517",
+        "sourceHash": "sha256:ae6b48e79a0922caeaaf36e29cf6d1a107c6b5355c8524163003445d9c005786",
+        "runtimeHash": "sha256:6a426e2d23a75d981ae9be0f6312fc651d37cec6f184a245feafb9a5c7bd3e04",
+        "placementHash": "sha256:d4af19dfb9cc7dee89b46639c308a85801f9e72f34470e51651d8c2149910f36",
+        "placementId": "duisburg-hochfeld-railway-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/24041518 and https://commons.wikimedia.org/wiki/File:Duisburg,_Hochfelder_Eisenbahnbr%C3%BCcke,_2011-01_CN-01.jpg. Expanded placement bounds by up to 0.228 m to enclose the rotated extents of the four levels. Existing cutout retained. Long dark straight approach spans with a rhythmic sequence of light narrow supports. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

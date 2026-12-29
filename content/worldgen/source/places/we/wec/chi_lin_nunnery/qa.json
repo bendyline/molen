@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:1277897d0e4f155fb3c1ef90b09d2064a15304229064bba20fe95a51cec87854",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:ca83ad0f575c9750b5a4ae8699d19d19a2745d708b97beb199332d1589f7cf03",
+    "sourceHash": "sha256:b346017106dbbd8e65f0a869895a1237c6c766a9a2f47fa1995dd15c499124ad",
+    "runtimeHash": "sha256:4aab3b0f29cd68306729773f223aafa17f04690224bcebff85836d19c8b52b15",
+    "captureReportHash": "sha256:a9466f58cfa8116a8b26d5280678f0f0171df886562ebe75d55abee6477752e6",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+    "notes": "Dark, upturned roofs and connected low corridors surround a large open courtyard. The inner and outer corners are clear from above."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:2d6bb6f58ce4ca18708a744de858d82e8ce3820675b14ca8261f1f4505c14283",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:6963d1edd850309af779c8e7790cba22b1dbe4a17de3851c37a6cd89cc859290",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:ca83ad0f575c9750b5a4ae8699d19d19a2745d708b97beb199332d1589f7cf03",
     "sourceHash": "sha256:b346017106dbbd8e65f0a869895a1237c6c766a9a2f47fa1995dd15c499124ad",
     "runtimeHash": "sha256:4aab3b0f29cd68306729773f223aafa17f04690224bcebff85836d19c8b52b15",
-    "placementHash": "sha256:fe47465a69de936cd014edaa94160849247cddb93344ba3ef94d52af78554554",
     "placementId": "chi-lin-nunnery",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:281917f67e07da8471e95acb925895465040cab4549c89587672981e091b3fd1",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap relation/1554186. Plan control near story point, major extent 78.0 × 73.1 m. Model center -7.5 m east and 51.5 m south of story coordinate. The anchor sample is 24.55 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #3302. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. Dark, upturned roofs and connected low corridors surround a large open courtyard. The inner and outer corners are clear from above. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/relation/1554186"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:1277897d0e4f155fb3c1ef90b09d2064a15304229064bba20fe95a51cec87854",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:6963d1edd850309af779c8e7790cba22b1dbe4a17de3851c37a6cd89cc859290",
+        "sourceHash": "sha256:b346017106dbbd8e65f0a869895a1237c6c766a9a2f47fa1995dd15c499124ad",
+        "runtimeHash": "sha256:4aab3b0f29cd68306729773f223aafa17f04690224bcebff85836d19c8b52b15",
+        "placementHash": "sha256:fe47465a69de936cd014edaa94160849247cddb93344ba3ef94d52af78554554",
+        "placementId": "chi-lin-nunnery",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap relation/1554186. Plan control near story point, major extent 78.0 × 73.1 m. Model center -7.5 m east and 51.5 m south of story coordinate. The anchor sample is 24.55 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

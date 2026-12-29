@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:9edf7db6ca223b36ccbc45c3a325861e54965c308a4b43111b44b4bfe2ef2608",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:7cb904e1e8342b33f7d94a52300dcac5ddaa64321cacfd865bfa60321bdd3b99",
+    "sourceHash": "sha256:80c0f3d87b00600deb399d22f33de448907ac6738a6d5e019d05d93b173afa94",
+    "runtimeHash": "sha256:39c10f51a29e0c75051f3064a3ab94cdfc92f8daab0b6b43478fee3a21c0cff7",
+    "captureReportHash": "sha256:59aa38fcbe645bcff2a9324163b3b771f3a67f2df76d2decde52454c99b2c0a9",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "The timber lattice, pitched roof and stone end piers are visible. The close overview and profile cut off the ends."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:89b3d4adb9b9128d03f38798ba3597e9b17615eba8a97a58a9717d8e7642f05a",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:daad1cd0a4491378d9e8a51a9b29ee7a56d0ecf58233014812bdb69f556967f9",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:7cb904e1e8342b33f7d94a52300dcac5ddaa64321cacfd865bfa60321bdd3b99",
     "sourceHash": "sha256:80c0f3d87b00600deb399d22f33de448907ac6738a6d5e019d05d93b173afa94",
     "runtimeHash": "sha256:39c10f51a29e0c75051f3064a3ab94cdfc92f8daab0b6b43478fee3a21c0cff7",
-    "placementHash": "sha256:0cad3a2474a43d15b7bf449c7d2261bd526bf39df75ed9dc93befef81481c750",
     "placementId": "coldwater-covered-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:51489d60fdaf04ec3b5624f8c32f37c54da8af75f265d980f7a7cf8b275240de",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/464430802. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 185.71 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Short dark timber lattice truss and weathered shingle roof. Move the timber bridge to the mapped crossing between the two park path nodes. Mapped controls from Qualla world 2026-10. Geographic overview, plan and oblique views use a flat reference. The timber lattice, pitched roof and stone end piers are visible. The close overview and profile cut off the ends. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/464430802"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 20 m.",
     "Approximate model envelope 20 × 4.6 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:9edf7db6ca223b36ccbc45c3a325861e54965c308a4b43111b44b4bfe2ef2608",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:daad1cd0a4491378d9e8a51a9b29ee7a56d0ecf58233014812bdb69f556967f9",
+        "sourceHash": "sha256:80c0f3d87b00600deb399d22f33de448907ac6738a6d5e019d05d93b173afa94",
+        "runtimeHash": "sha256:39c10f51a29e0c75051f3064a3ab94cdfc92f8daab0b6b43478fee3a21c0cff7",
+        "placementHash": "sha256:0cad3a2474a43d15b7bf449c7d2261bd526bf39df75ed9dc93befef81481c750",
+        "placementId": "coldwater-covered-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/464430802. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 185.71 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:1a4abc3f42985ae98f236d263eddb02e0ffc390ab29292fd5a4af19fcb334458",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:2f9ea338e21f134eaa1e4ae3280da073fc65979c4ed5f60c0da66a53d08966df",
+    "sourceHash": "sha256:d25bedd1df7fd16ce8972f98c26c75bab77b2fcb598a67b0ec6caab1a9b31a50",
+    "runtimeHash": "sha256:b58acbdc494632570697c9e699902946b33561ded5fdf94587964ef95e6ad7a9",
+    "captureReportHash": "sha256:b2596f5c47bd64444b4632b83542724b70355b5ce1367d7c1aced2b30d240dbe",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the Pacaembu stands, exposed banks and tomb outlines, open courtyards, thin turbine array at full extent, and standalone cave representation. Major shapes preserved through changes of detail."
+    "notes": "The turbines appear as faint, widely spaced marks with very little contrast against the plane. Their individual rotors and base positions cannot be assessed at this scale."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:77c7b0afb4520399afa0f4ce5fc1f9979582c1d81a3ae616a1742cd06d13e2e9",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:c105275e24cb3655dfa6c4682b8d78ef17dc1cf6a84e9a4b99100d5598128d9a",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:2f9ea338e21f134eaa1e4ae3280da073fc65979c4ed5f60c0da66a53d08966df",
     "sourceHash": "sha256:d25bedd1df7fd16ce8972f98c26c75bab77b2fcb598a67b0ec6caab1a9b31a50",
     "runtimeHash": "sha256:b58acbdc494632570697c9e699902946b33561ded5fdf94587964ef95e6ad7a9",
-    "placementHash": "sha256:4ab1e3e27133cdd3f271196d171eb77522202df9dc89ff6bd6b09a04bfdb7deb",
     "placementId": "humber-gateway-wind-farm",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:09305d13f264106971eae6778a3dc6ef68f4cbed8aa0332fb1058818ff55c591",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is -15.12 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Raise the offshore turbine bases from bathymetry to the rendered sea surface. Geographic overview, plan and oblique views use a flat reference. The turbines appear as faint, widely spaced marks with very little contrast against the plane. Their individual rotors and base positions cannot be assessed at this scale. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/humber-gateway-wind-farm-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Use the story point as an approximate anchor. Local X runs 0° clockwise from east. Unrecorded orientation is approximate.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:1a4abc3f42985ae98f236d263eddb02e0ffc390ab29292fd5a4af19fcb334458",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the Pacaembu stands, exposed banks and tomb outlines, open courtyards, thin turbine array at full extent, and standalone cave representation. Major shapes preserved through changes of detail."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:c105275e24cb3655dfa6c4682b8d78ef17dc1cf6a84e9a4b99100d5598128d9a",
+        "sourceHash": "sha256:d25bedd1df7fd16ce8972f98c26c75bab77b2fcb598a67b0ec6caab1a9b31a50",
+        "runtimeHash": "sha256:b58acbdc494632570697c9e699902946b33561ded5fdf94587964ef95e6ad7a9",
+        "placementHash": "sha256:4ab1e3e27133cdd3f271196d171eb77522202df9dc89ff6bd6b09a04bfdb7deb",
+        "placementId": "humber-gateway-wind-farm",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is -15.12 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

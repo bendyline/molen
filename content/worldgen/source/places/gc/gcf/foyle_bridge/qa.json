@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:4541f6f170eb24c099972aadc2471e6b8ecf841236bc498a7be6fcd7f3d54c66",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:cbd572b46c35609aebfa00d7810161f9f277fe5dea84ced39858ecb338afe489",
+    "sourceHash": "sha256:97bb172f846890651c8c6e4df9d7561c9afa200492c5e9f6e40412377c1d9cfd",
+    "runtimeHash": "sha256:e86e178dc9f41a50b49ce2aa2d8a479ce36db62c199434404c06d8e91d143a53",
+    "captureReportHash": "sha256:249b062062d332e213a651836fc0053c1b010395edf0fd0fb8c9b4cc2be36316",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "The deck turns in a long curve and rises slightly through the middle. Rows of slim piers follow the bend."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:01e46427830bb326225163e09fe2989b9175f65049c07cfb5decb166e7fa18b6",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:d284d245a7503fbffc29e030f940adb80ab500f4e445933479a7383cc32571e7",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:cbd572b46c35609aebfa00d7810161f9f277fe5dea84ced39858ecb338afe489",
     "sourceHash": "sha256:97bb172f846890651c8c6e4df9d7561c9afa200492c5e9f6e40412377c1d9cfd",
     "runtimeHash": "sha256:e86e178dc9f41a50b49ce2aa2d8a479ce36db62c199434404c06d8e91d143a53",
-    "placementHash": "sha256:62dd8cb49cb27c813b92e6437119dbaaccb205511e10dc0452645bdfe41c5c34",
     "placementId": "foyle-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:d86297276d28e07bc8ebd0593ca9aa9c7fff32d805a5d593711b12529d23f3f0",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/28223058. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 21.83 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The deck turns in a long curve and rises slightly through the middle. Rows of slim piers follow the bend. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/28223058"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 866 m.",
     "Approximate model envelope 866 × 22 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 19 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:4541f6f170eb24c099972aadc2471e6b8ecf841236bc498a7be6fcd7f3d54c66",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:d284d245a7503fbffc29e030f940adb80ab500f4e445933479a7383cc32571e7",
+        "sourceHash": "sha256:97bb172f846890651c8c6e4df9d7561c9afa200492c5e9f6e40412377c1d9cfd",
+        "runtimeHash": "sha256:e86e178dc9f41a50b49ce2aa2d8a479ce36db62c199434404c06d8e91d143a53",
+        "placementHash": "sha256:62dd8cb49cb27c813b92e6437119dbaaccb205511e10dc0452645bdfe41c5c34",
+        "placementId": "foyle-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/28223058. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 21.83 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

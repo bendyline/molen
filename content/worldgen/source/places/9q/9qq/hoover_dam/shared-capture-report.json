@@ -8,7 +8,9 @@
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:873be1f2ca10b42d3cf0e1ade0f7b3ea205a9febc19999775edbf2d787ff9ca8",
+  "reviewBoundedPlacement": true,
+  "targetOnly": true,
+  "placementHash": "sha256:08bea571b9c93d1f9d2437405f104b5c4c0facc7b6527630f4f32e18aa5db75f",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_panel": {
       "path": "materials/concrete_panel.matgraph.json",
@@ -34,48 +36,68 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:50f56591fdcaa376f75435788d8a2e8c6024bdadc4444e0c95b6dca094c7a349",
+      "hash": "sha256:b8253b23cade9db7e098fea532331fcec36412d00708a7593c5c9801dad71eb5",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.hoover_dam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
         "position": [
+          -352.753043923527,
           0,
-          0,
-          0
+          -174.57102125231177
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 18482,
         "bounds": {
           "min": [
-            -147.3186492919922,
-            -13.600000381469727,
-            -92
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
           ],
           "max": [
-            141.50819396972656,
-            203.39999389648438,
-            344.11016845703125
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "1a3be3ff-7fde-492e-acd9-1b9d0877132e",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b7e7e2b6-fbf8-4685-8b8a-2dfb2e7089f7",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "5d6ec9d2-f034-437c-b862-647a1c2c8589",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "fa1d6d22-86f6-4e01-bf5c-0ae614b362a8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "090ef18c-200c-4b5b-bf96-0fd31da76047"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
         },
         "loads": [
           "molen.worldgen.structure.hoover_dam"
         ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -92,48 +114,68 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:9901f88d4013c9cf195bcfa582c294117d4a6549dc52ce76eee93e8b8ebc0126",
+      "hash": "sha256:c283a2b390488accefcd29bc66a6f97f98ae58c44db40d33e408ab0ebaddca9f",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.hoover_dam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
         "position": [
+          -352.753043923527,
           0,
-          0,
-          0
+          -174.57102125231177
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 18482,
         "bounds": {
           "min": [
-            -147.3186492919922,
-            -13.600000381469727,
-            -92
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
           ],
           "max": [
-            141.50819396972656,
-            203.39999389648438,
-            344.11016845703125
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "1a3be3ff-7fde-492e-acd9-1b9d0877132e",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b7e7e2b6-fbf8-4685-8b8a-2dfb2e7089f7",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "5d6ec9d2-f034-437c-b862-647a1c2c8589",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "fa1d6d22-86f6-4e01-bf5c-0ae614b362a8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "090ef18c-200c-4b5b-bf96-0fd31da76047"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
         },
         "loads": [
           "molen.worldgen.structure.hoover_dam"
         ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -150,48 +192,68 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:638e3ec2091e8ea4adeda2fe5758c0b17bd3c5bda751f9dfb61bb91792d1a412",
+      "hash": "sha256:4096141c9668e46b83f2ab85c29df36ebe19d66852fc2f24f0f3b5d51907a9d6",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.hoover_dam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
         "position": [
+          -352.753043923527,
           0,
-          0,
-          0
+          -174.57102125231177
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 18482,
         "bounds": {
           "min": [
-            -147.3186492919922,
-            -13.600000381469727,
-            -92
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
           ],
           "max": [
-            141.50819396972656,
-            203.39999389648438,
-            344.11016845703125
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "1a3be3ff-7fde-492e-acd9-1b9d0877132e",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b7e7e2b6-fbf8-4685-8b8a-2dfb2e7089f7",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "5d6ec9d2-f034-437c-b862-647a1c2c8589",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "fa1d6d22-86f6-4e01-bf5c-0ae614b362a8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "090ef18c-200c-4b5b-bf96-0fd31da76047"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
         },
         "loads": [
           "molen.worldgen.structure.hoover_dam"
         ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -208,48 +270,68 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:ca2bdd604c6ab04bc76f0591ea94408c2a228b88c28e9eceb1a4475611451053",
+      "hash": "sha256:ff8efda67f398004e54c2f9b5168994621fbd5c926115bab7d13c0d692b584e6",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.hoover_dam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
         "position": [
+          -352.753043923527,
           0,
-          0,
-          0
+          -174.57102125231177
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 18482,
         "bounds": {
           "min": [
-            -147.3186492919922,
-            -13.600000381469727,
-            -92
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
           ],
           "max": [
-            141.50819396972656,
-            203.39999389648438,
-            344.11016845703125
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "1a3be3ff-7fde-492e-acd9-1b9d0877132e",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b7e7e2b6-fbf8-4685-8b8a-2dfb2e7089f7",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "5d6ec9d2-f034-437c-b862-647a1c2c8589",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "fa1d6d22-86f6-4e01-bf5c-0ae614b362a8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "090ef18c-200c-4b5b-bf96-0fd31da76047"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
         },
         "loads": [
           "molen.worldgen.structure.hoover_dam"
         ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -266,7 +348,7 @@
     },
     {
       "path": "shots/shared/from-bypass-bridge.png",
-      "hash": "sha256:8f71dd31347fce6a151e7efe62a6bcc44216bec53a81c5513690f803fff30e62",
+      "hash": "sha256:471a81b313770b4b1ea743150a357c95267d68e527ccdc12cebfb8514b904354",
       "camera": {
         "name": "from-bypass-bridge",
         "position": [
@@ -283,41 +365,61 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.hoover_dam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
         "position": [
+          -352.753043923527,
           0,
-          0,
-          0
+          -174.57102125231177
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 18482,
         "bounds": {
           "min": [
-            -147.3186492919922,
-            -13.600000381469727,
-            -92
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
           ],
           "max": [
-            141.50819396972656,
-            203.39999389648438,
-            344.11016845703125
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "1a3be3ff-7fde-492e-acd9-1b9d0877132e",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b7e7e2b6-fbf8-4685-8b8a-2dfb2e7089f7",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "5d6ec9d2-f034-437c-b862-647a1c2c8589",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "fa1d6d22-86f6-4e01-bf5c-0ae614b362a8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "090ef18c-200c-4b5b-bf96-0fd31da76047"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
         },
         "loads": [
           "molen.worldgen.structure.hoover_dam"
         ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -334,7 +436,7 @@
     },
     {
       "path": "shots/shared/downstream-left-oblique.png",
-      "hash": "sha256:b1510622847ce77312c6de9817218859d4cec186b5b7f853fa9b07ce65d31bc1",
+      "hash": "sha256:50084f1f0f974862f26df6a28a8a3a0e7585e50cc772bd79956d560c430a88dc",
       "camera": {
         "name": "downstream-left-oblique",
         "position": [
@@ -351,41 +453,61 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.hoover_dam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
         "position": [
+          -352.753043923527,
           0,
-          0,
-          0
+          -174.57102125231177
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 18482,
         "bounds": {
           "min": [
-            -147.3186492919922,
-            -13.600000381469727,
-            -92
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
           ],
           "max": [
-            141.50819396972656,
-            203.39999389648438,
-            344.11016845703125
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "1a3be3ff-7fde-492e-acd9-1b9d0877132e",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b7e7e2b6-fbf8-4685-8b8a-2dfb2e7089f7",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "5d6ec9d2-f034-437c-b862-647a1c2c8589",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "fa1d6d22-86f6-4e01-bf5c-0ae614b362a8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "090ef18c-200c-4b5b-bf96-0fd31da76047"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
         },
         "loads": [
           "molen.worldgen.structure.hoover_dam"
         ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -402,7 +524,7 @@
     },
     {
       "path": "shots/shared/lake-side.png",
-      "hash": "sha256:7d3ae9ef6d0b9568991c186ae4e13aa0ac02e9d7fb3924e065001b1014a5c974",
+      "hash": "sha256:ead502ec81945a807709d047e800e2fcf3cafb1936629fde84b2ed1f17772a48",
       "camera": {
         "name": "lake-side",
         "position": [
@@ -419,41 +541,61 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.hoover_dam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
         "position": [
+          -352.753043923527,
           0,
-          0,
-          0
+          -174.57102125231177
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 18482,
         "bounds": {
           "min": [
-            -147.3186492919922,
-            -13.600000381469727,
-            -92
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
           ],
           "max": [
-            141.50819396972656,
-            203.39999389648438,
-            344.11016845703125
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "1a3be3ff-7fde-492e-acd9-1b9d0877132e",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b7e7e2b6-fbf8-4685-8b8a-2dfb2e7089f7",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "5d6ec9d2-f034-437c-b862-647a1c2c8589",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "fa1d6d22-86f6-4e01-bf5c-0ae614b362a8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "090ef18c-200c-4b5b-bf96-0fd31da76047"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
         },
         "loads": [
           "molen.worldgen.structure.hoover_dam"
         ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -470,7 +612,7 @@
     },
     {
       "path": "shots/shared/visitor-centre-and-crest.png",
-      "hash": "sha256:21678bb66e767b4a43ce80a8a05193dbb502e6062b7a7ac72cfe701fbfba0587",
+      "hash": "sha256:bef45363091d3917a912128da9f5f15028aeac7c503c1f3e2925bc9b95cc9d4d",
       "camera": {
         "name": "visitor-centre-and-crest",
         "position": [
@@ -487,41 +629,139 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.hoover_dam",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
         "position": [
+          -352.753043923527,
           0,
-          0,
-          0
+          -174.57102125231177
         ],
         "heading": 0,
         "meshes": 6,
         "triangles": 18482,
         "bounds": {
           "min": [
-            -147.3186492919922,
-            -13.600000381469727,
-            -92
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
           ],
           "max": [
-            141.50819396972656,
-            203.39999389648438,
-            344.11016845703125
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "1a3be3ff-7fde-492e-acd9-1b9d0877132e",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b7e7e2b6-fbf8-4685-8b8a-2dfb2e7089f7",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "5d6ec9d2-f034-437c-b862-647a1c2c8589",
-          "worldgen:matgraph:molen.worldgen.material.metal_copper": "fa1d6d22-86f6-4e01-bf5c-0ae614b362a8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "090ef18c-200c-4b5b-bf96-0fd31da76047"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
         },
         "loads": [
           "molen.worldgen.structure.hoover_dam"
         ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 18484
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:56e3f4324bf8b69aac15e41294f29eef9945585c317408fc9212c047ea10bc71",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.hoover_dam",
+        "mode": "geographic-flat-terrain",
+        "placementId": "hoover.dam",
+        "position": [
+          -352.753043923527,
+          0,
+          -174.57102125231177
+        ],
+        "heading": 0,
+        "meshes": 6,
+        "triangles": 18482,
+        "bounds": {
+          "min": [
+            -277.93169382587075,
+            183.39999389648438,
+            -117.49840467516333
+          ],
+          "max": [
+            140.64524098858237,
+            400.3999938964844,
+            285.8005302613601
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -277.9316946107264,
+            183.39999961853027,
+            -117.49840491531029
+          ],
+          "max": [
+            140.64523130521906,
+            400.3999938964844,
+            285.8005299595068
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "67aa366e-a638-40d1-b429-6c4f049344c9",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "f9a8b68d-7089-47d6-b201-30c642ec0ec7",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "42397b48-01db-467e-8346-8e97f20811a8",
+          "worldgen:matgraph:molen.worldgen.material.metal_copper": "e0581a83-c2b9-48c7-af51-a7408e521314",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "cf0a1127-6b88-442d-8bbf-a79e963dc3f6"
+        },
+        "loads": [
+          "molen.worldgen.structure.hoover_dam"
+        ],
+        "selectionBounds": [
+          -114.74122910732852,
+          36.01312141388815,
+          -114.73529732425195,
+          36.0179193825638
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "hoover.dam"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,

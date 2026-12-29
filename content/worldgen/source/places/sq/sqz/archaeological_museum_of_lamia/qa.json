@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:497621e3d50425bcae7829117c49c394d510a7abbd4e6f681b007ea94169fd12",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:50d015ea0d4d02e91e3129281374c492d34320d21817e46203ca5616c6ff3a1b",
+    "sourceHash": "sha256:b71f23274a685143314e990abbad273f470cf045dc4c24e351ab92ac89d1318b",
+    "runtimeHash": "sha256:8e72aadddff7eb607a17875a103729718ec3f85aeb851178444d1ab03d135009",
+    "captureReportHash": "sha256:bc91e33e6d7c45a183c2b84e899d70d4fa480a16616c8458627c127cbe97bc08",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Dormer row picks out the length of the barracks."
+    "notes": "A long red roof caps two regular rows of windows. A small entrance projects near the center of the cream front wall."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:22b10b0af58e46e69d6544931a2ce5a29edecf3ea884acafd1ae24590614aebb",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:50d015ea0d4d02e91e3129281374c492d34320d21817e46203ca5616c6ff3a1b",
     "sourceHash": "sha256:b71f23274a685143314e990abbad273f470cf045dc4c24e351ab92ac89d1318b",
     "runtimeHash": "sha256:8e72aadddff7eb607a17875a103729718ec3f85aeb851178444d1ab03d135009",
-    "placementHash": "sha256:8906fc384005f25eb847baf4d2c2516ce29ee331b1394106a1b4769f28d0eb00",
     "placementId": "archaeological-museum-of-lamia",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:eaea644efa0d80b4ef2884e2ba36e1fbf6e6e1b8d6a40cf801084e5983c4bba2",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/281037225 and https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=22.4317779,38.9018729,22.4385655,38.907155. Archaeological Museum of Lamia — Fit this mapped building only, using the full OpenStreetMap perimeter in the original local frame. Preserve surrounding structures and open ground. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. A narrow warm roof sits inside the winding perimeter of the castle. Keep the barracks block long, two levels high and distinct from the ramparts. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing archaeological-museum-of-lamia terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A long red roof caps two regular rows of windows. A small entrance projects near the center of the cream front wall. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/281037225"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 8 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:497621e3d50425bcae7829117c49c394d510a7abbd4e6f681b007ea94169fd12",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Dormer row picks out the length of the barracks."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:50d015ea0d4d02e91e3129281374c492d34320d21817e46203ca5616c6ff3a1b",
+        "sourceHash": "sha256:b71f23274a685143314e990abbad273f470cf045dc4c24e351ab92ac89d1318b",
+        "runtimeHash": "sha256:8e72aadddff7eb607a17875a103729718ec3f85aeb851178444d1ab03d135009",
+        "placementHash": "sha256:8906fc384005f25eb847baf4d2c2516ce29ee331b1394106a1b4769f28d0eb00",
+        "placementId": "archaeological-museum-of-lamia",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/281037225 and https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=22.4317779,38.9018729,22.4385655,38.907155. Archaeological Museum of Lamia — Fit this mapped building only, using the full OpenStreetMap perimeter in the original local frame. Preserve surrounding structures and open ground. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. A narrow warm roof sits inside the winding perimeter of the castle. Keep the barracks block long, two levels high and distinct from the ramparts. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:af6f4ff800dcfb4dddadf9b2afc152f768638fff716ed32a4f40f53cc452379f",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1ad322afd587e927a534166d2bceeb3baa674b346ac8099caa26b3316ab4ebbe",
+    "sourceHash": "sha256:d248accb50b556ede4eeba5c05327b2fbb29f63805552fc2ab83e18debf77efd",
+    "runtimeHash": "sha256:5c8bbf901fc2137536d4c3973cb8e3f2dae133b60c25b4f6c87058a00d893dab",
+    "captureReportHash": "sha256:0b82a77d59b3b84ec278b5e8c701998b3aaf4644ade7038cdf0b45c8f007fca3",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "I compared tower outline, gallery and lamp in the overview and side views. The plan remains centred in the overhead view. Narrow guardrails and window bars recede at block and skyline range."
+    "notes": "A short white cylindrical tower has a prominent railed gallery and small central beacon. The brown door and steps are visible at the foot."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:2ce76be4918e3b93f8e051470365eb99c2c660f7c932896c31d2304e5b36a335",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:1ad322afd587e927a534166d2bceeb3baa674b346ac8099caa26b3316ab4ebbe",
     "sourceHash": "sha256:d248accb50b556ede4eeba5c05327b2fbb29f63805552fc2ab83e18debf77efd",
     "runtimeHash": "sha256:5c8bbf901fc2137536d4c3973cb8e3f2dae133b60c25b4f6c87058a00d893dab",
-    "placementHash": "sha256:db48cdafbb93dd54b8a7d0865eb1b6d0f2ec516bbd0c4ef75f6a7f774c932ad6",
     "placementId": "cape-d-aguilar-lighthouse",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:0a377ce5d667db5b666f79f1209bb015d5395c7a7cb8f0e6a4e9186982877993",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/97700183. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 34.77 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #3185. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. A short white cylindrical tower has a prominent railed gallery and small central beacon. The brown door and steps are visible at the foot. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/97700183"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Centre on the 7 × 6 m map envelope, allowing for tile rounding. Local X runs 0° clockwise from east. Unrecorded orientation is approximate.",
     "Use a 9.7 m overall study with base radius 2.98 m. Estimate dimensions not reported for the selected tower, interpolate the taper and space fittings evenly. Service rooms, doors, colours and course spacing are indicative."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:af6f4ff800dcfb4dddadf9b2afc152f768638fff716ed32a4f40f53cc452379f",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "I compared tower outline, gallery and lamp in the overview and side views. The plan remains centred in the overhead view. Narrow guardrails and window bars recede at block and skyline range."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:1ad322afd587e927a534166d2bceeb3baa674b346ac8099caa26b3316ab4ebbe",
+        "sourceHash": "sha256:d248accb50b556ede4eeba5c05327b2fbb29f63805552fc2ab83e18debf77efd",
+        "runtimeHash": "sha256:5c8bbf901fc2137536d4c3973cb8e3f2dae133b60c25b4f6c87058a00d893dab",
+        "placementHash": "sha256:db48cdafbb93dd54b8a7d0865eb1b6d0f2ec516bbd0c4ef75f6a7f774c932ad6",
+        "placementId": "cape-d-aguilar-lighthouse",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/97700183. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 34.77 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

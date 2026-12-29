@@ -93,7 +93,9 @@ function build(out, level) {
   const linked = has("ribbon") || has("glass") || has("office");
   const hasPitch = pitch > 0;
   const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
+  // Continue the main walls below the downhill side of the graded airfield.
+  const footing = -1.6;
+  mass(footing, h, body);
   if (pts.length > 0) {
     mass(h, h + eave, roof, "roof");
   }
@@ -146,13 +148,15 @@ function build(out, level) {
   }
   if (front) {
     const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
+    // Set the threshold independently at the local apron level.
+    const landing = -0.18;
+    panel(front, mid, footing, s, 0.84 * unit - footing, 0.25, -0.037, accent);
+    panel(front, mid, landing + 0.035, 0.81 * s, 0.76 * unit - landing, 0.18, 0.135, glass);
+    if (L) for (let j = 0; j < 4; j++) panel(front, mid, footing, s + 1.3, landing + 0.34 - 0.073 * j - footing, 0.51 + j * 0.31, 0.176, trim);
     if (has("canopy") || has("glass") || has("hotel")) {
       const u = Math.min(W * 0.78, unit * 3.24);
       panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
+      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, footing, 0.32, unit * 0.88 - footing, 0.36, unit * 0.72, accent);
     }
     if (has("portico") || has("veranda")) {
       const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:0a833902f30188ff3a475f1b740adef162375cefbd5425193ef6be14cba0d93a",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d807b6bcebe73d123b00e15fa9dcc67525ee9ff0539631f2e73cb820f7e86406",
+    "sourceHash": "sha256:266c4de27a88b48d5a6d3dba25b3b84b7ac7f9fc6ab8ae6c573bc787f84a914a",
+    "runtimeHash": "sha256:5bdf8cea0a82a0e65d1c406b830e19c42b1d774c392c4e98b2df9eaa5c814ee8",
+    "captureReportHash": "sha256:8b5dc821b1eb006622effb3262a40b28924af8bd943693cc2aad908c5e90aada",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The deliberately incomplete perimeter and short internal wall read as low foundations. These views cannot establish the disputed site identity."
+    "notes": "Broken brown walls trace an irregular enclosure with a partial interior partition. Detached fragments are visible on the bare plane."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:64624df113707b6bfb9e4c3a97eedf7f43d019b8092766b69891b49bf15ede72",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:d807b6bcebe73d123b00e15fa9dcc67525ee9ff0539631f2e73cb820f7e86406",
     "sourceHash": "sha256:266c4de27a88b48d5a6d3dba25b3b84b7ac7f9fc6ab8ae6c573bc787f84a914a",
     "runtimeHash": "sha256:5bdf8cea0a82a0e65d1c406b830e19c42b1d774c392c4e98b2df9eaa5c814ee8",
-    "placementHash": "sha256:f571a7586810913d13dba56960ebc14bbe46a4a8d9610a888fbf83ba4ca2672f",
     "placementId": "araklovon-castle",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:87a038c7f09bb3b714a6887521968c58472f564427c232310d769844fd8c07fd",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/node/8972055044 and https://commons.wikimedia.org/wiki/File:Araclovo_wall.jpg. Expanded placement bounds by up to 0.121 m to enclose the rotated extents of the four levels. Existing cutout retained. Very uneven coursed stones along low exposed foundations, with long flat blocks over small, light-filled joints. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing araklovon-castle terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Broken brown walls trace an irregular enclosure with a partial interior partition. Detached fragments are visible on the bare plane. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/node/8972055044"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Historical identification is disputed. Only a generic low irregular outline at the named OSM castle point is shown. Masonry extent is hypothetical. Point-based placement. Plan size and heading are estimates unless described above."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:0a833902f30188ff3a475f1b740adef162375cefbd5425193ef6be14cba0d93a",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The deliberately incomplete perimeter and short internal wall read as low foundations. These views cannot establish the disputed site identity."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:d807b6bcebe73d123b00e15fa9dcc67525ee9ff0539631f2e73cb820f7e86406",
+        "sourceHash": "sha256:266c4de27a88b48d5a6d3dba25b3b84b7ac7f9fc6ab8ae6c573bc787f84a914a",
+        "runtimeHash": "sha256:5bdf8cea0a82a0e65d1c406b830e19c42b1d774c392c4e98b2df9eaa5c814ee8",
+        "placementHash": "sha256:f571a7586810913d13dba56960ebc14bbe46a4a8d9610a888fbf83ba4ca2672f",
+        "placementId": "araklovon-castle",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/node/8972055044 and https://commons.wikimedia.org/wiki/File:Araclovo_wall.jpg. Expanded placement bounds by up to 0.121 m to enclose the rotated extents of the four levels. Existing cutout retained. Very uneven coursed stones along low exposed foundations, with long flat blocks over small, light-filled joints. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

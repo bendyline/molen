@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:6d96a8cba61e2e8bfbd1e0b6939badb1eafac6b9a01cead2217bf3d0e81c1c0e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:370d7ae95932f17d3888483e2f26d7227dd1ed576662aca34b641d802c3b46ba",
+    "sourceHash": "sha256:1ba91f4c4c844b7f6990ee52fe4461b17d1ae953927408c3891f3c9f52cfb2dc",
+    "runtimeHash": "sha256:35ff2531a04bf91c5c51252a34deca491c86faf0b70a7e4a2bb1e3e573eab010",
+    "captureReportHash": "sha256:9f63e860c3c0624f70afaffa46eb4a892f03e62924610a1f3ea087f36435d884",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The banded hotel slab rises behind an irregular flat terracotta base."
+    "notes": "A striped rectangular tower stands on a wider low podium. Its stepped outline and rounded corner show clearly from overhead."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:273ff2d3cc1b4e8886bca525bac9e67d3134b0aecc30d79e1ed173bacce2ab36",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:370d7ae95932f17d3888483e2f26d7227dd1ed576662aca34b641d802c3b46ba",
     "sourceHash": "sha256:1ba91f4c4c844b7f6990ee52fe4461b17d1ae953927408c3891f3c9f52cfb2dc",
     "runtimeHash": "sha256:35ff2531a04bf91c5c51252a34deca491c86faf0b70a7e4a2bb1e3e573eab010",
-    "placementHash": "sha256:c6d3378bfb26754f296d45356521591ddb885c0ae4c668a00f157aab98f07d6e",
     "placementId": "caesars-atlantic",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:1ca2dd74ba1b799f5c4ae6980938575577d2ec8ac79261b7bdcf9bc6de1513a2",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/539884839 and https://commons.wikimedia.org/wiki/File:From_Bally%27s_Atlantic_City_td_(2019-05-01)_10_-_Caesars.jpg. Expanded placement bounds by up to 0.505 m to enclose the rotated extents of the four levels. Existing cutout retained. High brown-gold tower has repeated vertical dark bays separated by solid pale ribs. A flat-roofed podium spreads toward the ocean. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing caesars-atlantic terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A striped rectangular tower stands on a wider low podium. Its stepped outline and rounded corner show clearly from overhead. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/539884839"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 17 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:6d96a8cba61e2e8bfbd1e0b6939badb1eafac6b9a01cead2217bf3d0e81c1c0e",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The banded hotel slab rises behind an irregular flat terracotta base."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:370d7ae95932f17d3888483e2f26d7227dd1ed576662aca34b641d802c3b46ba",
+        "sourceHash": "sha256:1ba91f4c4c844b7f6990ee52fe4461b17d1ae953927408c3891f3c9f52cfb2dc",
+        "runtimeHash": "sha256:35ff2531a04bf91c5c51252a34deca491c86faf0b70a7e4a2bb1e3e573eab010",
+        "placementHash": "sha256:c6d3378bfb26754f296d45356521591ddb885c0ae4c668a00f157aab98f07d6e",
+        "placementId": "caesars-atlantic",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/539884839 and https://commons.wikimedia.org/wiki/File:From_Bally%27s_Atlantic_City_td_(2019-05-01)_10_-_Caesars.jpg. Expanded placement bounds by up to 0.505 m to enclose the rotated extents of the four levels. Existing cutout retained. High brown-gold tower has repeated vertical dark bays separated by solid pale ribs. A flat-roofed podium spreads toward the ocean. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

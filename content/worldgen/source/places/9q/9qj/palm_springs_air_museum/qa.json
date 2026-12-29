@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d77dd6bdd87ec1c949f0b250082d4c24cfabeed47a3c16dbf768ed364b39dccd",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1ef0d22ef74b161b53580b1ab7af4cbec625c23fbd37676101b92ef8e73e2f36",
+    "sourceHash": "sha256:6829d230c5e82ee7d59ca2651cf98c6d45ee41b800cc6a1c6451928e6d7b0a81",
+    "runtimeHash": "sha256:22a3c985ab3b9325945c07ae394ec20954c5966f16f70e4be6aa68bc43027ea5",
+    "captureReportHash": "sha256:cd68cb3efeb4e459fb1a848c014cca74a00516a8792d1cf5a856471aa533aa19",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed landmark silhouettes and footprint panels. Chapel-size wireless museum, engraved plaque, stepped Palladian revival museum, high stone tower, documented former circular house and georeferenced shed clusters visible across ranges."
+    "notes": "Tan ribbed walls and small high windows surround a broad square roof. A white canopy marks the central doorway on one side."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:7bc160bbc48a5d40818313b420bbca3cbff9f4ae89136f08525395b28c0b2f73",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:8b22c4e890f321bae6f980cee352b0d6644e14f5ee30545a514cb3bb222ce0cb",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1ef0d22ef74b161b53580b1ab7af4cbec625c23fbd37676101b92ef8e73e2f36",
     "sourceHash": "sha256:6829d230c5e82ee7d59ca2651cf98c6d45ee41b800cc6a1c6451928e6d7b0a81",
     "runtimeHash": "sha256:22a3c985ab3b9325945c07ae394ec20954c5966f16f70e4be6aa68bc43027ea5",
-    "placementHash": "sha256:08dd0783cf428682088df14b19b2a46228a17563d84267f28515b59cc08a5f4a",
     "placementId": "palm-springs-air-museum",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:5d2da5a46209d2b15601a1139fafd42b734cfa11fa0387096e0c36033e44cda0",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/180523502. Footprint, alignment and plan centre. Mapped bounds 43 × 43 m, label Donald & Peggy Cravens Hanger. The anchor sample is 130.96 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Fit the lowest sampled foundation edge to the runway-graded surface. Preserve airport grading. Geographic overview, plan and oblique views use a flat reference. Tan ribbed walls and small high windows surround a broad square roof. A white canopy marks the central doorway on one side. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/180523502"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Use the nearby mapped outline as plan control. 43 × 43 m plan, 11 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:d77dd6bdd87ec1c949f0b250082d4c24cfabeed47a3c16dbf768ed364b39dccd",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed landmark silhouettes and footprint panels. Chapel-size wireless museum, engraved plaque, stepped Palladian revival museum, high stone tower, documented former circular house and georeferenced shed clusters visible across ranges."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:8b22c4e890f321bae6f980cee352b0d6644e14f5ee30545a514cb3bb222ce0cb",
+        "sourceHash": "sha256:6829d230c5e82ee7d59ca2651cf98c6d45ee41b800cc6a1c6451928e6d7b0a81",
+        "runtimeHash": "sha256:22a3c985ab3b9325945c07ae394ec20954c5966f16f70e4be6aa68bc43027ea5",
+        "placementHash": "sha256:08dd0783cf428682088df14b19b2a46228a17563d84267f28515b59cc08a5f4a",
+        "placementId": "palm-springs-air-museum",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/180523502. Footprint, alignment and plan centre. Mapped bounds 43 × 43 m, label Donald & Peggy Cravens Hanger. The anchor sample is 130.96 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

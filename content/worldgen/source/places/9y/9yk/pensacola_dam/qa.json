@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c84eb91f7eeddb2adccd5e920ba482965e52a6800cbadf5e4e3a46bdd2e5c1da",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:7936f293b074d5c53b3e914d1dd557a4d1f96012b1c85d4ff21626fa4b41549f",
+    "sourceHash": "sha256:3a300392c8b6b7ae6e12fb7b954306822ca8108714421e57259213083d30725f",
+    "runtimeHash": "sha256:b946f344ff69302f40eb5001d91a00b8300e76d669ef1451f33ff3a2f1af1250",
+    "captureReportHash": "sha256:b3a46d48d86b51ded9d08cb6e14fef120c0967dc1d7cc909cbb9e1a2e39560bf",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Long crest with continuous upstream face and evenly spaced buttresses downstream. Their relief shows clearly in the late high-quality shadows. Distant supports simplify without a shift in overall length."
+    "notes": "A long comb of closely spaced supports lines one face. The reverse is almost solid, and the flat view omits the reservoir."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:a2be3dd870ed1a1891ccdc5244b232dcb7cb89d4035fc5fc282308a2b9294aba",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:26787e9b0c92bc18971bb02bbe7aacb2be832f1b506cb2cc6d2ff0336e90b971",
-    "sourceHash": "sha256:4a6f246ea3a8a49f8fe736d3a4a69a08c837069e3f3e1362c248c657b70e038e",
-    "runtimeHash": "sha256:4cb85cd9070864a749d9249af9fd87be193d02fc39e971e6324f717c20c91ee5",
-    "placementHash": "sha256:7746cbaf3f2935b90c75c67005411818112beac9c45433aea57edd3cfe00e45f",
-    "placementId": "pensacola-dam",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:7936f293b074d5c53b3e914d1dd557a4d1f96012b1c85d4ff21626fa4b41549f",
+    "sourceHash": "sha256:3a300392c8b6b7ae6e12fb7b954306822ca8108714421e57259213083d30725f",
+    "runtimeHash": "sha256:b946f344ff69302f40eb5001d91a00b8300e76d669ef1451f33ff3a2f1af1250",
+    "placementId": "pensacola-dam",
+    "placementHash": "sha256:6de8d1d085854f90b41c20300a9f5813f5c988cbe150572db69fdac62a18d8fd",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/14880559 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184386969391, Pensacola Dam Bridge bounds 53, -278, 382, -90 m in local east and south offsets from story. The anchor sample is 227.04 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Expose the dam crest over the central channel or reservoir while retaining embedment along the lowest wall. Geographic overview, plan and oblique views use a flat reference. A long comb of closely spaced supports lines one face. The reverse is almost solid, and the flat view omits the reservoir. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/14880559"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by -17 m east and -49 m south using the mapped reference. Local X heads -30 degrees clockwise from east. Fit local zero to terrain at the anchor.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:c84eb91f7eeddb2adccd5e920ba482965e52a6800cbadf5e4e3a46bdd2e5c1da",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Long crest with continuous upstream face and evenly spaced buttresses downstream. Their relief shows clearly in the late high-quality shadows. Distant supports simplify without a shift in overall length."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:26787e9b0c92bc18971bb02bbe7aacb2be832f1b506cb2cc6d2ff0336e90b971",
+        "sourceHash": "sha256:4a6f246ea3a8a49f8fe736d3a4a69a08c837069e3f3e1362c248c657b70e038e",
+        "runtimeHash": "sha256:4cb85cd9070864a749d9249af9fd87be193d02fc39e971e6324f717c20c91ee5",
+        "placementHash": "sha256:7746cbaf3f2935b90c75c67005411818112beac9c45433aea57edd3cfe00e45f",
+        "placementId": "pensacola-dam",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/14880559 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184386969391, Pensacola Dam Bridge bounds 53, -278, 382, -90 m in local east and south offsets from story. The anchor sample is 227.04 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

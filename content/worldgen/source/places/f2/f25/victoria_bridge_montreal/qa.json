@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ccf3353d9ed7d959226969a3afc31a4584102a24b36072293ba4d8e17113b881",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:06918ef5c96f75abc36bbe500c17a44b1dc3b2036e868747132299e907cae889",
+    "sourceHash": "sha256:c21aca315a86181e7f9b6d310cae764f241b5071feb2c3b1d85845edf61f1ad2",
+    "runtimeHash": "sha256:219883709b04bafec5e44867e07a4ff59105cec6af0955bb6a41b972b3212861",
+    "captureReportHash": "sha256:e04640236de883c10cf9419de9092787132f03998afa30eefb79edb50b8b43a0",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "The long crossing bends at the ends and has a low profile. The straight part dominates the aerial view. Details are small."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:99d9a7e743b63f25ecf86a8cd02c52d891b1d720e46b8245a41d005be05bff78",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:0a8e115b07d2428c0c96c73b6c06c7fc74efcfcc274f5cb4cbbb76a5bf900403",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:06918ef5c96f75abc36bbe500c17a44b1dc3b2036e868747132299e907cae889",
     "sourceHash": "sha256:c21aca315a86181e7f9b6d310cae764f241b5071feb2c3b1d85845edf61f1ad2",
     "runtimeHash": "sha256:219883709b04bafec5e44867e07a4ff59105cec6af0955bb6a41b972b3212861",
-    "placementHash": "sha256:00ea422716a0a5e81ff97642ecb762befa0937adeb82ba502e30ce28196edecb",
     "placementId": "victoria-bridge-montreal",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:1647d531cfde3ac05f643e4462a0b233642cb3533fe3a05066d0f21f4364eb28",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/10660428. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 19.87 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Repeated iron rail trusses on stone piers with side road decks. Fit the main rail crossing to the live terminals. The modeled end still approximates the rail junction at the eastern end. Based on the Qualla world 2026-10 transport layer. Include the rotated, scaled model extrema in the streaming bounds. Geographic overview, plan and oblique views use a flat reference. The long crossing bends at the ends and has a low profile. The straight part dominates the aerial view. Details are small. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/10660428"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,72 @@
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 2750 m.",
     "Approximate model envelope 2750 × 16 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:ccf3353d9ed7d959226969a3afc31a4584102a24b36072293ba4d8e17113b881",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:0a8e115b07d2428c0c96c73b6c06c7fc74efcfcc274f5cb4cbbb76a5bf900403",
+        "sourceHash": "sha256:c21aca315a86181e7f9b6d310cae764f241b5071feb2c3b1d85845edf61f1ad2",
+        "runtimeHash": "sha256:219883709b04bafec5e44867e07a4ff59105cec6af0955bb6a41b972b3212861",
+        "placementHash": "sha256:00ea422716a0a5e81ff97642ecb762befa0937adeb82ba502e30ce28196edecb",
+        "placementId": "victoria-bridge-montreal",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/10660428. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 19.87 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:06918ef5c96f75abc36bbe500c17a44b1dc3b2036e868747132299e907cae889",
+        "sourceHash": "sha256:c21aca315a86181e7f9b6d310cae764f241b5071feb2c3b1d85845edf61f1ad2",
+        "runtimeHash": "sha256:219883709b04bafec5e44867e07a4ff59105cec6af0955bb6a41b972b3212861",
+        "captureReportHash": "sha256:46a8e1aceeda5e2cc0153354c46dc897b3e222d92e7cc44e62fc87f9905c90fd",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "A very narrow crossing extends almost straight across the preview before bending slightly at one end. The truss details are too small to assess."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:06918ef5c96f75abc36bbe500c17a44b1dc3b2036e868747132299e907cae889",
+        "sourceHash": "sha256:c21aca315a86181e7f9b6d310cae764f241b5071feb2c3b1d85845edf61f1ad2",
+        "runtimeHash": "sha256:219883709b04bafec5e44867e07a4ff59105cec6af0955bb6a41b972b3212861",
+        "placementId": "victoria-bridge-montreal",
+        "placementHash": "sha256:e3383fec0ff8827e1dd8f1cc057428fca8dd5de2144cdb8bfe2228500661ebf9",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A very narrow crossing extends almost straight across the preview before bending slightly at one end. The truss details are too small to assess. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/10660428"
+      }
+    }
   ]
 }

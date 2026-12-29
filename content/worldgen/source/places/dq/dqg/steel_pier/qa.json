@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:138c5eeecb3fd23ec9bff244d78dec0e62517d504781a495cd7c9598b23ed952",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:5a885814a03a9a63b098b969e36dbcacbf26709d393971bb875a509462126eb7",
+    "sourceHash": "sha256:2e6f7fb555a9a24ac69a88caec31e84277bd95d642ca40cb32a559f9a409013e",
+    "runtimeHash": "sha256:428f897c9b61f3aef707b7d17fe02e6d44c3ec1ceaae519a142580345a6e8a9d",
+    "captureReportHash": "sha256:e434fbab7bf755325f755b873f0870c5c909064f05548375409f8326c64d5551",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+    "notes": "A white wheel and two low pavilions are distinct along the brown platform. The broadside views show their spacing but omit the water and boardwalk connection."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:d1284f627633bb3bf2259bab89b96e12a61c6a3feb2c6b14df4d5f35b34f99c8",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:676bcfc9318cb9c88c040f078401edb5fd0be7f6b24637ca215375e4a14e24ad",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:5a885814a03a9a63b098b969e36dbcacbf26709d393971bb875a509462126eb7",
     "sourceHash": "sha256:2e6f7fb555a9a24ac69a88caec31e84277bd95d642ca40cb32a559f9a409013e",
     "runtimeHash": "sha256:428f897c9b61f3aef707b7d17fe02e6d44c3ec1ceaae519a142580345a6e8a9d",
-    "placementHash": "sha256:4ee932ead1de0c9a1fb15d11b1b8f9c78a3bb32eeb77e6c84da2007a57d8358f",
     "placementId": "steel-pier",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:708e0ee93fdf87d6f85bcf155a5bd3ac9cbfe449a2082a54b1a0cf851d6d3785",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/229939911. Mapped axis and approximate site centre. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 7 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the modeled deck above the rendered inlet, with separate shoreline grading. Geographic overview, plan and oblique views use a flat reference. A white wheel and two low pavilions are distinct along the brown platform. The broadside views show their spacing but omit the water and boardwalk connection. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/229939911"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped axis and approximate site centre.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:138c5eeecb3fd23ec9bff244d78dec0e62517d504781a495cd7c9598b23ed952",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:676bcfc9318cb9c88c040f078401edb5fd0be7f6b24637ca215375e4a14e24ad",
+        "sourceHash": "sha256:2e6f7fb555a9a24ac69a88caec31e84277bd95d642ca40cb32a559f9a409013e",
+        "runtimeHash": "sha256:428f897c9b61f3aef707b7d17fe02e6d44c3ec1ceaae519a142580345a6e8a9d",
+        "placementHash": "sha256:4ee932ead1de0c9a1fb15d11b1b8f9c78a3bb32eeb77e6c84da2007a57d8358f",
+        "placementId": "steel-pier",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/229939911. Mapped axis and approximate site centre. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 7 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

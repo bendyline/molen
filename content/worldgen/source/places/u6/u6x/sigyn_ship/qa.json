@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:98fa3c59d64bf3a8a1801a6bbc935f969f2fcdeeffae3fb482f0c0c73964135d",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:db13adc9a888e5cf829cfaef62814f89c4ede0fb8c16083c980d29dcf6b103ee",
+    "sourceHash": "sha256:d6c7da308fc7b42ab20095365b741e1ee39e19f0f0ad07ffa5b03c4982fbf48c",
+    "runtimeHash": "sha256:e7eb96262cc9c130c65868f039247212989dac368f98e9e46be4356a7e5f0f2b",
+    "captureReportHash": "sha256:fb3cf705616a83d56a33ee59e505e99cfc095facf6d07875472fa1ea464c2e74",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "The dark hull supports a brown deck, three bare masts and an extended bowsprit. The broadside views show the rigging against the water."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:6779cbd07562de3b41906cc4e3426d584f2f02935a96472fded424c396bbe954",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:3167a8f93628fba46b27d4fcc3becaf1b12c080ba50ebf35da7efa63e51ae780",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:db13adc9a888e5cf829cfaef62814f89c4ede0fb8c16083c980d29dcf6b103ee",
     "sourceHash": "sha256:d6c7da308fc7b42ab20095365b741e1ee39e19f0f0ad07ffa5b03c4982fbf48c",
     "runtimeHash": "sha256:e7eb96262cc9c130c65868f039247212989dac368f98e9e46be4356a7e5f0f2b",
-    "placementHash": "sha256:a491899290908abfdf2f7d5d07057062ed63bbf44604c2520e93d74671803df4",
     "placementId": "sigyn-ship",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:2fdfef9a92e27a602cbbfb0782283c4d0e0642500d304788b3f5efd8be1ecd1a",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/178289988. Footprint, alignment and plan centre. Mapped bounds 45 × 8 m, label Sigyn. The anchor sample is 21.66 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Aurajoki waterline. Geographic overview, plan and oblique views use a flat reference. The dark hull supports a brown deck, three bare masts and an extended bowsprit. The broadside views show the rigging against the water. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/178289988"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Use mapped berth and beam with waterline at sea level. Hull sections, mast heights, rigging and deck equipment estimated from the open photo."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:98fa3c59d64bf3a8a1801a6bbc935f969f2fcdeeffae3fb482f0c0c73964135d",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:3167a8f93628fba46b27d4fcc3becaf1b12c080ba50ebf35da7efa63e51ae780",
+        "sourceHash": "sha256:d6c7da308fc7b42ab20095365b741e1ee39e19f0f0ad07ffa5b03c4982fbf48c",
+        "runtimeHash": "sha256:e7eb96262cc9c130c65868f039247212989dac368f98e9e46be4356a7e5f0f2b",
+        "placementHash": "sha256:a491899290908abfdf2f7d5d07057062ed63bbf44604c2520e93d74671803df4",
+        "placementId": "sigyn-ship",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/178289988. Footprint, alignment and plan centre. Mapped bounds 45 × 8 m, label Sigyn. The anchor sample is 21.66 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

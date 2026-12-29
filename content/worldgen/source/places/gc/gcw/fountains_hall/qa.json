@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c34c23c4059322e4bfdf7ec60b7802ff66c054f4b79244a294a01e8012a3989f",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:ee1951c3506f6bcf9723b46c4f4c6cb7a29d5a626c970be8c2bccb950d6b6af0",
+    "sourceHash": "sha256:922795f4b6388fda5b7ffb75b6f0e2d6dede8560d48fa30aef34860659814571",
+    "runtimeHash": "sha256:5119497af9faec889d5b30eaab34811fdeea61cc495accaef080b4f484390b0e",
+    "captureReportHash": "sha256:65519747e9c4206b7e47cc6be141977b3af9755896feeb0c70566d56acde0887",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Two tall end gables break the roofline above the middle dormers."
+    "notes": "Projecting bays create a staggered front. Pale stone walls carry rows of dark windows below a series of interlocking hipped roofs. The eight additional views with the plane at the local terrain offset (-3.177 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:4d42f9c662c7be423a286ee23e71e5cd3933106727945de11ae17ce3ae56c490",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:ee1951c3506f6bcf9723b46c4f4c6cb7a29d5a626c970be8c2bccb950d6b6af0",
     "sourceHash": "sha256:922795f4b6388fda5b7ffb75b6f0e2d6dede8560d48fa30aef34860659814571",
     "runtimeHash": "sha256:5119497af9faec889d5b30eaab34811fdeea61cc495accaef080b4f484390b0e",
-    "placementHash": "sha256:376bda9c611d5e0a075609ecedfced7780bd4db7e0a15a9d8a6d09fb179e9f47",
     "placementId": "fountains-hall",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:4ca59cd6c746ffafe41d045faa037940b53f5f13d850543d0cc0258150c84e77",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/25676032 and https://commons.wikimedia.org/wiki/File:Fountains_Hall_-_geograph.org.uk_-_3520028.jpg. Compared the overhead plan to the local OSM building outline. Footprint overlap (intersection over union) improved from 52.8% to 100.0%. The replacement outline follows this same trace. Eaves, entrances and roof heights remain approximate. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing fountains-hall terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Projecting bays create a staggered front. Pale stone walls carry rows of dark windows below a series of interlocking hipped roofs. The eight additional views with the plane at the local terrain offset (-3.177 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/25676032"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 11 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:c34c23c4059322e4bfdf7ec60b7802ff66c054f4b79244a294a01e8012a3989f",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Two tall end gables break the roofline above the middle dormers."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:ee1951c3506f6bcf9723b46c4f4c6cb7a29d5a626c970be8c2bccb950d6b6af0",
+        "sourceHash": "sha256:922795f4b6388fda5b7ffb75b6f0e2d6dede8560d48fa30aef34860659814571",
+        "runtimeHash": "sha256:5119497af9faec889d5b30eaab34811fdeea61cc495accaef080b4f484390b0e",
+        "placementHash": "sha256:376bda9c611d5e0a075609ecedfced7780bd4db7e0a15a9d8a6d09fb179e9f47",
+        "placementId": "fountains-hall",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/25676032 and https://commons.wikimedia.org/wiki/File:Fountains_Hall_-_geograph.org.uk_-_3520028.jpg. Compared the overhead plan to the local OSM building outline. Footprint overlap (intersection over union) improved from 52.8% to 100.0%. The replacement outline follows this same trace. Eaves, entrances and roof heights remain approximate. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

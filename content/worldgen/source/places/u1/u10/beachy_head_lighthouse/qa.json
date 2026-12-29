@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3d4c3b75b46b55cc81457502288c65453954f533c403ebede4d1fe8b4b274da3",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:0d47d00a0f99969dcad3955d87f331f62a690e0bbc010448577fdb50fb46bb8a",
+    "sourceHash": "sha256:abc3244dace5526f56e14e651a3cd9c7f868b3ff4826a7ef3095dfceb3ce1734",
+    "runtimeHash": "sha256:a9cdf7c3c59af794129efaf337390d02b012bab6a6157acfdd9199255903d431",
+    "captureReportHash": "sha256:b40623afbf6f3b063908d07e40163be3feea47e1e0bc01ba2fa0fb86916a6a69",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "A single broad red belt and matching cap are visible against the shared water view. The shore platform and small rocks resolve close to the base with detail."
+    "notes": "The white tower tapers above a ring of dark rocks. A broad red band wraps the middle, and the lantern is centered in plan."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:fdf2d8e8d0b97895fa0848ec6f5ff06e2067e286aeb93b18b18757b42b4c5c02",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:c361a103670898cc68231aa60f299841badea534e5674680aedd249df4272cda",
-    "sourceHash": "sha256:1da923a4f1c77118ed22099baa048f14a9964e180b5c28bccee141a33317cd6c",
-    "runtimeHash": "sha256:5ff4a113dd3dbcda9a527c6090a7432d4218abb2a67d1fddbf1b117b289e1470",
-    "placementHash": "sha256:78fa433daf77a7d2355a8eaf99c9a004a923037d64c6d50d12cbb6076d95f18b",
-    "placementId": "beachy-head-lighthouse",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:0d47d00a0f99969dcad3955d87f331f62a690e0bbc010448577fdb50fb46bb8a",
+    "sourceHash": "sha256:abc3244dace5526f56e14e651a3cd9c7f868b3ff4826a7ef3095dfceb3ce1734",
+    "runtimeHash": "sha256:a9cdf7c3c59af794129efaf337390d02b012bab6a6157acfdd9199255903d431",
+    "placementId": "beachy-head-lighthouse",
+    "placementHash": "sha256:f50e9b528ceb48e548b8a8d45779ccae4b26895db29af653fe8aa91b81094561",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/1049367506 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35185421456338, building bounds -6, -7, 5, 4 m in local east and south offsets from story. The anchor sample is -2.19 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the rendered ocean waterline at the site. Geographic overview, plan and oblique views use a flat reference. The white tower tapers above a ring of dark rocks. A broad red band wraps the middle, and the lantern is centered in plan. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1049367506"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by -0.5 m east and -1.5 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Origin height 0 m above sea datum.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:3d4c3b75b46b55cc81457502288c65453954f533c403ebede4d1fe8b4b274da3",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "A single broad red belt and matching cap are visible against the shared water view. The shore platform and small rocks resolve close to the base with detail."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:c361a103670898cc68231aa60f299841badea534e5674680aedd249df4272cda",
+        "sourceHash": "sha256:1da923a4f1c77118ed22099baa048f14a9964e180b5c28bccee141a33317cd6c",
+        "runtimeHash": "sha256:5ff4a113dd3dbcda9a527c6090a7432d4218abb2a67d1fddbf1b117b289e1470",
+        "placementHash": "sha256:78fa433daf77a7d2355a8eaf99c9a004a923037d64c6d50d12cbb6076d95f18b",
+        "placementId": "beachy-head-lighthouse",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/1049367506 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35185421456338, building bounds -6, -7, 5, 4 m in local east and south offsets from story. The anchor sample is -2.19 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

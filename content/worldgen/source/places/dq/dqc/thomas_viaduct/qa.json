@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c50498a4cd3ec7688276812ab0c8473fc50331306f64f3e0c2b54d95559b9d34",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:8e6cc7d2d11a989f737f1373461570d630d67ea3e4810c7909aa732b009783f5",
+    "sourceHash": "sha256:93d3e7b01e3723acc5d8e683964045e5fe82c2968ecafe98de7dd4a9190ac709",
+    "runtimeHash": "sha256:cb862de07df42b2bb2e84ee4f60a13630fa2e6c5a7b478c73c573ec2e3fa16ab",
+    "captureReportHash": "sha256:a10aa616abee673bfd2140ffc45751c33ee8524f8cae084e6d0cdb9d85c22c87",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All eight spans remain open in profile. The curved deck and regular pier rhythm are visible from above and in the long afternoon shadows."
+    "notes": "Repeated masonry arches trace a gentle curve. The overhead view shows the bend continuing through the piers."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:4a8aad478f6fc4c18539373b1a429a11c56c78547f036e908b534d853fc82e91",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:8e6cc7d2d11a989f737f1373461570d630d67ea3e4810c7909aa732b009783f5",
     "sourceHash": "sha256:93d3e7b01e3723acc5d8e683964045e5fe82c2968ecafe98de7dd4a9190ac709",
     "runtimeHash": "sha256:cb862de07df42b2bb2e84ee4f60a13630fa2e6c5a7b478c73c573ec2e3fa16ab",
-    "placementHash": "sha256:23f96a4c5d887d3cb6282ea373ff25eb3f16710debf684bec8f042f0bd067c14",
     "placementId": "thomas-viaduct",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:826637c87106f137d33f01596594b48094aa35f85674a6508833d4ff70eb0b3c",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/24513958 and https://commons.wikimedia.org/wiki/File:Thomas-viaduct-2011.jpg. Expanded the placement bounds by up to 0.028 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Warm gray mottled stone and layered radial arch rings, narrow projecting full-height pier faces, dark guardrail and square pier caps above the deck. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. Repeated masonry arches trace a gentle curve. The overhead view shows the bend continuing through the piers. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/24513958"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by 14 m east and 22 m south using the mapped reference. Local X heads 102.43956 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:c50498a4cd3ec7688276812ab0c8473fc50331306f64f3e0c2b54d95559b9d34",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "All eight spans remain open in profile. The curved deck and regular pier rhythm are visible from above and in the long afternoon shadows."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:8e6cc7d2d11a989f737f1373461570d630d67ea3e4810c7909aa732b009783f5",
+        "sourceHash": "sha256:93d3e7b01e3723acc5d8e683964045e5fe82c2968ecafe98de7dd4a9190ac709",
+        "runtimeHash": "sha256:cb862de07df42b2bb2e84ee4f60a13630fa2e6c5a7b478c73c573ec2e3fa16ab",
+        "placementHash": "sha256:23f96a4c5d887d3cb6282ea373ff25eb3f16710debf684bec8f042f0bd067c14",
+        "placementId": "thomas-viaduct",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/24513958 and https://commons.wikimedia.org/wiki/File:Thomas-viaduct-2011.jpg. Expanded the placement bounds by up to 0.028 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Warm gray mottled stone and layered radial arch rings, narrow projecting full-height pier faces, dark guardrail and square pier caps above the deck. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

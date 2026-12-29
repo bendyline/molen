@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e180ce9c49a85dbe1cad72d247e73d015aa589d7c19093659d9d220de7752227",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:bff2ac14bf9ee2eddc8cca9bbca06fee565d66e50523f67782d64aa8d1ac45e8",
+    "sourceHash": "sha256:f190c9ecbb75d8da9afa7fb3409af9fbea5ee8a731a2d453d8ce59bf77257c49",
+    "runtimeHash": "sha256:61480b6d1c3d0cc0e111c4d569c30d75003cd860e648c8b7265ba2b93c91e60b",
+    "captureReportHash": "sha256:18a007ed8854d7c7d60c7cab3b1e663a72c1a44dfcb3c6ecaf32349c59aff8e0",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The shared overhead view shows the angled deck, starboard island, stripes and parked aircraft. Reduced distant aircraft count and finer mast detail account for the transition differences. Street light tests show clear deck markings. Buildings near the hull belong to the synthetic scene."
+    "notes": "The water preview shows the carrier’s flared flight deck, offset island and narrow hull aligned along the same axis."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:9175cb514a2cf5124b12ab86bf157a117e91fd0f025f1c859f62daf636354813",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:da8da1ccd414372d506aa955ed838a3a915d1392a153cacfcdf3255d1fc31033",
-    "sourceHash": "sha256:abc451590d2f7ae5bef73993a31569a1df18865df5fda7afcbfe79d989aba343",
-    "runtimeHash": "sha256:c30387a5bdc2b387d0177daa8c55bc7a4d228b57877845a8c406cd4c7f44f654",
-    "placementHash": "sha256:bc1ee5b675ab1e1255cc8c3da00d4edea375e5a9e0af22d2f804dc460e3fa6e6",
-    "placementId": "uss-midway-museum",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:bff2ac14bf9ee2eddc8cca9bbca06fee565d66e50523f67782d64aa8d1ac45e8",
+    "sourceHash": "sha256:f190c9ecbb75d8da9afa7fb3409af9fbea5ee8a731a2d453d8ce59bf77257c49",
+    "runtimeHash": "sha256:61480b6d1c3d0cc0e111c4d569c30d75003cd860e648c8b7265ba2b93c91e60b",
+    "placementId": "uss-midway-museum",
+    "placementHash": "sha256:2b3dbda59c99b31dfde76e7a2998a14d2fcb12792e4725a25fae7250b6a1197b",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OSM way 25965018 places the ship west of the article pin with the bow facing west. Use sea level and continue the hull below water. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the rendered ocean waterline at the site. Geographic overview, plan and oblique views use a flat reference. The water preview shows the carrier’s flared flight deck, offset island and narrow hull aligned along the same axis. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/25965018"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Use the mapped carrier outline west of the story point. The bow faces west and the island sits to starboard on the north side. Waterline is the origin. Hull continues below the water surface.",
     "Deck outline simplified to cross sections along its length. Bridge levels, sensors, deck lights, runway lines and a representative complement of parked aircraft are generic, without markings or exact inventory."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:e180ce9c49a85dbe1cad72d247e73d015aa589d7c19093659d9d220de7752227",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The shared overhead view shows the angled deck, starboard island, stripes and parked aircraft. Reduced distant aircraft count and finer mast detail account for the transition differences. Street light tests show clear deck markings. Buildings near the hull belong to the synthetic scene."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:da8da1ccd414372d506aa955ed838a3a915d1392a153cacfcdf3255d1fc31033",
+        "sourceHash": "sha256:abc451590d2f7ae5bef73993a31569a1df18865df5fda7afcbfe79d989aba343",
+        "runtimeHash": "sha256:c30387a5bdc2b387d0177daa8c55bc7a4d228b57877845a8c406cd4c7f44f654",
+        "placementHash": "sha256:bc1ee5b675ab1e1255cc8c3da00d4edea375e5a9e0af22d2f804dc460e3fa6e6",
+        "placementId": "uss-midway-museum",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OSM way 25965018 places the ship west of the article pin with the bow facing west. Use sea level and continue the hull below water. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

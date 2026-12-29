@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3c80b8bd499ea1ef60dd295afebc9549273910d933685f9523ffe40492793d36",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d75286718a30b05d6e8a5714fd02b70e3ac7e95c0e7b68c9df15b6a9c8acc151",
+    "sourceHash": "sha256:33be477dfbf9cdb434a5da16f76d4b992d39970076d76c7c3711592dd6fdc015",
+    "runtimeHash": "sha256:18fc0877a49a643683a5ad7897a024f679aa036f2a8aaad881b57f40ac65b6b4",
+    "captureReportHash": "sha256:d8fe587b465a93978e471bf19c867a3b03f0d04d809f176dc37140ba7a71c699",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Double eaves clear the portico and turn upward at the corners."
+    "notes": "Three tiers of red roofs sweep upward at the corners. A colonnade extends around the rectangular base."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:b1efab4a14f4ab44d8beed1b779571b6b5b521ea3698c3a1dc7daf92b607b7c3",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:d75286718a30b05d6e8a5714fd02b70e3ac7e95c0e7b68c9df15b6a9c8acc151",
     "sourceHash": "sha256:33be477dfbf9cdb434a5da16f76d4b992d39970076d76c7c3711592dd6fdc015",
     "runtimeHash": "sha256:18fc0877a49a643683a5ad7897a024f679aa036f2a8aaad881b57f40ac65b6b4",
-    "placementHash": "sha256:94064c85bb1cc23730299e5d2f18cbb4bf81feb751c1ae306b255c18b05801bb",
     "placementId": "sam-poo-kong",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:a14c7575ec54a85ecbcb8492c643c8e85dfea0ab81a2580c92e61960f96576e5",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/339320077 and https://commons.wikimedia.org/wiki/File:Sam_Po_Kong_Temple_Semarang_Indonesia.jpg. Three swept roofs overhang the rectangular plan. The corners extend past the mapped building outline. Clearances from other halls need an in-world check. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing sam-poo-kong terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Three tiers of red roofs sweep upward at the corners. A colonnade extends around the rectangular base. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/339320077"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 7 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:3c80b8bd499ea1ef60dd295afebc9549273910d933685f9523ffe40492793d36",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Double eaves clear the portico and turn upward at the corners."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:d75286718a30b05d6e8a5714fd02b70e3ac7e95c0e7b68c9df15b6a9c8acc151",
+        "sourceHash": "sha256:33be477dfbf9cdb434a5da16f76d4b992d39970076d76c7c3711592dd6fdc015",
+        "runtimeHash": "sha256:18fc0877a49a643683a5ad7897a024f679aa036f2a8aaad881b57f40ac65b6b4",
+        "placementHash": "sha256:94064c85bb1cc23730299e5d2f18cbb4bf81feb751c1ae306b255c18b05801bb",
+        "placementId": "sam-poo-kong",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/339320077 and https://commons.wikimedia.org/wiki/File:Sam_Po_Kong_Temple_Semarang_Indonesia.jpg. Three swept roofs overhang the rectangular plan. The corners extend past the mapped building outline. Clearances from other halls need an in-world check. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

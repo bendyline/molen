@@ -51,8 +51,8 @@ export const site={
   "id": "haixin_bridge",
   "title": "Haixin Bridge",
   "anchor": [
-    113.3135591,
-    23.1111414
+    113.31357334638628,
+    23.110982938919832
   ],
   "heading": 85.273,
   "description": "Asymmetric inclined white rib and slender suspended pedestrian deck.",
@@ -74,55 +74,127 @@ export const site={
       "facts": "Asymmetric inclined white rib and slender suspended pedestrian deck. Approximate exterior interpretation, including inferred details."
     },
     {
-      "url": "https://www.openstreetmap.org/way/1024168458",
+      "url": "https://www.openstreetmap.org/way/1024168459",
+      "date": "2026-12-29",
       "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
+    },
+    {
+      "url": "https://en.thnet.gov.cn/2025-03/13/c_1078481.htm",
+      "license": "Published numerical facts only.",
+      "facts": "Main arch 198 m and maximum deck width 15 m. Keep the narrower approaches under native terrain transport."
     }
   ],
   "estimates": [
-    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 353 m.",
-    "Approximate model envelope 353 × 9 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates."
+    "Align the inclined rib and suspended walk with the mapped curved main span. Keep the landward ramps and parallel footpaths on their existing alignments.",
+    "The modeled deck follows 274 m of the crossing, with an estimated width of 15 m. The vertical profile is interpolated from the original authored controls. Structural depths, repeated bays, pier embedment and hidden details remain estimates.",
+    "The primary deck uses the documented maximum width. Set the estimated 6.7 m end elevation from the nearby Molen path and terrain heights. The remainder of the 488 m crossing is represented by native paths."
   ],
   "orientationPolicy": "approximate-visualization",
-  "width": 9,
+  "width": 15,
   "deck": [
     [
-      -176.5,
+      -116.2,
       0,
-      -28.518
+      -53.4
     ],
     [
-      -88.25,
-      2.205,
-      -28.518
+      -105.8,
+      0.503,
+      -39
     ],
     [
+      -93.1,
+      1.053,
+      -28.6
+    ],
+    [
+      -84,
+      1.404,
+      -22.1
+    ],
+    [
+      -73,
+      1.78,
+      -15.4
+    ],
+    [
+      -60.2,
+      2.151,
+      -10.7
+    ],
+    [
+      -31.9,
+      2.718,
+      -3.1
+    ],
+    [
+      -15.5,
+      2.888,
+      -0.4
+    ],
+    [
+      -2.7,
+      2.938,
+      0.9
+    ],
+    [
+      17.5,
+      2.873,
+      0.4
+    ],
+    [
+      27,
+      2.781,
+      -1.6
+    ],
+    [
+      48.6,
+      2.426,
+      -7
+    ],
+    [
+      61.7,
+      2.111,
+      -11.7
+    ],
+    [
+      75.8,
+      1.689,
+      -18.2
+    ],
+    [
+      90.7,
+      1.149,
+      -28.8
+    ],
+    [
+      103.9,
+      0.589,
+      -44.8
+    ],
+    [
+      116.2,
       0,
-      2.94,
-      -0.472
-    ],
-    [
-      88.25,
-      2.205,
-      -11.539
-    ],
-    [
-      176.5,
-      0,
-      -28.484
+      -63.7
     ]
   ],
-  "fitEndpoints": true,
+  "fitEndpoints": false,
   "camera": [
     0.33,
     0.44
   ],
   "bridgeFeatureIds": [
     35185396257290,
-    1024168458
-  ]
+    1024168458,
+    35185396257291,
+    1024168459,
+    35185396257294,
+    1024168462
+  ],
+  "elevation": 6.7
 };
-const form={"h":17,"g":2,"mode":"road","paint":"dfdbcd"};
+const form={"h":17,"g":2,"mode":"path","paint":"dfdbcd"};
 export function build(out,d){
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
@@ -276,7 +348,28 @@ for(let s of [1]){
  bar(top(u),top((i+1)/n),2,ink)
  if(i)bar(top(u),at((u-.5)*198,0,(i%2?1:-1)*v),d?.124:.24,S)
  }}for(let s of sides)pier(s*198*.488,2.4);
-fittings();fill();
+
+ // Fine deck-joint strips and post lights along the curved pedestrian walk.
+ fittings();
+ if(d>0){
+  let count=[0,24,90,410][d]
+  for(let j=0;j<count;j++){
+   let x=L*((j+.5)/count-.5)
+   defer(3,12,()=>bar(at(x,.008,-v),at(x,.008,v),.036,shade(S,.63),'base',.026))
+  }
+  let posts=[0,12,36,84][d]
+  for(let i=0;i<posts;i++)for(let dir of sides){
+   let x=L*((i+.5)/posts-.5),z=dir*(w*.5-.46)
+   defer(2,24,()=>{
+    b(...at(x,0,z),.13,1.12,.13,ink,'steel')
+    b(...at(x,1.12,z),.19,.12,.19,W,'glass')
+   })
+   if(d===3)for(let j=0;j<8;j++)defer(5,12,()=>{
+     b(...at(x,.08+j*.12,z),.139,.022,.139,shade(S,1.2),'steel')
+   })
+  }
+ }
+ fill();
 }
 export const skyline = (out)=>build(out,0);
 export const district = (out)=>build(out,1);

@@ -51,8 +51,8 @@ export const site={
   "id": "san_mateo_hayward_bridge",
   "title": "San Mateo-Hayward Bridge",
   "anchor": [
-    -122.2132802,
-    37.5994277
+    -122.21279419492387,
+    37.59964096612308
   ],
   "heading": -28.98,
   "description": "Low pilings and a long raised haunch over the navigation channel.",
@@ -74,62 +74,158 @@ export const site={
       "facts": "Low pilings and a long raised haunch over the navigation channel. Approximate exterior interpretation, including inferred details."
     },
     {
-      "url": "https://www.openstreetmap.org/way/42248738",
+      "url": "https://www.openstreetmap.org/way/42248740",
+      "date": "2026-12-29",
       "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
+      "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
     }
   ],
   "estimates": [
-    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 11265 m.",
-    "Approximate model envelope 11265 × 26 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 8 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+    "Follow the paired highway decks between mapped terminals, resolving the curve west of the low trestle and keeping the original high navigation span.",
+    "The modeled deck follows 10888 m of the crossing, with an estimated width of 26 m. The vertical profile is interpolated from the original authored controls. Structural depths, repeated bays, pier embedment and hidden details remain estimates."
   ],
   "orientationPolicy": "approximate-visualization",
   "width": 26,
   "deck": [
     [
-      -5632.5,
+      -5324.985,
       3.452,
-      440.013
+      445.999
     ],
     [
-      -4224.375,
+      -4423.987,
+      27.75,
+      116
+    ],
+    [
+      -4272.988,
       31.822,
-      54.979
+      60
     ],
     [
-      -2816.25,
-      27.615,
-      -423.518
+      -3248.991,
+      28.762,
+      -309.999
     ],
     [
-      -1408.125,
+      -3098.991,
+      28.314,
+      -364.999
+    ],
+    [
+      -3038.991,
+      28.135,
+      -386.999
+    ],
+    [
+      -2998.991,
+      28.015,
+      -397.999
+    ],
+    [
+      -2958.992,
+      27.896,
+      -407.999
+    ],
+    [
+      -2898.992,
+      27.717,
+      -416.999
+    ],
+    [
+      -2852.992,
+      27.399,
+      -421.499
+    ],
+    [
+      -2810.992,
+      26.642,
+      -422.499
+    ],
+    [
+      -2771.992,
+      25.94,
+      -421.399
+    ],
+    [
+      -2718.992,
+      24.985,
+      -414.999
+    ],
+    [
+      -2667.992,
+      24.067,
+      -408.999
+    ],
+    [
+      -2158.994,
+      14.899,
+      -333.999
+    ],
+    [
+      -1958.994,
+      11.297,
+      -307.999
+    ],
+    [
+      -1456.996,
       2.256,
-      -234.739
+      -233.999
     ],
     [
-      0,
+      -914.997,
+      1.394,
+      -155.5
+    ],
+    [
+      -49,
       0.017,
-      -17.742
+      -27
     ],
     [
-      1408.125,
-      0,
-      171.601
+      96,
+      0.015,
+      -5.7
     ],
     [
-      2816.25,
-      0,
-      391.522
+      1120.997,
+      0.003,
+      145.3
     ],
     [
-      4224.375,
+      1861.995,
       0,
-      591.61
+      254.499
     ],
     [
-      5632.5,
+      2150.994,
       0,
-      744.977
+      297.899
+    ],
+    [
+      3174.991,
+      0,
+      449.099
+    ],
+    [
+      4207.988,
+      0,
+      601.798
+    ],
+    [
+      4580.987,
+      0,
+      656.098
+    ],
+    [
+      5220.985,
+      0,
+      752.698
+    ],
+    [
+      5324.985,
+      0,
+      768.398
     ]
   ],
   "fitEndpoints": false,
@@ -139,7 +235,9 @@ export const site={
   ],
   "bridgeFeatureIds": [
     35184414337570,
-    42248738
+    42248738,
+    35184414337572,
+    42248740
   ],
   "elevation": 8
 };

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b0185da00de70cd3d0c6ba9f18911f237e68f10e9171fc9d614b3b9dc2786a4f",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:a00e4674cf69eaa56448eb25d1101596f78f6e8995c77074f0b88a96fc18aede",
+    "sourceHash": "sha256:9a1455d38c06398925b03caa5b9825b9a1da7bfde3eb4b1c52254f30f5cd1012",
+    "runtimeHash": "sha256:4ba000889d47f570d2839ac6ec4fc5ab0dd6c910adce438288250f2e3f454c44",
+    "captureReportHash": "sha256:68fb0b8bbc8974bbaf25958e87901d2a8eca2e8eb94e10a896f2d5f9e3753331",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The roof shape is legible in the overhead view and matches the major volumes in the oblique perspectives. I checked the pattern of openings and edges at street range and the massing across distance changes."
+    "notes": "The terracotta roof covers a stepped arrangement of pale, densely windowed walls. The hipped sections meet visibly over the corners."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:429402b532de8b8cac5fb0c9bcdb172796cab67a8ee26aca8c17bb1cbf42717c",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:d1529f334f38950da58058241866f6ac54956bf43571cbd8077383d569b7d69c",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:a00e4674cf69eaa56448eb25d1101596f78f6e8995c77074f0b88a96fc18aede",
     "sourceHash": "sha256:9a1455d38c06398925b03caa5b9825b9a1da7bfde3eb4b1c52254f30f5cd1012",
     "runtimeHash": "sha256:4ba000889d47f570d2839ac6ec4fc5ab0dd6c910adce438288250f2e3f454c44",
-    "placementHash": "sha256:aea4257d8cf8772368922e5c453f31979fe78befcede8a6395537edf5562ff26",
     "placementId": "gibraltar-national-museum",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:e83763a1c2c21f2c01e0b973e00a92fae1f878e702086d6328c6976cadd886d5",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/476706219. Footprint, alignment and plan centre. Mapped bounds 35 × 30 m. The anchor sample is 10.08 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #209. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. The terracotta roof covers a stepped arrangement of pale, densely windowed walls. The hipped sections meet visibly over the corners. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/476706219"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Unlabelled footprint selected by proximity and form. 35 × 30 m plan, 8 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:b0185da00de70cd3d0c6ba9f18911f237e68f10e9171fc9d614b3b9dc2786a4f",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The roof shape is legible in the overhead view and matches the major volumes in the oblique perspectives. I checked the pattern of openings and edges at street range and the massing across distance changes."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:d1529f334f38950da58058241866f6ac54956bf43571cbd8077383d569b7d69c",
+        "sourceHash": "sha256:9a1455d38c06398925b03caa5b9825b9a1da7bfde3eb4b1c52254f30f5cd1012",
+        "runtimeHash": "sha256:4ba000889d47f570d2839ac6ec4fc5ab0dd6c910adce438288250f2e3f454c44",
+        "placementHash": "sha256:aea4257d8cf8772368922e5c453f31979fe78befcede8a6395537edf5562ff26",
+        "placementId": "gibraltar-national-museum",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/476706219. Footprint, alignment and plan centre. Mapped bounds 35 × 30 m. The anchor sample is 10.08 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

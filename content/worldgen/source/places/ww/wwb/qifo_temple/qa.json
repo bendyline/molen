@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d4473eccb1ce8aa3222fd74aa9a863f2a012923907dd5c02900404c0155d3023",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:83a8ceabcd86f8275582cf6317e2c01aac17eb9120606bb53ce31d53c8c6c91a",
+    "sourceHash": "sha256:4475ad08fd83f69bbf40f08bb52ea21f0a4c8a698d5744f6fb6f972f02522523",
+    "runtimeHash": "sha256:741f10cc2af239bb96ced9b4098a0589bcb0916afb2fbef39338e009c18a147d",
+    "captureReportHash": "sha256:bca0d4f00882acc180164f83e6a3b5b9263f1637c7c915bfc67c2086ee3a152a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Portrush projecting tower, temple ridge lines, plaque at Qingzhou, Red Lodge and Reggae balconies align. Mercury terraces, Mut fragments and Tano passages are simplified estimates of exposed remains; secondary sources noted for several sites."
+    "notes": "Six views show a red colonnade, blue-gray roof and ornate gold ridge against blue. Both overhead panels appear empty, so the plan and ground contact remain unverified. The eight additional views with the plane at the local terrain offset (-18.891 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:634823b144c4d0ec28a2c453b9d354a17cac04286dfacaa94d3c361d49dd99bc",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:8b9e057c65766f4d7ab955a96ffccc2c76dcc3cea0977b74cb4cc8cc77370281",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:83a8ceabcd86f8275582cf6317e2c01aac17eb9120606bb53ce31d53c8c6c91a",
     "sourceHash": "sha256:4475ad08fd83f69bbf40f08bb52ea21f0a4c8a698d5744f6fb6f972f02522523",
     "runtimeHash": "sha256:741f10cc2af239bb96ced9b4098a0589bcb0916afb2fbef39338e009c18a147d",
-    "placementHash": "sha256:1ab82d9c6b3c9f0ee89589d99f0e196759561861fe73ae0320807899dab1b36a",
     "placementId": "qifo-temple",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:e53f03d51d2cad83357783eed60255034ae65eaa33b60e3aa7f08b5e50e0cd98",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 1867.83 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #206. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. Six views show a red colonnade, blue-gray roof and ornate gold ridge against blue. Both overhead panels appear empty, so the plan and ground contact remain unverified. The eight additional views with the plane at the local terrain offset (-18.891 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/qifo-temple-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:d4473eccb1ce8aa3222fd74aa9a863f2a012923907dd5c02900404c0155d3023",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Portrush projecting tower, temple ridge lines, plaque at Qingzhou, Red Lodge and Reggae balconies align. Mercury terraces, Mut fragments and Tano passages are simplified estimates of exposed remains; secondary sources noted for several sites."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:8b9e057c65766f4d7ab955a96ffccc2c76dcc3cea0977b74cb4cc8cc77370281",
+        "sourceHash": "sha256:4475ad08fd83f69bbf40f08bb52ea21f0a4c8a698d5744f6fb6f972f02522523",
+        "runtimeHash": "sha256:741f10cc2af239bb96ced9b4098a0589bcb0916afb2fbef39338e009c18a147d",
+        "placementHash": "sha256:1ab82d9c6b3c9f0ee89589d99f0e196759561861fe73ae0320807899dab1b36a",
+        "placementId": "qifo-temple",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 1867.83 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

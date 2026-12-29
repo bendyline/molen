@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:9081ead5a83a2a2494232c540682b86df013a552d287a484515b4d947f029f89",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e281d27af5f2a0e8eb1dd9a2e333433970e55511c6a1a25ae74df5c92cbcd1e8",
+    "sourceHash": "sha256:55f8c78a141e79f789ea660af4b556ff95421c25555ad5f589cd205beaff19b3",
+    "runtimeHash": "sha256:a7731c7a1362f280e46402496bfc04a032faacc98e484f8fbe89f17ed28a8e54",
+    "captureReportHash": "sha256:6db06629c673bf64a86fc68c53c703863c5c4bbcbbe9c4c8d4c37d58631656ba",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "A long blue-green canal bed stretches between narrow raised sides. Piers read best in broadside views, while lights are too fine to judge on this sheet."
+    "notes": "The blue channel is very narrow in plan. A long row of closely spaced supports appears beneath it in profile."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:caf82b5db5b0fc32cce301b9d426d7bb807ff508fd2bc76c550cadd2add9bf85",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:e281d27af5f2a0e8eb1dd9a2e333433970e55511c6a1a25ae74df5c92cbcd1e8",
     "sourceHash": "sha256:55f8c78a141e79f789ea660af4b556ff95421c25555ad5f589cd205beaff19b3",
     "runtimeHash": "sha256:a7731c7a1362f280e46402496bfc04a032faacc98e484f8fbe89f17ed28a8e54",
-    "placementHash": "sha256:3b02386c4c89b49d3d8c8a6dfb6e56a52326ed2a8f422279bd7806fa66b09812",
     "placementId": "briare-aqueduct",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:590f809fe3439cf4c4910c62ded6b1abd893b88e3293f447b156d4d16805c331",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/173301366 and https://commons.wikimedia.org/wiki/File:Pont-canal_de_Briare.jpg. Expanded the placement bounds by up to 0.058 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Dark water trough with two narrow light-colored towpaths and thin green rails. Pale masonry piers with sloping ends stand proud of the sides. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. The blue channel is very narrow in plan. A long row of closely spaced supports appears beneath it in profile. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/173301366"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -189 m east and 83 m south using the mapped reference. Local X heads -26.40893 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:9081ead5a83a2a2494232c540682b86df013a552d287a484515b4d947f029f89",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "A long blue-green canal bed stretches between narrow raised sides. Piers read best in broadside views, while lights are too fine to judge on this sheet."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:e281d27af5f2a0e8eb1dd9a2e333433970e55511c6a1a25ae74df5c92cbcd1e8",
+        "sourceHash": "sha256:55f8c78a141e79f789ea660af4b556ff95421c25555ad5f589cd205beaff19b3",
+        "runtimeHash": "sha256:a7731c7a1362f280e46402496bfc04a032faacc98e484f8fbe89f17ed28a8e54",
+        "placementHash": "sha256:3b02386c4c89b49d3d8c8a6dfb6e56a52326ed2a8f422279bd7806fa66b09812",
+        "placementId": "briare-aqueduct",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/173301366 and https://commons.wikimedia.org/wiki/File:Pont-canal_de_Briare.jpg. Expanded the placement bounds by up to 0.058 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Dark water trough with two narrow light-colored towpaths and thin green rails. Pale masonry piers with sloping ends stand proud of the sides. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

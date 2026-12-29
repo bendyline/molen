@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:489ca536b72337580f51152b1ef67c38a4aa43ddd5de94be8583745ea1e8ae3c",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:fcca4f1650ad61fd50b8ae123f5e1cf023521f1dbfc27e6675d2196ca9196f43",
+    "sourceHash": "sha256:4923c45abedfa76d3585bd32b737dce0ea7a3100ac7631b6add011f93e8cb8bb",
+    "runtimeHash": "sha256:b4ad9523dbb9f48e0814983b4b5c8e176e6ef7bc9696e5d3ca92e7662a56ec8f",
+    "captureReportHash": "sha256:db3c2b23d44df3d5f62cba5cc5e42d89f1260e3a1a892529e3a51af39e450a80",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "Three slim towers divide the crossing into long spans. Short approach piers cluster near both ends of the deck."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:362ac9ec7d9d0856ba97371469af2571ded0e5db07b0897d835a972c91e3df2d",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:a6be3b434968b5ca8920ae8829ca3ccde6dcc904fd9da317a08d1b960d10e81f",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:fcca4f1650ad61fd50b8ae123f5e1cf023521f1dbfc27e6675d2196ca9196f43",
     "sourceHash": "sha256:4923c45abedfa76d3585bd32b737dce0ea7a3100ac7631b6add011f93e8cb8bb",
     "runtimeHash": "sha256:b4ad9523dbb9f48e0814983b4b5c8e176e6ef7bc9696e5d3ca92e7662a56ec8f",
-    "placementHash": "sha256:26cc17e6f5c21ee00433327682b004bc428f6d5ea523ca28f9ef5403a3033961",
     "placementId": "queensferry-crossing",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:ea8ae29076a78c3e3b6bc1ada7db28669731a6095e2121d6f803c4b60d8ea171",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/526283768. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 29.92 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. Three slim towers divide the crossing into long spans. Short approach piers cluster near both ends of the deck. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/526283768"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 2700 m.",
     "Approximate model envelope 2700 × 40 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 31 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:489ca536b72337580f51152b1ef67c38a4aa43ddd5de94be8583745ea1e8ae3c",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:a6be3b434968b5ca8920ae8829ca3ccde6dcc904fd9da317a08d1b960d10e81f",
+        "sourceHash": "sha256:4923c45abedfa76d3585bd32b737dce0ea7a3100ac7631b6add011f93e8cb8bb",
+        "runtimeHash": "sha256:b4ad9523dbb9f48e0814983b4b5c8e176e6ef7bc9696e5d3ca92e7662a56ec8f",
+        "placementHash": "sha256:26cc17e6f5c21ee00433327682b004bc428f6d5ea523ca28f9ef5403a3033961",
+        "placementId": "queensferry-crossing",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/526283768. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 29.92 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

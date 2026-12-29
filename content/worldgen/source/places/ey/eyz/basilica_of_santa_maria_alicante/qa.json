@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ddb4330212ab6a2f6d39c0bd482d7631720869c7a97a9e2677813f8edfb3306b",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:f70e6015b39b5f8a860d973ba56c9bec9426ff43d8eb1980e5efff47eee91c77",
+    "sourceHash": "sha256:c7d5dbf8192c75f40ca786a1d1c3f1d345d596456da0d335ab5af631d31dc58e",
+    "runtimeHash": "sha256:fd8e4dd0d52abaf0981e9899f61d0c631c70efa9a807dc58f8237c08c41ed903",
+    "captureReportHash": "sha256:0524fe64493e59788c62c721318eb33ec476081e1564201067524280b5df3d38",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "I checked the wall returns and overall plan in the overhead frames. The principal volumes hold together through the context transitions. Closer oblique views show the masonry or cladding and entrance treatment."
+    "notes": "The rounded apse, red roof and square front towers distinguish the two ends. The arched windows follow the curved wall in the rear views."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:f05906a04470e97d8e9acecb8969455544fd7b8e194dcdb8d3fd37c58983c8c7",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:0d9b9585dd3fa2aa0ef1b7e9872dd56ac1eda5dcda57217a1bad0245f2e1bcde",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:f70e6015b39b5f8a860d973ba56c9bec9426ff43d8eb1980e5efff47eee91c77",
     "sourceHash": "sha256:c7d5dbf8192c75f40ca786a1d1c3f1d345d596456da0d335ab5af631d31dc58e",
     "runtimeHash": "sha256:fd8e4dd0d52abaf0981e9899f61d0c631c70efa9a807dc58f8237c08c41ed903",
-    "placementHash": "sha256:5a2f1e7f198e9ecd39b64cec02304881ead33f707b5af1817b4f30c44a9063ef",
     "placementId": "basilica-of-santa-maria-alicante",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:c37bbebc3f8472870001d1b7c7dd5a64031f4cc9ccc4413d67353025f7f21c06",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/22560738. Plan control Basílica de Santa María, major extent 48.4 × 32.2 m. Model center 7.8 m east and -4.8 m south of story coordinate. The anchor sample is 18.08 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #3131. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. The rounded apse, red roof and square front towers distinguish the two ends. The arched windows follow the curved wall in the rear views. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/22560738"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:ddb4330212ab6a2f6d39c0bd482d7631720869c7a97a9e2677813f8edfb3306b",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "I checked the wall returns and overall plan in the overhead frames. The principal volumes hold together through the context transitions. Closer oblique views show the masonry or cladding and entrance treatment."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:0d9b9585dd3fa2aa0ef1b7e9872dd56ac1eda5dcda57217a1bad0245f2e1bcde",
+        "sourceHash": "sha256:c7d5dbf8192c75f40ca786a1d1c3f1d345d596456da0d335ab5af631d31dc58e",
+        "runtimeHash": "sha256:fd8e4dd0d52abaf0981e9899f61d0c631c70efa9a807dc58f8237c08c41ed903",
+        "placementHash": "sha256:5a2f1e7f198e9ecd39b64cec02304881ead33f707b5af1817b4f30c44a9063ef",
+        "placementId": "basilica-of-santa-maria-alicante",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/22560738. Plan control Basílica de Santa María, major extent 48.4 × 32.2 m. Model center 7.8 m east and -4.8 m south of story coordinate. The anchor sample is 18.08 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

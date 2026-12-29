@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:80326f28d56dbb442be6b2f8119829907a468c794fa2b31167b3958fa7e61f6d",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:66527a4026f1450c64fae2b3dbad8a7317b493124ce83742f6ca5ac65c43c52c",
+    "sourceHash": "sha256:6b46e6356de0729f9b2755ad643ef7bb33d07453cadbab277f74efccdc4f7b22",
+    "runtimeHash": "sha256:c3a06e463409da650e538f8e0dfe3569ca1734228cc7bd47a48ff7ab9e5e5807",
+    "captureReportHash": "sha256:27012b00c2247f4e183f4683c257e3f7781f30e34b84632e8fb8c4a6f13d6a20",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed the raised silhouette and ground plans of the castle and abbey revisions, the Dagu hangers, stadium trim, dome and spire transitions and museum and industrial rooflines. Interior cavern cutaways shown for library study only. Kirkstall arcade and tower are legible on the revised axis."
+    "notes": "A long red-roofed wing extends from a cluster of courtyard roofs. Very little wall shows above the flat plane, making the lower elevations hard to assess. The eight additional views with the plane at the local terrain offset (-10.71 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:a9b9dfd46ca19b87929b03bb2af3b4588ed3ba5c38c867e04639ff6b326e994b",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:9e19a6986c42493f230c89e95a0b91b1a99504ce8c3b531098b52b9d7d3ff3cd",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:66527a4026f1450c64fae2b3dbad8a7317b493124ce83742f6ca5ac65c43c52c",
     "sourceHash": "sha256:6b46e6356de0729f9b2755ad643ef7bb33d07453cadbab277f74efccdc4f7b22",
     "runtimeHash": "sha256:c3a06e463409da650e538f8e0dfe3569ca1734228cc7bd47a48ff7ab9e5e5807",
-    "placementHash": "sha256:56e194976a5a49b5ad71d0303c544c3931b5f5ffa47862d64cddc52761ba5eb8",
     "placementId": "capela-dourada",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:378d4b2c7825e1902037fe239290ceba75b168663893f4c4e38c501c7ea6ae0a",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap relation/5536823. Plan control Convento e Igreja de Santo Antônio, major extent 85.6 × 45.7 m. Model center -15.0 m east and -8.8 m south of story coordinate. The anchor sample is 13.18 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. A long red-roofed wing extends from a cluster of courtyard roofs. Very little wall shows above the flat plane, making the lower elevations hard to assess. The eight additional views with the plane at the local terrain offset (-10.71 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/relation/5536823"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:80326f28d56dbb442be6b2f8119829907a468c794fa2b31167b3958fa7e61f6d",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed the raised silhouette and ground plans of the castle and abbey revisions, the Dagu hangers, stadium trim, dome and spire transitions and museum and industrial rooflines. Interior cavern cutaways shown for library study only. Kirkstall arcade and tower are legible on the revised axis."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:9e19a6986c42493f230c89e95a0b91b1a99504ce8c3b531098b52b9d7d3ff3cd",
+        "sourceHash": "sha256:6b46e6356de0729f9b2755ad643ef7bb33d07453cadbab277f74efccdc4f7b22",
+        "runtimeHash": "sha256:c3a06e463409da650e538f8e0dfe3569ca1734228cc7bd47a48ff7ab9e5e5807",
+        "placementHash": "sha256:56e194976a5a49b5ad71d0303c544c3931b5f5ffa47862d64cddc52761ba5eb8",
+        "placementId": "capela-dourada",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap relation/5536823. Plan control Convento e Igreja de Santo Antônio, major extent 85.6 × 45.7 m. Model center -15.0 m east and -8.8 m south of story coordinate. The anchor sample is 13.18 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f09a093551749e3b5c4f2cb5c8536fa656fa19e50162c61068fa8327ba761cef",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4ac627017507be1725f8543a9e4bc7da2948fb9b1eb55b3a626a73bdf6193ced",
+    "sourceHash": "sha256:cefd4a99c7a0e3489d65d06026728347b425916ced48d81dec8a620e54577349",
+    "runtimeHash": "sha256:51406fef413d1f330b2c81b6ce408c568d71e9db1affb6cdcb5693ab2cc3e0d7",
+    "captureReportHash": "sha256:0fd1ad53b93f1c158e82f712589ea3f50d7b3eccfd90c73266b2e7bbbab20c38",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed the entrance panels and green steel doors at Battlebox, roof and dormer silhouettes, the trestle piers, and wall relief across distance changes."
+    "notes": "Two parallel decks run on separate rows of brown lattice towers. The overhead views show a clear gap between them."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:a387730e2bd165fa135fa10bccf8ac2cd2010899ba6341dd9d88cc378c635be6",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:0981ec1556907a0b31ef529ed2bd20bbb3098b83da5e5c30a274924a33dd3534",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4ac627017507be1725f8543a9e4bc7da2948fb9b1eb55b3a626a73bdf6193ced",
     "sourceHash": "sha256:cefd4a99c7a0e3489d65d06026728347b425916ced48d81dec8a620e54577349",
     "runtimeHash": "sha256:51406fef413d1f330b2c81b6ce408c568d71e9db1affb6cdcb5693ab2cc3e0d7",
-    "placementHash": "sha256:cd8cce64ff31e8e0f5d0f8eabd883d1c3dd42ac8377e1a52db07b4abee827ac9",
     "placementId": "long-ravine-trestle",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:aae2026552a840f8bc15aada25abb990e3143c55d5e54c2545a6ccba56582db3",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/103268198. Double railway bridge across the ravine. Qualla world.pmtiles, Protomaps extract of 2026-10-21. The anchor sample is 719.97 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. Two parallel decks run on separate rows of brown lattice towers. The overhead views show a clear gap between them. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/103268198"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Road clearance and braced legs estimated from the photograph. Profiles meet interpolated rail approaches. Unseen detail, levels and trim inferred. For medium-fidelity visualization only.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:f09a093551749e3b5c4f2cb5c8536fa656fa19e50162c61068fa8327ba761cef",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed the entrance panels and green steel doors at Battlebox, roof and dormer silhouettes, the trestle piers, and wall relief across distance changes."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:0981ec1556907a0b31ef529ed2bd20bbb3098b83da5e5c30a274924a33dd3534",
+        "sourceHash": "sha256:cefd4a99c7a0e3489d65d06026728347b425916ced48d81dec8a620e54577349",
+        "runtimeHash": "sha256:51406fef413d1f330b2c81b6ce408c568d71e9db1affb6cdcb5693ab2cc3e0d7",
+        "placementHash": "sha256:cd8cce64ff31e8e0f5d0f8eabd883d1c3dd42ac8377e1a52db07b4abee827ac9",
+        "placementId": "long-ravine-trestle",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/103268198. Double railway bridge across the ravine. Qualla world.pmtiles, Protomaps extract of 2026-10-21. The anchor sample is 719.97 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

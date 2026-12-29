@@ -68,14 +68,14 @@ export const site={
   ],
   "heading": 16,
   "estimates": [
-    "Offset from the story by 6 m east and 1 m south using the mapped reference. Local X heads 16 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+    "Follow the mapped crest road from the short western abutment round the bend to the long earth embankment. Use a short tapered transition into the continuing road.",
+    "Armour slopes, rail spacing, gate machinery, and the extent of the eastern approach are estimates."
   ],
   "sources": [
     {
       "url": "https://qualla.com/a/tellico-dam-wp",
       "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Tellico Dam article coordinate -84.25977777777777,35.77786111111111. Orientation follows the longer edge of the mapped central structure. The earthen wings are simplified to a straight alignment."
+      "facts": "Use the article and story location for identification. The mapped spillway sets the anchor."
     },
     {
       "url": "https://en.wikipedia.org/?curid=1457274",
@@ -96,20 +96,82 @@ export const site={
       "url": "https://en.wikipedia.org/wiki/Tellico_Dam",
       "license": "Wikimedia contributors, CC BY-SA. Factual reference only.",
       "facts": "987 m long and 39 m high."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1036340226",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Service road on the crest from Protomaps, snapshot 2026-10-21. The embankment turns northeast of the central outlets."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/466741440",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Service road on the crest from Protomaps, snapshot 2026-10-21. The embankment turns northeast of the central outlets."
+    },
+    {
+      "url": "https://npgallery.nps.gov/GetAsset/02e4a64d-6f89-4eea-9a14-8a068185dfa2#page=4",
+      "license": "US National Park Service. Measurements only.",
+      "facts": "The dam deck and earth embankment are at elevation 830 feet. A service road runs along the crest."
     }
   ],
   "camera": [
     0.47,
     0.42
+  ],
+  "controlPoints": [
+    [
+      554,
+      -15.7,
+      -589
+    ],
+    [
+      524,
+      0,
+      -547
+    ],
+    [
+      422,
+      0,
+      -405
+    ],
+    [
+      371,
+      0,
+      -332
+    ],
+    [
+      158,
+      0,
+      -35
+    ],
+    [
+      143,
+      0,
+      -18
+    ],
+    [
+      119,
+      0,
+      -4
+    ],
+    [
+      92,
+      0,
+      0
+    ],
+    [
+      -153,
+      0,
+      0
+    ],
+    [
+      -181,
+      0,
+      6
+    ]
   ]
 };
-const form={"length":987,"height":39,"width":10,"curve":0,"toe":1.97,"gates":4,"bay":15,"color":"8a8454"};
+const form={"length":987,"height":39,"width":10,"curve":0,"toe":1.97,"gates":4,"bay":15,"color":"9eaa75"};
 export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[998,3980,15950,63950][d],room=n=>limit-used>=n;
- 
  const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
  const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
  const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
@@ -117,74 +179,50 @@ export function build(out,d){
  const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
  const {length:L,height:H,width:w,curve:q,toe:T0,gates:m,bay,color}=form;
- const toe=w/2+T0*H,front=x=>q*(2*x/L)**2,point=x=>[x,0,front(x)];
- const n=q?[12,21,38,55][d]:2,p=Array.from({length:n+1},(_,i)=>point(L*(i/n-.5)));
- sweep(out,p,[[toe,-H],[-(T0>1.4?w*.62+H*.96:w*.62),-H],[-w/2,-.22],[w/2,-.22]],'base',[I,A,S,C(color)]);
+ // The reservoir lies on the positive-Z side of the spillway. Trace the
+ // service road back toward the short abutment so the gates face downstream.
+ const p=site.controlPoints,front=()=>0,toe=46;
+ sweep(out,p,[[toe,-H],[-44,-H],[-w/2,-.22],[w/2,-.22],[38,-17]],'base',[I,A,S,C(color),C(color)]);
  ribbon(out,p,'base',w,0,-.3,.11,S);
  for(let s of sides)ribbon(out,p,'stone',.45,w*s*.485,-.1,.84,P);
  if(m){
  const h=Math.min(H*.23,12);
  for(let i=0;i<m;i++){
- let x=(i-(m-1)*.5)*bay,z=front(x)+w*.51;
- b(x,-h,z+T0*h*.68,bay*.9,h+.2,T0*h+.91,G,'steel');
- b(x,.1,z-1,bay*.96,1,1.32,Y,'steel');
- if(d)for(let j=1;j<6;j++)b(x,-h*j/6,z+T0*h*1.17+.49,bay*.91,.25,.29,A,'steel')
+ let x=(i-(m-1)*.5)*bay-5,z=-w*.51;
+ b(x,-h,z-T0*h*.68,bay*.9,h+.2,T0*h+.91,G,'steel');
+ b(x,.1,z+1,bay*.96,1,1.32,Y,'steel');
+ if(d)for(let j=1;j<6;j++)b(x,-h*j/6,z-T0*h*1.17-.49,bay*.91,.25,.29,A,'steel')
  }
  for(let i=0;i<=m;i++){
- let x=(i-m*.5)*bay,z=front(x)+w*.47;
- b(x,-h-1,z+T0*h*.5,1.6,h+4,T0*h*1.6+2.66,P);
- f(x,-h,z+T0*h*1.15,x,-H+.7,z+H*T0*1.06,1.86,H*.07,A,'base');
+ let x=(i-m*.5)*bay-5,z=-w*.47;
+ b(x,-h-1,z-T0*h*.5,1.6,h+4,T0*h*1.6+2.66,P);
+ f(x,-h,z-T0*h*1.15,x,-H+.7,-toe,1.86,H*.07,A,'base');
  }
  }
  if(d){
- const k=d===1?20:d===2?46:112;
- for(let i=0;i<k;i++){
- let x=L*((i+.5)/k-.5),z=front(x);
- for(let s of sides)b(x,.62,z+s*w*.47,.16,.58,.16,K,'steel');
- if(T0<1.4&&Math.abs(x)>m*bay*.54)f(x,-.55,z+w*.507,x,-H,z+toe,.23,.22,I,'base');
+ // Interpolate posts between the same corner offsets as the rail ribbons.
+ const offset=(i,s)=>{
+  const a=p[Math.max(0,i-1)],b=p[Math.min(i+1,p.length-1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
+  return [p[i][0]-s*sin(t),p[i][1],p[i][2]+s*cos(t)];
+ };
+ for(let i=1;i<p.length;i++)for(let side of sides){
+  const a=offset(i-1,side*w*.47),c=offset(i,side*w*.47);
+  const n=Math.ceil(Math.hypot(a[0]-c[0],a[2]-c[2])/[100,35,10,4.5][d]);
+  for(let j=0;j<n;j++){
+   const [x,y,z]=a.map((v,k)=>v+(j+.5)/n*(c[k]-v));
+   b(x,y+.62,z,.16,.58,.16,K,'steel');
+  }
  }
  for(let s of sides)ribbon(out,p,'steel',.13,s*w*.47,1.16,1.29,K)
  }
-for(let s of sides){b(38*s,.08,0,6,3.8,8,P);b(26*s,-H,toe+9,2,9,37,A)}
- // Crest edging, gate operating frames and the rhythm of the concrete lifts.
- const railTone=C('93654e'),qPoint=(x,y,z)=>{const a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,front(x)+cos(a)*z]};
- const lower=-.22,pitch=T0;
- const lay=(cost,phase,build)=>{if(room(cost))build()};
- const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
- if(d){
-  for(let side of sides)lay(8*p.length,0,()=>ribbon(out,p,'steel',.163,side*w*.482,.863,.942,railTone));
-  const gateLeft=-m*bay*.5;
-  for(let k=0;k<m;k++){
-   const center=gateLeft+(k+.5)*bay;
-   for(const s of sides)lay(36,1,()=>{
-    const z=w*.47,top=2.43;
-    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
-    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
-    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
-   })
-  }
-  for(let i=0;i<numPosts;i++){
-   const x=L*((i+.5)/numPosts-.5);
-   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
-  }
-  // Vary neighbouring cast panels or bands of exposed fill.
-  const courses=Math.min([0,3,7,27][d],Math.ceil(H/1.16)),bays=Math.min([0,19,58,168][d],Math.ceil(L/3.42));
-  const material=C('8a8454');
-  for(let j=0;j<courses&&room(12);j++)for(let i=0;i<bays&&room(12);i++){
-   const u=L*((i+.5)/bays-.5);
-   if(m&&Math.abs(u)<(m*bay+L/bays)*.52)continue;
-   const v=(j+.5)/courses,dx=L*.499/bays,y=lower-(H+lower)*v,z=w*.5+pitch*H*v;
-   const factor=.945+.14*sin(j*63+i*22);
-   const thick=Math.min(1.02,(H+lower)*.941/courses);
-   const near=qPoint(u-dx,y,z),far=qPoint(u+dx,y,z)
-   if(Math.hypot(near[0]-far[0],near[2]-far[2])>.16)beam(out,'base',near,far,.31,thick,material.map(x=>x*factor))
-  }
+ for(let s of sides){
+  b(38*s-5,.08,0,6,3.8,8,P);
+  b(22*s-5,-H,-35,2,34,36,A)
  }
-
 }
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
-export const buildMaster = closeup;
+export const skyline=(out)=>build(out,0);
+export const district=(out)=>build(out,1);
+export const street=(out)=>build(out,2);
+export const closeup=(out)=>build(out,3);
+export const buildMaster=closeup;

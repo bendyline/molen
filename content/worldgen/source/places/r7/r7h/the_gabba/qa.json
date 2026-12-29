@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b75b8b84cdbdace00ad70d49ceaeb4646ba97ed8eb5026c725954a59602a41fc",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:8b5b35131ad92406fc66b10f043c193c1e4e95f426a544515b3c50b7a287443d",
+    "sourceHash": "sha256:8537c7e856eb076115101ac2566ce712ad5373468fc91bad83f7f59849e6406f",
+    "runtimeHash": "sha256:738abd0d2c6f306a2abc62fe475dc184775db067e7155ca74fa1ab43ab5bf9cb",
+    "captureReportHash": "sha256:72aad7cb0b1e3223105e16df6c05921325d69f4fc3f24251c89c84b7041a9a16",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Stadium ring encloses bright oval."
+    "notes": "The white canopy and tiered seating encircle a green oval with a short central pitch. The perimeter appears continuous in the overhead views."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:fe25b424e0e3733da0703c275fd5855ab3db27872331c702a10b8ef80a0e9b1f",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:0dfecf76699900ba3a171b0f793545d6574fb30c28e3bb28686e3ed0a94086dd",
-    "sourceHash": "sha256:b59c518d870573a8ba83394b08f23d4fe7a8779866f64a0fe679804ada2b55a8",
-    "runtimeHash": "sha256:739984e96d960ed348a775d13e5a0f8ff596fa417494c761f98addd05cfb376f",
-    "placementHash": "sha256:559efa59739ee744493ee1bcbd2fdbea4c7b1f1f9e6e6c0adfdf84581b7bc30b",
-    "placementId": "the-gabba",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:8b5b35131ad92406fc66b10f043c193c1e4e95f426a544515b3c50b7a287443d",
+    "sourceHash": "sha256:8537c7e856eb076115101ac2566ce712ad5373468fc91bad83f7f59849e6406f",
+    "runtimeHash": "sha256:738abd0d2c6f306a2abc62fe475dc184775db067e7155ca74fa1ab43ab5bf9cb",
+    "placementId": "the-gabba",
+    "placementHash": "sha256:a2b70e8f4ca74aee5256c40eaf1cf82d7c3acad420a118ffa130c8613e907b68",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/447974670 is the plan control. Mapped pitch or field used to position the spectator bowl. Outer edge estimated. The anchor sample is 5.95 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Seat the base on the existing the-gabba terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. The white canopy and tiered seating encircle a green oval with a short central pitch. The perimeter appears continuous in the overhead views. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/447974670"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Estimated play area, risers, structural supports, lighting, seating and colors. Outer edge and its bearing follow the principal field where available."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:b75b8b84cdbdace00ad70d49ceaeb4646ba97ed8eb5026c725954a59602a41fc",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Stadium ring encloses bright oval."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:0dfecf76699900ba3a171b0f793545d6574fb30c28e3bb28686e3ed0a94086dd",
+        "sourceHash": "sha256:b59c518d870573a8ba83394b08f23d4fe7a8779866f64a0fe679804ada2b55a8",
+        "runtimeHash": "sha256:739984e96d960ed348a775d13e5a0f8ff596fa417494c761f98addd05cfb376f",
+        "placementHash": "sha256:559efa59739ee744493ee1bcbd2fdbea4c7b1f1f9e6e6c0adfdf84581b7bc30b",
+        "placementId": "the-gabba",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/447974670 is the plan control. Mapped pitch or field used to position the spectator bowl. Outer edge estimated. The anchor sample is 5.95 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

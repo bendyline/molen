@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:729725b20ae0a92edb3765ad28e1aef1aeb0d1ab0bd7e6299a0d5546e868ba53",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4ee805a33dadb3c28af02ce491a0b4df90b3584b039b7d8c33d232750af0aa40",
+    "sourceHash": "sha256:4ec82b8a62c1214276641003802d547cca8f1bd1a9d8994ab1181f2ab6f8a972",
+    "runtimeHash": "sha256:5760599a2b4aadf994cb70f5f18b9f9bc48201a06eea0c9c98efb7856dd77582",
+    "captureReportHash": "sha256:4d70886df891c1795ccaf49669e32b6867c9ca80f15f2fecb0d2c3a515c7a524",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked courtyard voids, continuous roof envelopes, museum elevations, and the plan and transition strips. Particularly clear profiles on Hilversum, Integratron and Devipuram."
+    "notes": "The dark roof covers a U-like arrangement of red-trimmed arched facades and short projecting bays. The centered entrance remains visible in the front views."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:914e0e1d14203bbe82feb7ba37a9dc914fb81ab587a5352b6d7fe5bbecc93f42",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:b4246e32537b29d573a6100b5969554ef523bb85bc75b0ef0cb34ba54a43e327",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:4ee805a33dadb3c28af02ce491a0b4df90b3584b039b7d8c33d232750af0aa40",
     "sourceHash": "sha256:4ec82b8a62c1214276641003802d547cca8f1bd1a9d8994ab1181f2ab6f8a972",
     "runtimeHash": "sha256:5760599a2b4aadf994cb70f5f18b9f9bc48201a06eea0c9c98efb7856dd77582",
-    "placementHash": "sha256:e898e9d137c1bba3a96182c82d94f597a0aff35866d10533d4569ce9182a260c",
     "placementId": "archaeological-museum-of-gandia",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:2657df33caf206817015a3d4a226763e517323d2ac89574e7e641a50ecdc2fbd",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/824890250. Footprint, alignment and plan centre. Mapped bounds 63 × 38 m. The anchor sample is 19.63 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Adopt the shared ground height at the overlapping bases with Qualla #1677. Geographic overview, plan and oblique views use a flat reference. The dark roof covers a U-like arrangement of red-trimmed arched facades and short projecting bays. The centered entrance remains visible in the front views. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/824890250"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Unlabelled footprint selected by proximity and form. 63 × 38 m plan, 9 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:729725b20ae0a92edb3765ad28e1aef1aeb0d1ab0bd7e6299a0d5546e868ba53",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked courtyard voids, continuous roof envelopes, museum elevations, and the plan and transition strips. Particularly clear profiles on Hilversum, Integratron and Devipuram."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:b4246e32537b29d573a6100b5969554ef523bb85bc75b0ef0cb34ba54a43e327",
+        "sourceHash": "sha256:4ec82b8a62c1214276641003802d547cca8f1bd1a9d8994ab1181f2ab6f8a972",
+        "runtimeHash": "sha256:5760599a2b4aadf994cb70f5f18b9f9bc48201a06eea0c9c98efb7856dd77582",
+        "placementHash": "sha256:e898e9d137c1bba3a96182c82d94f597a0aff35866d10533d4569ce9182a260c",
+        "placementId": "archaeological-museum-of-gandia",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/824890250. Footprint, alignment and plan centre. Mapped bounds 63 × 38 m. The anchor sample is 19.63 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

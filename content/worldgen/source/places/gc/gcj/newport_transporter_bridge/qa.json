@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:f021570f01b1abc3bb9b6c072fc8808b060980a1e62b085a4a2f81be96c12482",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:db2fae5bf26a487bd3e99f96ac139a010b84cefa1b3cecc7484a30f9a415d5f8",
+    "sourceHash": "sha256:f5b1da7ff8693ed659dbc43975a69c10c4f6e6d6a7a8a377a1752150cf53f197",
+    "runtimeHash": "sha256:9e8f8b9d2139fb680336a8bee735a009c0e411afe7a723e80cad4670c2a4cea5",
+    "captureReportHash": "sha256:9682aa645c1bb9d7071fa5e2efc06940ad3945914149100418fe09d68fb3a087",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected industrial roofs, open trestles, windmill lattices, roof and dome joints, surviving fort masonry, rock outlines and transitions. Follow-up checks show the Clyde diagonal, Newport towers, Sultanahmet court and Biomuseo canopy are distinct and supported."
+    "notes": "Twin lattice portals carry the high truss, with a small suspended platform below. The long backstays become faint overhead."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:349e5ceab75f082abe013fc43f5afc1237e4f1b1b4ebbb32ea52df0c336f2ce3",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:4cb5ba8fd06bd50c03a3461cf93a57f3866d576e7aac361d58ff5c2b363eb871",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:db2fae5bf26a487bd3e99f96ac139a010b84cefa1b3cecc7484a30f9a415d5f8",
     "sourceHash": "sha256:f5b1da7ff8693ed659dbc43975a69c10c4f6e6d6a7a8a377a1752150cf53f197",
     "runtimeHash": "sha256:9e8f8b9d2139fb680336a8bee735a009c0e411afe7a723e80cad4670c2a4cea5",
-    "placementHash": "sha256:bfc5cbf53b02a3b6a8616c435b19648f763c55fedc1ba5cdddfb45f55de455f6",
     "placementId": "newport-transporter-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:b0be32f3244cd0b96664ab1e064f639897d6938eba7d62f539599839380afde1",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/1190412142. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 5.62 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Slender suspended upper truss with a ferry gondola and twin lattice portals. Estimate the crossing axis from the open geographic context and story location. Live terrain fit (Qualla world 2026-10). Seat the transporter bridge anchor blocks in the river banks. Geographic overview, plan and oblique views use a flat reference. Twin lattice portals carry the high truss, with a small suspended platform below. The long backstays become faint overhead. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1190412142"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Estimate the crossing axis from the open geographic context and story location.",
     "Approximate model envelope 236 × 7 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 5 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:f021570f01b1abc3bb9b6c072fc8808b060980a1e62b085a4a2f81be96c12482",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Inspected industrial roofs, open trestles, windmill lattices, roof and dome joints, surviving fort masonry, rock outlines and transitions. Follow-up checks show the Clyde diagonal, Newport towers, Sultanahmet court and Biomuseo canopy are distinct and supported."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:4cb5ba8fd06bd50c03a3461cf93a57f3866d576e7aac361d58ff5c2b363eb871",
+        "sourceHash": "sha256:f5b1da7ff8693ed659dbc43975a69c10c4f6e6d6a7a8a377a1752150cf53f197",
+        "runtimeHash": "sha256:9e8f8b9d2139fb680336a8bee735a009c0e411afe7a723e80cad4670c2a4cea5",
+        "placementHash": "sha256:bfc5cbf53b02a3b6a8616c435b19648f763c55fedc1ba5cdddfb45f55de455f6",
+        "placementId": "newport-transporter-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/1190412142. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 5.62 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

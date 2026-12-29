@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:71f4f06d286048a2129f651868748193480e06b3b02a9d2be3510d42b86d30d5",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:adc2c818650f6e77342dc3000eb9a261f6fec5d9950050feab87b570a411bb85",
+    "sourceHash": "sha256:3b836257eb395899bec5bfeec528dee6465a6d7dd2fc3f58412a65197122cca1",
+    "runtimeHash": "sha256:01aaae190d1e06715793689c5e12e21f8a0c89900d0345ee4715ff6b49260ccb",
+    "captureReportHash": "sha256:a2c5c5ef089375c5d477f7fcd4c8d34bcadfc22e4c087af6f040b5868a19dd4a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Green central truss with low lattice on the side spans and paired pale piers. Slender crest and regular side bracing hold their positions."
+    "notes": "A green arched truss spans the two main supports. Shorter open deck sections extend beyond both of them."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:ff33941581e9717183ca92178d51f02ddefed11ab6aedc0d18a7dd24e0fae3df",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:adc2c818650f6e77342dc3000eb9a261f6fec5d9950050feab87b570a411bb85",
     "sourceHash": "sha256:3b836257eb395899bec5bfeec528dee6465a6d7dd2fc3f58412a65197122cca1",
     "runtimeHash": "sha256:01aaae190d1e06715793689c5e12e21f8a0c89900d0345ee4715ff6b49260ccb",
-    "placementHash": "sha256:c993508ce1620864941a62f343f64898a30ce4d7249f6dc4d36947da623af1cb",
     "placementId": "glienicke-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:4120d66d2159e2e396e6d5b270ec5624e0ed21ee268675c503d41495e94ddf06",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/1212744378 and https://commons.wikimedia.org/wiki/File:GlienickerBruecke_ty_20060908r0012645.jpg. Expanded the placement bounds by up to 0.009 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Dark green truss and wide transverse end portals with a large central arch and smaller rounded corners under the upper ties. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A green arched truss spans the two main supports. Shorter open deck sections extend beyond both of them. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1212744378"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -3.5 m east and -14.5 m south using the mapped reference. Local X heads 0.38453 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:71f4f06d286048a2129f651868748193480e06b3b02a9d2be3510d42b86d30d5",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Green central truss with low lattice on the side spans and paired pale piers. Slender crest and regular side bracing hold their positions."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:adc2c818650f6e77342dc3000eb9a261f6fec5d9950050feab87b570a411bb85",
+        "sourceHash": "sha256:3b836257eb395899bec5bfeec528dee6465a6d7dd2fc3f58412a65197122cca1",
+        "runtimeHash": "sha256:01aaae190d1e06715793689c5e12e21f8a0c89900d0345ee4715ff6b49260ccb",
+        "placementHash": "sha256:c993508ce1620864941a62f343f64898a30ce4d7249f6dc4d36947da623af1cb",
+        "placementId": "glienicke-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and rotation retained. https://www.openstreetmap.org/way/1212744378 and https://commons.wikimedia.org/wiki/File:GlienickerBruecke_ty_20060908r0012645.jpg. Expanded the placement bounds by up to 0.009 m to enclose the rotated extents of all four levels. Existing cutout retained. Exterior reference: Dark green truss and wide transverse end portals with a large central arch and smaller rounded corners under the upper ties. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

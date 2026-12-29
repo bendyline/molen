@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:ef4f7889ade289baac8a2e61f912c1447b86e0435cf42200b98a8da4e89688ea",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d53e9ca68884e8b59067a3d7babd25029500faf9a1f505f05be168c9e97edaa4",
+    "sourceHash": "sha256:d0ae4eb74e111a985442f191ded86c59a7ba572ee4afd4b590535b0563f7e72a",
+    "runtimeHash": "sha256:19cdbad40b49d5c57d40b2d824d57759b07af51d16fa62a0506f64a33429ae7c",
+    "captureReportHash": "sha256:d277943d439eb30d4d5d956bbb00989de34a7d40780cb92c59862a973bae5e06",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Compared roof outlines, tower positions, oblique profiles, open footprints and terrain margins. Checked visibility at scale including the historical appearance frames where present."
+    "notes": "Six views show a pale hall with twin front towers and tall arched windows against blue. Both overhead panels appear empty, so the roof plan and ground contact cannot be confirmed. The eight additional views with the plane at the local terrain offset (-36.002 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:aa75e536e1a232a23418d28da9858266d12ebea2b4cf9b9c1f1516ad9e57e037",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:6cf54aa5d5abac2017bf497f539cf4fa276909dbf84ce49cad04cd29c6f908ac",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d53e9ca68884e8b59067a3d7babd25029500faf9a1f505f05be168c9e97edaa4",
     "sourceHash": "sha256:d0ae4eb74e111a985442f191ded86c59a7ba572ee4afd4b590535b0563f7e72a",
     "runtimeHash": "sha256:19cdbad40b49d5c57d40b2d824d57759b07af51d16fa62a0506f64a33429ae7c",
-    "placementHash": "sha256:58f9550a79d82fd4704f05b8208bb7ed799c1359c0fa5a3cee28a2bf92a2af98",
     "placementId": "ohel-leah-synagogue",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:f18f7b1993f19ef515696be46f79a3bd93c424d34aeb1e2d961dd35cdcc81c2b",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/417911577. Plan control 猶太教莉亞堂, major extent 35.2 × 15.0 m. Model center -1.4 m east and 2.0 m south of story coordinate. The anchor sample is 196.27 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. Six views show a pale hall with twin front towers and tall arched windows against blue. Both overhead panels appear empty, so the roof plan and ground contact cannot be confirmed. The eight additional views with the plane at the local terrain offset (-36.002 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/417911577"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Mapped building used as site and axis control. Entrance direction, principal volumes and roof profiles interpreted from available evidence.",
     "Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:ef4f7889ade289baac8a2e61f912c1447b86e0435cf42200b98a8da4e89688ea",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Compared roof outlines, tower positions, oblique profiles, open footprints and terrain margins. Checked visibility at scale including the historical appearance frames where present."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:6cf54aa5d5abac2017bf497f539cf4fa276909dbf84ce49cad04cd29c6f908ac",
+        "sourceHash": "sha256:d0ae4eb74e111a985442f191ded86c59a7ba572ee4afd4b590535b0563f7e72a",
+        "runtimeHash": "sha256:19cdbad40b49d5c57d40b2d824d57759b07af51d16fa62a0506f64a33429ae7c",
+        "placementHash": "sha256:58f9550a79d82fd4704f05b8208bb7ed799c1359c0fa5a3cee28a2bf92a2af98",
+        "placementId": "ohel-leah-synagogue",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/417911577. Plan control 猶太教莉亞堂, major extent 35.2 × 15.0 m. Model center -1.4 m east and 2.0 m south of story coordinate. The anchor sample is 196.27 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:da600de36c55e73114fbba609168baa3c685a472e53ecf6ff4fa980cb63ab7e1",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:f7c821db6daeb8a4359f94758468bd2b252c9a2a0947da57f537e1b6dc7960d0",
+    "sourceHash": "sha256:06e825513d8d30f1c11b0e08cd2652986f5c3e179bcc6fde5e7265b32e8f8f9e",
+    "runtimeHash": "sha256:c898d9a0e9e08d5e4309c962f71d1f984cbeb93f9cf0e14336e2f5a97abd7269",
+    "captureReportHash": "sha256:5165b6a0111622076184736f2d4a9163d941bca0ab1a5af390ebfb6790dbe26a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Red siding and a continuous gray roof sit across three broad supports. Oblique views show the enclosed deck, gable entrance and small high side openings as bracing resolves."
+    "notes": "A continuous red pitched roof covers two spans. The middle pier lines up under the deck, with heavier supports at both ends."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:81c2565deecbd6637c4fcb6f219ff74fd7ee70daee0d5d863d0fb2bacce34d15",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:796565ca63a6534048bcdab847c2cf06a17c82c03ad4df9d10ab483b00ee64af",
-    "sourceHash": "sha256:a6c2dcbf32fea787de4f415ffae4d05a0ed9650d49be8f416487c6236d7b14f2",
-    "runtimeHash": "sha256:a705e9b1bcfb56ed8891982a2f1cf92954a8a3b940411a20a8b681d2a1ed9b0b",
-    "placementHash": "sha256:323a34d3f00779e70166ff1c8b1a13e4435c27f29ed25e77339261ab015f1849",
-    "placementId": "philippi-covered-bridge",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:f7c821db6daeb8a4359f94758468bd2b252c9a2a0947da57f537e1b6dc7960d0",
+    "sourceHash": "sha256:06e825513d8d30f1c11b0e08cd2652986f5c3e179bcc6fde5e7265b32e8f8f9e",
+    "runtimeHash": "sha256:c898d9a0e9e08d5e4309c962f71d1f984cbeb93f9cf0e14336e2f5a97abd7269",
+    "placementId": "philippi-covered-bridge",
+    "placementHash": "sha256:0a5c2fc4c13b3e0ae6ddc26aeb91bd8e97c0bedb0b82491e07ce471a4326dfa4",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/451647625 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184823736457, North Main Street bounds -25, -3, 66, 23 m in local east and south offsets from story. The anchor sample is 395.59 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A continuous red pitched roof covers two spans. The middle pier lines up under the deck, with heavier supports at both ends. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/451647625"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by 20.5 m east and 10 m south using the mapped reference. Local X heads -15.9454 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:da600de36c55e73114fbba609168baa3c685a472e53ecf6ff4fa980cb63ab7e1",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Red siding and a continuous gray roof sit across three broad supports. Oblique views show the enclosed deck, gable entrance and small high side openings as bracing resolves."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:796565ca63a6534048bcdab847c2cf06a17c82c03ad4df9d10ab483b00ee64af",
+        "sourceHash": "sha256:a6c2dcbf32fea787de4f415ffae4d05a0ed9650d49be8f416487c6236d7b14f2",
+        "runtimeHash": "sha256:a705e9b1bcfb56ed8891982a2f1cf92954a8a3b940411a20a8b681d2a1ed9b0b",
+        "placementHash": "sha256:323a34d3f00779e70166ff1c8b1a13e4435c27f29ed25e77339261ab015f1849",
+        "placementId": "philippi-covered-bridge",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/451647625 is the plan control. Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184823736457, North Main Street bounds -25, -3, 66, 23 m in local east and south offsets from story. The anchor sample is 395.59 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

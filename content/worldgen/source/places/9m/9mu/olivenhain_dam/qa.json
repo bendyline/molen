@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:40d7a61b0bc51057a3491a27e793196aef3250198c4e09f2dc47eacba990797f",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:fac7941d12f2420009af86a1b1a9dc68d3544faa504071bcb746829ef4e3fef3",
+    "sourceHash": "sha256:d619e0faecfb43b3add53e45a70b1154637d51fa67b4c36600f9df744bfd4f8c",
+    "runtimeHash": "sha256:3cd17f6cb28c6cedcde7a04556fffe3a59967d1b2cfab8afbd4957d05cde3372",
+    "captureReportHash": "sha256:f834440c25fa848d2e3fc7ac8ca1aa597c9b9bf202b2862e99c9b3c325b5f918",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "A straight crest tops a broad ochre slope. The end view shows the wedge section and the reverse face is mostly plain."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:df0855b78ac954f9a65255b3bc22dcab7ad4966e0e5eb6364ac6dc1ee96b340f",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:ea2474478251eda74d664dee5a6d30e7bc995d1322aedf8d0dd87484e3b662a4",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:fac7941d12f2420009af86a1b1a9dc68d3544faa504071bcb746829ef4e3fef3",
     "sourceHash": "sha256:d619e0faecfb43b3add53e45a70b1154637d51fa67b4c36600f9df744bfd4f8c",
     "runtimeHash": "sha256:3cd17f6cb28c6cedcde7a04556fffe3a59967d1b2cfab8afbd4957d05cde3372",
-    "placementHash": "sha256:45d0eb6e815999131c8008f7cea9a87672851879d4a8e8b58ff6722ea10ad8a4",
     "placementId": "olivenhain-dam",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:6a92309ea8f95319d55c7c23cf9c43c7158ff9131b4c21982d8492373156c17c",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 323.55 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Straight golden concrete face with stepped horizontal lifts. Live terrain fit (Qualla world 2026-10). City of San Diego. Use 1,080 ft spillway crest as a conservative approximation. Align the upstream edge with the straight mapped shoreline. https://www.sandiego.gov/sites/default/files/lhr-water-quality-study.pdf#page=20 https://www.openstreetmap.org/way/229887722 Geographic overview, plan and oblique views use a flat reference. A straight crest tops a broad ochre slope. The end view shows the wedge section and the reverse face is mostly plain. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://qualla.com/a/olivenhain-dam-wp"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Study centred on the story point. Read reservoir and downstream context from the north-up Sentinel-2 composite, with approximate orientation where the crest is unresolved or postdates the mosaic.",
     "Use a crest datum of about 307 m above sea level. Where unrecorded, estimate freeboard above the reservoir or bank. Extend the wall into local terrain and infer gate spacing, curvature and armouring. Hidden foundations and hydraulic works are schematic."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:40d7a61b0bc51057a3491a27e793196aef3250198c4e09f2dc47eacba990797f",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:ea2474478251eda74d664dee5a6d30e7bc995d1322aedf8d0dd87484e3b662a4",
+        "sourceHash": "sha256:d619e0faecfb43b3add53e45a70b1154637d51fa67b4c36600f9df744bfd4f8c",
+        "runtimeHash": "sha256:3cd17f6cb28c6cedcde7a04556fffe3a59967d1b2cfab8afbd4957d05cde3372",
+        "placementHash": "sha256:45d0eb6e815999131c8008f7cea9a87672851879d4a8e8b58ff6722ea10ad8a4",
+        "placementId": "olivenhain-dam",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "The representative area follows the documented site controls and the open elevation samples. The anchor sample is 323.55 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

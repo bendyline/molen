@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:fc368a0f19124d5d12ef8dc6b8ab7b464bc05da8a0cc2bee48b462a98b4c9697",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:1a103e6c050eb119ee10d1375e34da7244ee892719365f286a58be96f4acbc74",
+    "sourceHash": "sha256:a20705a021e44473daa402fb0fc7ccc6708506560b932db840db0605a93a99ac",
+    "runtimeHash": "sha256:c84282df6e0020688699d967497094c0256f9f4e2e588e9ba0e984a930b3538c",
+    "captureReportHash": "sha256:cbad435a0d156cbdb88f20d1ea37140152a57db5b25efd38cc0663a68f26f727",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Parallel dock sides and open channel."
+    "notes": "Two parallel dark walls frame an open trough with a reddish stripe down the center. The flat preview does not show a waterline."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:ee76faeb80cd8ec3588a53133374dbcdfb52154e4a60826de781f61c55a94552",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:1a103e6c050eb119ee10d1375e34da7244ee892719365f286a58be96f4acbc74",
     "sourceHash": "sha256:a20705a021e44473daa402fb0fc7ccc6708506560b932db840db0605a93a99ac",
     "runtimeHash": "sha256:c84282df6e0020688699d967497094c0256f9f4e2e588e9ba0e984a930b3538c",
-    "placementHash": "sha256:5f24093eda76ee9a474a61dd92a48f1c2678aeabbfc61a74835fa32a2ad79ea9",
     "placementId": "surabaya-dock-of-14-000-tons",
-    "reviewedOn": "2026-12-27",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:1c184559f29d023876596259fff9a5d4af063aef2366fc03ce7f9f3128c7e3b7",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/669873127 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185041961959, industrial bounds 39, -82, 98, 34 m in local east and south offsets from story. The anchor sample is 3.49 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the rendered ocean waterline at the site. Geographic overview, plan and oblique views use a flat reference. Two parallel dark walls frame an open trough with a reddish stripe down the center. The flat preview does not show a waterline. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/669873127"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by 0 m east and 0 m south using the mapped reference. Local X heads 72 degrees clockwise from east. Origin height 0 m above sea datum.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:fc368a0f19124d5d12ef8dc6b8ab7b464bc05da8a0cc2bee48b462a98b4c9697",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Parallel dock sides and open channel."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:1a103e6c050eb119ee10d1375e34da7244ee892719365f286a58be96f4acbc74",
+        "sourceHash": "sha256:a20705a021e44473daa402fb0fc7ccc6708506560b932db840db0605a93a99ac",
+        "runtimeHash": "sha256:c84282df6e0020688699d967497094c0256f9f4e2e588e9ba0e984a930b3538c",
+        "placementHash": "sha256:5f24093eda76ee9a474a61dd92a48f1c2678aeabbfc61a74835fa32a2ad79ea9",
+        "placementId": "surabaya-dock-of-14-000-tons",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/669873127 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185041961959, industrial bounds 39, -82, 98, 34 m in local east and south offsets from story. The anchor sample is 3.49 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

@@ -80,12 +80,14 @@ export function build(out,d){
  const metal=opt.includes('metal'),hip=opt.includes('hip'),plain=opt.includes('plain'),gable=!hip&&rise>0;
  const off=rise?.28:.12,axis=w>=t,W0=axis?w:t,T0=axis?t:w;
  const slot=opt.includes('stone')?'stone':metal?'steel':'wall',edge=c===W?A:c===B?P:c===K?S:W;
- b(x,-.28,z,w,e+.28,t,c,slot)
+ // Continue the low side of each hall through the measured apron grade.
+ const baseY = -2.8
+ b(x,baseY,z,w,e-baseY,t,c,slot)
  if(!rise)b(x,e-.029,z,w+.3,.32,t+.3,top,'roof')
  else roof(out,x,e-.068,z,w,t,rise,top,hip?Math.min(W0*.41,T0*.42):0,axis)
  const wide=axis?x:z;
  const slope=(u,y,v,u1,y1,v1,a,h,c,slot='roof')=>axis?f(x+u,y,z+v,x+u1,y1,z+v1,a,h,c,slot):f(x+v,y,z+u,x+v1,y1,z+u1,a,h,c,slot)
- defer(0,24,()=>{b(x,-.26,z,w+.264,.73,t+.264,S,'base');b(x,e-.24,z,w+.21,.21,t+.21,edge,'steel')})
+ defer(0,24,()=>{b(x,baseY,z,w+.264,.47-baseY,t+.264,S,'base');b(x,e-.24,z,w+.21,.21,t+.21,edge,'steel')})
  const cw=levels>0?Math.min(4.2,e/levels):2.9;
  for(let side=0;side<2;side++){
  let dir=side===0,width=dir?w:t,dep=dir?t:w;
@@ -100,8 +102,8 @@ export function build(out,d){
  let y=j*story+Math.min(2,(story-h)*.51),entrance=door&&j===0;
  if(entrance){
  let D=Math.min(story*.84,5.1),dw=dx*(metal?.86:.67);
- defer(0,24,()=>{face(u,.033,.053,dw,D,.26,metal?S:oak);face(u,D,.141,dw+.41,.22,.61,edge)})
- defer(1,48,()=>{for(let s of sides)face(u+s*(dw*.5+.113),.12,.037,.19,D,.37,edge);face(u,.027,.45,dw+.79,.21,1.13,A);face(u,.076,.19,.087,D-.12,.094,K)})
+ defer(0,24,()=>{face(u,baseY,.053,dw,D-baseY,.26,metal?S:oak);face(u,D,.141,dw+.41,.22,.61,edge)})
+ defer(1,48,()=>{for(let s of sides)face(u+s*(dw*.5+.113),.12,.037,.19,D,.37,edge);face(u,baseY,.45,dw+.79,.237-baseY,1.13,A);face(u,.076,.19,.087,D-.12,.094,K)})
  if(d>1)defer(5,144,()=>{for(let k=0;k<10;k++)face(u+(k-4.5)*dw*.094,.249,.195,dw*.083,D-.36,.048,metal?S:T);
  for(let s of sides)face(u+.24*s,1.04,.249,.067,.37,.089,Y)})
  continue;
@@ -192,7 +194,7 @@ export function build(out,d){
  }
  };
 hall(0,0,80,65,17.4,1,C("a7adb1"),S,4.114,'metal plain');jacket(0,0,80,65,0,17.4,P,W);for(let s of sides)hall(46*s,0,11.94,65,8.61,2,Q,A,0,'metal');
- b(0,0,33,70,15.93,.88,I,'steel');for(let i=0;i<12;i++){let x=(i-5.5)*5.77;b(x,.142,33.37,5.61,15.58,.42,A,'steel');for(let j=1;j<10;j++)defer(1,12,()=>b(x,1.55*j,33.62,5.66,.149,.147,S,'steel'))}
+ b(0,-2.8,33,70,18.73,.88,I,'steel');for(let i=0;i<12;i++){let x=(i-5.5)*5.77;b(x,-2.8,33.37,5.61,18.522,.42,A,'steel');for(let j=1;j<10;j++)defer(1,12,()=>b(x,1.55*j,33.62,5.66,.149,.147,S,'steel'))}
  
   function exteriorDetails(){
     for(let s of sides)for(let i=-6;i<=6;i++)defer(0,24,()=>{

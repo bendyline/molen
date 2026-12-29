@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:17a088729650674ba80f2614d9936745105a02a2f10dea463b15a901e0cd5fe4",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:987a0568b81984673f140e17943f0d926f714d1a2cd8d5524f3f0c5ea4bc461a",
+    "sourceHash": "sha256:48a037d6d5d54e85ea901d8c20f64f705af50dabcaf808b0e4be8988fee3846b",
+    "runtimeHash": "sha256:4f7b4e3c7e69d7208454ead73fa161a4ebbc65e34a088e2d16662725f32f6aba",
+    "captureReportHash": "sha256:8b2c1ecab0b78517cee0b661bacbb4b366b26dc739f74820c2864bafac2fea7d",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Curved wall with stepped joint detail and three contrasting gates off center. Chutes meet the crest consistently and the bow holds through all transitions."
+    "notes": "The curved wall carries three off-centre spillway bays. The projecting tower is easiest to see from the darker upstream side."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:f9a74665ecc282fed90bb9f1a4913d685e57e2c2ee5973815a285cb2abd52595",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:987a0568b81984673f140e17943f0d926f714d1a2cd8d5524f3f0c5ea4bc461a",
     "sourceHash": "sha256:48a037d6d5d54e85ea901d8c20f64f705af50dabcaf808b0e4be8988fee3846b",
     "runtimeHash": "sha256:4f7b4e3c7e69d7208454ead73fa161a4ebbc65e34a088e2d16662725f32f6aba",
-    "placementHash": "sha256:d3a2bb974681d639039ed636974f1cc108e654adcf169c2d6081be339fe41346",
     "placementId": "barrett-dam",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:9439cf1e25f5fd0433e2c95a9ba2d34c0c447e256ebfdb8b058759955c8a6f03",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/95762251 and https://commons.wikimedia.org/wiki/File:LovelandDamByPhilKonstantin.jpg. Expanded placement bounds by up to 0.119 m to enclose the rotated extents of the four levels. Existing cutout retained. Rust and grey streaks descend below the outlet. The curved pale face becomes darker on the shaded side. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Barrett's warm concrete arch nestled into a bend of Cottonwood Creek, with one projecting upper tower. Offset from the story by -7 m east and -75 m south using the mapped reference. Local X heads 45.6 degrees clockwise from east. Fit local zero to terrain at the anchor. Live terrain fit (Qualla world 2026-10). USGS 11011000. Use permanent spillway level 1,607 ft NGVD 29 as an approximate fit to the water mesh. https://pubs.usgs.gov/wdr/1991/ca-91/WDR-1991-vol1.pdf#page=145 Geographic overview, plan and oblique views use a flat reference. The curved wall carries three off-centre spillway bays. The projecting tower is easiest to see from the darker upstream side. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/95762251"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,72 @@
   "limitations": [
     "Offset from the story by -7 m east and -75 m south using the mapped reference. Local X heads 45.6 degrees clockwise from east. Fit local zero to terrain at the anchor.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:17a088729650674ba80f2614d9936745105a02a2f10dea463b15a901e0cd5fe4",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Curved wall with stepped joint detail and three contrasting gates off center. Chutes meet the crest consistently and the bow holds through all transitions."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:987a0568b81984673f140e17943f0d926f714d1a2cd8d5524f3f0c5ea4bc461a",
+        "sourceHash": "sha256:48a037d6d5d54e85ea901d8c20f64f705af50dabcaf808b0e4be8988fee3846b",
+        "runtimeHash": "sha256:4f7b4e3c7e69d7208454ead73fa161a4ebbc65e34a088e2d16662725f32f6aba",
+        "placementHash": "sha256:d3a2bb974681d639039ed636974f1cc108e654adcf169c2d6081be339fe41346",
+        "placementId": "barrett-dam",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/95762251 and https://commons.wikimedia.org/wiki/File:LovelandDamByPhilKonstantin.jpg. Expanded placement bounds by up to 0.119 m to enclose the rotated extents of the four levels. Existing cutout retained. Rust and grey streaks descend below the outlet. The curved pale face becomes darker on the shaded side. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:987a0568b81984673f140e17943f0d926f714d1a2cd8d5524f3f0c5ea4bc461a",
+        "sourceHash": "sha256:48a037d6d5d54e85ea901d8c20f64f705af50dabcaf808b0e4be8988fee3846b",
+        "runtimeHash": "sha256:4f7b4e3c7e69d7208454ead73fa161a4ebbc65e34a088e2d16662725f32f6aba",
+        "captureReportHash": "sha256:c4a60f80d289d427beb3fbc0fcbf467388b8d64cbecd1b1945502da07884c4c5",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The curved dam has a dark back and a tan sloping face. Three narrow chutes sit off center, with no banks in the flat preview."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:987a0568b81984673f140e17943f0d926f714d1a2cd8d5524f3f0c5ea4bc461a",
+        "sourceHash": "sha256:48a037d6d5d54e85ea901d8c20f64f705af50dabcaf808b0e4be8988fee3846b",
+        "runtimeHash": "sha256:4f7b4e3c7e69d7208454ead73fa161a4ebbc65e34a088e2d16662725f32f6aba",
+        "placementId": "barrett-dam",
+        "placementHash": "sha256:03c785fb1aebf8ecc5d806344ddba5f8d57dc056df87258f4eedf57dc099d88a",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Expose the dam crest over the central channel or reservoir while retaining embedment along the lowest wall. Geographic overview, plan and oblique views use a flat reference. The curved dam has a dark back and a tan sloping face. Three narrow chutes sit off center, with no banks in the flat preview. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/95762251"
+      }
+    }
   ]
 }

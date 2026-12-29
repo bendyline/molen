@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8a55a7dd21903d8eccd7717c960991be62766f5610326bd288e31ab89642c410",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d33215dadce114cec75c19b4e3f64dfb9f9ce5432a27754f574bd0af480ec5f2",
+    "sourceHash": "sha256:69f438c9ca08d9f0156cd9e3140b6e1cd04f8118e2f00d2c2cdd267460049fd9",
+    "runtimeHash": "sha256:8b77fc4af72d8320e7b646827d8a46abdd6889b8172a9156fa167ea85cc3d997",
+    "captureReportHash": "sha256:b8cde02d829c66c2d97dcbd645b0b319d837b9895a7a595ce077e9cb496f73d7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Inspected front and roof massing, transition strips and orthographic fit including narrow lots, urban infill and museum wings."
+    "notes": "The red-and-white window bays wrap around a projecting wing beside a lighter columned facade. The dark roof connects both sections in plan. The eight additional views with the plane at the local terrain offset (-7.425 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:b7feb85288a4219ee4d16ee9ff3b54bb2e3876a829df768da425d8a7f5a36cf4",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:3389eca8f56987617dc61d9a095df113b5a161440f217681602dccd98a13760d",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:d33215dadce114cec75c19b4e3f64dfb9f9ce5432a27754f574bd0af480ec5f2",
     "sourceHash": "sha256:69f438c9ca08d9f0156cd9e3140b6e1cd04f8118e2f00d2c2cdd267460049fd9",
     "runtimeHash": "sha256:8b77fc4af72d8320e7b646827d8a46abdd6889b8172a9156fa167ea85cc3d997",
-    "placementHash": "sha256:c2835ea85c4d6c4197d9e21e2edc8542e8aecabc1cd443669ad08fdb396c110c",
     "placementId": "dr-sun-yat-sen-museum",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:4bb374476b092d6ca55718a1dae03cc108c69f30736d5f8d5fb09b05876214f2",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/148461481. Footprint, alignment and plan centre. Mapped bounds 34 × 23 m, height tag 14 m. The anchor sample is 142.11 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. The red-and-white window bays wrap around a projecting wing beside a lighter columned facade. The dark roof connects both sections in plan. The eight additional views with the plane at the local terrain offset (-7.425 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/148461481"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Unlabelled footprint selected by proximity and form. 34 × 23 m plan, 14 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:8a55a7dd21903d8eccd7717c960991be62766f5610326bd288e31ab89642c410",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Inspected front and roof massing, transition strips and orthographic fit including narrow lots, urban infill and museum wings."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:3389eca8f56987617dc61d9a095df113b5a161440f217681602dccd98a13760d",
+        "sourceHash": "sha256:69f438c9ca08d9f0156cd9e3140b6e1cd04f8118e2f00d2c2cdd267460049fd9",
+        "runtimeHash": "sha256:8b77fc4af72d8320e7b646827d8a46abdd6889b8172a9156fa167ea85cc3d997",
+        "placementHash": "sha256:c2835ea85c4d6c4197d9e21e2edc8542e8aecabc1cd443669ad08fdb396c110c",
+        "placementId": "dr-sun-yat-sen-museum",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/148461481. Footprint, alignment and plan centre. Mapped bounds 34 × 23 m, height tag 14 m. The anchor sample is 142.11 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

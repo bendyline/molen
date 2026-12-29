@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:271dc6dbb90fb8cd3771a5344c1b0de3741b9523896ef2e4feff681618eddb39",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e180a076996a6d94247a52a5576658c0c5ae78644e9e07e32884b352dee93c59",
+    "sourceHash": "sha256:605aee2bf8edd868824adbf76c7fd4812b64e04a85fb6e291cbb147bad70b880",
+    "runtimeHash": "sha256:5756060e1ef16ee2845696388b2530ac190553cf829d4206d6db3f35dbc66961",
+    "captureReportHash": "sha256:a25a1f7a48b5232360e6aa559997da53075a3af16ba6c97a352bb2287d14af73",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The cricket pitch remains distinct at the center of the open oval with the neighbors now outside."
+    "notes": "Green oval seating encircles a grass field with a small pale pitch. One straight grandstand projects beyond the outer wall."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:24253efce9d9062f5b00205fb3bd42fd85a3ce13c327c27c74b50f79f2ae138e",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:e180a076996a6d94247a52a5576658c0c5ae78644e9e07e32884b352dee93c59",
     "sourceHash": "sha256:605aee2bf8edd868824adbf76c7fd4812b64e04a85fb6e291cbb147bad70b880",
     "runtimeHash": "sha256:5756060e1ef16ee2845696388b2530ac190553cf829d4206d6db3f35dbc66961",
-    "placementHash": "sha256:2b24a107bd32ae3791e4a734620af26eb3cac982eb45fb0787b38074bf5a3dec",
     "placementId": "sydney-cricket-ground",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:b6399759cba547c6883ebe1eec686ac9c872e45fe09150f6e08b79ddb75b45ef",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/4000006 and https://commons.wikimedia.org/wiki/File:SCG_members.jpg. Expanded placement bounds by up to 4.950 m to enclose the rotated extents of the four levels. Existing cutout retained. Double tiers of pale columns under a green pavilion roof with a small triangular central pediment and a flagpole. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing sydney-cricket-ground terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Green oval seating encircles a grass field with a small pale pitch. One straight grandstand projects beyond the outer wall. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/4000006"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Schematic sports or performance site. Field dimensions, seats, roof depth, structural rhythm and elevation are estimated. Plan proportions are illustrative."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:271dc6dbb90fb8cd3771a5344c1b0de3741b9523896ef2e4feff681618eddb39",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The cricket pitch remains distinct at the center of the open oval with the neighbors now outside."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:e180a076996a6d94247a52a5576658c0c5ae78644e9e07e32884b352dee93c59",
+        "sourceHash": "sha256:605aee2bf8edd868824adbf76c7fd4812b64e04a85fb6e291cbb147bad70b880",
+        "runtimeHash": "sha256:5756060e1ef16ee2845696388b2530ac190553cf829d4206d6db3f35dbc66961",
+        "placementHash": "sha256:2b24a107bd32ae3791e4a734620af26eb3cac982eb45fb0787b38074bf5a3dec",
+        "placementId": "sydney-cricket-ground",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/4000006 and https://commons.wikimedia.org/wiki/File:SCG_members.jpg. Expanded placement bounds by up to 4.950 m to enclose the rotated extents of the four levels. Existing cutout retained. Double tiers of pale columns under a green pavilion roof with a small triangular central pediment and a flagpole. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

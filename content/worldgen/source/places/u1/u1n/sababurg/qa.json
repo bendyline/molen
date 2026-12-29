@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b768dd10821ad6bf2c7cf56cc5c4021151eabbc0f911f0bef4a26b31f303e5de",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:9570559685430b69c7be9578dc8c2ddbf90d2a5262d73d905a84fe81d95e929e",
+    "sourceHash": "sha256:86618c07c798364abc524e3031de4d41cf25b75f74c8223d005845f55de0a7b9",
+    "runtimeHash": "sha256:83d2c2b97ca9e83dc0e43c75ac217b8f77a572f859632607a1ea500726e9e73b",
+    "captureReportHash": "sha256:b55c32c6f09980feb3102add476fe1ff0f9bfc1bccb1367be0e04a58eb8edbfb",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Dark conical turret pair flanks range across open low-walled courtyard."
+    "notes": "The flat preview shows roof caps and little wall beneath them. Check whether the two domed towers and outer roofs are buried on terrain. The eight additional views with the plane at the local terrain offset (-15.762 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:756b7273ba626868b218359f473f8af488136b5d454f82bbe396b547fe051168",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:7226fc7cbfcae38ac0d5fb28d73930219e8c645cab4bfa6bb53a7e21d622ec89",
-    "sourceHash": "sha256:c52ea8099387e7cec8f8424344536f256131fa550e506039a1023a6280459eb8",
-    "runtimeHash": "sha256:1fe51ffbd047495014236663b0f4e2daa835a6fdd11fc4d0bf24637472ce969c",
-    "placementHash": "sha256:40e053b515b4c7d92f9cd3384836a57cff2b821302185f5074c4e1343545cc0c",
-    "placementId": "sababurg",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:9570559685430b69c7be9578dc8c2ddbf90d2a5262d73d905a84fe81d95e929e",
+    "sourceHash": "sha256:86618c07c798364abc524e3031de4d41cf25b75f74c8223d005845f55de0a7b9",
+    "runtimeHash": "sha256:83d2c2b97ca9e83dc0e43c75ac217b8f77a572f859632607a1ea500726e9e73b",
+    "placementId": "sababurg",
+    "placementHash": "sha256:6dcfc38b99af0eeb41429764131992a25236bae660ef89792edeca83db105a49",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/217291072 is the plan control. Building control, projected east/south limits -52, -28, 12, 26 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable. The anchor sample is 329.65 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Match the median of the sampled upper triangles of Qualla relief #791. Uneven ground remains beneath this rigid model. Geographic overview, plan and oblique views use a flat reference. The flat preview shows roof caps and little wall beneath them. Check whether the two domed towers and outer roofs are buried on terrain. The eight additional views with the plane at the local terrain offset (-15.762 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/217291072"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:b768dd10821ad6bf2c7cf56cc5c4021151eabbc0f911f0bef4a26b31f303e5de",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Dark conical turret pair flanks range across open low-walled courtyard."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:7226fc7cbfcae38ac0d5fb28d73930219e8c645cab4bfa6bb53a7e21d622ec89",
+        "sourceHash": "sha256:c52ea8099387e7cec8f8424344536f256131fa550e506039a1023a6280459eb8",
+        "runtimeHash": "sha256:1fe51ffbd047495014236663b0f4e2daa835a6fdd11fc4d0bf24637472ce969c",
+        "placementHash": "sha256:40e053b515b4c7d92f9cd3384836a57cff2b821302185f5074c4e1343545cc0c",
+        "placementId": "sababurg",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/217291072 is the plan control. Building control, projected east/south limits -52, -28, 12, 26 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable. The anchor sample is 329.65 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

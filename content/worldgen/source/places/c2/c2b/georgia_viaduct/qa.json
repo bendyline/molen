@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:15236fcce53e0feab47420e912d467b77eb53749514fa8f618d1c628e4656148",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:26ea24892b557151a6acfafaf634108458e73e885cda973d0f1fb6814905ca5c",
+    "sourceHash": "sha256:28fb5c3ccb026ce4bd5119b941e25e6bd1a198ad271f618252ce1cb84518f44a",
+    "runtimeHash": "sha256:611cb103b445b7201ed6b7f044311f3911639d4eef6521274b9458ed35e9e0ba",
+    "captureReportHash": "sha256:0cee19c033d4e5bec683bc1ea5b4bd7b23b3a9bf8659035eaa55291f5c8f7af7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "The overhead view shows bends at both approaches and a straighter elevated middle."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:b9ec06e45ed4f220bfdac74f818661c4fba1ffa381513d87f9c8bb70523d1b53",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:afb957ba9c874323c2d216e3c8a554d4275005620344eab6853f0af4e12f416d",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:26ea24892b557151a6acfafaf634108458e73e885cda973d0f1fb6814905ca5c",
     "sourceHash": "sha256:28fb5c3ccb026ce4bd5119b941e25e6bd1a198ad271f618252ce1cb84518f44a",
     "runtimeHash": "sha256:611cb103b445b7201ed6b7f044311f3911639d4eef6521274b9458ed35e9e0ba",
-    "placementHash": "sha256:00fd83d94683ec94dc6a498dfdc254f82d21efea27a593c85e01a22d857a15f1",
     "placementId": "georgia-viaduct",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:7d223f7a0926d498931329749c8a2b32380ffc7323f6b75f55477bb49d9d7588",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/4645638. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 14.47 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Elevated concrete roadway on repeating T-shaped bents. Align the ends of the elevated deck to the local roadway curves. Based on the Qualla world 2026-10 transport layer. Include the rotated, scaled model extrema in the streaming bounds. Geographic overview, plan and oblique views use a flat reference. The overhead view shows bends at both approaches and a straighter elevated middle. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/4645638"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,72 @@
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 950 m.",
     "Approximate model envelope 950 × 13 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:15236fcce53e0feab47420e912d467b77eb53749514fa8f618d1c628e4656148",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:afb957ba9c874323c2d216e3c8a554d4275005620344eab6853f0af4e12f416d",
+        "sourceHash": "sha256:28fb5c3ccb026ce4bd5119b941e25e6bd1a198ad271f618252ce1cb84518f44a",
+        "runtimeHash": "sha256:611cb103b445b7201ed6b7f044311f3911639d4eef6521274b9458ed35e9e0ba",
+        "placementHash": "sha256:00fd83d94683ec94dc6a498dfdc254f82d21efea27a593c85e01a22d857a15f1",
+        "placementId": "georgia-viaduct",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/4645638. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 14.47 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:26ea24892b557151a6acfafaf634108458e73e885cda973d0f1fb6814905ca5c",
+        "sourceHash": "sha256:28fb5c3ccb026ce4bd5119b941e25e6bd1a198ad271f618252ce1cb84518f44a",
+        "runtimeHash": "sha256:611cb103b445b7201ed6b7f044311f3911639d4eef6521274b9458ed35e9e0ba",
+        "captureReportHash": "sha256:36d566f2eebf518d37c94e60fc367446131a85e99892bc9eae7e6fcd0ec2a1d9",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "A long run of short piers follows a deck with bends near both ends. The overhead view makes the changes in direction easiest to see."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:26ea24892b557151a6acfafaf634108458e73e885cda973d0f1fb6814905ca5c",
+        "sourceHash": "sha256:28fb5c3ccb026ce4bd5119b941e25e6bd1a198ad271f618252ce1cb84518f44a",
+        "runtimeHash": "sha256:611cb103b445b7201ed6b7f044311f3911639d4eef6521274b9458ed35e9e0ba",
+        "placementId": "georgia-viaduct",
+        "placementHash": "sha256:2a327a18c80e7612913a0f7f86436b63c0fb11742d7e0c815a4187848c45ac4e",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A long run of short piers follows a deck with bends near both ends. The overhead view makes the changes in direction easiest to see. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/4645638"
+      }
+    }
   ]
 }

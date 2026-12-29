@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8280f14dd129cad9972ca82ab4f42415a4d505e54da66be41e999f2f6197d8a1",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e3f455f27fa3f356c1c5d249f1c8ec2caef0e49f69945976f1b9c924b3d7ac0c",
+    "sourceHash": "sha256:2021f37cc48adadf959655808b0710bc33a189e25d417d24546b87c2156ff6b0",
+    "runtimeHash": "sha256:4c9d731df7f0855433adb96c2def3a3791830e972358787293ec8582153b8666",
+    "captureReportHash": "sha256:d1b472885b0b3fe05c18545f638ffacfeabe06ed2c1c31186db439c2be0dc29b",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "The thin deck reaches its highest point near the center. Thin legs are visible and the full curve fits the frame."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:69b5f234fd71ee66155f164dbaae51b876224e7b8771d962795a8fffdd6b6920",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:be7c5e5dedb002f72cff2a0982dab8b3cdfa28e9dc134c32bc56edb10da96b2e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:e3f455f27fa3f356c1c5d249f1c8ec2caef0e49f69945976f1b9c924b3d7ac0c",
     "sourceHash": "sha256:2021f37cc48adadf959655808b0710bc33a189e25d417d24546b87c2156ff6b0",
     "runtimeHash": "sha256:4c9d731df7f0855433adb96c2def3a3791830e972358787293ec8582153b8666",
-    "placementHash": "sha256:f6121ebe404c008cdf6dda1e6c24b0f4b25337e189e98626520dfccdbf5c38a6",
     "placementId": "skye-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:ca24f0ef14f078d0212a47b1381e567ae240911aa0b50e0417b5d1b641d6dfc4",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/31962991. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 9.48 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Align the shallow rising deck with both mapped terminals of way 31962991 over the Kyle of Lochalsh, including the approach curve. The existing deck simplifies the small horizontal bow between abutments. Include the rotated, scaled model extrema in the streaming bounds. Geographic overview, plan and oblique views use a flat reference. The thin deck reaches its highest point near the center. Thin legs are visible and the full curve fits the frame. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/31962991"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,72 @@
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 570 m.",
     "Approximate model envelope 570 × 10 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:8280f14dd129cad9972ca82ab4f42415a4d505e54da66be41e999f2f6197d8a1",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:be7c5e5dedb002f72cff2a0982dab8b3cdfa28e9dc134c32bc56edb10da96b2e",
+        "sourceHash": "sha256:2021f37cc48adadf959655808b0710bc33a189e25d417d24546b87c2156ff6b0",
+        "runtimeHash": "sha256:4c9d731df7f0855433adb96c2def3a3791830e972358787293ec8582153b8666",
+        "placementHash": "sha256:f6121ebe404c008cdf6dda1e6c24b0f4b25337e189e98626520dfccdbf5c38a6",
+        "placementId": "skye-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/31962991. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 9.48 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:e3f455f27fa3f356c1c5d249f1c8ec2caef0e49f69945976f1b9c924b3d7ac0c",
+        "sourceHash": "sha256:2021f37cc48adadf959655808b0710bc33a189e25d417d24546b87c2156ff6b0",
+        "runtimeHash": "sha256:4c9d731df7f0855433adb96c2def3a3791830e972358787293ec8582153b8666",
+        "captureReportHash": "sha256:a5a2df8845ec0d3e59d73d11e8369a3d0c62785ad7ededb1583e8fb23719e033",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The thin deck rises in the middle and descends to slim, evenly spaced supports. The near-vertical plan shows the slight curve. Abutment checks use live road controls."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:e3f455f27fa3f356c1c5d249f1c8ec2caef0e49f69945976f1b9c924b3d7ac0c",
+        "sourceHash": "sha256:2021f37cc48adadf959655808b0710bc33a189e25d417d24546b87c2156ff6b0",
+        "runtimeHash": "sha256:4c9d731df7f0855433adb96c2def3a3791830e972358787293ec8582153b8666",
+        "placementId": "skye-bridge",
+        "placementHash": "sha256:56288217299e24ec25ac0652435cec119e24655c976d797523c716ee831f6ecc",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Align the shallow rising deck with both mapped terminals of way 31962991 over the Kyle of Lochalsh, including the approach curve. The existing deck simplifies the small horizontal bow between abutments. Geographic overview, plan and oblique views use a flat reference. The thin deck rises in the middle and descends to slim, evenly spaced supports. The near-vertical plan shows the slight curve. Abutment checks use live road controls. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/31962991"
+      }
+    }
   ]
 }

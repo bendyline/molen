@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:33d58e11f447bad8aab145bdfb317fe4754201616c4d7a84d01518eb81aeeb0e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:8ce1910e364bfdd4bda8b92e1a820b2e571e8f93884e6ada58de3bc2d078bf17",
+    "sourceHash": "sha256:eb26fbdf828c008bb8861a06dcfcf72d8819ee131c899ee4ea4eaed00c404d2b",
+    "runtimeHash": "sha256:7ea6ce76fec139ffe19222f59b8400ec39e873b7caab8335e2bb3956c72fc7c7",
+    "captureReportHash": "sha256:35a7fd1a460189447346bd2b5fc8be45b5d035ba0fa13eaaf9ada7e1d11ab4b6",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "A shallow dark green truss rises above the middle of the rail deck. The two tall central supports leave long ends projecting past them."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:7b06ae0cceea9ae8b55491240932d96544114ea57b1ca936829cd5ef1ed055c4",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:c141496682d682505793a074c001729577e538726778fc999111384990baa9c4",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:8ce1910e364bfdd4bda8b92e1a820b2e571e8f93884e6ada58de3bc2d078bf17",
     "sourceHash": "sha256:eb26fbdf828c008bb8861a06dcfcf72d8819ee131c899ee4ea4eaed00c404d2b",
     "runtimeHash": "sha256:7ea6ce76fec139ffe19222f59b8400ec39e873b7caab8335e2bb3956c72fc7c7",
-    "placementHash": "sha256:3180abb211162357e1b48b061bf091e65edd79b698be989bed577b01d7799996",
     "placementId": "monkwearmouth-railway-bridge",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:9ce86065e94862b9beec89746c7918b64d0b201ec3b8342d30751011b6566a82",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/31286978. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 27.58 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. A shallow dark green truss rises above the middle of the rail deck. The two tall central supports leave long ends projecting past them. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/31286978"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 275 m.",
     "Approximate model envelope 275 × 10 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates. Use an estimated 28 m sea-level origin based on approach and water context. Terrain samples can include water, infrastructure or adjacent hillside."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:33d58e11f447bad8aab145bdfb317fe4754201616c4d7a84d01518eb81aeeb0e",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:c141496682d682505793a074c001729577e538726778fc999111384990baa9c4",
+        "sourceHash": "sha256:eb26fbdf828c008bb8861a06dcfcf72d8819ee131c899ee4ea4eaed00c404d2b",
+        "runtimeHash": "sha256:7ea6ce76fec139ffe19222f59b8400ec39e873b7caab8335e2bb3956c72fc7c7",
+        "placementHash": "sha256:3180abb211162357e1b48b061bf091e65edd79b698be989bed577b01d7799996",
+        "placementId": "monkwearmouth-railway-bridge",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/31286978. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 27.58 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

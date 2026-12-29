@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:26b254e7f7392e0f0cc5784ad7a6094de10145953e707345996032f57b24dc92",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:092ecf63e0d0c3bddce69874a40e32bcabc0426a7810cc3ebb680207dc269ae4",
+    "sourceHash": "sha256:cac49d87b6860fdc71d2ebfdba94da7e1681680c66ab3b8c7f0309cf664b43b0",
+    "runtimeHash": "sha256:23389a9b2f11a2063d5d15c10b39b8e16c8e0ed4fa23fed820d77a3150b351c0",
+    "captureReportHash": "sha256:797a281c25d6c437d769047522527f8ba1d124b92f7cebeee80f2b937c4aa14c",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Pale suspension cables have low contrast against the bright preview background. The two framed towers and deck alignment remain visible and the hangers resolve in shadow."
+    "notes": "Two pale tower pairs sit on dark bases along a thin straight deck. The suspension lines are difficult to distinguish at this scale."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:7f143bb8bb3c22b3b57fd66c40725bccdf4db3f8126d51c6e94d9ea805a17014",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:092ecf63e0d0c3bddce69874a40e32bcabc0426a7810cc3ebb680207dc269ae4",
     "sourceHash": "sha256:cac49d87b6860fdc71d2ebfdba94da7e1681680c66ab3b8c7f0309cf664b43b0",
     "runtimeHash": "sha256:23389a9b2f11a2063d5d15c10b39b8e16c8e0ed4fa23fed820d77a3150b351c0",
-    "placementHash": "sha256:faf4313fcfaed0bd168237defaebcb42eeb57ae494cfc8c1270c7de314deae43",
     "placementId": "rainbow-bridge-tokyo",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:0dbdd02a3f6899313e9ad740c6526bf3ed51d3daacc828d2b4bbe850f9b5a3b0",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/275936298 and https://commons.wikimedia.org/wiki/File:Rainbow_Bridge,Tokyo_Bay_from_Odaiba.jpg. Expanded placement bounds by up to 0.511 m to enclose the rotated extents of the four levels. Existing cutout retained. Pale suspension towers and deep continuous shadow along the multi-level approach girders. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. Two pale tower pairs sit on dark bases along a thin straight deck. The suspension lines are difficult to distinguish at this scale. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/275936298"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Offset from the story by -8 m east and -7.5 m south using the mapped reference. Local X heads 21.04266 degrees clockwise from east. Origin height 58 m above sea datum.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:26b254e7f7392e0f0cc5784ad7a6094de10145953e707345996032f57b24dc92",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Pale suspension cables have low contrast against the bright preview background. The two framed towers and deck alignment remain visible and the hangers resolve in shadow."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:092ecf63e0d0c3bddce69874a40e32bcabc0426a7810cc3ebb680207dc269ae4",
+        "sourceHash": "sha256:cac49d87b6860fdc71d2ebfdba94da7e1681680c66ab3b8c7f0309cf664b43b0",
+        "runtimeHash": "sha256:23389a9b2f11a2063d5d15c10b39b8e16c8e0ed4fa23fed820d77a3150b351c0",
+        "placementHash": "sha256:faf4313fcfaed0bd168237defaebcb42eeb57ae494cfc8c1270c7de314deae43",
+        "placementId": "rainbow-bridge-tokyo",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/275936298 and https://commons.wikimedia.org/wiki/File:Rainbow_Bridge,Tokyo_Bay_from_Odaiba.jpg. Expanded placement bounds by up to 0.511 m to enclose the rotated extents of the four levels. Existing cutout retained. Pale suspension towers and deep continuous shadow along the multi-level approach girders. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

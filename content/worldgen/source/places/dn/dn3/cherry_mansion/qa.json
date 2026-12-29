@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:758d1b3a83b24add1cfb68409bdd66b775f2f549ea193cfadd03e7780e4104ed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:080ce2611bc4a61efd98e3d2e31ba3e8d356164b4c379baaca027cb6671a7e0c",
+    "sourceHash": "sha256:1570b4d3d98dd9651ff35e7ddb46886a12c65e8be5fa9d4e38c82c3c44003e29",
+    "runtimeHash": "sha256:d2116375e8078b5ebb1a713f0d0de3d6af5efc3ed3c05537454a941f95ff1b50",
+    "captureReportHash": "sha256:0d4f57c7006d129a3049f4fcc784b06aca17ca1a4bc362039b9b4a292a4c3422",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Flag rises above the mansion porch and dormers."
+    "notes": "A central dormer and two chimneys break the broad grey roof. A line of small red and white supports is visible along the front edge."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:b075d87b1c869084a4127588e702da1bafd6c7087c45bae1cbe5337ea8b2c8c8",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:080ce2611bc4a61efd98e3d2e31ba3e8d356164b4c379baaca027cb6671a7e0c",
     "sourceHash": "sha256:1570b4d3d98dd9651ff35e7ddb46886a12c65e8be5fa9d4e38c82c3c44003e29",
     "runtimeHash": "sha256:d2116375e8078b5ebb1a713f0d0de3d6af5efc3ed3c05537454a941f95ff1b50",
-    "placementHash": "sha256:9e2080b271aa785c5be9776434acd0124c3d5c52b2f368a631ee50f1c5590de9",
     "placementId": "cherry-mansion",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:9f3331e10e4749334bde616f033b25e70b9f89ac4b5418848b8e959198476f5a",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/1314014487 and https://commons.wikimedia.org/wiki/File:Cherry_Mansion,_101_Main_Street,_Savannah_(Hardin_County,_Tennessee).jpg. Compared replacement area to the OSM outline. Mask overlap rose from 71.9% to 100.0%. This measures the cutout only. Historical monochrome facade shows a single dormer over a broad upper gallery, a long porch on slender posts and high end chimneys. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing cherry-mansion terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. A central dormer and two chimneys break the broad grey roof. A line of small red and white supports is visible along the front edge. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/1314014487"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 7 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:758d1b3a83b24add1cfb68409bdd66b775f2f549ea193cfadd03e7780e4104ed",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Flag rises above the mansion porch and dormers."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:080ce2611bc4a61efd98e3d2e31ba3e8d356164b4c379baaca027cb6671a7e0c",
+        "sourceHash": "sha256:1570b4d3d98dd9651ff35e7ddb46886a12c65e8be5fa9d4e38c82c3c44003e29",
+        "runtimeHash": "sha256:d2116375e8078b5ebb1a713f0d0de3d6af5efc3ed3c05537454a941f95ff1b50",
+        "placementHash": "sha256:9e2080b271aa785c5be9776434acd0124c3d5c52b2f368a631ee50f1c5590de9",
+        "placementId": "cherry-mansion",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/1314014487 and https://commons.wikimedia.org/wiki/File:Cherry_Mansion,_101_Main_Street,_Savannah_(Hardin_County,_Tennessee).jpg. Compared replacement area to the OSM outline. Mask overlap rose from 71.9% to 100.0%. This measures the cutout only. Historical monochrome facade shows a single dormer over a broad upper gallery, a long porch on slender posts and high end chimneys. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

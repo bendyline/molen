@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:194b9d210dcf6b7231634e9259ebc63f47d1632b1a0f4dbb8158d2e8c1cd6d23",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:fc52331591c1202efe7c1c369e23afce8580305bb88ef4787c1b54287e042b80",
+    "sourceHash": "sha256:561ccab5a9ea64c0b0124e6e3b43a07504a684903331e17f5974541345ae1442",
+    "runtimeHash": "sha256:8b9bade2949b01c744dee75b9f3932d6f60bde94800324b1e5ba0e7582b91a55",
+    "captureReportHash": "sha256:0787b7d4030dde42ec14ed9f1224f6a6f30fa2419483be7c2eeed9227220ffc6",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "The upper aperture remains open through the striped tower from both directions."
+    "notes": "Dense rows of small windows cover the tall lower slab. A large rectangular opening separates two striped upper sections beneath a shared roof."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:b0c0bd6539cb21e558e7ed11bb2eaf42ba09eb1cfbf1ffc6e3d4cbb256865531",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:fc52331591c1202efe7c1c369e23afce8580305bb88ef4787c1b54287e042b80",
     "sourceHash": "sha256:561ccab5a9ea64c0b0124e6e3b43a07504a684903331e17f5974541345ae1442",
     "runtimeHash": "sha256:8b9bade2949b01c744dee75b9f3932d6f60bde94800324b1e5ba0e7582b91a55",
-    "placementHash": "sha256:2593cdafbedb183dd9db7ae5843dd27acad211b4ec51671b99c2a33ee76b2b55",
     "placementId": "the-repulse-bay",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:0e8abbf8f0cbcee35f4242fe064c6d028af8c8580eadcc087f8edb0e4f5392be",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/227779868 and https://commons.wikimedia.org/wiki/File:The_Repulse_Bay_Overview_201501.jpg. Compared replacement area to the OSM outline. Mask overlap rose from 63.8% to 100.0%. This measures the cutout only. White stacked balcony rails run across a very tall glazed elevation and continue up both edges of the large central opening. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Seat the base on the existing the-repulse-bay terrace in Molen instead of the underlying ungraded elevation. Geographic overview, plan and oblique views use a flat reference. Dense rows of small windows cover the tall lower slab. A large rectangular opening separates two striped upper sections beneath a shared roof. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/227779868"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 99 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:194b9d210dcf6b7231634e9259ebc63f47d1632b1a0f4dbb8158d2e8c1cd6d23",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The upper aperture remains open through the striped tower from both directions."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:fc52331591c1202efe7c1c369e23afce8580305bb88ef4787c1b54287e042b80",
+        "sourceHash": "sha256:561ccab5a9ea64c0b0124e6e3b43a07504a684903331e17f5974541345ae1442",
+        "runtimeHash": "sha256:8b9bade2949b01c744dee75b9f3932d6f60bde94800324b1e5ba0e7582b91a55",
+        "placementHash": "sha256:2593cdafbedb183dd9db7ae5843dd27acad211b4ec51671b99c2a33ee76b2b55",
+        "placementId": "the-repulse-bay",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/227779868 and https://commons.wikimedia.org/wiki/File:The_Repulse_Bay_Overview_201501.jpg. Compared replacement area to the OSM outline. Mask overlap rose from 63.8% to 100.0%. This measures the cutout only. White stacked balcony rails run across a very tall glazed elevation and continue up both edges of the large central opening. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

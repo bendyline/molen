@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3fb28f2eec2cbdd8de59b4a678f8abd577b077126fbd70491cb72e3ec3654274",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:5b8f2c83e9ada18bb0addeb9e7118b7eb64e02f610b0badc5e0657b257fd80d1",
+    "sourceHash": "sha256:5c8f102dfc2e26a472945f1f106b6761c4b2febc725adade9d2ade2fb1ac92c9",
+    "runtimeHash": "sha256:11ce6f5cb75216ab4c1b40baf90d22611c323d3269e8a22c772e9fb2a7c483cf",
+    "captureReportHash": "sha256:8be87a5d9bb6e8e6372a201f89b739b0642dac1657470482e835b0ea5c765de7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Deep dark hangar opening sits between side projections under broad gray roof."
+    "notes": "A shallow hangar roof spans a long glazed door wall with orange corner blocks. The four corner projections are especially clear in plan."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:ebe40c5c8c296d62cf5f0f7c9e558a49de336308185af50264a4fb5e280c5d34",
   "geographicReview": {
     "status": "passed",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
     "inputHash": "sha256:5b8f2c83e9ada18bb0addeb9e7118b7eb64e02f610b0badc5e0657b257fd80d1",
     "sourceHash": "sha256:5c8f102dfc2e26a472945f1f106b6761c4b2febc725adade9d2ade2fb1ac92c9",
     "runtimeHash": "sha256:11ce6f5cb75216ab4c1b40baf90d22611c323d3269e8a22c772e9fb2a7c483cf",
-    "placementHash": "sha256:bb5c50e9d9d9cd90eec504e21310becfa36af54e730687f238764787b231fd1e",
     "placementId": "raf-church-fenton",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:8a0df162741e4250b67917b45ccd3f970654961ee9eb770cdb50fce0615ae15c",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/88511748 and https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-1.2151523,53.8272693,-1.1895783,53.8423609. Existing anchor and heading retained. Replacement footprint follows the local OSM building control openstreetmap.org/way/88511748. OSM plan from the local Protomaps z15 archive, sequence 123645, 2026-10-21, object revision unavailable. Satellite context and the Qualla account constrain the scene. Roofs, openings and small details remain estimates. The overview shows an apron beside grass fields. OSM way 88511748 constrains the hangar span and a setback at one end. Sliding door details are estimated from the existing aircraft hangar design. The streamed terrain, vegetation and neighbors were not inspected."
+    "notes": "Fit the lowest sampled foundation edge to the runway-graded surface. Preserve airport grading. Geographic overview, plan and oblique views use a flat reference. A shallow hangar roof spans a long glazed door wall with orange corner blocks. The four corner projections are especially clear in plan. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/88511748"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Representative large hangar on the southwest apron, away from the airfield center. Roof span and doors estimated. Approximate plan and orientation informed by the mapped outline."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:3fb28f2eec2cbdd8de59b4a678f8abd577b077126fbd70491cb72e3ec3654274",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Deep dark hangar opening sits between side projections under broad gray roof."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:5b8f2c83e9ada18bb0addeb9e7118b7eb64e02f610b0badc5e0657b257fd80d1",
+        "sourceHash": "sha256:5c8f102dfc2e26a472945f1f106b6761c4b2febc725adade9d2ade2fb1ac92c9",
+        "runtimeHash": "sha256:11ce6f5cb75216ab4c1b40baf90d22611c323d3269e8a22c772e9fb2a7c483cf",
+        "placementHash": "sha256:bb5c50e9d9d9cd90eec504e21310becfa36af54e730687f238764787b231fd1e",
+        "placementId": "raf-church-fenton",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Placement review on geographic-flat-terrain (shared placement and oblique views). Existing anchor and orientation retained. https://www.openstreetmap.org/way/88511748 and https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=-1.2151523,53.8272693,-1.1895783,53.8423609. Existing anchor and heading retained. Replacement footprint follows the local OSM building control openstreetmap.org/way/88511748. OSM plan from the local Protomaps z15 archive, sequence 123645, 2026-10-21, object revision unavailable. Satellite context and the Qualla account constrain the scene. Roofs, openings and small details remain estimates. The overview shows an apron beside grass fields. OSM way 88511748 constrains the hangar span and a setback at one end. Sliding door details are estimated from the existing aircraft hangar design. The streamed terrain, vegetation and neighbors were not inspected."
+      }
+    }
   ]
 }

@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:d0920bcf49b7303b9ac878a0b1e2ea4802750fce3165a71bed6c1777294913f3",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:a3a139fc48256e97e2f4b826eeda19d2ca948d33de4b95d5d2baa2393fbd2dc9",
+    "sourceHash": "sha256:9efefd7a01d1b48f2e97ccc1354cf91c83b83a9d3f118ff322fd71c37100d871",
+    "runtimeHash": "sha256:1f37d8ca3fd91790009c4a163e028be8efcb0d4e49841b71c23558bf42070007",
+    "captureReportHash": "sha256:d22156ac3c97da2b998de99104b5df88680c35429f93af7ef533d41b841b59cd",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Two rectangular lift portals straddle the central truss. Shadowed counterweights and diagonal bracing are visible on approach, and the road stays level."
+    "notes": "Two blue portal frames straddle the wide grey deck. The central truss and support blocks are clear in the side view."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:2a5a1b55ce28b7ee2a0d44a9b9900b74eced5ddf660ee0eec55d7ed276faa403",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:9a3bfb18c87a899dc0d7f99ce73273c6917c0765e69362892bd68cbaabb1124d",
-    "sourceHash": "sha256:501a43d4d93234fc5f4cf95dc428a40d15534e7df5418b7bf601b603c7c7716d",
-    "runtimeHash": "sha256:ae12e86e07ce301480f3d5ee697afd169075dbbe8df4dca4f224bf4d1a0937f1",
-    "placementHash": "sha256:82eedea756a984ae89d4eec5b503d584b965b63480c99d4d72923d2f5470f3c7",
-    "placementId": "calandbrug",
-    "reviewedOn": "2026-12-27",
+    "reviewedOn": "2026-12-29",
     "reviewedBy": "Codex",
+    "inputHash": "sha256:a3a139fc48256e97e2f4b826eeda19d2ca948d33de4b95d5d2baa2393fbd2dc9",
+    "sourceHash": "sha256:9efefd7a01d1b48f2e97ccc1354cf91c83b83a9d3f118ff322fd71c37100d871",
+    "runtimeHash": "sha256:1f37d8ca3fd91790009c4a163e028be8efcb0d4e49841b71c23558bf42070007",
+    "placementId": "calandbrug",
+    "placementHash": "sha256:e10ad8d2cb7c4eb2789b124bc34fbef545067ef605c5a78d544cb3c99fe0f3f0",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/7562148 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184379650980, major_road bounds -184, -16, 159, 53 m in local east and south offsets from story. The anchor sample is 1.56 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Supplemented the road mask with matched segments from the live Qualla transportation tiles. Kept the original deck and alignment. Geographic overview, plan and oblique views use a flat reference. Two blue portal frames straddle the wide grey deck. The central truss and support blocks are clear in the side view. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/7562148"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Offset from the story by -13.5 m east and 13.5 m south using the mapped reference. Local X heads -9.43523 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
     "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:d0920bcf49b7303b9ac878a0b1e2ea4802750fce3165a71bed6c1777294913f3",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Two rectangular lift portals straddle the central truss. Shadowed counterweights and diagonal bracing are visible on approach, and the road stays level."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:9a3bfb18c87a899dc0d7f99ce73273c6917c0765e69362892bd68cbaabb1124d",
+        "sourceHash": "sha256:501a43d4d93234fc5f4cf95dc428a40d15534e7df5418b7bf601b603c7c7716d",
+        "runtimeHash": "sha256:ae12e86e07ce301480f3d5ee697afd169075dbbe8df4dca4f224bf4d1a0937f1",
+        "placementHash": "sha256:82eedea756a984ae89d4eec5b503d584b965b63480c99d4d72923d2f5470f3c7",
+        "placementId": "calandbrug",
+        "reviewedOn": "2026-12-27",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/7562148 is the plan control. Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184379650980, major_road bounds -184, -16, 159, 53 m in local east and south offsets from story. The anchor sample is 1.56 m on Mapzen Terrarium. Road masks and endpoint elevations follow the modeled deck profile. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

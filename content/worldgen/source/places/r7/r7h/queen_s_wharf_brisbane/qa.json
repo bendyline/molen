@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:070fcf52306d74d8872b22d27b64b0e1a6195f47e6042f06ff046162f6484bc0",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:32dafe70c4f1f881c5541d1b85b98b38134c527c038a67bdff28a3df3690d840",
+    "sourceHash": "sha256:f337589421ec0b5a28a0b2963f23dca6a70b1db32ef3b832db2a5f8efdd5105b",
+    "runtimeHash": "sha256:a82b268cb489af8a703182d3437a7756571bdd416885260866a437739765856f",
+    "captureReportHash": "sha256:fb61dc02e3e7efaf4c25268b32f96cd269037b704175c78814840f6608cba7f8",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked crane, tower, gate and headhouse silhouettes and placement previews at multiple scales. Rechecked Ruskin, Stave Falls, festival theatre and Sherwood. Historic wharf and tram traces remain very fine at wide framing."
+    "notes": "A pale curving walkway spans a cluster of tall glazed towers above a broad podium. Its arc is clearest overhead, while the closest views crop the tower tops. The eight additional views with the plane at the local terrain offset (-9.254 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:010145dbe6de26b4921c493de31accce7cabcd2788eebaf13a0f3dadc6a34b68",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:d2048f1987ab0da5a5b9b7a2cc1b7443a72cd819317d1b23b8ad2102e6b9246e",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:32dafe70c4f1f881c5541d1b85b98b38134c527c038a67bdff28a3df3690d840",
     "sourceHash": "sha256:f337589421ec0b5a28a0b2963f23dca6a70b1db32ef3b832db2a5f8efdd5105b",
     "runtimeHash": "sha256:a82b268cb489af8a703182d3437a7756571bdd416885260866a437739765856f",
-    "placementHash": "sha256:2d5239b26c41a0c7f57a4d500b2fe1690ace529926431cbe27ef0c6bac834960",
     "placementId": "queen-s-wharf-brisbane",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:fb3aeb5d163b6363ad7792e2d0e7b9c113024f51ff954e5766ea131042d6420c",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap relation/18377129. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 32.24 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. A pale curving walkway spans a cluster of tall glazed towers above a broad podium. Its arc is clearest overhead, while the closest views crop the tower tops. The eight additional views with the plane at the local terrain offset (-9.254 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/relation/18377129"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,37 @@
   "limitations": [
     "Centre on the 115.1 × 110.7 m map envelope, allowing for tile rounding. Local X runs -42.879° clockwise from east. Unrecorded orientation is approximate.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:070fcf52306d74d8872b22d27b64b0e1a6195f47e6042f06ff046162f6484bc0",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked crane, tower, gate and headhouse silhouettes and placement previews at multiple scales. Rechecked Ruskin, Stave Falls, festival theatre and Sherwood. Historic wharf and tram traces remain very fine at wide framing."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:d2048f1987ab0da5a5b9b7a2cc1b7443a72cd819317d1b23b8ad2102e6b9246e",
+        "sourceHash": "sha256:f337589421ec0b5a28a0b2963f23dca6a70b1db32ef3b832db2a5f8efdd5105b",
+        "runtimeHash": "sha256:a82b268cb489af8a703182d3437a7756571bdd416885260866a437739765856f",
+        "placementHash": "sha256:2d5239b26c41a0c7f57a4d500b2fe1690ace529926431cbe27ef0c6bac834960",
+        "placementId": "queen-s-wharf-brisbane",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap relation/18377129. Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 32.24 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

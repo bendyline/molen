@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:155e49dbc295784df343afe8c1fbc33cfe53705972451e7fee81fdccc3aac3b2",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:c845cd569cc8dbe0c71a9b367d9f95752e194a8e0334286b6689aa6c7f4d6ad9",
+    "sourceHash": "sha256:2a4a7ae6d3b7d3b65e92b84e5428c2d1b52c6dca6dfcd47e0cee252a606e052b",
+    "runtimeHash": "sha256:2c789f72e7021b498f7cf454c05e84d05a6323f3c86f428d885bfd1a1a785c14",
+    "captureReportHash": "sha256:39fa5e2ece5fd5443de3393ad908b276af551a28a82a7339b32230ad31e9ab73",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked falls with terrain courses, confirmed the fine white streams at Bridalveil, Della and Piedra Volada via larger frames. Compared roof plans, lighthouse bases, court and tower positions in the architecture views."
+    "notes": "Two glazed wings of different heights meet at an angle beside a rounded end. The overhead views show the staggered footprint and circular roof clearly. The eight additional views with the plane at the local terrain offset (-6.716 m) show the above-ground geometry. They do not reproduce the slope."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:bab33c0341a63f8f40c25762bf84273825ea0ce1005105ba06622a96bf3478f1",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:138264dcb35da292270d88293d7395ec9a643a7135fd472c894bd91c15f21efc",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:c845cd569cc8dbe0c71a9b367d9f95752e194a8e0334286b6689aa6c7f4d6ad9",
     "sourceHash": "sha256:2a4a7ae6d3b7d3b65e92b84e5428c2d1b52c6dca6dfcd47e0cee252a606e052b",
     "runtimeHash": "sha256:2c789f72e7021b498f7cf454c05e84d05a6323f3c86f428d885bfd1a1a785c14",
-    "placementHash": "sha256:6f62a9b058ff3e520fb61312c2eb8a5e300b8cdbcb1af23b01a1e43fd0aa284c",
     "placementId": "legislative-council-complex",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:04411243912ef2807d67dd0a7365f54709b2bc5d808efdc29062f1ce8460f9ee",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/925188472. Footprint, alignment and plan centre. Mapped bounds 114 × 85 m, height tag 32 m. The anchor sample is 8.02 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Follow the existing city ground correction at the entrance, avoiding a return to the roof elevation in the source DEM. Geographic overview, plan and oblique views use a flat reference. Two glazed wings of different heights meet at an angle beside a rounded end. The overhead views show the staggered footprint and circular roof clearly. The eight additional views with the plane at the local terrain offset (-6.716 m) show the above-ground geometry. They do not reproduce the slope. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/925188472"
   },
   "fidelityReview": {
     "status": "passed",
@@ -144,5 +149,37 @@
   },
   "limitations": [
     "Unlabelled footprint selected by proximity and form. 114 × 85 m plan, 31 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:155e49dbc295784df343afe8c1fbc33cfe53705972451e7fee81fdccc3aac3b2",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked falls with terrain courses, confirmed the fine white streams at Bridalveil, Della and Piedra Volada via larger frames. Compared roof plans, lighthouse bases, court and tower positions in the architecture views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:138264dcb35da292270d88293d7395ec9a643a7135fd472c894bd91c15f21efc",
+        "sourceHash": "sha256:2a4a7ae6d3b7d3b65e92b84e5428c2d1b52c6dca6dfcd47e0cee252a606e052b",
+        "runtimeHash": "sha256:2c789f72e7021b498f7cf454c05e84d05a6323f3c86f428d885bfd1a1a785c14",
+        "placementHash": "sha256:6f62a9b058ff3e520fb61312c2eb8a5e300b8cdbcb1af23b01a1e43fd0aa284c",
+        "placementId": "legislative-council-complex",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/925188472. Footprint, alignment and plan centre. Mapped bounds 114 × 85 m, height tag 32 m. The anchor sample is 8.02 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

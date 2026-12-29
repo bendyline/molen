@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:641427211974c4f8cc163a220990f60de3dd30e3f821cb3831d750e53cd0b10f",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:01a6b43fe125dd1069ce54ef106db36e46711c11ddab0ae92e0c9c3f3ed0e7ac",
+    "sourceHash": "sha256:266bc365e03be58d775dcbd75131f5afdc6136deadf2e3ecc9878428704d5d75",
+    "runtimeHash": "sha256:cd3973867cae268b97f38d8ab8dd0693a8b7573de8a590013baf5eba1f9a7f5f",
+    "captureReportHash": "sha256:ec7b2ce13eee9d5929ada0369588d3fb324b58ae7a251858eb0446497aeceef5",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+    "notes": "A pale arcade runs beside a row of darker block piers. The overhead views show the two rows offset laterally."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:d09d8682e6fe121f776595d517dae70b7ecd5dd61e1479094998a5a9822097c4",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:701c9e23bf999ada26563c68532c6bdd0ef29357c09a23526a5ee2f8d0fbb6fc",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:01a6b43fe125dd1069ce54ef106db36e46711c11ddab0ae92e0c9c3f3ed0e7ac",
     "sourceHash": "sha256:266bc365e03be58d775dcbd75131f5afdc6136deadf2e3ecc9878428704d5d75",
     "runtimeHash": "sha256:cd3973867cae268b97f38d8ab8dd0693a8b7573de8a590013baf5eba1f9a7f5f",
-    "placementHash": "sha256:9c031f890f7e0a452218d6cdd37bcb05de99d297ec021ba501d8248a1da22e78",
     "placementId": "roman-and-medieval-aqueducts-of-patras",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:bf8570d495188f7c1e8356bb4f6ff001aabb8c5240fc9cd0bf2cdaeb4071f389",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/295361210. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 82.97 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Expose the two tiers of arcade on the slope while keeping all sampled piers embedded. Geographic overview, plan and oblique views use a flat reference. A pale arcade runs beside a row of darker block piers. The overhead views show the two rows offset laterally. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/295361210"
   },
   "fidelityReview": {
     "status": "passed",
@@ -146,5 +151,37 @@
     "Estimate the crossing axis from the open geographic context and story location.",
     "Approximate model envelope 68 × 2.2 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates.",
     "Fit absolute origin to the mean of both approach elevations less local rail or path height. Relief beneath the crossing is approximate."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:641427211974c4f8cc163a220990f60de3dd30e3f821cb3831d750e53cd0b10f",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Checked the bridge and dam profiles, museum elevations, mapped plan views and LOD strips. Long crossings diminish to thin lines at full extent. Looked again at Astoria, Penghu, Fontana, San Mateo, Yuribey and Pulaski in larger views."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:701c9e23bf999ada26563c68532c6bdd0ef29357c09a23526a5ee2f8d0fbb6fc",
+        "sourceHash": "sha256:266bc365e03be58d775dcbd75131f5afdc6136deadf2e3ecc9878428704d5d75",
+        "runtimeHash": "sha256:cd3973867cae268b97f38d8ab8dd0693a8b7573de8a590013baf5eba1f9a7f5f",
+        "placementHash": "sha256:9c031f890f7e0a452218d6cdd37bcb05de99d297ec021ba501d8248a1da22e78",
+        "placementId": "roman-and-medieval-aqueducts-of-patras",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/295361210. Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is 82.97 m on Mapzen Terrarium. The placement uses an absolute height, relative to sea level. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    }
   ]
 }

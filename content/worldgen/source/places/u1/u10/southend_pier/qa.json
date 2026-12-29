@@ -24,7 +24,12 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:4ecbade0e4a2c367c516d430baddd07cecfa24c324e7e46c15fbdfa143805d52",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:477d45102ab1e21625192dae2a9d5f83d1d002a58afbc082527828ba4c972ccc",
+    "sourceHash": "sha256:34a5c5e0158c7bda7e068ec1d26e4c1fe05fae4b0c3b7d5d196c4323371570a2",
+    "runtimeHash": "sha256:2fbaa9f091214c088b609e102146b9aab3d0209232910ba3fa88171b729db87f",
+    "captureReportHash": "sha256:0283f7a69cb4615339947863e998b14c0a5c5270ff95064241da3298d4d550e7",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -35,7 +40,7 @@
       "shots/shared/above.png",
       "shots/shared/placement.png"
     ],
-    "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+    "notes": "The straight deck and widened head are visible, but the full-length framing reduces the pier to a fine line. The enlarged profile resolves rows of piles and a small roof at the head. Checked the updated footprint bounds in the geographic frames."
   },
   "mediumFiReview": {
     "status": "passed",
@@ -67,16 +72,16 @@
   "captureReportHash": "sha256:1c417cd7afe633fbd9b670e35984d7598082464203052c52bf8e66e17bf2ebcd",
   "geographicReview": {
     "status": "passed",
-    "inputHash": "sha256:51fb8274d700a42e3d4decd4c179f48633ceff96fc253307e83d44d32c1b0da1",
+    "reviewedOn": "2026-12-29",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:477d45102ab1e21625192dae2a9d5f83d1d002a58afbc082527828ba4c972ccc",
     "sourceHash": "sha256:34a5c5e0158c7bda7e068ec1d26e4c1fe05fae4b0c3b7d5d196c4323371570a2",
     "runtimeHash": "sha256:2fbaa9f091214c088b609e102146b9aab3d0209232910ba3fa88171b729db87f",
-    "placementHash": "sha256:587cb980c2cc56bb5cca1ae9dd1c081809edf30ab755327a79f799c99d92e9c6",
     "placementId": "southend-pier",
-    "reviewedOn": "2026-12-28",
-    "reviewedBy": "Codex",
+    "placementHash": "sha256:c16d2ac4256e0783467220f54df84efaa9872f5f76e7d4ebd5cff1cb82c87edb",
     "approximateGeographicPreview": true,
     "groundContactVerified": false,
-    "notes": "OpenStreetMap way/148855228. Follow the mapped pier railway through the Southend story point towards the pier head, approximate full length. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is -1.46 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+    "notes": "Long Southend pile pier and rail pair with a faceted pavilion at the offshore end. Follow the mapped pier railway through the Southend story point towards the pier head, approximate full length. Live terrain fit (Qualla world 2026-10). Follow pier 30726754 and rails 148855232 and 28813775 (OSM) to clear the inland bluff. Approximate end points. Geographic overview, plan and oblique views use a flat reference. The straight deck and widened head are visible, but the full-length framing reduces the pier to a fine line. The enlarged profile resolves rows of piles and a small roof at the head. Checked the updated footprint bounds in the geographic frames. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/148855228"
   },
   "fidelityReview": {
     "status": "passed",
@@ -145,5 +150,107 @@
   "limitations": [
     "Follow the mapped pier railway through the Southend story point towards the pier head, approximate full length.",
     "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
+  ],
+  "placementReviewHistory": [
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "captureReportHash": "sha256:4ecbade0e4a2c367c516d430baddd07cecfa24c324e7e46c15fbdfa143805d52",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "Reviewed roof steps, glazing, canopies, dock edges, tower and railway outlines across the transitions. Checked detailed views of the Brighton pier and entrance treatments. Long piers are thin at full extent."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "inputHash": "sha256:51fb8274d700a42e3d4decd4c179f48633ceff96fc253307e83d44d32c1b0da1",
+        "sourceHash": "sha256:34a5c5e0158c7bda7e068ec1d26e4c1fe05fae4b0c3b7d5d196c4323371570a2",
+        "runtimeHash": "sha256:2fbaa9f091214c088b609e102146b9aab3d0209232910ba3fa88171b729db87f",
+        "placementHash": "sha256:587cb980c2cc56bb5cca1ae9dd1c081809edf30ab755327a79f799c99d92e9c6",
+        "placementId": "southend-pier",
+        "reviewedOn": "2026-12-28",
+        "reviewedBy": "Codex",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "OpenStreetMap way/148855228. Follow the mapped pier railway through the Southend story point towards the pier head, approximate full length. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile. The anchor sample is -1.46 m on Mapzen Terrarium. The terrain reference fixes local zero at the mapped anchor. Verified the bounded placement and heading on the geographic flat fixture. Terrain samples are controls for approximate placement. Live terrain, vegetation and adjacent features were not inspected."
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:477d45102ab1e21625192dae2a9d5f83d1d002a58afbc082527828ba4c972ccc",
+        "sourceHash": "sha256:34a5c5e0158c7bda7e068ec1d26e4c1fe05fae4b0c3b7d5d196c4323371570a2",
+        "runtimeHash": "sha256:2fbaa9f091214c088b609e102146b9aab3d0209232910ba3fa88171b729db87f",
+        "captureReportHash": "sha256:5e80025a68ae54279c9a55145a29625f2a9b7c0b13a33334a255dde700da03cc",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The pier reads as an extremely thin line ending at a small wider platform. At this framing neither individual supports nor the shore connection can be judged."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:477d45102ab1e21625192dae2a9d5f83d1d002a58afbc082527828ba4c972ccc",
+        "sourceHash": "sha256:34a5c5e0158c7bda7e068ec1d26e4c1fe05fae4b0c3b7d5d196c4323371570a2",
+        "runtimeHash": "sha256:2fbaa9f091214c088b609e102146b9aab3d0209232910ba3fa88171b729db87f",
+        "placementId": "southend-pier",
+        "placementHash": "sha256:20ebba8ba2cc1346a290f7f7952d369d608ac7e3a518d596969a061a6c915f33",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Allow for deck clearance and pile immersion at the rendered waterline. Geographic overview, plan and oblique views use a flat reference. The pier reads as an extremely thin line ending at a small wider platform. At this framing neither individual supports nor the shore connection can be judged. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/148855228"
+      }
+    },
+    {
+      "sharedSurfaceReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:477d45102ab1e21625192dae2a9d5f83d1d002a58afbc082527828ba4c972ccc",
+        "sourceHash": "sha256:34a5c5e0158c7bda7e068ec1d26e4c1fe05fae4b0c3b7d5d196c4323371570a2",
+        "runtimeHash": "sha256:2fbaa9f091214c088b609e102146b9aab3d0209232910ba3fa88171b729db87f",
+        "captureReportHash": "sha256:d4fa1a26e6026c8e3cb5f3823b46404628e4c386652991e72ac5a955434e21d3",
+        "inspectedFrames": [
+          "shots/shared/angle-0.png",
+          "shots/shared/angle-1.png",
+          "shots/shared/angle-2.png",
+          "shots/shared/angle-3.png",
+          "shots/shared/overview.png",
+          "shots/shared/profile.png",
+          "shots/shared/above.png",
+          "shots/shared/placement.png"
+        ],
+        "notes": "The straight deck and widened head are visible, but the full-length framing reduces the pier to a fine line. The enlarged profile resolves rows of piles and a small roof at the head."
+      },
+      "geographicReview": {
+        "status": "passed",
+        "reviewedOn": "2026-12-29",
+        "reviewedBy": "Codex",
+        "inputHash": "sha256:477d45102ab1e21625192dae2a9d5f83d1d002a58afbc082527828ba4c972ccc",
+        "sourceHash": "sha256:34a5c5e0158c7bda7e068ec1d26e4c1fe05fae4b0c3b7d5d196c4323371570a2",
+        "runtimeHash": "sha256:2fbaa9f091214c088b609e102146b9aab3d0209232910ba3fa88171b729db87f",
+        "placementId": "southend-pier",
+        "placementHash": "sha256:4b1c68ca26e8f9461cd33e0b469a2f0da20ac5b18f1228d37a728f08b727619a",
+        "approximateGeographicPreview": true,
+        "groundContactVerified": false,
+        "notes": "Long Southend pile pier and rail pair with a faceted pavilion at the offshore end. Follow the mapped pier railway through the Southend story point towards the pier head, approximate full length. Live terrain fit (Qualla world 2026-10). Follow pier 30726754 and rails 148855232 and 28813775 (OSM) to clear the inland bluff. Approximate end points. Geographic overview, plan and oblique views use a flat reference. The straight deck and widened head are visible, but the full-length framing reduces the pier to a fine line. The enlarged profile resolves rows of piles and a small roof at the head. The separate Qualla terrain audit uses the rendered surface of qualla-world 2026-10 (generation 2). Map control: https://www.openstreetmap.org/way/148855228"
+      }
+    }
   ]
 }
