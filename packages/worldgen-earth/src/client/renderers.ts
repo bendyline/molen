@@ -195,7 +195,8 @@ const COMPACT_SCATTER_KEEP = 0.5;
 /**
  * How far balanced quality draws each level of a closed wood, against high's. At high's distances the
  * Amazon seen from 600 m took 11.5 ms of an M4 Max's GPU at 1080p, where its single trees had taken 6.5
- * (60 m, 160 m and 2.7 km cost about what they had).
+ * (60 m, 160 m and 2.7 km cost about what they had). At this reach that view draws 4.9 million triangles,
+ * as its single trees did; at high's distances it drew 9.2.
  */
 const BALANCED_STAND_REACH = 0.62;
 
