@@ -1,7 +1,7 @@
 # Belvelly Castle
 
-Tall plain Belvelly walls with scattered arrow slits, a green arched entry and gold tree at the restored parapet.
+Belvelly Castle beside the bridge to Great Island: a tall plain square tower house of grey rubble with a battered foot, small scattered windows, an arched green door, a battlemented top and a gilded metal tree on the roof.
 
-Qualla belvelly-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc4/belvelly_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=belvelly_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc4/belvelly_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=belvelly_castle`.

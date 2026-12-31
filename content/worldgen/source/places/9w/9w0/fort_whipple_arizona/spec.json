@@ -10,7 +10,7 @@
     "longitude": -112.4517961,
     "latitude": 34.554848
   },
-  "visualBrief": "Fort Whipple, Arizona — one post building in the surviving veterans’ campus with a central porch and broad hipped roof.",
+  "visualBrief": "The white former post hospital: two storeys on a raised basement, a low dark hipped roof with a central gabled dormer, two tall white chimneys and a flat-roofed entrance porch.",
   "referencePages": [
     "https://qualla.com/a/fort-whipple-arizona-wp",
     "https://www.openstreetmap.org/way/1166281324",
@@ -22,42 +22,84 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "brick",
-        "roughness": 0.83,
+        "graph": "stucco",
+        "roughness": 0.86,
         "metallic": 0
       },
-      "window": {
-        "slot": "window",
-        "graph": "window_grid",
-        "roughness": 0.26,
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
         "metallic": 0
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
-        "roughness": 0.83,
+        "graph": "shingle_asphalt",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
         "metallic": 0
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone",
-        "roughness": 0.83,
+        "graph": "stone_limestone_raw",
+        "roughness": 0.8,
         "metallic": 0
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
       },
       "door": {
         "slot": "door",
-        "graph": "wood_vertical",
-        "roughness": 0.83,
-        "metallic": 0
-      },
-      "foundation": {
-        "slot": "foundation",
-        "graph": "stone_granite",
-        "roughness": 0.83,
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.99,
     "module": "content/worldgen/source/places/9w/9w0/fort_whipple_arizona/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -66,122 +108,248 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.83,
+            "graph": "stucco",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "window": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.26,
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.83,
+            "graph": "shingle_asphalt",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.83,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
             "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
           },
           "door": {
             "slot": "door",
-            "graph": "wood_vertical",
-            "roughness": 0.83,
-            "metallic": 0
-          },
-          "foundation": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.83,
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.94
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.83,
+            "graph": "stucco",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "window": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.26,
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.83,
+            "graph": "shingle_asphalt",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.83,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
             "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
           },
           "door": {
             "slot": "door",
-            "graph": "wood_vertical",
-            "roughness": 0.83,
-            "metallic": 0
-          },
-          "foundation": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.83,
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.25
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.83,
+            "graph": "stucco",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "window": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.26,
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.83,
+            "graph": "shingle_asphalt",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.83,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
             "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
           },
           "door": {
             "slot": "door",
-            "graph": "wood_vertical",
-            "roughness": 0.83,
-            "metallic": 0
-          },
-          "foundation": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.83,
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -190,44 +358,43 @@
     }
   },
   "limitations": [
-    "A mapped ancillary building represents the large former fort and hospital. The two-storey porch and brick elevations are interpretive. Approximate plan and orientation informed by the mapped outline.",
-    "Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. The replacement boundary follows openstreetmap.org/way/1166281324 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -22.09000015258789,
-      0,
-      -12.0600004196167
+      -23.357486724853516,
+      -0.8999999761581421,
+      -13.102934837341309
     ],
     "max": [
-      22.09000015258789,
-      13.329999923706055,
-      12.579999923706055
+      22.547746658325195,
+      16.850000381469727,
+      17.17803382873535
     ]
   },
   "size": [
-    44.18000030517578,
-    13.329999923706055,
-    24.640000343322754
+    45.90523338317871,
+    17.75000035762787,
+    30.28096866607666
   ],
   "mesh": {
-    "triangles": 4096,
-    "vertices": 7694,
-    "materials": 5,
-    "bytes": 329440,
-    "sha256": "sha256:8ca75f4f1ac326a24dce5810c0cfdf0ee01615bce6a6b4834d7002e3bbbe830f"
+    "triangles": 19699,
+    "vertices": 39595,
+    "materials": 6,
+    "bytes": 1665640,
+    "sha256": "sha256:678e2772f63c2e62852fc7469cf64a196ca038cb8f58df9f2ed9cea3c9184e8e"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
+      "ref": "matgraph:molen.worldgen.material.shingle_asphalt",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -237,12 +404,17 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
       "slot": "window",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "door",
       "uv": "repeats"
     }
@@ -251,42 +423,42 @@
     {
       "name": "overview",
       "position": [
-        26.55617022371821,
-        30.805800228118898,
-        43.574213443517294
+        23.19,
+        20.3,
+        55.02
       ],
       "lookAt": [
-        0,
-        6.065000057220459,
-        0.25999975204467773
+        -0.4,
+        7.98,
+        2.04
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        5.469194068625277,
-        17.110000133514404,
-        54.76951231583127
+        -10.99,
+        17.28,
+        59.83
       ],
       "lookAt": [
-        0,
-        6.065000057220459,
-        0.25999975204467773
+        -0.4,
+        7.98,
+        2.04
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        9.19090977130958,
-        68.80060049057006,
-        9.186345515201653
+        35.66,
+        62.81,
+        35.76
       ],
       "lookAt": [
-        0,
-        6.065000057220459,
-        0.25999975204467773
+        -0.4,
+        7.98,
+        2.04
       ],
       "fov": 50
     }
@@ -296,11 +468,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0,
-        6.065000057220459,
-        0.25999975204467773
+        -0.40486981761527474,
+        7.9750000000000005,
+        2.0375491365070566
       ]
     },
-    "cameraYaw": 0.10000000000000003
+    "cameraYaw": 0.21887902047863905
   }
 }

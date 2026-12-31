@@ -10,7 +10,7 @@
     "longitude": -74.18053,
     "latitude": 40.915542
   },
-  "visualBrief": "Paterson Great Falls. The Passaic makes a tight hooked turn across a short break in elevation. The white plunge drops into a narrow slot bounded by reddish masonry and exposed rock.",
+  "visualBrief": "Great Falls of the Passaic: the river drops 23 m into a narrow chasm of dark, columnar basalt.",
   "referencePages": [
     "https://qualla.com/a/paterson-falls-hamilton-wk",
     "https://qualla.com/paterson-falls-hamilton/",
@@ -26,48 +26,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "relief": {
+      "wall": {
         "slot": "wall",
-        "graph": "stone_sandstone_raw",
-        "roughness": 0.96,
+        "graph": "gravel",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.76,
     "module": "content/worldgen/source/places/dr/dr7/paterson_falls_hamilton/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "relief": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.67
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "relief": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.23
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "relief": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -76,39 +364,49 @@
     }
   },
   "limitations": [
-    "Terrain study of the 330 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study."
+    "Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -165,
-      -4.775390148162842,
-      -165
+      -33.2399787902832,
+      -9.667337417602539,
+      -39.64992141723633
     ],
     "max": [
-      165,
-      33.099998474121094,
-      165
+      32.80031967163086,
+      7.60611629486084,
+      39.12506103515625
     ]
   },
   "size": [
-    330,
-    37.875388622283936,
-    330
+    66.04029846191406,
+    17.27345371246338,
+    78.77498245239258
   ],
   "mesh": {
-    "triangles": 59742,
-    "vertices": 179226,
-    "materials": 1,
-    "bytes": 7170532,
-    "sha256": "sha256:3497a6c9a32731875016ca707f8f9710e3631f218e775d5793a008a5a71ca082"
+    "triangles": 34023,
+    "vertices": 97473,
+    "materials": 3,
+    "bytes": 3919752,
+    "sha256": "sha256:3b55075c4ed947c63f3b941ec8ec92dbc1acbaf2acc6b4d9f195e61a33b4b1e3"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "ref": "matgraph:molen.worldgen.material.gravel",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -116,56 +414,56 @@
     {
       "name": "overview",
       "position": [
-        266.8945395865556,
-        238.56230416297913,
-        269.7916876756592
+        110,
+        14.46,
+        -0.26
       ],
       "lookAt": [
-        0,
-        14.162304162979126,
-        0
+        -0.22,
+        -1.03,
+        -0.26
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        132.59840721918013,
-        96.66230416297913,
-        387.120526971816
+        90.43,
+        16.37,
+        61.75
       ],
       "lookAt": [
-        0,
-        14.162304162979126,
-        0
+        -0.22,
+        -1.03,
+        -0.26
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        82.04351326534933,
-        482.7623041629791,
-        49.268163463624724
+        77.33,
+        92.47,
+        -33.05
       ],
       "lookAt": [
-        0,
-        14.162304162979126,
-        0
+        -0.22,
+        -1.03,
+        -0.26
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": -4.775390148162842,
-    "scale": 3,
+    "scale": 1,
     "focus": {
       "center": [
-        0,
-        14.162304162979126,
-        0
+        -0.21982894589512725,
+        -1.0306106843305236,
+        -0.2624309748022604
       ]
     },
-    "cameraYaw": 0.33
+    "cameraYaw": 1.3707963267948966
   }
 }

@@ -1,11 +1,7 @@
 # Roy's Motel and Café
 
-Roy's Motel and Café — Two pale posts support a high dark rectangular sign over pale blue panels against an orange angular star.
+Roy's at Amboy on Route 66, with the arrow-pointed sign of 1959, the glass motel lobby under its rising roof, the cafe and filling station and the white cabins.
 
-Qualla roy-s-motel-and-cafe-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/roy_s_motel_and_cafe/models/generate.mjs`, then import and rebuild runtime levels with `--ids=roy_s_motel_and_cafe`.
-
-## Exterior revision
-
-Two pale posts support a high dark rectangular sign over pale blue panels against an orange angular star. The cafe has a long shallow canopy. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/roy_s_motel_and_cafe/models/generate.mjs`, then import and rebuild runtime levels with `--ids=roy_s_motel_and_cafe`.

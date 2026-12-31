@@ -1,11 +1,7 @@
 # Cihou Fort
 
-Cihou Fort — brick gate, court of stepped barracks and detached coastal gun platforms.
+Cihou Fort above Kaohsiung harbor: a long low rectangle of dark battered ramparts with red brick parapets, a red brick passage down the middle with a twin arched cross wall, flat gun platforms and a splayed brick gate with a pale name tablet.
 
-Qualla cihou-fort-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/cihou_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cihou_fort`.
-
-## Exterior revision
-
-Vivid red brick entrance with a tall rectangular dark portal, narrow projecting orange jambs, a recessed pale stone tablet and a dark flat coping. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/cihou_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cihou_fort`.

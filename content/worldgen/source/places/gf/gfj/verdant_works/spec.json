@@ -10,7 +10,7 @@
     "longitude": -2.98306271,
     "latitude": 56.46158004
   },
-  "visualBrief": "Verdant Works in Dundee, United Kingdom. Grey stone mill courtyard, arched doors, plain upper openings and long ridge lights.",
+  "visualBrief": "Former jute mill in Dundee, now a textile museum: pinkish-brown stone ranges around a small cobbled courtyard, three open arches on white piers and a glazed strip in the slate roof.",
   "referencePages": [
     "https://qualla.com/a/verdant-works-wp",
     "https://www.openstreetmap.org/way/740811720",
@@ -20,168 +20,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "shell": {
+      "wall": {
         "slot": "wall",
-        "graph": "stone_limestone_weathered",
-        "roughness": 0.82,
+        "graph": "stone_sandstone",
+        "roughness": 0.86,
         "metallic": 0
       },
-      "cap": {
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
         "slot": "roof",
         "graph": "slate",
-        "roughness": 0.69,
-        "metallic": 0.1
+        "roughness": 0.8,
+        "metallic": 0
       },
-      "stone": {
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "block": {
         "slot": "trim",
         "graph": "stone_limestone",
-        "roughness": 0.78,
+        "roughness": 0.8,
         "metallic": 0
       },
-      "light": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
         "slot": "window",
-        "graph": "window_punched",
-        "roughness": 0.35,
+        "graph": "storefront",
+        "roughness": 0.32,
         "metallic": 0.05
       },
-      "joinery": {
-        "slot": "door",
-        "graph": "wood_plain",
-        "roughness": 0.67,
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
         "metallic": 0
       },
-      "sill": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.82,
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 2.26,
     "module": "content/worldgen/source/places/gf/gfj/verdant_works/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "shell": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.82,
+            "graph": "stone_sandstone",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "cap": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
             "graph": "slate",
-            "roughness": 0.69,
-            "metallic": 0.1
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "stone": {
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
             "slot": "trim",
             "graph": "stone_limestone",
-            "roughness": 0.78,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "light": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
             "slot": "window",
-            "graph": "window_punched",
-            "roughness": 0.35,
+            "graph": "storefront",
+            "roughness": 0.32,
             "metallic": 0.05
           },
-          "joinery": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.67,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "sill": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.73
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "shell": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.82,
+            "graph": "stone_sandstone",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "cap": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
             "graph": "slate",
-            "roughness": 0.69,
-            "metallic": 0.1
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "stone": {
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
             "slot": "trim",
             "graph": "stone_limestone",
-            "roughness": 0.78,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "light": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
             "slot": "window",
-            "graph": "window_punched",
-            "roughness": 0.35,
+            "graph": "storefront",
+            "roughness": 0.32,
             "metallic": 0.05
           },
-          "joinery": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.67,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "sill": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.19
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "shell": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.82,
+            "graph": "stone_sandstone",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "cap": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
             "graph": "slate",
-            "roughness": 0.69,
-            "metallic": 0.1
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "stone": {
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
             "slot": "trim",
             "graph": "stone_limestone",
-            "roughness": 0.78,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "light": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
             "slot": "window",
-            "graph": "window_punched",
-            "roughness": 0.35,
+            "graph": "storefront",
+            "roughness": 0.32,
             "metallic": 0.05
           },
-          "joinery": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.67,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "sill": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -190,38 +358,38 @@
     }
   },
   "limitations": [
-    "Unlabelled footprint selected by proximity and form. 54 × 32 m plan, 11 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -27.09271812438965,
-      -0.6499999761581421,
-      -16.40523910522461
+      -27.8134765625,
+      -0.8999999761581421,
+      -16.19243049621582
     ],
     "max": [
-      27.094999313354492,
-      14.777680397033691,
-      16.401247024536133
+      27.364999771118164,
+      13.82296085357666,
+      16.9116153717041
     ]
   },
   "size": [
-    54.18771743774414,
-    15.427680373191833,
-    32.80648612976074
+    55.178476333618164,
+    14.722960829734802,
+    33.10404586791992
   ],
   "mesh": {
-    "triangles": 43478,
-    "vertices": 84936,
-    "materials": 6,
-    "bytes": 3583292,
-    "sha256": "sha256:4a76ffc2f58b6e721a1277164ea657ccec316e73f50f520986ccd63f8d74eb0c"
+    "triangles": 33065,
+    "vertices": 66369,
+    "materials": 7,
+    "bytes": 2790336,
+    "sha256": "sha256:e786a57bf8efe34e1d5ff612b631d1b27d94136686006f247fa67120f3bfa91a"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -231,17 +399,22 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -255,42 +428,42 @@
     {
       "name": "overview",
       "position": [
-        23.57759402654697,
-        30.364558708667754,
-        57.68178961244878
+        -54.22,
+        42.46,
+        -30.81
       ],
       "lookAt": [
-        0.001140594482421875,
-        7.063840210437775,
-        -0.0019960403442382812
+        -0.22,
+        6.46,
+        0.36
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -4.162142648663809,
-        20.61076956987381,
-        67.06167044323225
+        -29.96,
+        17.35,
+        -61.63
       ],
       "lookAt": [
-        0.001140594482421875,
-        7.063840210437775,
-        -0.0019960403442382812
+        -0.22,
+        6.46,
+        0.36
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        9.360503645086807,
-        84.01039897203445,
-        12.621232022737244
+        -54.5,
+        67.2,
+        -6.38
       ],
       "lookAt": [
-        0.001140594482421875,
-        7.063840210437775,
-        -0.0019960403442382812
+        -0.22,
+        6.46,
+        0.36
       ],
       "fov": 50
     }
@@ -300,11 +473,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.001140594482421875,
-        7.063840210437775,
-        -0.0019960403442382812
+        -0.22423789045102893,
+        6.46148061887239,
+        0.3595927725077459
       ]
     },
-    "cameraYaw": -0.062
+    "cameraYaw": 3.9887902047863903
   }
 }

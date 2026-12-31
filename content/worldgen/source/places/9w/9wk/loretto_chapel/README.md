@@ -1,11 +1,7 @@
 # Loretto Chapel
 
-Loretto Chapel — compact pointed nave with rose window, projecting porch and slender rooftop fleche.
+The Loretto Chapel in Santa Fe (1878), a small Gothic Revival chapel of tan sandstone: a steep front with a rose window over a gabled portal, corner buttresses with pinnacles, a statue on the gable and a white open flèche on the roof. It is known for the spiral stair inside.
 
-Qualla loretto-chapel-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9w/9wk/loretto_chapel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=loretto_chapel`.
-
-## Exterior revision
-
-A blue traceried rose, smaller blue panels and a sharply pointed portal are stacked on the tall warm-red gable. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9w/9wk/loretto_chapel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=loretto_chapel`.

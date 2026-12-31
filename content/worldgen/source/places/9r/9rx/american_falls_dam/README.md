@@ -1,11 +1,7 @@
 # American Falls Dam
 
-Concrete wall and low approaches along the American Falls reservoir with a line of metal gates.
+American Falls Dam: a concrete centre with five tall gate hoists between long grey rockfill embankments, a powerhouse at the west and a railway bridge on tall tapered piers across the river below.
 
-Qualla american-falls-dam-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9r/9rx/american_falls_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=american_falls_dam`.
-
-## Exterior revision
-
-Pale vertical gate piers, dark recessed passages and a long raised blue-grey service walk. Existing dam axis and structural dimensions retained. Facing colours, joints, parapet and operating rail details are approximate. The view establishes only the visible surface. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9r/9rx/american_falls_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=american_falls_dam`.

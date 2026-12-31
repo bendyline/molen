@@ -1,7 +1,7 @@
 # Idemitsu Museum of Arts
 
-Idemitsu Museum of Arts in Special wards of Tokyo, Japan. Vertical fins and light-framed windows over a deeply recessed glass entry below lit canopy. Pre-reconstruction outline estimated.
+The old Imperial Theatre building at Marunouchi, where the Idemitsu Museum of Arts kept its galleries on the ninth floor until 2024: a brown block of nine storeys with close upright fins, a dark top storey under a thin projecting roof, a tall black sign strip on one corner and a roof house behind.
 
-Qualla idemitsu-museum-of-arts-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/idemitsu_museum_of_arts/models/generate.mjs`, then import and rebuild runtime levels with `--ids=idemitsu_museum_of_arts`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/idemitsu_museum_of_arts/models/generate.mjs`, then import and rebuild runtime levels with `--ids=idemitsu_museum_of_arts`.

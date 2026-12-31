@@ -1,11 +1,7 @@
 # Tienditas Bridge
 
-Tienditas' parallel decks crossing the Táchira, with broad concrete bents and an outer pedestrian crossing.
+Tienditas Bridge over the Táchira: a very wide, low concrete girder crossing with several lanes each way, a yellow barrier with orange blocks down the middle, yellow edges and tall double-armed lamps. The deck is humped by 3 m (estimated) to stay above the smoothed ground; supports, girders and walk widths are not visible in the photograph and are estimates.
 
-Qualla tienditas-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/d3/d3k/tienditas_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tienditas_bridge`.
-
-## Exterior revision
-
-Continuous yellow concrete median, regularly spaced orange blocks on its top and double-arm streetlights over gray pavement. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/d3/d3k/tienditas_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tienditas_bridge`.

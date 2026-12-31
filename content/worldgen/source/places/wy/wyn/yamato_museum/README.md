@@ -1,11 +1,7 @@
 # Yamato Museum
 
-Yamato Museum — High pale green curtain wall with closely spaced fins, large gray projecting upper box and warm red end volume.
+The Kure Maritime Museum: a tall glass wall with close upright fins under a deep grey-green upper roof that juts out, and a red brick block at one end of the front.
 
-Qualla yamato-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wy/wyn/yamato_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yamato_museum`.
-
-## Exterior revision
-
-High pale green curtain wall with closely spaced fins, large gray projecting upper box and warm red end volume. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/34575789 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wy/wyn/yamato_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yamato_museum`.

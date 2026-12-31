@@ -1,7 +1,7 @@
 # Hendrik Conscience Heritage Library
 
-Hendrik Conscience Heritage Library in Antwerp, Belgium. Heavy stone entrance arch under a slate mansard and tall upper windows.
+The Antwerp heritage library on Hendrik Conscienceplein: a banded stone and brick front with tall cross windows and a slate roof, and in the middle the arched niche with the seated statue of Hendrik Conscience above a fountain basin.
 
-Qualla hendrik-conscience-heritage-library-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/hendrik_conscience_heritage_library/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hendrik_conscience_heritage_library`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/hendrik_conscience_heritage_library/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hendrik_conscience_heritage_library`.

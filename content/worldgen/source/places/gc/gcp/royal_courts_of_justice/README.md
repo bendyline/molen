@@ -1,11 +1,7 @@
 # Royal Courts of Justice
 
-Royal Courts of Justice — Pointed entrances lead into a pale stone street facade punctuated by narrow grouped lights, steep gables, and projecting buttresses.
+Royal Courts of Justice on the Strand by George Edmund Street, 1882: a long pale Gothic front with a great pointed entrance between two turrets, the high Great Hall with its slate roof and spirelet behind it, the clock tower at the east end, and ranges of red brick with stone stripes round the courts. The later court buildings to the west are left to the map.
 
-Qualla royal-courts-of-justice-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/royal_courts_of_justice/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_courts_of_justice`.
-
-## Exterior revision
-
-Pointed entrances lead into a pale stone street facade punctuated by narrow grouped lights, steep gables, and projecting buttresses. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/royal_courts_of_justice/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_courts_of_justice`.

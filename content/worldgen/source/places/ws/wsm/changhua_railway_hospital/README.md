@@ -1,7 +1,7 @@
 # Changhua Railway Hospital
 
-Changhua Railway Hospital in Taichung, Taiwan. White angular street corner, stepped parapet and closely set tall upper lights.
+Two-storey Japanese-era clinic with a street arcade on square posts, a row of tall wooden windows under small round vents and a stepped gable parapet.
 
-Qualla changhua-railway-hospital-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsm/changhua_railway_hospital/models/generate.mjs`, then import and rebuild runtime levels with `--ids=changhua_railway_hospital`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsm/changhua_railway_hospital/models/generate.mjs`, then import and rebuild runtime levels with `--ids=changhua_railway_hospital`.

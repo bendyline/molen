@@ -1,11 +1,7 @@
 # Dunbeg Fort
 
-Dunbeg Fort. Cliff-bound promontory with a thick cross-wall and entrance approached between earthen banks.
+Dunbeg Fort on its cliff edge below Mount Eagle: the thick drystone wall across the promontory with a narrow lintelled entrance, and behind it the round stone hut, open to the sky.
 
-Qualla dunbeg-fort-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc2/dunbeg_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dunbeg_fort`.
-
-## Exterior revision
-
-A low dry-stone wall of flat grey blocks crosses short grass. Irregular pale paving stones lead directly to its small lintelled opening. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc2/dunbeg_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dunbeg_fort`.

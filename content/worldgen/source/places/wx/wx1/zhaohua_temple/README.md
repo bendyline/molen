@@ -1,7 +1,7 @@
 # Zhaohua Temple
 
-Zhaohua Temple. Single broad tile roof with finial ends, dark upright posts against red plaster and raised stone platform.
+The great hall of Zhaohua Temple in Huai'an, Hebei: a low stone terrace, a three-bay front of dark red timber lattice, plain red walls and a grey-brown tiled hip-and-gable roof with upturned corners and ridge beasts.
 
-Qualla zhaohua-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx1/zhaohua_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=zhaohua_temple`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx1/zhaohua_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=zhaohua_temple`.

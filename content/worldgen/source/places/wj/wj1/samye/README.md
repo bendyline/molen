@@ -1,11 +1,7 @@
 # Samye Monastery
 
-Samye Monastery — central Utse temple with stepped white, red and timber stages and a golden trio of roofs.
+The Utse, the central temple of Samye: a white square of outer ranges with a dark red top edge and black-framed windows round a court, and in the court the great temple with two wide gilded roofs, a small roof lantern in three steps and four green corner turrets. The stupas and the round wall further out are not in the mapped outline and are left to the map.
 
-Qualla samye-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wj/wj1/samye/models/generate.mjs`, then import and rebuild runtime levels with `--ids=samye`.
-
-## Exterior revision
-
-The white lower compound supports dark red and green stages. A much narrower gold and green pinnacle rises over the main roof. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wj/wj1/samye/models/generate.mjs`, then import and rebuild runtime levels with `--ids=samye`.

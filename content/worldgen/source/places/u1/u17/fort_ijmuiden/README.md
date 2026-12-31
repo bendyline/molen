@@ -1,11 +1,7 @@
 # Fort IJmuiden
 
-Fort IJmuiden — hexagonal island battery with gun platforms and low earth-covered magazines.
+A low hexagonal island fort: brick walls along a dry ditch, grassed earth over the vaulted buildings, a white front with a row of rusty armored casemates and two domed gun turrets.
 
-Qualla fort-ijmuiden-wp. Named physical feature
+Outline and wall positions follow the mapped building and 1 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/fort_ijmuiden/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_ijmuiden`.
-
-## Exterior revision
-
-The island fort has a very low grassy broken profile with scattered dark rectangular openings among short pale retaining walls. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/fort_ijmuiden/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_ijmuiden`.

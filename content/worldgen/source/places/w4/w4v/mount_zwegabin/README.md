@@ -1,11 +1,7 @@
 # Mount Zwegabin
 
-Steep-sided Kayin limestone ridge culminating at the 722 m pilgrimage summit and pagoda.
+The summit pagoda of Mount Zwegabin above Hpa-An: a white terrace with a tiered white and gold stupa, small corner stupas and an open prayer hall, at the end of the pilgrims' stair.
 
-Qualla mount-zwegabin-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w4/w4v/mount_zwegabin/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mount_zwegabin`.
-
-## Exterior revision
-
-The garden view shows a very steep pale grey rock face with long vertical grooves rising abruptly above green trees. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w4/w4v/mount_zwegabin/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mount_zwegabin`.

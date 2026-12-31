@@ -10,7 +10,7 @@
     "longitude": -88.835,
     "latitude": 40.1722
   },
-  "visualBrief": "A cream drum with low crown rising above a stepped rectangular industrial hall.",
+  "visualBrief": "Single-reactor nuclear station on Clinton Lake: a light blue faceted containment dome beside a long blue turbine hall with a white roof.",
   "referencePages": [
     "https://qualla.com/a/clinton-power-station-wp",
     "https://en.wikipedia.org/?curid=1826232",
@@ -20,168 +20,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "stone": {
+      "wall": {
         "slot": "wall",
-        "graph": "stone_ashlar",
-        "roughness": 0.92,
+        "graph": "concrete_panel",
+        "roughness": 0.86,
         "metallic": 0
       },
-      "base": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.92,
-        "metallic": 0
-      },
-      "steel": {
-        "slot": "trim",
+      "wall2": {
+        "slot": "wall",
         "graph": "metal_painted",
-        "roughness": 0.57,
-        "metallic": 0.25
-      },
-      "glass": {
-        "slot": "window",
-        "graph": "window_grid",
-        "roughness": 0.28,
-        "metallic": 0.21
+        "roughness": 0.86,
+        "metallic": 0.2
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_painted",
-        "roughness": 0.66,
-        "metallic": 0.21
+        "graph": "membrane",
+        "roughness": 0.8,
+        "metallic": 0
       },
-      "wall": {
-        "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.91,
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.2
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.2
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.07,
     "module": "content/worldgen/source/places/dp/dp0/clinton_power_station/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "stone": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.92,
+            "graph": "concrete_panel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.92,
-            "metallic": 0
-          },
-          "steel": {
-            "slot": "trim",
+          "wall2": {
+            "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.25
-          },
-          "glass": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.28,
-            "metallic": 0.21
+            "roughness": 0.86,
+            "metallic": 0.2
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.66,
-            "metallic": 0.21
+            "graph": "membrane",
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.91,
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.38
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "stone": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.92,
+            "graph": "concrete_panel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.92,
-            "metallic": 0
-          },
-          "steel": {
-            "slot": "trim",
+          "wall2": {
+            "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.25
-          },
-          "glass": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.28,
-            "metallic": 0.21
+            "roughness": 0.86,
+            "metallic": 0.2
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.66,
-            "metallic": 0.21
+            "graph": "membrane",
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.91,
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.08
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "stone": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.92,
+            "graph": "concrete_panel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.92,
-            "metallic": 0
-          },
-          "steel": {
-            "slot": "trim",
+          "wall2": {
+            "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.25
-          },
-          "glass": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.28,
-            "metallic": 0.21
+            "roughness": 0.86,
+            "metallic": 0.2
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.66,
-            "metallic": 0.21
+            "graph": "membrane",
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.91,
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -190,50 +358,48 @@
     }
   },
   "limitations": [
-    "Use the public story point as the approximate center. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated.",
-    "Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured."
+    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -46,
-      -0.3799999952316284,
-      -23.354999542236328
+      -83.52334594726562,
+      -0.8999999761581421,
+      -132.75021362304688
     ],
     "max": [
-      44.75,
-      53,
-      36.25
+      134.41139221191406,
+      63.49211502075195,
+      64.19999694824219
     ]
   },
   "size": [
-    90.75,
-    53.37999999523163,
-    59.60499954223633
+    217.9347381591797,
+    64.3921149969101,
+    196.95021057128906
   ],
   "mesh": {
-    "triangles": 29920,
-    "vertices": 59784,
-    "materials": 5,
-    "bytes": 2514592,
-    "sha256": "sha256:acc95c4f8792a476510fbc5d285933fb92728ef1763a29720cb40a933684a288"
+    "triangles": 13626,
+    "vertices": 27296,
+    "materials": 6,
+    "bytes": 1150004,
+    "sha256": "sha256:9c818dc02f17736e91940fafb450643c65005f5bbe88e2d86a96f8edb607f864"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -243,7 +409,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
       "slot": "window",
       "uv": "repeats"
     }
@@ -252,56 +423,56 @@
     {
       "name": "overview",
       "position": [
-        53.923945929275924,
-        77.1300000023842,
-        95.41909066231699
+        -35.61,
+        138.17,
+        252.95
       ],
       "lookAt": [
-        -0.625,
-        26.310000002384186,
-        6.447500228881836
+        25.44,
+        31.3,
+        -34.28
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        10.609254375267575,
-        48.997500002384186,
-        118.41531894761808
+        -201.76,
+        81.01,
+        182.26
       ],
       "lookAt": [
-        -0.625,
-        26.310000002384186,
-        6.447500228881836
+        25.44,
+        31.3,
+        -34.28
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        18.25401892224819,
-        155.17500000238417,
-        24.78307905212586
+        72.46,
+        306.99,
+        209.47
       ],
       "lookAt": [
-        -0.625,
-        26.310000002384186,
-        6.447500228881836
+        25.44,
+        31.3,
+        -34.28
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": -0.3799999952316284,
-    "scale": 1,
+    "scale": 2,
     "focus": {
       "center": [
-        -0.625,
-        26.310000002384186,
-        6.447500228881836
+        25.444021287719437,
+        31.296057842049414,
+        -34.27511204907788
       ]
     },
-    "cameraYaw": 0.10000000000000003
+    "cameraYaw": -0.40943951023931957
   }
 }

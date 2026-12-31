@@ -10,7 +10,7 @@
     "longitude": 120.27162812,
     "latitude": 22.78327429
   },
-  "visualBrief": "Republic of China Air Force Museum in Fushan Village, Taiwan. White broad aircraft hangar with entrance canopy and few exterior openings.",
+  "visualBrief": "The Republic of China Air Force Museum at Gangshan: a broad white hall with tall slender piers and blank framed panels under a wide, low red-tiled roof, a central entrance with a tablet and the air force emblem, and a flight of steps.",
   "referencePages": [
     "https://qualla.com/a/republic-of-china-air-force-museum-wp",
     "https://www.openstreetmap.org/way/739584976",
@@ -20,168 +20,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "shell": {
+      "wall": {
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.82,
+        "graph": "plaster_lime",
+        "roughness": 0.86,
         "metallic": 0
       },
-      "cap": {
-        "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.69,
-        "metallic": 0.1
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
+        "metallic": 0
       },
-      "stone": {
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "block": {
         "slot": "trim",
         "graph": "stone_limestone",
-        "roughness": 0.78,
+        "roughness": 0.8,
         "metallic": 0
       },
-      "light": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
         "slot": "window",
-        "graph": "window_punched",
-        "roughness": 0.35,
+        "graph": "storefront",
+        "roughness": 0.32,
         "metallic": 0.05
       },
-      "joinery": {
-        "slot": "door",
-        "graph": "wood_plain",
-        "roughness": 0.67,
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
         "metallic": 0
       },
-      "sill": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.82,
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.31,
     "module": "content/worldgen/source/places/ws/wsj/republic_of_china_air_force_museum/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "shell": {
+          "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+            "graph": "plaster_lime",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "cap": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.69,
-            "metallic": 0.1
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "stone": {
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
             "slot": "trim",
             "graph": "stone_limestone",
-            "roughness": 0.78,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "light": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
             "slot": "window",
-            "graph": "window_punched",
-            "roughness": 0.35,
+            "graph": "storefront",
+            "roughness": 0.32,
             "metallic": 0.05
           },
-          "joinery": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.67,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "sill": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.41
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "shell": {
+          "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+            "graph": "plaster_lime",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "cap": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.69,
-            "metallic": 0.1
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "stone": {
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
             "slot": "trim",
             "graph": "stone_limestone",
-            "roughness": 0.78,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "light": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
             "slot": "window",
-            "graph": "window_punched",
-            "roughness": 0.35,
+            "graph": "storefront",
+            "roughness": 0.32,
             "metallic": 0.05
           },
-          "joinery": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.67,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "sill": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.12
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "shell": {
+          "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+            "graph": "plaster_lime",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "cap": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.69,
-            "metallic": 0.1
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "stone": {
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
             "slot": "trim",
             "graph": "stone_limestone",
-            "roughness": 0.78,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "light": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
             "slot": "window",
-            "graph": "window_punched",
-            "roughness": 0.35,
+            "graph": "storefront",
+            "roughness": 0.32,
             "metallic": 0.05
           },
-          "joinery": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.67,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "sill": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.82,
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -190,64 +358,59 @@
     }
   },
   "limitations": [
-    "Use the nearby mapped outline as plan control. 81 × 41 m plan, 13 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates."
+    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -41.22480773925781,
-      -0.6499999761581421,
-      -21.016000747680664
+      -26.75975799560547,
+      -0.8999999761581421,
+      -24.559757232666016
     ],
     "max": [
-      41.22175216674805,
-      19.930999755859375,
-      22.375999450683594
+      26.95975685119629,
+      13.80359935760498,
+      26.383150100708008
     ]
   },
   "size": [
-    82.44655990600586,
-    20.580999732017517,
-    43.39200019836426
+    53.71951484680176,
+    14.703599333763123,
+    50.94290733337402
   ],
   "mesh": {
-    "triangles": 16570,
-    "vertices": 33152,
-    "materials": 6,
-    "bytes": 1396172,
-    "sha256": "sha256:26f876c30193ca3a4e346ce7af29dffb9aa5f18fdcc22817c808674f8521171d"
+    "triangles": 12420,
+    "vertices": 24846,
+    "materials": 5,
+    "bytes": 1046860,
+    "sha256": "sha256:514a145080447585b4ff4b858ed310c7ad631b6e1d7f6e19c21d38d62e6b3322"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
-      "slot": "window",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "door",
       "uv": "repeats"
     }
   ],
@@ -255,42 +418,42 @@
     {
       "name": "overview",
       "position": [
-        44.62018051852879,
-        45.09252064943313,
-        84.33710456860375
+        32.01,
+        21.7,
+        72.58
       ],
       "lookAt": [
-        -0.0015277862548828125,
-        9.640499889850616,
-        0.6799993515014648
+        0.1,
+        6.45,
+        0.91
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        4.086731179153446,
-        30.25213986635208,
-        102.83195755187205
+        -14.15,
+        18.98,
+        78.72
       ],
       "lookAt": [
-        -0.0015277862548828125,
-        9.640499889850616,
-        0.6799993515014648
+        0.1,
+        6.45,
+        0.91
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        16.120360636729295,
-        126.71461495637894,
-        18.336415108641688
+        45.23,
+        75.07,
+        43.12
       ],
       "lookAt": [
-        -0.0015277862548828125,
-        9.640499889850616,
-        0.6799993515014648
+        0.1,
+        6.45,
+        0.91
       ],
       "fov": 50
     }
@@ -300,11 +463,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.0015277862548828125,
-        9.640499889850616,
-        0.6799993515014648
+        0.10000000000000142,
+        6.451799498987501,
+        0.9116959279159715
       ]
     },
-    "cameraYaw": 0.03999999999999998
+    "cameraYaw": 0.21887902047863905
   }
 }

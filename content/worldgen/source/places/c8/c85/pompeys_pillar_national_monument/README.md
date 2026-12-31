@@ -1,7 +1,7 @@
 # Pompeys Pillar National Monument
 
-Pompeys Pillar is a buff sandstone mass with strong near-level ledges and darker vertical breaks. The sheer west face gives way to a long talus slope at right.
+Pompeys Pillar: a buff sandstone butte with level ledges and sheer sides, and a long talus slope at one end.
 
-Qualla pompeys-pillar-national-monument-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c8/c85/pompeys_pillar_national_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pompeys_pillar_national_monument`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c8/c85/pompeys_pillar_national_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pompeys_pillar_national_monument`.

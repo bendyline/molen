@@ -1,303 +1,174 @@
-// New Bedford Whaling Museum — 3-level study with bones, lanterns.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "new_bedford_whaling_museum", "title": "New Bedford Whaling Museum", "anchor": [-70.92318125, 41.63510358], "heading": 83.29, "description": "New Bedford Whaling Museum — 3-level study with bones, lanterns.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 14 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/new-bedford-whaling-museum-wp", "license": "Qualla story overlay, textual facts", "facts": "An entire city block in New Bedford, Massachusetts, devoted to the world's largest collection of whaling artifacts, where a half-scale ship towers inside a gallery and five whale skeletons hang overhead." }, { "url": "https://www.openstreetmap.org/way/214663910", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 114 × 43 metres." }], "footprint": [114.095, 43.407] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":896,"rings":[[[-36.425,19.775],[-36.192,0.672],[-53.426,1.665],[-53.951,-2.424],[-57.048,-1.782],[-56.522,-14.81],[-50.855,-20.184],[21.82,-21.703],[21.703,-20.71],[57.048,-21.586],[56.522,-8.559],[45.364,-7.858],[45.948,4.294],[22.755,4.586],[22.755,21.703]]],"faces":[13,14,0,13,0,1,1,2,3,3,4,5,3,5,6,3,6,7,3,7,8,3,8,9,3,9,10,3,10,11,3,11,12,3,12,13,3,13,1],"w":114.095,"d":43.407,"h":14,"floors":3,"pitch":0,"bays":3.56,"features":["bones","lanterns","glass"],"palette":["8c5344","54514d","814637","35424b","ead7c6"]};
-function build(out, level) {
-  const sink=out;
-  let triangles=0;
-  const canFit=n=>triangles+n<=[1000,4000,16000,64000][level];
-  out={addQuad(...args){triangles+=2;sink.addQuad(...args)},addTriangle(...args){triangles++;sink.addTriangle(...args)}};
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const panes=[], links = [];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  let budget = S(0, 132, 264, 528);
-  if (L && !has("court")) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / bays)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        panes.push({side,center,y,width,ph}); budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const top = h + Math.max(pitch, eave);
-  if (has("bones")) {
-    for (let i = -1; i <= 1; i += 2) box(i * 4, -0.04, d * 0.5 + 2, 0.18, 2.86, 0.18, accent);
-    beam([-6, 2.73, d * 0.5 + 2], [6, 2.73, d * 0.5 + 2], 0.124, trim);
-    for (let i = -3; i <= 3; i++) {
-      const z = d * 0.5 + 2;
-      for (let s of [-1, 1]) {
-        beam([i, 2.75, z], [i, 2.19, z + s * 1.05], 0.082, trim);
-        if (L) beam([i, 2.19, z + s * 1.05], [i, 1.21, z + s * 0.22], 0.074, trim);
-      }
-    }
-  }
-  if (has("lanterns") || has("pavilion")) {
-    const n = has("lanterns") ? 3 : 1;
-    for (let i = -n; i <= n; i += 2) {
-      const x = i * w * 0.38 / n, a = Math.min(w * 0.34 / n, d * 0.55);
-      box(x, h * 0.82, 0, a, h * 0.44, a, body);
-      hip(x, h * 1.26 - 0.04, 0, a * 1.15, h * 0.43, a * 1.08, roof, 0.24);
-      if (L) for (let s of [-1, 1]) for (let k = -1; k <= 1; k++) box(x + k * a * 0.25, h * 1.03, s * a * 0.5, a * 0.17, h * 0.155, 0.16, glass);
-    }
-  }
-  const treatment="curtain";
-  // Preserve the photographed roof profile and facade rhythm before small trim.
-  if(treatment==="manor"){
-    const u=Math.min(w*.18,d*.8);
-    box(0,h-.15,0,u,4,d*.95,body);
-    hip(0,h+3.73,0,u+.53,4,d+.39,roof,.22);
-    if(L)for(const s of [-1,1])for(let j of [-1,0,1])box(j*u*.31,h+1,s*d*.475,.92,1.79,.19,glass);
-    if(L>1)for(const s of [-1,1])for(let i of [-4,-3,-2,2,3,4]){
-      const x=w*i*.101;
-      box(x,h-.17,s*d*.378,1.61,1.82,1.64,trim);
-      box(x,h+.08,s*(d*.378+.82),1.13,1.31,.097,glass);
-      hip(x,h+1.54,s*d*.378,1.88,.97,1.9,roof,.93);
-    }
-  }
-  if(treatment==="chimney"){
-    const count=w>30?2:1;
-    for(let i=0;i<count;i++){
-      const x=(i===0?.33:-.33)*w;
-      box(x,h-.42,0,1.4,pitch+1.93,1.81,"938777");
-      box(x,h+pitch+1.43,0,1.65,.29,2.07,"aaa094");
-    }
-  }
-  if(front&&treatment==="barn"){
-    panel(front,frontWidth/2,h-.4,frontWidth*.48,2.44,.44,-.09,body);
-    panel(front,frontWidth/2,.02,frontWidth*.47,h-.27,.19,.31,"252427");
-  }
-  if(front&&treatment==="step"){
-    const side=links.find(t=>t.dz>.94)||front;
-    for(let i=0;i<4&&canFit(24);i++){
-      const W=side.length*(.92-i*.19),Y=h-.18+i*1.94;
-      panel(side,side.length*.5,Y,W,1.96,.62,-.17,body);
-      panel(side,side.length*.5,Y+1.86,W+.29,.23,.76,-.24,trim);
-    }
-  }
-  if(treatment==="porch"&&layout.rank===194){
-    const radius=Math.min(4.68,w*.18);
-    for(let k=0;k<3;k++){
-      const Y=k*h*.5;
-      profile(0,d*.46,[[Y-.07,radius],[Y+.21,radius]],trim,S(10,16,30,48));
-      if(k<2&&L)for(let j=0;j<=6;j++){
-        const t=j*Math.PI/6;
-        profile(radius*.91*cos(t),d*.46+radius*.91*sin(t),[[Y+.14,.131],[Y+h*.5,.131]],trim,S(4,5,8,12));
-      }
-      if(k===1&&L>1)for(let j=0;j<60;j++){
-        const t=j*Math.PI/60,p=a=>[radius*.938*cos(a),Y+1.02,d*.46+radius*.938*sin(a)];
-        beam(p(t),p(t+Math.PI/60),.049,trim);
-        const [x,y,z]=p(t);box(x,Y+.17,z,.066,.84,.066,trim);
-      }
-    }
-  }
-  if(!L)return;
-  for(const side of links){
-    if(!canFit(48))break;
-    panel(side,side.length/2,h-.28,side.length+.06,.16,.22,-.06,trim);
-    if(L>1){
-      panel(side,side.length/2,h-.11,side.length+.15,.116,.34,-.043,accent);
-      panel(side,side.length/2,.05,side.length+.05,.32,.16,-.05,accent);
-      panel(side,side.length/2,.36,side.length+.08,.086,.208,-.066,trim);
-    }
-  }
-  if(L>=2&&pitch>1){
-    // Folded seams on the two main roof planes meet the upper and lower breaks.
-    const N=Math.min(104,Math.round(w/.73)),wt=has("gable")?.98:.64;
-    for(let j=0;j<=N&&canFit(24);j++)for(const s of [-1,1]){
-      const x=(j/N-.5)*(w+.68);
-      beam([x,h+.11,.001+s*(d+.68)*.5],[x*wt,h+pitch-.092,.001+s*(d+.68)*.09],.031,roof);
-    }
-  }
-  if(L>=2)for(const side of links){
-    if(treatment==="balcony"||treatment==="step"||treatment==="cornice")
-      for(let i=1;i<floors&&canFit(12);i++)panel(side,side.length/2,i*unit-.13,side.length+.12,.235,treatment==="balcony"?.98:.24,-.074,trim);
-    if(treatment==="vertical"||treatment==="curtain"){
-      const n=Math.max(2,Math.round(side.length/bays));
-      for(let j=0;j<=n&&canFit(12);j++)panel(side,j*side.length/n,.13,.186,h-.32,.378,-.038,trim);
-    }
-  }
-  // Complete sets of frames take precedence over second-order ornament.
-  if(L>=2)for(const {side,center,y,width,ph} of panes){
-    if(!canFit(36))break;
-    for(const s of [-1,1])panel(side,center+s*width*.5,y-.015,.092,ph+.029,.171,-.027,trim);
-    panel(side,center,y+.7*ph,width,.054,.096,.038,accent);
-  }
-  if(L<3)return;
-  for(const {side,center,y,width,ph} of panes){
-    if(!canFit(72))break;
-    if(treatment==="arcade"||treatment==="step"){
-      const U=Math.min(width*.49,ph*.43);
-      if(canFit(216))for(let i=0;i<9;i++){
-        const t=(i+.5)*Math.PI/9,dx=U*cos(t),dy=U*sin(t);
-        panel(side,center+dx,y+ph-U+dy,.12+U*.31*sin(t),.14+U*.28*Math.abs(cos(t)),.196,-.022,trim);
-      }
-    }else{
-      for(const s of [-1,1]){
-        panel(side,center+s*width*.246,y,.032,ph,.066,.052,accent);
-        panel(side,center+s*width*.5,y,.124,.137,.206,-.023,trim);
-      }
-    }
-    panel(side,center,y+.341*ph,width,.042,.064,.071,accent);
-    panel(side,center,y-.123,width*1.11,.044,.264,-.034,trim);
-  }
-  if(treatment==="cottage"||treatment==="barn"||treatment==="porch"){
-    for(const side of links)for(let j=0;j<Math.floor(h/.214)&&canFit(12);j++)
-      panel(side,side.length/2,j*.214+.018,side.length,.186,.044,-.023,body);
-  }
-  if(treatment==="cornice"||treatment==="pediment"||treatment==="arcade"){
-    for(const side of links){
-      const n=Math.floor(side.length/.44);
-      if(!canFit(n*12))break;
-      for(let j=0;j<n;j++)panel(side,side.length*(j+.5)/n,h-.441,.193,.197,.217,-.016,trim);
-    }
-  }
+// New Bedford Whaling Museum: The New Bedford Whaling Museum: a block of red brick buildings with tall white sashes, a glazed stone-framed entrance with a blue name canopy and an orange giant squid, and a doorway under a white whale.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'new_bedford_whaling_museum',
+  title: 'New Bedford Whaling Museum',
+  anchor: [-70.92318125,41.63510358],
+  heading: 83.29,
+  description: 'The New Bedford Whaling Museum: a block of red brick buildings with tall white sashes, a glazed stone-framed entrance with a blue name canopy and an orange giant squid, and a doorway under a white whale.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[22.74,21.22],[22.48,4.34],[45.66,3.92],[45.02,-7.84],[56.34,-8.54],[56.8,-21.96],[21.87,-21.13],[21.75,-22.04],[-50.59,-20.21],[-56.66,-14.41],[-56.55,-2.04],[-53.83,-2.18],[-53.78,1.2],[-36.24,1.02],[-36.15,19.46]]
+    }
+  ],
+  parts: [],
+  ground: {
+    x: -61.2,
+    z: -26.6,
+    step: 6,
+    nx: 22,
+    h: [0.7,1,1.2,1.1,1,0.6,0.2,0,-0.2,-0.4,-0.5,-0.6,-1,-1.6,-2,-2.2,-2.4,-2.6,-2.8,-3,-3.4,-3.7,1.5,1.6,1.5,1.1,0.8,0.3,-0.1,-0.1,0,0.1,0.2,0.2,-0.2,-0.8,-1.3,-1.7,-2,-2.4,-2.7,-3.1,-3.5,-3.7,2.2,2.1,1.7,1,0.3,-0.3,-0.9,-0.8,-0.5,-0.2,0,0.2,-0.2,-0.6,-1.1,-1.4,-1.8,-2.3,-2.8,-3.1,-3.5,-3.7,1.5,1.6,1.1,0.4,-0.3,-0.9,-1.7,-1.4,-1,-0.6,-0.1,0.2,-0.2,-0.7,-1.1,-1.5,-1.9,-2.6,-3.2,-3.6,-4,-4.2,0.6,0.7,0.2,-0.6,-1.1,-1.4,-1.7,-1.4,-1,-0.6,-0.1,0.2,-0.2,-0.6,-1.1,-1.6,-2.1,-2.9,-3.7,-4,-4.4,-4.8,-0.3,-0.3,-0.7,-1.4,-1.7,-1.7,-1.7,-1.3,-0.9,-0.5,-0.1,0.2,0,-0.2,-1.1,-1.9,-2.6,-3.4,-4.2,-4.7,-5.1,-5.4,-1.4,-1.5,-1.5,-1.7,-1.6,-1.5,-1.3,-0.9,-0.4,-0.2,0.2,0.3,0.2,0.2,-1.1,-2.3,-3.2,-4,-4.7,-5.4,-6,-6.1,-2.4,-2.7,-2.2,-1.8,-1.5,-1.2,-0.8,-0.2,0.4,0.5,0.7,0.5,0.1,-0.4,-1.4,-2.6,-3.5,-4.4,-5.3,-6,-6.8,-6.8,-2,-2.3,-1.9,-1.5,-1,-0.5,0,0.6,1.2,1.2,1.1,0.6,-0.2,-0.9,-1.8,-2.7,-3.8,-4.9,-5.7,-6.2,-6.8,-6.8,-1.6,-1.8,-1.4,-1.1,-0.1,0.7,1.2,1.4,1.6,1.4,1.2,0.5,-0.3,-1.2,-2.1,-3,-4.1,-5.3,-6.1,-6.5,-6.8,-6.8,-1,-1.1,-0.8,-0.4,0.7,1.9,2.2,2.1,2,1.6,1.2,0.4,-0.4,-1.4,-2.4,-3.4,-4.2,-5.1,-5.7,-6.2,-6.5,-6.5]
+  }
+};
+
+const design = {
+  front: 14,
+  tone: { wall: '884a39', trim: 'ddd6c4', roof: '55545a', base: '7d766c', glass: '35444f', door: '4a3b2c', wall2: 'a8a49b' },
+  mat: { wall: 'brick', roof: 'slate', wall2: 'stone_granite' },
+  masses: [
+    {
+      of: 'plan',
+      h: 10.4,
+      floors: [5,4.8],
+      face: { style: 'georgian', bay: 4.2, w: 1.7, h: 0.6, lights: [4,4], surround: 'lintel', frame: 'e8e3d2' },
+      faces: { "14": 'blank' },
+      base: { h: 0.7, out: 0.1 },
+      courses: [1],
+      cornice: 'classical',
+      corniceColor: 'ddd6c4',
+      roof: { type: 'flat', parapet: 0.8, coping: true }
+    },
+    {
+      of: { rect: [-24,10.5,23,17,0] },
+      h: 13,
+      floors: [6.2,6.4],
+      face: { style: 'georgian', bay: 4.4, w: 2.2, h: 0.68, lights: [4,5], head: 'round', surround: 'arch', frame: 'e8e3d2' },
+      base: { h: 0.7, out: 0.1 },
+      cornice: 'classical',
+      corniceColor: 'ddd6c4',
+      roof: { type: 'hip', pitch: 24, over: 0.5 }
+    },
+    {
+      of: { rect: [-3.4,18.2,17,3.2,0] },
+      y: 0.02,
+      h: 11.6,
+      floors: [5.4,5.6],
+      slot: 'wall2',
+      face: { style: 'curtain', bay: 1.9, frame: 'd9d9d4' },
+      base: false,
+      cornice: 'modern',
+      roof: { type: 'flat', parapet: 0.4 }
+    },
+    {
+      of: { rect: [13.6,14,15,13.6,0] },
+      y: 0.02,
+      h: 11,
+      floors: [5.3,5.3],
+      face: { style: 'georgian', bay: 4.6, w: 1.8, h: 0.58, lights: [4,4], surround: 'lintel', frame: 'eadfb8' },
+      faces: {
+        "0": {
+          style: 'georgian',
+          n: 3,
+          w: 1.8,
+          h: 0.58,
+          lights: [4,4],
+          surround: 'lintel',
+          frame: 'eadfb8',
+          rows: { "0": { skip: [1] } }
+        }
+      },
+      quoins: 'd8d2c2',
+      base: { h: 0.7, out: 0.1 },
+      cornice: 'classical',
+      corniceColor: 'ddd6c4',
+      roof: { type: 'hip', pitch: 26, over: 0.4 }
+    },
+    {
+      of: { rect: [34,-12,24,12,0] },
+      y: 10.4,
+      h: 2.4,
+      floors: 1,
+      face: { style: 'georgian', bay: 3, w: 1.1 },
+      base: false,
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 30 }
+    },
+    {
+      of: { rect: [-24,10.5,4.4,4.4,0] },
+      y: 14.6,
+      h: 3.4,
+      floors: 1,
+      face: { style: 'arched', n: 1, w: 1.6, h: 0.7 },
+      color: 'ddd6c4',
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'dome', rise: 2, color: '5d7f72', finial: 'vane' }
+    }
+  ],
+  parts: [
+    { t: 'box', at: [-3.4,4.2,21.6], size: [10,0.9,3.4], color: '2a6fb0' },
+    { t: 'box', at: [-3.4,4.25,23.36], size: [7.4,0.34,0.08], color: 'e8ecef' },
+    { t: 'door', mass: 2, edge: 0, w: 4.6, h: 3.4, lights: [4,1] },
+    { t: 'box', at: [-9.6,5.6,19.95], size: [0.8,11.2,0.34], color: 'a8a49b' },
+    { t: 'box', at: [-3.4,5.6,19.95], size: [0.8,11.2,0.34], color: 'a8a49b' },
+    { t: 'box', at: [2.8,5.6,19.95], size: [0.8,11.2,0.34], color: 'a8a49b' },
+    {
+      t: 'sculpt',
+      at: [-9.6,20.8],
+      y: 5.4,
+      h: 4.6,
+      color: 'd9602c',
+      shapes: [
+        { limb: [[0.2,4.6,0,0.1],[0,3.6,0,0.55],[0,2.6,0,0.45]] },
+        { limb: [[-0.8,4.1,0,0.06],[0.2,4.6,0,0.1],[1,4,0,0.06]] },
+        { limb: [[0,2.5,0,0.22],[-0.8,1.6,0,0.13],[-1.6,1.7,0,0.06]] },
+        { limb: [[0,2.5,0,0.22],[-0.2,1.2,0,0.13],[-0.9,0.1,0,0.05]] },
+        { limb: [[0,2.5,0,0.22],[0.5,1.3,0,0.13],[0.2,0,0,0.05]] },
+        { limb: [[0,2.5,0,0.22],[1.1,1.8,0,0.13],[2.3,2.3,0,0.05]] }
+      ]
+    },
+    {
+      t: 'portal',
+      mass: 3,
+      edge: 0,
+      w: 3,
+      h: 3.9,
+      d: 0.3,
+      doorW: 1.7,
+      doorH: 2.8,
+      rise: 0.9,
+      color: 'e0cf96',
+      roofColor: 'e0cf96'
+    },
+    {
+      t: 'sculpt',
+      at: [13.6,21.1],
+      y: 4.5,
+      h: 0.9,
+      color: 'f0efe8',
+      shapes: [
+        { limb: [[-1.6,0.45,0,0.45],[-0.3,0.5,0,0.42],[1,0.4,0,0.15],[1.5,0.55,0,0.06]] },
+        { limb: [[1.4,0.5,0,0.1],[1.85,0.9,0,0.04]] },
+        { limb: [[1.4,0.5,0,0.1],[1.9,0.25,0,0.04]] }
+      ]
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

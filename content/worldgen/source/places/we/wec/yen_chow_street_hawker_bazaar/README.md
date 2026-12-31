@@ -1,7 +1,7 @@
 # Yen Chow Street Hawker Bazaar
 
-Yen Chow Street Hawker Bazaar in Kowloon Walled City, British Hong Kong. Market stall covers and dense tree canopy. Low metal-roofed hall assumed on the mapped footprint.
+Low street market of packed stalls under corrugated metal roofs and coloured tarpaulins. The market was cleared in 2024.
 
-Qualla yen-chow-street-hawker-bazaar-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/yen_chow_street_hawker_bazaar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yen_chow_street_hawker_bazaar`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/yen_chow_street_hawker_bazaar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yen_chow_street_hawker_bazaar`.

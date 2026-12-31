@@ -1,11 +1,7 @@
 # Itezhi-Tezhi Dam
 
-The gated concrete crest of Itezhi-Tezhi Dam between two broad shoulders of rockfill, with pale chutes and ochre lifting beams.
+Itezhi-Tezhi: a high rockfill embankment curving far to the south and a shorter shoulder to the north, with a three-bay concrete gate section, pale chute and ochre lifting frames between them. Line, three radial gates and about 65 m height are recorded; slopes, gate and frame sizes are estimated. The powerhouse is only mapped as a large site and is not modelled.
 
-Qualla itezhi-tezhi-dam-wp. 10 top-page days
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/kt/kt4/itezhi_tezhi_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=itezhi_tezhi_dam`.
-
-## Exterior revision
-
-Satellite view of crest crossing with curved red-earth shoulders around a pale, narrow gate line. Satellite context only. Crest and shoulder curves schematic, existing road reference retained. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/kt/kt4/itezhi_tezhi_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=itezhi_tezhi_dam`.

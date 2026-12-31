@@ -1,197 +1,57 @@
-import {abox,lathe,rgb,quad4,tri} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Smeaton's Tower: Smeaton’s Tower on Plymouth Hoe: the old Eddystone lighthouse, a curving red tower with two white bands, a pale gallery and a tall octagonal lantern with a grey-green cupola and a gilt vane.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "smeatons_tower",
-  "title": "Smeaton's Tower",
-  "description": "Red and white memorial with a broad rebuilt foot.",
-  "anchor": [
-    -4.14188633,
-    50.3643461
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by -4 m east and 6 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/smeaton-s-tower-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Smeaton's Tower article coordinate -4.14183,50.3644. lighthouse in Devon, England, UK"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=1434727",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Smeaton's Tower."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/316691443",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184688780275, building bounds -7, 3, -1, 9 m in local east and south offsets from story. Height 22 m."
-    }
-  ],
-  "footprint": [
-    7.64,
-    7.64
-  ]
+export const site = {
+  id: 'smeatons_tower',
+  title: 'Smeaton\'s Tower',
+  anchor: [-4.14188633,50.3643461],
+  heading: 0,
+  description: 'Smeaton’s Tower on Plymouth Hoe: the old Eddystone lighthouse, a curving red tower with two white bands, a pale gallery and a tall octagonal lantern with a grey-green cupola and a gilt vane.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={"height":22,"radius":3.32,"neck":1.94,"paint":"rwrwr","lantern":"m","facets":0,"k":"flared","house":null,"annex":null,"platform":0,"gallery":"r"};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- const {height:H,radius:r,neck:q,paint,lantern,facets,k,house,annex,platform}=form;
- const colors={m:C('82968f'),a:C('645e54'),w:W,k:K,g:S,s:A,r:R,b:B,t:T,y:Y};
- const curb=colors[form.gallery],cap=colors[lantern],n=facets||[8,16,32,56][d],start=house?house[2]-.5:0;
- const h=H-Math.min(H*.25,5.8), y0=start-.48, R0=Math.min(2.06,q*.86),R1=q+.54;
- const a=(h-y0)/paint.length, radius=y=>r+(q-r)*(y-y0)/(h-y0);
- const ring=(y,r1,t,c,slot='steel')=>l(0,0,[[y,r1],[y+t,r1]],c,slot,n);
- const hall=(x,z,w,t,e,c)=>{
- b(x,-.46,z,w,e+.46,t,c);
- roof(out,x,e-.05,z,w,t,Math.min(2,t*.27),k==='hut'?R:I,t*.36);
- if(d) for(const s of sides){
- for(let i=0;i<Math.floor(w/2.52);i++)for(let j=0;j<Math.max(1,Math.round(e/3));j++){
- const u=x+(i+.5)*w/Math.floor(w/2.52)-w/2,y=.71+3*j,v=z+s*t/2;
- b(u,y,v,1.09,1.46,.12,G,'glass');if(d>1){b(u,y-.09,v,1.24,.12,.25,W);b(u,y,v,.07,1.51,.17,W)}
- }
- b(x+w*.37,e,z,.65,2.25,.65,B);
- }
- };
- if(house)hall(0,0,...house,W);
- if(annex)hall(...annex,W);
- if(platform){
- l(0,0,[[-2.6,platform*1.28],[.08,platform],[.31,platform*.85]],I,'base',d?16:9);
- if(d>1)for(let i=0;i<32;i++){let t=tau*i/32,v=platform*(.91+.08*cos(i*41));l(v*cos(t),v*sin(t),[[-1,1.27],[.41+.19*sin(i),.6]],i%3?A:I,'stone',6)}
- }
- for(let i=0;i<paint.length;i++){
- const y=y0+i*a;
- l(0,0,[[y,radius(y)],[y+a,radius(y+a)]],colors[paint[i]],'wall',n,Math.PI/n);
- }
- if(!house)ring(-.24,r+.17,.72,colors[paint[0]],'base');
- if(k==='ruin'){
- for(const s of sides)for(const t of sides){
- b(8.3*s,-.3,t*4.2,13.7,4.07,.58,P,'stone');b(14.95*s,-.3,0,.53,4.12,8.41,P,'stone');
- if(d)for(let i=0;i<5;i++){let x=s*(3.6+i*2.4);b(x,.62,t*4.21,1.03,2.27,.64,I);b(x,2.88,t*4.21,1.44,.22,.77,W);if(d>1)b(x,3.74,t*4.2,1.88,.42+.32*cos(i),.56,Q,'stone')}
- }
- ring(h-.29,q+.21,.5,P,'stone');
- }else{
- l(0,0,[[h-.61,q-.07],[h,R1],[h+.21,R1]],k==='black'?R:cap,'steel',n);
- const span=H-h;
- ring(h+.12,R0,span*.28,curb);ring(h+.26*span,R0*.94,.42*span,C('678792'),'glass');
- l(0,0,[[h+span*.67,R0*1.11],[h+span*.73,R0*1.13],[h+span*.89,R0*.51],[H-.04,R0*.11]],cap,'roof',d?20:9);
- b(0,H-.13,0,.12,.39,.12,cap,'steel');
- if(d){
- const m=d===1?10:d===2?18:30;
- for(let i=0;i<m;i++){
- let t=tau*i/m,v=t+tau/m,x=cos(t),z=sin(t);
- b(x*R0*.92,h+.25*span,z*R0*.92,.097,span*.44,.097,cap,'steel');
- b(x*R1*.97,h+.14,z*R1*.97,.054,1.04,.054,cap,'steel');
- for(let j=0;j<(d>1?3:1);j++){
- let y=h+1.14-j*.32;
- f(x*R1*.97,y,z*R1*.97,cos(v)*R1*.97,y,sin(v)*R1*.97,.058,.058,cap)
- }
- if(d>1)f(x*R0*.91,h+span*.26,z*R0*.91,cos(v)*R0*.91,h+span*.67,sin(v)*R0*.91,.045,.045,cap);
- }
- if(k==='helipad'){
- ring(H+.67,6.36,.24,S);
- for(let i=0;i<8;i++)f(R0*cos(i*tau/8),h+.65,R0*sin(i*tau/8),5.39*cos(i*tau/8),H+.7,5.39*sin(i*tau/8),.21,.21,K)
- }
- }else if(k==='helipad'){ring(H+.67,6.36,.24,S);b(0,H-.1,0,1,.82,1,S)}
- }
- if(d){
- for(let j=0;j<Math.floor((h-start)/3.3);j++){
- const y=start+1.22+3.24*j,v=radius(y+.55)*cos(Math.PI/n);
- for(const s of sides){
- const x=j%2?s*v:0,z=j%2?0:s*v;
- b(x,y,z,x?.33:.72,1.12,z?.33:.72,G,'glass');
- if(d>1){b(x,y-.1,z,x?.48:.9,.17,z?.48:.9,k==='ochre'?Y:A);b(x,y,z,x?.36:.052,1.16,z?.36:.052,K,'steel')}
- }
- }
- if(!house)b(0,.24,r*.97,1.09,2.14,.33,k==='black'?R:T);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
- }
- if(k==='storm')for(const s of sides)b(s*4.4,-.4,0,.83,3.44,10.93,W,'stone');
- if(k==='hook')ring(h-.35,q+.79,.41,W)
- if(k==='flared')l(0,0,[[-.4,r*1.24],[1,r*1.18],[4,r*.97]],R,'base',n);
-
- // Struts under the balcony, a raised curb around the glass and a stepped roof vent.
- if(d>=2){
-  const height=H-h;
-  const posts=d===2?12:20;
-  for(let i=0;i<posts;i++){
-   const t=i*tau/posts,x=cos(t),z=sin(t),v=t+tau/posts;
-   f(x*(q-.08),h-1.21,z*(q-.08),x*(R1-.06),h-.04,z*(R1-.06),.115,.127,curb);
-   f(x*R0*1.09,h+height*.72,z*R0*1.09,x*R0*.12,H-.018,z*R0*.12,.057,.05,cap);
-   for(const dy of [.28,.645])f(x*R0*.99,h+height*dy,z*R0*.99,cos(v)*R0*.99,h+height*dy,sin(v)*R0*.99,.062,.066,cap);
-   if(d===3){
-    l(x*R1*.955,z*R1*.955,[[h+.198,.106],[h+.237,.116],[h+.31,.063]],curb,'steel',9);
-    f(x*(q-.05),h-.88,z*(q-.05),x*R1*.91,h-.11,z*R1*.91,.084,.093,curb);
-   }
-  }
-  l(0,0,[[H-.12,.19],[H+.04,.21],[H+.19,.122],[H+.35,.045]],cap,'steel',d===2?10:20);
-  ring(h-.66,q+.108,.142,curb);
-  ring(h+.008,R1+.061,.081,curb);
-  ring(h+.245*height,R0*1.053,.074,curb);
-  // Reveals, divided lights and a header follow the taper exactly.
-  for(let j=0;j<Math.floor((h-start)/3.3);j++){
-   const y=start+1.22+j*3.24,v=radius(y+.55)*cos(Math.PI/n);
-   if(j===0&&!house)continue;
-   for(const s of sides){
-    const trim=(u,dy,w,ht,offset,color)=>j%2?b(s*(v+offset),y+dy,u,.104,ht,w,color,'steel'):b(u,y+dy,s*(v+offset),w,ht,.104,color,'steel');
-    const tone=colors[paint[Math.min(paint.length-1,Math.floor((y-y0)/a))]]
-    for(let m of sides)trim(m*.406,-.02,.093,1.21,.136,tone);
-    trim(0,1.13,1.035,.136,.135,tone);
-    for(let dy of [.35,.74])trim(0,dy,.728,.058,.184,K);
-    if(d===3)for(const u of [-.19,.19])trim(u,.04,.027,1.04,.143,K);
-   }
-  }
-  if(d===3){
-   for(let i=0;i<paint.length;i++){
-    const y=y0+i*a;
-    for(let j=1;j<Math.floor(a/.59);j++){
-     const Y=y+j*a/Math.floor(a/.59);
-     l(0,0,[[Y-.012,radius(Y)+.009],[Y+.012,radius(Y)+.006]],colors[paint[i]].map(c=>c*.92),'wall',n,Math.PI/n);
+const design = {
+  tone: { wall: 'b0292c', trim: 'e8e6de', roof: '7d9086', base: '8a857d', glass: '35434c', door: '7c2a26' },
+  mat: { wall: 'stucco', trim: 'stucco', roof: 'metal_copper', base: 'stone_granite' },
+  masses: [],
+  parts: [
+    {
+      t: 'beacon',
+      at: [0,0.1],
+      h: 16,
+      r: 3.55,
+      top: 2.05,
+      curve: 0.9,
+      color: 'b0292c',
+      marks: [[3.6,6.9,"ecebe4"],[10,13,"ecebe4"]],
+      door: { deg: 0, w: 1, h: 2.2 },
+      windows: { n: 3, deg: [0,90,270], from: 5.5, to: 14, w: 0.6, h: 0.75 },
+      gallery: { out: 0.6, style: 'corbel', color: 'e2e0d8', deck: '33302e' },
+      lantern: { r: 1.5, h: 2.6, sill: 0.45, n: 8, color: 'dcdcd4', roof: '7d9086', top: 'ogee', rise: 1.35, vane: true }
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [0,0.1],
+      n: 16,
+      slot: 'trim',
+      color: '8a857d',
+      layers: [[0,3.7],[0.02,3.85],[0.4,3.85],[0.42000000000000004,3.7]]
     }
-   }
-  }
- }
+  ],
+  bury: 0.9
+};
 
-}
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

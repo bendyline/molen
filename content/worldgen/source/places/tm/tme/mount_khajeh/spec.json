@@ -10,7 +10,7 @@
     "longitude": 61.24444444444445,
     "latitude": 30.94388888888889
   },
-  "visualBrief": "Mount Khajeh. A dark broken arc encloses a lighter interior and stands sharply apart from the pale surrounding plain. Pale tan ruins sit against heavily eroded darker brown rock.",
+  "visualBrief": "The mud-brick ruins on the slope of Mount Khajeh in Sistan: the long broken wall of the palace terrace above, eroded vaulted rooms between, and a lower wing with arched doors, a square tower and a lone pillar.",
   "referencePages": [
     "https://qualla.com/a/mount-khajeh-wp",
     "https://qualla.com/mount-khajeh/",
@@ -26,48 +26,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "relief": {
+      "wall": {
         "slot": "wall",
-        "graph": "stone_sandstone_raw",
-        "roughness": 0.96,
+        "graph": "earth_adobe",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "wall2": {
+        "slot": "wall",
+        "graph": "earth_adobe",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "roof2": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.6,
+        "metallic": 0
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "earth_adobe",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "earth_adobe",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "earth_adobe",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.91,
     "module": "content/worldgen/source/places/tm/tme/mount_khajeh/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "relief": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "earth_adobe",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "earth_adobe",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "earth_adobe",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "earth_adobe",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.4
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "relief": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "earth_adobe",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "earth_adobe",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "earth_adobe",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "earth_adobe",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.17
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "relief": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "earth_adobe",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "earth_adobe",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "earth_adobe",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "earth_adobe",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -76,40 +364,64 @@
     }
   },
   "limitations": [
-    "Terrain study of the 5070 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
-    "A local taper adjusts the sampled summit to the mapped spot height."
+    "Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -2535,
-      -155.39999389648438,
-      -2535
+      -55.579280853271484,
+      -16.162708282470703,
+      -68.69000244140625
     ],
     "max": [
-      2535,
-      8.746389389038086,
-      2535
+      59.65076446533203,
+      20.041250228881836,
+      34.4728889465332
     ]
   },
   "size": [
-    5070,
-    164.14638328552246,
-    5070
+    115.23004531860352,
+    36.20395851135254,
+    103.16289138793945
   ],
   "mesh": {
-    "triangles": 63232,
-    "vertices": 189696,
-    "materials": 1,
-    "bytes": 7589336,
-    "sha256": "sha256:857391c71434fea7a071390ca1bdd58264c555a99db106de4042d366ea05b016"
+    "triangles": 4898,
+    "vertices": 10892,
+    "materials": 6,
+    "bytes": 454700,
+    "sha256": "sha256:a95aa58c16476d2c0c43d5db80ccedd1fafbabf7e0de30d3b819d3e92e3d72a1"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
@@ -117,56 +429,56 @@
     {
       "name": "overview",
       "position": [
-        2588.4394376624628,
-        3374.273197746277,
-        5224.4340868225745
+        18.69,
+        47.63,
+        141.38
       ],
       "lookAt": [
-        0,
-        -73.32680225372314,
-        0
+        2.04,
+        1.94,
+        -17.11
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        62.86695220523904,
-        1194.1731977462769,
-        6286.485662619491
+        -76.51,
+        28.11,
+        128.29
       ],
       "lookAt": [
-        0,
-        -73.32680225372314,
-        0
+        2.04,
+        1.94,
+        -17.11
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        958.3911935329653,
-        7126.0731977462765,
-        1115.019466268844
+        65.81,
+        148.4,
+        98.32
       ],
       "lookAt": [
-        0,
-        -73.32680225372314,
-        0
+        2.04,
+        1.94,
+        -17.11
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": -155.39999389648438,
-    "scale": 35,
+    "scale": 1,
     "focus": {
       "center": [
-        0,
-        -73.32680225372314,
-        0
+        2.0357407563589547,
+        1.9392708333333317,
+        -17.108556160004564
       ]
     },
-    "cameraYaw": 0.010000000000000009
+    "cameraYaw": -0.09528024488034025
   }
 }

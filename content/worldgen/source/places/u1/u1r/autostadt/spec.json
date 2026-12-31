@@ -10,7 +10,7 @@
     "longitude": 10.79537706,
     "latitude": 52.43380392
   },
-  "visualBrief": "Twin 60 m glazed car towers, visible garage decks, radial colored cars and vertical lift tracks.",
+  "visualBrief": "The two glass car towers of the Autostadt in Wolfsburg: round steel frames with twenty floors of new cars, glazed all round under thin flat caps.",
   "referencePages": [
     "https://qualla.com/a/autostadt-wp",
     "https://www.openstreetmap.org/relation/19391704",
@@ -20,96 +20,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "stone": {
+      "wall": {
         "slot": "wall",
-        "graph": "stone_ashlar",
-        "roughness": 0.88,
+        "graph": "metal_painted",
+        "roughness": 0.86,
+        "metallic": 0.2
+      },
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
         "metallic": 0
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_painted",
         "roughness": 0.8,
-        "metallic": 0.1
+        "metallic": 0.2
+      },
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
       },
       "trim": {
         "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.2
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.2
+      },
+      "base": {
+        "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.83,
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 2.82,
     "module": "content/worldgen/source/places/u1/u1r/autostadt/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "stone": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.88,
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0.2
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.8,
-            "metallic": 0.1
+            "metallic": 0.2
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "base": {
+            "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.83,
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 1.2
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "stone": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.88,
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0.2
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.8,
-            "metallic": 0.1
+            "metallic": 0.2
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "base": {
+            "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.83,
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.4
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "stone": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.88,
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0.2
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.8,
-            "metallic": 0.1
+            "metallic": 0.2
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "base": {
+            "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.83,
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -118,40 +358,64 @@
     }
   },
   "limitations": [
-    "Selected exterior, section or symbolic exhibit. Original geometric study with estimated dimensions, colors, headings and details. ",
-    "Visible massing and material values read from distant views. Bay spacing, offsets and fine decoration approximated on the existing site anchor."
+    "Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -36.77000045776367,
-      -0.800000011920929,
-      -15.770000457763672
+      -47.43000030517578,
+      -3.2877655029296875,
+      -29.600000381469727
     ],
     "max": [
-      36.77000045776367,
-      60.56999969482422,
-      15.770000457763672
+      41.220001220703125,
+      49.88438034057617,
+      10.5
     ]
   },
   "size": [
-    73.54000091552734,
-    61.36999970674515,
-    31.540000915527344
+    88.6500015258789,
+    53.17214584350586,
+    40.10000038146973
   ],
   "mesh": {
-    "triangles": 51192,
-    "vertices": 109752,
-    "materials": 1,
-    "bytes": 4566912,
-    "sha256": "sha256:7d67cf42617c3dfdb16cf67c4884f435fa86e40f319ad57a0d5bf589d18f27d2"
+    "triangles": 38968,
+    "vertices": 77972,
+    "materials": 6,
+    "bytes": 3278444,
+    "sha256": "sha256:8f87ea8cf499cad0815b9a7d356b0b32b628ce5b4878f52e7a4d33b1bc4f85e3"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
@@ -159,42 +423,42 @@
     {
       "name": "overview",
       "position": [
-        44.739152200143515,
-        71.45579940199852,
-        72.97141050261766
+        32.52,
+        47.8,
+        100.08
       ],
       "lookAt": [
-        0,
-        29.774999231100082,
-        0
+        -3.11,
+        23.3,
+        -9.55
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        9.213945527047802,
-        48.38249930739403,
-        91.83211880336533
+        -34.6,
+        40.99,
+        97.6
       ],
       "lookAt": [
-        0,
-        29.774999231100082,
-        0
+        -3.11,
+        23.3,
+        -9.55
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        15.483916078725642,
-        135.46559966444968,
-        15.038205370904983
+        61.37,
+        132.63,
+        64.84
       ],
       "lookAt": [
-        0,
-        29.774999231100082,
-        0
+        -3.11,
+        23.3,
+        -9.55
       ],
       "fov": 50
     }
@@ -204,11 +468,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0,
-        29.774999231100082,
-        0
+        -3.1050000000000004,
+        23.29830663432546,
+        -9.55
       ]
     },
-    "cameraYaw": 0.10000000000000003
+    "cameraYaw": 0.1141592653589793
   }
 }

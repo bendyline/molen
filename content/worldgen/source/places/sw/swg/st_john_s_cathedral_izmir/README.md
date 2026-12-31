@@ -1,7 +1,7 @@
 # St. John's Cathedral (İzmir)
 
-St. John's Cathedral (İzmir). Projecting porch under a low pediment, pale stucco and a half-round opening in the central gable.
+St. John's Cathedral in İzmir: a pale ochre neoclassical church with a three-arched entrance porch under a heavy entablature, a low pediment with a half-round window behind it, lower aisle wings at both sides and a dark saint's statue on a white base in the forecourt.
 
-Qualla st-john-s-cathedral-izmir-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swg/st_john_s_cathedral_izmir/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_john_s_cathedral_izmir`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swg/st_john_s_cathedral_izmir/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_john_s_cathedral_izmir`.

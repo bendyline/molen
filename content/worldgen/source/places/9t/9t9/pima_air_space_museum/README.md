@@ -1,11 +1,7 @@
 # Pima Air & Space Museum
 
-Pima Air & Space Museum — Tall pale ochre gable with a broad silver trim, projecting sign and lower portal.
+Hangar 3 of the Pima Air and Space Museum in Tucson: a long tan corrugated steel aircraft hangar with a low gable roof, white trim, big sliding doors and the museum name in white letters on the gable end.
 
-Qualla pima-air-space-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9t/9t9/pima_air_space_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pima_air_space_museum`.
-
-## Exterior revision
-
-Tall pale ochre gable with a broad silver trim, projecting sign and lower portal. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9t/9t9/pima_air_space_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pima_air_space_museum`.

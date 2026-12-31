@@ -1,7 +1,7 @@
 # Powerscourt Waterfall
 
-Powerscourt Waterfall. The cascade descends east on the Dargle between wooded shoulders. A narrow upper chute opens into several white strands across inclined dark rock above a grassy apron.
+Powerscourt Waterfall: the Dargle slides 121 m down a sloping rock face in a widening fan.
 
-Qualla powerscourt-waterfall-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc7/powerscourt_waterfall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=powerscourt_waterfall`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc7/powerscourt_waterfall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=powerscourt_waterfall`.

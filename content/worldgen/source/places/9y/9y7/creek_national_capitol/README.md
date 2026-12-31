@@ -1,11 +1,7 @@
 # Creek National Capitol
 
-Creek National Capitol — 2-level study with cupola, portico.
+The Muscogee (Creek) Council House: a two-storey brown sandstone block with tall white windows, a bracketed white cornice, a balcony porch at the middle and a square white cupola with a weathervane.
 
-Qualla creek-national-capitol-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y7/creek_national_capitol/models/generate.mjs`, then import and rebuild runtime levels with `--ids=creek_national_capitol`.
-
-## Exterior revision
-
-Brick two-story range with tall pale window frames, centered white balcony, a deep white cornice and a squat glazed lookout over a dark roof. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y7/creek_national_capitol/models/generate.mjs`, then import and rebuild runtime levels with `--ids=creek_national_capitol`.

@@ -1,11 +1,7 @@
 # Galata Bridge
 
-Galata’s twin levels with glazed restaurant galleries, tram rails and a central navigation gap.
+The road and tram bridge over the Golden Horn. Rows of restaurants with a walkway lie under the roadway on both sides, and four gray towers with tall arched openings flank the lifting span in the middle.
 
-Qualla galata-bridge-wp. 39 Wikidata sitelinks
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/galata_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=galata_bridge`.
-
-## Exterior revision
-
-Two distinct dark horizontal levels with pale rail edges, dark central gap in the lower gallery, and projecting booths by the river opening. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/galata_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=galata_bridge`.

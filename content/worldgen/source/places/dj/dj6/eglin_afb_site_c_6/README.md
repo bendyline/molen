@@ -1,11 +1,7 @@
 # Eglin AFB Site C-6
 
-Schematic sloping panel of the radar building, without technical equipment.
+The AN/FPS-85 space radar at Eglin Site C-6: one huge pale sloping face toward the south, high at the receiver end in the east and lower at the transmitter end in the west, with upright tan side and rear walls. The mapped outline gives the steps of the upper edge.
 
-Qualla eglin-afb-site-c-6-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/dj6/eglin_afb_site_c_6/models/generate.mjs`, then import and rebuild runtime levels with `--ids=eglin_afb_site_c_6`.
-
-## Exterior revision
-
-The plain pale angled exterior has a narrow raised edge above distinctly darker side walls. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/dj6/eglin_afb_site_c_6/models/generate.mjs`, then import and rebuild runtime levels with `--ids=eglin_afb_site_c_6`.

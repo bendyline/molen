@@ -1,7 +1,7 @@
 # Art Museum of South Texas
 
-Art Museum of South Texas in Corpus Christi, United States. White museum with narrow red recessed entrance and a sequence of tall pyramidal roof forms.
+The Art Museum of South Texas: Philip Johnson's angular white concrete building with its round stair tower, and Ricardo Legorreta's wing with a row of dark red pyramid roofs over white and magenta walls.
 
-Qualla art-museum-of-south-texas-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9u/9uf/art_museum_of_south_texas/models/generate.mjs`, then import and rebuild runtime levels with `--ids=art_museum_of_south_texas`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9u/9uf/art_museum_of_south_texas/models/generate.mjs`, then import and rebuild runtime levels with `--ids=art_museum_of_south_texas`.

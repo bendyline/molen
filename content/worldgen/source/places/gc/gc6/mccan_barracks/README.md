@@ -1,11 +1,7 @@
 # McCan Barracks
 
-McCan Barracks — Historical monochrome image shows long three-story ranges centered on an elevated bell stage over a bright round vehicle portal.
+McCan Barracks at Templemore, now the Garda College: the long three-storey ranges as mapped, with the former garrison chapel that served as its museum: a broad dark stone gable with a buff pointed doorway, triple lancets between buttresses along the lawn, and a lattice mast behind. No open photograph shows the ranges close up, so their windows are estimated.
 
-Qualla mccan-barracks-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc6/mccan_barracks/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mccan_barracks`.
-
-## Exterior revision
-
-Historical monochrome image shows long three-story ranges centered on an elevated bell stage over a bright round vehicle portal. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc6/mccan_barracks/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mccan_barracks`.

@@ -1,7 +1,7 @@
 # San Jose Central Fire Station
 
-San Jose Central Fire Station in San Jose, United States. Postwar rectilinear firehouse with two horizontal strips of windows beneath white parapet.
+The old central fire station of San Jose, a low cream Moderne block: large ground-floor windows between flat piers, a gray-green band holding a long row of small upper windows, and a white parapet edged in red.
 
-Qualla san-jose-central-fire-station-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/san_jose_central_fire_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=san_jose_central_fire_station`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/san_jose_central_fire_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=san_jose_central_fire_station`.

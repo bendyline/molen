@@ -1,7 +1,7 @@
 # Taiyuan Asian Puppet Theatre Museum
 
-Taiyuan Asian Puppet Theatre Museum in Taipei, Taiwan. Deep ground recess, dark glass and rectangular concrete frame.
+A narrow Dadaocheng shophouse in beige tile: a pillared walkway with green doors at street level, green-framed windows above and a tall yellow museum banner on the corner.
 
-Qualla taiyuan-asian-puppet-theatre-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/taiyuan_asian_puppet_theatre_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=taiyuan_asian_puppet_theatre_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/taiyuan_asian_puppet_theatre_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=taiyuan_asian_puppet_theatre_museum`.

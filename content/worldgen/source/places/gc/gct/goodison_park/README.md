@@ -1,11 +1,7 @@
 # Goodison Park
 
-Goodison Park — Deep blue seating, dark roof trusses and two opposed projecting canopies with an open corner.
+Goodison Park, Everton's old ground in Liverpool: four close stands of blue seats round the pitch with open corners, a tall main stand on Goodison Road, white end walls and blue steel trusses above the roofs.
 
-Qualla goodison-park-wp. 60 Wikidata sitelinks
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gct/goodison_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=goodison_park`.
-
-## Exterior revision
-
-Deep blue seating, dark roof trusses and two opposed projecting canopies with an open corner. Visible stand finishes and profiles follow the photograph, including its historical period where applicable. Structural depths, spacing, secondary elevations and colors are approximate. Field center and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gct/goodison_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=goodison_park`.

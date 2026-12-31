@@ -1,121 +1,211 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// De Zwaluw, Burdaard: A tall smock mill on the Dokkumer Ee at Burdaard: an eight-sided red brick base, a timber stage on struts, a thatched upper body with white-edged cap and four sails, with a white gabled mill shed beside it.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'de_zwaluw_burdaard',
+  title: 'De Zwaluw, Burdaard',
+  anchor: [5.881389,53.29590486],
+  heading: -32,
+  description: 'A tall smock mill on the Dokkumer Ee at Burdaard: an eight-sided red brick base, a timber stage on struts, a thatched upper body with white-edged cap and four sails, with a white gabled mill shed beside it.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [{"ring":[[6.01,-15.95],[-2.7,-16.13],[-2.48,6.74],[6.19,6.68]]}], parts: [] };
 
-export const site={
-  "id": "de_zwaluw_burdaard",
-  "title": "De Zwaluw, Burdaard",
-  "description": "De Zwaluw smock mill with a 12.5 m staging ring and 23.6 m span shuttered sails.",
-  "anchor": [
-    5.881389,
-    53.29590486
-  ],
-  "heading": -32,
-  "estimates": [
-    "Offset from the story by 0 m east and -8 m south using the mapped reference. Local X heads -32 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  front: 2,
+  ground: false,
+  tone: {
+    wall: '8f5747',
+    wall2: 'e6e3da',
+    trim: 'ece9df',
+    roof: '6c665c',
+    roof2: '9a5240',
+    base: '5c3e34',
+    glass: '33404a',
+    door: '3f5a46'
+  },
+  mat: { wall: 'brick', wall2: 'wood_painted_lap', roof: 'thatch', roof2: 'tile_ceramic' },
+  masses: [
     {
-      "url": "https://qualla.com/a/de-zwaluw-burdaard-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "De Zwaluw, Burdaard article coordinate 5.881389,53.295833. windmill in Burdaard, Netherlands"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=24272139",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for De Zwaluw, Burdaard."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/302081934",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184674170766, building bounds -11, -25, 9, -1 m in local east and south offsets from story."
+      of: 'plan',
+      h: 4,
+      floors: 1,
+      slot: 'wall2',
+      face: { style: 'cottage', bay: 3, w: 1.1 },
+      base: { h: 0.4, color: '6e4a3c' },
+      roof: { type: 'gable', pitch: 40, dir: 90, slot: 'roof2', gableColor: 'e6e3da' }
     }
   ],
-  "footprint": [
-    16,
-    20
-  ]
+  parts: [
+    { t: 'turned', slot: 'wall', at: [12,2], n: 8, deg: 22.5, layers: [[0,5.9],[11.6,4.5]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e4d8', at: [[12,3.2,7.069,1,1.1,0.14,0]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e4d8', at: [[17.069,3.2,2,1,1.1,0.14,-90]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e4d8', at: [[12,3.2,-3.069,1,1.1,0.14,-180]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e4d8', at: [[12,6.8,6.669,1,1.1,0.14,0]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e4d8', at: [[16.669,6.8,2,1,1.1,0.14,-90]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e4d8', at: [[12,6.8,-2.669,1,1.1,0.14,-180]] },
+    { t: 'boxes', slot: 'trim', color: '3f5a46', at: [[12,0,7.55,1.6,2.5,0.2]] },
+    { t: 'turned', slot: 'trim', at: [12,2], n: 8, deg: 22.5, color: '7a6a58', layers: [[11.4,7.8],[11.75,7.8]] },
+    {
+      t: 'rods',
+      color: '5a4c3e',
+      lines: [
+        [[16.619,7.8,3.913],[19.021,11.4,4.908],0.16],
+        [[19.068,11.75,4.928],[19.068,12.9,4.928],0.07],
+        [[19.068,12.9,4.928],[14.928,12.9,9.068],0.07],
+        [[13.913,7.8,6.619],[14.908,11.4,9.021],0.16],
+        [[14.928,11.75,9.068],[14.928,12.9,9.068],0.07],
+        [[14.928,12.9,9.068],[9.072,12.9,9.068],0.07],
+        [[10.087,7.8,6.619],[9.092,11.4,9.021],0.16],
+        [[9.072,11.75,9.068],[9.072,12.9,9.068],0.07],
+        [[9.072,12.9,9.068],[4.932,12.9,4.928],0.07],
+        [[7.381,7.8,3.913],[4.979,11.4,4.908],0.16],
+        [[4.932,11.75,4.928],[4.932,12.9,4.928],0.07],
+        [[4.932,12.9,4.928],[4.932,12.9,-0.928],0.07],
+        [[7.381,7.8,0.087],[4.979,11.4,-0.908],0.16],
+        [[4.932,11.75,-0.928],[4.932,12.9,-0.928],0.07],
+        [[4.932,12.9,-0.928],[9.072,12.9,-5.068],0.07],
+        [[10.087,7.8,-2.619],[9.092,11.4,-5.021],0.16],
+        [[9.072,11.75,-5.068],[9.072,12.9,-5.068],0.07],
+        [[9.072,12.9,-5.068],[14.928,12.9,-5.068],0.07],
+        [[13.913,7.8,-2.619],[14.908,11.4,-5.021],0.16],
+        [[14.928,11.75,-5.068],[14.928,12.9,-5.068],0.07],
+        [[14.928,12.9,-5.068],[19.068,12.9,-0.928],0.07],
+        [[16.619,7.8,0.087],[19.021,11.4,-0.908],0.16],
+        [[19.068,11.75,-0.928],[19.068,12.9,-0.928],0.07],
+        [[19.068,12.9,-0.928],[19.068,12.9,4.928],0.07]
+      ]
+    },
+    {
+      t: 'turned',
+      slot: 'roof',
+      at: [12,2],
+      n: 8,
+      deg: 22.5,
+      color: '6c665c',
+      layers: [[11.75,4.6],[15,3.5],[19.4,2.75]]
+    },
+    { t: 'turned', slot: 'trim', at: [12,2], n: 8, deg: 22.5, color: 'e4e0d2', layers: [[19.3,3],[19.75,3]] },
+    {
+      t: 'turned',
+      slot: 'roof',
+      at: [12,2],
+      n: 12,
+      deg: 90,
+      color: '4c4a45',
+      layers: [[19.7,3.4219999999999997,2.9],[20.89,3.3349999999999995,2.842],[21.91,2.755,2.088],[22.692,1.972,1.044],[23.099999999999998,1.015,0.174]]
+    },
+    {
+      t: 'rods',
+      color: '4a3c30',
+      lines: [
+        [[12,21,6],[16.121,31.199,6],0.22],
+        [[12,21,6.12],[1.801,25.121,6.12],0.22],
+        [[12,21,6],[7.879,10.801,6],0.22],
+        [[12,21,6.12],[22.199,16.879,6.12],0.22]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'd8d6cc',
+      lines: [
+        [[10.784,23.864,6],[14.081,32.023,6],0.09],
+        [[11.804,23.452,6],[15.101,31.611,6],0.05],
+        [[9.136,19.784,6.12],[0.977,23.081,6.12],0.09],
+        [[9.548,20.804,6.12],[1.389,24.101,6.12],0.05],
+        [[13.216,18.136,6],[9.919,9.977,6],0.09],
+        [[12.196,18.548,6],[8.899,10.389,6],0.05],
+        [[14.864,22.216,6.12],[23.023,18.919,6.12],0.09],
+        [[14.452,21.196,6.12],[22.611,17.899,6.12],0.05]
+      ]
+    },
+    {
+      near: 1,
+      t: 'rods',
+      color: 'd8d6cc',
+      lines: [
+        [[13.273,22.858,6],[10.784,23.864,6],0.055],
+        [[13.603,23.674,6],[11.114,24.68,6],0.055],
+        [[13.932,24.49,6],[11.444,25.496,6],0.055],
+        [[14.262,25.306,6],[11.773,26.312,6],0.055],
+        [[14.592,26.122,6],[12.103,27.128,6],0.055],
+        [[14.921,26.938,6],[12.433,27.944,6],0.055],
+        [[15.251,27.754,6],[12.762,28.759,6],0.055],
+        [[15.58,28.57,6],[13.092,29.575,6],0.055],
+        [[15.91,29.386,6],[13.422,30.391,6],0.055],
+        [[16.24,30.202,6],[13.751,31.207,6],0.055],
+        [[16.569,31.018,6],[14.081,32.023,6],0.055],
+        [[10.142,22.273,6.12],[9.136,19.784,6.12],0.055],
+        [[9.326,22.603,6.12],[8.32,20.114,6.12],0.055],
+        [[8.51,22.932,6.12],[7.504,20.444,6.12],0.055],
+        [[7.694,23.262,6.12],[6.688,20.773,6.12],0.055],
+        [[6.878,23.592,6.12],[5.872,21.103,6.12],0.055],
+        [[6.062,23.921,6.12],[5.056,21.433,6.12],0.055],
+        [[5.246,24.251,6.12],[4.241,21.762,6.12],0.055],
+        [[4.43,24.58,6.12],[3.425,22.092,6.12],0.055],
+        [[3.614,24.91,6.12],[2.609,22.422,6.12],0.055],
+        [[2.798,25.24,6.12],[1.793,22.751,6.12],0.055],
+        [[1.982,25.569,6.12],[0.977,23.081,6.12],0.055],
+        [[10.727,19.142,6],[13.216,18.136,6],0.055],
+        [[10.397,18.326,6],[12.886,17.32,6],0.055],
+        [[10.068,17.51,6],[12.556,16.504,6],0.055],
+        [[9.738,16.694,6],[12.227,15.688,6],0.055],
+        [[9.408,15.878,6],[11.897,14.872,6],0.055],
+        [[9.079,15.062,6],[11.567,14.056,6],0.055],
+        [[8.749,14.246,6],[11.238,13.241,6],0.055],
+        [[8.42,13.43,6],[10.908,12.425,6],0.055],
+        [[8.09,12.614,6],[10.578,11.609,6],0.055],
+        [[7.76,11.798,6],[10.249,10.793,6],0.055],
+        [[7.431,10.982,6],[9.919,9.977,6],0.055],
+        [[13.858,19.727,6.12],[14.864,22.216,6.12],0.055],
+        [[14.674,19.397,6.12],[15.68,21.886,6.12],0.055],
+        [[15.49,19.068,6.12],[16.496,21.556,6.12],0.055],
+        [[16.306,18.738,6.12],[17.312,21.227,6.12],0.055],
+        [[17.122,18.408,6.12],[18.128,20.897,6.12],0.055],
+        [[17.938,18.079,6.12],[18.944,20.567,6.12],0.055],
+        [[18.754,17.749,6.12],[19.759,20.238,6.12],0.055],
+        [[19.57,17.42,6.12],[20.575,19.908,6.12],0.055],
+        [[20.386,17.09,6.12],[21.391,19.578,6.12],0.055],
+        [[21.202,16.76,6.12],[22.207,19.249,6.12],0.055],
+        [[22.018,16.431,6.12],[23.023,18.919,6.12],0.055]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'd8d6cc',
+      faces: [
+        [[13.395,22.809,6],[16.692,30.968,6],[16.161,31.183,6],[12.865,23.023,6]],
+        [[10.191,22.395,6.12],[2.032,25.692,6.12],[1.817,25.161,6.12],[9.977,21.865,6.12]],
+        [[10.605,19.191,6],[7.308,11.032,6],[7.839,10.817,6],[11.135,18.977,6]],
+        [[13.809,19.605,6.12],[21.968,16.308,6.12],[22.183,16.839,6.12],[14.023,20.135,6.12]]
+      ]
+    },
+    { t: 'rods', color: '4a3c30', lines: [[[12,21,4.4],[12,21,6.5],0.495]] },
+    {
+      t: 'rods',
+      color: 'e4e0d4',
+      lines: [
+        [[12,20,0.2],[12,0.5,-6.2],0.16],
+        [[14.6,19.8,0.8],[12.3,0.8,-6.2],0.11],
+        [[9.4,19.8,0.8],[11.7,0.8,-6.2],0.11],
+        [[9.2,19.6,-0.4],[14.8,19.6,-0.4],0.12],
+        [[11.4,1.1,-6.2],[12.6,1.1,-6.2],0.1]
+      ]
+    }
+  ],
+  bury: 0.9
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- b(x,y-.24,z,w,h+.24,t,c);
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:Math.min(t*.27,w*.33));
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-l(0,0,[[-.55,6.15],[12.5,5.41]],C('9d674e'),'stone',8);l(0,0,[[12.32,5.33],[23,3.24],[24,3.88],[26,1.19]],I,'roof',8);l(0,0,[[12.18,8.44],[12.53,8.44]],T,'wall',8);for(let i=0;i<4;i++){let t=i*tau/4+.45,pt=(r,u)=>[r*cos(t)-u*sin(t),22+r*sin(t)+u*cos(t),6];beam(out,'steel',pt(0,0),pt(11.8,0),.36,.4,W);
- for(let k=1;k<= (d?5:1);k++)beam(out,'wall',pt(2,.347*k),pt(11.63,.347*k),d?.082:.16,d?.08:1.6,W);
- if(d>=2)for(let j=0;j<15;j++)for(let k=0;k<5;k++){
- const a=pt(2+j*.64,k*.347),v=[a[0],a[1],6.18];
- beam(out,'steel',a,v,.072,.072,I);
- }
- if(d)for(let j=0;j<15;j++)beam(out,'steel',pt(2+.64*j,0),pt(2+.64*j,1.78),.22,.083,K)}b(0,21.59,4.44,.86,.91,3.82,R);if(d)for(let i=0;i<16;i++){let a=i*tau/16,c=a+tau/16;f(7.85*cos(a),13.54,7.85*sin(a),7.85*cos(c),13.54,7.85*sin(c),.12,.12,W);f(5*cos(a),8,5*sin(a),7.85*cos(a),12.54,7.85*sin(a),.21,.21,T);b(7.85*cos(a),12.48,7.85*sin(a),.14,1.1,.14,W)}if(d>1)for(let i=0;i<4;i++)b(0,2+i*4,5.55-i*.2,1.32,1.76,.69,W)
- const seg=2*Math.PI/8;
- if(d>=2)for(let i=0;i<8;i++){
- const p=(Y,u)=>{let a=(i+.5)*seg,r=(6.15-(Y+.55)*.74/13.05);return [r*(.925*cos(a)-.382*u*sin(a)),Y,r*(.925*sin(a)+.382*u*cos(a))]};
- const n=d===3?48:14,m=d===3?6:2;
- for(let j=0;j<n;j++)for(let k=0;k<m;k++){
- const y=.16+11.81*(j+.5)/n;
- beam(out,'wall',p(y,(k+.012)*2/m-1),p(y,(k+.986)*2/m-1),.052,11.51/n,C(['955944','a36450','a76956'][(j*7+k+i)%3]));
- }
- }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

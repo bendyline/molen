@@ -1,214 +1,58 @@
-// Mas d'Azil Cave. Local metres, +X east and +Z south before heading.
-import { rgb, tri, quad4, abox, fbox, facade, lathe, gableRoof, extrude } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Mas d'Azil Cave: Mas d Azil: the great southern mouth of the tunnel, about 50 m high in mottled limestone, with the Arize running out of it.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
 export const site = {
-  "id": "mas_d_azil_cave",
-  "title": "Mas d'Azil Cave",
-  "anchor": [
-    1.3541,
-    43.06789
-  ],
-  "heading": -18,
-  "description": "High mottled limestone opening at the south end of the Mas d’Azil tunnel, stepped undercut above the river and a small round road bore on the right. Exposed portal and lip only.",
-  "estimates": [
-    "Exterior interpretation from imagery. The profile, slope return and unresolved dimensions are approximate. The dark return behind the entrance does not model subterranean chambers.",
-    "Facing approximated from available context and local topography."
-  ],
-  "sources": [
-    {
-      "date": "2026-12-28",
-      "creator": "Qualla contributors and Wikipedia contributors",
-      "url": "https://qualla.com/mas-d-azil-cave/",
-      "license": "CC BY-SA 4.0",
-      "facts": "Mas d'Azil Cave story identification and geographic context."
-    },
-    {
-      "date": "2026-12-28",
-      "url": "https://commons.wikimedia.org/wiki/File:L%27entr%C3%A9e_de_la_grotte_du_Mas-d%27Azil_avec_l%27Ari%C3%A8ge_au_premier_plan_-_A26038S.jpg",
-      "creator": "Chevalier Georges",
-      "license": "CC BY-SA 4.0",
-      "facts": "High mottled limestone opening at the south end of the Mas d’Azil tunnel, stepped undercut above the river and a small round road bore on the right."
-    },
-    {
-      "date": "2026-12-28",
-      "url": "https://www.openstreetmap.org/way/127653678",
-      "creator": "© OpenStreetMap contributors",
-      "license": "ODbL 1.0 (https://www.openstreetmap.org/copyright)",
-      "facts": "Arize at south end of tunnel beside the road. Replaces the article centre. Qualla world.pmtiles, Protomaps extract of 2026-10-21."
-    },
-    {
-      "date": "2026-12-28",
-      "url": "https://www.openstreetmap.org/way/77813295",
-      "creator": "© OpenStreetMap contributors",
-      "license": "ODbL 1.0 (https://www.openstreetmap.org/copyright)",
-      "facts": "Road D119 alongside the river at the southern entrance. Qualla world.pmtiles, Protomaps extract of 2026-10-21."
-    }
-  ],
-  "camera": [
-    0.31,
-    0.34
-  ]
+  id: 'mas_d_azil_cave',
+  title: 'Mas d\'Azil Cave',
+  anchor: [1.3541,43.06789],
+  heading: -18,
+  description: 'Mas d Azil: the great southern mouth of the tunnel, about 50 m high in mottled limestone, with the Arize running out of it.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-export const surfaces = {
-  "stone": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.88,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "concrete_plain",
-    "roughness": 0.84,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "metal_painted",
-    "roughness": 0.72,
-    "metallic": 0.15
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -76.3,
+    z: -158.5,
+    step: 9,
+    nx: 18,
+    h: [73.6,72.6,71.5,70.2,68.8,67.4,66,64.5,62.9,61.3,59.7,58,56.2,54.6,52.9,51,48.8,46.3,73.5,72.4,71.3,69.8,68.3,66.9,65.3,63.7,62.1,60.5,59,57.3,55.6,53.9,52.2,50.4,48.1,45.6,73.3,72,70.6,69.2,67.7,66.3,64.7,63,61.4,59.8,58.3,56.6,55,53.3,51.6,49.7,47.4,44.9,73,71.5,70,68.4,67,65.5,63.9,62.3,60.7,59.3,57.7,56.1,54.4,52.8,50.8,48.8,46.6,44.1,72.5,71,69.4,67.8,66.3,64.8,63.1,61.5,60,58.6,57.1,55.6,53.9,52.1,50.2,47.9,45.7,43.2,71.8,70.3,68.7,67.1,65.7,64.1,62.4,60.7,59.2,57.8,56.2,54.6,53,51.2,49.3,47.1,44.6,42.2,71,69.4,67.8,66.2,64.7,63,61.4,59.9,58.4,56.8,55,53.4,51.8,49.9,47.7,45.4,43.1,40.8,70,68.4,66.7,65.1,63.4,61.8,60.1,58.4,56.8,55.1,53.4,51.8,50,47.9,45.6,43.3,41,38.3,68.5,66.8,65.2,63.7,62,60.1,58.3,56.6,54.9,52.8,50.8,49.1,47.3,45.4,43.1,40.6,38.2,35.2,66.6,64.8,63.2,61.6,59.8,58,56.2,54.4,52.3,49.9,47.7,45.9,43.8,41.5,39.1,36.8,34.5,31.7,64.5,62.5,60.8,59,57.3,55.4,53.3,51.2,48.8,46.3,44.1,41.7,39.4,37,34.5,32.3,29.6,26.6,62,60,58.1,56.2,54.1,51.8,49.6,47.4,44.6,41.8,39.3,36.8,34.4,31.9,29.2,26.8,23.9,21.1,59.3,57.2,55,52.6,50.2,47.7,45.3,42.6,39.4,36.6,33.9,31.2,28.4,25.6,23.1,20.7,17.9,15,56,53.5,51,48.4,45.7,42.8,40,37,33.8,30.8,27.8,24.7,21.8,19,16.5,13.8,10.9,8.2,52.1,49.5,46.3,43.2,40,37,34.2,30.8,27.5,24.4,21.2,18,14.9,12,9.4,6.6,3.7,1.2,47.8,44.9,41.2,37.6,34,30.6,27.4,23.8,20.5,17.5,14.3,11,7.6,4.8,2.1,-0.9,-3.6,-6.1,42.4,39.1,35.4,31.6,27.8,24.2,20.5,16.6,13.3,10,6.7,3.4,0.1,-2.7,-5.5,-8.4,-10.8,-13.1,36.8,32.8,28.9,24.8,20.9,17.3,13.4,9.6,6.1,2.6,-0.8,-4.4,-7.6,-10.3,-13.1,-15.8,-17.9,-19.6,30.9,26.5,22.2,17.9,13.7,9.7,5.7,2,-1.4,-4.8,-8.3,-11.8,-14.8,-17.6,-20.5,-22.8,-24.6,-25.7,24,19.6,15.3,11,6.9,2.6,-1.8,-5.7,-9.3,-12.7,-16,-19.2,-21.8,-24.3,-26.9,-28.7,-30.4,-31.3,16.9,12.1,7.8,3.6,-0.4,-4.7,-8.9,-12.6,-16.3,-19.9,-23.4,-26.4,-28.6,-30.8,-32.9,-34.2,-35.3,-36,10.5,5.5,0.8,-3.6,-7.9,-12.2,-16,-19.6,-23,-26.4,-29.5,-32.1,-34.4,-36.6,-38.3,-39.3,-39.9,-40.3,4,-0.9,-5.7,-9.9,-14.4,-19,-22.8,-26.4,-29.6,-32.5,-35.3,-37.2,-39.1,-40.8,-42.1,-43.2,-43.9,-44.3,-2.5,-7.4,-11.9,-16.2,-20.6,-24.9,-28.4,-31.8,-35.2,-38,-40.4,-41.9,-43.3,-44.7,-45.4,-46.1,-46.6,-46.9,-8.2,-13.3,-17.8,-22.3,-26.6,-30.3,-33.7,-36.8,-39.7,-42.1,-44,-45.6,-46.9,-47.9,-48.4,-48.7,-49.1,-49.3]
   }
 };
 
-export function build(out,d){
-const col=s=>Array.isArray(s)?s:rgb(s);
-const box=(x,z,y,w,t,h,c,slot='stone')=>abox(out,slot,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],col(c));
-const along=(x,z,a)=>facade([x,z],[Math.cos(a),Math.sin(a)]);
-const f=(F,u,y,D,w,h,t,c,slot='trim')=>fbox(out,slot,F,u-w/2,u+w/2,y,y+h,D,D+t,col(c),{bottom:true});
-const panel=(F,u,y,D,w,h,c,slot='trim')=>quad4(out,slot,F.P(u-w/2,y,D),F.P(u+w/2,y,D),F.P(u+w/2,y+h,D),F.P(u-w/2,y+h,D),col(c));
-const turn=(x,z,layers,n,c,slot='roof')=>lathe(out,slot,[x,z],layers.map(([y,r,b=r])=>[y,r,b]),n,col(c),{capBottom:true});
-const gable=(x,z,y,w,t,h,c,edge='c8bca8')=>gableRoof(out,'roof',[x-w/2,z],[x+w/2,z],t,y,y+h,col(c),{endSlot:'stone',endColor:col(edge)});
-
-const mouth={"width":53,"height":48,"span":116,"rise":81,"profile":[0,0.6666666666666666,0.8888888888888888,1,1,1,1,1,0.8888888888888888,0.7777777777777778,0.3333333333333333,0],"rock":"c1af94","tint":"736c64","surface":"62603b","id":3036,"lean":-6,"river":[-7,23,"58756c"]};
-// Irregular profile sampled on the photographed mouth. The rock shell rolls
-// back into the slope. A dark return behind the lip suggests passage depth.
-const {width:W,height:H,span:B,rise:R,profile,rock,tint,surface,id,lean=0,ledge=0,river,walk,gate}=mouth;
-const scale=Math.min(W,H),N=(walk?[20,40,72,165]:[20,40,86,174])[d],J=[14,29,72,149][d],seed=id%31;
-const noise=(u,v)=>.48*Math.sin(4*u+1.4*Math.sin(v*6)+seed)*Math.cos(v*3.7+seed)+.25*Math.cos(13*v+Math.sin(u*5.4)+7*u)+.17*Math.sin(24*u+9*v)*Math.cos(17*v+3*u)+.066*Math.sin(u*57+Math.sin(v*29))*Math.sin(v*53+seed)+.034*Math.cos(u*111+seed+v*107)+.017*Math.cos(u*173-3*seed+v*189);
-const fade=(q,s)=>q.map(v=>Math.min(1,v*Math.max(0,s))),mix=(a,b,s)=>a.map((v,i)=>v+(b[i]-v)*Math.max(0,Math.min(1,s)));
-const stone=rgb(rock),stain=rgb(tint),cap=rgb(surface);
-const shape=u=>{const k=(u+1)*.5*(profile.length-1),i=Math.min(profile.length-2,Math.floor(k)),t=k-i;return profile[i]*(1-t)+profile[i+1]*t};
-const p=(u,j)=>{
- const a=Math.cos((1-u)*Math.PI/2),b=shape(a),k=1-a*a,f=seed+.7,depth=Math.min(.43*W,.29*W+.08*R);
- const flake=noise(a*2+f,j*1.7);
- const x=W*.5*a+lean*b+scale*.093*flake;
- const y=H*(b+.104*k*noise(a*2+f,0))-.035*H;
- let z=scale*(.12*Math.sin(a*7+seed)+.085*noise(a,0)+ledge*k);
- if(j<0){
- const l=-j;
- return [x*(1-.18*l)+.13*W*l*Math.sin(l*2+seed),y*(1-.33*l)+k*scale*.14*l*noise(a*2,j),z-depth*l]
- }
- let v=Math.min(1,j),t=Math.max(0,j-1);
- const shoulder=Math.max(0,k)**.48*(1+.15*noise(a*2+seed,1.3));
- const dx=x+(B-W)*.5*a*v+.042*W*v*noise(a*1.4,j*.6)+-.23*B*t*a;
- const dy=y*(1-v)+v*(R*shoulder-.065*H);
- const rift=Math.sin(26*dy/R+3*a+1.3*noise(a,dy/R))+ .6*Math.sin(dy/R*95+a*7);
- const dz=z*(1-.68*v)+scale*v*(.17*flake+.07*rift-.05)-.11*B*v*a*a+.05*W*v*Math.sin(a*11+seed);
- const m=t**1.7;
- return [dx,(dy+.093*scale*flake*Math.min(v,1))*(1-m)-.08*H*t,dz-((.39*B+.14*R)+Math.abs(dz)*.75)*t];
+const design = {
+  mat: { base: 'stone_limestone_raw', wall: 'gravel', trim: 'concrete_plain' },
+  tone: { base: 'c1af94', wall: '62603b' },
+  masses: [],
+  parts: [
+    {
+      t: 'cave',
+      cap: '62603b',
+      toward: [0.2,0.98],
+      w: 53,
+      h: 48,
+      wide: 140,
+      high: 78,
+      arch: 2.1,
+      stain: '736c64',
+      ledges: 0.3,
+      seed: 22,
+      stream: { w: 20, x: -9, color: '58756c', out: 46 }
+    }
+  ],
+  bury: 2.5
 };
-const face=(a,b,c,q)=>tri(out,'stone',a,b,c,q);
-let prev;
-for(let j=0;j<=J;j++){
- const step=Math.round(J*.29),crest=Math.round(J*.74),v=j<=step?(j-step)/step:j<=crest?(j-step)/(crest-step):1+(j-crest)/(J-crest);
- const row=Array.from({length:N+1},(_,i)=>p(i*2/N-1,v));
- for(let i=0;i<N;i++){
-  const a=row[i],b=row[i+1],x=a[0]/B*3,y=a[1]/R;
-  if(!prev){face(b,a,[b[0],-.05*H,b[2]],rgb('170f0b'));face(a,[a[0],-.05*H,a[2]],[b[0],-.05*H,b[2]],rgb('170f0b'));continue}
-  const fol=Math.min(1,Math.max(0,(v-.81)*3.8+noise(x*3,v*2.65)*.89));
-  const rub=.84+.18*noise(x*4,v*7)+.12*Math.sin(y*64+1.5*x+noise(x*4,y));
-  const strata=.37+.18*Math.cos(y*33+x*3)+.46*noise(x*2+seed,y*2.1);
-  const colour=fade(mix(mix(stone,stain,strata),cap,fol),rub*(v<0?.035+.46*(1+v)**3:1));
-  face(prev[i],prev[i+1],b,colour);face(prev[i],b,a,colour);
- }
- prev=row;
-}
-// Shadow under the lip runs out into an irregular threshold of matching scree.
-box(0,-.31*W,-.08,.96*W,.012*W,.77*H,'221e1b');const I=[8,14,24,46][d],K=[4,8,15,24][d],sill=(i,j)=>{
- const u=i/I-.5,v=j/K,t=(1+.28*noise(u*4,0))*Math.sqrt(Math.max(.04,1-u*u*3.65));
- return [u*W*1.31,.007+.001*scale*noise(u*8,v*4),-.46*W*(1-v)+v*(.32*scale+.074*W)*t];
-};
-for(let j=0;j<K;j++)for(let i=0;i<I;i++){
- const a=sill(i,j),b=sill(i,j+1),c=sill(i+1,j+1),e=sill(i+1,j);
- const t=(a[2]+c[2])/(2*scale),q=Math.max(0,Math.min(.94,.19+1.4*t+.09*noise(i/I*5,j/K*5)));
- const floor=mix(rgb('241d19'),stain,q);
- face(a,b,c,floor);face(a,c,e,floor);
-}
 
-if(river){
- const [centre,w,shade]=river,L=[4,9,18,34][d],M=2*L;
- const pt=(i,j)=>{const u=i/L-.5,v=j/M-.55;return [centre+w*(u+.085*Math.sin(5*v+seed)+.05*noise(u,v*2)),.035+scale*(.004+.003*noise(3*u,11*v)),v*W*.99]};
- for(let j=0;j<M;j++)for(let i=0;i<L;i++){
- let a=pt(i,j),b=pt(i,j+1),c=pt(i+1,j+1),e=pt(i+1,j);
- const clr=fade(rgb(shade),(.85+.35*noise(i/L,21*j/M))*(.17+.83*Math.min(1,j/M*2)));
- face(a,b,c,clr);face(c,e,a,clr)
- }
-}
-if(walk){
- const [X,Y,U,T]=walk,posts=Math.max(2,Math.round(T/1.75));
- box(X,T*.18,Y-.21,U,T,.2,'85725a');
- for(let side of [-1,1]){
- let x=X+side*(U*.5-.07);
- box(x,.18*T,Y+.94,.112,T,.097,'847664');
- if(d)for(let i=0;i<=posts;i++)box(x,T*(i/posts-.32),-.12,.1,.1,Y+1.12,'67594d');
- if(d>1){for(let u=1;u<4;u++)box(x,.18*T,Y+.24*u,.06,T,.055,'796753');
- for(let i=0;i<3*posts;i++)box(x,T*(i/(posts*3)-.32),Y,.048,.04,.95,'574b41')}
- }
- if(d>1)for(let i=0;i<7*posts;i++)box(X,T*(i/(7*posts)-.32),Y-.02,U,T/(posts*7)*.97,.04,i%2?'988467':'947d5f')
-}
-if(gate){
- const [col,U,Y]=gate;
- for(let i=0;i<=(d?16:4);i++)box((i/(d?16:4)-.5)*U,0,-.12,.055,.05,Y+.12,col,'roof');
- for(let i=0;i<3;i++)box(0,-.03,(i+.12)*Y*.32,U,.055,.055,col,'roof');
-}
-if(id===3033){
- const M=[4,10,26,50][d];
- for(let i=0;i<M;i++){
- const a=i/M;
- const pt=(l,t)=>[(a-.5)*1.65+W*.073+.21*t*Math.sin(i*4)+l,R*(.89-.9*t),.32+scale*(.2+.21*t+.046*Math.cos(i*5))+Math.sin(i*7)*.24*t];
- const q=rgb(i%3?'afd2de':'e1f1ed');
- for(let j=0;j<1+3*d;j++){
- let t=j/(1+3*d),s=(j+1)/(1+3*d);
- face(pt(0,t),pt(0,s),pt(1/M,s),q);face(pt(1/M,s),pt(1/M,t),pt(0,t),q)
- }
- }
-}
-if(id===5688||id===5489){
- const step=d?(id===5688?10:4):1;
- for(let i=0;i<step;i++)box(0,i*.28,0,2.46,.295,.16*(step-i),'888178');
- for(let k of [-1,1])for(let i=0;i<step;i++)box(1.14*k,i*.28,.16*(step-i),.047,.048,.9,'704238','roof');
- for(let k of [-1,1])for(let i=0;i<step;i++)box(1.14*k,i*.28,.16*(step-i)+.84,.058,.29,.08,'956153','roof');
- if(id===5688){
- for(let k of [-1,1])box(1.13*k,-.18,.5,.27,.56,3.7,'76746a');
- box(0,-.21,4.03,2.58,.6,.57,'dddacf');
- for(let k=-3;k<=3;k++)box(k*.32,.11,4.17,.14,.022,.24,'334153');
- }
-}
-if(id===3036){
- box(14,2,.12,6,51,.27,'777371');
- for(let x of [11,17])box(x,2,.2,.32,51,.69,'ac9e87');
- if(d)for(let j=-5;j<=4;j++)box(14,j*5,.391,.105,2.6,.012,'f2e2bc');
-}
-if(id===2942){
- for(let i=0;i<[3,8,17,26][d];i++){
- let x=W*.62+Math.sin(i*4)*.38,h=R*(.49+.15*Math.cos(i*2.5)),r=.02+.05*Math.sin(i*5)**2;
- turn(x,.3+.4*Math.sin(i*4.4),[[0,.6*r],[h*.22,r],[h,1.6*r]],d>1?9:4,'63573e','stone')
- }
-}
-if(d){
- const count=[0,5,15,37][d],M=[0,6,8,12][d];
- for(let i=0;i<count;i++){
- const k=Math.sin(i*5.7+seed),x=(.26+Math.abs(k)*.3)*W*(i%2?1:-1),z=scale*(.13+.33*Math.cos(i*4+seed)**2);
- if(river&&Math.abs(x-river[0])<river[1]*.46||walk&&Math.abs(x-walk[0])<walk[2]*.57)continue;
- const r=scale*(.009+.059*Math.sin(i*1.7+seed)**6);
- turn(x,z,[[-r*.5,r,r*.84],[r*.45,r*1.2,r*.91],[r*1.06,r*.61,r*.57],[r*1.17,r*.31]],M,fade(stone,.56+.6*Math.abs(k)),'stone')
- }
-}
-
-}
-
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

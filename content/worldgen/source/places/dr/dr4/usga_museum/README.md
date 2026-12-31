@@ -1,11 +1,7 @@
 # USGA Museum
 
-USGA Museum — 2-level study with manor, portico.
+The USGA Museum at Liberty Corner, New Jersey: a red brick Georgian house of 1919 by John Russell Pope with a white porch on four tall columns, dark shutters, a slate roof with round-topped dormers and high end chimneys, low wings, and an oval hall for the champions behind it.
 
-Qualla usga-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr4/usga_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=usga_museum`.
-
-## Exterior revision
-
-Red brick two-story house with dark shutters, a triangular white pediment on four tall white columns and a dark hipped roof. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr4/usga_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=usga_museum`.

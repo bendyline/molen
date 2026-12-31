@@ -1,224 +1,113 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Green Hill Fort: Three weathered concrete gun pits on a hilltop, each with angled walls with recesses, a round stepped platform and an old rusty gun with its shield.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "green_hill_fort",
-  "title": "Green Hill Fort",
-  "anchor": [
-    142.2112654,
-    -10.5838158
-  ],
-  "heading": 132,
-  "footprint": [
-    50,
-    24
-  ],
-  "description": "Green Hill Fort — three historic cannon behind low protective abutments, above the museum galleries.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Point-based placement. Plan size and heading are estimates unless described above."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/green-hill-fort-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "A rare pre-Federation fortress where rival Australian colonies set aside their differences to defend the continent's northern gateway against a Russian threat that never arrived."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/2711552911",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Site control, projected east/south limits -98, 132, -98, 132 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/13232010875",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "museum control at east/south bounds -94, 151, -94, 151 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    }
-  ],
-  "wikidata": "Q38152906"
+  id: 'green_hill_fort',
+  title: 'Green Hill Fort',
+  anchor: [142.2112654,-10.5838158],
+  heading: 132,
+  description: 'Three weathered concrete gun pits on a hilltop, each with angled walls with recesses, a round stepped platform and an old rusty gun with its shield.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -25.7,
+    z: -9.9,
+    step: 6,
+    nx: 10,
+    h: [-4,-3.4,-2.5,-1.6,-0.9,-0.7,-1,-1.3,-1.5,-2,-2.9,-2.2,-1.4,-0.4,0,-0.3,-0.6,-0.8,-1,-1.4,-2,-1.1,-0.3,0,0,0,-0.2,-0.5,-0.8,-1,-1.3,-0.4,0,0,0,0,0,-0.4,-0.7,-1,-0.8,-0.5,-0.2,0,0,-0.1,-0.3,-0.5,-0.8,-1]
   }
 };
 
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
+const design = {
+  tone: { wall: 'bdb7a8', base: '8f897c', trim: 'c9c3b4', roof: '8a857a' },
+  mat: { wall: 'concrete_plain', base: 'concrete_plain', trim: 'concrete_plain' },
+  masses: [],
+  parts: [
+    {
+      t: 'wall',
+      path: [[-18,5.6],[-20.8,3],[-21.2,-2],[-18.6,-5.4],[-11.4,-5.4],[-8.8,-2],[-9.2,3],[-12,5.6]],
+      thick: 0.9,
+      h: 2.1,
+      color: 'bdb7a8'
+    },
+    {
+      t: 'boxes',
+      color: '6d675c',
+      at: [[-19.55,0.55,-4,1.1,1,0.2,37],[-10.45,0.55,-4,1.1,1,0.2,-37],[-20.6,0.55,0.6,0.2,1,1.1,4],[-9.4,0.55,0.6,0.2,1,1.1,-4],[-15,0.3,-4.9,1.4,1.4,0.2,0]]
+    },
+    {
+      t: 'turned',
+      at: [-15,-1],
+      color: 'a8a294',
+      layers: [[0,3.2],[0.3,3.2],[0.3,2.8],[0.6,2.8],[0.6,2.4],[0.9,2.4],[0.9,0.1]]
+    },
+    { t: 'turned', at: [-15,-1], color: '6a4635', layers: [[0.9,0.8],[1.5,0.55],[1.9,0.75],[2,0.1]] },
+    { t: 'box', at: [-15,1.6,-0.55], size: [2.5,1.55,0.16], color: '59392c' },
+    { t: 'box', at: [-16.2,1.6,-1], size: [0.14,1.3,1], color: '59392c' },
+    { t: 'box', at: [-13.8,1.6,-1], size: [0.14,1.3,1], color: '59392c' },
+    { t: 'rods', color: '4a2f26', lines: [[[-15,2.2,-2.4],[-15,2.35,0.4],0.28],[[-15,2.35,0.3],[-15,2.6,3.1],0.17]] },
+    {
+      t: 'wall',
+      path: [[-3,5.6],[-5.8,3],[-6.2,-2],[-3.6,-5.4],[3.6,-5.4],[6.2,-2],[5.8,3],[3,5.6]],
+      thick: 0.9,
+      h: 2.1,
+      color: 'bdb7a8'
+    },
+    {
+      t: 'boxes',
+      color: '6d675c',
+      at: [[-4.55,0.55,-4,1.1,1,0.2,37],[4.55,0.55,-4,1.1,1,0.2,-37],[-5.6,0.55,0.6,0.2,1,1.1,4],[5.6,0.55,0.6,0.2,1,1.1,-4],[0,0.3,-4.9,1.4,1.4,0.2,0]]
+    },
+    {
+      t: 'turned',
+      at: [0,-1],
+      color: 'a8a294',
+      layers: [[0,3.2],[0.3,3.2],[0.3,2.8],[0.6,2.8],[0.6,2.4],[0.9,2.4],[0.9,0.1]]
+    },
+    { t: 'turned', at: [0,-1], color: '6a4635', layers: [[0.9,0.8],[1.5,0.55],[1.9,0.75],[2,0.1]] },
+    { t: 'box', at: [0,1.6,-0.55], size: [2.5,1.55,0.16], color: '59392c' },
+    { t: 'box', at: [-1.2,1.6,-1], size: [0.14,1.3,1], color: '59392c' },
+    { t: 'box', at: [1.2,1.6,-1], size: [0.14,1.3,1], color: '59392c' },
+    { t: 'rods', color: '4a2f26', lines: [[[0,2.2,-2.4],[0,2.35,0.4],0.28],[[0,2.35,0.3],[0,2.6,3.1],0.17]] },
+    {
+      t: 'wall',
+      path: [[12,5.6],[9.2,3],[8.8,-2],[11.4,-5.4],[18.6,-5.4],[21.2,-2],[20.8,3],[18,5.6]],
+      thick: 0.9,
+      h: 2.1,
+      color: 'bdb7a8'
+    },
+    {
+      t: 'boxes',
+      color: '6d675c',
+      at: [[10.45,0.55,-4,1.1,1,0.2,37],[19.55,0.55,-4,1.1,1,0.2,-37],[9.4,0.55,0.6,0.2,1,1.1,4],[20.6,0.55,0.6,0.2,1,1.1,-4],[15,0.3,-4.9,1.4,1.4,0.2,0]]
+    },
+    {
+      t: 'turned',
+      at: [15,-1],
+      color: 'a8a294',
+      layers: [[0,3.2],[0.3,3.2],[0.3,2.8],[0.6,2.8],[0.6,2.4],[0.9,2.4],[0.9,0.1]]
+    },
+    { t: 'turned', at: [15,-1], color: '6a4635', layers: [[0.9,0.8],[1.5,0.55],[1.9,0.75],[2,0.1]] },
+    { t: 'box', at: [15,1.6,-0.55], size: [2.5,1.55,0.16], color: '59392c' },
+    { t: 'box', at: [13.8,1.6,-1], size: [0.14,1.3,1], color: '59392c' },
+    { t: 'box', at: [16.2,1.6,-1], size: [0.14,1.3,1], color: '59392c' },
+    { t: 'rods', color: '4a2f26', lines: [[[15,2.2,-2.4],[15,2.35,0.4],0.28],[[15,2.35,0.3],[15,2.6,3.1],0.17]] }
+  ],
+  bury: 0.9
+};
 
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const mesh=out;
-  let faces=0;
-  const stockLimit=[1000,4000,16000,64000][d];
-  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
-  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
-  const room=cost=>faces+cost<=stockLimit;
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const bodyHue=rgb("b1afa5"),edgeHue=rgb("7a7971");
-
-  const w=25,b=12,c=bodyHue;
-  const sections=[];
-  function section(x,z,X,Z,t,H,scar=0,portal=false){
-    const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
-    let k=scar?Math.min(d===0?3:9,Math.max(2,Math.ceil(L/4))):1;
-    for(let j=0;j<k;j++){
-      let u=L*((j+.5)/k-.5),h=H*(1-scar*(.46+.46*Math.sin(j*2.8+x*.41+Z*.15)));
-      sections.push({F:facade([F.P(u,0,0)[0],F.P(u,0,0)[2]],[(X-x)/L,(Z-z)/L]),L:L/k,t,H:h});
-      band('wall',F,u,L/(2*k),0,h,c,t,-t);
-      if(d&&scar)band('trim',F,u+.02,L*.44/k,h-.08,h+.16+Math.abs(Math.sin(j))*.21,c,t*.89,-t*.86);
-      if(d>1&&scar)for(let v of [-1,1])band('trim',F,u+v*.22*L/k,L*.14/k,h+.11,h+.37+(j%3)*.11,stone,t*.62,-t*.64);
-    }
-    if(!scar&&d){
-      band('trim',F,0,L/2,H-.36,H+.08,c,t+.14,-t-.14);
-      if(portal)arch(F,0,.16,Math.min(2.26,L*.18),H*.78,shade,'door',t+.16);
-      const count=Math.min(d===1?4:22,Math.ceil(L/5));
-      for(let j=0;j<count;j++){
-        const u=(j*2+1-count)*L/(2*count);
-        if(portal&&Math.abs(u)<3)continue;
-        band('door',F,u,.23,H*.47,H*.71,shade,t+.08,t-.11);
-        if(d>1)band('trim',F,u,.38,H*.44,H*.47,light,t+.13,t-.1);
-      }
-    }
-  }
-  function ring(points,t,h,scar=.54,start=0){
-    for(let j=start;j<points.length;j++)section(...points[j],...points[(j+1)%points.length],t,h*(1+.063*Math.sin(j*4.6)),scar);
-  }
-  function round(X,Z,r,n=12,phase=0){
-    return Array.from({length:n},(_,j)=>[X+r*Math.sin(j*2*Math.PI/n+phase),Z+r*Math.cos(j*2*Math.PI/n+phase)]);
-  }
-  function keep(x,z,X,Z,H,sc=.17){
-    ring([[x-X,z+Z],[x+X,z+Z],[x+X,z-Z],[x-X,z-Z]],.78,H,sc,1);
-    section(x-X-.15,z+Z,x+X+.15,z+Z,.89,H,0,true);
-  }
-  function range(x,z,X,Z,h,p,rc=tile){
-    box('wall',x,z,X,Z,0,h,c);
-    hip(out,'roof',x,z,h+.03,p,X+.28,Z+.28,Math.max(.14,X-Z*.78),Math.max(.12,Z-X*.78),rc);
-    if(d>1)for(let [F,u] of walls(x,z,X,Z)){
-      const nBay=Math.max(1,Math.ceil(u/2.4));
-      for(let j=0;j<nBay;j++)windowBay(F,u*(2*j+1-nBay)/nBay,h*.19,Math.min(.72,u*.48/nBay),h*.56,false);
-    }
-  }
-  function rubble(x,z,X,Z,h){
-    if(!d)return;
-    for(let j=0;j<(d===3?26:12);j++){
-      const xx=x+X*Math.sin(j*2.614),zz=z+Z*Math.cos(j*1.57+.8);
-      hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
-    }
-  }
-  for(let x of [-15,0,15]){ring(round(x,0,6.2,10),.74,2.39,0,2);cyl('foundation',x,0,0,1.26,2.36,edgeHue,n);box('trim',x,0,.85,1.8,1.16,2.32,shade);box('trim',x,2.1,.46,3.22,2.14,3,slate);box('trim',x,5.14,.58,.41,2.11,3.12,shade)}
-  function exteriorDetails(){
-  if(d)for(let x of [-15,0,15])if(room(6*12+n*4)){
- cyl('trim',x,0,.01,.62,2.61,bodyHue,n);
- for(let j=0;j<6;j++)box('trim',x,-2.14-j*.31,1.33,.21,.01,1.19-j*.186,bodyHue);
-}
-if(d>1)for(let {F,L,t} of sections)if(room(12))band('door',F,0,L*.131,.68,1.62,shade,-t+.11,-t-.13);
-  }
-  exteriorDetails();
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

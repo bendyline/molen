@@ -1,7 +1,7 @@
 # Norwich Castle
 
-Norwich Castle. Square warm limestone keep with flat parapet, upper blind arcade bands and strengthened angles.
+Norwich Castle keep: a tall square block of cream limestone with flat buttress strips, tiers of small Norman blind arches above a plain lower storey, a battlemented parapet and a flagpole.
 
-Qualla norwich-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/norwich_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=norwich_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/norwich_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=norwich_castle`.

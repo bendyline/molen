@@ -1,7 +1,7 @@
 # Kezar Stadium
 
-Kezar running oval with low side terraces and the surviving masonry entrance arch.
+Kezar Stadium in Golden Gate Park: a red running track round a green field, two long low concrete bleachers, and at the east end the rebuilt stone entrance arch lettered Kezar Stadium.
 
-Qualla kezar-stadium-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/kezar_stadium/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kezar_stadium`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/kezar_stadium/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kezar_stadium`.

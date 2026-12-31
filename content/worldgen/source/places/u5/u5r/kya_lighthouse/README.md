@@ -1,11 +1,7 @@
 # Kya Lighthouse
 
-Kya light, a broad stepped cast-iron shaft on a battered block pedestal sunk into exposed rock.
+Kya Lighthouse: a stout orange-red iron tower with a glazed lantern room under a low cone roof, standing on a tall round base of rough grey stone blocks, with a domed concrete boathouse on the bare rock below.
 
-Qualla kya-lighthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u5/u5r/kya_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kya_lighthouse`.
-
-## Exterior revision
-
-A historic Norwegian archive view shows a broad blockwork pedestal with exposed stairs, a near cylindrical metal body and a sharp reduction to a narrower top stage below the glass lantern. The Norwegian archive exterior provides the stacked silhouette, stair and foundation courses. Qualla documents the 22.5 m height and red paint. Hidden sides, later alterations and smaller dimensions remain uncertain. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u5/u5r/kya_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kya_lighthouse`.

@@ -1,11 +1,7 @@
 # North Dakota Heritage Center
 
-North Dakota Heritage Center — 1-level study with atrium, glass.
+The North Dakota Heritage Center in Bismarck: a tall glass cube set corner-first in a forecourt of round sandstone concretions, flanked by rust-red metal boxes, flat white canopies and long blank walls of pale stone.
 
-Qualla north-dakota-heritage-center-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/cb/cb2/north_dakota_heritage_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=north_dakota_heritage_center`.
-
-## Exterior revision
-
-The entrance is marked by tall blue-green glass panels with fine vertical divisions, flanked by contrasting low pale solid walls. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/cb/cb2/north_dakota_heritage_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=north_dakota_heritage_center`.

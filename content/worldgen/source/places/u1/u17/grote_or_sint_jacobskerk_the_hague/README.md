@@ -1,11 +1,7 @@
 # Grote or Sint-Jacobskerk (The Hague)
 
-Grote or Sint-Jacobskerk (The Hague) — brick church with six-sided western tower and 93 m spire.
+Brick hall church with a row of steep side gables, each holding a large pointed window, a polygonal choir, a small white turret on the roof and a tall six-sided tower with a green two-tier lantern.
 
-Qualla grote-or-sint-jacobskerk-the-hague-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/grote_or_sint_jacobskerk_the_hague/models/generate.mjs`, then import and rebuild runtime levels with `--ids=grote_or_sint_jacobskerk_the_hague`.
-
-## Exterior revision
-
-A slender polygonal brick tower is pierced by a ring of tall narrow openings and tapers through a dark open upper stage. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/grote_or_sint_jacobskerk_the_hague/models/generate.mjs`, then import and rebuild runtime levels with `--ids=grote_or_sint_jacobskerk_the_hague`.

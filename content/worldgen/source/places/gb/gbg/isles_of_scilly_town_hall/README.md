@@ -1,7 +1,7 @@
 # Isles of Scilly Town Hall
 
-Isles of Scilly Town Hall in Penzance, United Kingdom. Town Hall in a dense waterfront grid. Window divisions estimated.
+The 1887 Town Hall of Hugh Town on St Mary’s: a granite hall with its gable end to the Parade, round-headed windows in two storeys, two small ones and a date stone in the gable, and a long plain slate roof.
 
-Qualla isles-of-scilly-town-hall-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gb/gbg/isles_of_scilly_town_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=isles_of_scilly_town_hall`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gb/gbg/isles_of_scilly_town_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=isles_of_scilly_town_hall`.

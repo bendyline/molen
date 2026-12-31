@@ -1,11 +1,7 @@
 # Dennis Severs' House
 
-Dennis Severs' House — Narrow brick townhouse with pale sash windows above vivid red ground shutters and an arched black street door.
+Dennis Severs' House at 18 Folgate Street in Spitalfields: a narrow dark red brick terrace house of 1724, with a black arched doorcase with a lantern, two ground-floor windows with red shutters and three storeys of white sash windows above.
 
-Qualla dennis-severs-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/dennis_severs_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dennis_severs_house`.
-
-## Exterior revision
-
-Narrow brick townhouse with pale sash windows above vivid red ground shutters and an arched black street door. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/107798228 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/dennis_severs_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dennis_severs_house`.

@@ -1,11 +1,7 @@
 # Castle of Bragança
 
-Castle of Bragança — Inner castle with square keep, cylindrical corner watchtowers and a walled oval approach.
+Castle of Braganca: a ring of grey-brown schist walls with many half-round crenellated turrets on the town hill, and the tall square granite keep with twin windows and four corner bartizans above the parapet.
 
-Qualla castle-of-braganca-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ez/ez7/castle_of_braganca/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_braganca`.
-
-## Exterior revision
-
-A long low crenellated circuit is dominated by a tall ochre square tower. Four small corner masses project from its upper perimeter. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ez/ez7/castle_of_braganca/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_braganca`.

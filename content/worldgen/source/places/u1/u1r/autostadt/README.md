@@ -1,11 +1,7 @@
 # Autostadt
 
-Twin 60 m glazed car towers, visible garage decks, radial colored cars and vertical lift tracks.
+The two glass car towers of the Autostadt in Wolfsburg: round steel frames with twenty floors of new cars, glazed all round under thin flat caps.
 
-Qualla autostadt-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1r/autostadt/models/generate.mjs`, then import and rebuild runtime levels with `--ids=autostadt`.
-
-## Exterior revision
-
-Two tall dark steel-gray glass cylinders with slim pale roof rims and narrow vertical seams are visible above the lower exhibition buildings. Visible massing and material values read from distant views. Bay spacing, offsets and fine decoration approximated on the existing site anchor. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1r/autostadt/models/generate.mjs`, then import and rebuild runtime levels with `--ids=autostadt`.

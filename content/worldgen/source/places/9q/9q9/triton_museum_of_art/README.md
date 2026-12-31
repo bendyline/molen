@@ -1,7 +1,7 @@
 # Triton Museum of Art
 
-Triton Museum of Art in Santa Clara, United States. Grey flat roof and pale planar wall with an inset glazed entry.
+The Triton Museum of Art in Santa Clara: low angular walls of pale stucco, an entrance between two overhanging slanted walls with the engraved name, two round columns in front and a glass pyramid on the roof.
 
-Qualla triton-museum-of-art-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/triton_museum_of_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=triton_museum_of_art`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/triton_museum_of_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=triton_museum_of_art`.

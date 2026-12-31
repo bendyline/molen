@@ -1,11 +1,7 @@
 # Skipton Castle
 
-Skipton Castle — 3-level study with parapet, keeps.
+Medieval castle above the Eller Beck: the gatehouse with four drum towers and the openwork motto DESORMAIS on its parapet stands 60 m in front of the main castle, which has drum towers round a small court, a long range with canted bays and an eight-sided tower at the east end. Only the gatehouse and the north wall appear in the photographs; the south side of the main castle follows the map outline and general knowledge.
 
-Qualla skipton-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/skipton_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=skipton_castle`.
-
-## Exterior revision
-
-A pair of round battlemented towers flanking the arched entrance. Rough grey-brown stone. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/skipton_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=skipton_castle`.

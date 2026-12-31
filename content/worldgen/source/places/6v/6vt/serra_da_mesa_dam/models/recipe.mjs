@@ -1,185 +1,86 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Serra da Mesa Dam: Serra da Mesa: a very high, long rock and clay embankment with a road on its crest and two broad pale benches on the downstream slope. No photograph of the dam itself; the number and height of the benches are estimated.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'serra_da_mesa_dam',
+  title: 'Serra da Mesa Dam',
+  anchor: [-48.30445006,-13.83417122],
+  heading: -123,
+  description: 'Serra da Mesa: a very high, long rock and clay embankment with a road on its crest and two broad pale benches on the downstream slope. No photograph of the dam itself; the number and height of the benches are estimated.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -947.6,
+    z: -311.3,
+    step: 31,
+    nx: 57,
+    h: [0.3,4.4,6.8,10.1,12.6,12,6.6,-5.8,-10.6,-7.5,-8.3,-9.1,-9.9,-10.6,-11.3,-11.9,-12.1,-12.2,-12.1,-12,-11.9,-11.9,-12,-12,-12,-11.9,-11.6,-11.3,-10.8,-10.4,-10.1,-10,-9.9,-10.1,-10.5,-11,-11.6,-12.1,-12.6,-12.9,-13.1,-13,-12.7,-12.3,-11.7,-11.3,-11,-10.9,-10.8,-10.8,-10.7,-10.6,-10.4,-10.1,-9.6,-8.9,-7.7,3.4,8.4,12.6,15.2,18.2,16.4,5.6,-5.9,-8.5,-7,-7.9,-8.8,-9.8,-10.8,-11.6,-12.1,-12.4,-12.5,-12.3,-12,-11.8,-11.7,-11.8,-11.8,-11.8,-11.6,-11.3,-10.9,-10.4,-9.9,-9.4,-9.1,-9.1,-9.2,-9.5,-10.1,-10.8,-11.6,-12.4,-13,-13.2,-13.2,-12.9,-12.5,-11.9,-11.4,-11,-10.8,-10.8,-10.8,-10.8,-10.8,-10.6,-10.6,-10.4,-9.9,-9.1,7.7,14.2,19.1,22.9,24.9,21.4,8,-4.5,-5.5,-6.6,-7.6,-8.7,-9.8,-10.8,-11.8,-12.4,-12.7,-12.6,-12.3,-12,-11.5,-11.4,-11.4,-11.4,-11.4,-11.2,-10.9,-10.4,-9.8,-9.2,-8.6,-8.2,-8,-8,-8.3,-8.9,-9.6,-10.6,-11.6,-12.4,-12.9,-13.2,-13,-12.6,-12.1,-11.5,-11,-10.8,-10.6,-10.6,-10.6,-10.7,-10.8,-10.8,-10.9,-10.6,-10.2,11.8,17.8,23.3,27.1,29.1,22.7,7.8,-3.9,-4.8,-6.2,-7.4,-8.5,-9.8,-10.9,-11.8,-12.4,-12.7,-12.5,-12.1,-11.4,-11,-10.9,-10.9,-11,-10.9,-10.8,-10.4,-9.9,-9.2,-8.5,-7.8,-7.3,-6.9,-6.8,-6.9,-7.4,-8.1,-9.1,-10.2,-11.3,-12.2,-12.7,-12.8,-12.5,-12.1,-11.4,-10.9,-10.6,-10.3,-10.3,-10.4,-10.5,-10.7,-10.9,-11.1,-11.1,-11,14.7,20.5,26.7,29.5,28.3,17.8,6.7,-2.3,-3.9,-5.3,-6.8,-8.1,-9.4,-10.5,-11.5,-12.1,-12.2,-12,-11.4,-10.5,-10.3,-10.2,-10.3,-10.4,-10.5,-10.4,-10.2,-9.6,-8.8,-8,-7.2,-6.6,-6.1,-5.8,-5.8,-6,-6.6,-7.4,-8.6,-9.8,-10.9,-11.7,-12,-11.9,-11.6,-11,-10.4,-10.1,-9.8,-9.8,-9.8,-10,-10.2,-10.5,-10.8,-11,-11.1,16.1,22,29.2,29.1,24.3,10.9,0.2,-4.7,-2.5,-4.3,-5.9,-7.4,-8.7,-9.9,-10.8,-11.3,-11.3,-11,-10.1,-9.6,-9.5,-9.5,-9.8,-10,-10.3,-10.3,-10,-9.6,-8.8,-8,-7.2,-6.4,-5.9,-5.4,-5,-5.1,-5.4,-6.1,-7.1,-8.3,-9.4,-10.3,-10.9,-11.1,-10.8,-10.3,-9.7,-9.3,-9,-8.9,-9,-9.2,-9.5,-9.8,-10.3,-10.7,-10.9,19.9,25.1,28.7,25.4,18.6,4.9,-3.7,-4.5,-1.2,-3,-4.8,-6.4,-7.7,-8.9,-9.7,-10.1,-10.1,-9.4,-8.9,-8.7,-8.6,-8.9,-9.3,-9.9,-10.3,-10.5,-10.4,-10,-9.4,-8.6,-7.9,-7.2,-6.6,-5.9,-5.4,-5.1,-5.1,-5.4,-6.1,-7.1,-8,-8.9,-9.5,-9.7,-9.6,-9.2,-8.7,-8.2,-7.9,-7.8,-7.8,-8.1,-8.5,-8.9,-9.5,-10,-10.5,24.2,27.3,27.8,23.6,14.8,2.1,-7,-8.9,-7.3,-1.3,-3.5,-5.3,-6.7,-7.7,-8.4,-8.8,-8.6,-8.1,-7.9,-7.8,-8,-8.5,-9.2,-10.1,-10.8,-11.2,-11.4,-11.3,-10.8,-10.4,-9.7,-9.1,-8.4,-7.7,-6.9,-6.2,-5.9,-5.8,-6,-6.6,-7.3,-7.8,-8.2,-8.4,-8.2,-7.8,-9.9,-7.2,-6.4,-6.6,-6.5,-6.8,-7.3,-7.8,-8.5,-9.2,-9.9,27.6,28.8,27,22.4,10.9,-1.3,-9.7,-11.1,-8.4,-5,-6.1,-4.4,-5.5,-5.1,-7.1,-6.7,-7.1,-7,-6.9,-7.2,-10.2,-8.7,-10.3,-10.2,-10.8,-11.7,-10.2,-11.9,-13.7,-10.1,-8.3,-12.6,-12.3,-10.2,-9.6,-9.2,-7,-7.7,-7.3,-7.3,-7.3,-7.4,-7.4,-7.4,-7.7,-7.5,-8.4,-7.9,-9.1,-5.1,-5.2,-5.5,-6,-6.6,-7.4,-8.3,-9.2,31.5,27.8,26.6,20.8,7.9,-1.9,-6.9,-7.1,-5.4,-3.9,-3.8,-4.5,-3.9,-1.6,-1.7,-4,-2.5,-8.1,-8.3,-9.8,-7,-4.8,-7.5,-6.1,-3.2,-5.1,-4.3,-4.7,0.2,3.5,2.2,7,2,3.3,-1.6,-4.2,3.4,2.1,-10,-5.2,-0.1,-4.3,-4.4,-4.9,-5.6,-3.5,-4.1,-1.9,-4.5,-4.5,-3.7,-4.1,-4.6,-5.3,-6.3,-7.3,-8.3,37.3,31,28.4,19.8,7.9,-1.3,-7.1,-7.1,-4.7,-5.4,-6,-4.1,-3.3,-1.5,0.1,-0.3,0,-3.3,-0.9,-2.8,1.7,2.4,-59.3,-63.6,-73.8,-91.1,-108.6,-115.8,-117.9,-115.3,-113.2,-114.1,-113.5,-111.3,-107.3,-97.4,-84.5,-75.6,-68.9,-59.9,-52.2,6.7,5.9,6.2,1.8,1.2,-0.9,2.4,2.9,2.1,0.2,-1,-3,-3.8,-4.9,-6.1,-7.3,42.1,36.6,29.5,17.8,7.9,-0.7,-7.1,-7.6,-4.4,-4.7,-4.2,-3,-0.1,1.8,3.6,3.9,-48.5,-51.3,-54.4,-56.9,-58.1,-57.9,-59.3,-63.4,-73.4,-90.5,-108.3,-115.7,-118,-115.4,-113.2,-114.1,-113.6,-111.3,-107.4,-97.7,-84.9,-75.8,-69.1,-60.2,-52.4,-47.8,-41.9,-32.1,-16,-3.7,1.1,7.6,10.8,9.9,3.6,1.7,-0.8,-2,-3.2,-4.4,-5.8,43.8,38.4,29.2,17.2,9.4,1.9,-5,-4,-2.1,-0.1,0.3,1.2,-40.2,-40.7,-42.8,-45.5,-48.4,-51.2,-54.3,-56.8,-58.1,-57.9,-59.3,-63.1,-73.1,-89.8,-107.9,-115.6,-118,-115.5,-113.2,-114.1,-113.6,-111.4,-107.6,-98.1,-85.2,-76,-69.3,-60.5,-52.5,-47.9,-42.1,-32.5,-16.4,-3.8,1,8.4,14,13.9,9.2,8.6,14.7,3.5,-1.3,-2.3,-3.8,45.6,38,28.3,20.6,15,8.8,1.9,0.5,0.9,-27.2,-32.7,-37.3,-40.1,-40.7,-42.7,-45.4,-48.3,-51.1,-54.2,-56.7,-58.1,-57.8,-59.2,-62.8,-72.8,-89.2,-107.6,-115.5,-118,-115.6,-113.2,-114.1,-113.7,-111.5,-107.8,-98.4,-85.5,-76.2,-69.5,-60.8,-52.7,-48,-42.3,-32.9,-16.9,-5.6,0.6,6.6,12.3,13.5,12.7,12.3,11.9,8.7,3.9,1.6,-1.1,47.2,38.7,29.7,23.5,14.8,8.4,4.4,-22.1,-23.8,-27.1,-32.6,-37.2,-40.1,-40.7,-42.6,-45.3,-48.2,-51,-54.2,-56.7,-58.2,-57.8,-59.2,-62.6,-72.5,-88.5,-107.2,-115.4,-118,-115.7,-113.2,-114,-113.7,-111.5,-108,-98.8,-85.8,-76.4,-69.7,-61.1,-52.8,-48.2,-42.5,-33.3,-17.7,-8.3,0.6,7.3,12.4,14.7,15.2,16.6,14.8,11.6,9.3,4.4,1.7,46.3,38.2,33.1,27.3,-11.8,-22.9,-21.3,-22.1,-23.7,-27,-32.4,-37.1,-40,-40.6,-42.5,-45.3,-48.2,-51,-54.1,-56.6,-58.2,-57.7,-59.2,-62.3,-72.2,-87.8,-106.9,-115.3,-118,-115.8,-113.3,-114,-113.8,-111.6,-108.1,-99.1,-86.3,-81.1,-74.1,-66.2,-56.9,-49.2,-42.7,-33.7,-18.2,-7.3,0.5,8.2,12.4,15.3,17.8,20.7,22,19.4,18.4,12.3,7.4,41.9,35.2,32.2,24.6,-10.6,-22.9,-21.3,-22.1,-23.6,-26.9,-32.2,-36.9,-40,-40.6,-42.5,-45.2,-48.1,-50.9,-54,-56.5,-58.2,-57.6,-59.2,-62,-71.9,-87.2,-106.5,-115.2,-118.1,-115.9,-113.3,-114,-113.8,-111.6,-108.3,-100.7,-95.9,-88.1,-79.7,-69.3,-58.6,-49.3,-42.9,-34.1,-18.5,-7.4,0.3,8,13.2,15,19.2,22.9,26.7,25,24.7,21.4,16.4,34.4,28.8,26.7,20.6,-9.4,-22.9,-21.3,-22.1,-23.5,-26.8,-32.1,-36.8,-39.9,-40.6,-42.4,-45.1,-48,-50.8,-53.9,-56.4,-58.2,-57.6,-59.1,-61.8,-71.6,-86.6,-106.1,-115.1,-118,-116.1,-113.3,-113.9,-113.9,-111.7,-109.5,-106.8,-100.5,-90.4,-80.3,-68.5,-57.9,-48.6,-43.1,-34.5,-19,-6.7,-0.5,7.7,12.8,14.2,17.8,20.8,23.1,23.6,26.9,28,25.7,27.3,21.2,17.5,9.1,-8.2,-23,-21.2,-22.1,-23.4,-26.7,-31.9,-36.7,-39.9,-40.6,-42.3,-45.1,-47.9,-50.7,-53.8,-56.3,-58.2,-57.5,-59.1,-61.6,-71.3,-85.9,-105.8,-115,-118,-116.2,-113.4,-116,-116.1,-115.2,-113,-106.9,-100,-89.8,-78.1,-66.8,-56.9,-48.7,-43.3,-34.8,-19.5,-9.1,-0.6,7.5,13.4,13.7,15.1,15.9,19.2,21.3,27.4,30.8,30.4,17.4,11.9,6.8,-0.8,-7.1,-23,-21.2,-22.1,-23.3,-26.6,-31.7,-36.5,-39.8,-40.6,-42.2,-45,-47.8,-50.6,-53.7,-56.2,-58.2,-57.4,-59.1,-61.4,-71,-85.3,-105.4,-114.8,-117.9,-116.3,-113.4,-114.6,-115.4,-114.6,-111.8,-104.7,-96.8,-88.2,-75,-65.2,-56.6,-48.9,-43.5,-35.2,-22,-9,-0.1,7.2,13.9,17.2,16.1,14.7,18.6,23.7,29.8,34.9,36.5,3.8,2.3,-2.2,-6.8,-10.3,-23.1,-21.2,-22,-24.9,-27.9,-31.6,-36.4,-39.8,-41.8,-44.9,-44.9,-47.7,-50.5,-53.6,-56.1,-58.3,-57.4,-59.1,-61.3,-70.7,-84.7,-104.9,-114.7,-117.9,-116.4,-113.5,-113.8,-115.2,-115.1,-111.2,-103.5,-94.7,-85.8,-74.7,-63.1,-54.5,-49,-43.7,-35.6,-20.9,-7.8,-0.3,7,13.8,19.1,21.8,21.7,25.1,29.3,33.6,40.4,42,-3.9,-4.9,-8.4,-11.5,-12.2,-23.1,-21.2,-22,-24.8,-29,-32.1,-36.3,-39.7,-41,-42.8,-44.9,-47.6,-50.4,-53.4,-56,-58.3,-57.3,-59,-61.1,-70.4,-84,-104.3,-114.5,-117.8,-116.5,-113.5,-114,-114.1,-113.2,-110.2,-101.7,-91.1,-80.8,-73.2,-63.3,-54.2,-49.2,-43.9,-35.9,-21,-5.9,-0.4,6.7,13.7,18.9,25,28.8,30.8,34.4,40,48,48.6,-12,-16.4,-19.5,-19.4,-18,-23.2,-21.7,-22.7,-24,-27.6,-31.9,-36.2,-39.7,-40.6,-42,-44.8,-47.5,-50.3,-53.3,-55.9,-58.3,-57.3,-59,-60.9,-70.2,-83.5,-103.8,-114.3,-117.9,-117.1,-113.8,-113.6,-114,-112.1,-109.3,-101.5,-86.7,-76.2,-69.4,-62.1,-53.1,-48.3,-43.3,-37.7,-24,-9.6,-1.8,6,11.5,17.4,23,28.7,32.9,38.9,45.8,52.9,56.9,-26.6,-32.8,-36,-34.4,-29.8,-26.8,-22.7,-21.3,-22,-25.2,-29.9,-35.3,-39.5,-41.4,-43.6,-45.8,-49.1,-52,-55.8,-59.2,-63.8,-66.5,-67.2,-70.5,-77,-87.7,-102.4,-113.8,-119.2,-118.8,-113.3,-111.3,-115.1,-113,-108.1,-99.2,-85.8,-74.1,-64.5,-56.2,-50.1,-46.3,-42.6,-38.2,-27.5,-16.6,-7.3,3.4,12.3,15.4,21.1,29.5,36.2,43.3,49.3,56.7,61.5,-36.5,-44.5,-49.1,-47.8,-41.5,-34.5,-27.2,-21.5,-21.9,-26.2,-31,-32.9,-36.4,-40.8,-44.3,-46.9,-50.3,-54.8,-61.6,-66.7,-70.2,-72,-72.8,-77.5,-85.3,-94.2,-105.3,-114.4,-117.9,-115.3,-112.5,-113.1,-116.2,-113.5,-105.6,-92.1,-81.8,-71.5,-57.5,-50.1,-48.2,-47.4,-43.4,-38.9,-31.8,-22.2,-13,-1.9,9.2,15.9,21.6,31.4,39.3,47.6,54.2,60.2,64.7]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "serra_da_mesa_dam",
-  "title": "Serra da Mesa Dam",
-  "description": "Long clay and rock dam with broad angled shoulder and pale horizontal benches.",
-  "anchor": [
-    -48.30445006,
-    -13.83417122
-  ],
-  "heading": -123,
-  "estimates": [
-    "Offset from the story by 147 m east and 579 m south using the mapped reference. Local X heads -123 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  masses: [],
+  parts: [
     {
-      "url": "https://qualla.com/a/serra-da-mesa-dam-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Serra da Mesa Dam article coordinate -48.30581,-13.82897. 154 m rock and clay dam. The article pin is at buildings north of the dam. Model shifted to the straighter reservoir margin and published dam coordinates."
+      t: 'dam',
+      type: 'embankment',
+      path: [[-833.3,157.6],[-710.5,106.2],[-591.7,62.9],[-484.2,31.3],[-356.1,4.8],[-33.8,-23.2],[237.9,-10.1],[453.7,19.2],[509.4,36.3],[590.4,80.5],[687,113.5]],
+      down: [-37.6,333.3],
+      y: 1,
+      h: 154,
+      walk: 12,
+      batter: 1.6,
+      up: 1.8,
+      color: '8c7b66',
+      road: 'b49a76',
+      parapet: false
     },
     {
-      "url": "https://en.wikipedia.org/?curid=28867714",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Serra da Mesa Dam."
+      t: 'dam',
+      type: 'embankment',
+      path: [[-833.3,157.6],[-710.5,106.2],[-591.7,62.9],[-484.2,31.3],[-356.1,4.8],[-33.8,-23.2],[237.9,-10.1],[453.7,19.2],[509.4,36.3],[590.4,80.5],[687,113.5]],
+      down: [-37.6,333.3],
+      y: -38,
+      h: 116,
+      walk: 148,
+      batter: 1.6,
+      up: 1.8,
+      color: '8c7b66',
+      road: 'bda98a',
+      parapet: false,
+      cut: false
     },
     {
-      "url": "https://www.openstreetmap.org/way/1086946418",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185459035250, Rio Tocantins bounds -617, -10, -120, 1033 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://en.wikipedia.org/wiki/Serra_da_Mesa_Dam",
-      "license": "Wikimedia contributors, CC BY-SA. Factual reference only.",
-      "facts": "1,500 m across. Dam location 13.83417 S, 48.30444 W."
+      t: 'dam',
+      type: 'embankment',
+      path: [[-833.3,157.6],[-710.5,106.2],[-591.7,62.9],[-484.2,31.3],[-356.1,4.8],[-33.8,-23.2],[237.9,-10.1],[453.7,19.2],[509.4,36.3],[590.4,80.5],[687,113.5]],
+      down: [-37.6,333.3],
+      y: -78,
+      h: 76,
+      walk: 296,
+      batter: 1.6,
+      up: 1.8,
+      color: '8c7b66',
+      road: 'bda98a',
+      parapet: false,
+      cut: false
     }
   ],
-  "camera": [
-    0.47,
-    0.42
-  ]
+  bury: 2.5
 };
-const form={"length":1500,"height":154,"width":15,"curve":0,"toe":1.87,"gates":0,"bay":0,"color":"b99977"};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[998,3980,15950,63950][d],room=n=>limit-used>=n;
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- const {length:L,height:H,width:w,curve:q,toe:T0,gates:m,bay,color}=form;
- const toe=w/2+T0*H,front=x=>q*(2*x/L)**2,point=x=>[x,0,front(x)];
- const n=q?[12,21,38,55][d]:2,p=Array.from({length:n+1},(_,i)=>point(L*(i/n-.5)));
- sweep(out,p,[[toe,-H],[-(T0>1.4?w*.62+H*.96:w*.62),-H],[-w/2,-.22],[w/2,-.22]],'base',[I,A,S,C(color)]);
- ribbon(out,p,'base',w,0,-.3,.11,S);
- for(let s of sides)ribbon(out,p,'stone',.45,w*s*.479,-.1,.84,P);
- if(m){
- const h=Math.min(H*.23,12);
- for(let i=0;i<m;i++){
- let x=(i-(m-1)*.5)*bay,z=front(x)+w*.51;
- b(x,-h,z+T0*h*.68,bay*.9,h+.2,T0*h+.91,G,'steel');
- b(x,.1,z-1,bay*.96,1,1.32,Y,'steel');
- if(d)for(let j=1;j<6;j++)b(x,-h*j/6,z+T0*h*1.17+.49,bay*.91,.25,.29,A,'steel')
- }
- for(let i=0;i<=m;i++){
- let x=(i-m*.5)*bay,z=front(x)+w*.47;
- b(x,-h-1,z+T0*h*.5,1.6,h+4,T0*h*1.6+2.66,P);
- f(x,-h,z+T0*h*1.15,x,-H+.7,z+H*T0*1.06,1.86,H*.07,A,'base');
- }
- }
- if(d){
- const k=d===1?20:d===2?46:112;
- for(let i=0;i<k;i++){
- let x=L*((i+.5)/k-.5),z=front(x);
- for(let s of sides)b(x,.62,z+s*w*.47,.16,.58,.16,K,'steel');
- if(T0<1.4&&Math.abs(x)>m*bay*.54)f(x,-.55,z+w*.507,x,-H,z+toe,.23,.22,I,'base');
- }
- for(let s of sides)ribbon(out,p,'steel',.13,s*w*.47,1.16,1.29,K)
- }
-for(let i=1;i<7;i++){let y=H*i/7;b(0,-y,w/2+y*T0,L-.12,1.22,7.66,i%2?T:U)}b(L*.36,0,0,13,6,11,W);b(-L*.4,0,0,18,4,10,W)
- // Crest edging, gate operating frames and the rhythm of the concrete lifts.
- const railTone=C('917554'),qPoint=(x,y,z)=>{const a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,front(x)+cos(a)*z]};
- const lower=-.22,pitch=T0;
- const lay=(cost,phase,build)=>{if(room(cost))build()};
- const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
- if(d){
-  for(let side of sides)lay(8*p.length,0,()=>ribbon(out,p,'steel',.163,side*w*.482,.863,.942,railTone));
-  const gateLeft=-m*bay*.5;
-  for(let k=0;k<m;k++){
-   const center=gateLeft+(k+.5)*bay;
-   for(const s of sides)lay(36,1,()=>{
-    const z=w*.47,top=2.43;
-    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
-    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
-    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
-   })
-  }
-  for(let i=0;i<numPosts;i++){
-   const x=L*((i+.5)/numPosts-.5);
-   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
-  }
-  // Vary neighbouring cast panels or bands of exposed fill.
-  const courses=Math.min([0,3,7,27][d],Math.ceil(H/1.16)),bays=Math.min([0,19,58,168][d],Math.ceil(L/3.42));
-  const material=C('b99977');
-  for(let j=0;j<courses&&room(12);j++)for(let i=0;i<bays&&room(12);i++){
-   const u=L*((i+.5)/bays-.5);
-   if(m&&Math.abs(u)<(m*bay+L/bays)*.52)continue;
-   const v=(j+.5)/courses,dx=L*.499/bays,y=lower-(H+lower)*v,z=w*.5+pitch*H*v;
-   const factor=.945+.14*sin(j*63+i*22);
-   const thick=Math.min(1.02,(H+lower)*.941/courses);
-   const near=qPoint(u-dx,y,z),far=qPoint(u+dx,y,z)
-   if(Math.hypot(near[0]-far[0],near[2]-far[2])>.16)beam(out,'base',near,far,.31,thick,material.map(x=>x*factor))
-  }
- }
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

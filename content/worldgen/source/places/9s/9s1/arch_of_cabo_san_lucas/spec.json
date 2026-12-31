@@ -10,7 +10,7 @@
     "longitude": -109.89453,
     "latitude": 22.876
   },
-  "visualBrief": "El Arco and the last exposed granite ribs of the peninsula. The rock bridge is open at water level between a broad buttress and a narrower seaward tower.",
+  "visualBrief": "El Arco, the natural arch at the last point of Baja California: pale jointed granite with a round sea opening, a split tower on the seaward side and the high cliffs of Land's End rising inland.",
   "referencePages": [
     "https://qualla.com/a/arch-of-cabo-san-lucas-wp",
     "https://qualla.com/arch-of-cabo-san-lucas/",
@@ -24,96 +24,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "granite": {
+      "wall": {
         "slot": "wall",
-        "graph": "stone_sandstone_raw",
-        "roughness": 0.96,
+        "graph": "stone_granite",
+        "roughness": 0.86,
         "metallic": 0
       },
-      "sea": {
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
         "slot": "roof",
-        "graph": "concrete_plain",
-        "roughness": 0.29,
+        "graph": "slate",
+        "roughness": 0.8,
         "metallic": 0
       },
-      "reef": {
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
         "slot": "trim",
-        "graph": "stone_sandstone_raw",
-        "roughness": 0.96,
+        "graph": "stone_limestone_raw",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 2.04,
     "module": "content/worldgen/source/places/9s/9s1/arch_of_cabo_san_lucas/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "granite": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "stone_granite",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "sea": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
-            "graph": "concrete_plain",
-            "roughness": 0.29,
+            "graph": "slate",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "reef": {
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.64
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "granite": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "stone_granite",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "sea": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
-            "graph": "concrete_plain",
-            "roughness": 0.29,
+            "graph": "slate",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "reef": {
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.23
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "granite": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "stone_granite",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "sea": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
-            "graph": "concrete_plain",
-            "roughness": 0.29,
+            "graph": "slate",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "reef": {
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -122,51 +362,39 @@
     }
   },
   "limitations": [
-    "The arch axis is estimated from the mapped narrows and coastal rock. The DEM is too coarse to resolve the span. A 17 m opening, 13 m headroom and 28 m seaward crest approximate the proportions in the open photograph.",
-    "The side fractures, foam, wet rock band and coastal relief over the DEM are interpretations. The model shows the arch at a wet stage.",
-    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -88,
-      -9,
-      -84
+      -78.92620849609375,
+      -6.018702983856201,
+      -33.9708137512207
     ],
     "max": [
-      88,
-      70.29866790771484,
-      84
+      14.456792831420898,
+      58.071929931640625,
+      12.7826509475708
     ]
   },
   "size": [
-    176,
-    79.29866790771484,
-    168
+    93.38300132751465,
+    64.09063291549683,
+    46.753464698791504
   ],
   "mesh": {
-    "triangles": 56186,
-    "vertices": 168558,
-    "materials": 3,
-    "bytes": 6744728,
-    "sha256": "sha256:9fe9621afee5cf0f90fe2776e2de5de6d46220d5ca534fb2bae441043dddb2f0"
+    "triangles": 29568,
+    "vertices": 88704,
+    "materials": 1,
+    "bytes": 3549696,
+    "sha256": "sha256:f9fc0847fc361b848ffb0fdf7d0f08e172234f218b4422f62c015e61a513b09e"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -174,42 +402,42 @@
     {
       "name": "overview",
       "position": [
-        105.79189513556543,
-        129.20933395385742,
-        172.55096326484394
+        -7.33,
+        34.4,
+        -127.75
       ],
       "lookAt": [
-        0,
-        30.649333953857422,
-        0
+        -32.23,
+        26.03,
+        -10.59
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        21.787644849003783,
-        74.64933395385742,
-        217.14970903027634
+        60.18,
+        46.25,
+        -98.67
       ],
       "lookAt": [
-        0,
-        30.649333953857422,
-        0
+        -32.23,
+        26.03,
+        -10.59
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        36.61385487951164,
-        280.5693339538574,
-        35.55991044507932
+        -52.92,
+        147.34,
+        -117.85
       ],
       "lookAt": [
-        0,
-        30.649333953857422,
-        0
+        -32.23,
+        26.03,
+        -10.59
       ],
       "fov": 50
     }
@@ -219,12 +447,12 @@
     "scale": 1,
     "focus": {
       "center": [
-        0,
-        30.649333953857422,
-        0
+        -32.2347072415504,
+        26.02661390825589,
+        -10.594081513175048
       ]
     },
-    "cameraYaw": 0.10000000000000003
+    "cameraYaw": 2.7321531433504735
   },
   "geographicProposal": {
     "reviewSurface": "water"

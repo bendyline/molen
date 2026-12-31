@@ -1,11 +1,7 @@
 # Balvaird Castle
 
-Balvaird Castle — L-plan stone tower house with stair turret, projecting caphouse and attached wing.
+Balvaird Castle in the Ochil Hills: a tall L-plan tower house of brown and reddish rubble with small windows, a corbelled parapet, a cap-house and square chimney stacks, beside broken courtyard walls with a round-holed gable.
 
-Qualla balvaird-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/balvaird_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=balvaird_castle`.
-
-## Exterior revision
-
-A tall compact brown-grey stone tower with sparse small openings and two high square chimney stacks. A lower wall and gate return to one side. Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/balvaird_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=balvaird_castle`.

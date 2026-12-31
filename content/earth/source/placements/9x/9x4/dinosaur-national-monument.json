@@ -3,66 +3,52 @@
   "title": "Dinosaur National Monument",
   "asset": "molen.worldgen.structure.dinosaur_national_monument",
   "anchor": [
-    -108.9899,
-    40.5218
+    -109.3012539,
+    40.4405477
   ],
-  "heading": 0,
+  "heading": -0.196897,
   "orientation": "fixed",
-  "datum": "sea-level",
-  "elevation": 1551.2,
+  "datum": "terrain",
+  "elevation": 0,
   "bounds": [
-    -109.01471657055174,
-    40.50293546532519,
-    -108.96508342944827,
-    40.54066453467481
+    -109.30167282728608,
+    40.44035721312375,
+    -109.30078865445621,
+    40.44073616188766
   ],
   "minLevel": 10,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/#map=14/40.521800/-108.989900",
-  "note": "Dinosaur National Monument. Braided dark water curves sharply around pale ribbed fins, with rust-red exposures on southern slopes. Regional context within the national monument only. Tan and pale banded badlands characterize this park. Focus on folded canyon terrain at Echo Park and the Green and Yampa confluence. Terrain study of the 4200 m square around the anchor. Surface colours, vegetation limits and unresolved rock faces are approximated. Small structures are outside this relief study.",
-  "groundCutout": {
+  "replaceFootprint": true,
+  "buildingCutout": {
     "outline": [
       [
-        -2083.2,
-        -2083.2
+        -31.54,
+        -12.49
       ],
       [
-        2083.2,
-        -2083.2
+        31.56,
+        -12.63
       ],
       [
-        2083.2,
-        2083.2
+        31.55,
+        12.5
       ],
       [
-        -2083.2,
-        2083.2
+        -31.6,
+        12.43
       ]
     ],
-    "basis": "Continuous measured relief. The shared 36-segment edge follows the terrain apron at every level of detail."
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
   },
-  "waterCutout": {
-    "outlines": [
-      [
-        [
-          -2083.2,
-          -2083.2
-        ],
-        [
-          2083.2,
-          -2083.2
-        ],
-        [
-          2083.2,
-          2083.2
-        ],
-        [
-          -2083.2,
-          2083.2
-        ]
-      ]
+  "source": "https://www.openstreetmap.org/way/224548446",
+  "note": "Quarry Exhibit Hall of Dinosaur National Monument: a glass hall built against the bone quarry between two tilted ridges, under a lopsided butterfly roof that falls from the high glazed long side to a valley and turns up again at the back. Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "terrainReference": {
+    "anchor": [
+      -109.3012539,
+      40.4405477
     ],
-    "basis": "Mapped water surfaces are included in the relief mesh."
+    "modelHeight": 0,
+    "basis": "Fit local zero at the model’s own spot to the terrain."
   }
 }

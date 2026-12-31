@@ -1,11 +1,7 @@
 # Crystal Springs Dam
 
-Lower Crystal Springs Dam with its sweeping concrete face, widened central spillway, open gap below the newer Skyline Boulevard deck and broad reservoir-side path.
+Lower Crystal Springs Dam: the curved gravity dam of stained concrete blocks with its stepped downstream face, a smooth lower spillway in the middle and Skyline Boulevard on paired columns above the old crest. Step height, batter, spillway width and column spacing are estimates.
 
-Qualla crystal-springs-dam-wp. 8 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/lower_crystal_springs_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lower_crystal_springs_dam`.
-
-## Exterior revision
-
-Dark weathered curved concrete face with lighter descending streaks and banks of closely spaced pale supports below the raised road deck. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/lower_crystal_springs_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lower_crystal_springs_dam`.

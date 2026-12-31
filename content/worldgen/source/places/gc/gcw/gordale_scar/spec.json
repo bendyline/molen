@@ -10,7 +10,7 @@
     "longitude": -2.1308333333333,
     "latitude": 54.071944444444
   },
-  "visualBrief": "Gordale Scar. Winding limestone cleft with a cascade between pale walls.",
+  "visualBrief": "Gordale Scar: a small beck falls between tall limestone walls.",
   "referencePages": [
     "https://qualla.com/a/gordale-scar-wp",
     "https://www.openstreetmap.org/#map=15/54.071944444444/-2.1308333333333",
@@ -25,72 +25,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "rock": {
+      "wall": {
         "slot": "wall",
-        "graph": "stone_sandstone_raw",
-        "roughness": 0.96,
+        "graph": "gravel",
+        "roughness": 0.86,
         "metallic": 0
       },
-      "river": {
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
         "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
         "graph": "concrete_plain",
-        "roughness": 0.34,
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.6,
     "module": "content/worldgen/source/places/gc/gcw/gordale_scar/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "rock": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "river": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.34,
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.48
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "rock": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "river": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.34,
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.17
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "rock": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "river": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.34,
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -99,47 +363,49 @@
     }
   },
   "limitations": [
-    [
-      "The ravine and stream follow the mapped channel. Steep banks tightened to recover the narrow passage at this resolution. Ledge spacing and the plunge profile are estimates."
-    ],
-    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+    "Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -356,
-      -65,
-      -290
+      -44.26654052734375,
+      -6.025099754333496,
+      -112.28971099853516
     ],
     "max": [
-      356,
-      71.5,
-      290
+      66.04781341552734,
+      20.641738891601562,
+      -10.835281372070312
     ]
   },
   "size": [
-    712,
-    136.5,
-    580
+    110.3143539428711,
+    26.66683864593506,
+    101.45442962646484
   ],
   "mesh": {
-    "triangles": 64000,
-    "vertices": 192000,
-    "materials": 2,
-    "bytes": 7681928,
-    "sha256": "sha256:b8d7c65a49ae5d7c2c2a3dd7d3e02a272a57f54cdf910cc806ed5d4141d0cf50"
+    "triangles": 32272,
+    "vertices": 93348,
+    "materials": 3,
+    "bytes": 3750248,
+    "sha256": "sha256:f01b16726b92dc77c98756d86cffcf3afebecce29ab8a571fc9af49c83ad2aa9"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "ref": "matgraph:molen.worldgen.material.gravel",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "roof",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -147,56 +413,56 @@
     {
       "name": "overview",
       "position": [
-        -475.7515894479454,
-        345.01,
-        666.4036803152827
+        -49.31,
+        29.89,
+        87.43
       ],
       "lookAt": [
-        0,
-        3.25,
-        0
+        10.89,
+        7.31,
+        -61.56
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -774.462781214031,
-        181.25,
-        423.8920793247122
+        -122.46,
+        32.67,
+        27.11
       ],
       "lookAt": [
-        0,
-        3.25,
-        0
+        10.89,
+        7.31,
+        -61.56
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -74.66635439212534,
-        1014.29,
-        192.50695032073398
+        12.87,
+        144.48,
+        61.93
       ],
       "lookAt": [
-        0,
-        3.25,
-        0
+        10.89,
+        7.31,
+        -61.56
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": -65,
-    "scale": 5,
+    "scale": 1,
     "focus": {
       "center": [
-        0,
-        3.25,
-        0
+        10.890637162835354,
+        7.308319293464314,
+        -61.562495573351924
       ]
     },
-    "cameraYaw": -1.07
+    "cameraYaw": -0.5839724354387525
   }
 }

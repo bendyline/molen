@@ -1,7 +1,7 @@
 # National Science and Media Museum
 
-National Science and Media Museum in City of Bradford, United Kingdom. Glass curtain wall with a stacked white frame at the public entrance.
+Museum with a curved glass front lettered Science + Media Museum before pale stone blocks.
 
-Qualla national-science-and-media-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/national_science_and_media_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_science_and_media_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/national_science_and_media_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_science_and_media_museum`.

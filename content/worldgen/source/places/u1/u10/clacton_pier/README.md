@@ -1,11 +1,7 @@
 # Clacton Pier
 
-Clacton Pier — The January 2026 view shows broad pale shallow roofs on the landward deck, the wheel near the shoreline, a narrow middle section and a wider pavilion at the outer end.
+Clacton Pier, the amusement pier of 1871: a timber deck on piles running into the sea with a white entrance front between two domed towers, low pale amusement halls, a big wheel, a striped helter-skelter and a round-ended pavilion at the sea end.
 
-Qualla clacton-pier-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/clacton_pier/models/generate.mjs`, then import and rebuild runtime levels with `--ids=clacton_pier`.
-
-## Exterior revision
-
-The January 2026 view shows broad pale shallow roofs on the landward deck, the wheel near the shoreline, a narrow middle section and a wider pavilion at the outer end. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/clacton_pier/models/generate.mjs`, then import and rebuild runtime levels with `--ids=clacton_pier`.

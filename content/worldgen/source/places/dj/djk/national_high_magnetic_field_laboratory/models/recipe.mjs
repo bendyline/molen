@@ -1,342 +1,297 @@
-export const site={
-  "id": "national_high_magnetic_field_laboratory",
-  "title": "National High Magnetic Field Laboratory",
-  "anchor": [
-    -84.3209525,
-    30.4248045
+// National High Magnetic Field Laboratory: National High Magnetic Field Laboratory in Tallahassee: a grey ribbed hall that carries the name of the laboratory inside a dark glass frame, a white three-storey office pavilion with deep set windows, large blank magnet halls, a glazed entrance block under a wide flat frame, and a dark round water tank.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
+export const site = {
+  id: 'national_high_magnetic_field_laboratory',
+  title: 'National High Magnetic Field Laboratory',
+  anchor: [-84.3209525,30.4248045],
+  heading: -63.435,
+  description: 'National High Magnetic Field Laboratory in Tallahassee: a grey ribbed hall that carries the name of the laboratory inside a dark glass frame, a white three-storey office pavilion with deep set windows, large blank magnet halls, a glazed entrance block under a wide flat frame, and a dark round water tank.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[175.32,15.29],[173.47,18.51],[173.01,22.2],[173.7,25.88],[175.66,29.22],[178.65,31.76],[182.11,32.9],[186.14,32.91],[188.79,31.86],[191.78,29.8],[193.86,26.46],[194.89,22.78],[194.43,18.97],[191.89,14.48],[188.67,12.07],[184.99,11.02],[181.19,11.49],[178.31,12.64]]
+    },
+    { ring: [[28.51,53.29],[46.58,67.56],[52.57,59.96],[34.49,45.69]] }
   ],
-  "heading": -63.435,
-  "description": "Low magnet laboratory wings and prominent glazed entrance volume beneath a white projecting frame.",
-  "sources": [
+  parts: []
+};
+
+const design = {
+  front: 0,
+  bury: 1.5,
+  tone: {
+    wall: 'dcdcd6',
+    wall2: 'c2c8c9',
+    trim: 'd3cfc4',
+    roof: 'b9bab5',
+    base: 'a9aaa5',
+    glass: '5d7f83',
+    door: '36444a',
+    roof2: '5c6266'
+  },
+  mat: {
+    wall: 'concrete_panel',
+    wall2: 'metal_standing_seam',
+    roof: 'membrane',
+    roof2: 'metal_standing_seam',
+    trim: 'concrete_plain'
+  },
+  masses: [
     {
-      "url": "https://qualla.com/a/national-high-magnetic-field-laboratory-wp",
-      "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location -84.320915, 30.425215."
+      of: {
+        ring: [[-93.5,10.7],[-78.7,-8],[-76.6,-10.7],[-66.5,-23.3],[-36.3,0.8],[-14,-27.1],[35.4,12.4],[23.6,27.3],[16.6,35.9],[-12.7,12.3],[-34.9,40.4],[-65.7,15.8],[-91.4,47.9]]
+      },
+      h: 11.4,
+      floors: 3,
+      face: { style: 'ribbon', h: 0.42, sillAt: 0.3, edge: 1.6, glass: '5d7f83' },
+      cornice: 'band',
+      corniceColor: 'e4e3dd',
+      roof: { type: 'flat', parapet: 0.7 }
     },
     {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1392734758",
-      "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "National High Magnetic Field Laboratory identification and published description. All undocumented dimensions are estimates."
+      of: {
+        ring: [[-83.2,-16.4],[-86.4,-29.7],[-74.3,-32.6],[-78.6,-50.4],[-64.2,-53.8],[-66.7,-63.5],[-80.9,-60.1],[-84.5,-74.8],[-94.7,-72.2],[-91.1,-57.6],[-105.2,-54.6],[-112.1,-83.4],[-122.3,-80.9],[-115.4,-52.1],[-131.3,-48.1],[-129,-38.4],[-113.3,-42.2],[-108.9,-24],[-95.4,-21.2],[-96.9,-27.1],[-89.7,-28.9],[-85.9,-14.4]]
+      },
+      h: 13,
+      floors: [4,4,5],
+      y: 0.02,
+      face: {
+        style: 'modern',
+        bay: 5.6,
+        w: 4.7,
+        h: 2.1,
+        sillAt: 0.3,
+        lights: [3,1],
+        surround: 'none',
+        glass: '3f5359',
+        edge: 0.8
+      },
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.6 }
     },
     {
-      "url": "https://www.openstreetmap.org/way/205828263",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
+      of: { ring: [[-93.5,10.7],[-122.9,-12.9],[-158.6,32],[-102.2,74.6],[-84.8,52.9],[-91.4,47.9]] },
+      h: 8.2,
+      y: 0.02,
+      slot: 'wall2',
+      floors: 1,
+      face: 'blank',
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.5 }
     },
     {
-      "url": "https://commons.wikimedia.org/wiki/File:National_MagLab_At_Night.jpg",
-      "license": "CC BY-SA 4.0",
-      "creator": "NationalMagLab",
-      "facts": "Low magnet laboratory wings and prominent glazed entrance volume beneath a white projecting frame. Approximate exterior interpretation, including inferred details."
+      of: {
+        ring: [[21.6,29.7],[85.4,80.7],[98.1,64],[121.4,82.5],[159,36.1],[141.5,22.4],[148.3,14.1],[140.1,4.1],[144.7,-1.6],[120.8,-20.5],[116.7,-15],[113.1,-17.5],[77.3,27.7],[54,9.8],[33.6,35.2],[23.6,27.3]]
+      },
+      h: 9.6,
+      y: 0.02,
+      slot: 'wall2',
+      floors: 2,
+      face: 'blank',
+      faces: {
+        "0": { style: 'ribbon', h: 0.3, sillAt: 0.4, glass: '5d7f83', edge: 2, rows: { "0": 'blank' } },
+        "3": { style: 'ribbon', h: 0.3, sillAt: 0.4, glass: '5d7f83', edge: 2 }
+      },
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.5 }
+    },
+    {
+      of: { rect: [-148.35,40,26,3.4,37] },
+      h: 10.4,
+      y: 0.02,
+      slot: 'wall2',
+      color: 'd3d7d6',
+      face: 'blank',
+      cornice: 'none',
+      base: false,
+      roof: { type: 'flat', parapet: 0.3, coping: 'eef0ee' }
+    },
+    {
+      of: { rect: [104,33,44,34,38.6] },
+      y: 9.4,
+      h: 5.4,
+      slot: 'wall2',
+      color: 'b3babc',
+      face: 'blank',
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.4 }
+    },
+    {
+      of: { rect: [-116,24,34,30,37] },
+      y: 8,
+      h: 4.6,
+      slot: 'wall2',
+      color: 'b3babc',
+      face: 'blank',
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.4 }
+    },
+    {
+      of: { rect: [-39.2,27.37,26,18,38.6] },
+      h: 12.4,
+      y: 0.02,
+      floors: 3,
+      face: { style: 'curtain', bay: 2.6, frame: 'e9ebe8', glass: '7fa0a3' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [-39.2,27.37,30.5,22.5,38.6] },
+      y: 12.4,
+      h: 2,
+      slot: 'trim',
+      face: 'blank',
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.4 }
+    },
+    {
+      of: 'plan',
+      h: 10.6,
+      y: 0.02,
+      slot: 'roof2',
+      face: 'blank',
+      cornice: 'none',
+      base: { h: 0.4, out: 0.2 },
+      roof: { type: 'saucer', rise: 1.3, color: '6d7376' }
+    },
+    {
+      of: 'plan:1',
+      h: 5,
+      y: 0.02,
+      floors: 1,
+      face: { style: 'mill', bay: 5, w: 3.2, h: 3.2, sillAt: 0.05, head: 'flat', surround: 'none', glass: '2b2622' },
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.4 }
     }
   ],
-  "estimates": [
-    "Centre on the 317.5 × 165.9 m map envelope, allowing for tile rounding. Local X runs -63.435° clockwise from east. Unrecorded orientation is approximate.",
-    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
-  ],
-  "orientationPolicy": "approximate-visualization",
-  "footprint": [
-    317.52,
-    165.92
+  parts: [
+    {
+      t: 'boxes',
+      slot: 'wall2',
+      color: 'b1b8b9',
+      near: 1,
+      at: [[-149.39,0.35,41.38,25.96,0.2,0.1,37],[-149.39,0.88,41.38,25.96,0.2,0.1,37],[-149.39,1.4100000000000001,41.38,25.96,0.2,0.1,37],[-149.39,1.94,41.38,25.96,0.2,0.1,37],[-149.39,2.47,41.38,25.96,0.2,0.1,37],[-149.39,3.0000000000000004,41.38,25.96,0.2,0.1,37],[-149.39,3.5300000000000002,41.38,25.96,0.2,0.1,37],[-149.39,4.06,41.38,25.96,0.2,0.1,37],[-149.39,4.59,41.38,25.96,0.2,0.1,37],[-149.39,5.12,41.38,25.96,0.2,0.1,37],[-149.39,5.65,41.38,25.96,0.2,0.1,37],[-149.39,6.18,41.38,25.96,0.2,0.1,37],[-149.39,6.71,41.38,25.96,0.2,0.1,37],[-149.39,7.24,41.38,25.96,0.2,0.1,37],[-149.39,7.77,41.38,25.96,0.2,0.1,37],[-149.39,8.3,41.38,25.96,0.2,0.1,37],[-149.39,8.83,41.38,25.96,0.2,0.1,37],[-149.39,9.36,41.38,25.96,0.2,0.1,37],[-149.39,9.89,41.38,25.96,0.2,0.1,37]]
+    },
+    {
+      t: 'boxes',
+      slot: 'glass',
+      color: '36444a',
+      bars: false,
+      at: [[-149.91,7.55,41.07,21.2,0.95,0.2,37],[-157.97,0.3,34.98,1.1,7.25,0.2,37],[-142.01,0.3,47.04,1.4,7.25,0.2,37]]
+    },
+    { t: 'boxes', slot: 'wall2', color: 'cdd2d1', at: [[-150.09,0.3,41.01,18.7,7.2,0.3,37]] },
+    {
+      t: 'boxes',
+      slot: 'wall2',
+      color: 'aab2b4',
+      near: 1,
+      at: [[-150.21,0.6,41.16,18.66,0.2,0.1,37],[-150.21,1.13,41.16,18.66,0.2,0.1,37],[-150.21,1.6600000000000001,41.16,18.66,0.2,0.1,37],[-150.21,2.19,41.16,18.66,0.2,0.1,37],[-150.21,2.72,41.16,18.66,0.2,0.1,37],[-150.21,3.2500000000000004,41.16,18.66,0.2,0.1,37],[-150.21,3.7800000000000002,41.16,18.66,0.2,0.1,37],[-150.21,4.31,41.16,18.66,0.2,0.1,37],[-150.21,4.84,41.16,18.66,0.2,0.1,37],[-150.21,5.37,41.16,18.66,0.2,0.1,37],[-150.21,5.9,41.16,18.66,0.2,0.1,37],[-150.21,6.43,41.16,18.66,0.2,0.1,37],[-150.21,6.96,41.16,18.66,0.2,0.1,37]]
+    },
+    {
+      t: 'boxes',
+      slot: 'paint',
+      color: '2a2d30',
+      near: 1,
+      at: [[-156.93,9.3,35.77,0.55,0.55,0.35,37],[-142.73,9.3,46.5,0.55,0.55,0.35,37]]
+    },
+    { t: 'boxes', slot: 'paint', color: '3c4688', at: [[-156.35,2,36.66,1.9,2.4,0.1,37]] },
+    { t: 'boxes', slot: 'paint', color: 'e8e9ec', near: 1, at: [[-156.39,3.75,36.7,1.5,0.28,0.08,37]] },
+    {
+      t: 'rods',
+      slot: 'paint',
+      color: 'e8e9ec',
+      near: 1,
+      lines: [[[-156.9,3.75,36.36],[-156.41,2.3,36.73],0.13],[[-155.91,3.75,37.1],[-156.41,2.3,36.73],0.13]]
+    },
+    {
+      t: 'sign',
+      at: [-152.16,39.9],
+      deg: 37,
+      y: 2.15,
+      h: 0.56,
+      w: 7.6,
+      text: 'NATIONAL\nHIGH MAGNETIC FIELD\nLABORATORY',
+      color: '2b2f3a',
+      d: 0.1
+    },
+    { t: 'bands', mass: 2, ys: [2,4,6], h: 0.18, out: 0.08, color: 'aab2b4', near: 1 },
+    { t: 'bands', mass: 3, ys: [2.4,9.1], h: 0.18, out: 0.08, color: 'aab2b4', near: 1 },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      at: [[-34.84,0,42.24,1.2,12.4,1.2,38.6],[-40.85,0,37.44,1.2,12.4,1.2,38.6],[-46.86,0,32.63,1.2,12.4,1.2,38.6],[-52.8,0,27.89,1.2,12.4,1.2,38.6],[-30.16,0,36.38,1.2,12.4,1.2,38.6],[-25.48,0,30.53,1.2,12.4,1.2,38.6]]
+    },
+    { t: 'boxes', slot: 'trim', at: [[-45.38,3.6,35.1,9,0.35,3.6,38.6]] },
+    { t: 'flag', at: [-22,48], h: 12, color: '7a2432' },
+    { t: 'flag', at: [-17,52], h: 12, color: 'b22234' },
+    { t: 'flag', at: [-12,56], h: 12, color: '9a5a2c' },
+    {
+      t: 'rods',
+      slot: 'paint',
+      color: '767c7f',
+      near: 2,
+      lines: [
+        [[195.1,0.4,22],[195.1,10.6,22],0.09],
+        [[194.93,0.4,23.93],[194.93,10.6,23.93],0.09],
+        [[194.43,0.4,25.8],[194.43,10.6,25.8],0.09],
+        [[193.61,0.4,27.55],[193.61,10.6,27.55],0.09],
+        [[192.5,0.4,29.13],[192.5,10.6,29.13],0.09],
+        [[191.13,0.4,30.5],[191.13,10.6,30.5],0.09],
+        [[189.55,0.4,31.61],[189.55,10.6,31.61],0.09],
+        [[187.8,0.4,32.43],[187.8,10.6,32.43],0.09],
+        [[185.93,0.4,32.93],[185.93,10.6,32.93],0.09],
+        [[184,0.4,33.1],[184,10.6,33.1],0.09],
+        [[182.07,0.4,32.93],[182.07,10.6,32.93],0.09],
+        [[180.2,0.4,32.43],[180.2,10.6,32.43],0.09],
+        [[178.45,0.4,31.61],[178.45,10.6,31.61],0.09],
+        [[176.87,0.4,30.5],[176.87,10.6,30.5],0.09],
+        [[175.5,0.4,29.13],[175.5,10.6,29.13],0.09],
+        [[174.39,0.4,27.55],[174.39,10.6,27.55],0.09],
+        [[173.57,0.4,25.8],[173.57,10.6,25.8],0.09],
+        [[173.07,0.4,23.93],[173.07,10.6,23.93],0.09],
+        [[172.9,0.4,22],[172.9,10.6,22],0.09],
+        [[173.07,0.4,20.07],[173.07,10.6,20.07],0.09],
+        [[173.57,0.4,18.2],[173.57,10.6,18.2],0.09],
+        [[174.39,0.4,16.45],[174.39,10.6,16.45],0.09],
+        [[175.5,0.4,14.87],[175.5,10.6,14.87],0.09],
+        [[176.87,0.4,13.5],[176.87,10.6,13.5],0.09],
+        [[178.45,0.4,12.39],[178.45,10.6,12.39],0.09],
+        [[180.2,0.4,11.57],[180.2,10.6,11.57],0.09],
+        [[182.07,0.4,11.07],[182.07,10.6,11.07],0.09],
+        [[184,0.4,10.9],[184,10.6,10.9],0.09],
+        [[185.93,0.4,11.07],[185.93,10.6,11.07],0.09],
+        [[187.8,0.4,11.57],[187.8,10.6,11.57],0.09],
+        [[189.55,0.4,12.39],[189.55,10.6,12.39],0.09],
+        [[191.13,0.4,13.5],[191.13,10.6,13.5],0.09],
+        [[192.5,0.4,14.87],[192.5,10.6,14.87],0.09],
+        [[193.61,0.4,16.45],[193.61,10.6,16.45],0.09],
+        [[194.43,0.4,18.2],[194.43,10.6,18.2],0.09],
+        [[194.93,0.4,20.07],[194.93,10.6,20.07],0.09]
+      ]
+    },
+    {
+      t: 'boxes',
+      slot: 'wall2',
+      color: 'a9afb0',
+      near: 1,
+      at: [[-52,11.4,8,9,2.4,5,38.6],[8,11.4,6,8,2.2,5,38.6],[-98,13,-44,8,2.4,6,-14],[52,9.6,36,7,2,5,38.6],[128,9.6,8,7,2,5,38.6],[-104,8.2,58,6,1.8,4,37]]
+    }
   ]
 };
-import { abox, lathe, rgb, quad4, tri, fan } from "../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs";
-export const surfaces = {
-  stone: { slot: "wall", graph: "stone_ashlar", roughness: 0.92, metallic: 0 },
-  base: { slot: "foundation", graph: "concrete_plain", roughness: 0.92, metallic: 0 },
-  steel: { slot: "trim", graph: "metal_painted", roughness: 0.57, metallic: 0.25 },
-  glass: { slot: "window", graph: "window_grid", roughness: 0.28, metallic: 0.21 },
-  roof: { slot: "roof", graph: "metal_painted", roughness: 0.66, metallic: 0.21 },
-  wall: { slot: "wall", graph: "concrete_plain", roughness: 0.91, metallic: 0 }
-};
-function beam(out, slot, A, B, w, h, c) {
-  const [dx, dy, dz] = B.map((v, i) => v - A[i]), length = Math.hypot(dx, dy, dz), t = Math.atan2(dz, dx);
-  const a = [-Math.sin(t), 0, Math.cos(t)], b = [dy * Math.cos(t) / length, -Math.hypot(dx, dz) / length, dy * Math.sin(t) / length];
-  const loop = (p) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t2]) => p.map((v, i) => v + 0.5 * (s * w * a[i] + t2 * h * b[i])));
-  const L = loop(A), R = loop(B);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    quad4(out, slot, L[i], L[j], R[j], R[i], c);
-  }
-  quad4(out, slot, ...L.reverse(), c);
-  quad4(out, slot, ...R, c);
-}
-function roof(out, x, y, z, w, l, rise, c, inset = 0, ridgeX = true) {
-  const a = (w + 0.57) / 2, b = (l + 0.57) / 2;
-  const ring = (x1, z1, h) => [[-x1, -z1], [-x1, z1], [x1, z1], [x1, -z1]].map(([u, v]) => [x + u, y + h, z + v]);
-  const B = ring(a, b, 0), A = ring(a, b, 0.17), T = ring(ridgeX ? a - inset : 0.078, ridgeX ? 0.078 : b - inset, rise);
-  for (let j = 0; j < 4; j++) {
-    const k = (j + 1) % 4;
-    quad4(out, "roof", B[j], B[k], A[k], A[j], c);
-    quad4(out, "roof", A[j], A[k], T[k], T[j], c);
-  }
-  quad4(out, "roof", ...B.reverse(), c);
-  quad4(out, "roof", ...T, c);
-}
-export function build(out, d) {
-  const b = (x, y, z, w, h, t, c, s = "wall") => abox(out, s, [x - w / 2, y, z - t / 2], [x + w / 2, y + h, z + t / 2], c);
-  const f = (x, y, z, u, v, w, a, h, c, s = "steel") => beam(out, s, [x, y, z], [u, v, w], a, h, c);
-  const l = (x, z, rows, c, s = "stone", n2 = [8, 12, 20, 32][d], rot = 0) => lathe(out, s, [x, z], rows.map(([y, r, q = r]) => [y, r, q]), n2, c, { capBottom: true, rotation: rot });
-  const C = rgb, W = C("e8e5d9"), K = C("272d32"), G = C("405c68"), A = C("a7a295"), S = C("797e7e"), I = C("575851"), R = C("bb3e2a"), Y = C("dca845"), T = C("956646"), B = C("875243"), U = C("697656"), P = C("c5b399"), Q = C("ccbaa1");
-  const sides = [-1, 1], tau = Math.PI * 2, cos = Math.cos, sin = Math.sin;
-  let used = 0;
-  const writer = out;
-  const count = (name) => (slot, ref, pts, ...args) => {
-    used += pts.length - 2;
-    writer[name](slot, ref, pts, ...args);
-  };
-  out = { addQuad: count("addQuad"), addTriangle: count("addTriangle"), addConvexPolygon: count("addConvexPolygon") };
-  const limit = [990, 3970, 15950, 63800][d], room = (n2) => limit - used >= n2;
-  const phases = Array.from({ length: 8 }, () => []), defer = (p, n2, f2) => phases[p].push([n2, f2]);
-  const fill = () => {
-    for (let list of phases) for (let [cost, put] of list) if (room(cost)) put();
-  };
-  const shade = (color, a) => color.map((v) => a * v);
-  const blue = C("46697e"), ash = C("a99886"), oak = C("78513a"), dusk = C("364248"), cream = C("e3cb9e"), russet = C("a34e32"), mint = C("78a794");
-  const hall = (x, z, w, t, e, levels = 2, c = B, top = I, rise = Math.min(2.9, 0.25 * Math.min(w, t)), opt = "") => {
-    const metal = opt.includes("metal"), hip = opt.includes("hip"), plain = opt.includes("plain"), gable = !hip && rise > 0;
-    const off = rise ? 0.28 : 0.12, axis = w >= t, W0 = axis ? w : t, T0 = axis ? t : w;
-    const slot = opt.includes("stone") ? "stone" : metal ? "steel" : "wall", edge = shade(c, 1.25);
-    b(x, -0.28, z, w, e + 0.28, t, c, slot);
-    if (!rise) b(x, e - 0.029, z, w + 0.3, 0.32, t + 0.3, top, "roof");
-    else roof(out, x, e - 0.068, z, w, t, rise, top, hip ? Math.min(W0 * 0.41, T0 * 0.42) : 0, axis);
-    const wide = axis ? x : z;
-    const slope = (u, y, v, u1, y1, v1, a, h, c2, slot2 = "roof") => axis ? f(x + u, y, z + v, x + u1, y1, z + v1, a, h, c2, slot2) : f(x + v, y, z + u, x + v1, y1, z + u1, a, h, c2, slot2);
-    defer(0, 24, () => {
-      b(x, -0.26, z, w + 0.264, 0.73, t + 0.264, S, "base");
-      b(x, e - 0.24, z, w + 0.21, 0.21, t + 0.21, edge, "steel");
-    });
-    const cw = levels > 0 ? Math.min(4.2, e / levels) : 2.9;
-    for (let side = 0; side < 2; side++) {
-      let dir = side === 0, width = dir ? w : t, dep = dir ? t : w;
-      let bays = plain ? 0 : Math.max(1, Math.min(32, Math.round(width / (metal ? 6.78 : 3.34)))), story = e / Math.max(1, levels);
-      const dx = width / bays;
-      for (let sign of sides) {
-        const face = (u, y, q, a, h, v, c2, slot2 = "steel") => dir ? b(x + u, y, z + sign * (dep / 2 + q), a, h, v, c2, slot2) : b(x + sign * (dep / 2 + q), y, z + u, v, h, a, c2, slot2);
-        const brace = (u, y, v, u1, y1, v1, a, h, c2, m = "steel") => dir ? f(x + u, y, z + sign * (dep / 2 + v), x + u1, y1, z + sign * (dep / 2 + v1), a, h, c2, m) : f(x + sign * (dep / 2 + v), y, z + u, x + sign * (dep / 2 + v1), y1, z + u1, a, h, c2, m);
-        if (!plain) for (let i = 0; i < bays; i++) {
-          let u = -width / 2 + (i + 0.5) * dx, win = dx * (metal ? 0.736 : opt.includes("glass") ? 0.899 : 0.526), h = Math.min(story * 0.64, metal ? 4.7 : 2.81), door = dir && i === Math.floor(bays / 2) && sign === 1;
-          for (let j = 0; j < levels; j++) {
-            let y = j * story + Math.min(2, (story - h) * 0.51), entrance = door && j === 0;
-            if (entrance) {
-              let D = Math.min(story * 0.84, 5.1), dw = dx * (metal ? 0.86 : 0.67);
-              defer(0, 24, () => {
-                face(u, 0.033, 0.053, dw, D, 0.26, metal ? S : oak);
-                face(u, D, 0.141, dw + 0.41, 0.22, 0.61, edge);
-              });
-              defer(1, 48, () => {
-                for (let s of sides) face(u + s * (dw * 0.5 + 0.113), 0.12, 0.037, 0.19, D, 0.37, edge);
-                face(u, 0.027, 0.45, dw + 0.79, 0.21, 1.13, A);
-                face(u, 0.076, 0.19, 0.087, D - 0.12, 0.094, K);
-              });
-              if (d > 1) defer(5, 144, () => {
-                for (let k = 0; k < 10; k++) face(u + (k - 4.5) * dw * 0.094, 0.249, 0.195, dw * 0.083, D - 0.36, 0.048, metal ? S : T);
-                for (let s of sides) face(u + 0.24 * s, 1.04, 0.249, 0.067, 0.37, 0.089, Y);
-              });
-              continue;
-            }
-            if (!d) {
-              if (i === 0) defer(1, 12, () => face(0, y, 0.021, width * 0.928, h, 0.157, G, "glass"));
-              continue;
-            }
-            defer(1, 12, () => face(u, y, 0.039, win, h, 0.194, G, "glass"));
-            if (d > 1) {
-              defer(2, 24, () => {
-                face(u, y - 0.145, 0.06, win + 0.31, 0.145, 0.352, edge);
-                face(u, y + h, 0.053, win + 0.25, 0.171, 0.347, edge);
-              });
-              defer(3, 48, () => {
-                for (let k of sides) face(u + (win * 0.5 + 0.068) * k, y, 0.048, 0.129, h, 0.304, edge);
-                face(u, y, 0.147, 0.064, h, 0.068, edge);
-                face(u, y + h * 0.54, 0.146, win, 0.064, 0.068, edge);
-              });
-            }
-            if (d === 3) {
-              defer(5, 60, () => {
-                for (let k of sides) {
-                  face(u + k * win * 0.24, y, 0.147, 0.032, h, 0.052, edge);
-                  face(u, y + h * (0.506 + k * 0.245), 0.145, win, 0.031, 0.053, edge);
-                }
-                face(u, y - 0.21, 0.039, win + 0.14, 0.081, 0.29, edge);
-              });
-              if (opt.includes("arch")) defer(5, 96, () => {
-                for (let k = 0; k < 8; k++) {
-                  let theta = tau * k / 16, g = tau * (k + 1) / 16;
-                  brace(u + win * 0.53 * cos(theta), y + h + 0.38 * sin(theta), 0.165, u + win * 0.53 * cos(g), y + h + 0.38 * sin(g), 0.165, 0.138, 0.18, edge);
-                }
-              });
-            }
-          }
-          if (d && i > 0) defer(3, 12, () => face(u - dx * 0.5, 0.25, 0.042, metal ? 0.24 : 0.196, e - 0.41, 0.27, shade(c, 0.828)));
-        }
-        if (d) for (let s of sides) defer(2, 24, () => {
-          face(s * (width / 2 - 0.23), 0.27, 0.078, 0.38, e - 0.37, 0.213, edge);
-          face(s * (width / 2 - 0.57), 0.19, 0.179, 0.113, e - 0.34, 0.125, I);
-        });
-        if (d >= 2) for (let i = 1; i < levels; i++) defer(3, 12, () => face(0, i * story, 0.026, width - 0.18, 0.141, 0.23, shade(edge, 0.92)));
-        if (d === 3) {
-          let nx = Math.ceil(width / (metal ? 0.62 : 1.12)), ny = Math.ceil(e / (metal ? 1.02 : 0.46));
-          for (let j = 0; j < ny; j++) defer(7, 12 * nx, () => {
-            for (let k = 0; k < nx; k++) face((k + 0.5) * width / nx - width / 2, j * e / ny + 0.02, 0.02, width / nx - 0.024, e / ny - 0.037, 0.062, shade(c, 0.92 + 0.071 * sin(k * 30 + j * 13)), slot);
-          });
-        }
-      }
-    }
-    if (d >= 1) {
-      for (let s of sides) {
-        defer(2, 12, () => slope(-W0 * 0.5 - off, e + 0.018, s * (T0 * 0.5 + off), W0 * 0.5 + off, e + 0.018, s * (T0 * 0.5 + off), 0.12, 0.13, S, "steel"));
-        if (rise) {
-          let cols = Math.ceil(W0 / (d === 1 ? 1.64 : d === 2 ? 0.88 : 0.43));
-          for (let i = 0; i < cols; i++) {
-            let u = (i + 0.5) * W0 / cols - W0 / 2, end = hip ? Math.min(1, (W0 * 0.5 + 0.24 - Math.abs(u)) / Math.min(W0 * 0.41, T0 * 0.42)) : 1;
-            defer(4, 12, () => slope(u, e + 0.115, s * (T0 * 0.5 + 0.275), u, e + 0.113 + (rise - 0.17) * end, s * ((T0 * 0.5 + 0.275) * (1 - end) + 0.074 * end), 0.063, 0.081, shade(top, 0.82)));
-          }
-          if (d === 3 && rise > 0.26) {
-            let rows = Math.ceil(T0 / (metal ? 1.91 : 0.75));
-            for (let i = 1; i < rows; i++) {
-              let u = i / rows, v = (T0 * 0.5 + 0.29) * (1 - u) + 0.078 * u, y = e + 0.119 + (rise - 0.17) * u, r = W0 * 0.5 + 0.27 - (hip ? Math.min(W0 * 0.41, T0 * 0.42) * u : 0);
-              defer(4, 12, () => slope(-r, y, v * s, r, y, v * s, 0.054, 0.061, shade(top, 1.12)));
-            }
-          }
-        } else {
-          defer(2, 12, () => slope(-W0 * 0.5, e + 0.31, T0 * 0.49 * s, W0 * 0.5, e + 0.31, T0 * 0.49 * s, 0.28, 0.266, edge));
-          if (d > 1) for (let k = 0; k < Math.min(W0 / 2, 44); k++) defer(4, 12, () => slope(k * 2 - W0 * 0.5, e + 0.306, 0, k * 2 - W0 * 0.5, e + 0.306, s * T0 * 0.48, 0.041, 0.049, shade(top, 0.86)));
-        }
-      }
-    }
-  };
-  const stack = (x, z, h, r, c = B, a = 0.65) => {
-    let n2 = [8, 14, 24, 40][d];
-    l(x, z, [[-0.49, r], [h - 0.4, r * a], [h, r * a * 1.08]], c, "wall", n2);
-    defer(0, 4 * n2, () => l(x, z, [[h - 0.155, r * a * 1.036], [h + 0.019, r * a * 0.97]], K, "steel", n2));
-    if (d) {
-      for (let i = 0; i < 5; i++) {
-        let t = (i + 1) / 5.25, r0 = r * (1 + (a - 1) * t) + 0.065;
-        defer(2, 4 * n2, () => l(x, z, [[h * t, r0], [h * t + 0.11, r0]], I, "steel", n2));
-      }
-      defer(1, 12, () => b(x, -0.36, z, r * 2.28, h * 0.13, r * 2.28, S, "base"));
-      if (d === 3) for (let j = 1; j < h / 0.48; j++) {
-        let y = j * 0.48, r0 = r * (1 + (a - 1) * y / h) + 0.026;
-        defer(6, 68, () => l(x, z, [[y, r0], [y + 0.033, r0]], shade(c, 0.78), "wall", 17));
-      }
-    }
-  };
-  const kiln = (x, z, h, w, c = I) => {
-    const r = w * 0.694;
-    l(x, z, [[h - 0.34, r], [h + w * 0.35, r * 0.24], [h + w * 0.45, r * 0.25]], c, "roof", 4, Math.PI / 4);
-    l(x, z, [[h + w * 0.43, r * 0.33], [h + w * 0.49, r * 0.33], [h + w * 0.62, 0.063]], c, "roof", 4, Math.PI / 4);
-    if (d) for (let s of sides) {
-      defer(1, 24, () => {
-        b(x + 0.13 * w * s, h + w * 0.32, z, 0.16, w * 0.154, w * 0.31, W);
-        b(x, h + w * 0.32, z + 0.13 * w * s, w * 0.31, w * 0.154, 0.16, W);
-      });
-      if (d > 1) for (let i = 1; i <= 6; i++) {
-        let u = i / 7, y = h + w * 0.35 * u - 0.34 + 0.34 * u, q = w * (0.49 - 0.37 * u);
-        defer(4, 24, () => {
-          b(x + q * s, y, z, 0.17, 0.12, q * 2, A);
-          b(x, y, z + q * s, q * 2, 0.12, 0.17, A);
-        });
-      }
-    }
-  };
-  const battlements = (x, z, w, t, y, c) => {
-    for (let s of sides) {
-      b(x, y - 0.26, z + s * (t * 0.5 - 0.15), w, 0.81, 0.57, c, "stone");
-      b(x + s * (w * 0.5 - 0.16), y - 0.25, z, 0.57, 0.815, t, c, "stone");
-      for (let i = 0; i <= w / 1.71; i++) defer(0, 12, () => b(x - w * 0.5 + 0.35 + i * 1.64, y + 0.51, z + s * (t * 0.5 - 0.15), 0.89, 0.72, 0.63, c, "stone"));
-      for (let i = 1; i < t / 1.61 - 0.3; i++) defer(0, 12, () => b(x + s * (w * 0.5 - 0.15), y + 0.51, z - t * 0.5 + i * 1.61, 0.63, 0.72, 0.87, c, "stone"));
-    }
-  };
-  const turret = (x, z, r, foot, y, c, cap = 0, slate = I) => {
-    let n2 = [8, 14, 24, 36][d];
-    l(x, z, [[foot - 0.21, r * 0.78], [foot + 0.93, r], [y - 0.48, r], [y - 0.32, r * 1.11], [y, r * 1.12]], c, "stone", n2);
-    if (cap) l(x, z, [[y - 0.054, r * 1.19], [y + 0.18, r * 1.22], [y + cap, 0.098]], slate, "roof", n2);
-    else for (let i = 0; i < 8; i++) {
-      let a = i * tau / 8;
-      defer(0, 12, () => b(x + r * 0.976 * cos(a), y - 0.08, z + r * 0.976 * sin(a), r * 0.46, r * 0.39, r * 0.45, c, "stone"));
-    }
-    for (let s of sides) for (let j = 1; j < (y - foot - 0.5) / 3; j++) {
-      defer(1, 24, () => {
-        b(x, y - j * 3, z + s * r, 0.42, 1.19, 0.38, K, "glass");
-        b(x + s * r, y - j * 3, z, 0.32, 1.21, 0.44, K, "glass");
-      });
-    }
-    if (d) for (let j = 0; j <= 3; j++) defer(2, 4 * n2, () => l(x, z, [[y - 0.49 - j * 0.177, r * 1.055], [y - 0.41 - j * 0.177, r * 1.058]], shade(c, 0.78), "stone", n2));
-    if (d >= 2) {
-      let M = Math.max(12, Math.round(r * tau / 0.48)), J = Math.ceil((y - foot) / 0.31);
-      for (let j = 1; j < J; j++) defer(6, M * 12, () => {
-        for (let i = 0; i < M; i++) {
-          let a = (i + j % 2 * 0.5) * tau / M, b0 = a + 0.967 * tau / M, Y2 = foot + (y - foot) * (j + 0.5) / J;
-          f(x + r * cos(a), Y2, z + r * sin(a), x + r * cos(b0), Y2, z + r * sin(b0), 0.115, (y - foot) / J - 0.018, shade(c, 0.86 + 0.139 * cos(i * 58 + j * 11)), "stone");
-        }
-      });
-    }
-  };
-  const clad = (y0, y1, R2, F, material, palette, maxRows = 99, maxCols = 72, cap = limit) => {
-    const target = Math.min(cap, limit) - used;
-    if (target < 12 * 12) return;
-    const height = y1 - y0, rf = F || 12, run = tau * R2((y0 + y1) * 0.5);
-    const rows = Math.min(maxRows, Math.floor(Math.sqrt(target * height / (6 * run))));
-    if (rows < 2) return;
-    let cols = Math.min(Math.floor(target / 12 / rows), maxCols);
-    if (F) cols = F * Math.floor(cols / F);
-    if (cols < rf) return;
-    const point = (i, y, dep) => {
-      let a = tau * i / cols + (F ? Math.PI / F : 0), w = F ? tau / F : 1;
-      const j = i * F / cols % 1;
-      const r = (F ? R2(y) * cos(w / 2) / cos((j - 0.5) * w) : R2(y)) + dep;
-      return [r * cos(a), y, r * sin(a)];
-    };
-    const emit = (a, b2, c, d2, C2) => quad4(out, material, a, b2, c, d2, C2);
-    const rise = height / rows, thick = Math.min(0.057, 0.12 * rise), gap = Math.min(0.018, 0.027 * rise);
-    for (let k = 0; k < rows; k++) {
-      let low = y0 + k * rise + gap, high = low + rise - gap * 2;
-      let tone = palette((low + high) / 2);
-      for (let j = 0; j < cols; j++) {
-        let u = j + (F ? 0 : k % 2 * 0.5) + 0.012, v = u + 0.976;
-        let outY = thick * (0.95 + 0.12 * cos(j * 1.83 + k * 17)), inner = -thick - 0.042;
-        let A2 = point(u, low, outY), B2 = point(v, low, outY), C2 = point(v, high, outY), D = point(u, high, outY);
-        let E = point(u, low, inner), F0 = point(v, low, inner), G2 = point(v, high, inner), I2 = point(u, high, inner);
-        const c = tone.map((t) => t * (0.956 + 0.038 * sin(k * 68 + j * 5.85)));
-        emit(A2, D, C2, B2, c);
-        emit(E, F0, G2, I2, c);
-        emit(E, A2, B2, F0, c);
-        emit(I2, G2, C2, D, c);
-        emit(E, I2, D, A2, c);
-        emit(B2, C2, G2, F0, c);
-      }
-    }
-  };
-  const n = [10, 18, 36, 64][d];
-  const course = (x, z, h, r, q, c, facets = n, y = -0.36) => l(x, z, [[y, r], [h, q]], c, "stone", facets, Math.PI / facets);
-  const shaft = (h, r, q, c, N = n) => {
-    course(0, 0, h, r, q, c, N);
-    fill();
-    clad(0.05, h - 0.018, (y) => r + (q - r) * (y + 0.36) / (h + 0.36), N === n ? 0 : N, "stone", () => c, 185, 130);
-  };
-  const dial = (x, y, z, r) => {
-    let count2 = [8, 18, 36, 60][d];
-    for (let k = 0; k < count2; k++) {
-      let a = tau * k / count2, t = tau * (k + 1) / count2;
-      f(x + r * cos(a), y + r * sin(a), z, x + r * cos(t), y + r * sin(t), z, 0.3, r * 0.17, Y);
-      if (d) f(x + 0.94 * r * cos(a), y + 0.94 * r * sin(a), z, x, y, z, 0.21, r * 0.96 * tau / count2, K);
-    }
-    for (let a of [0.53, 2.19]) f(x, y, z + 0.2, x + r * 0.81 * cos(a), y + r * 0.81 * sin(a), z + 0.2, 0.11, r * 0.086, W);
-    if (d) for (let i = 0; i < 12; i++) {
-      let a = tau * i / 12;
-      f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
-    }
-  };
-  hall(0, -17, 310, 116, 12.88, 2, P, I, 0, "metal");
-  hall(-45, 52, 134, 49, 10.4, 2, B, S, 0, "glass");
-  hall(28, 54, 33, 48, 16.87, 2, G, I, 0, "glass");
-  for (let s of sides) b(28 + 16 * s, 0, 80, 0.88, 17, 2, W);
-  b(28, 16.4, 80, 34, 0.83, 3, W);
-  fill();
-}
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

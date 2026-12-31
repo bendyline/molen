@@ -1,7 +1,7 @@
 # Sakıp Sabancı Museum
 
-Sakıp Sabancı Museum in Istanbul, Turkey. Emirgan garden campus and descending path. Mansion dimensions follow the mapped house, elevations estimated.
+The Atlı Köşk of the Sakıp Sabancı Museum on the Bosphorus at Emirgan: a white neoclassical mansion of two tall storeys on a raised basement, with shuttered windows, a strong cornice and a terrace balustrade.
 
-Qualla sak-p-sabanc-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/sak_p_sabanc_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sak_p_sabanc_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/sak_p_sabanc_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sak_p_sabanc_museum`.

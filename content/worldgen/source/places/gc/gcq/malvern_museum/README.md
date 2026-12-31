@@ -1,11 +1,7 @@
 # Malvern Museum
 
-Malvern Museum — Arched gateway under a flat roof edge with small battlements and a projecting central panel.
+Malvern Museum in the medieval Priory Gatehouse: Abbey Road runs through its pointed arch. The north front to the town is pale carved stone with blind tracery, an oriel and a pierced parapet; the south side is red brick on stone with three black timber gables. A small tiled stone lodge adjoins on the west.
 
-Qualla malvern-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/malvern_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=malvern_museum`.
-
-## Exterior revision
-
-Arched gateway under a flat roof edge with small battlements and a projecting central panel. Upper windows form groups of narrow stone lights. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/1432404281 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/malvern_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=malvern_museum`.

@@ -1,11 +1,7 @@
 # Kistefos Museum and Sculpture Park
 
-Kistefos Museum and Sculpture Park — Tall brick mill gable on the river with small dark rectangular openings and arched windows on the lower levels.
+The Twist at Kistefos, a gallery that is also a bridge over the Randselva: a tall narrow aluminium box at the south bank turns through a quarter circle over the river and lands as a low wide one on the north bank, where its roof light has become a wall of glass.
 
-Qualla kistefos-museum-and-sculpture-park-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u4/u4x/kistefos_museum_and_sculpture_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kistefos_museum_and_sculpture_park`.
-
-## Exterior revision
-
-Tall brick mill gable on the river with small dark rectangular openings and arched windows on the lower levels. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/385773038 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u4/u4x/kistefos_museum_and_sculpture_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kistefos_museum_and_sculpture_park`.

@@ -1,7 +1,7 @@
 # The Mütter Museum
 
-The Mütter Museum in Philadelphia, United States. Broad brick and stone facade with giant central door, arched ground openings and heavy cornice.
+The hall of the College of Physicians of Philadelphia on South 22nd Street, opened in 1909, which holds the Mütter Museum: a wide front of dark red brick banded with pale stone, three tall windows over the entrance and a balustrade along the roof.
 
-Qualla mutter-museum-philadelphia-wk. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr4/mutter_museum_philadelphia/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mutter_museum_philadelphia`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr4/mutter_museum_philadelphia/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mutter_museum_philadelphia`.

@@ -1,7 +1,7 @@
 # Kirillo-Belozersky Monastery
 
-Kirillo-Belozersky Monastery. Focus on mapped Dormition Cathedral in the white walled lakeside complex.
+Fortress monastery on a lake: whitewashed curtain walls with heavy many-sided corner towers under low wooden cones surround the old monastery, where the Dormition Cathedral stands in a cluster with the belfry and smaller churches, among two-storey cell ranges and gate churches.
 
-Qualla kirillo-belozersky-monastery-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/uf/ufe/kirillo_belozersky_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kirillo_belozersky_monastery`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/uf/ufe/kirillo_belozersky_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kirillo_belozersky_monastery`.

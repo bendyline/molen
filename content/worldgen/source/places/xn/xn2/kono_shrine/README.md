@@ -1,7 +1,7 @@
 # Kono Shrine
 
-Kono Shrine. Tall thatched ridge seen between trees beyond the large unpainted torii, crossing roof timbers.
+Kono Shrine at Amanohashidate: a long, open worship hall of dark timber under a great gray-green thatched roof with billets on the ridge, and behind it the raised main sanctuary with crossed finials inside a wooden fence.
 
-Qualla kono-shrine-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn2/kono_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kono_shrine`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn2/kono_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kono_shrine`.

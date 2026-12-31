@@ -1,11 +1,7 @@
 # Washinomiya Shrine
 
-Washinomiya Shrine — timber worship hall with a low porch and a transverse ridge.
+Washinomiya Shrine in Kuki: the great reddish wooden torii with its upswept roofed lintel, a stone path lined with red post lanterns and behind it the wooden worship hall under a dark gabled roof.
 
-Qualla washinomiya-shrine-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/washinomiya_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=washinomiya_shrine`.
-
-## Exterior revision
-
-Pale reddish columns and a dark upper lintel span the approach. The lintel curls up at the ends above a second horizontal tie. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/washinomiya_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=washinomiya_shrine`.

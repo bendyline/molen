@@ -1,11 +1,7 @@
 # Teatro La Caridad
 
-Teatro La Caridad — White ornamented theater front with raised central parapet, one large dark round-headed window and three round arches below.
+The white theatre on Parque Vidal in Santa Clara: a projecting centre with three porch arches, a great round-headed window over a balcony and a raised attic with the name, between two wings with balustrades.
 
-Qualla teatro-la-caridad-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/d5/d5z/teatro_la_caridad/models/generate.mjs`, then import and rebuild runtime levels with `--ids=teatro_la_caridad`.
-
-## Exterior revision
-
-White ornamented theater front with raised central parapet, one large dark round-headed window and three round arches below. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/279665349 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/d5/d5z/teatro_la_caridad/models/generate.mjs`, then import and rebuild runtime levels with `--ids=teatro_la_caridad`.

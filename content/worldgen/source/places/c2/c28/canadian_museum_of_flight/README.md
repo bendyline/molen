@@ -1,11 +1,7 @@
 # Canadian Museum of Flight
 
-Canadian Museum of Flight — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+A plain white metal hangar with a low gabled roof, a wide sliding door in one end and a lower annex, beside the apron at Langley Regional Airport.
 
-Qualla canadian-museum-of-flight-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/canadian_museum_of_flight/models/generate.mjs`, then import and rebuild runtime levels with `--ids=canadian_museum_of_flight`.
-
-## Exterior revision
-
-The museum occupies one hangar along the paved apron beside several pale parallel roofs. Keep a broad single opening in the end wall and clear the false aircraft from the apron. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/canadian_museum_of_flight/models/generate.mjs`, then import and rebuild runtime levels with `--ids=canadian_museum_of_flight`.

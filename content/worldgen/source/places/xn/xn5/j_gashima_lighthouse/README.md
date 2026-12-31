@@ -1,11 +1,7 @@
 # Jōgashima Lighthouse
 
-Compact white concrete light with a broad balcony above a shallow stepped plinth.
+The Jogashima lighthouse at Miura: a short white round tower with a painted panel at its foot, a corbelled gallery, a lantern with slanted glazing bars and a white dome, joined to a flat-roofed white building behind a low white wall.
 
-Qualla j-gashima-lighthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn5/j_gashima_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=j_gashima_lighthouse`.
-
-## Exterior revision
-
-Short pale shaft, noticeably projecting thick balcony apron and diagonal glazing bars below a light cap. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn5/j_gashima_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=j_gashima_lighthouse`.

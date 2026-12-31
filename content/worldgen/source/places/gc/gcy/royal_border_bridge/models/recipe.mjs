@@ -51,8 +51,8 @@ export const site={
   "id": "royal_border_bridge",
   "title": "Royal Border Bridge",
   "anchor": [
-    -2.014787396946884,
-    55.771126720367945
+    -2.0147825932107466,
+    55.77113204811481
   ],
   "heading": -63.107,
   "description": "Long gently curving masonry railway arcade of 28 round arches.",
@@ -78,12 +78,18 @@ export const site={
       "date": "2026-12-29",
       "license": "© OpenStreetMap contributors, ODbL 1.0",
       "facts": "Mapped crossing and approach controls in the live Qualla world 2026-10 transport layer. The vector archive does not include an element revision."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/673239264",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "date": "2026-12-29",
+      "facts": "Paired track alignment beyond the eastern abutment. The Qualla world 2026-10 vector tiles do not encode the element revision."
     }
   ],
   "estimates": [
     "Center the 28 masonry arches on the continuous pair of rail tracks over the Tweed. Leave the separate short crossing beyond the north abutment to the railway layer.",
-    "The modeled deck follows 652 m of the crossing, with an estimated width of 9 m. The vertical profile is interpolated from the original authored controls. Structural depths, repeated bays, pier embedment and hidden details remain estimates.",
-    "Set the estimated end elevation to 28.95 m to clear the installed bank at the eastern track ends. Interpolate the retained crown between these controls."
+    "The modeled deck follows 653 m of the crossing, with an estimated width of 9 m. The vertical profile is interpolated from the original authored controls. Structural depths, repeated bays, pier embedment and hidden details remain estimates.",
+    "Fit the east joint to both tracks with a 1.33 m extension along the bridge axis. Set estimated end elevation to 29.084 m from the local rail-bed mesh. Interpolate the retained crown between these controls."
   ],
   "orientationPolicy": "approximate-visualization",
   "width": 9,
@@ -155,7 +161,7 @@ export const site={
     35184376080802,
     3991970
   ],
-  "elevation": 28.95
+  "elevation": 29.084
 };
 const form={"h":40,"g":1.85,"mode":"rail","paint":"947e6c"};
 export function build(out,d){

@@ -1,11 +1,7 @@
 # Newmills Corn and Flax Mills
 
-Stone corn mill with a large dark iron wheel and separate flax shed.
+The Newmills corn and flax mills on the River Swilly near Letterkenny: limewashed stone buildings under slate roofs with red loading doors, a 7.6 m black iron waterwheel against a gable and a timber water trough carried to it on posts.
 
-Qualla newmills-corn-and-flax-mills-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcf/newmills_corn_and_flax_mills/models/generate.mjs`, then import and rebuild runtime levels with `--ids=newmills_corn_and_flax_mills`.
-
-## Exterior revision
-
-Pale gable beside a large open-spoked dark wheel on a low stone wall. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcf/newmills_corn_and_flax_mills/models/generate.mjs`, then import and rebuild runtime levels with `--ids=newmills_corn_and_flax_mills`.

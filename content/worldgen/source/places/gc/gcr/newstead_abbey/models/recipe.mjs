@@ -1,368 +1,270 @@
-// Newstead Abbey — 3-level study with parapet, arch, tower.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "newstead_abbey", "title": "Newstead Abbey", "anchor": [-1.19286523, 53.07837305], "heading": 0, "description": "Newstead Abbey — 3-level study with parapet, arch, tower.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 13 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/newstead-abbey-wp", "license": "Qualla story overlay, textual facts", "facts": "Founded as penance for the murder of Thomas Becket, Newstead Abbey is best known as the ancestral home of the poet Lord Byron, whose Newfoundland dog has a larger monument here than any of its human owners." }, { "url": "https://www.openstreetmap.org/relation/10795343", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 102 × 68 metres." }], "footprint": [102, 68] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":1366,"rings":[[[-51,18],[-12,19],[-12,14],[-9,15],[-8,-34],[-5,-34],[-5,-19],[36,-18],[35,16],[51,17],[50,33],[39,32],[39,23],[26,22],[26,17],[1,16],[0,24],[-11,24],[-11,30],[-16,30],[-17,34],[-24,34],[-24,28],[-45,28],[-45,33],[-51,33]],[[4,5],[21,6],[22,-13],[6,-13]]],"faces":[3,26,27,3,4,5,3,5,6,8,9,10,10,11,12,12,13,14,15,16,17,17,18,19,19,20,21,19,21,22,23,24,25,23,25,0,23,0,1,1,2,3,1,3,27,29,26,3,29,3,6,29,6,7,8,10,12,8,12,14,8,14,15,17,19,22,17,22,23,17,23,1,28,29,7,28,7,8,15,17,1,15,1,27,27,28,8,27,8,15],"w":102,"d":68,"h":13,"floors":3,"pitch":0,"bays":3.56,"features":["parapet","arch","tower"],"palette":["787876","565956","565459","363b3b","a9a797"]};
-function build(out, level) {
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const cap = [1e3, 4e3, 16e3, 64e3][L];
-  let used = 0;
-  const sink = out;
-  out = { addQuad(...a) {
-    used += 2;
-    sink.addQuad(...a);
-  }, addTriangle(...a) {
-    used++;
-    sink.addTriangle(...a);
-  } };
-  function room(n = 12) {
-    return used + n <= cap;
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const panes = [], links = [];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  
-  let budget = S(0, 132, 460, 1736);
-  const totalFrontage = links.reduce((sum,edge)=>sum+edge.length,0)
-  const stride = Math.max(bays,totalFrontage*floors*S(1,1,2,4)/Math.max(1,budget))
-  
-  if (L && !has("court")) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / stride)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        panes.push({ side, center, y, width, ph });
-        budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const top = h + Math.max(pitch, eave);
-  if (has("spire") || has("tower") || has("twin") || has("cupola") || has("clock")) {
-    const q = has("cupola") ? 0.078 : has("twin") ? 0.088 : 0.108;
-    const R = Math.max(1.06, Math.min(edge * q, 10)), H = has("tower") ? h * 2.17 : has("spire") ? h * 1.63 : Math.min(h * 0.54, 2.97 * R);
-    for (let s of has("twin") ? [-1, 1] : [has("tower") || has("clock") ? 1 : 0]) {
-      const x = w * 0.365 * s, z = s ? d * 0.31 : 0, y = top + H;
-      box(x, h * 0.81, z, R * 2, y - 0.81 * h, R * 2, body);
-      box(x, y - 0.47, z, 2.21 * R, 0.48, R * 2.21, trim);
-      const t = has("spire") ? Math.min(4 * R, h * 1.65) : 1.68 * R;
-      profile(x, z, [[y - 0.04, 1.18 * R], [y + 0.22 * t, 1.03 * R], [y + 0.87 * t, 0.24 * R], [y + t, 0.1 * R]], roof, S(5, 8, 14, 22));
-      if (L) for (let k of [-1, 1]) {
-        box(x, y - H * 0.79, z + k * R, 0.66 * R, H * 0.48, 0.18, glass);
-        box(x + k * R, y - H * 0.79, z, 0.18, H * 0.48, 0.66 * R, glass);
-      }
-      if (has("tower")) beam([x, y + t - 0.2, z], [x, y + t + R, z], R * 0.055, "cea246");
-    }
-  }
-  if (has("arch") || has("parapet") || has("mural")) {
-    const length = front.length;
-    if (has("parapet")) for (let k = 0; k < 9; k++) panel(front, length * (k + 0.5) / 9, h, length * 0.059, 1.48, 0.74, -0.24, trim);
-    if (has("arch") && L) {
-      const n = Math.max(2, Math.min(17, Math.round(length / 4.5))), step = length / n;
-      for (let j = 0; j < n; j++) {
-        let c = step * (j + 0.5);
-        panel(front, c, 0.1, step * 0.64, unit * 0.56, 0.31, 0, glass);
-        for (let i = 0; i < 4; i++) panel(front, c, unit * 0.57 + unit * i * 0.055, step * (0.64 - 0.032 * i * i), unit * 0.055, 0.31, 0, glass);
-      }
-    }
-    if (has("mural")) for (let i = 0; i < 13; i++) panel(front, length * (i + 0.5) / 13, h * 0.32, length / 13, h * (0.45 + 0.15 * cos(i)), 0.25, 0.15, [roof, "a84736", "cd8732", "206867"][i % 4]);
-  }
-  const finish="crenel";
-  // Give the skyline and the main entrance priority over close-up subdivisions.
-  if(front){
-    const mid=front.length/2;
-    const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
-    if(finish==="tudor"){
-      const [x,,z]=point(mid*.53,.13,h);
-      const N=8,R=4.52;
-      profile(x,z,[[-.16,R],[h-.31,R],[h-.25,R+.22],[h+.21,R+.22]],body,N);
-      if(L)for(let j=0;j<4;j++){
-        const t=tau*(j+.5)/N;
-        const side={x:x+R*cos(t-Math.PI/N),z:z+R*sin(t-Math.PI/N),dx:-sin(t),dz:cos(t)};
-        const len=2*R*sin(Math.PI/N);
-        for(let k=0;k<2&&room(180);k++){
-          const Y=.85+k*unit;
-          panel(side,len/2,Y,len*.76,unit*.64,.09,-.023,glass);
-          for(let u of [.117,.37,.63,.883])panel(side,len*u,Y,.097,unit*.64,.141,-.022,trim);
-          for(let dy of [0,.3,.64])panel(side,len/2,Y+dy*unit,len*.83,.109,.182,-.023,trim);
-          if(L===3)for(let u of [.243,.5,.755])panel(side,len*u,Y,.031,unit*.64,.072,.015,trim);
-        }
-      }
-    }
-    if(["tudor","stack"].includes(finish)){
-      for(const f of [.07,.29,.62,.92])if(room(94)){
-        const [x,,z]=point(f*front.length,-1.64,h);
-        const y=h+Math.max(.52,pitch*.87);
-        box(x,h-.06,z,1.95,y-h+1.25,1.04,accent);
-        for(let j=-1;j<=1;j++){
-          const X=x+front.dx*j*.58,Z=z+front.dz*j*.58;
-          box(X,y+1.17,Z,.48,2.84,.48,body);
-          box(X,y+3.78,Z,.55,.31,.55,accent);
-          if(L>=2)profile(X,Z,[[y+4.06,.21],[y+4.49,.19]],accent,8);
-        }
-      }
-    }
-    if(finish==="mansard"&&room(144)){
-      hip(0,h+.11,0,w+.31,4.23,d+.31,roof,.83);
-      for(let i=0;i<5;i++){
-        const [x,,z]=point(front.length*(i+.5)/5,-.78,h);
-        box(x,h+.2,z,2.61,2.26,2.68,trim);
-        panel(front,front.length*(i+.5)/5,h+.38,1.91,1.84,.18,.62,glass);
-      }
-    }
-    if(finish==="peaks"&&room(40))for(let sign of [-1,1])
-      hip(sign*w*.24,h+.075,0,w*.5,Math.min(d,w/2)*.54,d,roof,.04);
-    if(finish==="gate"&&room(244)){
-      for(const s of [-1,1]){
-        const R=Math.min(front.length*.153,h*.39);
-        const [x,,z]=point(mid+2*s*R,0,h);
-        profile(x,z,[[-.3,R],[h*1.15,R],[h*1.21,R*1.06],[h*1.24,R*1.06]],body,S(8,12,20,32));
-        if(L)for(let k=0;k<12&&room();k++){
-          const t=tau*k/12;box(x+R*cos(t),h*1.23,z+R*sin(t),.82,1.23,.82,body);
-        }
-      }
-    }
-    if(["clock","crown","pediment"].includes(finish)&&room(100)){
-      const width=Math.min(front.length*.46,h);
-      panel(front,mid,h-.13,width,1.91,.87,-.41,body);
-      panel(front,mid,h+1.74,width+.37,.33,1.08,-.51,trim);
-      const n=S(5,10,20,38);
-      for(let i=0;i<n&&room();i++)panel(front,mid,h+2.06+i*width*.21/n,width*(1-i/n),width*.21/n,.64,-.18,body);
-      if(finish==="clock"&&L&&room(432)){
-        for(let i=0;i<24;i++){
-          const t=tau*i/24,u=t+tau/24;
-          beam(point(mid+cos(t),.64,h+.63+sin(t)),point(mid+cos(u),.64,h+.63+sin(u)),.084,accent);
-        }
-        beam(point(mid,.67,h+.63),point(mid,.67,h+1.42),.045,glass);
-        beam(point(mid,.67,h+.63),point(mid+.51,.67,h+.49),.045,glass);
-      }
-    }
-    if(finish==="vault"){
-      const m=S(4,8,16,28);
-      for(let i=0;i<3;i++)for(let j=0;j<m&&room(12);j++){
-        const u=front.length/3,v=(i+.5)*u;
-        const at=t=>point(v+.477*u*cos(t),.42,h+.32*u*sin(t));
-        beam(at(j*Math.PI/m),at((j+1)*Math.PI/m),.23,trim);
-      }
-    }
-    if(finish==="crenel"&&layout.rank===1791&&room(24)){
-      panel(front,mid,h-.51,h*.67,h*.63,6,-4,body);
-      panel(front,mid,h*1.55,h*.69,.54,6.32,-4.16,trim);
-    }
-    if(L>=1&&["crenel","tudor","gate"].includes(finish)){
-      for(const side of links){
-        const count=Math.floor(side.length/1.87);
-        if(!room(count*12))break;
-        for(let j=0;j<count;j++)panel(side,side.length*(j+.5)/count,h+.14,.94,.89,.69,-.58,body);
-      }
-    }
-    if(!L)return;
-    if(["arcade","mansard","clock","gate"].includes(finish)){
-      const N=S(0,6,12,24),span=Math.min(front.length*.23,unit*.68);
-      for(let j=0;j<N&&room(12);j++){
-        const at=t=>point(mid+span*cos(t),.72,unit*.84+span*sin(t));
-        beam(at(j*Math.PI/N),at((j+1)*Math.PI/N),.146,trim);
-      }
-    }
-    if(finish==="fins"||finish==="portico"){
-      const n=Math.min(31,Math.ceil(front.length/3.42));
-      for(let j=0;j<n&&room(24);j++){
-        const v=(j+.5)*front.length/n;
-        panel(front,v,.16,.27,h-.26,.56,-.07,trim);
-        if(finish==="fins")panel(front,v,.69*h,.66,.31*h,.66,-.1,body);
-      }
-    }
-    if(L>1&&finish==="shutters")for(const {side,center,y,width,ph} of panes){
-      if(!room(24))break;
-      for(const sign of [-1,1])panel(side,center+sign*width*.673,y,width*.303,ph,.177,-.032,layout.rank===1687?"4d765c":"332f2b");
-    }
-    for(const side of links){
-      if(!room(48))break;
-      panel(side,side.length*.5,h-.37,side.length,.126,.362,-.139,trim);
-      if(finish==="balcony")panel(side,side.length*.5,unit-.12,side.length,.218,1.17,-.086,trim);
-      if(finish==="timber"&&L>=2){
-        for(let j=1;j<h/.31&&room();j++)panel(side,side.length*.5,.31*j,side.length,.041,.13,-.057,accent);
-      }
-    }
-  }
+// Newstead Abbey: Newstead Abbey in Nottinghamshire, the home of Lord Byron: a battlemented house built round the cloister of an Augustinian priory, beside the west front of its ruined church, a free-standing wall with one huge empty window, pinnacles and a gable. The Sussex Tower closes the house at the south-west.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-  for (const side of links) if (room(24)) {
-    panel(side, side.length * 0.5, 0.04, side.length, 0.41, 0.15, -0.023, accent);
-    panel(side, side.length * 0.5, h - 0.18, side.length, 0.25, 0.18, -0.021, trim);
-  }
-  for (let pass = 0; pass < S(0,0,1,3); pass++) for (const { side, center, y, width, ph } of panes) {
-    if (!room(48)) break;
-    if (pass === 0) {
-      for (const sign of [-1, 1]) panel(side, center + sign * (width * 0.5 - 0.023), y, 0.093, ph, 0.155, -0.024, trim);
-      panel(side, center, y + ph * 0.68, width, 0.063, 0.066, 0.068, accent);
-      panel(side, center, y + ph - 0.036, width, 0.086, 0.118, 0.028, trim);
-    }
-    if (pass === 1) for (const s of [-1, 1]) {
-      panel(side, center + s * width * 0.263, y, 0.036, ph, 0.064, 0.043, accent);
-      panel(side, center + s * (width * 0.5 + 0.065), y, 0.057, ph, 0.119, -0.03, accent);
-    }
-    if (pass === 2) {
-      panel(side, center, y - 0.186, width + 0.24, 0.076, 0.29, -0.04, accent);
-      panel(side, center, y + ph + 0.11, width + 0.32, 0.081, 0.28, -0.031, accent);
-      for (let j of [0.245, 0.485]) panel(side, center, y + ph * j, width, 0.034, 0.059, 0.05, accent);
-    }
-    if (pass === 3 && !linked) {
-      for (let s of [-1, 1]) {
-        panel(side, center + s * width * 0.436, y - 0.259, 0.127, 0.16, 0.21, -0.012, trim);
-        panel(side, center + s * width * 0.508, y + ph - 0.01, 0.181, 0.21, 0.232, -0.038, trim);
-      }
-    }
-    if (pass === 4 && has("arch")) for (let i = 0; i < 9 && room(); i++) panel(side, center + width * (i - 4) / 9, y + ph + 0.15 + Math.sqrt(17 - (i - 4) ** 2) * width * 0.057, width * 0.102, 0.147, 0.175, -0.039, trim);
-  }
-  if (hasPitch && L>1) {
-    for (let s of [-1, 1]) for (let j = 0; j < S(4, 12, 28, 64) && room(); j++) {
-      let f = (j + 0.5) / S(4, 12, 28, 64), z = (d + 0.68) * (0.5 - 0.41 * f), a = (w + 0.68) * (0.5 - f * (has("gable") ? 0.01 : 0.18));
-      box(0, h - 0.13 + pitch * f + 0.21 * (1 - f), s * z, 2 * a, 0.059, 0.097, j % 4 ? roof : accent, "roof");
-    }
-  }
-
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'newstead_abbey',
+  title: 'Newstead Abbey',
+  anchor: [-1.19286523,53.07837305],
+  heading: 0,
+  description: 'Newstead Abbey in Nottinghamshire, the home of Lord Byron: a battlemented house built round the cloister of an Augustinian priory, beside the west front of its ruined church, a free-standing wall with one huge empty window, pinnacles and a gable. The Sussex Tower closes the house at the south-west.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[-8.72,14.66],[-11.77,14.48],[-11.95,19.32],[-50.51,17.89],[-51.23,33.13],[-45.31,33.13],[-44.95,27.75],[-24.14,28.29],[-24.14,34.21],[-16.61,34.21],[-16.43,30.44],[-11.05,30.44],[-10.87,23.63],[0.43,23.81],[0.61,16.09],[25.54,16.81],[25.54,22.37],[38.99,23.09],[38.63,31.7],[49.93,32.77],[51.37,16.99],[34.69,15.91],[36.48,-18.16],[-4.77,-19.42],[-4.95,-34.13],[-7.64,-34.13]],
+      holes: [[[5.63,-13.14],[4.37,5.15],[21.24,5.69],[21.95,-12.6]]]
+    }
+  ],
+  parts: [],
+  ground: {
+    x: -55.5,
+    z: -38.9,
+    step: 6,
+    nx: 23,
+    h: [1.4,1.5,1.6,1.8,1.9,2,2.1,2.2,2.2,2.3,2.3,2.3,2.4,2.5,2.5,2.5,2.5,2.5,2.4,2.4,2.4,2.4,2.4,1,1.1,1.2,1.4,1.5,1.7,1.8,1.8,1.9,1.9,1.9,2,2.1,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.3,0.6,0.7,0.8,1,1.1,1.3,1.4,1.5,1.5,1.5,1.6,1.7,1.8,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,2,2,0.1,0.3,0.5,0.6,0.7,0.9,1,1.1,1.1,1.2,1.3,1.4,1.5,1.5,1.5,1.5,1.6,1.7,1.7,1.7,1.7,1.7,1.8,-0.2,0,0.1,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.1,1.1,1.2,1.2,1.3,1.4,1.4,1.4,1.4,1.5,1.6,-0.6,-0.4,-0.2,-0.1,0,0.1,0.2,0.4,0.5,0.6,0.7,0.7,0.7,0.7,0.8,0.9,1,1.1,1.1,1.2,1.2,1.2,1.3,-1,-0.8,-0.6,-0.5,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.3,0.4,0.4,0.5,0.6,0.7,0.7,0.8,0.9,0.9,1,1.1,-1.4,-1.2,-1,-0.9,-0.7,-0.6,-0.5,-0.4,-0.3,-0.2,-0.1,-0.1,0,0.1,0.2,0.3,0.4,0.4,0.5,0.6,0.7,0.8,0.8,-1.7,-1.5,-1.4,-1.2,-1.1,-1,-0.8,-0.7,-0.6,-0.5,-0.5,-0.4,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.4,0.5,0.6,-2,-1.8,-1.7,-1.5,-1.4,-1.3,-1.2,-1,-0.9,-0.9,-0.8,-0.7,-0.6,-0.5,-0.4,-0.2,-0.1,-0.1,0,0.1,0.2,0.3,0.4,-2.2,-2.1,-1.9,-1.8,-1.7,-1.6,-1.5,-1.4,-1.3,-1.2,-1.1,-1,-0.9,-0.8,-0.7,-0.5,-0.5,-0.4,-0.2,-0.1,0,0,0.1,-2.5,-2.3,-2.2,-2.1,-2,-2,-1.9,-1.8,-1.7,-1.5,-1.4,-1.3,-1.2,-1.2,-1,-0.9,-0.8,-0.7,-0.5,-0.4,-0.3,-0.2,-0.1,-2.7,-2.6,-2.5,-2.4,-2.4,-2.3,-2.2,-2.1,-2,-1.8,-1.7,-1.6,-1.6,-1.5,-1.3,-1.2,-1.1,-1,-0.8,-0.7,-0.6,-0.5,-0.4,-2.9,-2.9,-2.8,-2.7,-2.7,-2.6,-2.5,-2.4,-2.3,-2.1,-2,-2,-1.9,-1.8,-1.6,-1.5,-1.4,-1.3,-1.1,-1,-0.9,-0.8,-0.7]
+  }
+};
+
+const design = {
+  front: 21,
+  deg: 0,
+  tone: {
+    wall: 'a3937a',
+    wall2: '9a8b73',
+    trim: 'b9ab90',
+    roof: '6a6660',
+    base: '8f826c',
+    glass: '343a3f',
+    door: '4c3a2c',
+    metal: '4a4a48'
+  },
+  mat: { wall: 'stone_ashlar', wall2: 'stone_ashlar', trim: 'stone_sandstone', roof: 'slate', base: 'stone_ashlar' },
+  masses: [
+    { of: 'plan', y: 0.01, h: 1, hidden: true },
+    {
+      of: {
+        ring: [[-8.7,14.7],[-11.8,14.5],[-11.9,19.3],[-50.5,17.9],[-51.2,33.1],[-45.3,33.1],[-44.9,27.8],[-24.1,28.3],[-24.1,34.2],[-16.6,34.2],[-16.4,30.4],[-11,30.4],[-10.9,23.6],[0.4,23.8],[0.6,16.1],[25.5,16.8],[25.5,22.4],[39,23.1],[38.6,31.7],[49.9,32.8],[51.4,17],[34.7,15.9],[36.5,-18.2],[-4.6,-19.4],[-8,-19.5]],
+        holes: [[[5.6,-13.1],[4.4,5.2],[21.2,5.7],[22,-12.6]]]
+      },
+      h: 7.6,
+      floors: 2,
+      face: { style: 'tudor', bay: 3.6, w: 1.9, h: 0.62, lights: [3,3], trim: 'c0b190' },
+      courtFace: { style: 'gothic', bay: 3.4, w: 1.5, h: 0.6 },
+      base: { h: 0.8, out: 0.15 },
+      cornice: 'simple',
+      roof: { type: 'flat', parapet: 0.5, crenel: { w: 0.9, gap: 0.7, h: 0.7 }, color: '7a756c' }
+    },
+    {
+      of: { ring: [[22,-7],[35.95,-6.6],[34.75,15.9],[21.2,15.7]] },
+      h: 10.6,
+      floors: [4,4.2,2.4],
+      face: { style: 'tudor', bay: 3.6, w: 1.9, h: 0.62, lights: [3,3], trim: 'c0b190' },
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'gable', dir: 93, pitch: 40, maxGable: 20, over: 0.1, verge: 'coped' }
+    },
+    {
+      of: { ring: [[0.6,5.7],[21.4,6.1],[21.2,16.6],[0.6,16.1]] },
+      h: 10,
+      floors: [4,4,2],
+      face: { style: 'tudor', bay: 3.6, w: 1.9, h: 0.62, lights: [3,3], trim: 'c0b190' },
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'gable', dir: 1, pitch: 40, maxGable: 20, over: 0.1, verge: 'coped' }
+    },
+    {
+      of: { ring: [[-8,-15.2],[4.6,-15],[4,15.8],[-8.7,15.6]] },
+      h: 10.8,
+      floors: [4,6.8],
+      face: { style: 'tudor', bay: 4.4, w: 2.4, h: 0.62, lights: [4,4], trim: 'c0b190' },
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'gable', dir: 91, pitch: 42, maxGable: 20, over: 0.1, verge: 'coped' }
+    },
+    {
+      of: { ring: [[25.7,14.6],[39.2,15.2],[38.9,22.9],[25.6,22.2]] },
+      h: 9.6,
+      floors: [4,3.4,2.2],
+      face: { style: 'tudor', bay: 3.6, w: 1.9, h: 0.62, lights: [3,3], trim: 'c0b190' },
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'gable', dir: 2, pitch: 42, maxGable: 20, over: 0.1, verge: 'coped' }
+    },
+    {
+      of: { ring: [[38.7,16.4],[51.3,17.1],[49.8,32.7],[38.7,31.6]] },
+      h: 9.6,
+      floors: [4,3.4,2.2],
+      face: { style: 'tudor', bay: 3.6, w: 1.9, h: 0.62, lights: [3,3], trim: 'c0b190' },
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'gable', dir: 94, pitch: 40, maxGable: 20, over: 0.1, verge: 'coped' }
+    },
+    {
+      of: { ring: [[-50.4,18],[-11,19.4],[-11,28.4],[-50.6,27.6]] },
+      h: 6.4,
+      floors: 2,
+      face: { style: 'tudor', bay: 3.6, w: 1.3, h: 0.62, lights: [3,3], trim: 'c0b190' },
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'gable', dir: 2, pitch: 40, maxGable: 20, over: 0.1, verge: 'coped' }
+    },
+    {
+      of: { ring: [[-11,17],[0.2,17],[0.2,23.7],[-11,23.5]] },
+      h: 10.4,
+      floors: [4,4,2.4],
+      face: { style: 'tudor', bay: 3.6, w: 1.9, h: 0.62, lights: [3,3], trim: 'c0b190' },
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'gable', dir: 90, pitch: 44, maxGable: 20, over: 0.1, verge: 'coped' }
+    },
+    {
+      of: { rect: [-20.2,30.6,7.8,7.4,0] },
+      h: 19.6,
+      floors: [4.4,5,5,5.2],
+      face: { style: 'romanesque', bay: 3.2, w: 1.5, h: 0.56 },
+      courses: [1],
+      base: { h: 1 },
+      cornice: 'corbel',
+      roof: { type: 'flat', parapet: 0.8, crenel: { w: 1.5, gap: 1, h: 0.9 } }
+    },
+    { of: { ring: [[-7.6,-34.2],[-5,-34.2],[-5,-15.4],[-7.6,-15.4]] }, y: 0.01, h: 1, hidden: true }
+  ],
+  parts: [
+    {
+      t: 'wall',
+      slot: 'wall2',
+      path: [[-6.4,-34.1],[-6.4,-15.4]],
+      h: 4.8,
+      thick: 1.5,
+      ragged: 0.01,
+      holes: [{"edge":0,"at":9.5,"w":2.2,"h":3.7,"head":"pointed"},{"edge":0,"at":2.8,"w":1.4,"h":2.8,"head":"pointed"}]
+    },
+    {
+      t: 'wall',
+      slot: 'wall2',
+      path: [[-6.4,-34.1],[-6.4,-15.4]],
+      y: 4.7,
+      h: 9.2,
+      thick: 1.46,
+      ragged: 0.01,
+      holes: [{"edge":0,"at":9.5,"w":5.2,"h":8.6,"sill":0.6,"head":"pointed"}]
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: '9a8b73',
+      faces: [
+        [[-7.1,13.6,-28.7],[-7.1,15,-28.7],[-7.1,14.9,-26.7],[-7.1,14.2,-26.7]],
+        [[-5.7,13.6,-28.7],[-5.7,14.2,-26.7],[-5.7,14.9,-26.7],[-5.7,15,-28.7]],
+        [[-7.1,14.2,-26.7],[-7.1,14.9,-26.7],[-5.7,14.9,-26.7],[-5.7,14.2,-26.7]],
+        [[-7.1,13.6,-28.7],[-5.7,13.6,-28.7],[-5.7,15,-28.7],[-7.1,15,-28.7]],
+        [[-7.1,15,-28.7],[-7.1,16.9,-26.6],[-7.1,16.1,-25.9],[-7.1,14.9,-26.7]],
+        [[-5.7,15,-28.7],[-5.7,14.9,-26.7],[-5.7,16.1,-25.9],[-5.7,16.9,-26.6]],
+        [[-7.1,14.9,-26.7],[-7.1,16.1,-25.9],[-5.7,16.1,-25.9],[-5.7,14.9,-26.7]],
+        [[-7.1,15,-28.7],[-5.7,15,-28.7],[-5.7,16.9,-26.6],[-7.1,16.9,-26.6]],
+        [[-7.1,16.9,-26.6],[-7.1,18.9,-24.6],[-7.1,17.1,-24.6],[-7.1,16.1,-25.9]],
+        [[-5.7,16.9,-26.6],[-5.7,16.1,-25.9],[-5.7,17.1,-24.6],[-5.7,18.9,-24.6]],
+        [[-7.1,16.1,-25.9],[-7.1,17.1,-24.6],[-5.7,17.1,-24.6],[-5.7,16.1,-25.9]],
+        [[-7.1,16.9,-26.6],[-5.7,16.9,-26.6],[-5.7,18.9,-24.6],[-7.1,18.9,-24.6]],
+        [[-7.1,18.9,-24.6],[-7.1,16.9,-22.6],[-7.1,16.1,-23.3],[-7.1,17.1,-24.6]],
+        [[-5.7,18.9,-24.6],[-5.7,17.1,-24.6],[-5.7,16.1,-23.3],[-5.7,16.9,-22.6]],
+        [[-7.1,17.1,-24.6],[-7.1,16.1,-23.3],[-5.7,16.1,-23.3],[-5.7,17.1,-24.6]],
+        [[-7.1,18.9,-24.6],[-5.7,18.9,-24.6],[-5.7,16.9,-22.6],[-7.1,16.9,-22.6]],
+        [[-7.1,16.9,-22.6],[-7.1,15,-20.5],[-7.1,14.9,-22.5],[-7.1,16.1,-23.3]],
+        [[-5.7,16.9,-22.6],[-5.7,16.1,-23.3],[-5.7,14.9,-22.5],[-5.7,15,-20.5]],
+        [[-7.1,16.1,-23.3],[-7.1,14.9,-22.5],[-5.7,14.9,-22.5],[-5.7,16.1,-23.3]],
+        [[-7.1,16.9,-22.6],[-5.7,16.9,-22.6],[-5.7,15,-20.5],[-7.1,15,-20.5]],
+        [[-7.1,15,-20.5],[-7.1,13.6,-20.5],[-7.1,14.2,-22.5],[-7.1,14.9,-22.5]],
+        [[-5.7,15,-20.5],[-5.7,14.9,-22.5],[-5.7,14.2,-22.5],[-5.7,13.6,-20.5]],
+        [[-7.1,14.9,-22.5],[-7.1,14.2,-22.5],[-5.7,14.2,-22.5],[-5.7,14.9,-22.5]],
+        [[-7.1,15,-20.5],[-5.7,15,-20.5],[-5.7,13.6,-20.5],[-7.1,13.6,-20.5]],
+        [[-7.1,13.6,-20.5],[-7.1,13.6,-28.7],[-7.1,14.2,-26.7],[-7.1,14.2,-22.5]],
+        [[-5.7,13.6,-20.5],[-5.7,14.2,-22.5],[-5.7,14.2,-26.7],[-5.7,13.6,-28.7]],
+        [[-7.1,14.2,-22.5],[-7.1,14.2,-26.7],[-5.7,14.2,-26.7],[-5.7,14.2,-22.5]],
+        [[-7.1,13.6,-20.5],[-5.7,13.6,-20.5],[-5.7,13.6,-28.7],[-7.1,13.6,-28.7]]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      near: 1,
+      lines: [
+        [[-6.4,14.1,-26],[-6.4,16.3,-26],0.11],
+        [[-6.4,14.1,-25.07],[-6.4,16.3,-25.07],0.11],
+        [[-6.4,14.1,-24.14],[-6.4,16.3,-24.14],0.11],
+        [[-6.4,14.1,-23.21],[-6.4,16.3,-23.21],0.11]
+      ]
+    },
+    {
+      t: 'boxes',
+      deg: 0,
+      slot: 'wall2',
+      at: [[-6.4,-2,-34.1,2,17.4,1.5],[-6.4,-2,-28.7,2,17.4,1.5],[-6.4,-2,-20.5,2,17.4,1.5],[-6.4,-2,-15.4,2,17.4,1.5]]
+    },
+    { t: 'turned', at: [-6.4,-34.1], n: 4, slot: 'trim', layers: [[15.4,0.85],[15.9,0.62],[18.8,0.06]] },
+    { t: 'turned', at: [-6.4,-28.7], n: 4, slot: 'trim', layers: [[15.4,0.85],[15.9,0.62],[18.8,0.06]] },
+    { t: 'turned', at: [-6.4,-20.5], n: 4, slot: 'trim', layers: [[15.4,0.85],[15.9,0.62],[18.8,0.06]] },
+    { t: 'turned', at: [-6.4,-15.4], n: 4, slot: 'trim', layers: [[15.4,0.85],[15.9,0.62],[18.8,0.06]] },
+    {
+      t: 'boxes',
+      deg: 0,
+      slot: 'trim',
+      near: 1,
+      at: [[-7.25,13.2,-31.4,0.3,0.5,4],[-7.25,13.2,-18,0.3,0.5,3.6],[-7.25,4.6,-24.7,0.3,0.4,18],[-5.55,4.6,-24.7,0.3,0.4,18]]
+    },
+    { t: 'dormers', mass: 2, edge: 1, n: 7, w: 1.8, h: 1.2, roof: 'gable', color: 'e4e0d4' },
+    { t: 'dormers', mass: 3, edge: 2, n: 5, w: 1.7, h: 1.1, roof: 'gable', color: 'e4e0d4', near: 1 },
+    { t: 'gable', mass: 4, edge: 3, u: 0.2, w: 5, h: 0.6, rise: 3.4, window: true },
+    { t: 'gable', mass: 4, edge: 3, u: 0.5, w: 5, h: 0.6, rise: 3.4, window: true },
+    { t: 'gable', mass: 4, edge: 3, u: 0.8, w: 5, h: 0.6, rise: 3.4, window: true },
+    {
+      t: 'chimneys',
+      from: 10,
+      pots: 3,
+      at: [[28.4,-6.6,19.4,2.2,1],[24.4,5,18.4,1,2.6],[28,15.4,19.4,2.4,1],[8,11,18.6,2.4,1],[18,11,18.6,2.4,1],[-2,-14.6,19,2.2,1],[-2.2,4,19.6,1,2.4],[32,18.8,17.4,2,1],[45,17.4,17.4,2,1],[44.4,31.6,17,2,1],[-5.4,20,18,1,2.2]]
+    },
+    { t: 'chimneys', from: 7, pots: 2, at: [[-34,23.2,13.4,1,2],[-46,23,13.4,1,2]] },
+    { t: 'portal', mass: 4, edge: 3, u: 0.5, w: 4.4, d: 2.6, h: 4.6, near: 1 },
+    { t: 'door', mass: 2, edge: 1, u: 0.5, w: 1.8, h: 3, head: 'tudor', near: 1 },
+    {
+      t: 'turned',
+      at: [13.2,-3.6],
+      n: 8,
+      slot: 'trim',
+      near: 1,
+      layers: [[-1,1.9],[1,1.9],[1.1,0.9],[2.6,0.9],[2.8,1.1],[3.6,0.6],[4.6,0.1]]
+    },
+    {
+      t: 'turned',
+      at: [65,-23],
+      n: 8,
+      slot: 'trim',
+      near: 1,
+      layers: [[-1,4],[0.35,4],[0.36,3.3],[0.7,3.3],[0.71,2.6],[1.05,2.6]]
+    },
+    { t: 'boxes', deg: 0, at: [[65,1,-23,1.7,2.4,1.7]], slot: 'trim', color: 'd6cfbd' },
+    {
+      t: 'turned',
+      at: [65,-23],
+      n: 8,
+      slot: 'trim',
+      near: 1,
+      layers: [[3.4,1.05],[3.65,1.05],[3.7,0.35],[4,0.3],[4.6,0.6],[4.9,0.45],[5.3,0.08]]
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

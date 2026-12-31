@@ -8,61 +8,178 @@
   ],
   "heading": 0,
   "orientation": "fixed",
-  "datum": "sea-level",
-  "elevation": 58,
+  "datum": "terrain",
+  "elevation": 0,
   "bounds": [
-    8.909820104472587,
-    5.904069848684474,
-    8.91573545108297,
-    5.909819040204416
+    8.91237137991905,
+    5.906625896293384,
+    8.913364796907054,
+    5.907737039365992
   ],
-  "minLevel": 12,
+  "minLevel": 14,
   "status": "preview",
   "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/#map=15/5.906944444444445/8.912777777777778",
-  "note": "Agbokim. Seven threads of water breaking over the wooded lip in Cross River State. Drop profile estimated between terrain controls. Channel width, pool shape and foam distribution are illustrative, with extra width for distant views.",
-  "groundCutout": {
+  "buildingCutout": {
     "outline": [
       [
-        -321.605,
-        -314.24
+        -7.49,
+        -88.63
       ],
       [
-        321.605,
-        -314.24
+        27.49,
+        -88.63
       ],
       [
-        321.605,
-        314.24
+        27.49,
+        -86.06
       ],
       [
-        -321.605,
-        314.24
+        36.75,
+        -86.06
+      ],
+      [
+        37.78,
+        -82.46
+      ],
+      [
+        65.04,
+        -82.46
+      ],
+      [
+        65.04,
+        3.97
+      ],
+      [
+        64.53,
+        4.48
+      ],
+      [
+        56.3,
+        4.48
+      ],
+      [
+        56.3,
+        29.17
+      ],
+      [
+        49.1,
+        36.37
+      ],
+      [
+        49.1,
+        37.4
+      ],
+      [
+        47.04,
+        39.46
+      ],
+      [
+        -27.04,
+        39.46
+      ],
+      [
+        -29.1,
+        37.4
+      ],
+      [
+        -29.1,
+        36.37
+      ],
+      [
+        -36.3,
+        29.17
+      ],
+      [
+        -36.3,
+        8.6
+      ],
+      [
+        -39.9,
+        8.6
+      ],
+      [
+        -39.9,
+        8.08
+      ],
+      [
+        -45.04,
+        8.6
+      ],
+      [
+        -45.04,
+        -82.46
+      ],
+      [
+        -17.78,
+        -82.46
+      ],
+      [
+        -16.75,
+        -86.06
+      ],
+      [
+        -7.49,
+        -86.06
       ]
     ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+    "minimumCoverage": 0.9,
+    "basis": "The ground the model stands on: keeps the trees off it, and any mapped building wholly under it."
+  },
+  "source": "https://www.openstreetmap.org/#map=15/5.906944444444445/8.912777777777778",
+  "note": "Agbokim Waterfalls: a thick central fall with thinner ones on either side, off a green ledge. Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "terrainReference": {
+    "anchor": [
+      8.912777777777778,
+      5.906944444444445
+    ],
+    "modelHeight": 0,
+    "basis": "Fit local zero at the model’s own spot to the terrain."
   },
   "waterCutout": {
     "outlines": [
       [
         [
-          -321.605,
-          -314.24
+          35,
+          -88.25
         ],
         [
-          321.605,
-          -314.24
+          -15,
+          -88.25
         ],
         [
-          321.605,
-          314.24
+          -40.6,
+          -74
         ],
         [
-          -321.605,
-          314.24
+          -40.6,
+          13
+        ],
+        [
+          -4.4,
+          15
+        ],
+        [
+          -0.8,
+          28.5
+        ],
+        [
+          20.8,
+          28.5
+        ],
+        [
+          24.4,
+          15
+        ],
+        [
+          60.6,
+          13
+        ],
+        [
+          60.6,
+          -74
         ]
       ]
     ],
-    "basis": "Use the authored water inside the relief where it meets the measured banks."
+    "basis": "The model carries the falling water, its lip and its pool, so the map’s own water gives way to them."
   }
 }

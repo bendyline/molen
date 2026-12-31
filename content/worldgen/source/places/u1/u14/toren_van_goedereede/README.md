@@ -1,11 +1,7 @@
 # Toren van Goedereede
 
-Brick church-light with stepped buttresses, tall belfry shutters and a flat parapet.
+The great church tower of Goedereede, long used as a sea mark and light: a massive square tower of brick banded with pale stone, stepped pale corner buttresses, two tiers of tall arched openings, clock faces and a flat top with an iron railing.
 
-Qualla toren-van-goedereede-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u14/toren_van_goedereede/models/generate.mjs`, then import and rebuild runtime levels with `--ids=toren_van_goedereede`.
-
-## Exterior revision
-
-The historic view shows a square church tower with paired pointed belfry openings, projecting stepped corner piers and a broken parapet silhouette. Historic monochrome exterior constrains the stepped corner piers and belfry recesses. Brick tones remain approximate. Nearby church buildings excluded. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u14/toren_van_goedereede/models/generate.mjs`, then import and rebuild runtime levels with `--ids=toren_van_goedereede`.

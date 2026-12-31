@@ -8,61 +8,154 @@
   ],
   "heading": 0,
   "orientation": "fixed",
-  "datum": "sea-level",
-  "elevation": 834,
+  "datum": "terrain",
+  "elevation": 0,
   "bounds": [
-    -82.78794630440066,
-    35.31032603106138,
-    -82.78655925115532,
-    35.31171841338262
+    -82.78746479877407,
+    35.310887475545755,
+    -82.78646449780062,
+    35.31128273246275
   ],
   "minLevel": 14,
   "status": "preview",
   "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/#map=15/35.311022222222/-82.787252777778",
-  "note": "Looking Glass Creek descends a 60-foot sloping bed of exposed stone into a deep pool. The channel, plunge pool, bank texture and flow are interpreted. The story drop is imposed on the coarse DEM. Stream width is enlarged where needed to maintain legibility at distance.",
-  "groundCutout": {
+  "buildingCutout": {
     "outline": [
       [
-        -61.866,
-        -76.105
+        -16.31,
+        -29.01
       ],
       [
-        61.866,
-        -76.105
+        18.84,
+        -29.01
       ],
       [
-        61.866,
-        76.105
+        19.99,
+        -27.08
       ],
       [
-        -61.866,
-        76.105
+        23.08,
+        -26.7
+      ],
+      [
+        23.47,
+        -25.54
+      ],
+      [
+        24.63,
+        -25.15
+      ],
+      [
+        33.9,
+        -25.92
+      ],
+      [
+        68.27,
+        -25.92
+      ],
+      [
+        75.61,
+        -21.68
+      ],
+      [
+        75.61,
+        7.68
+      ],
+      [
+        70.97,
+        9.99
+      ],
+      [
+        70.59,
+        12.31
+      ],
+      [
+        52.05,
+        11.92
+      ],
+      [
+        52.05,
+        15.01
+      ],
+      [
+        -16.31,
+        15.01
+      ],
+      [
+        -16.31,
+        8.06
+      ],
+      [
+        -20.17,
+        8.06
+      ],
+      [
+        -20.17,
+        -22.06
+      ],
+      [
+        -16.31,
+        -22.06
       ]
     ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+    "minimumCoverage": 0.9,
+    "basis": "The ground the model stands on: keeps the trees off it, and any mapped building wholly under it."
+  },
+  "source": "https://www.openstreetmap.org/#map=15/35.311022222222/-82.787252777778",
+  "note": "Sliding Rock: a broad sheet of water runs down a smooth sloping rock into a pool. Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "terrainReference": {
+    "anchor": [
+      -82.787252777778,
+      35.311022222222
+    ],
+    "modelHeight": 0,
+    "basis": "Fit local zero at the model’s own spot to the terrain."
   },
   "waterCutout": {
     "outlines": [
       [
         [
-          -61.866,
-          -76.105
+          -19.27,
+          -23.5
         ],
         [
-          61.866,
-          -76.105
+          -19.27,
+          9.5
         ],
         [
-          61.866,
-          76.105
+          -8,
+          13.24
         ],
         [
-          -61.866,
-          76.105
+          57,
+          13.24
+        ],
+        [
+          59,
+          2.6
+        ],
+        [
+          68,
+          0.2
+        ],
+        [
+          68,
+          -14.2
+        ],
+        [
+          59,
+          -16.6
+        ],
+        [
+          57,
+          -27.24
+        ],
+        [
+          -8,
+          -27.24
         ]
       ]
     ],
-    "basis": "Use the authored water inside the relief where it meets the measured banks."
+    "basis": "The model carries the falling water, its lip and its pool, so the map’s own water gives way to them."
   }
 }

@@ -1,11 +1,7 @@
 # Mosaic Templars Cultural Center
 
-Mosaic Templars Cultural Center — Historical view shows narrow vertical piers around three-story groups of sash windows, wide lower storefront glazing and a prominent cornice.
+The rebuilt Mosaic Templars hall in Little Rock: a four-storey red brick block with tall shop glazing on the ground floor, pale stone strips, three upper floors of grouped windows and a heavy projecting cornice.
 
-Qualla mosaic-templars-cultural-center-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yn/mosaic_templars_cultural_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mosaic_templars_cultural_center`.
-
-## Exterior revision
-
-Historical view shows narrow vertical piers around three-story groups of sash windows, wide lower storefront glazing and a prominent cornice. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yn/mosaic_templars_cultural_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mosaic_templars_cultural_center`.

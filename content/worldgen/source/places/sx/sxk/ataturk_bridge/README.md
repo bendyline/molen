@@ -1,11 +1,7 @@
 # Atatürk Bridge
 
-Atatürk's broad low Golden Horn deck, repeated pontoons and widened central bascule joint.
+Atatürk (Unkapanı) Bridge over the Golden Horn: a broad, very low road deck on a row of dark steel pontoons, with a wider opening section in the middle, railings and lamp posts. Pontoon size and spacing and the small houses at the opening are estimates; the adjoining mapped viaduct at the south-west end is not part of the model.
 
-Qualla ataturk-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/ataturk_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ataturk_bridge`.
-
-## Exterior revision
-
-A low broad roadway with a continuous dark edge and evenly spaced short spans. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/ataturk_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ataturk_bridge`.

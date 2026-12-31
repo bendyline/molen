@@ -1,11 +1,7 @@
 # Kasbah of Le Kef
 
-Kasbah of Le Kef — large fortified courtyard with square towers and an upper citadel.
+The fortress above Le Kef: high ochre stone walls round a sloping parade on the hilltop, a tall gate block at the southwest with a striped arch and square windows under projecting lintels, battlemented curtain walls and massive bastions that fall far down on the side of the town. Built on the mapped outline, with the lane left open through the gate.
 
-Qualla kasbah-of-le-kef-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sn/snq/kasbah_of_le_kef/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kasbah_of_le_kef`.
-
-## Exterior revision
-
-Pale ochre block with a deep arched entrance, a high band of square recessed apertures with projecting lintels, a narrow horizontal string course and a heavy projecting cornice. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sn/snq/kasbah_of_le_kef/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kasbah_of_le_kef`.

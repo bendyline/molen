@@ -1,11 +1,7 @@
 # Nairn Falls Dam and Generating Plant
 
-Nairn Falls' angled concrete crest, short line of bays and brick generating house south of the falls.
+Nairn Falls: a small, crooked concrete dam with three short bays and a brick generating house downstream to the south. The crest and house outlines are mapped (the house outline is tagged as part of the dam and read here as the building); height, bays, windows and colors are estimated, and the only photograph shows the falls before the dam.
 
-Qualla nairn-falls-dam-and-generating-plant-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f0/f0j/nairn_falls_dam_and_generating_plant/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nairn_falls_dam_and_generating_plant`.
-
-## Exterior revision
-
-Small pale mass at the pinch of a dark channel below a wooded bend. Satellite view cannot establish the details of the plant. Existing dam axis and structural dimensions retained. Facing colours, joints, parapet and operating rail details are approximate. The view establishes only the visible surface. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f0/f0j/nairn_falls_dam_and_generating_plant/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nairn_falls_dam_and_generating_plant`.

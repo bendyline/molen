@@ -1,309 +1,263 @@
-// Poltava Governorate Zemstvo Building — 2-level study with twin, arch.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "poltava_governorate_zemstvo_building", "title": "Poltava Governorate Zemstvo Building", "anchor": [34.5614861, 49.58342986], "heading": -55.491, "description": "Poltava Governorate Zemstvo Building — 2-level study with twin, arch.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 9 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/poltava-governorate-zemstvo-building-wp", "license": "Qualla story overlay, textual facts", "facts": "When artists rebelled against a bland government blueprint, Poltava got the first building in a brand-new style, Ukrainian Art Nouveau, its roof glazed to change color with the sky." }, { "url": "https://www.openstreetmap.org/way/437030028", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 73 × 59 metres, mapped height 8 m." }], "footprint": [72.67, 58.867] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":1501,"rings":[[[-36.324,-25.757],[-8.727,-25.937],[-8.607,-28.838],[7.713,-29.017],[7.753,-26.226],[36.477,-26.475],[36.657,-10.154],[35.53,-10.085],[35.73,7.632],[23.596,7.752],[23.287,-10.124],[10.186,-10.044],[10.256,2.358],[12.081,2.278],[12.23,12.747],[10.406,12.827],[10.446,26.894],[3.038,27.054],[2.958,28.988],[-2.625,29.068],[-2.655,26.974],[-10.332,27.084],[-10.641,12.967],[-12.037,12.986],[-12.186,2.518],[-10.631,2.388],[-10.751,-9.745],[-23.423,-9.725],[-23.273,8.261],[-34.28,8.311],[-34.609,-7.203],[-36.164,-7.073]]],"faces":[30,31,0,30,0,1,1,2,3,1,3,4,1,4,5,1,5,6,1,6,7,7,8,9,7,9,10,12,13,14,12,14,15,12,15,16,12,16,17,17,18,19,17,19,20,20,21,22,22,23,24,22,24,25,27,28,29,27,29,30,27,30,1,1,7,10,1,10,11,1,11,12,1,12,17,1,17,20,1,20,22,1,22,25,1,25,26,1,26,27],"w":72.67,"d":58.867,"h":9,"floors":2,"pitch":4.4,"bays":3.56,"features":[],"palette":["ac6042","934f3b","763f2f","3d3836","d49c73"]};
-function build(out, level) {
-  const sink=out;
-  let triangles=0;
-  const canFit=n=>triangles+n<=[1000,4000,16000,64000][level];
-  out={addQuad(...args){triangles+=2;sink.addQuad(...args)},addTriangle(...args){triangles++;sink.addTriangle(...args)}};
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  // A continuous roof across the mapped wings. The same edge midpoints
-  // are used by neighboring triangles, including at reentrant corners.
-  const distanceToEave=([x,z])=>{
-    let best=Infinity;
-    for(let i=0;i<pts.length;i++){
-      const [a,b]=pts[i],[u,v]=pts[(i+1)%pts.length];
-      const dx=u-a,dz=v-b;
-      const t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
-      best=Math.min(best,(x-a-t*dx)**2+(z-b-t*dz)**2);
-    }
-    return Math.sqrt(best);
-  };
-  const steps=Math.max(1,Math.floor(Math.log(S(181,740,3380,14700)/(faces.length/3))/Math.log(4)));
-  const m=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5];
-  const rise=p=>[p[0],h+eave+.003+Math.min(pitch,distanceToEave(p)*.78),p[1]];
-  function tile(a,b,c,k){
-    if(k===0){
-      const A=rise(a),B=rise(b),C=rise(c);
-      tri(out,"roof",A,C,B,rgb(roof));return;
-    }
-    const ab=m(a,b),bc=m(b,c),ca=m(c,a);
-    tile(a,ab,ca,k-1);tile(ab,b,bc,k-1);tile(ca,bc,c,k-1);tile(ab,bc,ca,k-1);
-  }
-  for(let j=0;j<faces.length;j+=3)tile(pts[faces[j]],pts[faces[j+1]],pts[faces[j+2]],steps);
+// Poltava Governorate Zemstvo Building: Ukrainian Art Nouveau landmark of Poltava: cream tiled walls with a red lower band and trapezoid and arched windows, steep green glazed roofs, and two towers with pyramid caps over the entrance.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-  const panes=[], links = [];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  let budget = S(0, 132, 264, 528);
-  if (L && !has("court")) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / bays)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        
-        panes.push({side,center,y,width,ph}); budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const treatment="arcade";
-  // Preserve the photographed roof profile and facade rhythm before small trim.
-  if(treatment==="manor"){
-    const u=Math.min(w*.18,d*.8);
-    box(0,h-.15,0,u,4,d*.95,body);
-    hip(0,h+3.73,0,u+.53,4,d+.39,roof,.22);
-    if(L)for(const s of [-1,1])for(let j of [-1,0,1])box(j*u*.31,h+1,s*d*.475,.92,1.79,.19,glass);
-    if(L>1)for(const s of [-1,1])for(let i of [-4,-3,-2,2,3,4]){
-      const x=w*i*.101;
-      box(x,h-.17,s*d*.378,1.61,1.82,1.64,trim);
-      box(x,h+.08,s*(d*.378+.82),1.13,1.31,.097,glass);
-      hip(x,h+1.54,s*d*.378,1.88,.97,1.9,roof,.93);
-    }
-  }
-  if(treatment==="chimney"){
-    const count=w>30?2:1;
-    for(let i=0;i<count;i++){
-      const x=(i===0?.33:-.33)*w;
-      box(x,h-.42,0,1.4,pitch+1.93,1.81,"938777");
-      box(x,h+pitch+1.43,0,1.65,.29,2.07,"aaa094");
-    }
-  }
-  if(front&&treatment==="barn"){
-    panel(front,frontWidth/2,h-.4,frontWidth*.48,2.44,.44,-.09,body);
-    panel(front,frontWidth/2,.02,frontWidth*.47,h-.27,.19,.31,"252427");
-  }
-  if(front&&treatment==="step"){
-    const side=front;
-    for(let i=0;i<4&&canFit(24);i++){
-      const W=side.length*(.92-i*.19),Y=h-.18+i*1.94;
-      panel(side,side.length*.5,Y,W,1.96,.62,-.17,body);
-      panel(side,side.length*.5,Y+1.86,W+.29,.23,.76,-.24,trim);
-    }
-  }
-  if(treatment==="porch"&&layout.rank===194){
-    const radius=Math.min(4.68,w*.18);
-    for(let k=0;k<3;k++){
-      const Y=k*h*.5;
-      profile(0,d*.46,[[Y-.07,radius],[Y+.21,radius]],trim,S(10,16,30,48));
-      if(k<2&&L)for(let j=0;j<=6;j++){
-        const t=j*Math.PI/6;
-        profile(radius*.91*cos(t),d*.46+radius*.91*sin(t),[[Y+.14,.131],[Y+h*.5,.131]],trim,S(4,5,8,12));
-      }
-      if(k===1&&L>1)for(let j=0;j<60;j++){
-        const t=j*Math.PI/60,p=a=>[radius*.938*cos(a),Y+1.02,d*.46+radius*.938*sin(a)];
-        beam(p(t),p(t+Math.PI/60),.049,trim);
-        const [x,y,z]=p(t);box(x,Y+.17,z,.066,.84,.066,trim);
-      }
-    }
-  }
-  if(!L)return;
-  for(const side of links){
-    if(!canFit(48))break;
-    panel(side,side.length/2,h-.28,side.length+.06,.16,.22,-.06,trim);
-    if(L>1){
-      panel(side,side.length/2,h-.11,side.length+.15,.116,.34,-.043,accent);
-      panel(side,side.length/2,.05,side.length+.05,.32,.16,-.05,accent);
-      panel(side,side.length/2,.36,side.length+.08,.086,.208,-.066,trim);
-    }
-  }
-  if(L>=2)for(const side of links){
-    if(!canFit(24))break;
-    panel(side,side.length/2,h+.012,side.length+.08,eave*.85,.28,-.09,roof);
-    panel(side,side.length/2,h-.39,side.length+.05,.085,.19,-.054,accent);
-    if(treatment==='timber'||treatment==='lodge'||treatment==='mullion'){
-      const n=Math.ceil(side.length/(treatment==='timber'?.61:2.84));
-      for(let i=0;i<n&&canFit(12);i++)panel(side,i*side.length/n,.14,.107,h-.203,.108,-.052,treatment==='mullion'?trim:accent);
-      for(let j=1;j<floors&&canFit(12);j++)panel(side,side.length/2,j*h/floors-.143,side.length,.224,.212,-.066,accent);
-    }
-  }
-
-  if(L>=2)for(const side of links){
-    if(treatment==="balcony"||treatment==="step"||treatment==="cornice")
-      for(let i=1;i<floors&&canFit(12);i++)panel(side,side.length/2,i*unit-.13,side.length+.12,.235,treatment==="balcony"?.98:.24,-.074,trim);
-    if(treatment==="vertical"||treatment==="curtain"){
-      const n=Math.max(2,Math.round(side.length/bays));
-      for(let j=0;j<=n&&canFit(12);j++)panel(side,j*side.length/n,.13,.186,h-.32,.378,-.038,trim);
-    }
-  }
-  // Complete sets of frames take precedence over second-order ornament.
-  if(L>=2)for(const {side,center,y,width,ph} of panes){
-    if(!canFit(36))break;
-    for(const s of [-1,1])panel(side,center+s*width*.5,y-.015,.092,ph+.029,.171,-.027,trim);
-    panel(side,center,y+.7*ph,width,.054,.096,.038,accent);
-  }
-  if(L<3)return;
-  for(const {side,center,y,width,ph} of panes){
-    if(!canFit(72))break;
-    if(treatment==="arcade"||treatment==="step"){
-      const U=Math.min(width*.49,ph*.43);
-      if(canFit(216))for(let i=0;i<9;i++){
-        const t=(i+.5)*Math.PI/9,dx=U*cos(t),dy=U*sin(t);
-        panel(side,center+dx,y+ph-U+dy,.12+U*.31*sin(t),.14+U*.28*Math.abs(cos(t)),.196,-.022,trim);
-      }
-    }else{
-      for(const s of [-1,1]){
-        panel(side,center+s*width*.246,y,.032,ph,.066,.052,accent);
-        panel(side,center+s*width*.5,y,.124,.137,.206,-.023,trim);
-      }
-    }
-    panel(side,center,y+.341*ph,width,.042,.064,.071,accent);
-    panel(side,center,y-.123,width*1.11,.044,.264,-.034,trim);
-  }
-  if(treatment==="cottage"||treatment==="barn"||treatment==="porch"){
-    for(const side of links)for(let j=0;j<Math.floor(h/.214)&&canFit(12);j++)
-      panel(side,side.length/2,j*.214+.018,side.length,.186,.044,-.023,body);
-  }
-  if(treatment==="cornice"||treatment==="pediment"||treatment==="arcade"){
-    for(const side of links){
-      const n=Math.floor(side.length/.44);
-      if(!canFit(n*12))break;
-      for(let j=0;j<n;j++)panel(side,side.length*(j+.5)/n,h-.441,.193,.197,.217,-.016,trim);
-    }
-  }
-
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'poltava_governorate_zemstvo_building',
+  title: 'Poltava Governorate Zemstvo Building',
+  anchor: [34.5614861,49.58342986],
+  heading: -55.491,
+  description: 'Ukrainian Art Nouveau landmark of Poltava: cream tiled walls with a red lower band and trapezoid and arched windows, steep green glazed roofs, and two towers with pyramid caps over the entrance.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 28,
+  ground: false,
+  tone: { wall: 'e3d8bc', trim: 'efe8d4', roof: '4c6e55', base: '8a7f72', glass: '34414a', door: '5a3a28', wall2: 'a85a44' },
+  mat: { wall: 'tile_ceramic', wall2: 'brick', roof: 'tile_glazed', trim: 'stone_limestone' },
+  masses: [
+    {
+      of: { rect: [0,-18,72.6,16,0] },
+      h: 11.4,
+      floors: [5.8,5.6],
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.7,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'arch',
+        trim: 'b9805c',
+        frame: '6a4a36',
+        rows: { "1": { head: 'pointed', h: 0.66 } }
+      },
+      base: { h: 1.3, out: 0.18, color: '8a7f72' },
+      courses: [1],
+      cornice: 'corbel',
+      corniceColor: 'a85a44',
+      roof: { type: 'hip', pitch: 40, dir: 0, over: 0.7 }
+    },
+    {
+      of: { rect: [-29.3,0,13,20,0] },
+      h: 11.4,
+      floors: [5.8,5.6],
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.7,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'arch',
+        trim: 'b9805c',
+        frame: '6a4a36',
+        rows: { "1": { head: 'pointed', h: 0.66 } }
+      },
+      base: { h: 1.3, out: 0.18, color: '8a7f72' },
+      courses: [1],
+      cornice: 'corbel',
+      corniceColor: 'a85a44',
+      roof: { type: 'hip', pitch: 40, dir: 90, over: 0.7 }
+    },
+    {
+      of: { rect: [29.6,-0.6,12.6,20,0] },
+      h: 11.4,
+      floors: [5.8,5.6],
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.7,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'arch',
+        trim: 'b9805c',
+        frame: '6a4a36',
+        rows: { "1": { head: 'pointed', h: 0.66 } }
+      },
+      base: { h: 1.3, out: 0.18, color: '8a7f72' },
+      courses: [1],
+      cornice: 'corbel',
+      corniceColor: 'a85a44',
+      roof: { type: 'hip', pitch: 40, dir: 90, over: 0.7 }
+    },
+    {
+      of: { rect: [-0.2,3,22.4,26,0] },
+      h: 11.4,
+      floors: [5.8,5.6],
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.7,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'arch',
+        trim: 'b9805c',
+        frame: '6a4a36',
+        rows: { "1": { head: 'pointed', h: 0.66 } }
+      },
+      base: { h: 1.3, out: 0.18, color: '8a7f72' },
+      courses: [1],
+      cornice: 'corbel',
+      corniceColor: 'a85a44',
+      roof: { type: 'hip', pitch: 40, dir: 90, over: 0.7 }
+    },
+    {
+      of: { rect: [0,19.4,18.4,17,0] },
+      h: 11.4,
+      floors: [5.8,5.6],
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.7,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'arch',
+        trim: 'b9805c',
+        frame: '6a4a36',
+        rows: { "1": { head: 'pointed', h: 0.66 } }
+      },
+      base: { h: 1.3, out: 0.18, color: '8a7f72' },
+      courses: [1],
+      cornice: 'corbel',
+      corniceColor: 'a85a44',
+      roof: { type: 'hip', pitch: 40, dir: 90, over: 0.7 }
+    },
+    {
+      of: { rect: [-29.6,-19.4,13.4,16.6,0] },
+      h: 13,
+      floors: [5.8,7.2],
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.7,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'arch',
+        trim: 'b9805c',
+        frame: '6a4a36',
+        rows: { "1": { head: 'pointed', h: 0.66 } }
+      },
+      base: { h: 1.3, out: 0.18, color: '8a7f72' },
+      courses: [1],
+      cornice: 'corbel',
+      corniceColor: 'a85a44',
+      roof: { type: 'hip', pitch: 54, over: 0.8 },
+      y: 0.02
+    },
+    {
+      of: { rect: [29.8,-19.4,13.4,16.6,0] },
+      h: 13,
+      floors: [5.8,7.2],
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.7,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'arch',
+        trim: 'b9805c',
+        frame: '6a4a36',
+        rows: { "1": { head: 'pointed', h: 0.66 } }
+      },
+      base: { h: 1.3, out: 0.18, color: '8a7f72' },
+      courses: [1],
+      cornice: 'corbel',
+      corniceColor: 'a85a44',
+      roof: { type: 'hip', pitch: 54, over: 0.8 },
+      y: 0.02
+    },
+    {
+      of: { rect: [-0.3,-21.6,14,15,0] },
+      h: 13,
+      floors: [5.8,7.2],
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.7,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'arch',
+        trim: 'b9805c',
+        frame: '6a4a36',
+        rows: { "1": { head: 'pointed', h: 0.66 } }
+      },
+      base: { h: 1.3, out: 0.18, color: '8a7f72' },
+      courses: [1],
+      cornice: 'corbel',
+      corniceColor: 'a85a44',
+      roof: { type: 'hip', pitch: 54, over: 0.8 },
+      y: 0.02
+    }
+  ],
+  parts: [
+    {
+      t: 'tower',
+      at: [-8.6,-28.6],
+      w: 5,
+      h: 19.4,
+      stages: [2.4,1],
+      shrink: 0.94,
+      belfry: { n: 2, w: 0.9, h: 0.6, head: 'round' },
+      cornice: 'corbel',
+      top: 'bell',
+      topH: 6.4,
+      topColor: '4c6e55',
+      finial: 'spire'
+    },
+    {
+      t: 'tower',
+      at: [8,-28.6],
+      w: 5,
+      h: 19.4,
+      stages: [2.4,1],
+      shrink: 0.94,
+      belfry: { n: 2, w: 0.9, h: 0.6, head: 'round' },
+      cornice: 'corbel',
+      top: 'bell',
+      topH: 6.4,
+      topColor: '4c6e55',
+      finial: 'spire'
+    },
+    { t: 'relief', mass: 0, edge: 2, u: 0.22, w: 22, y: 1.3, h: 1.9, d: 0.06, color: 'a85a44', slot: 'wall' },
+    { t: 'relief', mass: 0, edge: 2, u: 0.78, w: 22, y: 1.3, h: 1.9, d: 0.06, color: 'a85a44', slot: 'wall' },
+    { t: 'relief', mass: 5, edge: 2, w: 13, y: 1.3, h: 1.9, d: 0.06, color: 'a85a44' },
+    { t: 'relief', mass: 6, edge: 2, w: 13, y: 1.3, h: 1.9, d: 0.06, color: 'a85a44' },
+    { t: 'relief', mass: 7, edge: 2, w: 13.6, y: 1.3, h: 1.9, d: 0.06, color: 'a85a44' },
+    { t: 'front', mass: 7, edge: 2, shape: 'stepped', w: 7, h: 3.4, thick: 0.5, finial: 'ball' },
+    { t: 'door', mass: 7, edge: 2, w: 3, h: 4.2, head: 'round', surround: 'arch', steps: 4 },
+    { t: 'window', mass: 5, edge: 2, y: 6.6, w: 4.6, h: 5, head: 'pointed', lights: [4,4] },
+    { t: 'window', mass: 6, edge: 2, y: 6.6, w: 4.6, h: 5, head: 'pointed', lights: [4,4] },
+    { t: 'box', at: [-11.5,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [11.5,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [-12.95,9.6,-26.3], size: [0.6,0.8,0.1], color: '4a6fa0', slot: 'trim', deg: 0 },
+    { t: 'box', at: [12.95,9.6,-26.3], size: [0.6,0.8,0.1], color: '4a6fa0', slot: 'trim', deg: 0 },
+    { t: 'box', at: [-14.4,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [14.4,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [-15.85,9.6,-26.3], size: [0.6,0.8,0.1], color: '4a6fa0', slot: 'trim', deg: 0 },
+    { t: 'box', at: [15.85,9.6,-26.3], size: [0.6,0.8,0.1], color: '4a6fa0', slot: 'trim', deg: 0 },
+    { t: 'box', at: [-17.3,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [17.3,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [-18.75,9.6,-26.3], size: [0.6,0.8,0.1], color: '4a6fa0', slot: 'trim', deg: 0 },
+    { t: 'box', at: [18.75,9.6,-26.3], size: [0.6,0.8,0.1], color: '4a6fa0', slot: 'trim', deg: 0 },
+    { t: 'box', at: [-20.2,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [20.2,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [-21.65,9.6,-26.3], size: [0.6,0.8,0.1], color: '4a6fa0', slot: 'trim', deg: 0 },
+    { t: 'box', at: [21.65,9.6,-26.3], size: [0.6,0.8,0.1], color: '4a6fa0', slot: 'trim', deg: 0 },
+    { t: 'box', at: [-23.1,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 },
+    { t: 'box', at: [23.1,9.6,-26.3], size: [0.6,0.8,0.1], color: 'c8a43a', slot: 'trim', deg: 0 }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

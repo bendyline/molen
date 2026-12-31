@@ -1,11 +1,7 @@
 # Tayuan Temple
 
-Tayuan Temple — southern temple hall, distinct from the Great White Pagoda to its north.
+The halls of Tayuan Temple on Mount Wutai, round the Great White Pagoda: the gate, bell and drum towers, the hall of the Heavenly Kings, the main hall and the two-storey sutra library on one axis, with long side ranges. The pagoda itself is a model of its own.
 
-Qualla tayuan-temple-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwb/tayuan_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tayuan_temple`.
-
-## Exterior revision
-
-The low hall in front of the pale stupa has brown-red wall bays and a dark green-grey swept roof. The distant stupa is outside the existing hall footprint. Dimensions and unseen returns are approximate. Existing placement retained. The replacement boundary follows openstreetmap.org/way/1006749845 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwb/tayuan_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tayuan_temple`.

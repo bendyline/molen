@@ -1,11 +1,7 @@
 # Rose Garden Palace
 
-Rose Garden Palace in Dhaka, a two-storey garden pavilion with an eastern triple arcade, ornate parapets and a central dance-hall dome.
+Rose Garden Palace, a white stucco mansion of the 1930s in Dhaka: two storeys with giant Corinthian columns, arched parapets over two bays, green shutters, balconies, and an octagonal domed pavilion on the roof above the pond front.
 
-Qualla rose-garden-palace-wp. 9 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wh/wh0/rose_garden_palace_dhaka/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rose_garden_palace_dhaka`.
-
-## Exterior revision
-
-Near-white stucco and pale applied moldings form a dense sequence of raised pilasters and little parapet panels across the front. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. The replacement boundary follows openstreetmap.org/way/439770540 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wh/wh0/rose_garden_palace_dhaka/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rose_garden_palace_dhaka`.

@@ -1,11 +1,7 @@
 # Corrour railway station
 
-Highland island platform with a shelter and an adapted signal box under a low hipped roof.
+Remote West Highland Line halt on Rannoch Moor: an island platform with a small shelter, the old signal box with its glazed cabin and steep roof, and the gabled white and dark green Station House across the track.
 
-Qualla corrour-railway-station-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfh/corrour_railway_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=corrour_railway_station`.
-
-## Exterior revision
-
-Dark red signal box, pale upper glazing band and low gabled shed. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfh/corrour_railway_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=corrour_railway_station`.

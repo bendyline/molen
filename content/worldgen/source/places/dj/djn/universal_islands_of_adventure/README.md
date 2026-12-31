@@ -1,11 +1,7 @@
 # Universal Islands of Adventure
 
-Universal Islands of Adventure — The selected perimeter encloses Mythos restaurant beside the lagoon.
+The Port of Entry of Universal's Islands of Adventure in Orlando: the Pharos lighthouse at the gate and the seaport street behind it. Visitors walk through here to the islands round the lagoon.
 
-Qualla universal-islands-of-adventure-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/universal_islands_of_adventure/models/generate.mjs`, then import and rebuild runtime levels with `--ids=universal_islands_of_adventure`.
-
-## Exterior revision
-
-The selected perimeter encloses Mythos restaurant beside the lagoon. Fit the irregular mapped walls and inner opening, with rockwork concentrated at the entrance rather than a freestanding cluster of generic boulders. The 2016 Sentinel mosaic supplies setting only. Use the mapped perimeter and preserve the surrounding ground. Vertical scale, finishes, openings and fine details estimated.  See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/universal_islands_of_adventure/models/generate.mjs`, then import and rebuild runtime levels with `--ids=universal_islands_of_adventure`.

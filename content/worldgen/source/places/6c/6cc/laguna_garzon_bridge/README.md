@@ -1,11 +1,7 @@
 # Laguna Garzón Bridge
 
-A pair of semicircular causeways around open water, connected to Ruta 10 at both ends.
+Laguna Garzón Bridge: the full ring. Two one-way halves on round piers part from the two-lane ends of Ruta 10. Only the +z half is the recorded deck line; the other is its mirror image. Widths of the walks and pier spacing are estimated.
 
-Qualla laguna-garzon-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/6c/6cc/laguna_garzon_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=laguna_garzon_bridge`.
-
-## Exterior revision
-
-The branches approach the island in matched sweeping curves. Thin pale rims outline both roadways. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/6c/6cc/laguna_garzon_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=laguna_garzon_bridge`.

@@ -1,7 +1,7 @@
 # Fort Tahula
 
-Fort Tahula. Rubble retaining runs above the sea, upper portions lost.
+Tahula Fort above the Tidore shore road: a cobble-faced retaining wall with concrete ribs carrying the red letters BENTENG TAHULA, and dark rubble ruin walls of the Spanish fort on the slope behind.
 
-Qualla fort-tahula-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wb/wb4/fort_tahula/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_tahula`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wb/wb4/fort_tahula/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_tahula`.

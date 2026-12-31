@@ -1,11 +1,7 @@
 # Ephraim McDowell House
 
-Ephraim McDowell House — 2-level study with veranda, gable.
+The McDowell House in Danville, Kentucky: a two-storey white clapboard front of five bays with dark green shutters, a fanlit green door up stone steps, end chimneys, and a low red brick office wing beside it.
 
-Qualla ephraim-mcdowell-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dne/ephraim_mcdowell_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ephraim_mcdowell_house`.
-
-## Exterior revision
-
-The main range has two stories of white siding with dark green shutters, a dark pitched roof and two slim end chimneys. A lower brick wing adjoins the side. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dne/ephraim_mcdowell_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ephraim_mcdowell_house`.

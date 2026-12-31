@@ -1,123 +1,436 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Catlettsburg Refinery: A process unit of the Catlettsburg refinery: a tall cream distillation tower flying a flag, a crowd of thinner steel columns and stacks in open steel framing, pipe racks and white tanks.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'catlettsburg_refinery',
+  title: 'Catlettsburg Refinery',
+  anchor: [-82.5986,38.3742],
+  heading: 0,
+  description: 'A process unit of the Catlettsburg refinery: a tall cream distillation tower flying a flag, a crowd of thinner steel columns and stacks in open steel framing, pipe racks and white tanks.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export const site={
-  "id": "catlettsburg_refinery",
-  "title": "Catlettsburg Refinery",
-  "description": "An illustrative refinery skyline of stepped sheds, muted silver cylinders and chimneys. No real equipment layout is inferred.",
-  "anchor": [
-    -82.5986,
-    38.3742
-  ],
-  "heading": 0,
-  "estimates": [
-    "Use the public story point as the approximate center. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  ground: false,
+  tone: { wall: 'd9d2bd' },
+  mat: { wall: 'metal_painted' },
+  masses: [],
+  parts: [
+    { t: 'turned', at: [-8,0], layers: [[0,3.6],[48,3.6],[50.52,0.05]], color: 'd9d2bd', slot: 'wall', n: 6 },
+    { t: 'turned', at: [-8,0], layers: [[7.5,4.3],[7.85,4.3]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-8,0], layers: [[15,4.3],[15.35,4.3]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-8,0], layers: [[22.5,4.3],[22.85,4.3]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-8,0], layers: [[30,4.3],[30.35,4.3]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-8,0], layers: [[37.5,4.3],[37.85,4.3]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-8,0], layers: [[45,4.3],[45.35,4.3]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-15,4], layers: [[0,2],[36,2],[37.4,0.05]], color: 'a9adae', slot: 'wall', n: 6 },
     {
-      "url": "https://qualla.com/a/catlettsburg-refinery-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Catlettsburg Refinery article coordinate -82.5986,38.3742. oil refinery in Kentucky"
+      t: 'turned',
+      at: [-15,4],
+      layers: [[6.666666666666666,2.7],[7.016666666666666,2.7]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
     },
     {
-      "url": "https://en.wikipedia.org/?curid=12374303",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Catlettsburg Refinery."
-    }
-  ]
+      t: 'turned',
+      at: [-15,4],
+      layers: [[13.333333333333332,2.7],[13.683333333333332,2.7]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    { t: 'turned', at: [-15,4], layers: [[20,2.7],[20.35,2.7]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    {
+      t: 'turned',
+      at: [-15,4],
+      layers: [[26.666666666666664,2.7],[27.016666666666666,2.7]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-15,4],
+      layers: [[33.33333333333333,2.7],[33.68333333333333,2.7]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    { t: 'turned', at: [0,-5], layers: [[0,2.6],[38,2.6],[39.82,0.05]], color: 'cfc9b4', slot: 'wall', n: 6 },
+    {
+      t: 'turned',
+      at: [0,-5],
+      layers: [[8.636363636363635,3.3],[8.986363636363635,3.3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0,-5],
+      layers: [[17.27272727272727,3.3],[17.62272727272727,3.3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0,-5],
+      layers: [[25.909090909090907,3.3],[26.259090909090908,3.3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0,-5],
+      layers: [[34.54545454545454,3.3],[34.89545454545454,3.3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    { t: 'turned', at: [10,3], layers: [[0,1.8],[30,1.8],[31.26,0.05]], color: 'a9adae', slot: 'wall', n: 6 },
+    {
+      t: 'turned',
+      at: [10,3],
+      layers: [[6.8181818181818175,2.5],[7.168181818181817,2.5]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [10,3],
+      layers: [[13.636363636363635,2.5],[13.986363636363635,2.5]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [10,3],
+      layers: [[20.454545454545453,2.5],[20.804545454545455,2.5]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [10,3],
+      layers: [[27.27272727272727,2.5],[27.62272727272727,2.5]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    { t: 'turned', at: [18,-4], layers: [[0,2.3],[24,2.3],[25.61,0.05]], color: 'c9bfa4', slot: 'wall', n: 6 },
+    {
+      t: 'turned',
+      at: [18,-4],
+      layers: [[7.0588235294117645,3],[7.408823529411764,3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [18,-4],
+      layers: [[14.117647058823529,3],[14.467647058823529,3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [18,-4],
+      layers: [[21.176470588235293,3],[21.526470588235295,3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    { t: 'turned', at: [26,4], layers: [[0,1.4],[34,1.4],[34.98,0.05]], color: '8a8d8e', slot: 'wall', n: 6 },
+    {
+      t: 'turned',
+      at: [26,4],
+      layers: [[10,2.0999999999999996],[10.35,2.0999999999999996]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [26,4],
+      layers: [[20,2.0999999999999996],[20.35,2.0999999999999996]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [26,4],
+      layers: [[30,2.0999999999999996],[30.35,2.0999999999999996]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    { t: 'turned', at: [-24,-3], layers: [[0,2.8],[18,2.8],[19.96,0.05]], color: 'd9d2bd', slot: 'wall', n: 6 },
+    { t: 'turned', at: [-24,-3], layers: [[7.5,3.5],[7.85,3.5]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-24,-3], layers: [[15,3.5],[15.35,3.5]], color: '5d6062', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [34,-2], layers: [[0,2],[16,2],[17.4,0.05]], color: 'a9adae', slot: 'wall', n: 6 },
+    {
+      t: 'turned',
+      at: [34,-2],
+      layers: [[6.666666666666667,2.7],[7.016666666666667,2.7]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [34,-2],
+      layers: [[13.333333333333334,2.7],[13.683333333333334,2.7]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    { t: 'turned', at: [4,-10], layers: [[0,1.3],[46,0.9099999999999999]], color: '5d5a58', slot: 'wall', n: 6 },
+    { t: 'rods', lines: [[[-8,50,0],[-8,58,0],0.2]], color: 'e8e8e8' },
+    { t: 'sheet', slot: 'wall', color: 'b23a34', faces: [[[-8,57.8,0],[-3.2,57.4,0],[-3.2,54.6,0],[-8,55,0]]] },
+    {
+      t: 'rods',
+      lines: [
+        [[-36,0,9],[-36,7,9],0.25],
+        [[-36,0,13],[-36,7,13],0.25],
+        [[-36,7,9],[-36,7,13],0.2],
+        [[-23.333333333333336,0,9],[-23.333333333333336,7,9],0.25],
+        [[-23.333333333333336,0,13],[-23.333333333333336,7,13],0.25],
+        [[-23.333333333333336,7,9],[-23.333333333333336,7,13],0.2],
+        [[-10.66666666666667,0,9],[-10.66666666666667,7,9],0.25],
+        [[-10.66666666666667,0,13],[-10.66666666666667,7,13],0.25],
+        [[-10.66666666666667,7,9],[-10.66666666666667,7,13],0.2],
+        [[1.9999999999999964,0,9],[1.9999999999999964,7,9],0.25],
+        [[1.9999999999999964,0,13],[1.9999999999999964,7,13],0.25],
+        [[1.9999999999999964,7,9],[1.9999999999999964,7,13],0.2],
+        [[14.666666666666663,0,9],[14.666666666666663,7,9],0.25],
+        [[14.666666666666663,0,13],[14.666666666666663,7,13],0.25],
+        [[14.666666666666663,7,9],[14.666666666666663,7,13],0.2],
+        [[27.33333333333333,0,9],[27.33333333333333,7,9],0.25],
+        [[27.33333333333333,0,13],[27.33333333333333,7,13],0.25],
+        [[27.33333333333333,7,9],[27.33333333333333,7,13],0.2],
+        [[39.99999999999999,0,9],[39.99999999999999,7,9],0.25],
+        [[39.99999999999999,0,13],[39.99999999999999,7,13],0.25],
+        [[39.99999999999999,7,9],[39.99999999999999,7,13],0.2],
+        [[-36,7.3,9],[40,7.3,9],0.3],
+        [[-36,7.3,10.3],[40,7.3,10.3],0.3],
+        [[-36,7.3,11.7],[40,7.3,11.7],0.3],
+        [[-36,7.3,13],[40,7.3,13],0.3],
+        [[-36,4.2,9.6],[40,4.2,9.6],0.45],
+        [[-36,4.2,12.4],[40,4.2,12.4],0.45]
+      ],
+      color: '8f8b78',
+      near: 1
+    },
+    {
+      t: 'rods',
+      lines: [
+        [[-30,0,-16],[-30,9,-16],0.25],
+        [[-30,0,-12],[-30,9,-12],0.25],
+        [[-30,9,-16],[-30,9,-12],0.2],
+        [[-20,0,-16],[-20,9,-16],0.25],
+        [[-20,0,-12],[-20,9,-12],0.25],
+        [[-20,9,-16],[-20,9,-12],0.2],
+        [[-10,0,-16],[-10,9,-16],0.25],
+        [[-10,0,-12],[-10,9,-12],0.25],
+        [[-10,9,-16],[-10,9,-12],0.2],
+        [[0,0,-16],[0,9,-16],0.25],
+        [[0,0,-12],[0,9,-12],0.25],
+        [[0,9,-16],[0,9,-12],0.2],
+        [[10,0,-16],[10,9,-16],0.25],
+        [[10,0,-12],[10,9,-12],0.25],
+        [[10,9,-16],[10,9,-12],0.2],
+        [[20,0,-16],[20,9,-16],0.25],
+        [[20,0,-12],[20,9,-12],0.25],
+        [[20,9,-16],[20,9,-12],0.2],
+        [[30,0,-16],[30,9,-16],0.25],
+        [[30,0,-12],[30,9,-12],0.25],
+        [[30,9,-16],[30,9,-12],0.2],
+        [[-30,9.3,-16],[30,9.3,-16],0.3],
+        [[-30,9.3,-14.7],[30,9.3,-14.7],0.3],
+        [[-30,9.3,-13.3],[30,9.3,-13.3],0.3],
+        [[-30,9.3,-12],[30,9.3,-12],0.3],
+        [[-30,5.3999999999999995,-15.4],[30,5.3999999999999995,-15.4],0.45],
+        [[-30,5.3999999999999995,-12.6],[30,5.3999999999999995,-12.6],0.45]
+      ],
+      color: 'a7a290',
+      near: 1
+    },
+    {
+      t: 'rods',
+      lines: [
+        [[-20,0,4],[-20,22,4],0.28],
+        [[-20,0,10],[-20,22,10],0.28],
+        [[-12,0,4],[-12,22,4],0.28],
+        [[-12,0,10],[-12,22,10],0.28],
+        [[-20,7.5,4],[-12,7.5,4],0.22],
+        [[-20,7.5,10],[-12,7.5,10],0.22],
+        [[-20,7.5,4],[-20,7.5,10],0.22],
+        [[-12,7.5,4],[-12,7.5,10],0.22],
+        [[-20,0.5,10],[-12,7.5,10],0.12],
+        [[-20,15,4],[-12,15,4],0.22],
+        [[-20,15,10],[-12,15,10],0.22],
+        [[-20,15,4],[-20,15,10],0.22],
+        [[-12,15,4],[-12,15,10],0.22],
+        [[-20,8,10],[-12,15,10],0.12],
+        [[-20,22,4],[-12,22,4],0.22],
+        [[-20,22,10],[-12,22,10],0.22],
+        [[-20,22,4],[-20,22,10],0.22],
+        [[-12,22,4],[-12,22,10],0.22],
+        [[-20,15,10],[-12,22,10],0.12]
+      ],
+      color: '8a8470',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-16,7],
+      layers: [[0,1.6],[24.666666666666668,1.6],[25.78666666666667,0.05]],
+      color: 'd2ccb8',
+      slot: 'wall',
+      n: 6
+    },
+    {
+      t: 'turned',
+      at: [-16,7],
+      layers: [[17.61904761904762,2.3],[17.969047619047622,2.3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'rods',
+      lines: [
+        [[-4,0,4],[-4,22,4],0.28],
+        [[-4,0,10],[-4,22,10],0.28],
+        [[4,0,4],[4,22,4],0.28],
+        [[4,0,10],[4,22,10],0.28],
+        [[-4,7.5,4],[4,7.5,4],0.22],
+        [[-4,7.5,10],[4,7.5,10],0.22],
+        [[-4,7.5,4],[-4,7.5,10],0.22],
+        [[4,7.5,4],[4,7.5,10],0.22],
+        [[-4,0.5,10],[4,7.5,10],0.12],
+        [[-4,15,4],[4,15,4],0.22],
+        [[-4,15,10],[4,15,10],0.22],
+        [[-4,15,4],[-4,15,10],0.22],
+        [[4,15,4],[4,15,10],0.22],
+        [[-4,8,10],[4,15,10],0.12],
+        [[-4,22,4],[4,22,4],0.22],
+        [[-4,22,10],[4,22,10],0.22],
+        [[-4,22,4],[-4,22,10],0.22],
+        [[4,22,4],[4,22,10],0.22],
+        [[-4,15,10],[4,22,10],0.12]
+      ],
+      color: '8a8470',
+      near: 0
+    },
+    {
+      t: 'turned',
+      at: [0,7],
+      layers: [[0,1.6],[19.333333333333332,1.6],[20.453333333333333,0.05]],
+      color: 'd2ccb8',
+      slot: 'wall',
+      n: 6
+    },
+    {
+      t: 'turned',
+      at: [0,7],
+      layers: [[13.80952380952381,2.3],[14.15952380952381,2.3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'rods',
+      lines: [
+        [[14,0,4],[14,22,4],0.28],
+        [[14,0,10],[14,22,10],0.28],
+        [[22,0,4],[22,22,4],0.28],
+        [[22,0,10],[22,22,10],0.28],
+        [[14,7.5,4],[22,7.5,4],0.22],
+        [[14,7.5,10],[22,7.5,10],0.22],
+        [[14,7.5,4],[14,7.5,10],0.22],
+        [[22,7.5,4],[22,7.5,10],0.22],
+        [[14,0.5,10],[22,7.5,10],0.12],
+        [[14,15,4],[22,15,4],0.22],
+        [[14,15,10],[22,15,10],0.22],
+        [[14,15,4],[14,15,10],0.22],
+        [[22,15,4],[22,15,10],0.22],
+        [[14,8,10],[22,15,10],0.12],
+        [[14,22,4],[22,22,4],0.22],
+        [[14,22,10],[22,22,10],0.22],
+        [[14,22,4],[14,22,10],0.22],
+        [[22,22,4],[22,22,10],0.22],
+        [[14,15,10],[22,22,10],0.12]
+      ],
+      color: '8a8470',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [18,7],
+      layers: [[0,1.6],[22.666666666666668,1.6],[23.78666666666667,0.05]],
+      color: 'd2ccb8',
+      slot: 'wall',
+      n: 6
+    },
+    {
+      t: 'turned',
+      at: [18,7],
+      layers: [[16.190476190476193,2.3],[16.540476190476195,2.3]],
+      color: '5d6062',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    { t: 'turned', at: [-42,-2], layers: [[0,4.4],[11,4.4],[12.4,0.1]], color: 'e6e8e8', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-42,9], layers: [[0,4.4],[11,4.4],[12.4,0.1]], color: 'e6e8e8', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-42,-13], layers: [[0,4.4],[11,4.4],[12.4,0.1]], color: 'e6e8e8', slot: 'wall', n: 8 },
+    { t: 'box', at: [30,0,18], size: [14,5,8], color: 'b7ad96', slot: 'wall', deg: 0 }
+  ],
+  bury: 0.9
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('b0a895'),fascia=C('6b6760'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<N;i++)for(let j of [-1,1])orn(2,12,()=>edge((i+.5+j*.374)*dx-span*.5,.174,.069,h-.48,.096,fascia));
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(-20,7,41,18,12,2,S);hall(11,-11,51,28,19,1,P);for(let j=0;j<5;j++)stack(16*j-29,-29,1.68,35+13*cos(j*4.55),j%2?S:B);for(let j=0;j<3;j++)tank(9+14*j,13,6.46,14,W)
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

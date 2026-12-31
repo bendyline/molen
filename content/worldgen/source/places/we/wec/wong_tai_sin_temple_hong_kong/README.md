@@ -1,7 +1,7 @@
 # Wong Tai Sin Temple
 
-Wong Tai Sin Temple. Red pillars, layered golden roof line with elaborate cresting and paired lanterns.
+Main hall and stone gateway of the Taoist Wong Tai Sin shrine in Kowloon. The hall has red columns and an orange-tiled hip-and-gable roof over a lower veranda roof; a grey four-pillar gateway with gilt characters stands in the forecourt.
 
-Qualla wong-tai-sin-temple-hong-kong-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/wong_tai_sin_temple_hong_kong/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wong_tai_sin_temple_hong_kong`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/wong_tai_sin_temple_hong_kong/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wong_tai_sin_temple_hong_kong`.

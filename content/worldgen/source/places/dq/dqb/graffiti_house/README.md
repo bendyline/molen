@@ -1,7 +1,7 @@
 # Graffiti House
 
-Graffiti House in Culpeper, United States. Plain pale timber front with a low porch roof and square upper windows.
+Cream clapboard house with a low metal hip roof, two dark-framed upper windows around a sign, a white porch with railing and a metal roof, and a lower wing at the right.
 
-Qualla graffiti-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dq/dqb/graffiti_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=graffiti_house`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dq/dqb/graffiti_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=graffiti_house`.

@@ -1,7 +1,7 @@
 # Fort Nossa Senhora da Conceição
 
-Fort Nossa Senhora da Conceição. Surviving warm red curtain walls enclosing remnants of battery ranges.
+Ruined Portuguese fortress on the shore of Hormuz: thick dark red-brown walls with angled bastions round a court with broken vaulted ranges and a tall ruined tower block.
 
-Qualla fort-nossa-senhora-da-conceicao-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tk/tkb/fort_nossa_senhora_da_conceicao/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_nossa_senhora_da_conceicao`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tk/tkb/fort_nossa_senhora_da_conceicao/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_nossa_senhora_da_conceicao`.

@@ -1,7 +1,7 @@
 # San Mateo County History Museum
 
-San Mateo County History Museum in Redwood City, United States. Prominent dark dome with tall lantern behind a high colonnaded entrance.
+The old San Mateo County Courthouse in Redwood City, now the history museum: a gray-buff stone front with a tall Corinthian colonnade over broad steps, arched upper windows, a balustraded parapet and a great ribbed metal dome with a lantern.
 
-Qualla san-mateo-county-history-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/san_mateo_county_history_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=san_mateo_county_history_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/san_mateo_county_history_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=san_mateo_county_history_museum`.

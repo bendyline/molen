@@ -1,11 +1,7 @@
 # Zehdenick Abbey
 
-Zehdenick Abbey — North and west convent wings with a roofless brick dormitory and open cloister arches.
+Zehdenick nunnery: two-storey wings of warm orange-washed brick with pointed ground-floor windows and steep orange tile roofs, beside the roofless fieldstone church with its tall east gable of three lancets.
 
-Qualla zehdenick-abbey-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/zehdenick_abbey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=zehdenick_abbey`.
-
-## Exterior revision
-
-Two tiers of small, pale-framed windows and a pale pointed portal interrupt warm red brick below a steep orange roof. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/zehdenick_abbey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=zehdenick_abbey`.

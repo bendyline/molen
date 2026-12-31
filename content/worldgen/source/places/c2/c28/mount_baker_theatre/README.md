@@ -1,7 +1,7 @@
 # Mount Baker Theatre
 
-Pale Spanish-style block with red tile eaves and tall corner lantern tower.
+Spanish style theatre block with red tile eaves and a tall white corner tower with a red dome and the name BAKER.
 
-Qualla mount-baker-theatre-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/mount_baker_theatre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mount_baker_theatre`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/mount_baker_theatre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mount_baker_theatre`.

@@ -1,11 +1,7 @@
 # Rochester Cathedral
 
-Rochester Cathedral — Norman cathedral with long nave, broad transepts, crossing spire and Romanesque west front.
+Rochester Cathedral: a Norman west front with a great pointed window and richly arched doorway between slender turrets with stone caps, two transepts and a square crossing tower with a lead spire.
 
-Qualla rochester-cathedral-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/rochester_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rochester_cathedral`.
-
-## Exterior revision
-
-Paired dark arches pierce the square crossing below a dark spire. The west gable holds a broad pointed traceried window flanked by conical turrets. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/rochester_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rochester_cathedral`.

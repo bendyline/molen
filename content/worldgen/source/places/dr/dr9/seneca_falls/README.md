@@ -1,11 +1,7 @@
 # Seneca Falls
 
-Seneca Falls. Wesleyan Chapel and the brick mill beside the Seneca River.
+The Wesleyan Chapel of the 1848 women's rights convention, a plain brick meeting house with a gabled front, beside the brick visitor center and the long stone wall that carries the Declaration of Sentiments.
 
-Qualla seneca-falls-wk. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr9/seneca_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=seneca_falls`.
-
-## Exterior revision
-
-Dark channel bending to the north within a dense urban grid, crossed by several bright lines. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr9/seneca_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=seneca_falls`.

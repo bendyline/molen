@@ -3,30 +3,52 @@
   "title": "Sun Tower",
   "asset": "molen.worldgen.structure.sun_tower",
   "anchor": [
-    -123.10806885,
-    49.2808383
+    -123.1084612,
+    49.2809652
   ],
-  "heading": 0,
+  "heading": -0.768946,
   "orientation": "fixed",
   "datum": "terrain",
   "elevation": 0,
   "bounds": [
-    -123.10833392916588,
-    49.28065190043119,
-    -123.10780377083411,
-    49.281028741958814
+    -123.1087441378913,
+    49.28079475665372,
+    -123.1081752479272,
+    49.28113273470671
   ],
   "minLevel": 14,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/way/299782907",
-  "note": "Vancouver newspaper offices with an angled podium, rising hexagonal tower and domed copper roof. Offset from the story by -5 m east and 18 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        10.95,
+        14.75
+      ],
+      [
+        6.02,
+        -22.3
+      ],
+      [
+        -13.38,
+        -12.43
+      ],
+      [
+        -13.32,
+        14.81
+      ]
+    ],
+    "minimumCoverage": 0.5,
+    "basis": "Replace the mapped building the model stands on, by its own outline."
+  },
+  "source": "https://www.openstreetmap.org/way/299782896",
+  "note": "Beaux-Arts newspaper tower of 1912 in Vancouver, 82 m: a hexagonal brown shaft on an eight-storey corner block with a tall arcade, under a steep green dome with dormers and an open lantern. Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
   "terrainReference": {
     "anchor": [
-      -123.10806885,
-      49.2808383
+      -123.1084612,
+      49.2809652
     ],
     "modelHeight": 0,
-    "basis": "Fit local zero at the mapped anchor to the terrain."
+    "basis": "Fit local zero at the mapped building to the terrain."
   }
 }

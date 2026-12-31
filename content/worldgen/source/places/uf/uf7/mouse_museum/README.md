@@ -1,11 +1,7 @@
 # Mouse Museum
 
-Mouse Museum — Small wood building with strong blue-green trim, timber porch and a high projecting gable containing a dark open light.
+The Mouse Museum in Myshkin: a pale yellow wooden house with blue window frames, a dark timber gabled attic, a porch on white balusters and posts, a painted picket fence and mouse figures by the steps.
 
-Qualla mouse-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/uf/uf7/mouse_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mouse_museum`.
-
-## Exterior revision
-
-Small wood building with strong blue-green trim, timber porch and a high projecting gable containing a dark open light. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/284454608 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/uf/uf7/mouse_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mouse_museum`.

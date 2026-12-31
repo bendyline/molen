@@ -1,11 +1,7 @@
 # Dinópolis
 
-Dinópolis — White opaque exterior hall with a large red-brown sign band, a darker overhanging roof and small recessed doorway.
+Dinópolis in Teruel: a high blank hall of pale concrete panels with the park name in red letters outlined in black over a green board, a tall dark window at the corner, yellow banners and a great artificial rock before the front; a second sign and a brown porch mark the end toward the lawn.
 
-Qualla dinopolis-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ez/ezp/dinopolis/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dinopolis`.
-
-## Exterior revision
-
-White opaque exterior hall with a large red-brown sign band, a darker overhanging roof and small recessed doorway. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/47296311 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ez/ezp/dinopolis/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dinopolis`.

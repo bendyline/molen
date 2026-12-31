@@ -1,7 +1,7 @@
 # Rododafni Castle
 
-Rododafni Castle. Grey ashlar palace mass with flat tile eaves and pointed windows.
+Unfinished neo-Gothic mansion of the Duchess of Plaisance: two square stone towers flank a cream centre with a pointed arcade, balcony and pointed windows; low tile-roofed arcaded ranges line the forecourt.
 
-Qualla rododafni-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/rododafni_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rododafni_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/rododafni_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rododafni_castle`.

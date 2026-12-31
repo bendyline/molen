@@ -1,11 +1,7 @@
 # All Saints' Church, Brixworth
 
-All Saints' Church, Brixworth — early stone basilica with side aisles, rounded apse and tapered western steeple.
+All Saints, Brixworth: an Anglo-Saxon church of brown ironstone with round arches edged in red Roman brick, a west tower with a half-round stair turret, a clock and a tall stone spire, a long low nave and a polygonal apse.
 
-Qualla all-saints-church-brixworth-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcr/all_saints_church_brixworth/models/generate.mjs`, then import and rebuild runtime levels with `--ids=all_saints_church_brixworth`.
-
-## Exterior revision
-
-A cylindrical stair adjoins the square tower beneath its tall brown spire. A clock sits below the paired belfry openings. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcr/all_saints_church_brixworth/models/generate.mjs`, then import and rebuild runtime levels with `--ids=all_saints_church_brixworth`.

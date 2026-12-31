@@ -1,11 +1,7 @@
 # Fort Mandan
 
-Fort Mandan — present reconstruction at the historic site with log walls, two cabin rows and an angled stockade.
+The rebuilt Fort Mandan of Lewis and Clark: a triangular stockade of tall weathered upright logs with pointed tops, a wide gate in the west side and low log huts inside.
 
-Qualla fort-mandan-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/cb/cb2/fort_mandan/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_mandan`.
-
-## Exterior revision
-
-Upright individual timber logs with a wide open entry. A heavy horizontal beam crosses the opening and a second narrow timber rail binds the upper palisade. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/cb/cb2/fort_mandan/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_mandan`.

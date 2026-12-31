@@ -1,7 +1,7 @@
 # Chester Racecourse
 
-Approximation of the Roodee turf course with low white rails and narrow track-side pavilion.
+Chester Racecourse on the Roodee: a long white grandstand with two tiers of open balconies over red seats, steep red tile roofs and gables, beside the flat course marked by white rails.
 
-Qualla chester-racecourse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcm/chester_racecourse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chester_racecourse`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcm/chester_racecourse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chester_racecourse`.

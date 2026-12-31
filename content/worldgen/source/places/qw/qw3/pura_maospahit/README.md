@@ -1,11 +1,7 @@
 # The Temple That Faces Inward
 
-The Temple That Faces Inward — Red-brick Panca Mandala temple with inward courts, stepped split gate and drum pavilion.
+Pura Maospahit in Denpasar: a temple of red brick after the Javanese manner of Majapahit, with five walled courts round a central one. A split gate with giant figures in relief opens to a tall stepped gate with a narrow door; behind it stand brick shrines and open pavilions under thatch.
 
-Qualla pura-maospahit-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/qw/qw3/pura_maospahit/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pura_maospahit`.
-
-## Exterior revision
-
-A narrow rectangular passage runs between thick paired red stone piers. Their upper stages step back sharply. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/qw/qw3/pura_maospahit/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pura_maospahit`.

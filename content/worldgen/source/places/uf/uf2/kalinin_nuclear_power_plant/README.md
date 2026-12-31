@@ -1,11 +1,7 @@
 # Kalinin Nuclear Power Plant
 
-Kalinin Nuclear Power Plant — The image shows a muted gray flared tower rising to a darker rim. The mapped cooling towers form two widely separated pairs, not a row through the plant.
+Nuclear station at Udomlya: four reactor units with domed white containments banded in blue and red, striped stacks and grey 150 m cooling towers.
 
-Qualla kalinin-nuclear-power-plant-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/uf/uf2/kalinin_nuclear_power_plant/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kalinin_nuclear_power_plant`.
-
-## Exterior revision
-
-The image shows a muted gray flared tower rising to a darker rim. The mapped cooling towers form two widely separated pairs, not a row through the plant. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited image in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/uf/uf2/kalinin_nuclear_power_plant/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kalinin_nuclear_power_plant`.

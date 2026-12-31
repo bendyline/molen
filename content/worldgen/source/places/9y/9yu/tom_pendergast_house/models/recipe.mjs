@@ -1,278 +1,102 @@
-// Tom Pendergast House — 2-level study with manor.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "tom_pendergast_house", "title": "Tom Pendergast House", "anchor": [-94.60341533, 39.02512508], "heading": 76.608, "description": "Tom Pendergast House — 2-level study with manor.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 8 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/tom-pendergast-house-wp", "license": "Qualla story overlay, textual facts", "facts": "Behind the French Provincial facade at 5650 Ward Parkway lived Tom Pendergast, the boss whose machine kept Kansas City wide open, built its skyline and ended with a federal prison sentence." }, { "url": "https://www.openstreetmap.org/way/503737956", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 32 × 30 metres." }], "footprint": [32.01, 29.879] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":1121,"rings":[[[-15.4248,-3.1072],[-15.1885,-12.1118],[-10.9119,-12.0474],[-10.8904,-15.142],[10.7722,-14.9918],[10.6433,-11.4458],[15.6506,-11.4458],[15.8011,-3.0645],[2.9174,-3.0322],[2.8315,-0.6682],[4.54,1.1693],[6.904,1.2552],[6.4958,14.9877],[-6.3341,14.7944],[-6.259,1.4595],[-4.572,1.3842],[-3.1321,-0.6574],[-3.0462,-3.0214]]],"faces":[17,0,1,17,1,2,17,2,3,17,3,4,17,4,5,17,5,6,17,6,7,17,7,8,17,8,9,17,9,10,10,11,12,10,12,13,10,13,14,10,14,15,10,15,16,10,16,17],"w":32.01,"d":29.879,"h":8,"floors":2,"pitch":5.11,"bays":3.56,"features":[],"palette":["eedbb0","9b5942","b37850","414955","fef1d4"]};
-function build(out, level) {
-  const sink=out;let made=0;
-  function room(n=12){return made+n<=[998,3994,15994,63994][level]}
-  const counted=k=>(s,m,a,...rest)=>{made+=a.length-2;sink[k](s,m,a,...rest)};
-  out={addTriangle:counted('addTriangle'),addQuad:counted('addQuad'),addConvexPolygon:counted('addConvexPolygon')};
+// Tom Pendergast House: A French Provincial mansion on Ward Parkway: a broad two-storey cream stone front under steep slate hip roofs with dormers and tall chimneys, and a rear wing joined by a narrow link.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  // Use only points inside the mapped plan. Rise follows the clearance to its edges.
-  const ridgeNodes=[[-9.11735,3.55143,-7.5666],[-6.97905,3.53772,-7.5344],[-6.9683,3.89158,-9.0817],[3.863,4.71,-9.0066],[3.79855,3.3118,-7.2336],[6.3022,3.30685,-7.2336],[6.37745,0.00164,-3.04295],[-0.0644,2.34998,-3.0268],[-0.10735,2.34998,-1.8448],[0.7469,1.65038,-0.92605],[5.5179,0.93281,8.0785],[-0.89705,4.25776,7.98185],[-0.8595,2.36101,1.3144],[-0.016,2.71964,1.27675],[0.70395,1.82942,0.25595],[-11.219833,2.36762,-6.080133],[-9.715533,2.53786,-9.0602],[-8.282833,2.59439,-10.070267],[-1.0548,3.17205,-11.051733],[6.1231,3.78866,-9.819667],[7.749233,3.18037,-8.637667],[9.4685,2.20457,-5.8439],[5.2241,0.00109,-3.039367],[0.9009,1.56665,-2.2406],[1.441767,1.10025,-0.8401],[5.979933,0.62188,5.804067],[1.567233,3.6246,10.317133],[-2.684367,2.83851,5.807733],[-2.097,1.57401,1.337667],[-1.0547,1.92835,0.632033],[-0.5461,2.03305,-0.8365]];
-  const facets=[33,17,18,33,18,1,33,1,0,33,0,17,34,17,19,34,19,2,34,2,1,34,1,18,34,18,17,35,17,20,35,20,3,35,3,2,35,2,19,35,19,17,36,17,21,36,21,4,36,4,3,36,3,20,36,20,17,37,17,22,37,22,5,37,5,4,37,4,21,37,21,17,38,17,23,38,23,6,38,6,5,38,5,22,38,22,17,39,17,24,39,24,7,39,7,6,39,6,23,39,23,17,40,17,25,40,25,8,40,8,7,40,7,24,40,24,17,41,17,26,41,26,9,41,9,8,41,8,25,41,25,17,42,17,27,42,27,10,42,10,9,42,9,26,42,26,17,43,10,28,43,28,12,43,12,11,43,11,10,44,10,29,44,29,13,44,13,12,44,12,28,44,28,10,45,10,30,45,30,14,45,14,13,45,13,29,45,29,10,46,10,31,46,31,15,46,15,14,46,14,30,46,30,10,47,10,32,47,32,16,47,16,15,47,15,31,47,31,10,48,10,27,48,27,17,48,17,16,48,16,32,48,32,10];
-  function mass(lo, hi, colour, slot = "stone") {
-    const shaped=slot==='roof' && (L>0||room(8*pts.length+facets.length/3+125));
-    if(shaped){
-      const mesh=pts.map(([x,z])=>[x,hi,z]).concat(ridgeNodes.map(([x,r,z])=>[x,hi+r,z]));
-      for(let j=0;j<facets.length;j+=3)tri(out,slot,mesh[facets[j]],mesh[facets[j+1]],mesh[facets[j+2]],rgb(colour))
-    }
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      if(!shaped)tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-
-  const panes=[], links=[];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  let budget = S(0, 132, 264, 528);
-  if (L && !has("court")) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / bays)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        panes.push({side,center,y,width,ph}); budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const top = h + Math.max(pitch, eave);
-  {
-  // The visible facade follows the original exterior wall. All offsets are local metres.
-  const tagged=k=>["sash","stacks"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
-  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
-  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
-  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
-  const gable=(u,y,b,r,D,C)=>{
-    const n=S(4,8,18,32);
-    if(room(12*n+48)){
-      for(let i=0;i<n;i++){
-        const q=(i+.5)/n;
-        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
-      }
-      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
-      slab(u,y-.172,b+.27,.191,D+.157,trim)
-    }
-  };
-  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
-    if(!room(N*16))return
-    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
-    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
-  };
-  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
-
-
-  for(const s of sides){
-    const [x,z]=s>0?[9.469,-5.844]:[-11.22,-6.08]
-    box(x,h-.38,z,1.16,pitch+1.91,1.574,layout.rank===1084?"bda186":body)
-    box(x,top+1.426,z,1.36,.23,1.815,trim)
-  }
-
-  if(L>0){
-    for(const side of links){
-      if(!room(48))break
-      line(side,h-.235,.149,.234,trim)
-      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
-        for(let i=1;i<floors&&room(36);i++){
-          const y=unit*i;
-          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
-          if(tagged("balcony")){
-            line(side,y+.743,.085,.824,trim)
-            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
-          }
-        }
-      }
-      if(tagged('cornice')){
-        line(side,h-.48,.12,.35,trim)
-        line(side,h-.724,.082,.219,body)
-      }
-      if(tagged('pier')){
-        const n=Math.max(2,Math.round(side.length/bays));
-        for(let k=0;k<=n&&room(36);k++){
-          const u=.36+(side.length-.72)*k/n
-          panel(side,u,.182,.41,h-.581,.346,-.089,body)
-          if(L>1){
-            panel(side,u,.16,.584,.476,.482,-.052,trim)
-            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
-          }
-        }
-      }
-    }
-  }
-  if(L>1){
-    for(const {side,center:u,y,width:B,ph:H} of panes){
-      if(!room(60))break
-      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
-      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
-      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
-    }
-  }
-  if(L===3){
-    for(const {side,center:u,y,width:B,ph:H} of panes){
-      if(!room(192))break
-      if(tagged('arch')){
-        const ry=Math.min(B*.46,H*.34)
-        for(let i=0;i<9;i++){
-          const t=Math.PI*(i+.5)/9
-          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
-        }
-      }else if(tagged('artdeco')){
-        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
-      }else if(tagged('sash')||tagged('ribbon')){
-        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
-        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
-      }
-      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
-    }
-    if(tagged('boards')||tagged('slats'))for(const side of links){
-      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
-    }
-    if(tagged('cornice'))for(const side of links){
-      const n=Math.floor(side.length/.438)
-      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
-    }
-  }
-
-  }
-
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'tom_pendergast_house',
+  title: 'Tom Pendergast House',
+  anchor: [-94.60341533,39.02512508],
+  heading: 76.608,
+  description: 'A French Provincial mansion on Ward Parkway: a broad two-storey cream stone front under steep slate hip roofs with dormers and tall chimneys, and a rear wing joined by a narrow link.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 8,
+  tone: { wall: 'd6c9ac', trim: 'ece5d4', roof: '5b5f66', base: 'a89c86', glass: '313a44', door: '3b2f28' },
+  mat: { wall: 'stone_limestone', roof: 'slate' },
+  masses: [
+    {
+      of: { rect: [0,-9,21.6,12,0] },
+      h: 7.4,
+      floors: 2,
+      face: { bay: 3.1, w: 1.25, h: 0.62, lights: [2,4], surround: 'flat', trim: 'ece5d4' },
+      base: { h: 0.6, out: 0.1 },
+      courses: [1],
+      cornice: 'classical',
+      roof: { type: 'hip', pitch: 46, over: 0.5 }
+    },
+    {
+      of: { rect: [-12.9,-7.6,5,9,0] },
+      h: 6,
+      floors: 2,
+      face: { bay: 3.1, w: 1.25, h: 0.62, lights: [2,4], surround: 'flat', trim: 'ece5d4' },
+      base: { h: 0.6, out: 0.1 },
+      courses: [1],
+      cornice: 'classical',
+      roof: { type: 'hip', pitch: 46, over: 0.5 },
+      y: 0.02
+    },
+    {
+      of: { rect: [13.2,-7.2,5.6,8.4,0] },
+      h: 6,
+      floors: 2,
+      face: { bay: 3.1, w: 1.25, h: 0.62, lights: [2,4], surround: 'flat', trim: 'ece5d4' },
+      base: { h: 0.6, out: 0.1 },
+      courses: [1],
+      cornice: 'classical',
+      roof: { type: 'hip', pitch: 46, over: 0.5 },
+      y: 0.02
+    },
+    {
+      of: { rect: [0.1,-1,7,4.6,0] },
+      h: 5.6,
+      floors: 2,
+      face: { bay: 3.1, w: 1.25, h: 0.62, lights: [2,4], surround: 'flat', trim: 'ece5d4' },
+      cornice: 'simple',
+      roof: { type: 'flat', parapet: 0.4 },
+      y: 0.02
+    },
+    {
+      of: { rect: [0.1,8,12.8,13.6,0] },
+      h: 6.4,
+      floors: 2,
+      face: { bay: 3.1, w: 1.25, h: 0.62, lights: [2,4], surround: 'flat', trim: 'ece5d4' },
+      base: { h: 0.6, out: 0.1 },
+      courses: [1],
+      cornice: 'classical',
+      roof: { type: 'hip', pitch: 46, over: 0.5 },
+      y: 0.02
+    },
+    {
+      of: { rect: [0,-15.2,6,1.2,0] },
+      h: 7.6,
+      floors: 2,
+      face: 'blank',
+      cornice: 'classical',
+      roof: { type: 'gable', pitch: 36, dir: 90, gableColor: 'd6c9ac' },
+      y: 0.02
+    }
+  ],
+  parts: [
+    { t: 'door', mass: 5, edge: 2, w: 1.9, h: 3, head: 'round', hood: 'pediment' },
+    { t: 'window', mass: 5, edge: 2, y: 4.4, w: 1.5, h: 2.2, head: 'round' },
+    { t: 'dormers', mass: 0, edges: [2], n: 4, w: 1.3, h: 1.6, roof: 'round', in: 0.6 },
+    { t: 'dormers', mass: 4, edges: [1,3], n: 2, w: 1.2, h: 1.4, roof: 'gable', in: 0.6 },
+    { t: 'chimneys', at: [[-9,-9,15,1.1,2,0],[9,-9,15,1.1,2,0],[0.1,13,12.4,1.6,1,0]] }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

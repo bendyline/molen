@@ -1,11 +1,7 @@
 # Albukhary Mosque
 
-Albukhary Mosque — Seven blue domes and a pair of tapered minarets above the pale prayer hall in Alor Setar.
+Albukhary Mosque in Alor Setar: a white mosque with a large pointed blue dome over the prayer hall, two slender minarets beside it, blue domes on square corner pavilions and long arcaded wings with tall arched windows.
 
-Qualla albukhary-mosque-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w1/w1p/albukhary_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=albukhary_mosque`.
-
-## Exterior revision
-
-Blue-grey domes top light pavilions. Dark arched windows punctuate the corner walls, with fine pale trim around them. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w1/w1p/albukhary_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=albukhary_mosque`.

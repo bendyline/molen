@@ -1,11 +1,7 @@
 # Hinglaj Mata Temple
 
-Hinglaj Mata Temple — Hingol gorge rock shelter, ochre entrance platform and a shallow painted shrine opening.
+Hinglaj Mata Temple, a small cave shrine at the foot of a canyon wall in Hingol National Park: a rock overhang closed by low ochre walls with round openings, a tiled platform with rails, and red and orange pilgrim flags.
 
-Qualla hinglaj-mata-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tk/tkw/hinglaj_mata_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hinglaj_mata_temple`.
-
-## Exterior revision
-
-A very dark natural red-brown overhang projects over low ochre entrance walls. Only the visible entrance and rock shelter are represented. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tk/tkw/hinglaj_mata_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hinglaj_mata_temple`.

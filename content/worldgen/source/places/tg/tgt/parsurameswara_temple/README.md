@@ -1,11 +1,7 @@
 # Parsurameswara Temple
 
-Parsurameswara Temple — Kalingan shrine with curving ribbed sanctum and two-step jagamohana roof.
+Small early Odishan stone temple: a curved tower of many courses crowned by a ribbed round cap stone, and a low rectangular hall with a two-step roof and carved niches.
 
-Qualla parsurameswara-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tg/tgt/parsurameswara_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=parsurameswara_temple`.
-
-## Exterior revision
-
-The brown stone sanctuary has projecting vertical ribs with many horizontal breaks, a rounded crown and a low deeply shaded front hall. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tg/tgt/parsurameswara_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=parsurameswara_temple`.

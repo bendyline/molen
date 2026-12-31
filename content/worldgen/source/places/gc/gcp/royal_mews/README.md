@@ -1,7 +1,7 @@
 # Royal Mews
 
-Royal Mews in City of Westminster, United Kingdom. Buff stone court, central through-arch and glazed upper gallery under a shallow roof.
+The Royal Mews at Buckingham Palace: two-storey ranges of yellow-buff brick with arched ground-floor doors, black iron balconies and slate roofs round a large court, entered from Buckingham Palace Road through a Doric arch with a small clock tower.
 
-Qualla royal-mews-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/royal_mews/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_mews`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/royal_mews/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_mews`.

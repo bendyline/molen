@@ -1,11 +1,7 @@
 # Kondana Caves
 
-Exterior of the Kondana basalt chaitya, with the tall horseshoe arch cut into a layered scarp.
+The great chaitya of the Kondana Caves: a buff carved front with a tall horseshoe arch, stepped mouldings and tiers of projecting balconies with little blind arches, set deep under an overhanging cliff of dark basalt, with a long low cave mouth beside it.
 
-Qualla kondana-caves-wp. 10 top-page days
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/te/tek/kondana_caves/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kondana_caves`.
-
-## Exterior revision
-
-The entrance has a tall recessed horseshoe profile with multiple fine borders surrounded by heavy stepped beds of weathered basalt. Dimensions, materials and details inferred from photographs are approximate. Existing mapped extent and anchor retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/te/tek/kondana_caves/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kondana_caves`.

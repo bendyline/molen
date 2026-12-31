@@ -1,7 +1,7 @@
 # Yerpa
 
-Yerpa. Slender white and red monastery elements at cliff base. Caves excluded.
+Small monastery against a limestone cliff: whitewashed Tibetan buildings stepped at different heights, with dark red parapet bands, black-framed windows, a red-painted shrine and a white chorten above.
 
-Qualla yerpa-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wj/wj2/yerpa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yerpa`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wj/wj2/yerpa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yerpa`.

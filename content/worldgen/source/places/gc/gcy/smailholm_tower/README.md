@@ -1,11 +1,7 @@
 # Smailholm Tower
 
-Compact basalt keep with the stepped gables and surrounding barmkin fragments on a rock knoll.
+Smailholm Tower in the Scottish Borders: a tall rubble-stone tower house with steep gables and few small windows, beside the ragged wall of its barmkin.
 
-Qualla smailholm-tower-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcy/smailholm_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=smailholm_tower`.
-
-## Exterior revision
-
-Tall rough dark walling with two gabled ends and few windows. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcy/smailholm_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=smailholm_tower`.

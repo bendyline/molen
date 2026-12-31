@@ -1,11 +1,7 @@
 # Athlumney Castle
 
-Athlumney Castle — roofless tower adjoining a long early modern range with tall chimney stacks.
+Athlumney Castle in Navan: the roofless grey limestone shell of a long three-storey house with a row of steep stepped gables and large square mullioned openings, joined to a taller square tower house with broken turrets.
 
-Qualla athlumney-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gce/athlumney_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=athlumney_castle`.
-
-## Exterior revision
-
-Monochrome exterior photo shows a row of steep open gables, rectangular mullioned windows and tall chimney fragments beside a much higher broken tower. Colors estimated. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gce/athlumney_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=athlumney_castle`.

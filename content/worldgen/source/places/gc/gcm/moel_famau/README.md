@@ -1,11 +1,7 @@
 # Moel Famau
 
-Moel Famau and the truncated stone base of Jubilee Tower on the crest.
+The base of the Jubilee Tower on the summit of Moel Famau, begun in 1810 for the jubilee of King George III: a square block of rough stone with sloping sides and corner bastions, left after the obelisk above it fell.
 
-Qualla moel-famau-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcm/moel_famau/models/generate.mjs`, then import and rebuild runtime levels with `--ids=moel_famau`.
-
-## Exterior revision
-
-Shape only. Narrow pale tracks meet at the square, low tower base atop a rounded open ridge. Backlighting obscures the surface colors. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcm/moel_famau/models/generate.mjs`, then import and rebuild runtime levels with `--ids=moel_famau`.

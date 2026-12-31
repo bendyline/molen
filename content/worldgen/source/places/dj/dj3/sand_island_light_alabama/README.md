@@ -1,11 +1,7 @@
 # Sand Island Light (Alabama)
 
-Dark wave-washed masonry light on a small rock apron.
+Sand Island Light off Mobile Bay: a very tall, bare, dark brown brick cone with a black gallery and open black lantern, standing alone on a low riprap islet with the stumps of old piles beside it.
 
-Qualla sand-island-light-alabama-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/dj3/sand_island_light_alabama/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sand_island_light_alabama`.
-
-## Exterior revision
-
-Brown exposed brick darkens below a black gallery and open lantern frame. Broken piles protrude at the shallow riprap apron. Use the weathered modern photograph for exposed brick value, riprap and broken pile stubs. Exact window alignment and damage extents inferred. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/dj3/sand_island_light_alabama/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sand_island_light_alabama`.

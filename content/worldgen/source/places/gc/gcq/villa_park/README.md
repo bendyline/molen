@@ -1,7 +1,7 @@
 # Villa Park
 
-Villa Park in Birmingham, venue of the Aston Villa and West Bromwich Albion rivalry. Four asymmetric red-brick stands around a regulation pitch. Pale ribbed roofs above dark and blue seating.
+Aston Villa football ground: four separate stands with claret seats and pale roofs, the red brick Holte End with gables and stairs, and roof trusses over the Trinity Road Stand.
 
-Qualla aston-villa-f-c-west-bromwich-albion-f-c-rivalry-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/villa_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=villa_park`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/villa_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=villa_park`.

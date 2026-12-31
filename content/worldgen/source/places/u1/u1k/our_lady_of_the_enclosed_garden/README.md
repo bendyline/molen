@@ -1,7 +1,7 @@
 # Our Lady of the Enclosed Garden
 
-Our Lady of the Enclosed Garden. Narrow bell spire and regularly spaced rounded side windows.
+The hermitage church of Warfhuizen: a small red brick hall with five tall round-headed white windows, a dark tiled roof and a brick turret with a clock and a slate spire at one end.
 
-Qualla our-lady-of-the-enclosed-garden-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1k/our_lady_of_the_enclosed_garden/models/generate.mjs`, then import and rebuild runtime levels with `--ids=our_lady_of_the_enclosed_garden`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1k/our_lady_of_the_enclosed_garden/models/generate.mjs`, then import and rebuild runtime levels with `--ids=our_lady_of_the_enclosed_garden`.

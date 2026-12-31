@@ -1,11 +1,7 @@
 # St. Mary's Collegiate Church, Gowran
 
-St. Mary's Collegiate Church, Gowran — roofed chancel, central medieval tower and adjoining ruined nave.
+St. Mary's Collegiate Church in Gowran: a medieval church of gray limestone. A broad square battlemented tower stands between the roofed choir, still in use, and the roofless nave with its battlemented arcade walls and broken aisle walls.
 
-Qualla st-mary-s-collegiate-church-gowran-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc6/st_mary_s_collegiate_church_gowran/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_mary_s_collegiate_church_gowran`.
-
-## Exterior revision
-
-A robust square gray tower with crenellated parapet stands beside a roofless range of pointed windows. The surviving boundaries also have battlements. Outer profile and visible material contrasts follow the cited view. Existing mapped site controls are retained. Unseen faces repeat the bay spacing, roof and trim dimensions derive from the nave width and wall height, and unmeasured projections and roof colors are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc6/st_mary_s_collegiate_church_gowran/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_mary_s_collegiate_church_gowran`.

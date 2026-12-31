@@ -1,11 +1,7 @@
 # Museum de Oude Wolden
 
-Museum de Oude Wolden — 1-level study with glass, gables.
+A red brick village house with white sash windows and a grey tiled hip roof, joined to a low glazed wing under a much larger tiled hip roof.
 
-Qualla museum-de-oude-wolden-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1m/museum_de_oude_wolden/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_de_oude_wolden`.
-
-## Exterior revision
-
-Low red-brown brick wing with large dark glazing, broad grey pitched roof. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1m/museum_de_oude_wolden/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_de_oude_wolden`.

@@ -1,11 +1,7 @@
 # Priluki Monastery
 
-Priluki Monastery — pale Transfiguration cathedral with deeply raised drums and five domes.
+The Saviour Priluki Monastery at Vologda: the white five-domed cathedral with round gables and silver onion caps, the tall white bell tower beside it, and the long white walls with their towers around the precinct.
 
-Qualla priluki-monastery-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/uf/ufs/priluki_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=priluki_monastery`.
-
-## Exterior revision
-
-The five pale drums rise above the length of a white wall. Each has a dark neck, a grey curved cap and a thin gold finial. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/uf/ufs/priluki_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=priluki_monastery`.

@@ -1,11 +1,7 @@
 # Palais-Royal
 
-Palais-Royal — southern palace court with pale arcades and long slate roofs.
+The Palais-Royal in Paris: pale stone ranges with slate mansard roofs round the entrance court and the Cour d'Honneur, where Daniel Buren's black and white striped columns stand beside a double colonnade.
 
-Qualla palais-royal-wp. 51 Wikidata sitelinks
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u0/u09/palais_royal/models/generate.mjs`, then import and rebuild runtime levels with `--ids=palais_royal`.
-
-## Exterior revision
-
-Pale classical pavilion fronts and a lower colonnaded screen across the court. The projecting porticos have tall full-height columns and deep horizontal entablatures. Light chimney stacks rise above the eaves. Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u0/u09/palais_royal/models/generate.mjs`, then import and rebuild runtime levels with `--ids=palais_royal`.

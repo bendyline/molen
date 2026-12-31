@@ -1,11 +1,7 @@
 # Louhisaari Manor
 
-Louhisaari Manor — 3-level study with ridge.
+Louhisaari Manor, the 1655 stone house where Mannerheim was born: a tall white rendered block of four storeys with small dark windows, a steep gray roof with a central pediment, dormers, two tall chimneys and a sandstone portal round an arched door.
 
-Qualla louhisaari-manor-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u6/u6z/louhisaari_manor/models/generate.mjs`, then import and rebuild runtime levels with `--ids=louhisaari_manor`.
-
-## Exterior revision
-
-Three tiers of narrow dark-framed windows in light rendered walls. A small central gable breaks the steep gray roof beneath taller chimney stacks. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u6/u6z/louhisaari_manor/models/generate.mjs`, then import and rebuild runtime levels with `--ids=louhisaari_manor`.

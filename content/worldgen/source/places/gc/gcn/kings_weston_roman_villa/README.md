@@ -1,11 +1,7 @@
 # Kings Weston Roman Villa
 
-Roman foundations framing a patterned floor with geometric borders.
+Footings of a Roman villa on a fenced green between a road and a row of houses: knee-high rough stone walls of several rooms, one with the pillars of its floor heating laid open, a long low shed of dark boards over the mosaics, information boards.
 
-Qualla kings-weston-roman-villa-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/kings_weston_roman_villa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kings_weston_roman_villa`.
-
-## Exterior revision
-
-The exposed foundations appear as low irregular narrow gray-brown stone courses cutting through a green lawn. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/kings_weston_roman_villa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kings_weston_roman_villa`.

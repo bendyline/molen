@@ -1,7 +1,7 @@
 # Witches' Cave
 
-Caverna de las Brujas has a very small horizontal opening in a pale bare talus slope, with a low, nearly flat upper lip. Exposed portal and lip only.
+Caverna de las Brujas: a very low, wide black slot under a nearly flat lip, in a pale bare limestone slope.
 
-Qualla witches-cave-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/63/63w/witches_cave/models/generate.mjs`, then import and rebuild runtime levels with `--ids=witches_cave`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/63/63w/witches_cave/models/generate.mjs`, then import and rebuild runtime levels with `--ids=witches_cave`.

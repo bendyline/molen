@@ -1,11 +1,7 @@
 # The Titanic Museum
 
-Pigeon Forge replica with a pointed east bow, a low south wing and a brick entrance pavilion beneath the funnels.
+The Titanic Museum in Pigeon Forge, Tennessee: the front half of the ocean liner built at half size as a building, with black hull, white decks, two buff funnels with black tops and a tall mast; an artificial iceberg leans against its side, and visitors enter through a brick hall with a gable on the other side.
 
-Qualla pigeon-forge-titanic-wk. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnk/pigeon_forge_titanic/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pigeon_forge_titanic`.
-
-## Exterior revision
-
-Pigeon Forge entrance, Doug Coldwell. Red brick gabled hall with projecting pilasters, three gridded arch lights, blue signboard, green canopy, round portholes and buff funnels above white deck bands. Local outline traced in metres relative to the original anchor from the cited OSM snapshot. The eastern point is near (34,-1), the covered frontage follows the north edge and the broad annexe runs south to z=19. Heights, opening sizes, ice, deck hardware and remaining elevations are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnk/pigeon_forge_titanic/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pigeon_forge_titanic`.

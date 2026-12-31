@@ -1,11 +1,7 @@
 # Takekoma Inari Shrine
 
-Takekoma Inari Shrine — red timber shrine with green-patinated roofs and a torii on approach.
+Takekoma Inari Shrine in Iwanuma: the worship hall of brown timber under a dark copper roof, its tall triangular gable facing the court above a humped porch roof with gilt fittings, stone steps and lanterns, with the sanctuary behind.
 
-Qualla takekoma-inari-shrine-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xnu/takekoma_inari_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=takekoma_inari_shrine`.
-
-## Exterior revision
-
-Paired rows of pale lanterns and grey stone bases flank a straight walk towards the green-roofed red shrine gate. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xnu/takekoma_inari_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=takekoma_inari_shrine`.

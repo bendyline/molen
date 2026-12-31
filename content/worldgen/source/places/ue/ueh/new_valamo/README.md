@@ -1,11 +1,7 @@
 # New Valamo
 
-New Valamo — pale stone Transfiguration church with a lone onion crown.
+The main church of the New Valamo Monastery: a white Orthodox church with a plain gabled front, a small copper onion dome with a gold cross on a white drum, and a square white bell tower with two tall arched openings.
 
-Qualla new-valamo-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ue/ueh/new_valamo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=new_valamo`.
-
-## Exterior revision
-
-A detached double bell opening is set in a plain white slab under a shallow cap. The white church carries one small brown onion dome. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ue/ueh/new_valamo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=new_valamo`.

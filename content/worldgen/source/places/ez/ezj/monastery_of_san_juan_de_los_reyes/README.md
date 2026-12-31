@@ -1,11 +1,7 @@
 # Monastery of San Juan de los Reyes
 
-Monastery of San Juan de los Reyes — Gothic monastery courtyard next to a tall church with corner pinnacles.
+A Franciscan monastery in Toledo of the late fifteenth century. A tall single-nave Gothic church with an octagonal lantern and many pinnacles stands along one side of a two-storey cloister with traceried arches.
 
-Qualla monastery-of-san-juan-de-los-reyes-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building and 2 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ez/ezj/monastery_of_san_juan_de_los_reyes/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monastery_of_san_juan_de_los_reyes`.
-
-## Exterior revision
-
-The two-storey pale cloister has pointed traceried openings, projecting piers and a thin pinnacle at each bay. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ez/ezj/monastery_of_san_juan_de_los_reyes/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monastery_of_san_juan_de_los_reyes`.

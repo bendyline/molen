@@ -1,7 +1,7 @@
 # Archaeological Museum of Patras
 
-Archaeological Museum of Patras in Patras, Greece. Long pale roof along the road in the satellite image. Raised entry canopy estimated.
+The New Archaeological Museum of Patras, opened in 2009: a long low white building with tall glazed strips under grey metal roofs, and at the entrance a large round hall under a metal dome.
 
-Qualla archaeological-museum-of-patras-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sq/sqz/archaeological_museum_of_patras/models/generate.mjs`, then import and rebuild runtime levels with `--ids=archaeological_museum_of_patras`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sq/sqz/archaeological_museum_of_patras/models/generate.mjs`, then import and rebuild runtime levels with `--ids=archaeological_museum_of_patras`.

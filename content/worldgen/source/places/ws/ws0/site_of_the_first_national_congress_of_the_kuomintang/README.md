@@ -1,11 +1,7 @@
 # Site of the First National Congress of the Kuomintang
 
-Site of the First National Congress of the Kuomintang — Symmetrical ochre two-story facade with projecting pale courses and a tall square flat-capped central tower above an arched entrance.
+The old bell tower hall of Guangdong University: a symmetrical ochre two-storey front with white courses, arched upper windows and balustrade, with a tall square clock tower over an arched porch.
 
-Qualla site-of-the-first-national-congress-of-the-kuomintang-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/ws0/site_of_the_first_national_congress_of_the_kuomintang/models/generate.mjs`, then import and rebuild runtime levels with `--ids=site_of_the_first_national_congress_of_the_kuomintang`.
-
-## Exterior revision
-
-Symmetrical ochre two-story facade with projecting pale courses and a tall square flat-capped central tower above an arched entrance. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/ws0/site_of_the_first_national_congress_of_the_kuomintang/models/generate.mjs`, then import and rebuild runtime levels with `--ids=site_of_the_first_national_congress_of_the_kuomintang`.

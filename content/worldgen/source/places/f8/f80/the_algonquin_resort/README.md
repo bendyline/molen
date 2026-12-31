@@ -1,11 +1,7 @@
 # The Algonquin Resort
 
-The Algonquin Resort — 3-level study with twin, gables, manor.
+The Algonquin Resort: a long white hotel of several wings under steep dark red roofs, with eight-sided stair towers, rows of dormers and half-timbered gables. A covered bridge over the street joins it to the newer wing, built in the same manner.
 
-Qualla the-algonquin-resort-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f8/f80/the_algonquin_resort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_algonquin_resort`.
-
-## Exterior revision
-
-Long light-trimmed resort wings punctuated by many small steep gables beneath dark reddish roof ridges. Snow in the view. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f8/f80/the_algonquin_resort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_algonquin_resort`.

@@ -10,7 +10,7 @@
     "longitude": -96.276004,
     "latitude": 16.865519
   },
-  "visualBrief": "Travertine curtains of Hierve el Agua descend beneath turquoise spring pools, with 12 m and 30 m drops.",
+  "visualBrief": "Hierve el Agua: two petrified falls, cream-colored curtains of travertine that spill over the edge of a mineral terrace.",
   "referencePages": [
     "https://qualla.com/a/hierve-el-agua-wp",
     "https://www.openstreetmap.org/#map=15/16.865519/-96.276004",
@@ -25,72 +25,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "rock": {
+      "wall": {
         "slot": "wall",
-        "graph": "stone_sandstone_raw",
-        "roughness": 0.96,
+        "graph": "gravel",
+        "roughness": 0.86,
         "metallic": 0
       },
-      "pools": {
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
         "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
         "graph": "concrete_plain",
-        "roughness": 0.31,
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.65,
     "module": "content/worldgen/source/places/9f/9fg/hierve_el_agua/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "rock": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "pools": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.31,
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.5
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "rock": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "pools": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.31,
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.16
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "rock": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.96,
+            "graph": "gravel",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "pools": {
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
             "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.31,
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -99,45 +363,49 @@
     }
   },
   "limitations": [
-    "Travertine aprons and spring terraces interpreted at the reported drop scale. Pool count, widths and water level are estimates.",
-    "Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces."
+    "Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -377.5,
-      -212,
-      -345
+      -36.11269760131836,
+      -47.384151458740234,
+      -91.79898834228516
     ],
     "max": [
-      377.5,
-      67.20777130126953,
-      345
+      108.33206176757812,
+      10.059326171875,
+      72.9582290649414
     ]
   },
   "size": [
-    755,
-    279.20777130126953,
-    690
+    144.44475936889648,
+    57.443477630615234,
+    164.75721740722656
   ],
   "mesh": {
-    "triangles": 64000,
-    "vertices": 192000,
-    "materials": 2,
-    "bytes": 7681944,
-    "sha256": "sha256:ed7ad85800a27d27c66831fad217bfcc65a0d510b8edf709f1ac27bb351b301d"
+    "triangles": 34632,
+    "vertices": 98624,
+    "materials": 3,
+    "bytes": 3968496,
+    "sha256": "sha256:e21b33aefbe53f3013d2c883172c95485165578a0cd221a3d00900e0b36083e2"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "ref": "matgraph:molen.worldgen.material.gravel",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "roof",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -145,56 +413,56 @@
     {
       "name": "overview",
       "position": [
-        273.1224162549442,
-        259.80388565063475,
-        824.1736517500792
+        135.4,
+        14.36,
+        203.5
       ],
       "lookAt": [
-        0,
-        -72.39611434936523,
-        0
+        36.11,
+        -18.66,
+        -9.42
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -121.36348432055833,
-        116.35388565063477,
-        928.3002448957847
+        -2.04,
+        18.42,
+        221.56
       ],
       "lookAt": [
-        0,
-        -72.39611434936523,
-        0
+        36.11,
+        -18.66,
+        -9.42
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        118.15243707030258,
-        999.7038856506347,
-        184.33421851177872
+        177.1,
+        192.31,
+        117.89
       ],
       "lookAt": [
-        0,
-        -72.39611434936523,
-        0
+        36.11,
+        -18.66,
+        -9.42
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": -212,
-    "scale": 6,
+    "scale": 2,
     "focus": {
       "center": [
-        0,
-        -72.39611434936523,
-        0
+        36.10968305309794,
+        -18.66241314116359,
+        -9.420379234295034
       ]
     },
-    "cameraYaw": -0.13
+    "cameraYaw": 0.23633231299858237
   }
 }

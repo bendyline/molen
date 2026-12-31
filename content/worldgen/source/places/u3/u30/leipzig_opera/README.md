@@ -1,11 +1,7 @@
 # Leipzig Opera
 
-Leipzig Opera — Beyond the monument the opera house shows long vertical recessed light bays below a stepped projecting pale cornice.
+The Leipzig Opera on Augustusplatz, finished in 1960: a three-storey block of pale sandstone with narrow windows in threes, a flat porch of slender piers over two storeys, a low gabled hall rising behind it, and the square stage tower with a round lantern.
 
-Qualla leipzig-opera-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u3/u30/leipzig_opera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leipzig_opera`.
-
-## Exterior revision
-
-Beyond the monument the opera house shows long vertical recessed light bays below a stepped projecting pale cornice. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u3/u30/leipzig_opera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leipzig_opera`.

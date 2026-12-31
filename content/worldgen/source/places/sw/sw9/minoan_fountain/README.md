@@ -1,7 +1,7 @@
 # Minoan Fountain
 
-Minoan Fountain, Delos. Courses of grey gneiss around an open spring, nine descending treads and a single thin upright. Compress the sunken part to a shallow surface relief to keep it visible without inventing a roof.
+The so-called Minoan Fountain on Delos: a square basin walled in thin courses of grey stone, a broad flight of treads down one side to dark water and a single slender column standing in it. The real basin lies below ground; here its rim is raised.
 
-Qualla minoan-fountain-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/sw9/minoan_fountain/models/generate.mjs`, then import and rebuild runtime levels with `--ids=minoan_fountain`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/sw9/minoan_fountain/models/generate.mjs`, then import and rebuild runtime levels with `--ids=minoan_fountain`.

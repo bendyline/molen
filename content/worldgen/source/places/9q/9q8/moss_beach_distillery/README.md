@@ -1,7 +1,7 @@
 # Moss Beach Distillery
 
-Low white cliffside block with projecting upper window bays and a hipped roof.
+Moss Beach Distillery on the bluff: a white stucco two-storey house with a rounded seaward end ringed by wide windows, a plain parapet with small red tile eaves and a chimney block on the roof.
 
-Qualla moss-beach-distillery-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/moss_beach_distillery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=moss_beach_distillery`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/moss_beach_distillery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=moss_beach_distillery`.

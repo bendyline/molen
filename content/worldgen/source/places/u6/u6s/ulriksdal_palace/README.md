@@ -1,11 +1,7 @@
 # Ulriksdal Palace
 
-Ulriksdal Palace — pale U-shaped royal residence with projecting wings and central glazed entrance.
+Ulriksdal Palace: yellow plastered ranges with white corners and dark roofs round a court open to the avenue, the two wings ending in taller pavilions with small attic storeys, a central pedimented bay and a clock lantern on the roof.
 
-Qualla ulriksdal-palace-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u6/u6s/ulriksdal_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ulriksdal_palace`.
-
-## Exterior revision
-
-Pale wings, dark roofs with light dormer faces and a small open central roof lantern. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u6/u6s/ulriksdal_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ulriksdal_palace`.

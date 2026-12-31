@@ -1,7 +1,7 @@
 # The House of Manjusri
 
-The House of Manjusri in Yogyakarta, Indonesia. Candi Sewu’s cruciform core rises in receding stone drum and stupa courses, surrounded by low ruins. Only central temple and nearest surviving foundations represented.
+Eighth-century Buddhist temple near Prambanan: a cross-shaped stone sanctuary with a high bell-shaped crown and four towered side chambers, inside four square rings of 240 small shrines that are mostly heaps of stone.
 
-Qualla sewu-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/qq/qqw/sewu/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sewu`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/qq/qqw/sewu/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sewu`.

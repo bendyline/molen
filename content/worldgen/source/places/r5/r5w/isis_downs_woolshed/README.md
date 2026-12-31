@@ -1,11 +1,7 @@
 # Isis Downs Woolshed
 
-Isis Downs Woolshed — 1-level study with vault.
+Prefabricated steel shearing shed of 1913: a wide low fan-shaped corrugated-iron drum on stumps, with stepped shallow roofs, a ring of clerestory windows and a sheep ramp on the straight side.
 
-Qualla isis-downs-woolshed-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/r5/r5w/isis_downs_woolshed/models/generate.mjs`, then import and rebuild runtime levels with `--ids=isis_downs_woolshed`.
-
-## Exterior revision
-
-Very low corrugated gray metal shed with a broad shallow curved roof. A dark loading opening interrupts the long horizontally banded flank. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/r5/r5w/isis_downs_woolshed/models/generate.mjs`, then import and rebuild runtime levels with `--ids=isis_downs_woolshed`.

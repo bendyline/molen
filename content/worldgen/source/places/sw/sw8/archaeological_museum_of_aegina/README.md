@@ -1,11 +1,7 @@
 # Archaeological Museum of Aegina
 
-Archaeological Museum of Aegina — 1-level study with cornice, portico.
+Museum at the Kolona site on Aegina: a single low block of rough buff stone with a flat top, a tall doorway with a barred light above and a few small high windows, around a court.
 
-Qualla archaeological-museum-of-aegina-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/sw8/archaeological_museum_of_aegina/models/generate.mjs`, then import and rebuild runtime levels with `--ids=archaeological_museum_of_aegina`.
-
-## Exterior revision
-
-Plain buff block frontage and narrow tall rectangular doorway below a flat lintel. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/sw8/archaeological_museum_of_aegina/models/generate.mjs`, then import and rebuild runtime levels with `--ids=archaeological_museum_of_aegina`.

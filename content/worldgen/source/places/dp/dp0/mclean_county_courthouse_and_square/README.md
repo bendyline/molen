@@ -1,7 +1,7 @@
 # McLean County Courthouse and Square
 
-McLean County Courthouse and Square in Bloomington, United States. Columned pale stone courthouse with high copper dome on a drum.
+The old McLean County Courthouse in Bloomington: a pale stone block with a rusticated arched ground floor, columned pediments on all four sides, a roof balustrade and a tall drum with clock faces under a dark copper dome.
 
-Qualla mclean-county-courthouse-and-square-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dp/dp0/mclean_county_courthouse_and_square/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mclean_county_courthouse_and_square`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dp/dp0/mclean_county_courthouse_and_square/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mclean_county_courthouse_and_square`.

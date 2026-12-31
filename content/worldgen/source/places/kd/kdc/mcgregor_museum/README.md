@@ -1,11 +1,7 @@
 # McGregor Museum
 
-McGregor Museum — 2-level study with veranda, twin.
+The McGregor Museum in Kimberley, built as the Sanatorium where Rhodes sat out the siege: two storeys of red brick wrapped in white-railed timber verandas, triangular red gables with white barge boards, red roofs and brick chimneys.
 
-Qualla mcgregor-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/kd/kdc/mcgregor_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mcgregor_museum`.
-
-## Exterior revision
-
-A red two-story facade has continuous shaded galleries under three triangular red gables. The upper railing, fascia and supports are light. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/kd/kdc/mcgregor_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mcgregor_museum`.

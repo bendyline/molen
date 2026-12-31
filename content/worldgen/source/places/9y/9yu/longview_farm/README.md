@@ -1,7 +1,7 @@
 # Longview Farm
 
-Longview Farm in Lee's Summit, United States. Pale mansion on raised ground, long red pitched roof and symmetrical wings.
+Longview Mansion, R. A. Long's 1914 country house: a long white house under a red tile roof, with two gabled bays flanking a two-storey columned porch, an arched dormer over the middle, tall white chimneys and lower wings.
 
-Qualla longview-farm-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/longview_farm/models/generate.mjs`, then import and rebuild runtime levels with `--ids=longview_farm`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/longview_farm/models/generate.mjs`, then import and rebuild runtime levels with `--ids=longview_farm`.

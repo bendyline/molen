@@ -1,11 +1,7 @@
 # Cape Beale Light
 
-Red steel pyramid supporting a lantern and three panels of white daymark slats.
+Cape Beale light on the west coast of Vancouver Island: a short red steel pyramid tower clad with white daymark boards under a red lantern, among white keepers’ houses and sheds with red roofs above the rocks.
 
-Qualla cape-beale-light-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c0/c0w/cape_beale_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cape_beale_light`.
-
-## Exterior revision
-
-The aerial shows a red-capped white daymark among the red-roofed station buildings in a clearing. The white field extends well below the gallery. The overall white daymark area and red top follow the station aerial. The existing four-leg arrangement, exact slat spacing and orientation are inferred. Adjacent houses omitted. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c0/c0w/cape_beale_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cape_beale_light`.

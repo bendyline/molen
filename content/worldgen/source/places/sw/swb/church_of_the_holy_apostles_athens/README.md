@@ -1,11 +1,7 @@
 # Church of the Holy Apostles, Athens
 
-Church of the Holy Apostles, Athens — Low domed church in the Ancient Agora with patterned brick courses and curved apses.
+Church of the Holy Apostles in the Ancient Agora of Athens: a small Byzantine cross church of banded stone and brick with red tiled roofs at stepped heights, rounded arms, triple arched windows and an octagonal drum with a tiled cap.
 
-Qualla church-of-the-holy-apostles-athens-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/church_of_the_holy_apostles_athens/models/generate.mjs`, then import and rebuild runtime levels with `--ids=church_of_the_holy_apostles_athens`.
-
-## Exterior revision
-
-Three narrow openings share the central rounded bay under a light and dark striped wall. A dark curved cap sits above the drum. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/church_of_the_holy_apostles_athens/models/generate.mjs`, then import and rebuild runtime levels with `--ids=church_of_the_holy_apostles_athens`.

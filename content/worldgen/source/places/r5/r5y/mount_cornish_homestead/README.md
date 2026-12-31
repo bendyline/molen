@@ -1,11 +1,7 @@
 # Mount Cornish Homestead
 
-Mount Cornish Homestead — Historical drawing shows a broad hipped roof extending to an open porch supported on multiple slender posts.
+The Mount Cornish homestead near Muttaburra as old photographs show it: a small stone house under a broad hipped iron roof, a verandah on thin posts all round, and two tall chimneys.
 
-Qualla mount-cornish-homestead-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/r5/r5y/mount_cornish_homestead/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mount_cornish_homestead`.
-
-## Exterior revision
-
-Historical drawing shows a broad hipped roof extending to an open porch supported on multiple slender posts. Paint is unknown. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/r5/r5y/mount_cornish_homestead/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mount_cornish_homestead`.

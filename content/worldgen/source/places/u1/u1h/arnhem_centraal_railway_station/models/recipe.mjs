@@ -1,355 +1,204 @@
-export const site={
-  "id": "arnhem_centraal_railway_station",
-  "title": "Arnhem Centraal railway station",
-  "anchor": [
-    5.9014485,
-    51.9842423
-  ],
-  "heading": -26.565,
-  "description": "Arnhem interchange with sweeping white saddle roof and tall glazed walls.",
-  "sources": [
-    {
-      "url": "https://qualla.com/a/arnhem-centraal-railway-station-wp",
-      "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location 5.900833, 51.984722."
-    },
-    {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1383818884",
-      "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Arnhem Centraal railway station identification and published description. All undocumented dimensions are estimates."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/498613991",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Station_Arnhem_centraal_inside.JPG",
-      "license": "CC BY-SA 4.0",
-      "creator": "JArnhem",
-      "facts": "Arnhem interchange with sweeping white saddle roof and tall glazed walls. Approximate exterior interpretation, including inferred details."
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Arnhem_centraal_station.JPG",
-      "license": "CC BY-SA 4.0",
-      "creator": "JArnhem",
-      "facts": "Arnhem interchange with sweeping white saddle roof and tall glazed walls. Approximate exterior interpretation, including inferred details."
-    }
-  ],
-  "estimates": [
-    "Centre on the 136 × 110 m map envelope, allowing for tile rounding. Local X runs -26.565° clockwise from east. Unrecorded orientation is approximate.",
-    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
-  ],
-  "orientationPolicy": "approximate-visualization",
-  "footprint": [
-    135.95,
-    110.01
-  ]
-};
-import { abox, lathe, rgb, quad4, tri, fan } from "../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs";
-export const surfaces = {
-  stone: { slot: "wall", graph: "stone_ashlar", roughness: 0.92, metallic: 0 },
-  base: { slot: "foundation", graph: "concrete_plain", roughness: 0.92, metallic: 0 },
-  steel: { slot: "trim", graph: "metal_painted", roughness: 0.57, metallic: 0.25 },
-  glass: { slot: "window", graph: "window_grid", roughness: 0.28, metallic: 0.21 },
-  roof: { slot: "roof", graph: "metal_painted", roughness: 0.66, metallic: 0.21 },
-  wall: { slot: "wall", graph: "concrete_plain", roughness: 0.91, metallic: 0 }
-};
-function beam(out, slot, A, B, w, h, c) {
-  const [dx, dy, dz] = B.map((v, i) => v - A[i]), length = Math.hypot(dx, dy, dz), t = Math.atan2(dz, dx);
-  const a = [-Math.sin(t), 0, Math.cos(t)], b = [dy * Math.cos(t) / length, -Math.hypot(dx, dz) / length, dy * Math.sin(t) / length];
-  const loop = (p) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t2]) => p.map((v, i) => v + 0.5 * (s * w * a[i] + t2 * h * b[i])));
-  const L = loop(A), R = loop(B);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    quad4(out, slot, L[i], L[j], R[j], R[i], c);
-  }
-  quad4(out, slot, ...L.reverse(), c);
-  quad4(out, slot, ...R, c);
-}
-function roof(out, x, y, z, w, l, rise, c, inset = 0, ridgeX = true) {
-  const a = (w + 0.57) / 2, b = (l + 0.57) / 2;
-  const ring = (x1, z1, h) => [[-x1, -z1], [-x1, z1], [x1, z1], [x1, -z1]].map(([u, v]) => [x + u, y + h, z + v]);
-  const B = ring(a, b, 0), A = ring(a, b, 0.17), T = ring(ridgeX ? a - inset : 0.078, ridgeX ? 0.078 : b - inset, rise);
-  for (let j = 0; j < 4; j++) {
-    const k = (j + 1) % 4;
-    quad4(out, "roof", B[j], B[k], A[k], A[j], c);
-    quad4(out, "roof", A[j], A[k], T[k], T[j], c);
-  }
-  quad4(out, "roof", ...B.reverse(), c);
-  quad4(out, "roof", ...T, c);
-}
-export function build(out, d) {
-  const b = (x, y, z, w, h, t, c, s = "wall") => abox(out, s, [x - w / 2, y, z - t / 2], [x + w / 2, y + h, z + t / 2], c);
-  const f = (x, y, z, u, v, w, a, h, c, s = "steel") => beam(out, s, [x, y, z], [u, v, w], a, h, c);
-  const l = (x, z, rows, c, s = "stone", n2 = [8, 12, 20, 32][d], rot = 0) => lathe(out, s, [x, z], rows.map(([y, r, q = r]) => [y, r, q]), n2, c, { capBottom: true, rotation: rot });
-  const C = rgb, W = C("e8e5d9"), K = C("272d32"), G = C("405c68"), A = C("a7a295"), S = C("797e7e"), I = C("575851"), R = C("bb3e2a"), Y = C("dca845"), T = C("956646"), B = C("875243"), U = C("697656"), P = C("c5b399"), Q = C("ccbaa1");
-  const sides = [-1, 1], tau = Math.PI * 2, cos = Math.cos, sin = Math.sin;
-  let used = 0;
-  const writer = out;
-  const count = (name) => (slot, ref, pts, ...args) => {
-    used += pts.length - 2;
-    writer[name](slot, ref, pts, ...args);
-  };
-  out = { addQuad: count("addQuad"), addTriangle: count("addTriangle"), addConvexPolygon: count("addConvexPolygon") };
-  const limit = [990, 3970, 15950, 63800][d], room = (n2) => limit - used >= n2;
-  const phases = Array.from({ length: 8 }, () => []), defer = (p, n2, f2) => phases[p].push([n2, f2]);
-  const fill = () => {
-    for (let list of phases) for (let [cost, put] of list) if (room(cost)) put();
-  };
-  const shade = (color, a) => color.map((v) => a * v);
-  const blue = C("46697e"), ash = C("a99886"), oak = C("78513a"), dusk = C("364248"), cream = C("e3cb9e"), russet = C("a34e32"), mint = C("78a794");
-  const hall = (x, z, w, t, e, levels = 2, c = B, top = I, rise = Math.min(2.9, 0.25 * Math.min(w, t)), opt = "") => {
-    const metal = opt.includes("metal"), hip = opt.includes("hip"), plain = opt.includes("plain"), gable = !hip && rise > 0;
-    const off = rise ? 0.28 : 0.12, axis = w >= t, W0 = axis ? w : t, T0 = axis ? t : w;
-    const slot = opt.includes("stone") ? "stone" : metal ? "steel" : "wall", edge = shade(c, 1.25);
-    b(x, -0.28, z, w, e + 0.28, t, c, slot);
-    if (!rise) b(x, e - 0.029, z, w + 0.3, 0.32, t + 0.3, top, "roof");
-    else roof(out, x, e - 0.068, z, w, t, rise, top, hip ? Math.min(W0 * 0.41, T0 * 0.42) : 0, axis);
-    const wide = axis ? x : z;
-    const slope = (u, y, v, u1, y1, v1, a, h, c2, slot2 = "roof") => axis ? f(x + u, y, z + v, x + u1, y1, z + v1, a, h, c2, slot2) : f(x + v, y, z + u, x + v1, y1, z + u1, a, h, c2, slot2);
-    defer(0, 24, () => {
-      b(x, -0.26, z, w + 0.264, 0.73, t + 0.264, S, "base");
-      b(x, e - 0.24, z, w + 0.21, 0.21, t + 0.21, edge, "steel");
-    });
-    const cw = levels > 0 ? Math.min(4.2, e / levels) : 2.9;
-    for (let side = 0; side < 2; side++) {
-      let dir = side === 0, width = dir ? w : t, dep = dir ? t : w;
-      let bays = plain ? 0 : Math.max(1, Math.min(32, Math.round(width / (metal ? 6.78 : 3.34)))), story = e / Math.max(1, levels);
-      const dx = width / bays;
-      for (let sign of sides) {
-        const face = (u, y, q, a, h, v, c2, slot2 = "steel") => dir ? b(x + u, y, z + sign * (dep / 2 + q), a, h, v, c2, slot2) : b(x + sign * (dep / 2 + q), y, z + u, v, h, a, c2, slot2);
-        const brace = (u, y, v, u1, y1, v1, a, h, c2, m = "steel") => dir ? f(x + u, y, z + sign * (dep / 2 + v), x + u1, y1, z + sign * (dep / 2 + v1), a, h, c2, m) : f(x + sign * (dep / 2 + v), y, z + u, x + sign * (dep / 2 + v1), y1, z + u1, a, h, c2, m);
-        if (!plain) for (let i = 0; i < bays; i++) {
-          let u = -width / 2 + (i + 0.5) * dx, win = dx * (metal ? 0.736 : opt.includes("glass") ? 0.899 : 0.526), h = Math.min(story * 0.64, metal ? 4.7 : 2.81), door = dir && i === Math.floor(bays / 2) && sign === 1;
-          for (let j = 0; j < levels; j++) {
-            let y = j * story + Math.min(2, (story - h) * 0.51), entrance = door && j === 0;
-            if (entrance) {
-              let D = Math.min(story * 0.84, 5.1), dw = dx * (metal ? 0.86 : 0.67);
-              defer(0, 24, () => {
-                face(u, 0.033, 0.053, dw, D, 0.26, metal ? S : oak);
-                face(u, D, 0.141, dw + 0.41, 0.22, 0.61, edge);
-              });
-              defer(1, 48, () => {
-                for (let s of sides) face(u + s * (dw * 0.5 + 0.113), 0.12, 0.037, 0.19, D, 0.37, edge);
-                face(u, 0.027, 0.45, dw + 0.79, 0.21, 1.13, A);
-                face(u, 0.076, 0.19, 0.087, D - 0.12, 0.094, K);
-              });
-              if (d > 1) defer(5, 144, () => {
-                for (let k2 = 0; k2 < 10; k2++) face(u + (k2 - 4.5) * dw * 0.094, 0.249, 0.195, dw * 0.083, D - 0.36, 0.048, metal ? S : T);
-                for (let s of sides) face(u + 0.24 * s, 1.04, 0.249, 0.067, 0.37, 0.089, Y);
-              });
-              continue;
-            }
-            if (!d) {
-              if (i === 0) defer(1, 12, () => face(0, y, 0.021, width * 0.928, h, 0.157, G, "glass"));
-              continue;
-            }
-            defer(1, 12, () => face(u, y, 0.039, win, h, 0.194, G, "glass"));
-            if (d > 1) {
-              defer(2, 24, () => {
-                face(u, y - 0.145, 0.06, win + 0.31, 0.145, 0.352, edge);
-                face(u, y + h, 0.053, win + 0.25, 0.171, 0.347, edge);
-              });
-              defer(3, 48, () => {
-                for (let k2 of sides) face(u + (win * 0.5 + 0.068) * k2, y, 0.048, 0.129, h, 0.304, edge);
-                face(u, y, 0.147, 0.064, h, 0.068, edge);
-                face(u, y + h * 0.54, 0.146, win, 0.064, 0.068, edge);
-              });
-            }
-            if (d === 3) {
-              defer(5, 60, () => {
-                for (let k2 of sides) {
-                  face(u + k2 * win * 0.24, y, 0.147, 0.032, h, 0.052, edge);
-                  face(u, y + h * (0.506 + k2 * 0.245), 0.145, win, 0.031, 0.053, edge);
-                }
-                face(u, y - 0.21, 0.039, win + 0.14, 0.081, 0.29, edge);
-              });
-              if (opt.includes("arch")) defer(5, 96, () => {
-                for (let k2 = 0; k2 < 8; k2++) {
-                  let theta = tau * k2 / 16, g = tau * (k2 + 1) / 16;
-                  brace(u + win * 0.53 * cos(theta), y + h + 0.38 * sin(theta), 0.165, u + win * 0.53 * cos(g), y + h + 0.38 * sin(g), 0.165, 0.138, 0.18, edge);
-                }
-              });
-            }
-          }
-          if (d && i > 0) defer(3, 12, () => face(u - dx * 0.5, 0.25, 0.042, metal ? 0.24 : 0.196, e - 0.41, 0.27, shade(c, 0.828)));
-        }
-        if (d) for (let s of sides) defer(2, 24, () => {
-          face(s * (width / 2 - 0.23), 0.27, 0.078, 0.38, e - 0.37, 0.213, edge);
-          face(s * (width / 2 - 0.57), 0.19, 0.179, 0.113, e - 0.34, 0.125, I);
-        });
-        if (d >= 2) for (let i = 1; i < levels; i++) defer(3, 12, () => face(0, i * story, 0.026, width - 0.18, 0.141, 0.23, shade(edge, 0.92)));
-        if (d === 3) {
-          let nx = Math.ceil(width / (metal ? 0.62 : 1.12)), ny = Math.ceil(e / (metal ? 1.02 : 0.46));
-          for (let j = 0; j < ny; j++) defer(7, 12 * nx, () => {
-            for (let k2 = 0; k2 < nx; k2++) face((k2 + 0.5) * width / nx - width / 2, j * e / ny + 0.02, 0.02, width / nx - 0.024, e / ny - 0.037, 0.062, shade(c, 0.92 + 0.071 * sin(k2 * 30 + j * 13)), slot);
-          });
-        }
-      }
-    }
-    if (d >= 1) {
-      for (let s of sides) {
-        defer(2, 12, () => slope(-W0 * 0.5 - off, e + 0.018, s * (T0 * 0.5 + off), W0 * 0.5 + off, e + 0.018, s * (T0 * 0.5 + off), 0.12, 0.13, S, "steel"));
-        if (rise) {
-          let cols = Math.ceil(W0 / (d === 1 ? 1.64 : d === 2 ? 0.88 : 0.43));
-          for (let i = 0; i < cols; i++) {
-            let u = (i + 0.5) * W0 / cols - W0 / 2, end = hip ? Math.min(1, (W0 * 0.5 + 0.24 - Math.abs(u)) / Math.min(W0 * 0.41, T0 * 0.42)) : 1;
-            defer(4, 12, () => slope(u, e + 0.115, s * (T0 * 0.5 + 0.275), u, e + 0.113 + (rise - 0.17) * end, s * ((T0 * 0.5 + 0.275) * (1 - end) + 0.074 * end), 0.063, 0.081, shade(top, 0.82)));
-          }
-          if (d === 3 && rise > 0.26) {
-            let rows = Math.ceil(T0 / (metal ? 1.91 : 0.75));
-            for (let i = 1; i < rows; i++) {
-              let u = i / rows, v = (T0 * 0.5 + 0.29) * (1 - u) + 0.078 * u, y = e + 0.119 + (rise - 0.17) * u, r = W0 * 0.5 + 0.27 - (hip ? Math.min(W0 * 0.41, T0 * 0.42) * u : 0);
-              defer(4, 12, () => slope(-r, y, v * s, r, y, v * s, 0.054, 0.061, shade(top, 1.12)));
-            }
-          }
-        } else {
-          defer(2, 12, () => slope(-W0 * 0.5, e + 0.31, T0 * 0.49 * s, W0 * 0.5, e + 0.31, T0 * 0.49 * s, 0.28, 0.266, edge));
-          if (d > 1) for (let k2 = 0; k2 < Math.min(W0 / 2, 44); k2++) defer(4, 12, () => slope(k2 * 2 - W0 * 0.5, e + 0.306, 0, k2 * 2 - W0 * 0.5, e + 0.306, s * T0 * 0.48, 0.041, 0.049, shade(top, 0.86)));
-        }
-      }
-    }
-  };
-  const stack = (x, z, h, r, c = B, a = 0.65) => {
-    let n2 = [8, 14, 24, 40][d];
-    l(x, z, [[-0.49, r], [h - 0.4, r * a], [h, r * a * 1.08]], c, "wall", n2);
-    defer(0, 4 * n2, () => l(x, z, [[h - 0.155, r * a * 1.036], [h + 0.019, r * a * 0.97]], K, "steel", n2));
-    if (d) {
-      for (let i = 0; i < 5; i++) {
-        let t = (i + 1) / 5.25, r0 = r * (1 + (a - 1) * t) + 0.065;
-        defer(2, 4 * n2, () => l(x, z, [[h * t, r0], [h * t + 0.11, r0]], I, "steel", n2));
-      }
-      defer(1, 12, () => b(x, -0.36, z, r * 2.28, h * 0.13, r * 2.28, S, "base"));
-      if (d === 3) for (let j = 1; j < h / 0.48; j++) {
-        let y = j * 0.48, r0 = r * (1 + (a - 1) * y / h) + 0.026;
-        defer(6, 68, () => l(x, z, [[y, r0], [y + 0.033, r0]], shade(c, 0.78), "wall", 17));
-      }
-    }
-  };
-  const kiln = (x, z, h, w, c = I) => {
-    const r = w * 0.694;
-    l(x, z, [[h - 0.34, r], [h + w * 0.35, r * 0.24], [h + w * 0.45, r * 0.25]], c, "roof", 4, Math.PI / 4);
-    l(x, z, [[h + w * 0.43, r * 0.33], [h + w * 0.49, r * 0.33], [h + w * 0.62, 0.063]], c, "roof", 4, Math.PI / 4);
-    if (d) for (let s of sides) {
-      defer(1, 24, () => {
-        b(x + 0.13 * w * s, h + w * 0.32, z, 0.16, w * 0.154, w * 0.31, W);
-        b(x, h + w * 0.32, z + 0.13 * w * s, w * 0.31, w * 0.154, 0.16, W);
-      });
-      if (d > 1) for (let i = 1; i <= 6; i++) {
-        let u = i / 7, y = h + w * 0.35 * u - 0.34 + 0.34 * u, q = w * (0.49 - 0.37 * u);
-        defer(4, 24, () => {
-          b(x + q * s, y, z, 0.17, 0.12, q * 2, A);
-          b(x, y, z + q * s, q * 2, 0.12, 0.17, A);
-        });
-      }
-    }
-  };
-  const battlements = (x, z, w, t, y, c) => {
-    for (let s of sides) {
-      b(x, y - 0.26, z + s * (t * 0.5 - 0.15), w, 0.81, 0.57, c, "stone");
-      b(x + s * (w * 0.5 - 0.16), y - 0.25, z, 0.57, 0.815, t, c, "stone");
-      for (let i = 0; i <= w / 1.71; i++) defer(0, 12, () => b(x - w * 0.5 + 0.35 + i * 1.64, y + 0.51, z + s * (t * 0.5 - 0.15), 0.89, 0.72, 0.63, c, "stone"));
-      for (let i = 1; i < t / 1.61 - 0.3; i++) defer(0, 12, () => b(x + s * (w * 0.5 - 0.15), y + 0.51, z - t * 0.5 + i * 1.61, 0.63, 0.72, 0.87, c, "stone"));
-    }
-  };
-  const turret = (x, z, r, foot, y, c, cap = 0, slate = I) => {
-    let n2 = [8, 14, 24, 36][d];
-    l(x, z, [[foot - 0.21, r * 0.78], [foot + 0.93, r], [y - 0.48, r], [y - 0.32, r * 1.11], [y, r * 1.12]], c, "stone", n2);
-    if (cap) l(x, z, [[y - 0.054, r * 1.19], [y + 0.18, r * 1.22], [y + cap, 0.098]], slate, "roof", n2);
-    else for (let i = 0; i < 8; i++) {
-      let a = i * tau / 8;
-      defer(0, 12, () => b(x + r * 0.976 * cos(a), y - 0.08, z + r * 0.976 * sin(a), r * 0.46, r * 0.39, r * 0.45, c, "stone"));
-    }
-    for (let s of sides) for (let j = 1; j < (y - foot - 0.5) / 3; j++) {
-      defer(1, 24, () => {
-        b(x, y - j * 3, z + s * r, 0.42, 1.19, 0.38, K, "glass");
-        b(x + s * r, y - j * 3, z, 0.32, 1.21, 0.44, K, "glass");
-      });
-    }
-    if (d) for (let j = 0; j <= 3; j++) defer(2, 4 * n2, () => l(x, z, [[y - 0.49 - j * 0.177, r * 1.055], [y - 0.41 - j * 0.177, r * 1.058]], shade(c, 0.78), "stone", n2));
-    if (d >= 2) {
-      let M = Math.max(12, Math.round(r * tau / 0.48)), J = Math.ceil((y - foot) / 0.31);
-      for (let j = 1; j < J; j++) defer(6, M * 12, () => {
-        for (let i = 0; i < M; i++) {
-          let a = (i + j % 2 * 0.5) * tau / M, b0 = a + 0.967 * tau / M, Y2 = foot + (y - foot) * (j + 0.5) / J;
-          f(x + r * cos(a), Y2, z + r * sin(a), x + r * cos(b0), Y2, z + r * sin(b0), 0.115, (y - foot) / J - 0.018, shade(c, 0.86 + 0.139 * cos(i * 58 + j * 11)), "stone");
-        }
-      });
-    }
-  };
-  const clad = (y0, y1, R2, F, material, palette, maxRows = 99, maxCols = 72, cap = limit) => {
-    const target = Math.min(cap, limit) - used;
-    if (target < 12 * 12) return;
-    const height = y1 - y0, rf = F || 12, run = tau * R2((y0 + y1) * 0.5);
-    const rows = Math.min(maxRows, Math.floor(Math.sqrt(target * height / (6 * run))));
-    if (rows < 2) return;
-    let cols = Math.min(Math.floor(target / 12 / rows), maxCols);
-    if (F) cols = F * Math.floor(cols / F);
-    if (cols < rf) return;
-    const point = (i, y, dep) => {
-      let a = tau * i / cols + (F ? Math.PI / F : 0), w = F ? tau / F : 1;
-      const j = i * F / cols % 1;
-      const r = (F ? R2(y) * cos(w / 2) / cos((j - 0.5) * w) : R2(y)) + dep;
-      return [r * cos(a), y, r * sin(a)];
-    };
-    const emit = (a, b2, c, d2, C2) => quad4(out, material, a, b2, c, d2, C2);
-    const rise = height / rows, thick = Math.min(0.057, 0.12 * rise), gap = Math.min(0.018, 0.027 * rise);
-    for (let k2 = 0; k2 < rows; k2++) {
-      let low = y0 + k2 * rise + gap, high = low + rise - gap * 2;
-      let tone = palette((low + high) / 2);
-      for (let j = 0; j < cols; j++) {
-        let u = j + (F ? 0 : k2 % 2 * 0.5) + 0.012, v = u + 0.976;
-        let outY = thick * (0.95 + 0.12 * cos(j * 1.83 + k2 * 17)), inner = -thick - 0.042;
-        let A2 = point(u, low, outY), B2 = point(v, low, outY), C2 = point(v, high, outY), D = point(u, high, outY);
-        let E = point(u, low, inner), F0 = point(v, low, inner), G2 = point(v, high, inner), I2 = point(u, high, inner);
-        const c = tone.map((t) => t * (0.956 + 0.038 * sin(k2 * 68 + j * 5.85)));
-        emit(A2, D, C2, B2, c);
-        emit(E, F0, G2, I2, c);
-        emit(E, A2, B2, F0, c);
-        emit(I2, G2, C2, D, c);
-        emit(E, I2, D, A2, c);
-        emit(B2, C2, G2, F0, c);
-      }
-    }
-  };
-  const n = [10, 18, 36, 64][d];
-  const course = (x, z, h, r, q, c, facets = n, y = -0.36) => l(x, z, [[y, r], [h, q]], c, "stone", facets, Math.PI / facets);
-  const shaft = (h, r, q, c, N = n) => {
-    course(0, 0, h, r, q, c, N);
-    fill();
-    clad(0.05, h - 0.018, (y) => r + (q - r) * (y + 0.36) / (h + 0.36), N === n ? 0 : N, "stone", () => c, 185, 130);
-  };
-  const dial = (x, y, z, r) => {
-    let count2 = [8, 18, 36, 60][d];
-    for (let k2 = 0; k2 < count2; k2++) {
-      let a = tau * k2 / count2, t = tau * (k2 + 1) / count2;
-      f(x + r * cos(a), y + r * sin(a), z, x + r * cos(t), y + r * sin(t), z, 0.3, r * 0.17, Y);
-      if (d) f(x + 0.94 * r * cos(a), y + 0.94 * r * sin(a), z, x, y, z, 0.21, r * 0.96 * tau / count2, K);
-    }
-    for (let a of [0.53, 2.19]) f(x, y, z + 0.2, x + r * 0.81 * cos(a), y + r * 0.81 * sin(a), z + 0.2, 0.11, r * 0.086, W);
-    if (d) for (let i = 0; i < 12; i++) {
-      let a = tau * i / 12;
-      f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
-    }
-  };
-  hall(0, 0, 117, 75, 11, 2, G, I, 0, "glass metal");
-  let k = [15, 33, 71, 162][d];
-  let pt = (j, s) => [137 * (j / k - 0.5), 16.7 + sin(tau * j / k + 0.67 * s) * 5.21 + s * 1.7, 46 * s + 11 * cos(tau * j / k)];
-  for (let j = 0; j < k; j++) {
-    beam(out, "roof", pt(j, -1), pt(j, 1), 151 / k, 1, W);
-    for (let s of sides) defer(0, 12, () => beam(out, "steel", pt(j, s), pt(j + 1, s), 1.22, 1.92, W));
-    let [x, y, z] = pt(j, 1);
-    defer(1, 24, () => {
-      b(x, 0, z, 0.36, y, 0.31, S);
-      b(x, 0.11, z, 139 / k, y - 0.12, 0.24, G, "glass");
-    });
-  }
-  fill();
-}
+// Arnhem Centraal railway station: Arnhem Centraal, the transfer hall by UNStudio finished in 2015: a folded silver grey roof that swells over the glass front at the station square, lower flat wings along the tracks, and one of the two office towers that stand on the same podium. No free photograph of the outside was at hand; the form of the roof is an estimate on the mapped outline.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const site = {
+  id: 'arnhem_centraal_railway_station',
+  title: 'Arnhem Centraal railway station',
+  anchor: [5.9014874,51.9841029],
+  heading: -0.148064,
+  description: 'Arnhem Centraal, the transfer hall by UNStudio finished in 2015: a folded silver grey roof that swells over the glass front at the station square, lower flat wings along the tracks, and one of the two office towers that stand on the same podium. No free photograph of the outside was at hand; the form of the roof is an estimate on the mapped outline.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[-81.76,-10.96],[-80.95,-9.22],[-79.33,-8.34],[-66.03,-7.72],[-55.3,-8.02],[-44.66,-9.05],[-38.69,-10.12],[-41.86,-17.65],[-44.32,-20.45],[-45.76,-21.34],[-49.25,-22.31],[-74.69,-24.65],[-75.89,-23.92],[-81.49,-12.86]]
+    }
+  ],
+  parts: [],
+  ground: {
+    x: -86,
+    z: -51.9,
+    step: 7,
+    nx: 24,
+    h: [4.3,4,3.7,3.4,3.1,2.8,2.4,2.2,1.9,1.8,1.7,1.6,1.6,1.6,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.8,4,3.7,3.5,3.1,2.8,2.5,2.2,1.9,1.7,1.5,1.4,1.4,1.4,1.5,1.5,1.6,1.6,1.6,1.5,1.6,1.6,1.7,1.6,1.7,3.6,3.4,3.1,2.8,2.5,2.2,1.9,1.6,1.3,1.2,1.1,1.1,1.2,1.2,1.3,1.4,1.4,1.4,1.4,1.4,1.5,1.6,1.6,1.6,3.1,2.9,2.6,2.3,2.1,1.8,1.6,1.2,1,0.9,0.8,0.8,0.9,1,1.1,1.2,1.2,1.2,1.3,1.3,1.4,1.5,1.5,1.6,2.6,2.3,2.1,1.9,1.7,1.4,1.2,0.9,0.7,0.6,0.6,0.6,0.6,0.8,0.9,1,1.1,1.1,1.2,1.2,1.3,1.4,1.5,1.5,2,1.7,1.5,1.4,1.2,0.9,0.7,0.5,0.3,0.2,0.2,0.3,0.4,0.6,0.7,0.8,0.9,1,1.1,1.1,1.2,1.3,1.4,1.4,1.3,1,0.8,0.7,0.6,0.4,0.2,0,-0.1,-0.1,0,0.1,0.2,0.4,0.5,0.6,0.7,0.8,1,1,1.1,1.2,1.3,1.3,0.5,0.2,0.1,0,0,-0.1,-0.2,-0.3,-0.4,-0.4,-0.3,-0.1,0,0.2,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.2,-0.2,-0.5,-0.6,-0.6,-0.6,-0.6,-0.7,-0.7,-0.7,-0.6,-0.5,-0.4,-0.2,0.1,0.2,0.4,0.4,0.5,0.6,0.8,0.9,1,1.1,1.1,-0.9,-1.1,-1.1,-1.2,-1.1,-1.1,-1.1,-1,-0.9,-0.8,-0.7,-0.5,-0.3,-0.1,0.1,0.3,0.3,0.5,0.6,0.7,0.8,0.9,1,1,-1.3,-1.5,-1.6,-1.7,-1.5,-1.4,-1.3,-1.2,-1.1,-0.9,-0.8,-0.6,-0.3,-0.2,0,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.9,-1.7,-1.8,-1.9,-1.9,-1.7,-1.6,-1.5,-1.4,-1.3,-1.1,-0.9,-0.7,-0.4,-0.3,-0.1,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.7,0.8,-1.9,-2.1,-2.1,-2,-1.9,-1.7,-1.6,-1.5,-1.3,-1.1,-0.9,-0.7,-0.6,-0.4,-0.2,0,0.2,0.3,0.4,0.4,0.5,0.6,0.6,0.7,-2,-2.1,-2.2,-2,-1.9,-1.8,-1.7,-1.5,-1.3,-1.1,-0.9,-0.7,-0.5,-0.3,-0.1,0,0.1,0.3,0.3,0.3,0.4,0.5,0.6,0.6,-2,-2.1,-2.2,-2,-1.9,-1.7,-1.6,-1.4,-1.2,-1,-0.8,-0.6,-0.5,-0.3,-0.1,0,0.1,0.2,0.3,0.3,0.4,0.5,0.5,0.5,-1.9,-2,-2,-1.9,-1.8,-1.6,-1.5,-1.3,-1.1,-0.9,-0.8,-0.6,-0.5,-0.3,-0.1,0,0.1,0.1,0.2,0.3,0.3,0.4,0.4,0.4,-1.7,-1.8,-1.8,-1.7,-1.6,-1.5,-1.3,-1.1,-1,-0.9,-0.7,-0.6,-0.4,-0.3,-0.1,-0.1,0,0.1,0.2,0.2,0.2,0.3,0.3,0.3,-1.5,-1.5,-1.6,-1.5,-1.4,-1.3,-1.2,-1,-0.9,-0.8,-0.7,-0.6,-0.4,-0.2,-0.2,-0.1,0,0.1,0.1,0.1,0.1,0.2,0.2,0.2]
+  }
+};
+
+const design = {
+  front: 0,
+  tone: {
+    wall: 'c9cccb',
+    wall2: 'b7bfc0',
+    trim: 'd9dbd9',
+    roof: 'c3c7c6',
+    roof2: '9a9d9b',
+    base: '8d8f8d',
+    glass: '4f6b74',
+    door: '3a4144'
+  },
+  mat: { wall: 'metal_painted', wall2: 'metal_painted', roof: 'metal_painted', roof2: 'membrane', base: 'concrete_plain' },
+  masses: [
+    {
+      of: {
+        ring: [[-39,-3.7],[-39.4,46],[-36.8,56.4],[-34,57.4],[-15,53.8],[-11,50.4],[-5.6,38.8],[0.2,26.4],[10,16],[20,8.2],[27.6,2],[17,-1],[17.8,-11.5],[-8,-11.5]]
+      },
+      h: 7.2,
+      floors: 1,
+      face: { style: 'curtain', bay: 2.6, glass: '48626b', frame: 'd5d8d6' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'none' }
+    },
+    {
+      of: {
+        ring: [[70.2,-11.5],[70.1,-26.2],[42.2,-26.1],[42.3,-42.1],[-3,-33.9],[-3.8,-45.5],[-18.1,-45.5],[-17.3,-31.5],[-37.6,-30.4],[-38.4,-9.7],[-39,-3.5],[17,-3.5],[18,-11.3]]
+      },
+      h: 8.6,
+      floors: 2,
+      face: { style: 'ribbon', h: 0.62, glass: '4f6b74', frame: 'b9bebc' },
+      cornice: 'modern',
+      roof: { type: 'flat', parapet: 0.8, color: '9a9d9b' }
+    },
+    {
+      of: {
+        ring: [[-37.7,-31],[-39.6,-32.7],[-40,-36.3],[-38.2,-36.8],[-38.6,-45.7],[-54.9,-47.7],[-53.8,-31.7],[-73.7,-33],[-74.2,-26],[-65,-25.4],[-65.4,-19.7],[-74.6,-20.6],[-75.4,-9.7],[-38,-9.7]]
+      },
+      h: 8.2,
+      floors: 2,
+      face: { style: 'ribbon', h: 0.62, glass: '4f6b74', frame: 'b9bebc' },
+      cornice: 'modern',
+      roof: { type: 'flat', parapet: 0.8, color: '9a9d9b' }
+    },
+    {
+      of: 'plan',
+      y: 0,
+      h: 67,
+      floors: [7,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75],
+      slot: 'wall2',
+      face: {
+        style: 'ribbon',
+        h: 0.6,
+        sillAt: 0.24,
+        glass: '4e6a72',
+        frame: '8f9a9a',
+        rows: { "0": { style: 'curtain', h: 0.8 } }
+      },
+      base: false,
+      cornice: 'modern',
+      roof: { type: 'flat', parapet: 2.6 }
+    },
+    {
+      of: { ring: [[-72,-19.5],[-72,-12.5],[-62,-11.6],[-46,-12.8],[-48,-17]] },
+      y: 67,
+      h: 5,
+      floors: 1,
+      near: 1,
+      slot: 'wall2',
+      face: 'blank',
+      cornice: 'modern',
+      roof: { type: 'flat', parapet: 0.4 }
+    }
+  ],
+  parts: [
+    {
+      t: 'sheet',
+      slot: 'roof',
+      faces: [
+        [[31,5.5,3.1],[22,9.5,10.5],[18,14.15,5.05],[28,10.05,-0.25]],
+        [[22,9.5,10.5],[12.6,13.5,18.1],[7.6,17.85,11.55],[18,14.15,5.05]],
+        [[12.6,13.5,18.1],[2.9,15.5,28.1],[-2.05,19.15,22.05],[7.6,17.85,11.55]],
+        [[2.9,15.5,28.1],[-3,13.5,40.5],[-9.25,16.65,34.05],[-2.05,19.15,22.05]],
+        [[-3,13.5,40.5],[-8.5,9.5,52.9],[-15.25,12.95,46.15],[-9.25,16.65,34.05]],
+        [[-8.5,9.5,52.9],[-14.1,7.5,56.1],[-20.25,10.65,52.05],[-15.25,12.95,46.15]],
+        [[-14.1,7.5,56.1],[-35.7,6,59.9],[-36.05,8.7,57.95],[-20.25,10.65,52.05]],
+        [[28,10.05,-0.25],[18,14.15,5.05],[14,15.8,-0.4],[25,11.6,-3.6]],
+        [[18,14.15,5.05],[7.6,17.85,11.55],[2.6,19.2,5],[14,15.8,-0.4]],
+        [[7.6,17.85,11.55],[-2.05,19.15,22.05],[-7,19.8,16],[2.6,19.2,5]],
+        [[-2.05,19.15,22.05],[-9.25,16.65,34.05],[-15.5,16.8,27.6],[-7,19.8,16]],
+        [[-9.25,16.65,34.05],[-15.25,12.95,46.15],[-22,13.4,39.4],[-15.5,16.8,27.6]],
+        [[-15.25,12.95,46.15],[-20.25,10.65,52.05],[-26.4,10.8,48],[-22,13.4,39.4]],
+        [[-20.25,10.65,52.05],[-36.05,8.7,57.95],[-36.4,8.4,56],[-26.4,10.8,48]],
+        [[25,11.6,-3.6],[14,15.8,-0.4],[9.5,14.5,-6],[21.3,11.2,-7.4]],
+        [[14,15.8,-0.4],[2.6,19.2,5],[-3.2,17.4,-2.5],[9.5,14.5,-6]],
+        [[2.6,19.2,5],[-7,19.8,16],[-12.5,18.7,9],[-3.2,17.4,-2.5]],
+        [[-7,19.8,16],[-15.5,16.8,27.6],[-21.25,16.95,20.8],[-12.5,18.7,9]],
+        [[-15.5,16.8,27.6],[-22,13.4,39.4],[-28,14,33.2],[-21.25,16.95,20.8]],
+        [[-22,13.4,39.4],[-26.4,10.8,48],[-32.4,11.7,44],[-28,14,33.2]],
+        [[-26.4,10.8,48],[-36.4,8.4,56],[-36.9,9.3,54.7],[-32.4,11.7,44]],
+        [[21.3,11.2,-7.4],[9.5,14.5,-6],[5,11.6,-11.6],[17.6,9.2,-11.2]],
+        [[9.5,14.5,-6],[-3.2,17.4,-2.5],[-9,14,-10],[5,11.6,-11.6]],
+        [[-3.2,17.4,-2.5],[-12.5,18.7,9],[-18,16,2],[-9,14,-10]],
+        [[-12.5,18.7,9],[-21.25,16.95,20.8],[-27,15.5,14],[-18,16,2]],
+        [[-21.25,16.95,20.8],[-28,14,33.2],[-34,13,27],[-27,15.5,14]],
+        [[-28,14,33.2],[-32.4,11.7,44],[-38.4,11,40],[-34,13,27]],
+        [[-32.4,11.7,44],[-36.9,9.3,54.7],[-37.4,8.6,53.4],[-38.4,11,40]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'e2e4e2',
+      faces: [
+        [[31,5.5,3.1],[22,9.5,10.5],[20.4,8.36,8.32],[29.8,4.32,1.76]],
+        [[22,9.5,10.5],[12.6,13.5,18.1],[10.6,12.24,15.48],[20.4,8.36,8.32]],
+        [[12.6,13.5,18.1],[2.9,15.5,28.1],[0.92,13.96,25.68],[10.6,12.24,15.48]],
+        [[2.9,15.5,28.1],[-3,13.5,40.5],[-5.5,11.76,37.92],[0.92,13.96,25.68]],
+        [[-3,13.5,40.5],[-8.5,9.5,52.9],[-11.2,7.88,50.2],[-5.5,11.76,37.92]],
+        [[-8.5,9.5,52.9],[-14.1,7.5,56.1],[-16.56,5.76,54.48],[-11.2,7.88,50.2]],
+        [[-14.1,7.5,56.1],[-35.7,6,59.9],[-35.84,4.08,59.12],[-16.56,5.76,54.48]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'wall',
+      faces: [
+        [[17.6,0,-11.2],[5,0,-11.6],[5,11.6,-11.6],[17.6,9.2,-11.2]],
+        [[5,0,-11.6],[-9,0,-10],[-9,14,-10],[5,11.6,-11.6]],
+        [[-9,0,-10],[-18,0,2],[-18,16,2],[-9,14,-10]],
+        [[-18,0,2],[-27,0,14],[-27,15.5,14],[-18,16,2]],
+        [[-27,0,14],[-34,0,27],[-34,13,27],[-27,15.5,14]],
+        [[-34,0,27],[-38.4,0,40],[-38.4,11,40],[-34,13,27]],
+        [[-38.4,0,40],[-37.4,0,53.4],[-37.4,8.6,53.4],[-38.4,11,40]],
+        [[17.6,0,-11.2],[25,0,-3.6],[31,0,3.1],[31,5.5,3.1],[28,10.05,-0.25],[25,11.6,-3.6],[21.3,11.2,-7.4],[17.6,9.2,-11.2]],
+        [[-35.7,0,59.9],[-37.4,0,53.4],[-37.4,8.6,53.4],[-36.4,8.4,56],[-35.7,6,59.9]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'glass',
+      color: '56727b',
+      faces: [
+        [[20.4,0,8.32],[10.6,0,15.48],[10.6,12.24,15.48],[20.4,8.36,8.32]],
+        [[10.6,0,15.48],[0.92,0,25.68],[0.92,13.96,25.68],[10.6,12.24,15.48]],
+        [[0.92,0,25.68],[-5.5,0,37.92],[-5.5,11.76,37.92],[0.92,13.96,25.68]],
+        [[-5.5,0,37.92],[-11.2,0,50.2],[-11.2,7.88,50.2],[-5.5,11.76,37.92]],
+        [[-11.2,0,50.2],[-16.56,0,54.48],[-16.56,5.76,54.48],[-11.2,7.88,50.2]],
+        [[-16.56,0,54.48],[-35.84,0,59.12],[-35.84,4.08,59.12],[-16.56,5.76,54.48]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'e6e8e6',
+      faces: [
+        [[4.2,0,27.4],[8.4,0,23.2],[11,13.9,19.6],[1,15.4,30.4]],
+        [[1.4,0,31.2],[4.2,0,27.4],[1,15.4,30.4],[-2.4,13.9,39]]
+      ]
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

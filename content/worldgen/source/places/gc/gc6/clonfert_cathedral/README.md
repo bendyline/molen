@@ -1,7 +1,7 @@
 # Clonfert Cathedral
 
-Clonfert Cathedral. Small rough gray church with a square tower aligned over the deeply stepped arched portal.
+Clonfert Cathedral: a small gray stone Irish church with a tall slim square tower rising over its west gable and a deeply stepped Romanesque doorway under a steep pointed gablet.
 
-Qualla clonfert-cathedral-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc6/clonfert_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=clonfert_cathedral`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc6/clonfert_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=clonfert_cathedral`.

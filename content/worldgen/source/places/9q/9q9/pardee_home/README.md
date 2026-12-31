@@ -1,7 +1,7 @@
 # Pardee Home
 
-Pardee Home in Oakland, United States. Pale villa with ornate eave brackets, paired arched lights on the central pedimented tower, projecting balcony and sheltered entrance steps.
+The Pardee Home in Oakland: a cream Italianate villa with a central gabled pavilion, a tall square cupola with paired arched windows, bracketed eaves, a balcony over the entrance and a front stair behind a white picket fence.
 
-Qualla pardee-home-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/pardee_home/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pardee_home`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/pardee_home/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pardee_home`.

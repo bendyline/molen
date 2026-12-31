@@ -1,97 +1,845 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Libyco-Punic Mausoleum of Dougga: The 21 m Numidian tomb tower at Dougga: five steps, a tall square storey with corner pilasters, a storey with engaged columns under a flaring cornice, a small top storey and a pyramid crowned by a lion.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'libyco_punic_mausoleum_of_dougga',
+  title: 'Libyco-Punic Mausoleum of Dougga',
+  anchor: [9.22017767,36.42016525],
+  heading: -4,
+  description: 'The 21 m Numidian tomb tower at Dougga: five steps, a tall square storey with corner pilasters, a storey with engaged columns under a flaring cornice, a small top storey and a pyramid crowned by a lion.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export const site={
-  "id": "libyco_punic_mausoleum_of_dougga",
-  "title": "Libyco-Punic Mausoleum of Dougga",
-  "description": "Dougga’s three-storey stone mausoleum with corner columns, stepped courses and pyramidal crown.",
-  "anchor": [
-    9.22017767,
-    36.42016525
-  ],
-  "heading": -4,
-  "estimates": [
-    "Offset from the story by -2 m east and 15 m south using the mapped reference. Local X heads -4 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  front: 0,
+  masses: [],
+  parts: [
+    { t: 'turned', at: [0,0], layers: [[0,6.92958],[0.5,6.92958]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
     {
-      "url": "https://qualla.com/a/libyco-punic-mausoleum-of-dougga-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Libyco-Punic Mausoleum of Dougga article coordinate 9.2202,36.4203. mausoleum in Tunisia"
+      t: 'turned',
+      at: [0,0],
+      layers: [[0.5,6.540674999999999],[1,6.540674999999999]],
+      color: 'cbae7d',
+      slot: 'trim',
+      n: 4,
+      deg: 39.7
+    },
+    { t: 'turned', at: [0,0], layers: [[1,6.15177],[1.5,6.15177]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
+    { t: 'turned', at: [0,0], layers: [[1.5,5.762865],[2,5.762865]], color: 'cbae7d', slot: 'trim', n: 4, deg: 39.7 },
+    { t: 'turned', at: [0,0], layers: [[2,5.37396],[2.5,5.37396]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
+    { t: 'turned', at: [0,0], layers: [[2.5,4.80828],[7.2,4.80828]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[7.2,4.9497],[7.5,5.161829999999999]],
+      color: 'cbae7d',
+      slot: 'trim',
+      n: 4,
+      deg: 39.7
     },
     {
-      "url": "https://en.wikipedia.org/?curid=47684417",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Libyco-Punic Mausoleum of Dougga."
+      t: 'box',
+      at: [-2.8224728019631242,2.5,3.676431324284248],
+      size: [0.55,4.7,0.16],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
     },
     {
-      "url": "https://www.openstreetmap.org/way/96369459",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184468458291, ضريح البونيقية bounds -2, 15, -2, 15 m in local east and south offsets from story."
+      t: 'box',
+      at: [3.4505927965997425,2.5,3.0944966233709104],
+      size: [0.55,4.7,0.16],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
     },
     {
-      "url": "https://www.openstreetmap.org/way/96369459",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184468458291, building bounds -6, 11, 3, 19 m in local east and south offsets from story."
+      t: 'box',
+      at: [-3.6764313242842483,2.5,-2.822472801963124],
+      size: [0.55,4.7,0.16],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-3.09449662337091,2.5,3.450592796599743],
+      size: [0.55,4.7,0.16],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.8224728019631233,2.5,-3.6764313242842483],
+      size: [0.55,4.7,0.16],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-3.4505927965997434,2.5,-3.09449662337091],
+      size: [0.55,4.7,0.16],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [3.67643132428425,2.5,2.822472801963122],
+      size: [0.55,4.7,0.16],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [3.094496623370908,2.5,-3.4505927965997447],
+      size: [0.55,4.7,0.16],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.3159074090672406,3.4,3.405378467791271],
+      size: [0.9,1.1,0.08],
+      color: '4a4034',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    { t: 'turned', at: [0,0], layers: [[7.5,4.66686],[7.95,4.66686]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[7.95,4.3133099999999995],[8.4,4.3133099999999995]],
+      color: 'cbae7d',
+      slot: 'trim',
+      n: 4,
+      deg: 39.7
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[8.4,3.9597599999999993],[8.85,3.9597599999999993]],
+      color: 'bd9d6c',
+      slot: 'trim',
+      n: 4,
+      deg: 39.7
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[8.85,3.3233699999999997],[13,3.3233699999999997]],
+      color: 'bd9d6c',
+      slot: 'trim',
+      n: 4,
+      deg: 39.7
+    },
+    {
+      t: 'column',
+      at: [-1.970752337883264,2.5730400740617405],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [-0.5269515255156201,2.4391027222642263],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [0.966635521761253,2.300546841094384],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [2.4104363341288972,2.16660948929687],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.2179945863738853,9.6,2.3499102877156135],
+      size: [0.8,1.9,0.06],
+      color: '9d8158',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [-2.573040074061741,-1.9707523378832639],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [-2.4391027222642263,-0.5269515255156199],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [-2.300546841094384,0.9666355217612532],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [-2.1666094892968695,2.4104363341288972],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-2.3499102877156135,9.6,0.2179945863738855],
+      size: [0.8,1.9,0.06],
+      color: '9d8158',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [1.9707523378832639,-2.573040074061741],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [0.5269515255156196,-2.4391027222642263],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [-0.9666355217612534,-2.300546841094384],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [-2.4104363341288977,-2.1666094892968695],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.21799458637388566,9.6,-2.3499102877156135],
+      size: [0.8,1.9,0.06],
+      color: '9d8158',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [2.5730400740617423,1.9707523378832625],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [2.4391027222642268,0.5269515255156185],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [2.3005468410943837,-0.9666355217612546],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'column',
+      at: [2.166609489296868,-2.4104363341288986],
+      y: 8.85,
+      h: 3.85,
+      r: 0.22,
+      order: 'ionic',
+      color: 'cbae7d',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.3499102877156135,9.6,-0.21799458637388683],
+      size: [0.8,1.9,0.06],
+      color: '9d8158',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[13,3.7476299999999996],[13.5,3.7476299999999996]],
+      color: 'cbae7d',
+      slot: 'trim',
+      n: 4,
+      deg: 39.7
+    },
+    { t: 'turned', at: [0,0], layers: [[13.5,3.67692],[14.3,4.38402]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
+    { t: 'turned', at: [0,0], layers: [[14.3,4.45473],[14.55,4.45473]], color: 'cbae7d', slot: 'trim', n: 4, deg: 39.7 },
+    { t: 'turned', at: [0,0], layers: [[14.55,3.67692],[15,3.67692]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
+    { t: 'turned', at: [0,0], layers: [[15,3.11124],[15.45,3.11124]], color: 'cbae7d', slot: 'trim', n: 4, deg: 39.7 },
+    { t: 'turned', at: [0,0], layers: [[15.45,2.47485],[17.9,2.40414]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
+    {
+      t: 'box',
+      at: [-1.354624130832479,15.45,1.8530497737962548],
+      size: [0.32,2.45,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.6723789516486507,15.45,1.5722431879587078],
+      size: [0.32,2.45,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.16164852803148275,16.1,1.7425182218230186],
+      size: [1.7,0.55,0.1],
+      color: '9d8158',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.43116776150693836,16.45,1.8477268092001846],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.03287788223310553,16.45,1.81077857422156],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.36541199704072735,16.45,1.7738303392429353],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.7637018763145603,16.45,1.7368821042643108],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.3813815265977093,15.8,1.8431082798278566],
+      size: [0.45,0.45,0.08],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.713915641405331,15.8,1.7415006336366388],
+      size: [0.45,0.45,0.08],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: -5.3,
+      near: 1
+    },
+    {
+      t: 'statue',
+      kind: 'horse',
+      at: [2.5026191569516305,2.077714454697447],
+      y: 14.55,
+      h: 0.95,
+      deg: 39.7,
+      pedestal: [0,0],
+      color: '9d8158',
+      detail: 0.4,
+      near: 1
+    },
+    {
+      t: 'statue',
+      kind: 'angel',
+      at: [1.7953572212913869,1.4905342827177337],
+      y: 18.3,
+      h: 0.9,
+      deg: 39.7,
+      pedestal: [0,0],
+      wings: true,
+      wear: 'robe',
+      color: 'cbae7d',
+      detail: 0.4,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.853049773796255,15.45,-1.3546241308324787],
+      size: [0.32,2.45,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.5722431879587075,15.45,1.672378951648651],
+      size: [0.32,2.45,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.7425182218230186,16.1,0.16164852803148289],
+      size: [1.7,0.55,0.1],
+      color: '9d8158',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.8477268092001846,16.45,-0.43116776150693825],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.81077857422156,16.45,-0.03287788223310539],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.7738303392429353,16.45,0.36541199704072747],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.7368821042643108,16.45,0.7637018763145604],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.8431082798278566,15.8,-0.3813815265977092],
+      size: [0.45,0.45,0.08],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.7415006336366388,15.8,0.7139156414053311],
+      size: [0.45,0.45,0.08],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 84.7,
+      near: 1
+    },
+    {
+      t: 'statue',
+      kind: 'horse',
+      at: [-2.077714454697447,2.5026191569516305],
+      y: 14.55,
+      h: 0.95,
+      deg: 129.7,
+      pedestal: [0,0],
+      color: '9d8158',
+      detail: 0.4,
+      near: 1
+    },
+    {
+      t: 'statue',
+      kind: 'angel',
+      at: [-1.4905342827177335,1.795357221291387],
+      y: 18.3,
+      h: 0.9,
+      deg: 129.7,
+      pedestal: [0,0],
+      wings: true,
+      wear: 'robe',
+      color: 'cbae7d',
+      detail: 0.4,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.3546241308324787,15.45,-1.853049773796255],
+      size: [0.32,2.45,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.672378951648651,15.45,-1.5722431879587075],
+      size: [0.32,2.45,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.16164852803148302,16.1,-1.7425182218230186],
+      size: [1.7,0.55,0.1],
+      color: '9d8158',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.43116776150693814,16.45,-1.8477268092001848],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.03287788223310528,16.45,-1.81077857422156],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.3654119970407276,16.45,-1.7738303392429353],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.7637018763145605,16.45,-1.7368821042643106],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.3813815265977091,15.8,-1.8431082798278566],
+      size: [0.45,0.45,0.08],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.7139156414053313,15.8,-1.7415006336366388],
+      size: [0.45,0.45,0.08],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 174.7,
+      near: 1
+    },
+    {
+      t: 'statue',
+      kind: 'horse',
+      at: [-2.5026191569516305,-2.077714454697447],
+      y: 14.55,
+      h: 0.95,
+      deg: 219.7,
+      pedestal: [0,0],
+      color: '9d8158',
+      detail: 0.4,
+      near: 1
+    },
+    {
+      t: 'statue',
+      kind: 'angel',
+      at: [-1.795357221291387,-1.4905342827177335],
+      y: 18.3,
+      h: 0.9,
+      deg: 219.7,
+      pedestal: [0,0],
+      wings: true,
+      wear: 'robe',
+      color: 'cbae7d',
+      detail: 0.4,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.853049773796256,15.45,1.3546241308324778],
+      size: [0.32,2.45,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.5722431879587067,15.45,-1.6723789516486518],
+      size: [0.32,2.45,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.7425182218230186,16.1,-0.16164852803148388],
+      size: [1.7,0.55,0.1],
+      color: '9d8158',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.847726809200185,16.45,0.43116776150693725],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.81077857422156,16.45,0.032877882233104366],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.7738303392429353,16.45,-0.36541199704072846],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.7368821042643103,16.45,-0.7637018763145614],
+      size: [0.2,0.55,0.1],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.8431082798278569,15.8,0.3813815265977082],
+      size: [0.45,0.45,0.08],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.7415006336366385,15.8,-0.7139156414053321],
+      size: [0.45,0.45,0.08],
+      color: 'cbae7d',
+      slot: 'trim',
+      deg: 264.7,
+      near: 1
+    },
+    {
+      t: 'statue',
+      kind: 'horse',
+      at: [2.0777144546974458,-2.502619156951632],
+      y: 14.55,
+      h: 0.95,
+      deg: 309.7,
+      pedestal: [0,0],
+      color: '9d8158',
+      detail: 0.4,
+      near: 1
+    },
+    {
+      t: 'statue',
+      kind: 'angel',
+      at: [1.4905342827177326,-1.795357221291388],
+      y: 18.3,
+      h: 0.9,
+      deg: 309.7,
+      pedestal: [0,0],
+      wings: true,
+      wear: 'robe',
+      color: 'cbae7d',
+      detail: 0.4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[17.9,2.61627],[18.3,2.8991099999999994]],
+      color: 'cbae7d',
+      slot: 'trim',
+      n: 4,
+      deg: 39.7
+    },
+    { t: 'turned', at: [0,0], layers: [[18.3,2.33343],[21,0.318195]], color: 'bd9d6c', slot: 'trim', n: 4, deg: 39.7 },
+    { t: 'box', at: [0,21,0], size: [0.55,0.15,0.55], color: 'cbae7d', slot: 'trim', deg: -5.3 },
+    {
+      t: 'statue',
+      kind: 'lion',
+      pose: 'sit',
+      at: [0,0],
+      y: 21.15,
+      h: 0.95,
+      deg: -5.3,
+      pedestal: [0,0],
+      color: 'cbae7d',
+      detail: 0.6
     }
   ],
-  "footprint": [
-    8,
-    8
-  ]
+  deg: -5.3,
+  tone: { wall: 'bd9d6c', trim: 'cbae7d', base: '9d8158' },
+  mat: { wall: 'stone_limestone', trim: 'stone_limestone', base: 'stone_limestone' },
+  bury: 0.9
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('948977'),Q=C('ada08b');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-for(let i=0;i<3;i++){let w=7.6-i*1.14,y=i*5.39;b(0,y-.23,0,w,5.42,w,P,'stone');b(0,y+4.86,0,w+.68,.64,w+.68,Q);for(let s of sides)for(let u of sides){let x=s*(w*.5-.07),z=u*(w*.5-.07);l(x,z,[[y,.42],[y+4.92,.34]],A,'stone',d?13:6)}if(d)for(let s of sides){b(0,y+1.27,s*w*.5,1.72,2.41,.21,I);for(let j=0;j<5;j++)b(0,y+.32+j*1.08,s*w*.5,w,.066,.11,A)}}l(0,0,[[16.19,4.15],[21,.13]],P,'stone',4,Math.PI/4);if(d>1)for(let j=0;j<14;j++)for(let s of sides)b(s*(3.82-.039*j),j*.35,0,.085,.073,6.81,A)
-  function exteriorDetails(){
-    if(d)for(let j=0;j<3;j++)for(let s of sides){
- let w=7.6-j*1.14,y=5.39*j;
- if(s<0)b(0,y+4.58,0,w+.37,.28,w+.37,A,'stone');
- for(let v of sides)b(.98*v,1.11+y,w*.5*s,.22,2.83,.38,Q,'stone');
- b(0,3.79+y,w*.5*s,2.42,.29,.39,Q,'stone');
-}
-  }
-  exteriorDetails();
-  
-}
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

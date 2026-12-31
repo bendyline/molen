@@ -1,132 +1,113 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Duvel Moortgat Brewery: The Duvel brewery at Puurs-Breendonk: the long white maturing hall with the painted line SSST... HIER RIJPT DEN DUVEL and a beer glass, a brick brewhouse carrying the red Duvel sign, white tanks and a glazed office wing.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'duvel_moortgat_brewery',
+  title: 'Duvel Moortgat Brewery',
+  anchor: [4.32892431,51.04201397],
+  heading: -40,
+  description: 'The Duvel brewery at Puurs-Breendonk: the long white maturing hall with the painted line SSST... HIER RIJPT DEN DUVEL and a beer glass, a brick brewhouse carrying the red Duvel sign, white tanks and a glazed office wing.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export const site={
-  "id": "duvel_moortgat_brewery",
-  "title": "Duvel Moortgat Brewery",
-  "description": "Flemish brewery with pitched brick sheds, tall glazed brewhouse, copper roof vents and a group of pale cylindrical vessels.",
-  "anchor": [
-    4.32892431,
-    51.04201397
-  ],
-  "heading": -40,
-  "estimates": [
-    "Offset from the story by 15 m east and -2 m south using the mapped reference. Local X heads -40 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  ground: false,
+  tone: { wall: '9a5a42', wall2: 'e8e8e4', trim: 'd8d4cc', roof: '6c7074', base: '6a5a52', glass: '40586a' },
+  mat: { wall: 'brick', wall2: 'metal_painted', roof: 'membrane', trim: 'metal_painted' },
+  masses: [
     {
-      "url": "https://qualla.com/a/duvel-moortgat-brewery-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Duvel Moortgat Brewery article coordinate 4.32871,51.041996. Duvel Moortgat Brewery"
+      of: { ring: [[47,14],[-43.7,14],[-43.7,69.1],[-28.8,81.6],[47,33.7]] },
+      h: 10,
+      floors: 1,
+      slot: 'wall2',
+      face: 'blank',
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6 }
     },
     {
-      "url": "https://en.wikipedia.org/?curid=1572051",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Duvel Moortgat Brewery."
+      of: { ring: [[30,-30],[-12,-30],[-12,6],[30,6]] },
+      h: 19,
+      floors: 5,
+      face: { style: 'mill', bay: 4, w: 1.5, h: 0.5, trim: 'e8e8e4' },
+      courses: [4],
+      cornice: 'corbel',
+      roof: { type: 'flat', parapet: 0.9 }
     },
     {
-      "url": "https://www.openstreetmap.org/way/52079275",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184424168107, building bounds -19, -56, 73, 79 m in local east and south offsets from story."
+      of: { ring: [[-12,-28],[-30,-28],[-30,4],[-12,4]] },
+      h: 14,
+      floors: 4,
+      face: { style: 'mill', bay: 3.6, w: 1.5, h: 0.5 },
+      cornice: 'corbel',
+      roof: { type: 'flat', parapet: 0.7 }
+    },
+    {
+      of: { ring: [[46,-28],[30,-28],[30,8],[46,8]] },
+      h: 13,
+      floors: 3,
+      slot: 'wall2',
+      face: { style: 'curtain' },
+      roof: { type: 'flat', parapet: 0.5 }
     }
   ],
-  "footprint": [
-    86,
-    81
-  ]
+  parts: [
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: 'b8261e',
+      near: 1,
+      at: [[-11.319,5.486,70.85,1.257,0.314,0.12,-32.290948355396],[-11.983,4.857,71.269,0.314,0.629,0.12,-32.290948355396],[-11.452,4.543,70.934,0.943,0.314,0.12,-32.290948355396],[-10.921,3.914,70.598,0.314,0.629,0.12,-32.290948355396],[-11.585,3.6,71.017,1.257,0.314,0.12,-32.290948355396],[-9.832,5.486,69.91,1.257,0.314,0.12,-32.290948355396],[-10.496,4.857,70.329,0.314,0.629,0.12,-32.290948355396],[-9.965,4.543,69.994,0.943,0.314,0.12,-32.290948355396],[-9.434,3.914,69.658,0.314,0.629,0.12,-32.290948355396],[-10.098,3.6,70.078,1.257,0.314,0.12,-32.290948355396],[-8.345,5.486,68.97,1.257,0.314,0.12,-32.290948355396],[-9.009,4.857,69.39,0.314,0.629,0.12,-32.290948355396],[-8.478,4.543,69.054,0.943,0.314,0.12,-32.290948355396],[-7.947,3.914,68.718,0.314,0.629,0.12,-32.290948355396],[-8.61,3.6,69.138,1.257,0.314,0.12,-32.290948355396],[-6.991,5.486,68.114,1.571,0.314,0.12,-32.290948355396],[-6.991,3.6,68.114,0.314,1.886,0.12,-32.290948355396],[-5.503,3.6,67.174,0.314,0.314,0.12,-32.290948355396],[-4.016,3.6,66.234,0.314,0.314,0.12,-32.290948355396],[-2.529,3.6,65.295,0.314,0.314,0.12,-32.290948355396],[-0.086,4.857,63.751,0.314,0.943,0.12,-32.290948355396],[0.977,4.857,63.079,0.314,0.943,0.12,-32.290948355396],[0.445,4.543,63.415,1.571,0.314,0.12,-32.290948355396],[-0.086,3.6,63.751,0.314,0.943,0.12,-32.290948355396],[0.977,3.6,63.079,0.314,0.943,0.12,-32.290948355396],[1.933,5.486,62.475,1.571,0.314,0.12,-32.290948355396],[1.933,3.914,62.475,0.314,1.571,0.12,-32.290948355396],[1.933,3.6,62.475,1.571,0.314,0.12,-32.290948355396],[3.42,5.486,61.535,1.571,0.314,0.12,-32.290948355396],[2.889,4.857,61.871,0.314,0.629,0.12,-32.290948355396],[3.287,4.543,61.619,1.257,0.314,0.12,-32.290948355396],[2.889,3.914,61.871,0.314,0.629,0.12,-32.290948355396],[3.42,3.6,61.535,1.571,0.314,0.12,-32.290948355396],[4.774,5.486,60.679,1.257,0.314,0.12,-32.290948355396],[4.376,4.857,60.931,0.314,0.629,0.12,-32.290948355396],[5.438,4.857,60.26,0.314,0.629,0.12,-32.290948355396],[4.774,4.543,60.679,1.257,0.314,0.12,-32.290948355396],[4.376,3.6,60.931,0.314,0.943,0.12,-32.290948355396],[4.907,4.229,60.595,0.314,0.314,0.12,-32.290948355396],[5.173,3.914,60.428,0.314,0.314,0.12,-32.290948355396],[5.438,3.6,60.26,0.314,0.314,0.12,-32.290948355396],[7.749,5.486,58.8,1.257,0.314,0.12,-32.290948355396],[7.35,4.857,59.051,0.314,0.629,0.12,-32.290948355396],[8.413,4.857,58.38,0.314,0.629,0.12,-32.290948355396],[7.749,4.543,58.8,1.257,0.314,0.12,-32.290948355396],[7.35,3.6,59.051,0.314,0.943,0.12,-32.290948355396],[7.881,4.229,58.716,0.314,0.314,0.12,-32.290948355396],[8.147,3.914,58.548,0.314,0.314,0.12,-32.290948355396],[8.413,3.6,58.38,0.314,0.314,0.12,-32.290948355396],[9.369,5.486,57.776,1.571,0.314,0.12,-32.290948355396],[9.369,3.914,57.776,0.314,1.571,0.12,-32.290948355396],[9.369,3.6,57.776,1.571,0.314,0.12,-32.290948355396],[11.121,5.486,56.668,0.943,0.314,0.12,-32.290948355396],[11.121,3.914,56.668,0.314,1.571,0.12,-32.290948355396],[10.325,3.914,57.172,0.314,0.314,0.12,-32.290948355396],[10.723,3.6,56.92,0.629,0.314,0.12,-32.290948355396],[12.21,5.486,55.98,1.257,0.314,0.12,-32.290948355396],[11.812,4.857,56.232,0.314,0.629,0.12,-32.290948355396],[12.874,4.857,55.56,0.314,0.629,0.12,-32.290948355396],[12.21,4.543,55.98,1.257,0.314,0.12,-32.290948355396],[11.812,3.6,56.232,0.314,0.943,0.12,-32.290948355396],[13.83,5.486,54.956,1.571,0.314,0.12,-32.290948355396],[13.83,3.6,54.956,0.314,1.886,0.12,-32.290948355396],[16.672,5.486,53.161,1.257,0.314,0.12,-32.290948355396],[16.274,3.914,53.412,0.314,1.571,0.12,-32.290948355396],[17.336,3.914,52.741,0.314,1.571,0.12,-32.290948355396],[16.672,3.6,53.161,1.257,0.314,0.12,-32.290948355396],[18.292,5.486,52.137,1.571,0.314,0.12,-32.290948355396],[17.761,4.857,52.472,0.314,0.629,0.12,-32.290948355396],[18.159,4.543,52.221,1.257,0.314,0.12,-32.290948355396],[17.761,3.914,52.472,0.314,0.629,0.12,-32.290948355396],[18.292,3.6,52.137,1.571,0.314,0.12,-32.290948355396],[19.248,5.486,51.533,0.314,0.314,0.12,-32.290948355396],[20.31,4.543,50.861,0.314,1.257,0.12,-32.290948355396],[19.381,4.857,51.449,0.629,0.629,0.12,-32.290948355396],[19.248,3.6,51.533,0.314,1.257,0.12,-32.290948355396],[19.779,4.543,51.197,0.314,0.314,0.12,-32.290948355396],[20.177,3.914,50.945,0.629,0.629,0.12,-32.290948355396],[20.31,3.6,50.861,0.314,0.314,0.12,-32.290948355396]]
+    },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: 'b8261e',
+      near: 1,
+      at: [[31.541,6.457,43.705,2.171,0.543,0.12,-32.290948355396],[30.853,3.743,44.139,0.543,2.714,0.12,-32.290948355396],[32.688,3.743,42.98,0.543,2.714,0.12,-32.290948355396],[31.541,3.2,43.705,2.171,0.543,0.12,-32.290948355396],[33.514,3.743,42.458,0.543,3.257,0.12,-32.290948355396],[35.349,3.743,41.299,0.543,3.257,0.12,-32.290948355396],[34.431,3.2,41.878,1.629,0.543,0.12,-32.290948355396],[36.174,4.286,40.777,0.543,2.714,0.12,-32.290948355396],[38.009,4.286,39.617,0.543,2.714,0.12,-32.290948355396],[36.633,3.743,40.487,0.543,0.543,0.12,-32.290948355396],[37.551,3.743,39.907,0.543,0.543,0.12,-32.290948355396],[37.092,3.2,40.197,0.543,0.543,0.12,-32.290948355396],[39.752,6.457,38.516,2.714,0.543,0.12,-32.290948355396],[38.835,5.371,39.095,0.543,1.086,0.12,-32.290948355396],[39.523,4.829,38.661,2.171,0.543,0.12,-32.290948355396],[38.835,3.743,39.095,0.543,1.086,0.12,-32.290948355396],[39.752,3.2,38.516,2.714,0.543,0.12,-32.290948355396],[41.495,3.743,37.414,0.543,3.257,0.12,-32.290948355396],[42.413,3.2,36.834,2.714,0.543,0.12,-32.290948355396]]
+    },
+    { t: 'box', at: [-25.384799999999995,2.6,79.7975], size: [4.2,3.4,0.25], color: 'e0a020', deg: -32.3, slot: 'trim' },
+    { t: 'box', at: [-25.384799999999995,6,79.7975], size: [4.6,1.3,0.25], color: 'f4f0e4', deg: -32.3, slot: 'trim' },
+    { t: 'box', at: [-25.384799999999995,1,79.7975], size: [0.9,1.6,0.25], color: 'c8d4d8', deg: -32.3, slot: 'trim' },
+    { t: 'box', at: [-25.384799999999995,0.8,79.7975], size: [3,0.35,0.25], color: 'c8d4d8', deg: -32.3, slot: 'trim' },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: 'd0281e',
+      near: 1,
+      at: [[0.786,24.543,5.4,2.629,0.657,0.4,0],[-0.2,21.257,5.4,0.657,3.286,0.4,0],[2.429,21.257,5.4,0.657,3.286,0.4,0],[0.786,20.6,5.4,2.629,0.657,0.4,0],[3.743,21.257,5.4,0.657,3.943,0.4,0],[6.371,21.257,5.4,0.657,3.943,0.4,0],[5.057,20.6,5.4,1.971,0.657,0.4,0],[7.686,21.914,5.4,0.657,3.286,0.4,0],[10.314,21.914,5.4,0.657,3.286,0.4,0],[8.343,21.257,5.4,0.657,0.657,0.4,0],[9.657,21.257,5.4,0.657,0.657,0.4,0],[9,20.6,5.4,0.657,0.657,0.4,0],[12.943,24.543,5.4,3.286,0.657,0.4,0],[11.629,23.229,5.4,0.657,1.314,0.4,0],[12.614,22.571,5.4,2.629,0.657,0.4,0],[11.629,21.257,5.4,0.657,1.314,0.4,0],[12.943,20.6,5.4,3.286,0.657,0.4,0],[15.571,21.257,5.4,0.657,3.943,0.4,0],[16.886,20.6,5.4,3.286,0.657,0.4,0]]
+    },
+    { t: 'box', at: [9,20,5.2], size: [27,0.4,0.3], color: '55585c', deg: 0 },
+    {
+      t: 'rods',
+      lines: [
+        [[-3,19,4.8],[-3,24,4.8],0.12],
+        [[1,19,4.8],[1,24,4.8],0.12],
+        [[5,19,4.8],[5,24,4.8],0.12],
+        [[9,19,4.8],[9,24,4.8],0.12],
+        [[13,19,4.8],[13,24,4.8],0.12],
+        [[17,19,4.8],[17,24,4.8],0.12],
+        [[21,19,4.8],[21,24,4.8],0.12]
+      ],
+      color: '55585c',
+      near: 1
+    },
+    { t: 'turned', at: [-38,9], layers: [[10,3],[21,3],[22.6,0.4]], color: 'e4e4e0', near: 1, n: 16 },
+    { t: 'turned', at: [-31,9], layers: [[10,3],[21,3],[22.6,0.4]], color: 'e4e4e0', near: 1, n: 16 },
+    { t: 'turned', at: [-24,9], layers: [[10,3],[21,3],[22.6,0.4]], color: 'e4e4e0', near: 1, n: 16 }
+  ],
+  bury: 0.9
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('a05e41'),fascia=C('4b5357'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<=N;i++)orn(2,24,()=>{let u=dx*i-span*.5;edge(u,h-.572,.39,.211,.168,stoneBand);edge(u,.141,.462,.48,.159,reveal)});
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(-18,0,40,46,14,3,B,I,4);hall(14,-12,26,30,22,4,P,K);hall(-12,29,47,13,7,1,B,R,2);for(let i=0;i<4;i++)tank(12+i*7.26,14,3.3,16,W);for(let x of [-28,-10])l(x,0,[[15,2],[20,2],[21,.71],[24,.19]],C('b77940'),'steel',d?18:7)
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

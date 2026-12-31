@@ -1,11 +1,7 @@
 # Kampung Laut Mosque
 
-Kampung Laut Mosque — three-tier timber prayer hall with tightly stacked pyramidal roofs.
+The old timber Kampung Laut Mosque: a dark boarded hall raised on short pale posts under three tiers of brown-red tiled pyramid roofs with a turned finial, a railed timber porch at one end and a slim timber lookout at the other.
 
-Qualla kampung-laut-mosque-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w3/w30/kampung_laut_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kampung_laut_mosque`.
-
-## Exterior revision
-
-Two broad brown shingle roofs stack above an open timber veranda. A separate dark timber lookout stands beside the raised hall. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w3/w30/kampung_laut_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kampung_laut_mosque`.

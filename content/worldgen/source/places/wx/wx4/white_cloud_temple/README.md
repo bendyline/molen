@@ -1,11 +1,7 @@
 # White Cloud Temple
 
-White Cloud Temple — White Cloud Temple’s axial worship hall, southern gateway and matching tiled gallery wings.
+The White Cloud Temple in Beijing, head temple of Quanzhen Taoism: a gate with three arched openings in pale stone, grey tiled halls on one axis with red timber fronts, side ranges round the courts, two white stone pillars and a small censer pavilion before the first hall, and a tiered octagonal stone pagoda.
 
-Qualla white-cloud-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/white_cloud_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=white_cloud_temple`.
-
-## Exterior revision
-
-Light masonry piers frame a dark gate opening below dense weathered tile courses and a long grey ridge. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/white_cloud_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=white_cloud_temple`.

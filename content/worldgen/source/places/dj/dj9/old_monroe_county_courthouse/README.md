@@ -1,11 +1,7 @@
 # Old Monroe County Courthouse
 
-Old Monroe County Courthouse — White octagonal lantern and pale rounded clock cap stand above a red brick courthouse with prominent white triangular pediments.
+Red brick county courthouse of 1903 with an oval courtroom, white pedimented gables and a tall white clock tower; it is the courthouse of To Kill a Mockingbird.
 
-Qualla old-monroe-county-courthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/dj9/old_monroe_county_courthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_monroe_county_courthouse`.
-
-## Exterior revision
-
-White octagonal lantern and pale rounded clock cap stand above a red brick courthouse with prominent white triangular pediments. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/dj9/old_monroe_county_courthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_monroe_county_courthouse`.

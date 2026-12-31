@@ -1,11 +1,7 @@
 # Corregidor Island Lighthouse
 
-Postwar Corregidor tower rising above a low broad base with a wraparound terrace.
+The Spanish Lighthouse on Corregidor, rebuilt after the war: a white tapering tower with a tall red cross-shaped window, two railed galleries and a lantern, rising from a round one-storey white building with an arched entrance, between red-roofed halls on a tiled court.
 
-Qualla corregidor-island-lighthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wd/wdt/corregidor_island_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=corregidor_island_lighthouse`.
-
-## Exterior revision
-
-Warm white tower with tall narrow windows above a low flat building. Dark red-brown door surround. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wd/wdt/corregidor_island_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=corregidor_island_lighthouse`.

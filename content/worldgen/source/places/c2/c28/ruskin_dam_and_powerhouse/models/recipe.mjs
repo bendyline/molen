@@ -1,435 +1,226 @@
-export const site={
-  "id": "ruskin_dam_and_powerhouse",
-  "title": "Ruskin Dam and Powerhouse",
-  "anchor": [
-    -122.4082483,
-    49.1949079
-  ],
-  "heading": 83.911,
-  "description": "Five spillway gates and six pale piers along the mapped Hayward Street crest, with a separate stepped powerhouse on the downstream bank.",
-  "sources": [
-    {
-      "url": "https://qualla.com/a/ruskin-dam-and-powerhouse-wp",
-      "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location -122.408, 49.1958."
-    },
-    {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1362099002",
-      "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Ruskin Dam and Powerhouse identification and published description. All undocumented dimensions are estimates."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/335036644",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Ruskin_Dam_(34521933030).jpg",
-      "license": "CC BY 2.0",
-      "creator": "Jeff Hitchcock from Seattle, WA, USA",
-      "facts": "Buttressed pale crest behind a long powerhouse with repetitive dark arched windows. Approximate exterior interpretation, including inferred details."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/335036643",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Mapped concrete dam polygon, Protomaps landuse in the live Molen terrain package."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/61995913",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Hayward Street crossing from local (−174.2, −43.5) to (−70, −86.5) on the upstream edge of the dam. Coordinates rounded from the Protomaps road vector."
-    },
-    {
-      "url": "https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/community/lower-mainland-annual-report-2018.pdf#page=2",
-      "license": "BC Hydro, factual reference only",
-      "facts": "Five replacement spillway gates and six new piers in the completed upgrade."
-    }
-  ],
-  "estimates": [
-    "The main powerhouse follows the 76 × 25 m main wing and rear step of OSM 335036644. The separate dam follows the mapped crest, leaving the roadway unobstructed. Apron sections, pier heights, machinery and stepped foundation depths are visual estimates fitted to Molen terrain. No surveyed elevations implied.",
-    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
-  ],
-  "orientationPolicy": "approximate-visualization"
+// Ruskin Dam and Powerhouse: Stave River dam and powerhouse: a gated concrete spillway with tall piers beside a long pale powerhouse that carries a steel switchyard frame on its roof.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
+export const site = {
+  id: 'ruskin_dam_and_powerhouse',
+  title: 'Ruskin Dam and Powerhouse',
+  anchor: [-122.4082483,49.1949079],
+  heading: 83.911,
+  description: 'Stave River dam and powerhouse: a gated concrete spillway with tall piers beside a long pale powerhouse that carries a steel switchyard frame on its roof.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-import { abox, lathe, rgb, quad4, tri, fan } from "../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs";
-export const surfaces = {
-  stone: { slot: "wall", graph: "stone_ashlar", roughness: 0.92, metallic: 0 },
-  base: { slot: "foundation", graph: "concrete_plain", roughness: 0.92, metallic: 0 },
-  steel: { slot: "trim", graph: "metal_painted", roughness: 0.57, metallic: 0.25 },
-  glass: { slot: "window", graph: "window_grid", roughness: 0.28, metallic: 0.21 },
-  roof: { slot: "roof", graph: "metal_painted", roughness: 0.66, metallic: 0.21 },
-  wall: { slot: "wall", graph: "concrete_plain", roughness: 0.91, metallic: 0 }
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[38.3,18.86],[37.88,-6.69],[19.81,-6.47],[19.79,-19.22],[2.32,-19.12],[2.53,-6.35],[-37.53,-6.11],[-37.31,19.43]]
+    }
+  ],
+  parts: []
 };
-function beam(out, slot, A, B, w, h, c) {
-  const [dx, dy, dz] = B.map((v, i) => v - A[i]), length = Math.hypot(dx, dy, dz), t = Math.atan2(dz, dx);
-  const a = [-Math.sin(t), 0, Math.cos(t)], b = [dy * Math.cos(t) / length, -Math.hypot(dx, dz) / length, dy * Math.sin(t) / length];
-  const loop = (p) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t2]) => p.map((v, i) => v + 0.5 * (s * w * a[i] + t2 * h * b[i])));
-  const L = loop(A), R = loop(B);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    quad4(out, slot, L[i], L[j], R[j], R[i], c);
-  }
-  quad4(out, slot, ...L.reverse(), c);
-  quad4(out, slot, ...R, c);
-}
-function roof(out, x, y, z, w, l, rise, c, inset = 0, ridgeX = true) {
-  const a = (w + 0.57) / 2, b = (l + 0.57) / 2;
-  const ring = (x1, z1, h) => [[-x1, -z1], [-x1, z1], [x1, z1], [x1, -z1]].map(([u, v]) => [x + u, y + h, z + v]);
-  const B = ring(a, b, 0), A = ring(a, b, 0.17), T = ring(ridgeX ? a - inset : 0.078, ridgeX ? 0.078 : b - inset, rise);
-  for (let j = 0; j < 4; j++) {
-    const k = (j + 1) % 4;
-    quad4(out, "roof", B[j], B[k], A[k], A[j], c);
-    quad4(out, "roof", A[j], A[k], T[k], T[j], c);
-  }
-  quad4(out, "roof", ...B.reverse(), c);
-  quad4(out, "roof", ...T, c);
-}
-export function build(out, d) {
-  const b = (x, y, z, w, h, t, c, s = "wall") => abox(out, s, [x - w / 2, y, z - t / 2], [x + w / 2, y + h, z + t / 2], c);
-  const f = (x, y, z, u, v, w, a, h, c, s = "steel") => beam(out, s, [x, y, z], [u, v, w], a, h, c);
-  const l = (x, z, rows, c, s = "stone", n2 = [8, 12, 20, 32][d], rot = 0) => lathe(out, s, [x, z], rows.map(([y, r, q = r]) => [y, r, q]), n2, c, { capBottom: true, rotation: rot });
-  const C = rgb, W = C("e8e5d9"), K = C("272d32"), G = C("405c68"), A = C("a7a295"), S = C("797e7e"), I = C("575851"), R = C("bb3e2a"), Y = C("dca845"), T = C("956646"), B = C("875243"), U = C("697656"), P = C("c5b399"), Q = C("ccbaa1");
-  const sides = [-1, 1], tau = Math.PI * 2, cos = Math.cos, sin = Math.sin;
-  let used = 0;
-  const writer = out;
-  const count = (name) => (slot, ref, pts, ...args) => {
-    used += pts.length - 2;
-    writer[name](slot, ref, pts, ...args);
-  };
-  out = { addQuad: count("addQuad"), addTriangle: count("addTriangle"), addConvexPolygon: count("addConvexPolygon") };
-  const limit = [990, 3970, 15950, 63800][d], room = (n2) => limit - used >= n2;
-  const phases = Array.from({ length: 8 }, () => []), defer = (p, n2, f2) => phases[p].push([n2, f2]);
-  const fill = () => {
-    for (let list of phases) for (let [cost, put] of list) if (room(cost)) put();
-  };
-  const shade = (color, a) => color.map((v) => a * v);
-  const blue = C("46697e"), ash = C("a99886"), oak = C("78513a"), dusk = C("364248"), cream = C("e3cb9e"), russet = C("a34e32"), mint = C("78a794");
-  const hall = (x, z, w, t, e, levels = 2, c = B, top = I, rise = Math.min(2.9, 0.25 * Math.min(w, t)), opt = "") => {
-    const metal = opt.includes("metal"), hip = opt.includes("hip"), plain = opt.includes("plain"), gable = !hip && rise > 0;
-    const off = rise ? 0.28 : 0.12, axis = w >= t, W0 = axis ? w : t, T0 = axis ? t : w;
-    const slot = opt.includes("stone") ? "stone" : metal ? "steel" : "wall", edge = shade(c, 1.25);
-    b(x, -0.28, z, w, e + 0.28, t, c, slot);
-    if (!rise) b(x, e - 0.029, z, w + 0.3, 0.32, t + 0.3, top, "roof");
-    else roof(out, x, e - 0.068, z, w, t, rise, top, hip ? Math.min(W0 * 0.41, T0 * 0.42) : 0, axis);
-    const wide = axis ? x : z;
-    const slope = (u, y, v, u1, y1, v1, a, h, c2, slot2 = "roof") => axis ? f(x + u, y, z + v, x + u1, y1, z + v1, a, h, c2, slot2) : f(x + v, y, z + u, x + v1, y1, z + u1, a, h, c2, slot2);
-    defer(0, 24, () => {
-      b(x, -0.26, z, w + 0.264, 0.73, t + 0.264, S, "base");
-      b(x, e - 0.24, z, w + 0.21, 0.21, t + 0.21, edge, "steel");
-    });
-    const cw = levels > 0 ? Math.min(4.2, e / levels) : 2.9;
-    for (let side = 0; side < 2; side++) {
-      let dir = side === 0, width = dir ? w : t, dep = dir ? t : w;
-      let bays = plain ? 0 : Math.max(1, Math.min(32, Math.round(width / (metal ? 6.78 : 3.34)))), story = e / Math.max(1, levels);
-      const dx = width / bays;
-      for (let sign of sides) {
-        const face = (u, y, q, a, h, v, c2, slot2 = "steel") => dir ? b(x + u, y, z + sign * (dep / 2 + q), a, h, v, c2, slot2) : b(x + sign * (dep / 2 + q), y, z + u, v, h, a, c2, slot2);
-        const brace = (u, y, v, u1, y1, v1, a, h, c2, m = "steel") => dir ? f(x + u, y, z + sign * (dep / 2 + v), x + u1, y1, z + sign * (dep / 2 + v1), a, h, c2, m) : f(x + sign * (dep / 2 + v), y, z + u, x + sign * (dep / 2 + v1), y1, z + u1, a, h, c2, m);
-        if (!plain) for (let i = 0; i < bays; i++) {
-          let u = -width / 2 + (i + 0.5) * dx, win = dx * (metal ? 0.736 : opt.includes("glass") ? 0.899 : 0.526), h = Math.min(story * 0.64, metal ? 4.7 : 2.81), door = dir && i === Math.floor(bays / 2) && sign === 1;
-          for (let j = 0; j < levels; j++) {
-            let y = j * story + Math.min(2, (story - h) * 0.51), entrance = door && j === 0;
-            if (entrance) {
-              let D = Math.min(story * 0.84, 5.1), dw = dx * (metal ? 0.86 : 0.67);
-              defer(0, 24, () => {
-                face(u, 0.033, 0.053, dw, D, 0.26, metal ? S : oak);
-                face(u, D, 0.141, dw + 0.41, 0.22, 0.61, edge);
-              });
-              defer(1, 48, () => {
-                for (let s of sides) face(u + s * (dw * 0.5 + 0.113), 0.12, 0.037, 0.19, D, 0.37, edge);
-                face(u, 0.027, 0.45, dw + 0.79, 0.21, 1.13, A);
-                face(u, 0.076, 0.19, 0.087, D - 0.12, 0.094, K);
-              });
-              if (d > 1) defer(5, 144, () => {
-                for (let k = 0; k < 10; k++) face(u + (k - 4.5) * dw * 0.094, 0.249, 0.195, dw * 0.083, D - 0.36, 0.048, metal ? S : T);
-                for (let s of sides) face(u + 0.24 * s, 1.04, 0.249, 0.067, 0.37, 0.089, Y);
-              });
-              continue;
-            }
-            if (!d) {
-              if (i === 0) defer(1, 12, () => face(0, y, 0.021, width * 0.928, h, 0.157, G, "glass"));
-              continue;
-            }
-            defer(1, 12, () => face(u, y, 0.039, win, h, 0.194, G, "glass"));
-            if (d > 1) {
-              defer(2, 24, () => {
-                face(u, y - 0.145, 0.06, win + 0.31, 0.145, 0.352, edge);
-                face(u, y + h, 0.053, win + 0.25, 0.171, 0.347, edge);
-              });
-              defer(3, 48, () => {
-                for (let k of sides) face(u + (win * 0.5 + 0.068) * k, y, 0.048, 0.129, h, 0.304, edge);
-                face(u, y, 0.147, 0.064, h, 0.068, edge);
-                face(u, y + h * 0.54, 0.146, win, 0.064, 0.068, edge);
-              });
-            }
-            if (d === 3) {
-              defer(5, 60, () => {
-                for (let k of sides) {
-                  face(u + k * win * 0.24, y, 0.147, 0.032, h, 0.052, edge);
-                  face(u, y + h * (0.506 + k * 0.245), 0.145, win, 0.031, 0.053, edge);
-                }
-                face(u, y - 0.21, 0.039, win + 0.14, 0.081, 0.29, edge);
-              });
-              if (opt.includes("arch")) defer(5, 96, () => {
-                for (let k = 0; k < 8; k++) {
-                  let theta = tau * k / 16, g = tau * (k + 1) / 16;
-                  brace(u + win * 0.53 * cos(theta), y + h + 0.38 * sin(theta), 0.165, u + win * 0.53 * cos(g), y + h + 0.38 * sin(g), 0.165, 0.138, 0.18, edge);
-                }
-              });
-            }
-          }
-          if (d && i > 0) defer(3, 12, () => face(u - dx * 0.5, 0.25, 0.042, metal ? 0.24 : 0.196, e - 0.41, 0.27, shade(c, 0.828)));
-        }
-        if (d) for (let s of sides) defer(2, 24, () => {
-          face(s * (width / 2 - 0.23), 0.27, 0.078, 0.38, e - 0.37, 0.213, edge);
-          face(s * (width / 2 - 0.57), 0.19, 0.179, 0.113, e - 0.34, 0.125, I);
-        });
-        if (d >= 2) for (let i = 1; i < levels; i++) defer(3, 12, () => face(0, i * story, 0.026, width - 0.18, 0.141, 0.23, shade(edge, 0.92)));
-        if (d === 3) {
-          let nx = Math.ceil(width / (metal ? 0.62 : 1.12)), ny = Math.ceil(e / (metal ? 1.02 : 0.46));
-          for (let j = 0; j < ny; j++) defer(7, 12 * nx, () => {
-            for (let k = 0; k < nx; k++) face((k + 0.5) * width / nx - width / 2, j * e / ny + 0.02, 0.02, width / nx - 0.024, e / ny - 0.037, 0.062, shade(c, 0.92 + 0.071 * sin(k * 30 + j * 13)), slot);
-          });
-        }
-      }
-    }
-    if (d >= 1) {
-      for (let s of sides) {
-        defer(2, 12, () => slope(-W0 * 0.5 - off, e + 0.018, s * (T0 * 0.5 + off), W0 * 0.5 + off, e + 0.018, s * (T0 * 0.5 + off), 0.12, 0.13, S, "steel"));
-        if (rise) {
-          let cols = Math.ceil(W0 / (d === 1 ? 1.64 : d === 2 ? 0.88 : 0.43));
-          for (let i = 0; i < cols; i++) {
-            let u = (i + 0.5) * W0 / cols - W0 / 2, end = hip ? Math.min(1, (W0 * 0.5 + 0.24 - Math.abs(u)) / Math.min(W0 * 0.41, T0 * 0.42)) : 1;
-            defer(4, 12, () => slope(u, e + 0.115, s * (T0 * 0.5 + 0.275), u, e + 0.113 + (rise - 0.17) * end, s * ((T0 * 0.5 + 0.275) * (1 - end) + 0.074 * end), 0.063, 0.081, shade(top, 0.82)));
-          }
-          if (d === 3 && rise > 0.26) {
-            let rows = Math.ceil(T0 / (metal ? 1.91 : 0.75));
-            for (let i = 1; i < rows; i++) {
-              let u = i / rows, v = (T0 * 0.5 + 0.29) * (1 - u) + 0.078 * u, y = e + 0.119 + (rise - 0.17) * u, r = W0 * 0.5 + 0.27 - (hip ? Math.min(W0 * 0.41, T0 * 0.42) * u : 0);
-              defer(4, 12, () => slope(-r, y, v * s, r, y, v * s, 0.054, 0.061, shade(top, 1.12)));
-            }
-          }
-        } else {
-          defer(2, 12, () => slope(-W0 * 0.5, e + 0.31, T0 * 0.49 * s, W0 * 0.5, e + 0.31, T0 * 0.49 * s, 0.28, 0.266, edge));
-          if (d > 1) for (let k = 0; k < Math.min(W0 / 2, 44); k++) defer(4, 12, () => slope(k * 2 - W0 * 0.5, e + 0.306, 0, k * 2 - W0 * 0.5, e + 0.306, s * T0 * 0.48, 0.041, 0.049, shade(top, 0.86)));
-        }
-      }
-    }
-  };
-  const stack = (x, z, h, r, c = B, a = 0.65) => {
-    let n2 = [8, 14, 24, 40][d];
-    l(x, z, [[-0.49, r], [h - 0.4, r * a], [h, r * a * 1.08]], c, "wall", n2);
-    defer(0, 4 * n2, () => l(x, z, [[h - 0.155, r * a * 1.036], [h + 0.019, r * a * 0.97]], K, "steel", n2));
-    if (d) {
-      for (let i = 0; i < 5; i++) {
-        let t = (i + 1) / 5.25, r0 = r * (1 + (a - 1) * t) + 0.065;
-        defer(2, 4 * n2, () => l(x, z, [[h * t, r0], [h * t + 0.11, r0]], I, "steel", n2));
-      }
-      defer(1, 12, () => b(x, -0.36, z, r * 2.28, h * 0.13, r * 2.28, S, "base"));
-      if (d === 3) for (let j = 1; j < h / 0.48; j++) {
-        let y = j * 0.48, r0 = r * (1 + (a - 1) * y / h) + 0.026;
-        defer(6, 68, () => l(x, z, [[y, r0], [y + 0.033, r0]], shade(c, 0.78), "wall", 17));
-      }
-    }
-  };
-  const kiln = (x, z, h, w, c = I) => {
-    const r = w * 0.694;
-    l(x, z, [[h - 0.34, r], [h + w * 0.35, r * 0.24], [h + w * 0.45, r * 0.25]], c, "roof", 4, Math.PI / 4);
-    l(x, z, [[h + w * 0.43, r * 0.33], [h + w * 0.49, r * 0.33], [h + w * 0.62, 0.063]], c, "roof", 4, Math.PI / 4);
-    if (d) for (let s of sides) {
-      defer(1, 24, () => {
-        b(x + 0.13 * w * s, h + w * 0.32, z, 0.16, w * 0.154, w * 0.31, W);
-        b(x, h + w * 0.32, z + 0.13 * w * s, w * 0.31, w * 0.154, 0.16, W);
-      });
-      if (d > 1) for (let i = 1; i <= 6; i++) {
-        let u = i / 7, y = h + w * 0.35 * u - 0.34 + 0.34 * u, q = w * (0.49 - 0.37 * u);
-        defer(4, 24, () => {
-          b(x + q * s, y, z, 0.17, 0.12, q * 2, A);
-          b(x, y, z + q * s, q * 2, 0.12, 0.17, A);
-        });
-      }
-    }
-  };
-  const battlements = (x, z, w, t, y, c) => {
-    for (let s of sides) {
-      b(x, y - 0.26, z + s * (t * 0.5 - 0.15), w, 0.81, 0.57, c, "stone");
-      b(x + s * (w * 0.5 - 0.16), y - 0.25, z, 0.57, 0.815, t, c, "stone");
-      for (let i = 0; i <= w / 1.71; i++) defer(0, 12, () => b(x - w * 0.5 + 0.35 + i * 1.64, y + 0.51, z + s * (t * 0.5 - 0.15), 0.89, 0.72, 0.63, c, "stone"));
-      for (let i = 1; i < t / 1.61 - 0.3; i++) defer(0, 12, () => b(x + s * (w * 0.5 - 0.15), y + 0.51, z - t * 0.5 + i * 1.61, 0.63, 0.72, 0.87, c, "stone"));
-    }
-  };
-  const turret = (x, z, r, foot, y, c, cap = 0, slate = I) => {
-    let n2 = [8, 14, 24, 36][d];
-    l(x, z, [[foot - 0.21, r * 0.78], [foot + 0.93, r], [y - 0.48, r], [y - 0.32, r * 1.11], [y, r * 1.12]], c, "stone", n2);
-    if (cap) l(x, z, [[y - 0.054, r * 1.19], [y + 0.18, r * 1.22], [y + cap, 0.098]], slate, "roof", n2);
-    else for (let i = 0; i < 8; i++) {
-      let a = i * tau / 8;
-      defer(0, 12, () => b(x + r * 0.976 * cos(a), y - 0.08, z + r * 0.976 * sin(a), r * 0.46, r * 0.39, r * 0.45, c, "stone"));
-    }
-    for (let s of sides) for (let j = 1; j < (y - foot - 0.5) / 3; j++) {
-      defer(1, 24, () => {
-        b(x, y - j * 3, z + s * r, 0.42, 1.19, 0.38, K, "glass");
-        b(x + s * r, y - j * 3, z, 0.32, 1.21, 0.44, K, "glass");
-      });
-    }
-    if (d) for (let j = 0; j <= 3; j++) defer(2, 4 * n2, () => l(x, z, [[y - 0.49 - j * 0.177, r * 1.055], [y - 0.41 - j * 0.177, r * 1.058]], shade(c, 0.78), "stone", n2));
-    if (d >= 2) {
-      let M = Math.max(12, Math.round(r * tau / 0.48)), J = Math.ceil((y - foot) / 0.31);
-      for (let j = 1; j < J; j++) defer(6, M * 12, () => {
-        for (let i = 0; i < M; i++) {
-          let a = (i + j % 2 * 0.5) * tau / M, b0 = a + 0.967 * tau / M, Y2 = foot + (y - foot) * (j + 0.5) / J;
-          f(x + r * cos(a), Y2, z + r * sin(a), x + r * cos(b0), Y2, z + r * sin(b0), 0.115, (y - foot) / J - 0.018, shade(c, 0.86 + 0.139 * cos(i * 58 + j * 11)), "stone");
-        }
-      });
-    }
-  };
-  const clad = (y0, y1, R2, F, material, palette, maxRows = 99, maxCols = 72, cap = limit) => {
-    const target = Math.min(cap, limit) - used;
-    if (target < 12 * 12) return;
-    const height = y1 - y0, rf = F || 12, run = tau * R2((y0 + y1) * 0.5);
-    const rows = Math.min(maxRows, Math.floor(Math.sqrt(target * height / (6 * run))));
-    if (rows < 2) return;
-    let cols = Math.min(Math.floor(target / 12 / rows), maxCols);
-    if (F) cols = F * Math.floor(cols / F);
-    if (cols < rf) return;
-    const point = (i, y, dep) => {
-      let a = tau * i / cols + (F ? Math.PI / F : 0), w = F ? tau / F : 1;
-      const j = i * F / cols % 1;
-      const r = (F ? R2(y) * cos(w / 2) / cos((j - 0.5) * w) : R2(y)) + dep;
-      return [r * cos(a), y, r * sin(a)];
-    };
-    const emit = (a, b2, c, d2, C2) => quad4(out, material, a, b2, c, d2, C2);
-    const rise = height / rows, thick = Math.min(0.057, 0.12 * rise), gap = Math.min(0.018, 0.027 * rise);
-    for (let k = 0; k < rows; k++) {
-      let low = y0 + k * rise + gap, high = low + rise - gap * 2;
-      let tone = palette((low + high) / 2);
-      for (let j = 0; j < cols; j++) {
-        let u = j + (F ? 0 : k % 2 * 0.5) + 0.012, v = u + 0.976;
-        let outY = thick * (0.95 + 0.12 * cos(j * 1.83 + k * 17)), inner = -thick - 0.042;
-        let A2 = point(u, low, outY), B2 = point(v, low, outY), C2 = point(v, high, outY), D = point(u, high, outY);
-        let E = point(u, low, inner), F0 = point(v, low, inner), G2 = point(v, high, inner), I2 = point(u, high, inner);
-        const c = tone.map((t) => t * (0.956 + 0.038 * sin(k * 68 + j * 5.85)));
-        emit(A2, D, C2, B2, c);
-        emit(E, F0, G2, I2, c);
-        emit(E, A2, B2, F0, c);
-        emit(I2, G2, C2, D, c);
-        emit(E, I2, D, A2, c);
-        emit(B2, C2, G2, F0, c);
-      }
-    }
-  };
-  const n = [10, 18, 36, 64][d];
-  const course = (x, z, h, r, q, c, facets = n, y = -0.36) => l(x, z, [[y, r], [h, q]], c, "stone", facets, Math.PI / facets);
-  const shaft = (h, r, q, c, N = n) => {
-    course(0, 0, h, r, q, c, N);
-    fill();
-    clad(0.05, h - 0.018, (y) => r + (q - r) * (y + 0.36) / (h + 0.36), N === n ? 0 : N, "stone", () => c, 185, 130);
-  };
-  const dial = (x, y, z, r) => {
-    let count2 = [8, 18, 36, 60][d];
-    for (let k = 0; k < count2; k++) {
-      let a = tau * k / count2, t = tau * (k + 1) / count2;
-      f(x + r * cos(a), y + r * sin(a), z, x + r * cos(t), y + r * sin(t), z, 0.3, r * 0.17, Y);
-      if (d) f(x + 0.94 * r * cos(a), y + 0.94 * r * sin(a), z, x, y, z, 0.21, r * 0.96 * tau / count2, K);
-    }
-    for (let a of [0.53, 2.19]) f(x, y, z + 0.2, x + r * 0.81 * cos(a), y + r * 0.81 * sin(a), z + 0.2, 0.11, r * 0.086, W);
-    if (d) for (let i = 0; i < 12; i++) {
-      let a = tau * i / 12;
-      f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
-    }
-  };
-  // Maintain the original building origin. The long front faces the tailrace.
-  // Main hall and rear block follow the stepped OSM footprint of way 335036644.
-  hall(0, 6.3, 75.6, 25, 19, 2, A, S, 1.3, "arch");
-  b(11, -0.45, -12.4, 17.5, 22.91, 13.2, S);
-  // A concrete substructure follows the steeply falling west bank. The two
-  // deep strips end beneath the visible river edge instead of grading the DEM.
-  b(0, -10, 0, 75.6, 10.12, 12.4, S, "base");
-  b(0, -17.95, 12.48, 75.6, 18.08, 12.76, shade(A, .84), "base");
-  b(0, -.44, 18.97, 75.75, .58, .92, A, "base");
-  if(!d) b(0,4.33,18.91,70,8.44,.64,G,"glass");
-  for(let i=-6;i<=6;i++){
-    let x=i*5.43;
-    if (d || i%2===0) b(x,-.28,19.13,1.13,15.1,1.8,W);
-    if(d){
-      b(x+2.52,4.33,19.05,3.57,8.44,.64,G,"glass");
-      b(x+2.52,15.34,19.13,1.57,1.74,.76,K);
-      b(x,-17.95,19.15,1.33,17.89,.63,shade(A,.95),"base");
-    }
-  }
-  // Independent local frame along the dam crest. s=0 … 112.724 follows
-  // Hayward Street (OSM 61995913), +z is downstream. Leave the road intact.
-  // Heights here are Molen site elevations relative to the fixed source origin.
-  const cs=.9243838644339665, sn=-.38146359088925685, origin=25.30495;
-  const point=([s,y,z])=>[-174.2+cs*s-sn*z,y-origin,-43.5+sn*s+cs*z];
-  const frame={addQuad:(slot,ref,pts,normal,uv,color)=>quad4(out,slot,...pts.map(point),color)};
-  const box=(s,y,z,w,h,t,color,slot="base")=>abox(frame,slot,[s-w/2,y,z-t/2],[s+w/2,y+h,z+t/2],color);
-  const link=(s,y,z,a,h,t,w,q,color,slot="steel")=>beam(frame,slot,[s,y,z],[a,h,t],w,q,color);
-  // Ogee apron, from the downstream gate lip to the channel. Each panel
-  // has a solid buried skirt and closed ends at every detail level.
-  const panel=(s0,s1,y0,y1,z0,z1,c)=>{
-    const V=[[5.65,z0],[y0,z0],[y1,z1],[5.65,z1]];
-    const side=s=>V.map(([y,z])=>point([s,y,z]));
-    const a=side(s0), b=side(s1);
-    quad4(out,"base",...a.slice().reverse(),c);
-    quad4(out,"base",...b,c);
-    for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,"base",a[i],a[j],b[j],b[i],c)}
-  };
-  const ashlar=C("b5afa2"), apron=C("a29f93"), wet=C("7d807a"), gate=C("536165");
-  box(56.36,26.6,5.95,112.72,22.35,4.2,A);
-  box(56.36,48.87,4.2,112.72,.77,.53,W);
-  // Five replacement gates between six piers, per BC Hydro's 2018 report.
-  for(let i=0;i<6;i++){
-    const s=12+16*i;
-    box(s,12,10.75,3.16,37.5,13.2,ashlar);
-    box(s,48.97,9.8,4.12,1.2,11.54,W);
-    panel(s-1.54,s+1.54,48.15,11.96,15.6,37.9,ashlar);
-    box(s,50.1,9.6,3.6,2.35,4.7,S,"steel");
-    box(s,52.37,9.6,4.01,.32,5.01,W);
-    if(d){
-      for(let side of sides) box(s+side*1.37,32.9,17.38,.27,15.3,.34,W);
-    }
-    if(i===5)continue;
-    box(s+8,36.7,10.1,13.04,12.1,3.91,gate,"steel");
-    panel(s+1.45,s+14.55,42.4,17.4,11.5,31,apron);
-    panel(s+1.45,s+14.55,17.4,8.12,31,43,wet);
-    if (d){
-      for(let j=0;j<7;j++)box(s+8,42.47+j*.94,12.15,12.85,.24,.37,S,"steel");
-      for(let side of sides)box(s+8+side*5.95,42.3,12.34,.32,6.58,.55,K,"steel");
-      box(s+8,48.66,11.8,13.17,.61,1.95,W);
-    }
-    if(d>1){
-      for(let side of sides)for(let j=0;j<6;j++){
-        let x=s+8+side*(.46+j*.91);
-        box(x,42.41,12.14,.095,6.18,.22,K,"steel");
-        link(x,42.43,11.53,x,17.44,31,.033,.055,S,"base");
-        link(x,17.44,31,x,8.16,42.98,.033,.055,S,"base");
-      }
-    }
-  }
-  // Retaining faces at both abutments finish the top beside the bridge.
-  box(5.69,18,9.8,11.56,31.46,10.75,A);
-  box(103,21,10.32,19.9,28.61,12.4,A);
-  if(d>1)for(let y of [50.39,50.88]){
-    box(56.36,y,4.22,112.71,.075,.075,G,"steel");
-    if(y<50.5)for(let i=0;i<57;i++)box(.35+i*2,49.55,4.22,.081,1.39,.081,G,"steel");
-  }
-  if(d>2){
-    for(let i=0;i<6;i++){
-      let s=12+16*i;
-      for(let y of [50.72,51.15])for(let a of sides){
-        box(s+a*1.99,y,9.76,.061,.064,10.94,G,"steel");
-        if(y<51)for(let j=0;j<7;j++)box(s+a*1.99,50.15,4.5+1.74*j,.069,1.05,.069,G,"steel");
-      }
-    }
-  }
-  fill();
-}
 
+const design = {
+  front: 7,
+  ground: false,
+  tone: { wall: 'c4c1b6', wall2: 'b4b2a9', trim: 'd5d2c8', roof: '8d8c86', base: '8f8d85', glass: '35434c', door: '2c3033' },
+  mat: { wall: 'concrete_plain', wall2: 'concrete_plain', roof: 'membrane', base: 'concrete_plain', trim: 'concrete_plain' },
+  masses: [
+    {
+      of: 'plan',
+      y: -18,
+      h: 24,
+      floors: [7,9,4.5,3.5],
+      face: {
+        style: 'modern',
+        bay: 4.2,
+        w: 2,
+        h: 0.5,
+        rows: {
+          "0": { style: 'modern', w: 3, h: 0.72, glass: '24272a', sill: false },
+          "1": { style: 'arched', bay: 4.2, w: 1.7, h: 0.82 },
+          "3": 'blank'
+        }
+      },
+      courses: [1,2],
+      cornice: 'classical',
+      corniceScale: 0.8,
+      roof: { type: 'flat', parapet: 1 }
+    },
+    {
+      of: { ring: [[38.6,-7],[27,-7],[27,19.6],[38.6,19.6]] },
+      y: -18,
+      h: 29,
+      floors: 1,
+      face: 'blank',
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.8 }
+    }
+  ],
+  parts: [
+    {
+      t: 'rods',
+      color: '59636a',
+      lines: [
+        [[-30,6,-3],[-30,16,-3],0.22],
+        [[-30,6,9],[-30,16,9],0.22],
+        [[-20,6,-3],[-20,16,-3],0.22],
+        [[-20,6,9],[-20,16,9],0.22],
+        [[-10,6,-3],[-10,16,-3],0.22],
+        [[-10,6,9],[-10,16,9],0.22],
+        [[0,6,-3],[0,16,-3],0.22],
+        [[0,6,9],[0,16,9],0.22],
+        [[10,6,-3],[10,16,-3],0.22],
+        [[10,6,9],[10,16,9],0.22],
+        [[20,6,-3],[20,16,-3],0.22],
+        [[20,6,9],[20,16,9],0.22],
+        [[30,6,-3],[30,16,-3],0.22],
+        [[30,6,9],[30,16,9],0.22],
+        [[-30,11,-3],[30,11,-3],0.18],
+        [[-30,11,9],[30,11,9],0.18],
+        [[-30,11,-3],[-30,11,9],0.18],
+        [[-20,11,-3],[-20,11,9],0.18],
+        [[-10,11,-3],[-10,11,9],0.18],
+        [[0,11,-3],[0,11,9],0.18],
+        [[10,11,-3],[10,11,9],0.18],
+        [[20,11,-3],[20,11,9],0.18],
+        [[30,11,-3],[30,11,9],0.18],
+        [[-30,16,-3],[30,16,-3],0.18],
+        [[-30,16,9],[30,16,9],0.18],
+        [[-30,16,-3],[-30,16,9],0.18],
+        [[-20,16,-3],[-20,16,9],0.18],
+        [[-10,16,-3],[-10,16,9],0.18],
+        [[0,16,-3],[0,16,9],0.18],
+        [[10,16,-3],[10,16,9],0.18],
+        [[20,16,-3],[20,16,9],0.18],
+        [[30,16,-3],[30,16,9],0.18],
+        [[-30,6,-3],[-20,11,-3],0.1],
+        [[-20,11,-3],[-30,16,-3],0.1],
+        [[-30,6,9],[-20,11,9],0.1],
+        [[-20,11,9],[-30,16,9],0.1],
+        [[-20,6,-3],[-10,11,-3],0.1],
+        [[-10,11,-3],[-20,16,-3],0.1],
+        [[-20,6,9],[-10,11,9],0.1],
+        [[-10,11,9],[-20,16,9],0.1],
+        [[-10,6,-3],[0,11,-3],0.1],
+        [[0,11,-3],[-10,16,-3],0.1],
+        [[-10,6,9],[0,11,9],0.1],
+        [[0,11,9],[-10,16,9],0.1],
+        [[0,6,-3],[10,11,-3],0.1],
+        [[10,11,-3],[0,16,-3],0.1],
+        [[0,6,9],[10,11,9],0.1],
+        [[10,11,9],[0,16,9],0.1],
+        [[10,6,-3],[20,11,-3],0.1],
+        [[20,11,-3],[10,16,-3],0.1],
+        [[10,6,9],[20,11,9],0.1],
+        [[20,11,9],[10,16,9],0.1],
+        [[20,6,-3],[30,11,-3],0.1],
+        [[30,11,-3],[20,16,-3],0.1],
+        [[20,6,9],[30,11,9],0.1],
+        [[30,11,9],[20,16,9],0.1]
+      ],
+      near: 1
+    },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'bdbab0',
+      at: [[-91.38,-24,62.04,3.6,34,12,73.83762869298275],[-85.35,-24,82.87,3.6,34,12,73.83762869298275],[-79.31,-24,103.71,3.6,34,12,73.83762869298275],[-73.27,-24,124.54,3.6,34,12,73.83762869298275],[-67.23,-24,145.37,3.6,34,12,73.83762869298275],[-61.2,-24,166.2,3.6,34,12,73.83762869298275]]
+    },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'b0ada3',
+      at: [[-92.21,-24,73.57,18.28883278429541,24,5,73.83762869298275],[-86.17,-24,94.4,18.28883278429541,24,5,73.83762869298275],[-80.13,-24,115.24,18.28883278429541,24,5,73.83762869298275],[-74.09,-24,136.07,18.28883278429541,24,5,73.83762869298275],[-68.06,-24,156.9,18.28883278429541,24,5,73.83762869298275]]
+    },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '56615f',
+      at: [[-91.73,0,73.43,18.088832784295406,8,0.8,73.83762869298275],[-85.69,0,94.26,18.088832784295406,8,0.8,73.83762869298275],[-79.65,0,115.1,18.088832784295406,8,0.8,73.83762869298275],[-73.61,0,135.93,18.088832784295406,8,0.8,73.83762869298275],[-67.58,0,156.76,18.088832784295406,8,0.8,73.83762869298275]],
+      near: 1
+    },
+    {
+      t: 'sheet',
+      slot: 'wall',
+      color: 'cac7bc',
+      faces: [
+        [[-92.23,0,64.16],[-87.19,0,81.54],[-73.36,-20,77.53],[-78.4,-20,60.15]],
+        [[-86.19,0,84.99],[-81.15,0,102.37],[-67.32,-20,98.36],[-72.36,-20,80.98]],
+        [[-80.15,0,105.82],[-75.12,0,123.2],[-61.29,-20,119.19],[-66.32,-20,101.82]],
+        [[-74.11,0,126.66],[-69.08,0,144.03],[-55.25,-20,140.02],[-60.28,-20,122.65]],
+        [[-68.08,0,147.49],[-63.04,0,164.86],[-49.21,-20,160.85],[-54.25,-20,143.48]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'eef4f6',
+      faces: [
+        [[-67.6,0.5,147.35],[-62.56,0.5,164.72],[-48.25,-18.5,160.57],[-53.29,-18.5,143.2]],
+        [[-78.78,0.5,108.76],[-75.81,0.5,119.03],[-61.49,-18.5,114.88],[-64.47,-18.5,104.61]]
+      ]
+    },
+    { t: 'boxes', slot: 'wall', color: 'bdbab0', at: [[-65,-24,35.2,75,34,7,-42.0381370346111]] },
+    { t: 'boxes', slot: 'trim', color: 'cfccc2', at: [[-78.69,11.4,114.82,116.44416392147704,1.2,6,73.83762869298275]] },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '7d8482',
+      at: [[-93.78,12.6,62.74,2.6,3.4,4,73.83762869298275],[-87.75,12.6,83.57,2.6,3.4,4,73.83762869298275],[-81.71,12.6,104.4,2.6,3.4,4,73.83762869298275],[-75.67,12.6,125.23,2.6,3.4,4,73.83762869298275],[-69.63,12.6,146.06,2.6,3.4,4,73.83762869298275],[-63.6,12.6,166.9,2.6,3.4,4,73.83762869298275]],
+      near: 1
+    },
+    {
+      t: 'rods',
+      color: 'dcddd8',
+      lines: [
+        [[-73.03,-17,58.8],[-43.95,-17,159.12],0.22],
+        [[-73.03,-13,58.8],[-43.95,-13,159.12],0.22],
+        [[-73.03,-17,58.8],[-70.6,-13,67.16],0.15],
+        [[-70.6,-13,67.16],[-68.18,-17,75.52],0.15],
+        [[-68.18,-17,75.52],[-65.76,-13,83.88],0.15],
+        [[-65.76,-13,83.88],[-63.33,-17,92.24],0.15],
+        [[-63.33,-17,92.24],[-60.91,-13,100.6],0.15],
+        [[-60.91,-13,100.6],[-58.49,-17,108.96],0.15],
+        [[-58.49,-17,108.96],[-56.07,-13,117.32],0.15],
+        [[-56.07,-13,117.32],[-53.64,-17,125.68],0.15],
+        [[-53.64,-17,125.68],[-51.22,-13,134.04],0.15],
+        [[-51.22,-13,134.04],[-48.8,-17,142.4],0.15],
+        [[-48.8,-17,142.4],[-46.37,-13,150.76],0.15],
+        [[-46.37,-13,150.76],[-43.95,-17,159.12],0.15],
+        [[-71.23,-17,58.28],[-42.16,-17,158.6],0.22],
+        [[-71.23,-13,58.28],[-42.16,-13,158.6],0.22],
+        [[-71.23,-17,58.28],[-68.81,-13,66.64],0.15],
+        [[-68.81,-13,66.64],[-66.39,-17,75],0.15],
+        [[-66.39,-17,75],[-63.96,-13,83.36],0.15],
+        [[-63.96,-13,83.36],[-61.54,-17,91.72],0.15],
+        [[-61.54,-17,91.72],[-59.12,-13,100.08],0.15],
+        [[-59.12,-13,100.08],[-56.7,-17,108.44],0.15],
+        [[-56.7,-17,108.44],[-54.27,-13,116.8],0.15],
+        [[-54.27,-13,116.8],[-51.85,-17,125.16],0.15],
+        [[-51.85,-17,125.16],[-49.43,-13,133.52],0.15],
+        [[-49.43,-13,133.52],[-47,-17,141.88],0.15],
+        [[-47,-17,141.88],[-44.58,-13,150.24],0.15],
+        [[-44.58,-13,150.24],[-42.16,-17,158.6],0.15]
+      ]
+    },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'a9a69d',
+      at: [[-64.9,-22,81.55,2.4,5,4,73.83762869298275],[-49.25,-22,135.55,2.4,5,4,73.83762869298275]]
+    }
+  ],
+  bury: 2.5
+};
 
-
-export const skyline=(out)=>build(out,0);
-export const district=(out)=>build(out,1);
-export const street=(out)=>build(out,2);
-export const closeup=(out)=>build(out,3);
-export const buildMaster=closeup;
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
+export const buildMaster = closeup;

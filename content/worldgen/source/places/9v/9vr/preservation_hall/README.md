@@ -1,7 +1,7 @@
 # Preservation Hall
 
-Preservation Hall in New Orleans, United States. Narrow aged joinery, deep shaded door beneath an overhanging gallery and a projecting rectangular sign.
+Preservation Hall on St. Peter Street in the French Quarter: a narrow two-storey house with stained grey plaster, weathered board shutters with diamond holes, a light iron balcony over the whole width, a carriage gate under an iron fan and two dark name boards hung across the pavement.
 
-Qualla preservation-hall-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9v/9vr/preservation_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=preservation_hall`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9v/9vr/preservation_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=preservation_hall`.

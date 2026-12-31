@@ -1,11 +1,7 @@
 # Musical Instrument Museum (Phoenix)
 
-Musical Instrument Museum (Phoenix) — 2-level study with glass, terrace.
+The Musical Instrument Museum in north Phoenix: broad, mostly windowless blocks faced in bands of tan sandstone, a taller theatre block, a dark entrance wall with glass doors and the letters MIM, and a low sandstone sign wall with the museum’s name.
 
-Qualla musical-instrument-museum-phoenix-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9t/9tb/musical_instrument_museum_phoenix/models/generate.mjs`, then import and rebuild runtime levels with `--ids=musical_instrument_museum_phoenix`.
-
-## Exterior revision
-
-High unbroken warm stone walls frame a recessed dark glazed entrance below a broad pale lintel. Trees obscure the lower flanks. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9t/9tb/musical_instrument_museum_phoenix/models/generate.mjs`, then import and rebuild runtime levels with `--ids=musical_instrument_museum_phoenix`.

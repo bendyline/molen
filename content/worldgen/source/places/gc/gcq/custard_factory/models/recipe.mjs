@@ -1,132 +1,223 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Custard Factory: Alfred Bird's custard works in Digbeth, now studios and shops: Devonshire House of 1902 with its red brick and yellow terracotta front on High Street Deritend, and the plain factory ranges behind it round a court, painted in strong colors along Gibb Street.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'custard_factory',
+  title: 'Custard Factory',
+  anchor: [-1.88449496,52.4752],
+  heading: -3,
+  description: 'Alfred Bird\'s custard works in Digbeth, now studios and shops: Devonshire House of 1902 with its red brick and yellow terracotta front on High Street Deritend, and the plain factory ranges behind it round a court, painted in strong colors along Gibb Street.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-
-export const site={
-  "id": "custard_factory",
-  "title": "Custard Factory",
-  "description": "Custard Factory courtyard with a shallow reflecting pool, workshops and colored bays set into Victorian brick elevations.",
-  "anchor": [
-    -1.88449496,
-    52.4752
-  ],
-  "heading": -3,
-  "estimates": [
-    "Offset from the story by -20 m east and 0 m south using the mapped reference. Local X heads -3 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
     {
-      "url": "https://qualla.com/a/custard-factory-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Custard Factory article coordinate -1.8842,52.4752. arts and media production centre in Birmingham, England"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=646682",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Custard Factory."
-    },
-    {
-      "url": "https://www.openstreetmap.org/relation/333915",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 52776558467163, building bounds -80, -51, 35, 48 m in local east and south offsets from story. Height 17 m."
+      ring: [[19.58,28.31],[56.85,-29.66],[50.32,-33.63],[28.55,-49.16],[-5.82,-36.03],[-28.26,-28.47],[-35.46,-26.47],[-44.96,-22.6],[-54.09,-32.56],[-58.09,-29.3],[-34.52,-2.75],[-21.11,8.88],[-23.42,14.58],[-27.53,20.02],[-32.45,34.15],[-40.16,31.73],[-43.07,38.87],[-18.68,45.98],[17.03,49.12]],
+      holes: [[[13.74,-27.18],[3.47,-11.68],[22.08,1.31],[33.12,-14.69]]]
     }
   ],
-  "footprint": [
-    109,
-    91
-  ]
+  parts: []
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('a65b3d'),fascia=C('6d4d3a'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<=N;i++)orn(2,24,()=>{let u=dx*i-span*.5;edge(u,h-.572,.39,.211,.168,stoneBand);edge(u,.141,.462,.48,.159,reveal)});
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(0,-33,101,19,17,4,B,K);hall(-42,3,19,61,16,4,C('965b49'));hall(31,-2,19,56,13,3,T);b(-3,-.26,8,41,.38,21,C('447f8a'),'glass');for(let i=0;i<7;i++)b(-21+i*6,1,-23.5,5,2.9,.28,[G,R,Y][i%3]);if(d)for(let s of sides)b(-3,.05,8+10.5*s,42,.29,.62,A)
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
+const design = {
+  front: 20,
+  ground: false,
+  tone: { wall: 'e4dcc8', wall2: 'a8482f', trim: 'cfa566', roof: '6b6a66', base: '8b7f70', glass: '3b454b', door: '3f4a40' },
+  mat: { wall: 'stucco', wall2: 'brick', trim: 'stone_sandstone', roof: 'slate', base: 'stone_ashlar' },
+  masses: [
+    {
+      of: 'plan',
+      h: 12.6,
+      floors: 4,
+      face: { style: 'mill', bay: 4.2, w: 2.5, h: 0.62, head: 'flat', lights: [4,4], surround: 'none' },
+      courtFace: { style: 'mill', bay: 4.2, w: 2.5, h: 0.62, head: 'flat', surround: 'none' },
+      cornice: 'band',
+      corniceColor: 'd4ccb8',
+      roof: { type: 'flat', parapet: 0.8, color: '7c7b77' }
+    },
+    {
+      of: {
+        ring: [[-43.1,38.9],[-28.7,43.3],[-18.7,46],[17,49.1],[18.4,34.6],[-16,31.6],[-25.6,29],[-32.5,34.1],[-40.2,31.7]]
+      },
+      h: 16.8,
+      floors: [4.5,4.4,4.1,3.8],
+      slot: 'wall2',
+      face: {
+        style: 'victorian',
+        bay: 3,
+        w: 1.5,
+        h: 0.62,
+        head: 'segment',
+        lights: [2,3],
+        surround: 'arch',
+        trim: 'cfa566',
+        rows: { "0": { head: 'flat', h: 0.5 } }
+      },
+      base: { h: 1 },
+      courses: true,
+      courseColor: 'cfa566',
+      cornice: 'classical',
+      corniceScale: 0.9,
+      corniceColor: 'cfa566',
+      roof: { type: 'flat', parapet: 1.1, coping: 'cfa566' }
+    },
+    {
+      of: { ring: [[18.6,34.5],[19.78,28.38],[40.32,-4],[30.8,-10],[10,22.6],[9,33.8]] },
+      h: 14.4,
+      floors: 4,
+      color: 'ead9a6',
+      face: { style: 'mill', bay: 3.6, w: 2.3, h: 0.64, head: 'flat', lights: [4,4], surround: 'none' },
+      cornice: 'band',
+      corniceColor: 'e0b23c',
+      roof: { type: 'flat', parapet: 0.9 }
+    },
+    {
+      of: { ring: [[40.32,-3.98],[57.04,-29.62],[50.3,-33.6],[33.6,-8.4]] },
+      h: 13.4,
+      floors: 4,
+      color: 'd6588c',
+      face: { style: 'mill', bay: 3.6, w: 2.3, h: 0.64, head: 'flat', lights: [4,4], surround: 'none' },
+      cornice: 'band',
+      corniceColor: 'c44a7c',
+      roof: { type: 'flat', parapet: 0.9 }
+    },
+    {
+      of: { ring: [[-4,-36.4],[28.6,-49.2],[34,-44.8],[27.4,-36],[1,-25.6]] },
+      h: 18.6,
+      floors: 5,
+      color: 'dcd3c4',
+      face: { style: 'mill', bay: 4.6, w: 3.2, h: 0.62, head: 'flat', lights: [5,4], surround: 'none', sill: false },
+      pilasters: { bay: 4.6, w: 0.5, d: 0.2, slot: 'wall', color: 'dcd3c4', caps: false, under: -0.9 },
+      roof: { type: 'flat', parapet: 0.5 }
+    },
+    {
+      of: { ring: [[-34.5,-2.8],[-21.1,8.9],[-23.4,14.6],[-27.5,20],[-30.6,28.6],[-18,30],[-8,8],[-24,-10]] },
+      h: 14,
+      floors: 4,
+      color: 'e9e5da',
+      face: { style: 'mill', bay: 3.6, w: 1.3, h: 0.6, head: 'round', lights: [2,3], surround: 'none' },
+      cornice: 'eaves',
+      roof: { type: 'hip', pitch: 22, over: 0.3, top: 3 }
+    },
+    {
+      of: { ring: [[-54.1,-32.6],[-58.1,-29.3],[-49.5,-19.9],[-34.8,-3.2],[-24.4,-11],[-35.5,-26.5],[-45,-22.6]] },
+      h: 9.4,
+      floors: 3,
+      color: 'e0d8c6',
+      face: { style: 'mill', bay: 3.6, w: 1.7, h: 0.55, lights: [3,3], surround: 'none' },
+      cornice: 'eaves',
+      roof: { type: 'hip', pitch: 24, over: 0.3, top: 3 }
+    }
+  ],
+  parts: [
+    {
+      t: 'arcade',
+      mass: 1,
+      edge: 2,
+      u0: 2.4,
+      u1: 30.4,
+      depth: 0.55,
+      thick: 0.5,
+      h: 4.9,
+      bay: 5.5,
+      n: 5,
+      w: 4.1,
+      open: 4.1,
+      slot: 'trim',
+      color: 'cfa566',
+      roof: 0
+    },
+    { t: 'relief', mass: 1, edge: 2, x: 2.4, w: 0.95, y: 4.8, h: 13.4, d: 0.5, slot: 'trim', color: 'cfa566' },
+    { t: 'relief', mass: 1, edge: 2, x: 8, w: 0.95, y: 4.8, h: 13.4, d: 0.5, slot: 'trim', color: 'cfa566' },
+    { t: 'relief', mass: 1, edge: 2, x: 13.6, w: 0.95, y: 4.8, h: 13.4, d: 0.5, slot: 'trim', color: 'cfa566' },
+    { t: 'relief', mass: 1, edge: 2, x: 19.2, w: 0.95, y: 4.8, h: 13.4, d: 0.5, slot: 'trim', color: 'cfa566' },
+    { t: 'relief', mass: 1, edge: 2, x: 24.8, w: 0.95, y: 4.8, h: 13.4, d: 0.5, slot: 'trim', color: 'cfa566' },
+    { t: 'relief', mass: 1, edge: 2, x: 30.4, w: 0.95, y: 4.8, h: 13.4, d: 0.5, slot: 'trim', color: 'cfa566' },
+    { t: 'relief', mass: 1, edge: 2, x: 16.4, w: 4.7, y: 7.7, h: 0.9, d: 0.34, slot: 'trim', color: 'c79a5a' },
+    { t: 'relief', mass: 1, edge: 2, x: 16.4, w: 4.7, y: 12.1, h: 0.8, d: 0.34, slot: 'trim', color: 'c79a5a' },
+    { near: 1, t: 'relief', mass: 1, edge: 2, x: 5.2, w: 4.6, y: 8.1, h: 0.55, d: 0.3, slot: 'trim', color: 'c79a5a' },
+    { near: 1, t: 'relief', mass: 1, edge: 2, x: 5.2, w: 4.6, y: 12.4, h: 0.55, d: 0.3, slot: 'trim', color: 'c79a5a' },
+    { near: 1, t: 'relief', mass: 1, edge: 2, x: 10.8, w: 4.6, y: 8.1, h: 0.55, d: 0.3, slot: 'trim', color: 'c79a5a' },
+    { near: 1, t: 'relief', mass: 1, edge: 2, x: 10.8, w: 4.6, y: 12.4, h: 0.55, d: 0.3, slot: 'trim', color: 'c79a5a' },
+    { near: 1, t: 'relief', mass: 1, edge: 2, x: 22, w: 4.6, y: 8.1, h: 0.55, d: 0.3, slot: 'trim', color: 'c79a5a' },
+    { near: 1, t: 'relief', mass: 1, edge: 2, x: 22, w: 4.6, y: 12.4, h: 0.55, d: 0.3, slot: 'trim', color: 'c79a5a' },
+    { near: 1, t: 'relief', mass: 1, edge: 2, x: 27.6, w: 4.6, y: 8.1, h: 0.55, d: 0.3, slot: 'trim', color: 'c79a5a' },
+    { near: 1, t: 'relief', mass: 1, edge: 2, x: 27.6, w: 4.6, y: 12.4, h: 0.55, d: 0.3, slot: 'trim', color: 'c79a5a' },
+    {
+      t: 'front',
+      mass: 1,
+      edge: 2,
+      x: 16.4,
+      w: 8.4,
+      h: 6.2,
+      shape: [[0,1],[0.2,0.98],[0.34,0.84],[0.42,0.66],[0.44,0.6],[0.56,0.6],[0.58,0.44],[0.8,0.34],[0.86,0.2],[1,0.18]],
+      thick: 0.8,
+      out: 0.3,
+      slot: 'trim',
+      color: 'cfa566',
+      holes: [{"x":-0.9,"y":1.4,"w":1.1,"h":2.2,"head":"round"},{"x":0.9,"y":1.4,"w":1.1,"h":2.2,"head":"round"}]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [-16.306703910614523,46.60782122905028],
+      slot: 'trim',
+      color: 'cfa566',
+      n: 6,
+      layers: [[17.9,0.5],[19.2,0.42],[19.3,0.6],[19.6,0.3],[20.6,0.05]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [-10.722346368715082,47.092737430167595],
+      slot: 'trim',
+      color: 'cfa566',
+      n: 6,
+      layers: [[17.9,0.5],[19.2,0.42],[19.3,0.6],[19.6,0.3],[20.6,0.05]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [6.030726256983243,48.547486033519554],
+      slot: 'trim',
+      color: 'cfa566',
+      n: 6,
+      layers: [[17.9,0.5],[19.2,0.42],[19.3,0.6],[19.6,0.3],[20.6,0.05]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [11.615083798882683,49.03240223463687],
+      slot: 'trim',
+      color: 'cfa566',
+      n: 6,
+      layers: [[17.9,0.5],[19.2,0.42],[19.3,0.6],[19.6,0.3],[20.6,0.05]]
+    },
+    { t: 'relief', mass: 2, edge: 1, w: 36.6, y: 0.1, h: 3.5, d: 0.06, slot: 'trim', color: 'e3b23a' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 2.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '2f7a4a' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 6.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '3b454b' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 10.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '3b454b' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 14.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '2f7a4a' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 18.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '3b454b' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 22.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '3b454b' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 26.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '2f7a4a' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 30.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '3b454b' },
+    { near: 2, t: 'relief', mass: 2, edge: 1, x: 34.6, w: 2.4, y: 0.4, h: 2.6, d: 0.12, slot: 'glass', color: '3b454b' },
+    { t: 'relief', mass: 3, edge: 0, x: 1.4, w: 1.5, y: 4.5, h: 8.2, d: 1.2, slot: 'wall', color: 'f0efe8' },
+    { t: 'chimneys', at: [[-14,32.8,20,2,0.9],[6,34.6,20,2,0.9],[-30,34,19.4,1.6,0.9]], color: 'a8482f' }
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

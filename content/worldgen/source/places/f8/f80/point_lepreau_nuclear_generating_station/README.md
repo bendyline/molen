@@ -1,11 +1,7 @@
 # Point Lepreau Nuclear Generating Station
 
-Generic coastal industrial silhouette with a low rounded roof, flat wings and pale blue trim. Scale and arrangement are artistic.
+Point Lepreau, a single CANDU unit on the Bay of Fundy: a pale concrete cylinder reactor building with a shallow dome beside a tall turbine hall and lower service wings.
 
-Qualla point-lepreau-nuclear-generating-station-wp. Named physical feature
+Outline and wall positions follow the mapped building and 1 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f8/f80/point_lepreau_nuclear_generating_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=point_lepreau_nuclear_generating_station`.
-
-## Exterior revision
-
-Distant utility corridor view shows muted grey masses blending into a dark wooded horizon. Keep the plant itself a generalized low silhouette. Transmission corridor view only. Forest edge and distant tones used, generalized campus silhouette retained. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f8/f80/point_lepreau_nuclear_generating_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=point_lepreau_nuclear_generating_station`.

@@ -1,11 +1,7 @@
 # Desert Sunlight Solar Farm
 
-Desert Sunlight Solar Farm — Repeated silver-blue modules tilt in long banks separated by strong pale joint lines and smaller square divisions. Keep the sample of arrays limited to the modeled strip.
+A representative block of Desert Sunlight Solar Farm in the Mojave Desert east of Palm Springs: long low rows of tilted blue-gray thin-film panels on steel posts, with small gray equipment boxes and a line of power poles.
 
-Qualla desert-sunlight-solar-farm-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/desert_sunlight_solar_farm/models/generate.mjs`, then import and rebuild runtime levels with `--ids=desert_sunlight_solar_farm`.
-
-## Exterior revision
-
-Repeated silver-blue modules tilt in long banks separated by strong pale joint lines and smaller square divisions. Keep the sample of arrays limited to the modeled strip. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/desert_sunlight_solar_farm/models/generate.mjs`, then import and rebuild runtime levels with `--ids=desert_sunlight_solar_farm`.

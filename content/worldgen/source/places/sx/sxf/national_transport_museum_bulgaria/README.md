@@ -1,11 +1,7 @@
 # National Transport Museum, Bulgaria
 
-National Transport Museum, Bulgaria — Close detail shows pale brick walls with shallow segmental window heads, closely divided tall windows and a straight heavy cornice above the entry.
+National Transport Museum in Ruse, in the first railway station of Bulgaria: a long low range of grey-brown stone blocks with segmental windows, a white house with a tiled roof rising through its east half, and historic engines and carriages on the tracks beside it. The outline is mapped; the white house stands at the street front as in the photograph, and the order of the engines and carriages is an estimate.
 
-Qualla national-transport-museum-bulgaria-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxf/national_transport_museum_bulgaria/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_transport_museum_bulgaria`.
-
-## Exterior revision
-
-Close detail shows pale brick walls with shallow segmental window heads, closely divided tall windows and a straight heavy cornice above the entry. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/238323896 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxf/national_transport_museum_bulgaria/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_transport_museum_bulgaria`.

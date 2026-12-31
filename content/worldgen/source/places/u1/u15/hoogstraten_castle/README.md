@@ -1,11 +1,7 @@
 # Hoogstraten Castle
 
-Hoogstraten Castle — moated complex of red brick ranges, central courtyard and taller corner house.
+Gelmelslot, Hoogstraten Castle: a moated polygon of brick ranges with steep slate roofs round a wide court, with one massive round tower crowned by a dome and lantern beside the entrance and small round turrets at corners.
 
-Qualla hoogstraten-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/hoogstraten_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hoogstraten_castle`.
-
-## Exterior revision
-
-Distant view of long low brick ranges interrupted by a projecting pale-faced central bay with a dark pyramidal cap and small upper lantern. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/hoogstraten_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hoogstraten_castle`.

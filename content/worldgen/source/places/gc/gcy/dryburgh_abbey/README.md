@@ -1,11 +1,7 @@
 # Dryburgh Abbey
 
-Dryburgh Abbey — surviving roofless abbey arcades, broken crossing and lower cloister walls.
+Ruin of the abbey church and cloister on the Tweed: two tall bays of the north transept with the tombs of Walter Scott and Douglas Haig, the south transept gable with its great pointed window, the round-headed west doorway in a broken wall, the walls of the east range and the refectory gable with a round window.
 
-Qualla dryburgh-abbey-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcy/dryburgh_abbey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dryburgh_abbey`.
-
-## Exterior revision
-
-The surviving grey pointed doorway has clustered shafts and a narrow arched light above steps. Roofless parts remain open. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcy/dryburgh_abbey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dryburgh_abbey`.

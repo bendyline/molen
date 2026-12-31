@@ -1,11 +1,7 @@
 # Fukuroda Falls
 
-The 120 m cascade at Fukuroda is around 73 m wide and divided into four distinct tiers.
+Fukuroda Falls: a 73 m wide veil of water over a huge dark rock slope, in several steps.
 
-Qualla fukuroda-falls-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xne/fukuroda_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fukuroda_falls`.
-
-## Exterior revision
-
-Two narrow upper streams split into a broad, ribbed white curtain on a dark convex shelf. The sidewalls are wooded and steep. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xne/fukuroda_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fukuroda_falls`.

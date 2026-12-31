@@ -1,11 +1,7 @@
 # Sodre National Auditorium
 
-Sodre National Auditorium — In the evening view, dark gridded glazing wraps the auditorium corner and horizontal strips of light separate the tiers above dark supports.
+The Auditorio Nacional Adela Reta of the SODRE in Montevideo: a pale stone block with tall dark glazed slots, a dark glass bay with horizontal louvres that juts out over the corner entrance, and a brick stage house above.
 
-Qualla sodre-national-auditorium-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/6c/6cb/sodre_national_auditorium/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sodre_national_auditorium`.
-
-## Exterior revision
-
-In the evening view, dark gridded glazing wraps the auditorium corner and horizontal strips of light separate the tiers above dark supports. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/6c/6cb/sodre_national_auditorium/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sodre_national_auditorium`.

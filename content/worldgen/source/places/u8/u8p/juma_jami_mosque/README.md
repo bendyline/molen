@@ -1,11 +1,7 @@
 # Juma-Jami Mosque
 
-Juma-Jami Mosque — Ottoman central dome, stepped smaller domes and paired needle minarets.
+The Juma-Jami mosque in Yevpatoria: an ochre stone cube under a broad grey central dome with smaller domes stepped round it, a porch of pale arches with its own row of small domes, and two tall slender minarets.
 
-Qualla juma-jami-mosque-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u8/u8p/juma_jami_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=juma_jami_mosque`.
-
-## Exterior revision
-
-Slender cream minarets flank ochre walls with two tiers of arched windows beneath a pale grey dome. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. The replacement boundary follows openstreetmap.org/way/92481776 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u8/u8p/juma_jami_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=juma_jami_mosque`.

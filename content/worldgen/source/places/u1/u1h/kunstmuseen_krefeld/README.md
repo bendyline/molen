@@ -1,11 +1,7 @@
 # Kunstmuseen Krefeld
 
-Kunstmuseen Krefeld — Buff stone front with deep arched upper openings, projecting piers and raised central parapet above a dark ground story.
+The Kaiser Wilhelm Museum, the main house of the Kunstmuseen Krefeld: a sandstone palace with a dark ground storey, round arched windows, a central front of three tall arched windows between columns, two small gabled pavilions, a balustrade and a green bronze group on top.
 
-Qualla kunstmuseen-krefeld-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1h/kunstmuseen_krefeld/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kunstmuseen_krefeld`.
-
-## Exterior revision
-
-Buff stone front with deep arched upper openings, projecting piers and raised central parapet above a dark ground story. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1h/kunstmuseen_krefeld/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kunstmuseen_krefeld`.

@@ -1,7 +1,7 @@
 # Scarborough Castle
 
-Scarborough Castle. Roofless dark keep on the headland. Western side lost and multiple levels of narrow openings.
+The great tower of Scarborough Castle on its headland: a tall roofless stone keep with thick broken walls, rows of round-headed openings and its western side fallen.
 
-Qualla scarborough-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcx/scarborough_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=scarborough_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcx/scarborough_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=scarborough_castle`.

@@ -1,11 +1,7 @@
 # Brown Hotel (Louisville, Kentucky)
 
-Brown Hotel (Louisville, Kentucky) — 16-level study with parapet, canopy, flag.
+A sixteen-storey Georgian Revival hotel: a stone base with tall arched windows, a deep red brick shaft, a buff arcaded crown and a balustraded cornice with a small penthouse.
 
-Qualla brown-hotel-louisville-kentucky-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/brown_hotel_louisville_kentucky/models/generate.mjs`, then import and rebuild runtime levels with `--ids=brown_hotel_louisville_kentucky`.
-
-## Exterior revision
-
-Deep red brick shaft above a light stone base with repetitive pale window surrounds, broad buff upper tiers and an extended cap cornice. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/brown_hotel_louisville_kentucky/models/generate.mjs`, then import and rebuild runtime levels with `--ids=brown_hotel_louisville_kentucky`.

@@ -1,7 +1,7 @@
 # Ho Chi Minh City Museum of History
 
-Ho Chi Minh City Museum of History in Ho Chi Minh City, Vietnam. Cream-yellow courtyard museum with a raised octagonal lantern, finely banded clerestory and two tiers of dark tiled projecting eaves.
+The history museum in Saigon: cream wings with tiled eaves round courts and a tiered octagonal tower over the entrance.
 
-Qualla ho-chi-minh-city-museum-of-history-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w3/w3g/ho_chi_minh_city_museum_of_history/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ho_chi_minh_city_museum_of_history`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w3/w3g/ho_chi_minh_city_museum_of_history/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ho_chi_minh_city_museum_of_history`.

@@ -1,11 +1,7 @@
 # Burrard Dry Dock
 
-Pair of preserved dry dock cranes overlooking a paved North Vancouver plaza.
+The preserved shipyard cranes of the Burrard Dry Dock at The Shipyards in North Vancouver: a tall yellow crane lettered BDD with a lattice jib and mast on a splayed black steel tower, with a second, smaller crane beside it.
 
-Qualla burrard-dry-dock-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c2b/burrard_dry_dock/models/generate.mjs`, then import and rebuild runtime levels with `--ids=burrard_dry_dock`.
-
-## Exterior revision
-
-Preserved yellow waterfront crane with a raised lattice jib and high triangular rear frame in front of red-roofed waterfront buildings. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c2b/burrard_dry_dock/models/generate.mjs`, then import and rebuild runtime levels with `--ids=burrard_dry_dock`.

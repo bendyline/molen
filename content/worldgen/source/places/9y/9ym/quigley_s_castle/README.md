@@ -1,11 +1,7 @@
 # Quigley's Castle
 
-Quigley's Castle — 2-level study with glass, ridge.
+House faced with small field stones and fossils, two storeys of tall windows filling the middle of the front between stone piers, under a thin, nearly flat white-edged roof.
 
-Qualla quigley-s-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9ym/quigley_s_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=quigley_s_castle`.
-
-## Exterior revision
-
-The fieldstone facade has a large two-story central grid of vertical windows between rough stone piers, capped by very shallow eaves. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9ym/quigley_s_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=quigley_s_castle`.

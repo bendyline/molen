@@ -1,11 +1,7 @@
 # National Library and Archives of Iran
 
-National Library and Archives of Iran — Ochre building steps upward through broad low terraces capped by a small raised central block.
+The National Library of Iran in Tehran: a wide ochre building stepping up in deep horizontal terraces with shadowed window bands, to a raised crown with planting on top.
 
-Qualla national-library-and-archives-of-iran-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tn/tnk/national_library_and_archives_of_iran/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_library_and_archives_of_iran`.
-
-## Exterior revision
-
-Ochre building steps upward through broad low terraces capped by a small raised central block. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tn/tnk/national_library_and_archives_of_iran/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_library_and_archives_of_iran`.

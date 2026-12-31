@@ -1,11 +1,7 @@
 # Hundred Oaks Castle
 
-Hundred Oaks Castle — picturesque Tennessee residence with steep roofs and varied cylindrical towers.
+Hundred Oaks Castle at Winchester, Tennessee: a brick Gothic Revival house with a very tall round crenellated tower, a front porch of broad arches under a gallery of small arches, a steep roof with pointed dormers and crow-stepped gables.
 
-Qualla hundred-oaks-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dn6/hundred_oaks_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hundred_oaks_castle`.
-
-## Exterior revision
-
-Monochrome view shows a very tall nearly flat-topped round tower and two stacked open arcades beneath a steep roof with dormers. Hues estimated. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dn6/hundred_oaks_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hundred_oaks_castle`.

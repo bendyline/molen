@@ -1,11 +1,7 @@
 # Bodø Cathedral
 
-Bodø Cathedral — modernist nave and a detached 36 m bell tower with clock faces.
+Bodø Cathedral: a post-war concrete basilica with a tall cream nave wall pierced by narrow slit windows, two stepped green lean-to roofs below it, and a detached open white belfry with a slim green spire.
 
-Qualla bod-cathedral-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u7/u7f/bod_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bod_cathedral`.
-
-## Exterior revision
-
-Tall cream wall with narrow high slit windows and continuous lower gallery bands. A detached skeletal white belfry carries the narrow dark spire. Outer profile and visible material contrasts follow the cited view. Existing mapped site controls are retained. Unseen faces repeat the bay spacing, roof and trim dimensions derive from the nave width and wall height, and unmeasured projections and roof colors are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u7/u7f/bod_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bod_cathedral`.

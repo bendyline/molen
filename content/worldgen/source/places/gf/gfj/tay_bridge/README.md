@@ -1,11 +1,7 @@
 # Tay Bridge
 
-Long Tay rail crossing curving into Dundee, repeated grouped piers and high through girders over the navigation spans.
+Tay Bridge: a double-track railway on about sixty grey lattice spans, curving into Dundee, on piers of twin iron columns joined by an arch over brick-faced bases; thirteen taller through girders over the channel and red brick arches at the Wormit end. The number and places of spans and girder heights are estimates.
 
-Qualla tay-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/tay_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tay_bridge`.
-
-## Exterior revision
-
-Light high through girders and repeated dark paired supports with transverse caps. Short exposed remnants are visible beside the running railway. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/tay_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tay_bridge`.

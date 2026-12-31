@@ -1,11 +1,7 @@
 # Museum of Cider
 
-Museum of Cider — 2-level study with gables, arch.
+The Museum of Cider in Hereford, in the old cider works: dark red brick ranges under grey metal roofs, a tall hipped pavilion at the right with the museum sign over a ground floor of brick piers hung with creeper, a glazed bay in the middle and a low arched porch range at the left.
 
-Qualla museum-of-cider-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/museum_of_cider/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_cider`.
-
-## Exterior revision
-
-Dark red brick ranges with low gray roofs and a shaded continuous canopy at the signed front. Narrow vertical supports divide the ground floor. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/museum_of_cider/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_cider`.

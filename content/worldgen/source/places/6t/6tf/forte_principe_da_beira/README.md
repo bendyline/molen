@@ -1,11 +1,7 @@
 # Forte Príncipe da Beira
 
-Forte Príncipe da Beira — Amazonian enclosure with four sharp projecting bastions and the remnants of low barracks.
+Real Forte Principe da Beira above the Guapore: red ashlar walls with four arrow-shaped bastions, embrasures along the bastion parapets and a taller gatehouse with a walled-up arch, broken pediment, iron cross and green wooden stair. Inside, rows of roofless houses stand round an open square.
 
-Qualla forte-principe-da-beira-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/6t/6tf/forte_principe_da_beira/models/generate.mjs`, then import and rebuild runtime levels with `--ids=forte_principe_da_beira`.
-
-## Exterior revision
-
-Aerial image shows wide grassy embankments inside angled red stone bastions. Interior ranges form a compact, dense grid around long narrow courts. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/6t/6tf/forte_principe_da_beira/models/generate.mjs`, then import and rebuild runtime levels with `--ids=forte_principe_da_beira`.

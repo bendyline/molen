@@ -1,11 +1,7 @@
 # Iglesia de Santa Bárbara (Santa Rosalía)
 
-Iglesia de Santa Bárbara (Santa Rosalía) — painted iron church with side aisles and a pointed front belfry.
+The iron church of Santa Rosalía: a white panelled gabled nave with low side aisles, paired pointed windows round a tall dark door and a small bellcote with a red spire on the front gable.
 
-Qualla iglesia-de-santa-barbara-santa-rosalia-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9s/9sb/iglesia_de_santa_barbara_santa_rosalia/models/generate.mjs`, then import and rebuild runtime levels with `--ids=iglesia_de_santa_barbara_santa_rosalia`.
-
-## Exterior revision
-
-A shallow central gable, two lower side aisles and paired arched windows under an unusually small red spired bellcote. The dark center door is tall and rectangular. Outer profile and visible material contrasts follow the cited view. Existing mapped site controls are retained. Unseen faces repeat the bay spacing, roof and trim dimensions derive from the nave width and wall height, and unmeasured projections and roof colors are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9s/9sb/iglesia_de_santa_barbara_santa_rosalia/models/generate.mjs`, then import and rebuild runtime levels with `--ids=iglesia_de_santa_barbara_santa_rosalia`.

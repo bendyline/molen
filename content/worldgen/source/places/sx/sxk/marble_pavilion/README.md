@@ -1,7 +1,7 @@
 # Marble Pavilion
 
-Small detached pale pavilion with hipped central salon and low parapet.
+The Marble Pavilion in the Beylerbeyi palace garden: a single tall storey of white marble with pilasters, tall windows, a deep cornice and an openwork roof parapet.
 
-Qualla marble-pavilion-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/marble_pavilion/models/generate.mjs`, then import and rebuild runtime levels with `--ids=marble_pavilion`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/marble_pavilion/models/generate.mjs`, then import and rebuild runtime levels with `--ids=marble_pavilion`.

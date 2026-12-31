@@ -1,11 +1,7 @@
 # Skomvær Lighthouse
 
-Red iron lighthouse on a round stone drum with an adjoining white keeper building.
+Skomvær Lighthouse at the outer end of Lofoten: a tall dark red cast-iron tower flaring toward its foot, with rows of small round-hooded ports, standing on a white round base with its own railed terrace and a flight of steps to the door.
 
-Qualla skomv-r-lighthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u7/u7b/skomv_r_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=skomv_r_lighthouse`.
-
-## Exterior revision
-
-Dark red shaft flaring at a light base, black railing and dark lamp housing with a pale top. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u7/u7b/skomv_r_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=skomv_r_lighthouse`.

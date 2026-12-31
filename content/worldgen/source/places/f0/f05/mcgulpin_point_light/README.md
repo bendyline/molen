@@ -1,7 +1,7 @@
 # McGulpin Point Light
 
-Warm cream octagon and attached red gable.
+The 1869 McGulpin Point light near Mackinaw City: a cream brick house with a steep red roof, cross gables with carved bargeboards and dark green shutters, and an octagonal brick tower at its corner with red drip courses, a red corbelled gallery and a black lantern.
 
-Qualla mcgulpin-point-light-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f0/f05/mcgulpin_point_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mcgulpin_point_light`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f0/f05/mcgulpin_point_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mcgulpin_point_light`.

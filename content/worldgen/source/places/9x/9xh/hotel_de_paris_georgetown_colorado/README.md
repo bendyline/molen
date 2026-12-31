@@ -1,11 +1,7 @@
 # Hotel de Paris (Georgetown, Colorado)
 
-Hotel de Paris (Georgetown, Colorado) — Historical view shows a high rectangular parapet, continuous cornice and a regular series of tall windows with projecting decorative heads.
+Louis Dupuy’s Hotel de Paris of 1875: two storeys of yellow scored stucco with red-brown window hoods and bracketed cornice, an iron balcony along the upper floor and its name painted large across the side wall with an eagle.
 
-Qualla hotel-de-paris-georgetown-colorado-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9x/9xh/hotel_de_paris_georgetown_colorado/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hotel_de_paris_georgetown_colorado`.
-
-## Exterior revision
-
-Historical view shows a high rectangular parapet, continuous cornice and a regular series of tall windows with projecting decorative heads. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9x/9xh/hotel_de_paris_georgetown_colorado/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hotel_de_paris_georgetown_colorado`.

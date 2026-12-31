@@ -1,11 +1,7 @@
 # Hampton House Motel
 
-Hampton House Motel — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+Historic Hampton House in Miami: a low two-storey modern motel with two wings round a court, walkway galleries and flat roofs.
 
-Qualla hampton-house-motel-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dh/dhw/hampton_house_motel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hampton_house_motel`.
-
-## Exterior revision
-
-The motel occupies a narrow urban plot. Preserve the deep courtyard between the two wings and carry the two levels of access along the low front. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dh/dhw/hampton_house_motel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hampton_house_motel`.

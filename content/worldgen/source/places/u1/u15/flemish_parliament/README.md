@@ -1,11 +1,7 @@
 # Flemish Parliament
 
-Flemish Parliament — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The Flemish Parliament in Brussels: a corner portal of blue stone closes the view along the Rue Ducale, with giant half columns, pedimented windows and a balustrade with four urns under a slate mansard; pale piers divide the windows of the street fronts, and a glass roof on a triangulated steel grid covers the chamber in the inner court.
 
-Qualla flemish-parliament-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/flemish_parliament/models/generate.mjs`, then import and rebuild runtime levels with `--ids=flemish_parliament`.
-
-## Exterior revision
-
-Tight urban blocks and crossing streets surround this site. Retain the skewed block and the smaller changes of direction at the corners of the mapped wall. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/flemish_parliament/models/generate.mjs`, then import and rebuild runtime levels with `--ids=flemish_parliament`.

@@ -1,11 +1,7 @@
 # Kitora Tomb
 
-Two-step green burial mound with pale apron and a narrow sealed access opening.
+The restored two-step round mound of turf, about 14 m across, with a white name post, a stone plinth and a low rope fence below it.
 
-Qualla kitora-tomb-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/kitora_tomb/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kitora_tomb`.
-
-## Exterior revision
-
-Dense vegetation extends over most of the upper mound with a lower grassy ledge and clear ground at the entrance. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/kitora_tomb/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kitora_tomb`.

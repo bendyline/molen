@@ -1,7 +1,7 @@
 # Xingtian Temple
 
-Xingtian Temple. Red plaster and low orange tiled halls with pronounced ridge ends. Roof ranges face inward on the mapped open court.
+Xingtian Temple in Taipei, dedicated to Guan Yu: orange-red tile roofs with swallowtail ridges stacked over a stone-columned gate hall with red lattice doors, red-brick end gables, side ranges and a main hall around the court.
 
-Qualla xingtian-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/xingtian_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=xingtian_temple`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/xingtian_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=xingtian_temple`.

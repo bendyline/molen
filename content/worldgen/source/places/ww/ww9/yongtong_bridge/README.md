@@ -1,11 +1,7 @@
 # Yongtong Bridge
 
-Shallow hump over Yongtong's one large circular stone opening, with square balustrade posts and solid flank walls.
+Yongtong Bridge, Zhao County: one very flat segmental stone arch with two small arches open through each shoulder, and a pale balustrade of panels between capped posts. Main span about 23 m and rise 4.7 m are estimated from the photograph; the terrain hides the lower ends of the arch.
 
-Qualla yongtong-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww9/yongtong_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yongtong_bridge`.
-
-## Exterior revision
-
-Pale open-spandrel stone arch with paired round secondary openings either side of the crown and a regular run of capped square uprights. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww9/yongtong_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yongtong_bridge`.

@@ -1,7 +1,7 @@
 # Cloppenburg Museum Village
 
-Cloppenburg Museum Village in Cloppenburg, Germany. Timber truss details inside the open-air museum. Model limited to mapped Herrenhaus Arkenstede with estimated exterior.
+The entrance side of an open-air museum village: a huge barn with white walls, a steep red tiled roof and tall gables of brick and black timber, a long brick and timber range beside it, a shingled cap windmill with a gallery, and a post mill in a fenced meadow.
 
-Qualla cloppenburg-museum-village-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1m/cloppenburg_museum_village/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cloppenburg_museum_village`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1m/cloppenburg_museum_village/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cloppenburg_museum_village`.

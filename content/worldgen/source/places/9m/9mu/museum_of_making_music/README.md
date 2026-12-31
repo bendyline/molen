@@ -1,11 +1,7 @@
 # Museum of Making Music
 
-Museum of Making Music — Two-story white block has a regular grid of broad dark windows and a lower recessed entry below a small glazed rooftop pavilion.
+The Museum of Making Music at the NAMM headquarters in Carlsbad: a white two-storey office block with stepped bays of large dark gridded windows, teal roof edges, a round corner drum under a low pale conical roof and a curved monument sign with the museum name on the front lawn.
 
-Qualla museum-of-making-music-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/museum_of_making_music/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_making_music`.
-
-## Exterior revision
-
-Two-story white block has a regular grid of broad dark windows and a lower recessed entry below a small glazed rooftop pavilion. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/museum_of_making_music/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_making_music`.

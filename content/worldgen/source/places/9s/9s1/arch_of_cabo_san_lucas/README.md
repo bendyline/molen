@@ -1,11 +1,7 @@
 # Arch of Cabo San Lucas
 
-El Arco and the last exposed granite ribs of the peninsula. The rock bridge is open at water level between a broad buttress and a narrower seaward tower.
+El Arco, the natural arch at the last point of Baja California: pale jointed granite with a round sea opening, a split tower on the seaward side and the high cliffs of Land's End rising inland.
 
-Qualla arch-of-cabo-san-lucas-wp. 10 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9s/9s1/arch_of_cabo_san_lucas/models/generate.mjs`, then import and rebuild runtime levels with `--ids=arch_of_cabo_san_lucas`.
-
-## Exterior revision
-
-A pale granite bridge spans an opening at water level. The steep flanks have bright, nearly vertical ribs cut by darker seams. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9s/9s1/arch_of_cabo_san_lucas/models/generate.mjs`, then import and rebuild runtime levels with `--ids=arch_of_cabo_san_lucas`.

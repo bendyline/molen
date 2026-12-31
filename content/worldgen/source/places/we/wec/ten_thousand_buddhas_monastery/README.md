@@ -1,7 +1,7 @@
 # Ten Thousand Buddhas Monastery
 
-Ten Thousand Buddhas Monastery. Red pagoda with nine sharply projecting octagonal eaves beside the worship hall. Focus on small tower footprint.
+The red nine-storey pagoda of the Ten Thousand Buddhas Monastery at Sha Tin: a six-sided tower with a gilt figure in every arched niche, tiled eaves at each floor, a red plinth with seated golden arhats and a gilt finial.
 
-Qualla ten-thousand-buddhas-monastery-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/ten_thousand_buddhas_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ten_thousand_buddhas_monastery`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/ten_thousand_buddhas_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ten_thousand_buddhas_monastery`.

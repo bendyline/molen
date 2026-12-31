@@ -1,11 +1,7 @@
 # Serbian Orthodox Church, Coober Pedy
 
-Serbian Orthodox Church, Coober Pedy — Pale sandstone portal to the subterranean Serbian church, with a simple cross above the entrance.
+The Serbian Orthodox Church of Coober Pedy, dug into a low bank of red sandstone: only the cut rock face shows, with a wide scalloped window, two arched doors, a white double door under the Serbian colors, the word WELCOME on the ledge and an iron cross on the crest.
 
-Qualla serbian-orthodox-church-coober-pedy-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/qf/qfz/serbian_orthodox_church_coober_pedy/models/generate.mjs`, then import and rebuild runtime levels with `--ids=serbian_orthodox_church_coober_pedy`.
-
-## Exterior revision
-
-The ochre cut bank has flush entrance doors and a broad scalloped glazed window. A cross rises on the ridge. No above-ground church nave is visible. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/qf/qfz/serbian_orthodox_church_coober_pedy/models/generate.mjs`, then import and rebuild runtime levels with `--ids=serbian_orthodox_church_coober_pedy`.

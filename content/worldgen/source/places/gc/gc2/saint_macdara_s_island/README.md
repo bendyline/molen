@@ -1,11 +1,7 @@
 # Saint Macdara's Island
 
-Saint Macdara's Island — tiny island chapel with steep shingle-cut granite roof and narrow opening.
+St MacDara's church on its island off Connemara: a tiny grey granite chapel under a very steep stone roof, its side walls carried forward at the corners and up the gables, with crossed stone finials at the peaks.
 
-Qualla saint-macdara-s-island-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc2/saint_macdara_s_island/models/generate.mjs`, then import and rebuild runtime levels with `--ids=saint_macdara_s_island`.
-
-## Exterior revision
-
-The small grey chapel has a steep continuous stone roof and a visible cross projecting from the gable peak. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc2/saint_macdara_s_island/models/generate.mjs`, then import and rebuild runtime levels with `--ids=saint_macdara_s_island`.

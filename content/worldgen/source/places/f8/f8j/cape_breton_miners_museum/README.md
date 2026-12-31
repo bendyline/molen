@@ -1,11 +1,7 @@
 # Cape Breton Miners Museum
 
-Cape Breton Miners Museum — 1-level study with headframe.
+The Cape Breton Miners’ Museum at Quarry Point, Glace Bay: a low red-brick building with angled wings and a heavy dark fascia, a clerestory strip and a tall brick tower with a glazed face and slanted top.
 
-Qualla cape-breton-miners-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f8/f8j/cape_breton_miners_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cape_breton_miners_museum`.
-
-## Exterior revision
-
-Long low rust-colored wall with high dark horizontal glazing beneath a dark projecting fascia. A tall glazed fin is visible behind the low range. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f8/f8j/cape_breton_miners_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cape_breton_miners_museum`.

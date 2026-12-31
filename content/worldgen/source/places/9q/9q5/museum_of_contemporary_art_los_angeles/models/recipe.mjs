@@ -1,280 +1,185 @@
-// Museum of Contemporary Art, Los Angeles — 2-level study with pyramid.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "museum_of_contemporary_art_los_angeles", "title": "Museum of Contemporary Art, Los Angeles", "anchor": [-118.25053017, 34.05329234], "heading": -52.815, "description": "Museum of Contemporary Art, Los Angeles — 2-level study with pyramid.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 12 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/museum-of-contemporary-art-los-angeles-wp", "license": "Qualla story overlay, textual facts", "facts": "MOCA was born from a dinner conversation at a Beverly Hills fundraiser in 1979, when a philanthropist convinced a mayor that Los Angeles deserved a museum devoted entirely to art made after 1940. The institution it became — housed in a celebrated Arata Isozaki building on Grand Avenue — is the only museum in Los Angeles dedicated exclusively to contemporary art." }, { "url": "https://www.openstreetmap.org/way/206463626", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 103 × 36 metres, mapped height 27.8 m." }], "footprint": [103.405, 35.906] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":2575,"rings":[[[-51.098,-17.651],[-16.099,-17.843],[-15.467,-12.047],[3.736,-11.552],[3.901,-17.953],[51.703,-17.816],[51.098,17.788],[14.698,17.788],[14.807,1.387],[19.807,1.36],[19.752,-8.64],[3.956,-7.953],[4.396,-0.755],[-15.604,-0.646],[-15.302,17.953],[-51.703,17.953]]],"faces":[14,15,0,14,0,1,3,4,5,5,6,7,7,8,9,11,12,13,13,14,1,13,1,2,13,2,3,5,7,9,5,9,10,5,10,11,11,13,3,11,3,5],"w":103.405,"d":35.906,"h":12,"floors":2,"pitch":0,"bays":5.36,"features":["pyramid"],"palette":["ac5647","89453b","843829","344554","c79789"]};
-function build(out, level) {
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const cap = [1e3, 4e3, 16e3, 64e3][L];
-  let used = 0;
-  const sink = out;
-  out = { addQuad(...a) {
-    used += 2;
-    sink.addQuad(...a);
-  }, addTriangle(...a) {
-    used++;
-    sink.addTriangle(...a);
-  } };
-  function room(n = 12) {
-    return used + n <= cap;
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const panes = [], links = [];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  let budget = S(0, 132, 680, 2176);
-  if (L && !has("court")) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / bays)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        panes.push({ side, center, y, width, ph });
-        budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const top = h + Math.max(pitch, eave);
-  if (has("pyramid") || has("stack")) {
-    for (let i = 0; i < 4; i++) box(0, h + eave + i * h * 0.108, -d * 0.05, w * (0.49 - 0.065 * i), h * 0.109, d * (0.61 - 0.06 * i), i % 2 ? accent : body);
-  }
+// Museum of Contemporary Art, Los Angeles: Arata Isozaki museum on Grand Avenue: red sandstone blocks around a sunken court, a tall copper-green barrel vault over one wing, pyramid skylights over the other, a mirrored name wall and a great sculpture of airplane parts.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-  {
-  // The visible facade follows the original exterior wall. All offsets are local metres.
-  const tagged=k=>["roofbars"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
-  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
-  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
-  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
-  const gable=(u,y,b,r,D,C)=>{
-    const n=S(4,8,18,32);
-    if(room(12*n+48)){
-      for(let i=0;i<n;i++){
-        const q=(i+.5)/n;
-        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
-      }
-      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
-      slab(u,y-.172,b+.27,.191,D+.157,trim)
-    }
-  };
-  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
-    if(!room(N*16))return
-    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
-    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
-  };
-  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
-
-  for(let s of sides)if(room(24)){
-    box(0,h+.474,s*d*.442,w*.784,.117,.109,trim)
-    if(L)for(let i=-28;i<=28&&room();i++)box(i*w*.0139,h-.048,s*d*.442,.078,.593,.068,trim)
-  }
-  if(L>0){
-    for(const side of links){
-      if(!room(48))break
-      line(side,h-.235,.149,.234,trim)
-      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
-        for(let i=1;i<floors&&room(36);i++){
-          const y=unit*i;
-          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
-          if(tagged("balcony")){
-            line(side,y+.743,.085,.824,trim)
-            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
-          }
-        }
-      }
-      if(tagged('cornice')){
-        line(side,h-.48,.12,.35,trim)
-        line(side,h-.724,.082,.219,body)
-      }
-      if(tagged('pier')){
-        const n=Math.max(2,Math.round(side.length/bays));
-        for(let k=0;k<=n&&room(36);k++){
-          const u=.36+(side.length-.72)*k/n
-          panel(side,u,.182,.41,h-.581,.346,-.089,body)
-          if(L>1){
-            panel(side,u,.16,.584,.476,.482,-.052,trim)
-            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
-          }
-        }
-      }
-    }
-  }
-  if(L>1){
-    for(const {side,center:u,y,width:B,ph:H} of panes){
-      if(!room(60))break
-      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
-      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
-      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
-    }
-  }
-  if(L===3){
-    for(const {side,center:u,y,width:B,ph:H} of panes){
-      if(!room(192))break
-      if(tagged('arch')){
-        const ry=Math.min(B*.46,H*.34)
-        for(let i=0;i<9;i++){
-          const t=Math.PI*(i+.5)/9
-          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
-        }
-      }else if(tagged('artdeco')){
-        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
-      }else if(tagged('sash')||tagged('ribbon')){
-        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
-        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
-      }
-      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
-    }
-    if(tagged('boards')||tagged('slats'))for(const side of links){
-      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
-    }
-    if(tagged('cornice'))for(const side of links){
-      const n=Math.floor(side.length/.438)
-      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
-    }
-  }
-
-  }
-
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'museum_of_contemporary_art_los_angeles',
+  title: 'Museum of Contemporary Art, Los Angeles',
+  anchor: [-118.25053017,34.05329234],
+  heading: -52.815,
+  description: 'Arata Isozaki museum on Grand Avenue: red sandstone blocks around a sunken court, a tall copper-green barrel vault over one wing, pyramid skylights over the other, a mirrored name wall and a great sculpture of airplane parts.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 0,
+  tone: { wall: 'a9574a', wall2: 'b9877a', trim: 'd8dcda', roof: '6f9a8a', base: '8a4a40', glass: '41605e', door: '2a2f30' },
+  mat: { wall: 'stone_sandstone', roof: 'metal_copper', base: 'stone_granite' },
+  ground: false,
+  masses: [
+    {
+      of: { ring: [[-51.4,-17.9],[-51.4,18.1],[-15.7,18.1],[-15.7,-17.9]] },
+      h: 9.5,
+      floors: 2,
+      face: { style: 'modern', bay: 7, w: 1.6, h: 0.35 },
+      courses: [1],
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.9 }
+    },
+    {
+      of: { ring: [[14.5,-17.7],[14.5,18.3],[51.2,18.3],[51.2,-17.7]] },
+      h: 12,
+      floors: 3,
+      face: { style: 'modern', bay: 6, w: 1.5, h: 0.4 },
+      courses: [1],
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.9 }
+    },
+    {
+      of: { ring: [[-15.7,-12.2],[-15.7,-0.8],[14.5,-0.8],[14.5,-12.2]] },
+      h: 6,
+      floors: 1,
+      face: { style: 'curtain', bay: 2.4 },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6 }
+    },
+    {
+      of: { ring: [[17,-16],[17,-2],[49,-2],[49,-16]] },
+      y: 12,
+      h: 1.2,
+      floors: 1,
+      face: 'blank',
+      slot: 'roof',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'barrel', dir: 0, rise: 6.5 },
+      gableColor: '5f8478'
+    }
+  ],
+  parts: [
+    { t: 'prism', of: { rect: [-43,-9,9,9,0] }, y: 9.5, h: 0.6, slot: 'trim' },
+    {
+      t: 'sheet',
+      slot: 'glass',
+      color: 'bcd0cc',
+      faces: [
+        [[-47.5,10.1,-4.5],[-38.5,10.1,-4.5],[-43,13.879999999999999,-9]],
+        [[-38.5,10.1,-4.5],[-38.5,10.1,-13.5],[-43,13.879999999999999,-9]],
+        [[-38.5,10.1,-13.5],[-47.5,10.1,-13.5],[-43,13.879999999999999,-9]],
+        [[-47.5,10.1,-13.5],[-47.5,10.1,-4.5],[-43,13.879999999999999,-9]]
+      ]
+    },
+    { t: 'prism', of: { rect: [-32,-9,6.5,6.5,0] }, y: 9.5, h: 0.6, slot: 'trim' },
+    {
+      t: 'sheet',
+      slot: 'glass',
+      color: 'bcd0cc',
+      faces: [
+        [[-35.25,10.1,-5.75],[-28.75,10.1,-5.75],[-32,12.83,-9]],
+        [[-28.75,10.1,-5.75],[-28.75,10.1,-12.25],[-32,12.83,-9]],
+        [[-28.75,10.1,-12.25],[-35.25,10.1,-12.25],[-32,12.83,-9]],
+        [[-35.25,10.1,-12.25],[-35.25,10.1,-5.75],[-32,12.83,-9]]
+      ]
+    },
+    { t: 'prism', of: { rect: [-24,-9,6.5,6.5,0] }, y: 9.5, h: 0.6, slot: 'trim' },
+    {
+      t: 'sheet',
+      slot: 'glass',
+      color: 'bcd0cc',
+      faces: [
+        [[-27.25,10.1,-5.75],[-20.75,10.1,-5.75],[-24,12.83,-9]],
+        [[-20.75,10.1,-5.75],[-20.75,10.1,-12.25],[-24,12.83,-9]],
+        [[-20.75,10.1,-12.25],[-27.25,10.1,-12.25],[-24,12.83,-9]],
+        [[-27.25,10.1,-12.25],[-27.25,10.1,-5.75],[-24,12.83,-9]]
+      ]
+    },
+    { t: 'prism', of: { rect: [-42,7,6,6,0] }, y: 9.5, h: 0.6, slot: 'trim' },
+    {
+      t: 'sheet',
+      slot: 'glass',
+      color: 'bcd0cc',
+      faces: [
+        [[-45,10.1,10],[-39,10.1,10],[-42,12.62,7]],
+        [[-39,10.1,10],[-39,10.1,4],[-42,12.62,7]],
+        [[-39,10.1,4],[-45,10.1,4],[-42,12.62,7]],
+        [[-45,10.1,4],[-45,10.1,10],[-42,12.62,7]]
+      ]
+    },
+    {
+      t: 'rods',
+      near: 1,
+      color: 'd8dcda',
+      lines: [
+        [[49.12,13.2,-15],[49.12,16.290472521826278,-15],0.09],
+        [[49.12,13.2,-13.5],[49.12,17.79591655489869,-13.5],0.09],
+        [[49.12,13.2,-12],[49.12,18.621047417431505,-12],0.09],
+        [[49.12,13.2,-10.5],[49.12,19.060626141933145,-10.5],0.09],
+        [[49.12,13.2,-9],[49.12,19.2,-9],0.09],
+        [[49.12,13.2,-7.5],[49.12,19.060626141933145,-7.5],0.09],
+        [[49.12,13.2,-6],[49.12,18.621047417431505,-6],0.09],
+        [[49.12,13.2,-4.5],[49.12,17.79591655489869,-4.5],0.09],
+        [[49.12,13.2,-3],[49.12,16.290472521826278,-3],0.09]
+      ]
+    },
+    { t: 'boxes', slot: 'base', at: [[22,0,-22.5,17,1.1,0.7,0]] },
+    { t: 'boxes', slot: 'glass', color: '9fb6b8', at: [[22,1.1,-22.5,17,1.5,0.3,0]] },
+    {
+      t: 'boxes',
+      near: 1,
+      slot: 'trim',
+      color: 'e0c060',
+      at: [[15.5,1.55,-22.72,0.55,0.85,0.08,0],[16.5,1.55,-22.72,0.55,0.6,0.08,0],[17.5,1.55,-22.72,0.55,0.6,0.08,0],[18.5,1.55,-22.72,0.55,0.85,0.08,0],[19.5,1.55,-22.72,0.55,0.6,0.08,0],[20.5,1.55,-22.72,0.55,0.6,0.08,0],[21.5,1.55,-22.72,0.55,0.85,0.08,0],[22.5,1.55,-22.72,0.55,0.6,0.08,0],[23.5,1.55,-22.72,0.55,0.6,0.08,0],[24.5,1.55,-22.72,0.55,0.85,0.08,0],[25.5,1.55,-22.72,0.55,0.6,0.08,0],[26.5,1.55,-22.72,0.55,0.6,0.08,0],[27.5,1.55,-22.72,0.55,0.85,0.08,0],[28.5,1.55,-22.72,0.55,0.6,0.08,0]]
+    },
+    {
+      t: 'rods',
+      color: 'b9bec2',
+      lines: [
+        [[-4,0,-19],[-3,4.6,-19],0.45],
+        [[-4,5.6,-18.2],[-2,5.6,-18.2],0.12],
+        [[-3.6470588235294117,6.273176787846317,-19.10307559543642],[-5.859239970153148,8.062454551802855,-17.752149234334116],0.21],
+        [[-3.2941176470588234,6.327437941460545,-19.773438554063567],[-2.944121713301038,5.937422796763261,-21.76576777173525],0.3],
+        [[-2.9411764705882355,5.7128960064478935,-18.697617805829616],[0.10058010207304058,4.008631210381197,-17.11028207813131],0.12],
+        [[-2.5882352941176467,4.9945580037536565,-18.30448200772014],[-4.557611005705901,5.756057718611051,-18.6531355701661],0.21],
+        [[-2.235294117647059,4.832860580269489,-19.48160952214786],[0.2962677585504174,6.3711386148283955,-20.55475535814873],0.3],
+        [[-3.8823529411764706,5.376467601440859,-19.57141252162176],[-4.921622366031487,4.279664032526451,-17.640096968523203],0.12],
+        [[-3.5294117647058822,6.125589278975031,-18.37114376308717],[-5.832804701762695,4.826385362058288,-20.146277830250177],0.21],
+        [[-3.1764705882352944,6.391486597298705,-18.59063680603748],[-1.2980298948415527,7.7714821970172645,-17.90400694839769],0.3],
+        [[-2.8235294117647056,5.929694788193405,-19.734344624331435],[-5.596944736507067,6.9280962280728735,-18.971843641021547],0.12],
+        [[-2.4705882352941178,5.164783111288504,-19.22013067044128],[-0.7738722059461298,3.5671624508417983,-21.031287394454527],0.21],
+        [[-2.1176470588235294,4.800007834759437,-18.208930125844685],[-0.6231575270011713,4.149845369066776,-16.30035993685929],0.3],
+        [[-3.764705882352941,5.170741665599651,-18.983719325334654],[-5.494685647993322,6.910080517174576,-19.987297927375796],0.12],
+        [[-3.411764705882353,5.936133629461312,-19.79526522474341],[-0.4814298033855695,6.207166310198411,-20.223770305335186],0.21],
+        [[-3.0588235294117645,6.392485884555896,-18.811349583239583],[-5.361025442217137,4.594069089732166,-17.1758170741867],0.3],
+        [[-2.7058823529411766,6.120230272125693,-18.25334791034886],[-3.3457008010782,6.241204802671548,-20.23690561723509],0.12],
+        [[-2.3529411764705883,5.369677346667947,-19.38105443857201],[-0.8244017378730277,7.141724899115806,-18.091260972682278],0.21],
+        [[-4,4.8308820064963545,-19.648458556777385],[-6.997515059054136,4.323648060838697,-19.567072042077655],0.3],
+        [[-3.6470588235294117,4.999210202582659,-18.451844931788813],[-0.8098743226265004,3.337726210860885,-19.86166620661732],0.12],
+        [[-3.2941176470588234,5.719901767730361,-18.492794968341013],[-3.5285642672940387,6.58929520170061,-16.49499478685097],0.21],
+        [[-2.9411764705882355,6.330356200582102,-19.678856219827683],[-4.221465149526635,7.802335458729704,-21.215365542475016],0.3],
+        [[-2.5882352941176467,6.269324510828844,-19.332271258972852],[0.3846631558068161,5.079078599438678,-19.06404680368154],0.12],
+        [[-2.235294117647059,5.592918952567676,-18.235521135509728],[-5.520574450214543,4.380381766918473,-17.094585868234972],0.21],
+        [[-3.8823529411764706,4.923023676659863,-18.864726526416884],[-2.7808210134842932,6.3775705677179895,-20.81558797356375],0.3],
+        [[-3.5294117647058822,4.875537310394701,-19.799337349081103],[-2.5365817751807356,5.771021812769852,-18.063166674320268],0.12],
+        [[-3.1764705882352944,5.494118599921781,-18.929293040555354],[-6.033709529480763,3.8443798136736405,-19.538914282759787],0.21],
+        [[-2.8235294117647056,6.2100467603836815,-18.218883055784534],[0.8092373800493666,5.6741616027232045,-19.055991984821386],0.3],
+        [[-2.4705882352941178,6.365100742723602,-19.271992194770856],[-4.4054718389949,8.131648294785673,-17.427813225575953],0.12],
+        [[-2.1176470588235294,5.816724630646295,-19.711027550640303],[-2.7926136469923497,5.967549227553692,-21.59369058603876],0.21],
+        [[-3.764705882352941,5.069092892629626,-18.544783834844274],[-1.1106273591844316,3.2696695746179016,-17.61243502246993],0.3]
+      ]
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

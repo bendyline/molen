@@ -1,11 +1,7 @@
 # Kinloch Castle
 
-Kinloch Castle — Red-brown masonry with battlemented cylindrical corners, a tall square tower, a slender turret above it and repeated tall window bays.
+Kinloch Castle: an Edwardian country house of red sandstone on the island of Rum. A battlemented arcade runs round the ground floor, round towers stand at the corners, and a square tower with a slim round stair turret rises beside the entrance on the front to the loch.
 
-Qualla kinloch-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gf5/kinloch_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kinloch_castle`.
-
-## Exterior revision
-
-Red-brown masonry with battlemented cylindrical corners, a tall square tower, a slender turret above it and repeated tall window bays. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gf5/kinloch_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kinloch_castle`.

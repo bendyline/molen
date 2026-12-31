@@ -1,7 +1,7 @@
 # The Mondo Building
 
-The Mondo Building in Merced, United States. Travertine wall with giant entry order and heavy bracketed cornice.
+The former Bank of Italy in Merced: a travertine-faced block with a giant order of columns framing tall entrance windows, a carved frieze, two floors of paired windows and a deep bracketed cornice.
 
-Qualla bank-of-italy-merced-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qd/bank_of_italy_merced/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bank_of_italy_merced`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qd/bank_of_italy_merced/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bank_of_italy_merced`.

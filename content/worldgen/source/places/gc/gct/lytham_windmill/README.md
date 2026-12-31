@@ -1,11 +1,7 @@
 # Lytham Windmill
 
-Restored white tapering shell with dark cap, safety plinth, gallery and four mock sails.
+Lytham Windmill on the sea-front green: a tapering whitewashed tower with a black boat-shaped cap, four black lattice sails, a fantail behind and a low white walled platform round the foot.
 
-Qualla lytham-windmill-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gct/lytham_windmill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lytham_windmill`.
-
-## Exterior revision
-
-White taper with a projecting base, dark cap and black open-grid sails. Tower dimensions and existing foundation position retained. Frame spacing, shutter pitch, rotor phase and concealed returns are estimated. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gct/lytham_windmill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lytham_windmill`.

@@ -1,11 +1,7 @@
 # Stanford Dish (Stanford Radio Telescope)
 
-Stanford Dish (Stanford Radio Telescope) — The dawn silhouette shows a shallow, open mesh reflector above dark steel cross-bracing. Three converging poles meet a small red beacon at their tip.
+The Dish, a radio telescope with an open mesh reflector about 46 meters across: a shallow bowl of steel ribs and rings on two lattice side towers, three long feed legs that meet in a box high above it, a round counterweight frame below and a low white service building. It is not mapped as a building; the position is the flat hilltop inside the trail loop.
 
-Qualla stanford-dish-stanford-radio-telescope-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/stanford_dish_stanford_radio_telescope/models/generate.mjs`, then import and rebuild runtime levels with `--ids=stanford_dish_stanford_radio_telescope`.
-
-## Exterior revision
-
-The dawn silhouette shows a shallow, open mesh reflector above dark steel cross-bracing. Three converging poles meet a small red beacon at their tip. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/stanford_dish_stanford_radio_telescope/models/generate.mjs`, then import and rebuild runtime levels with `--ids=stanford_dish_stanford_radio_telescope`.

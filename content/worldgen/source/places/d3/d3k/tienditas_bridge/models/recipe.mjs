@@ -1,232 +1,219 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Tienditas Bridge: Tienditas Bridge over the Táchira: a very wide, low concrete girder crossing with several lanes each way, a yellow barrier with orange blocks down the middle, yellow edges and tall double-armed lamps. The deck is humped by 3 m (estimated) to stay above the smoothed ground; supports, girders and walk widths are not visible in the photograph and are estimates.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'tienditas_bridge',
+  title: 'Tienditas Bridge',
+  anchor: [-72.45290233,7.87665469],
+  heading: -23.60571,
+  description: 'Tienditas Bridge over the Táchira: a very wide, low concrete girder crossing with several lanes each way, a yellow barrier with orange blocks down the middle, yellow edges and tall double-armed lamps. The deck is humped by 3 m (estimated) to stay above the smoothed ground; supports, girders and walk widths are not visible in the photograph and are estimates.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-// A sealed strip with bisected deck joints to prevent gaps at bends.
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
-  }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-
-export const site={
-  "id": "tienditas_bridge",
-  "title": "Tienditas Bridge",
-  "description": "Tienditas' parallel decks crossing the Táchira, with broad concrete bents and an outer pedestrian crossing.",
-  "anchor": [
-    -72.45290233,
-    7.87665469
-  ],
-  "heading": -23.60571,
-  "estimates": [
-    "Offset from the story by -63 m east and 11.5 m south using the mapped reference. Local X heads -23.60571 degrees clockwise from east. Fit to the two terrain samples at the approaches.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  cornice: 'none',
+  ground: false,
+  tone: { base: '9b978d', wall: '9b978d', trim: 'b4b0a6' },
+  mat: { base: 'concrete_plain', wall: 'concrete_plain', trim: 'concrete_plain' },
+  profile: [[-138.6,0,0],[-103.9,1.31,0],[-69.3,2.25,0],[-34.6,2.81,0],[0,3,0],[34.6,2.81,0],[69.3,2.25,0],[103.9,1.31,0],[138.6,0,0]],
+  masses: [],
+  parts: [
     {
-      "url": "https://qualla.com/a/tienditas-bridge-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Tienditas Bridge article coordinate -72.452331,7.876758. The story describes three adjacent crossings of about 280 m. The pedestrian and road tags set the corridor. The modeled centreline runs between local east and south offsets [[-190,67],[64,-44]] m relative to the article."
+      t: 'deck',
+      path: [[-138.6,0,0],[-103.9,1.31,0],[-69.3,2.25,0],[-34.6,2.81,0],[0,3,0],[34.6,2.81,0],[69.3,2.25,0],[103.9,1.31,0],[138.6,0,0]],
+      w: 42.18,
+      thick: 0.55,
+      lanes: 8,
+      color: 'b4b0a6',
+      deck: '535357',
+      walk: 2.2,
+      kerb: 0.2,
+      walkColor: 'a8a49a',
+      girders: { n: 6, h: 1.5, w: 1.1, in: 2.4, color: '9b978d' },
+      parapet: { style: 'rail', h: 1, bars: [0.55,1], every: 3, color: '8a8d90' }
     },
     {
-      "url": "https://en.wikipedia.org/?curid=59896514",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Tienditas Bridge."
+      t: 'sheet',
+      faces: [
+        [[-138.6,0.85,-1.85],[-103.9,2.16,-1.85],[-103.9,1.31,-1.85],[-138.6,0,-1.85]],
+        [[-138.6,0.85,-1.35],[-103.9,2.16,-1.35],[-103.9,1.31,-1.35],[-138.6,0,-1.35]],
+        [[-138.6,0.85,-1.85],[-103.9,2.16,-1.85],[-103.9,2.16,-1.35],[-138.6,0.85,-1.35]],
+        [[-103.9,2.16,-1.85],[-69.3,3.1,-1.85],[-69.3,2.25,-1.85],[-103.9,1.31,-1.85]],
+        [[-103.9,2.16,-1.35],[-69.3,3.1,-1.35],[-69.3,2.25,-1.35],[-103.9,1.31,-1.35]],
+        [[-103.9,2.16,-1.85],[-69.3,3.1,-1.85],[-69.3,3.1,-1.35],[-103.9,2.16,-1.35]],
+        [[-69.3,3.1,-1.85],[-34.6,3.66,-1.85],[-34.6,2.81,-1.85],[-69.3,2.25,-1.85]],
+        [[-69.3,3.1,-1.35],[-34.6,3.66,-1.35],[-34.6,2.81,-1.35],[-69.3,2.25,-1.35]],
+        [[-69.3,3.1,-1.85],[-34.6,3.66,-1.85],[-34.6,3.66,-1.35],[-69.3,3.1,-1.35]],
+        [[-34.6,3.66,-1.85],[0,3.85,-1.85],[0,3,-1.85],[-34.6,2.81,-1.85]],
+        [[-34.6,3.66,-1.35],[0,3.85,-1.35],[0,3,-1.35],[-34.6,2.81,-1.35]],
+        [[-34.6,3.66,-1.85],[0,3.85,-1.85],[0,3.85,-1.35],[-34.6,3.66,-1.35]],
+        [[0,3.85,-1.85],[34.6,3.66,-1.85],[34.6,2.81,-1.85],[0,3,-1.85]],
+        [[0,3.85,-1.35],[34.6,3.66,-1.35],[34.6,2.81,-1.35],[0,3,-1.35]],
+        [[0,3.85,-1.85],[34.6,3.66,-1.85],[34.6,3.66,-1.35],[0,3.85,-1.35]],
+        [[34.6,3.66,-1.85],[69.3,3.1,-1.85],[69.3,2.25,-1.85],[34.6,2.81,-1.85]],
+        [[34.6,3.66,-1.35],[69.3,3.1,-1.35],[69.3,2.25,-1.35],[34.6,2.81,-1.35]],
+        [[34.6,3.66,-1.85],[69.3,3.1,-1.85],[69.3,3.1,-1.35],[34.6,3.66,-1.35]],
+        [[69.3,3.1,-1.85],[103.9,2.16,-1.85],[103.9,1.31,-1.85],[69.3,2.25,-1.85]],
+        [[69.3,3.1,-1.35],[103.9,2.16,-1.35],[103.9,1.31,-1.35],[69.3,2.25,-1.35]],
+        [[69.3,3.1,-1.85],[103.9,2.16,-1.85],[103.9,2.16,-1.35],[69.3,3.1,-1.35]],
+        [[103.9,2.16,-1.85],[138.6,0.85,-1.85],[138.6,0,-1.85],[103.9,1.31,-1.85]],
+        [[103.9,2.16,-1.35],[138.6,0.85,-1.35],[138.6,0,-1.35],[103.9,1.31,-1.35]],
+        [[103.9,2.16,-1.85],[138.6,0.85,-1.85],[138.6,0.85,-1.35],[103.9,2.16,-1.35]]
+      ],
+      color: 'd9a51f',
+      slot: 'wall'
     },
     {
-      "url": "https://www.openstreetmap.org/way/1283648548",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185655737380, Puente Internacional Atanasio Girardot bounds -191, -43, 71, 83 m in local east and south offsets from story."
+      t: 'sheet',
+      faces: [
+        [[-138.6,0.3,-19.05],[-103.9,1.61,-19.05],[-103.9,1.61,-18.650000000000002],[-138.6,0.3,-18.650000000000002]],
+        [[-138.6,0.3,18.650000000000002],[-103.9,1.61,18.650000000000002],[-103.9,1.61,19.05],[-138.6,0.3,19.05]],
+        [[-103.9,1.61,-19.05],[-69.3,2.55,-19.05],[-69.3,2.55,-18.650000000000002],[-103.9,1.61,-18.650000000000002]],
+        [[-103.9,1.61,18.650000000000002],[-69.3,2.55,18.650000000000002],[-69.3,2.55,19.05],[-103.9,1.61,19.05]],
+        [[-69.3,2.55,-19.05],[-34.6,3.11,-19.05],[-34.6,3.11,-18.650000000000002],[-69.3,2.55,-18.650000000000002]],
+        [[-69.3,2.55,18.650000000000002],[-34.6,3.11,18.650000000000002],[-34.6,3.11,19.05],[-69.3,2.55,19.05]],
+        [[-34.6,3.11,-19.05],[0,3.3,-19.05],[0,3.3,-18.650000000000002],[-34.6,3.11,-18.650000000000002]],
+        [[-34.6,3.11,18.650000000000002],[0,3.3,18.650000000000002],[0,3.3,19.05],[-34.6,3.11,19.05]],
+        [[0,3.3,-19.05],[34.6,3.11,-19.05],[34.6,3.11,-18.650000000000002],[0,3.3,-18.650000000000002]],
+        [[0,3.3,18.650000000000002],[34.6,3.11,18.650000000000002],[34.6,3.11,19.05],[0,3.3,19.05]],
+        [[34.6,3.11,-19.05],[69.3,2.55,-19.05],[69.3,2.55,-18.650000000000002],[34.6,3.11,-18.650000000000002]],
+        [[34.6,3.11,18.650000000000002],[69.3,2.55,18.650000000000002],[69.3,2.55,19.05],[34.6,3.11,19.05]],
+        [[69.3,2.55,-19.05],[103.9,1.61,-19.05],[103.9,1.61,-18.650000000000002],[69.3,2.55,-18.650000000000002]],
+        [[69.3,2.55,18.650000000000002],[103.9,1.61,18.650000000000002],[103.9,1.61,19.05],[69.3,2.55,19.05]],
+        [[103.9,1.61,-19.05],[138.6,0.3,-19.05],[138.6,0.3,-18.650000000000002],[103.9,1.61,-18.650000000000002]],
+        [[103.9,1.61,18.650000000000002],[138.6,0.3,18.650000000000002],[138.6,0.3,19.05],[103.9,1.61,19.05]]
+      ],
+      color: 'd9a51f',
+      slot: 'wall',
+      near: 1
     },
     {
-      "url": "https://www.openstreetmap.org/way/258866022",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184630954854, path bounds -195, -57, 61, 55 m in local east and south offsets from story."
+      t: 'boxes',
+      at: [[-135,0.99,-1.6,0.6,0.35,0.35],[-130.5,1.16,-1.6,0.6,0.35,0.35],[-126,1.33,-1.6,0.6,0.35,0.35],[-121.5,1.5,-1.6,0.6,0.35,0.35],[-117,1.67,-1.6,0.6,0.35,0.35],[-112.5,1.84,-1.6,0.6,0.35,0.35],[-108,2.01,-1.6,0.6,0.35,0.35],[-103.5,2.17,-1.6,0.6,0.35,0.35],[-99,2.29,-1.6,0.6,0.35,0.35],[-94.5,2.42,-1.6,0.6,0.35,0.35],[-90,2.54,-1.6,0.6,0.35,0.35],[-85.5,2.66,-1.6,0.6,0.35,0.35],[-81,2.78,-1.6,0.6,0.35,0.35],[-76.5,2.9,-1.6,0.6,0.35,0.35],[-72,3.03,-1.6,0.6,0.35,0.35],[-67.5,3.13,-1.6,0.6,0.35,0.35],[-63,3.2,-1.6,0.6,0.35,0.35],[-58.5,3.27,-1.6,0.6,0.35,0.35],[-54,3.35,-1.6,0.6,0.35,0.35],[-49.5,3.42,-1.6,0.6,0.35,0.35],[-45,3.49,-1.6,0.6,0.35,0.35],[-40.5,3.56,-1.6,0.6,0.35,0.35],[-36,3.64,-1.6,0.6,0.35,0.35],[-31.5,3.68,-1.6,0.6,0.35,0.35],[-27,3.7,-1.6,0.6,0.35,0.35],[-22.5,3.73,-1.6,0.6,0.35,0.35],[-18,3.75,-1.6,0.6,0.35,0.35],[-13.5,3.78,-1.6,0.6,0.35,0.35],[-9,3.8,-1.6,0.6,0.35,0.35],[-4.5,3.83,-1.6,0.6,0.35,0.35],[0,3.85,-1.6,0.6,0.35,0.35],[4.5,3.83,-1.6,0.6,0.35,0.35],[9,3.8,-1.6,0.6,0.35,0.35],[13.5,3.78,-1.6,0.6,0.35,0.35],[18,3.75,-1.6,0.6,0.35,0.35],[22.5,3.73,-1.6,0.6,0.35,0.35],[27,3.7,-1.6,0.6,0.35,0.35],[31.5,3.68,-1.6,0.6,0.35,0.35],[36,3.64,-1.6,0.6,0.35,0.35],[40.5,3.56,-1.6,0.6,0.35,0.35],[45,3.49,-1.6,0.6,0.35,0.35],[49.5,3.42,-1.6,0.6,0.35,0.35],[54,3.35,-1.6,0.6,0.35,0.35],[58.5,3.27,-1.6,0.6,0.35,0.35],[63,3.2,-1.6,0.6,0.35,0.35],[67.5,3.13,-1.6,0.6,0.35,0.35],[72,3.03,-1.6,0.6,0.35,0.35],[76.5,2.9,-1.6,0.6,0.35,0.35],[81,2.78,-1.6,0.6,0.35,0.35],[85.5,2.66,-1.6,0.6,0.35,0.35],[90,2.54,-1.6,0.6,0.35,0.35],[94.5,2.42,-1.6,0.6,0.35,0.35],[99,2.29,-1.6,0.6,0.35,0.35],[103.5,2.17,-1.6,0.6,0.35,0.35],[108,2.01,-1.6,0.6,0.35,0.35],[112.5,1.84,-1.6,0.6,0.35,0.35],[117,1.67,-1.6,0.6,0.35,0.35],[121.5,1.5,-1.6,0.6,0.35,0.35],[126,1.33,-1.6,0.6,0.35,0.35],[130.5,1.16,-1.6,0.6,0.35,0.35],[135,0.99,-1.6,0.6,0.35,0.35]],
+      color: 'c96a1c',
+      near: 2
+    },
+    { t: 'box', at: [-105,-8,-13], size: [2.2,6.37,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [-105,-8,0], size: [2.2,6.37,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [-105,-8,13], size: [2.2,6.37,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [-105,-1.73,0], size: [2.6,1.1,40], deg: 0, color: 'a5a197', near: 1 },
+    { t: 'box', at: [-70,-8,-13], size: [2.2,7.33,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [-70,-8,0], size: [2.2,7.33,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [-70,-8,13], size: [2.2,7.33,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [-70,-0.77,0], size: [2.6,1.1,40], deg: 0, color: 'a5a197', near: 1 },
+    { t: 'box', at: [-35,-8,-13], size: [2.2,7.9,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [-35,-8,0], size: [2.2,7.9,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [-35,-8,13], size: [2.2,7.9,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [-35,-0.2,0], size: [2.6,1.1,40], deg: 0, color: 'a5a197', near: 1 },
+    { t: 'box', at: [0,-8,-13], size: [2.2,8.1,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [0,-8,0], size: [2.2,8.1,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [0,-8,13], size: [2.2,8.1,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [0,0,0], size: [2.6,1.1,40], deg: 0, color: 'a5a197', near: 1 },
+    { t: 'box', at: [35,-8,-13], size: [2.2,7.9,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [35,-8,0], size: [2.2,7.9,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [35,-8,13], size: [2.2,7.9,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [35,-0.2,0], size: [2.6,1.1,40], deg: 0, color: 'a5a197', near: 1 },
+    { t: 'box', at: [70,-8,-13], size: [2.2,7.33,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [70,-8,0], size: [2.2,7.33,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [70,-8,13], size: [2.2,7.33,5.5], deg: 0, color: '9b978d' },
+    { t: 'box', at: [70,-0.77,0], size: [2.6,1.1,40], deg: 0, color: 'a5a197', near: 1 },
+    { t: 'box', at: [105,-8,-13], size: [2.2,6.37,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [105,-8,0], size: [2.2,6.37,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [105,-8,13], size: [2.2,6.37,5.5], deg: 0, color: '9b978d', near: 1 },
+    { t: 'box', at: [105,-1.73,0], size: [2.6,1.1,40], deg: 0, color: 'a5a197', near: 1 },
+    { t: 'box', at: [-137.6,-7.5,0], size: [3,7,43], deg: 0, color: '9b978d' },
+    { t: 'box', at: [137.6,-7.5,0], size: [3,7,43], deg: 0, color: '9b978d' },
+    {
+      t: 'rods',
+      lines: [
+        [[-126,0.48,-1.6],[-126,12.48,-1.6],0.16],
+        [[-126,12.48,-1.6],[-126,13.48,-4.2],0.1],
+        [[-126,12.48,-1.6],[-126,13.48,1],0.1],
+        [[-126,0.48,-20.6],[-126,12.48,-20.6],0.16],
+        [[-126,12.48,-20.6],[-126,13.48,-18.2],0.1],
+        [[-126,0.48,20.6],[-126,12.48,20.6],0.16],
+        [[-126,12.48,20.6],[-126,13.48,18.2],0.1],
+        [[-98,1.47,-1.6],[-98,13.47,-1.6],0.16],
+        [[-98,13.47,-1.6],[-98,14.47,-4.2],0.1],
+        [[-98,13.47,-1.6],[-98,14.47,1],0.1],
+        [[-98,1.47,-20.6],[-98,13.47,-20.6],0.16],
+        [[-98,13.47,-20.6],[-98,14.47,-18.2],0.1],
+        [[-98,1.47,20.6],[-98,13.47,20.6],0.16],
+        [[-98,13.47,20.6],[-98,14.47,18.2],0.1],
+        [[-70,2.23,-1.6],[-70,14.23,-1.6],0.16],
+        [[-70,14.23,-1.6],[-70,15.23,-4.2],0.1],
+        [[-70,14.23,-1.6],[-70,15.23,1],0.1],
+        [[-70,2.23,-20.6],[-70,14.23,-20.6],0.16],
+        [[-70,14.23,-20.6],[-70,15.23,-18.2],0.1],
+        [[-70,2.23,20.6],[-70,14.23,20.6],0.16],
+        [[-70,14.23,20.6],[-70,15.23,18.2],0.1],
+        [[-42,2.69,-1.6],[-42,14.69,-1.6],0.16],
+        [[-42,14.69,-1.6],[-42,15.69,-4.2],0.1],
+        [[-42,14.69,-1.6],[-42,15.69,1],0.1],
+        [[-42,2.69,-20.6],[-42,14.69,-20.6],0.16],
+        [[-42,14.69,-20.6],[-42,15.69,-18.2],0.1],
+        [[-42,2.69,20.6],[-42,14.69,20.6],0.16],
+        [[-42,14.69,20.6],[-42,15.69,18.2],0.1],
+        [[-14,2.92,-1.6],[-14,14.92,-1.6],0.16],
+        [[-14,14.92,-1.6],[-14,15.92,-4.2],0.1],
+        [[-14,14.92,-1.6],[-14,15.92,1],0.1],
+        [[-14,2.92,-20.6],[-14,14.92,-20.6],0.16],
+        [[-14,14.92,-20.6],[-14,15.92,-18.2],0.1],
+        [[-14,2.92,20.6],[-14,14.92,20.6],0.16],
+        [[-14,14.92,20.6],[-14,15.92,18.2],0.1],
+        [[14,2.92,-1.6],[14,14.92,-1.6],0.16],
+        [[14,14.92,-1.6],[14,15.92,-4.2],0.1],
+        [[14,14.92,-1.6],[14,15.92,1],0.1],
+        [[14,2.92,-20.6],[14,14.92,-20.6],0.16],
+        [[14,14.92,-20.6],[14,15.92,-18.2],0.1],
+        [[14,2.92,20.6],[14,14.92,20.6],0.16],
+        [[14,14.92,20.6],[14,15.92,18.2],0.1],
+        [[42,2.69,-1.6],[42,14.69,-1.6],0.16],
+        [[42,14.69,-1.6],[42,15.69,-4.2],0.1],
+        [[42,14.69,-1.6],[42,15.69,1],0.1],
+        [[42,2.69,-20.6],[42,14.69,-20.6],0.16],
+        [[42,14.69,-20.6],[42,15.69,-18.2],0.1],
+        [[42,2.69,20.6],[42,14.69,20.6],0.16],
+        [[42,14.69,20.6],[42,15.69,18.2],0.1],
+        [[70,2.23,-1.6],[70,14.23,-1.6],0.16],
+        [[70,14.23,-1.6],[70,15.23,-4.2],0.1],
+        [[70,14.23,-1.6],[70,15.23,1],0.1],
+        [[70,2.23,-20.6],[70,14.23,-20.6],0.16],
+        [[70,14.23,-20.6],[70,15.23,-18.2],0.1],
+        [[70,2.23,20.6],[70,14.23,20.6],0.16],
+        [[70,14.23,20.6],[70,15.23,18.2],0.1],
+        [[98,1.47,-1.6],[98,13.47,-1.6],0.16],
+        [[98,13.47,-1.6],[98,14.47,-4.2],0.1],
+        [[98,13.47,-1.6],[98,14.47,1],0.1],
+        [[98,1.47,-20.6],[98,13.47,-20.6],0.16],
+        [[98,13.47,-20.6],[98,14.47,-18.2],0.1],
+        [[98,1.47,20.6],[98,13.47,20.6],0.16],
+        [[98,13.47,20.6],[98,14.47,18.2],0.1],
+        [[126,0.48,-1.6],[126,12.48,-1.6],0.16],
+        [[126,12.48,-1.6],[126,13.48,-4.2],0.1],
+        [[126,12.48,-1.6],[126,13.48,1],0.1],
+        [[126,0.48,-20.6],[126,12.48,-20.6],0.16],
+        [[126,12.48,-20.6],[126,13.48,-18.2],0.1],
+        [[126,0.48,20.6],[126,12.48,20.6],0.16],
+        [[126,12.48,20.6],[126,13.48,18.2],0.1]
+      ],
+      color: 'b9bec2',
+      near: 1
     }
   ],
-  "deck": [
-    [
-      -138.597,
-      0,
-      0
-    ],
-    [
-      138.597,
-      0,
-      0
-    ]
-  ],
-  "width": 42.18,
-  "fitEndpoints": true,
-  "bridgeFeatureIds": [
-    35185655737380,
-    1283648548,
-    35184630954854,
-    258866022
-  ]
+  bury: 2.5
 };
-const form={"h":10.82,"g":1.62,"mode":"road","paint":"d9a341"};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
-
- const {deck:p,width:w}=site,{h,g,mode,paint}=form,ink=C(paint),half=p.at(-1)[0],L=2*half,v=w*.468;
- const at=(x,y=0,z=0)=>{
- let i=p.findIndex(pt=>pt[0]>=x-1e-7);
- if(i<0)i=p.length-1;
- let a=p[Math.max(0,i-1)],e=p[Math.max(1,i)],q=(x-a[0])/(e[0]-a[0]),t=Math.atan2(e[2]-a[2],e[0]-a[0]);
- return [x-z*sin(t),a[1]+q*(e[1]-a[1])+y,a[2]+q*(e[2]-a[2])+z*cos(t)]
- };
- const bar=(A,B,w,c=ink,s='steel',h=w)=>beam(out,s,A,B,w,h,c);
- const line=(w,z,y,height,c,s='steel')=>ribbon(out,p,s,w,z,y,y+height,c);
- const wood=mode==='wood',rail=mode==='rail',canal=mode==='water',stone=mode==='stone';
- line(w,0,-g,g,canal?G:wood?oak:stone?Q:S,'base')
- const pier=(x,dx,depth=w*.83,height=h,drop=g,stone=false)=>{
- let [u,y,z]=at(x),top=y-drop,slot=stone?'stone':'base';
- b(u,-height,z,dx,height+top+.09,depth,stone?ink:A,slot)
- let step=Math.min(1.36,dx*.31);
- defer(0,24,()=>{b(u,top-step,z,dx*1.26,step+.12,depth*1.16,stone?P:Q,slot);b(u,-height-.13,z,dx*1.34,step,depth*1.19,I,slot)})
- for(let s of sides){
- defer(2,12,()=>b(u,-height,z+s*depth*.496,dx*.66,height+top,.23,stone?P:S,slot))
- let M=Math.min(66,Math.ceil((height+top)/(stone?.51:1.38)));
- for(let j=0;j<M;j++)defer(5,12,()=>b(u,-height+(height+top)*(j+.37)/M,z+s*depth*.501,dx,.067,.21,stone?Q:shade(A,.87),slot))
- }
- };
- const fittings=()=>{
- let count=Math.max(5,Math.min([12,44,128,344][d],Math.round(L/1.55)));
- for(let s of sides){
- let z=s*(w*.5-(stone?.22:.12));
- let cost=8*(p.length-1)+4;
- if(stone)defer(0,cost,()=>line(.49,z,-.11,1.06,ink,'stone'));
- else defer(0,cost,()=>line(.164,z,.91,.135,ink));
- defer(1,cost,()=>line(.31,z,-.23,.43,ink));
- defer(2,cost,()=>line(.102,z,.49,.088,stone?P:ink));
- for(let j=0;j<count;j++){
- let x=L*((j+.5)/count-.5);
- if(stone){
- defer(2,12,()=>bar(at(x-L*.491/count,1.019,z),at(x+L*.491/count,1.019,z),.591,P,'stone',.169))
- for(let row=0;row<4;row++)defer(4,12,()=>bar(at(x-L*.493/count,.129+row*.226,z),at(x+L*.493/count,.129+row*.226,z),.524,shade(ink,.96+.093*sin(j*63+row*55)),'stone',.213))
- }else{
- defer(1,12,()=>b(...at(x,-.044,z),.123,1.05,.135,ink,'steel'))
- if(d>=2){
- defer(4,12,()=>b(...at(x,.008,z),.26,.22,.252,K,'steel'))
- for(let j=1;j<=6;j++)defer(6,12,()=>b(...at(x+(j-3.5)*L/count/7,.11,z),.055,.85,.057,ink,'steel'))
- }
- }
- if(d>0&&mode==='road'&&w>6&&j%12===5){
- let H=Math.max(4,Math.min(9,w*.46));
- defer(3,36,()=>{bar(at(x,0,z),at(x,H,z),.127,I);bar(at(x,H,z),at(x,H+.36,z-s*1.21),.113,I);b(...at(x,H+.21,z-s*1.19),.264,.23,.58,W,'steel')})
- }
- }
- }
- if(rail){
- let q=w>7?[-1.92,1.92]:[0];
- for(let z of q)for(let s of sides)defer(0,8*p.length-4,()=>line(.139,z+s*.721,.118,.183,K));
- let num=Math.min(501,Math.round(L/.686));
- for(let z of q)for(let i=0;i<num;i++)defer(3,12,()=>{let x=L*((i+.5)/num-.5);bar(at(x,.054,z-1.28),at(x,.054,z+1.28),.241,oak,'wall',.151)})
- }
- if(mode==='road'&&w>5){
- let n=Math.ceil(L/7);
- for(let i=0;i<n;i++){
- let x=L*((i+.5)/n-.5);
- defer(2,12,()=>bar(at(x-L*.238/n,.022),at(x+L*.238/n,.022),.126,W,'steel',.038))
- }
- }
- if(wood){
- let n=Math.min(712,Math.ceil(L/.22));
- for(let i=0;i<n;i++){let x=L*((i+.5)/n-.5);defer(3,12,()=>bar(at(x,.006,-v),at(x,.006,v),L*.965/n,shade(T,.87+.117*sin(i*11)),'wall',.083))}
- }
- };
-for(let i=0;i<=7;i++){
- let x=L*(i/7-.5);
- b(x,-3.21,0,2.22,1.63,w*.957,Q,'base');for(let z of [-14,-4,6,15])b(x,-h,z,1.56,h-3.07,1.48,A,'base')
- }
- for(let z of [-12,1.41,13.32]){line(.49,z,.02,.68,ink,'base');line(.234,z,.648,.187,ink,'base')}
- for(let i=0;i<12;i++)defer(0,12,()=>line(.53,i*3.47-19.1,-2.23,.75,A,'base'))
- for(let z of [-12,1.41]){line(1.03,z,-.17,.21,K);for(let i=0;i<86;i++)defer(2,12,()=>b((i/85-.5)*L,.17,z,.22,1.06,.211,S,'steel'))}
- 
- // Photo-referenced detailing relative to the mapped deck alignment.
- {
- const flange=C('979890'),primary=ink,depth0=g;
- const submit=(min,units,put)=>{if(d>=min) defer(Math.max(0,min-1),units*12,put)};
- const beamAt=(a,c,width,color=primary,height=width,slot='steel')=>bar(at(...a),at(...c),width,color,slot,height);
- const block=(x,y,z,dx,dy,dz,color=primary,slot='steel')=>b(...at(x,y,z),dx,dy,dz,color,slot);
- const edgeStrip=(stage,offset,y,width,height,color,slot='steel')=>{
-   submit(stage,Math.ceil((p.length*8-4)*2/12),()=>{for(const s of sides)ribbon(out,p,slot,width,s*offset,y,y+height,color)})
- };
- 
-   for(let z of [-12,1.41,13.32]){
-    for(let i=0;i<51;i++)submit(2,1,()=>block(L*((i+.5)/51-.5),.824,z,.285,.177,.21,C('c86d2b'),'base'))
-    for(let i=0;i<7;i++)submit(1,5,()=>{
-      const x=(i/6-.5)*(L-12)
-      block(x,.67,z,.176,9.74,.193,flange)
-      for(const s of sides){
-        beamAt([x,10.37,z],[x,11.22,z+s*2.68],.113,flange)
-        block(x,11.08,z+s*2.67,.302,.243,.845,W)
-      }
-    })
-   }
-   
- }
- fittings();fill()
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

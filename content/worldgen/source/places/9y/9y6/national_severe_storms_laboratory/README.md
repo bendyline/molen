@@ -1,11 +1,7 @@
 # National Severe Storms Laboratory
 
-National Severe Storms Laboratory — The satellite scene shows the campus block with paved approaches and projecting wings. The mapped National Weather Center is five storeys with a flat roof. Trace its long returns and recessed sides.
+The National Weather Center in Norman, which houses the National Severe Storms Laboratory: a wide red brick research building with limestone bands, rows of dark windows, a glazed entrance in the angled recess of the north front and a white dome on the roof.
 
-Qualla national-severe-storms-laboratory-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y6/national_severe_storms_laboratory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_severe_storms_laboratory`.
-
-## Exterior revision
-
-The satellite scene shows the campus block with paved approaches and projecting wings. The mapped National Weather Center is five storeys with a flat roof. Trace its long returns and recessed sides. Satellite scene gives site context. Exterior dimensions follow mapped geometry. Windows, fine details and finishes are inferred. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y6/national_severe_storms_laboratory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_severe_storms_laboratory`.

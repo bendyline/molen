@@ -1,11 +1,7 @@
 # Presidential Palace, Helsinki
 
-Presidential Palace, Helsinki — Helsinki waterfront palace with yellow stucco wings, white pilasters and balcony.
+Neoclassical town palace facing the market square of Helsinki: three storeys of pale yellow plaster round a courtyard, a portico of six columns with a pediment over the ground floor, and two low wings that enclose the forecourt behind an iron fence.
 
-Qualla presidential-palace-helsinki-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ud/ud9/presidential_palace_helsinki/models/generate.mjs`, then import and rebuild runtime levels with `--ids=presidential_palace_helsinki`.
-
-## Exterior revision
-
-Warm pale palace and projecting pedimented colonnade beneath a low dark roof. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ud/ud9/presidential_palace_helsinki/models/generate.mjs`, then import and rebuild runtime levels with `--ids=presidential_palace_helsinki`.

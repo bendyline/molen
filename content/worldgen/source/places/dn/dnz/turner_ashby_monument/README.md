@@ -1,7 +1,7 @@
 # Turner Ashby Monument
 
-Turner Ashby Monument. Squat rough granite shaft and a pyramidal cap on a paler rectangular limestone block. Smooth arched inscription reserve contrasts with hewn margins.
+A rock-faced gray granite shaft with a pointed top and an arched inscription, on a rough block inside an iron fence.
 
-Qualla turner-ashby-monument-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnz/turner_ashby_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=turner_ashby_monument`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnz/turner_ashby_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=turner_ashby_monument`.

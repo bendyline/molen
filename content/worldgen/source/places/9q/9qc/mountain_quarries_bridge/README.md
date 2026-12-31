@@ -1,11 +1,7 @@
 # No Hands Bridge
 
-No Hands Bridge's trio of tall concrete openings above the American River.
+No Hands Bridge: three wide concrete arches of weathered grey on heavy piers above the American River, a projecting ledge and a thin dark rail beside the trail. Spans (40.5 m) and rise are estimates.
 
-Qualla mountain-quarries-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/mountain_quarries_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mountain_quarries_bridge`.
-
-## Exterior revision
-
-Broad pale concrete arches sit on heavy pier bases over boulders. A slim dark railing follows the deck above a continuous ledge. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/mountain_quarries_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mountain_quarries_bridge`.

@@ -1,163 +1,145 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// C. M. Russell Museum Complex: The C. M. Russell complex in Great Falls: the artist’s log studio of dark logs with white chinking, a gable front, plank porches on posts and a stone chimney, beside his white frame house, with the low brick galleries behind.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "cm_russell_museum_complex",
-  "title": "C. M. Russell Museum Complex",
-  "anchor": [
-    -111.2861113,
-    47.510228
-  ],
-  "heading": 0,
-  "footprint": [
-    85,
-    91
-  ],
-  "description": "Great Falls art museum, shingled house and log studio around the garden. The low gallery wings step back behind a gabled studio with north skylight.",
-  "estimates": [
-    "House and studio assigned to the two detached garden buildings based on the house's location nearest 13th Street. Eaves, entrance, material choices and gallery heights are approximate."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/c-m-russell-museum-complex/",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Two-story clapboard house, one-room log studio, gabled roof with north skylight and museum."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/459817759",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Cardinal gallery walls enclosing a roughly 77 by 90 m stepped envelope. Museum center about 61 m north of story marker. (Qualla / Protomaps z15 archive, OSM sequence 123645 on 2026-10-21, per-feature revisions unavailable.)"
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/459817760",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Smaller stepped footprint approximately 15 m across. (Qualla / Protomaps z15 archive, OSM sequence 123645 on 2026-10-21, per-feature revisions unavailable.)"
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/459817761",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "12 by 17 m east garden building. (Qualla / Protomaps z15 archive, OSM sequence 123645 on 2026-10-21, per-feature revisions unavailable.)"
-    }
-  ]
+  id: 'cm_russell_museum_complex',
+  title: 'C. M. Russell Museum Complex',
+  anchor: [-111.2861113,47.510228],
+  heading: 0,
+  description: 'The C. M. Russell complex in Great Falls: the artist’s log studio of dark logs with white chinking, a gable front, plank porches on posts and a stone chimney, beside his white frame house, with the low brick galleries behind.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "brick",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "metal_standing_seam",
-    "roughness": 0.49,
-    "metallic": 0.36
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "wood_plain",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  }
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[-37.82,43.78],[-29.14,43.78],[-29.14,48.22],[-20.88,48.42],[-20.88,34.1],[-7.77,34.1],[-7.77,20.39],[-0.1,20.39],[-0.1,16.96],[11.59,16.96],[11.59,13.53],[19.06,13.53],[19.06,19.58],[25.71,19.58],[25.71,13.33],[37.21,13.33],[37.41,-13.29],[38.62,-13.29],[38.82,-20.55],[22.89,-20.55],[22.89,-26.4],[17.24,-26.4],[17.44,-41.93],[10.99,-41.93],[10.79,-29.63],[-3.73,-29.83],[-3.73,-26.2],[-10.99,-26.4],[-10.99,-22.97],[-37.62,-23.18]]
+    }
+  ],
+  parts: []
 };
 
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
+const design = {
+  ground: false,
+  front: 0,
+  tone: {
+    wall: '8a5d48',
+    wall2: '4d382c',
+    trim: 'c9bca8',
+    roof: '56665c',
+    roof2: '5b3d36',
+    base: '8f8a80',
+    glass: '2f3a42',
+    door: '4a2f26'
+  },
+  mat: { wall: 'brick', wall2: 'wood_log', roof: 'metal_standing_seam', roof2: 'shingle_asphalt' },
+  masses: [
+    {
+      of: 'plan',
+      h: 7.4,
+      floors: 1,
+      face: { style: 'modern', bay: 9, w: 2.6, h: 0.5 },
+      faces: { "28": 'blank', "29": 'blank' },
+      base: { h: 0.6, out: 0.1 },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.8 }
+    },
+    {
+      of: { rect: [-22,4,24,36,0] },
+      y: 7.4,
+      h: 2.6,
+      face: 'blank',
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.5 }
+    },
+    {
+      of: { rect: [4,31,8.6,14.4,0] },
+      h: 3.5,
+      floors: 1,
+      slot: 'wall2',
+      face: 'blank',
+      faces: { "1": { style: 'chalet', n: 2, w: 0.9, h: 0.42 }, "3": { style: 'chalet', n: 2, w: 0.9, h: 0.42 } },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 27, dir: 90, over: 0.5, slot: 'roof2', gableColor: '4d382c' }
+    },
+    {
+      of: { rect: [11.3,32.6,6.2,8.6,0] },
+      h: 2.9,
+      floors: 1,
+      slot: 'wall2',
+      face: { style: 'chalet', bay: 3, w: 0.9, h: 0.44 },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 24, dir: 0, over: 0.4, slot: 'roof2', gableColor: '4d382c' }
+    },
+    {
+      of: { rect: [41.4,27.5,11,15.8,0] },
+      h: 5.8,
+      floors: 2,
+      face: { style: 'georgian', bay: 3.2, w: 1.1, h: 0.55, frame: 'f4f1e8' },
+      color: 'e6e1d4',
+      base: { h: 0.7, out: 0.08 },
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 32, dir: 90, over: 0.5, slot: 'roof2', gableColor: 'e6e1d4' }
     }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function sash(F,u,y,w,h,style=0){
-    if(style)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.14,y-.14,y+.03,frame,.25);
-      band('trim',F,u,.043,y,y+h-.07,frame,.19);
-      if(d===3)band('trim',F,u,w+.03,y+h*.52,y+h*.52+.083,frame,.21);
-    }
-  }
+  ],
+  parts: [
+    { t: 'bands', mass: 2, ys: [0.55], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 2, ys: [1.1], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 2, ys: [1.65], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 2, ys: [2.2], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 2, ys: [2.75], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 2, ys: [3.3], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 3, ys: [0.55], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 3, ys: [1.1], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 3, ys: [1.65], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    { t: 'bands', mass: 3, ys: [2.2], h: 0.1, out: 0.04, color: 'd9d3c4' },
+    {
+      t: 'veranda',
+      mass: 2,
+      edge: 0,
+      depth: 2.3,
+      h: 2.6,
+      bay: 4,
+      r: 0.14,
+      rail: false,
+      order: 'square',
+      color: '5a4032',
+      roofColor: '6e4a42'
+    },
+    {
+      t: 'veranda',
+      mass: 3,
+      edge: 0,
+      depth: 2,
+      h: 2.4,
+      bay: 3,
+      r: 0.13,
+      rail: false,
+      order: 'square',
+      color: '5a4032',
+      roofColor: '6e4a42'
+    },
+    { t: 'door', mass: 2, edge: 0, w: 1.2, h: 2.2 },
+    { t: 'door', mass: 3, edge: 0, w: 1.1, h: 2.1, u: 0.4 },
+    { t: 'box', at: [4,2.4,23.1], size: [2.2,4.8,1], color: '9a938a' },
+    { t: 'box', at: [4,5.6,23.3], size: [1.2,1.8,0.8], color: '9a938a' },
+    { t: 'rods', color: '33302e', lines: [[[11.5,3,30.5],[11.5,7.4,30.5],0.18]] },
+    { t: 'veranda', mass: 4, edge: 1, depth: 2.2, h: 2.8, bay: 3, r: 0.13, color: 'f4f1e8', roofColor: '5b3d36' }
+  ],
+  bury: 0.9
+};
 
-  const frame=rgb('ebd9bd'),stone=rgb('b4a794'),brick=rgb('a26d4e'),glass=rgb('35505a'),green=rgb('4f6861'),wood=rgb('74503c');
-  for(const [x,z,w,b,h,i] of [[-.49,-5,37.57,18.34,8.55,1],[-23,27.54,14.97,16.97,7.65,3],[7,-23,10.59,7.67,10.36,1],[3,12.58,16.77,5.71,9.64,0]]){
-    box('wall',x,z,w,b,0,h,brick);
-    box('roof',x,z,w+.33,b+.34,h-.21,h+.13,green);
-    if(!d)continue;
-    const [F,a]=walls(x,z,w,b)[i];
-    band('trim',F,0,a,1.02,1.59,stone);
-    const n=Math.ceil(a/3);
-    for(let j=0;j<n;j++)sash(F,a*((j+.5)*2/n-1),2.14,1.27,h-3.12);
-  }
-  box('window',14,-33.26,2.94,8.38,0,12.41,glass);
-  hip(out,'roof',14,-33.26,12.38,2.42,3.13,8.76,.11,8.65,green);
-  // House and porch
-  box('trim',40.86,27.58,5.69,8.36,0,7.11,frame);
-  hip(out,'roof',40.86,27.58,7.05,3.76,6.19,8.81,.07,8.74,green);
-  box('roof',40.86,36.72,5.89,1.26,3.26,3.63,green);
-  for(const x of [35.48,39.13,42.71,46.16])box('trim',x,37.56,.11,.11,0,3.44,frame);
-  // Log studio
-  box('door',7.44,33.53,7.41,5.41,0,4.37,wood);
-  hip(out,'roof',7.44,33.53,4.33,3.11,7.84,5.81,7.72,.09,rgb('5b4942'));
-  box('window',7.44,31.04,3.61,1.66,5.15,7.1,glass);
-  if(!d)return;
-  for(const [F,a]of walls(40.86,27.58,5.69,8.36))for(let i=-1;i<=1;i++)for(const y of [1.24,4.32])sash(F,a*i*.64,y,.76,1.82);
-  const front=facade([7.44,38.94],[1,0]);
-  band('door',front,0,1.04,.15,3.36,rgb('452e23'));
-  for(const u of [-4.4,4.4])sash(front,u,1.34,1.47,1.67);
-  if(d>=2)for(let i=0;i<14;i++)for(const s of [-1,1])box('door',7.44,33.53+s*5.42,7.55,.07,.25+i*.28,.33+i*.28,rgb('583924'));
-  if(d){box('roof',7.44,40.19,7.749,1.533,3.621,3.878,wood);for(let j=-2;j<=2;j++)box('door',7.44+j*3.44,41.393,.132,.128,0,3.729,wood);if(d>1)for(let k=0;k<14;k++)for(let s of [-1,1])box('door',7.44+s*7.409,33.53,.128,5.615,.317*k,.317*k+.287,k%2?wood:rgb('593d34'))}
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

@@ -1,11 +1,7 @@
 # Oude Kerk, Amsterdam
 
-Oude Kerk, Amsterdam — Oude Kerk hall with parallel steep roofs, a chain of chapel gables and tiered western steeple.
+The Oude Kerk in Amsterdam: a brick hall church with three parallel slate roofs and a row of steep chapel gables with tall pointed windows, and a slender west tower with a stepped wooden spire.
 
-Qualla oude-kerk-amsterdam-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/oude_kerk_amsterdam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=oude_kerk_amsterdam`.
-
-## Exterior revision
-
-Repeating illuminated steep gables rise above darker low brick bays and deep pointed lights. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/oude_kerk_amsterdam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=oude_kerk_amsterdam`.

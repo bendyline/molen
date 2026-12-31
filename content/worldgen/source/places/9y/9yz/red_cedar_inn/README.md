@@ -1,11 +1,7 @@
 # Red Cedar Inn
 
-Red Cedar Inn — 1-level study with sign, hearth.
+The Red Cedar Inn on Route 66 in Pacific, Missouri: a one-storey log roadhouse with dark logs and white chinking, two front gables, a roofed porch on posts and a red sign over it.
 
-Qualla red-cedar-inn-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/red_cedar_inn/models/generate.mjs`, then import and rebuild runtime levels with `--ids=red_cedar_inn`.
-
-## Exterior revision
-
-A large central gable projects over a sheltered recess. Dark horizontal log courses alternate with pale joints and white corner timbers. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/red_cedar_inn/models/generate.mjs`, then import and rebuild runtime levels with `--ids=red_cedar_inn`.

@@ -1,11 +1,7 @@
 # Berlin State Opera
 
-Berlin State Opera — 3-level study with stage house, portico.
+The Staatsoper Unter den Linden, Knobelsdorff’s royal opera house of 1743 in Berlin: pale pink walls with stone trim over a stone ground floor, a six-column Corinthian temple front on a high base with stairs from both sides, and dark hip roofs behind a balustrade.
 
-Qualla berlin-state-opera-wp. 37 Wikidata sitelinks
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building and 3 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/berlin_state_opera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=berlin_state_opera`.
-
-## Exterior revision
-
-Light pink stucco, white classical portico, grey pediment and long cornice. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/berlin_state_opera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=berlin_state_opera`.

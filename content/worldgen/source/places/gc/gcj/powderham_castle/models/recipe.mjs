@@ -1,364 +1,192 @@
-// Powderham Castle — 3-level study with keeps, parapet.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "powderham_castle", "title": "Powderham Castle", "anchor": [-3.46065769, 50.64293836], "heading": -8.13, "description": "Powderham Castle — 3-level study with keeps, parapet.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 15 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/powderham-castle-wp", "license": "Qualla story overlay, textual facts", "facts": "A fortified manor on reclaimed Exe estuary marsh, home to the Courtenay family since around 1390. The same building has hosted Civil War sieges, Coldplay, Mary Berry, and a narwhal tusk once mistaken for unicorn horn." }, { "url": "https://www.openstreetmap.org/way/121080184", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 77 × 68 metres." }], "footprint": [77.075, 68.448] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":1370,"rings":[[[-38.396,9.899],[-20.153,9.475],[-20.011,8.485],[-16.9,7.92],[-17.183,9.899],[-6.152,10.465],[-5.02,2.546],[-5.869,-19.799],[-3.748,-20.506],[-3.889,-26.587],[2.192,-26.729],[2.616,-22.627],[7.707,-22.91],[9.122,-32.81],[25.244,-32.527],[27.506,-34.224],[29.486,-33.941],[31.325,-32.668],[35.426,-33.093],[38.113,-30.688],[38.537,-26.587],[36.133,-23.9],[36.133,-16.829],[17.89,-16.405],[18.314,-12.304],[13.223,-12.021],[13.223,-4.95],[20.294,-4.95],[19.445,0.99],[13.364,1.131],[13.506,7.212],[17.607,6.788],[17.466,7.778],[19.445,8.061],[20.153,17.253],[23.122,17.678],[24.819,19.94],[29.911,19.658],[30.052,18.668],[32.173,17.961],[33.022,19.092],[37.123,18.668],[38.113,25.88],[31.749,28.001],[16.476,28.85],[15.627,27.719],[13.647,27.436],[13.789,33.517],[2.616,33.941],[2.192,22.769],[-3.889,22.91],[-4.172,17.819],[-38.537,17.961],[-37.547,11.031]]],"faces":[53,0,1,1,2,3,1,3,4,6,7,8,8,9,10,8,10,11,8,11,12,12,13,14,14,15,16,14,16,17,17,18,19,17,19,20,17,20,21,17,21,22,17,22,23,23,24,25,26,27,28,26,28,29,30,31,32,30,32,33,30,33,34,34,35,36,37,38,39,37,39,40,37,40,41,37,41,42,37,42,43,37,43,44,37,44,45,37,45,46,46,47,48,46,48,49,49,50,51,51,52,53,51,53,1,51,1,4,51,4,5,51,5,6,51,6,8,51,8,12,12,14,17,12,17,23,12,23,25,12,25,26,12,26,29,12,29,30,36,37,46,36,46,49,36,49,51,51,12,30,51,30,34,51,34,36],"w":77.075,"d":68.448,"h":15,"floors":3,"pitch":0,"bays":3.56,"features":["keeps","parapet"],"palette":["965441","54514d","814637","35424b","e0caa7"]};
-function build(out, level) {
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const cap = [1e3, 4e3, 16e3, 64e3][L];
-  let used = 0;
-  const sink = out;
-  out = { addQuad(...a) {
-    used += 2;
-    sink.addQuad(...a);
-  }, addTriangle(...a) {
-    used++;
-    sink.addTriangle(...a);
-  } };
-  function room(n = 12) {
-    return used + n <= cap;
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const panes = [], links = [];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  
-  let budget = S(0, 132, 460, 1736);
-  const totalFrontage = links.reduce((sum,edge)=>sum+edge.length,0)
-  const stride = Math.max(bays,totalFrontage*floors*S(1,1,2,4)/Math.max(1,budget))
-  
-  if (L && !has("court")) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / stride)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        panes.push({ side, center, y, width, ph });
-        budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const top = h + Math.max(pitch, eave);
-  if (has("arch") || has("parapet") || has("mural")) {
-    const length = front.length;
-    if (has("parapet")) for (let k = 0; k < 9; k++) panel(front, length * (k + 0.5) / 9, h, length * 0.059, 1.48, 0.74, -0.24, trim);
-    if (has("arch") && L) {
-      const n = Math.max(2, Math.min(17, Math.round(length / 4.5))), step = length / n;
-      for (let j = 0; j < n; j++) {
-        let c = step * (j + 0.5);
-        panel(front, c, 0.1, step * 0.64, unit * 0.56, 0.31, 0, glass);
-        for (let i = 0; i < 4; i++) panel(front, c, unit * 0.57 + unit * i * 0.055, step * (0.64 - 0.032 * i * i), unit * 0.055, 0.31, 0, glass);
-      }
-    }
-    if (has("mural")) for (let i = 0; i < 13; i++) panel(front, length * (i + 0.5) / 13, h * 0.32, length / 13, h * (0.45 + 0.15 * cos(i)), 0.25, 0.15, [roof, "a84736", "cd8732", "206867"][i % 4]);
-  }
-  if (has("keeps") || has("bastions") || has("battlements")) {
-    const R = edge * 0.083, n = S(6, 11, 21, 36);
-    for (let [x,z] of [[-32,14],[2,-21],[30,-27],[30,24]]) {
-      const H = h * (has("keeps") ? 1.4 : 1.22);
-      if (has("keeps")) box(x, -0.47, z, 2 * R, H + 0.47, 2 * R, body);
-      else profile(x, z, [[-0.8, R], [H - 0.86, R], [H - 0.44, R * 1.04], [H, R * 1.05]], [body, accent, trim], n);
-      if (has("bastions")) profile(x, z, [[H - 0.12, 1.12 * R], [H + R * 1.97, 0.4 * R], [H + 2.91 * R, 0.16]], roof, n);
-      else if (L) for (let k = 0; k < 13; k++) box(x + R * 0.9 * cos(tau * k / 13), H - 0.05, z + R * 0.9 * sin(tau * k / 13), 0.91, 0.92, 0.86, body);
-      if (L) for (let k = 0; k < 4; k++) for (let j = 1; j <= 3; j++) box(x + R * cos(k * tau / 4), H * (j * 0.246), z + R * sin(k * tau / 4), 0.53, 1.41, 0.56, glass);
-    }
-  }
-  const finish="crenel";
-  // Give the skyline and the main entrance priority over close-up subdivisions.
-  if(front){
-    const mid=front.length/2;
-    const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
-    if(finish==="tudor"){
-      const [x,,z]=point(mid*.53,.13,h);
-      const N=8,R=4.52;
-      profile(x,z,[[-.16,R],[h-.31,R],[h-.25,R+.22],[h+.21,R+.22]],body,N);
-      if(L)for(let j=0;j<4;j++){
-        const t=tau*(j+.5)/N;
-        const side={x:x+R*cos(t-Math.PI/N),z:z+R*sin(t-Math.PI/N),dx:-sin(t),dz:cos(t)};
-        const len=2*R*sin(Math.PI/N);
-        for(let k=0;k<2&&room(180);k++){
-          const Y=.85+k*unit;
-          panel(side,len/2,Y,len*.76,unit*.64,.09,-.023,glass);
-          for(let u of [.117,.37,.63,.883])panel(side,len*u,Y,.097,unit*.64,.141,-.022,trim);
-          for(let dy of [0,.3,.64])panel(side,len/2,Y+dy*unit,len*.83,.109,.182,-.023,trim);
-          if(L===3)for(let u of [.243,.5,.755])panel(side,len*u,Y,.031,unit*.64,.072,.015,trim);
-        }
-      }
-    }
-    if(["tudor","stack"].includes(finish)){
-      for(const f of [.07,.29,.62,.92])if(room(94)){
-        const [x,,z]=point(f*front.length,-1.64,h);
-        const y=h+Math.max(.52,pitch*.87);
-        box(x,h-.06,z,1.95,y-h+1.25,1.04,accent);
-        for(let j=-1;j<=1;j++){
-          const X=x+front.dx*j*.58,Z=z+front.dz*j*.58;
-          box(X,y+1.17,Z,.48,2.84,.48,body);
-          box(X,y+3.78,Z,.55,.31,.55,accent);
-          if(L>=2)profile(X,Z,[[y+4.06,.21],[y+4.49,.19]],accent,8);
-        }
-      }
-    }
-    if(finish==="mansard"&&room(144)){
-      hip(0,h+.11,0,w+.31,4.23,d+.31,roof,.83);
-      for(let i=0;i<5;i++){
-        const [x,,z]=point(front.length*(i+.5)/5,-.78,h);
-        box(x,h+.2,z,2.61,2.26,2.68,trim);
-        panel(front,front.length*(i+.5)/5,h+.38,1.91,1.84,.18,.62,glass);
-      }
-    }
-    if(finish==="peaks"&&room(40))for(let sign of [-1,1])
-      hip(sign*w*.24,h+.075,0,w*.5,Math.min(d,w/2)*.54,d,roof,.04);
-    if(finish==="gate"&&room(244)){
-      for(const s of [-1,1]){
-        const R=Math.min(front.length*.153,h*.39);
-        const [x,,z]=point(mid+2*s*R,0,h);
-        profile(x,z,[[-.3,R],[h*1.15,R],[h*1.21,R*1.06],[h*1.24,R*1.06]],body,S(8,12,20,32));
-        if(L)for(let k=0;k<12&&room();k++){
-          const t=tau*k/12;box(x+R*cos(t),h*1.23,z+R*sin(t),.82,1.23,.82,body);
-        }
-      }
-    }
-    if(["clock","crown","pediment"].includes(finish)&&room(100)){
-      const width=Math.min(front.length*.46,h);
-      panel(front,mid,h-.13,width,1.91,.87,-.41,body);
-      panel(front,mid,h+1.74,width+.37,.33,1.08,-.51,trim);
-      const n=S(5,10,20,38);
-      for(let i=0;i<n&&room();i++)panel(front,mid,h+2.06+i*width*.21/n,width*(1-i/n),width*.21/n,.64,-.18,body);
-      if(finish==="clock"&&L&&room(432)){
-        for(let i=0;i<24;i++){
-          const t=tau*i/24,u=t+tau/24;
-          beam(point(mid+cos(t),.64,h+.63+sin(t)),point(mid+cos(u),.64,h+.63+sin(u)),.084,accent);
-        }
-        beam(point(mid,.67,h+.63),point(mid,.67,h+1.42),.045,glass);
-        beam(point(mid,.67,h+.63),point(mid+.51,.67,h+.49),.045,glass);
-      }
-    }
-    if(finish==="vault"){
-      const m=S(4,8,16,28);
-      for(let i=0;i<3;i++)for(let j=0;j<m&&room(12);j++){
-        const u=front.length/3,v=(i+.5)*u;
-        const at=t=>point(v+.477*u*cos(t),.42,h+.32*u*sin(t));
-        beam(at(j*Math.PI/m),at((j+1)*Math.PI/m),.23,trim);
-      }
-    }
-    if(finish==="crenel"&&layout.rank===1791&&room(24)){
-      panel(front,mid,h-.51,h*.67,h*.63,6,-4,body);
-      panel(front,mid,h*1.55,h*.69,.54,6.32,-4.16,trim);
-    }
-    if(L>=1&&["crenel","tudor","gate"].includes(finish)){
-      for(const side of links){
-        const count=Math.floor(side.length/1.87);
-        if(!room(count*12))break;
-        for(let j=0;j<count;j++)panel(side,side.length*(j+.5)/count,h+.14,.94,.89,.69,-.58,body);
-      }
-    }
-    if(!L)return;
-    if(["arcade","mansard","clock","gate"].includes(finish)){
-      const N=S(0,6,12,24),span=Math.min(front.length*.23,unit*.68);
-      for(let j=0;j<N&&room(12);j++){
-        const at=t=>point(mid+span*cos(t),.72,unit*.84+span*sin(t));
-        beam(at(j*Math.PI/N),at((j+1)*Math.PI/N),.146,trim);
-      }
-    }
-    if(finish==="fins"||finish==="portico"){
-      const n=Math.min(31,Math.ceil(front.length/3.42));
-      for(let j=0;j<n&&room(24);j++){
-        const v=(j+.5)*front.length/n;
-        panel(front,v,.16,.27,h-.26,.56,-.07,trim);
-        if(finish==="fins")panel(front,v,.69*h,.66,.31*h,.66,-.1,body);
-      }
-    }
-    if(L>1&&finish==="shutters")for(const {side,center,y,width,ph} of panes){
-      if(!room(24))break;
-      for(const sign of [-1,1])panel(side,center+sign*width*.673,y,width*.303,ph,.177,-.032,layout.rank===1687?"4d765c":"332f2b");
-    }
-    for(const side of links){
-      if(!room(48))break;
-      panel(side,side.length*.5,h-.37,side.length,.126,.362,-.139,trim);
-      if(finish==="balcony")panel(side,side.length*.5,unit-.12,side.length,.218,1.17,-.086,trim);
-      if(finish==="timber"&&L>=2){
-        for(let j=1;j<h/.31&&room();j++)panel(side,side.length*.5,.31*j,side.length,.041,.13,-.057,accent);
-      }
-    }
-  }
+// Powderham Castle: Grey-brown crenellated castle with a tall clock tower, an arched ground-floor loggia, a gabled chapel and an ivy-covered wing.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-  for (const side of links) if (room(24)) {
-    panel(side, side.length * 0.5, 0.04, side.length, 0.41, 0.15, -0.023, accent);
-    panel(side, side.length * 0.5, h - 0.18, side.length, 0.25, 0.18, -0.021, trim);
-  }
-  for (let pass = 0; pass < S(0,0,1,3); pass++) for (const { side, center, y, width, ph } of panes) {
-    if (!room(48)) break;
-    if (pass === 0) {
-      for (const sign of [-1, 1]) panel(side, center + sign * (width * 0.5 - 0.023), y, 0.093, ph, 0.155, -0.024, trim);
-      panel(side, center, y + ph * 0.68, width, 0.063, 0.066, 0.068, accent);
-      panel(side, center, y + ph - 0.036, width, 0.086, 0.118, 0.028, trim);
-    }
-    if (pass === 1) for (const s of [-1, 1]) {
-      panel(side, center + s * width * 0.263, y, 0.036, ph, 0.064, 0.043, accent);
-      panel(side, center + s * (width * 0.5 + 0.065), y, 0.057, ph, 0.119, -0.03, accent);
-    }
-    if (pass === 2) {
-      panel(side, center, y - 0.186, width + 0.24, 0.076, 0.29, -0.04, accent);
-      panel(side, center, y + ph + 0.11, width + 0.32, 0.081, 0.28, -0.031, accent);
-      for (let j of [0.245, 0.485]) panel(side, center, y + ph * j, width, 0.034, 0.059, 0.05, accent);
-    }
-    if (pass === 3 && !linked) {
-      for (let s of [-1, 1]) {
-        panel(side, center + s * width * 0.436, y - 0.259, 0.127, 0.16, 0.21, -0.012, trim);
-        panel(side, center + s * width * 0.508, y + ph - 0.01, 0.181, 0.21, 0.232, -0.038, trim);
-      }
-    }
-    if (pass === 4 && has("arch")) for (let i = 0; i < 9 && room(); i++) panel(side, center + width * (i - 4) / 9, y + ph + 0.15 + Math.sqrt(17 - (i - 4) ** 2) * width * 0.057, width * 0.102, 0.147, 0.175, -0.039, trim);
-  }
-  if (hasPitch && L>1) {
-    for (let s of [-1, 1]) for (let j = 0; j < S(4, 12, 28, 64) && room(); j++) {
-      let f = (j + 0.5) / S(4, 12, 28, 64), z = (d + 0.68) * (0.5 - 0.41 * f), a = (w + 0.68) * (0.5 - f * (has("gable") ? 0.01 : 0.18));
-      box(0, h - 0.13 + pitch * f + 0.21 * (1 - f), s * z, 2 * a, 0.059, 0.097, j % 4 ? roof : accent, "roof");
-    }
-  }
-
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'powderham_castle',
+  title: 'Powderham Castle',
+  anchor: [-3.46065769,50.64293836],
+  heading: -8.13,
+  description: 'Grey-brown crenellated castle with a tall clock tower, an arched ground-floor loggia, a gabled chapel and an ivy-covered wing.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -43.2,
+    z: -37.1,
+    step: 6,
+    nx: 16,
+    h: [0.7,0.9,1.1,1.3,1.4,1.4,1.4,1.5,1.6,1.5,1.5,1.6,1.6,1.5,1.4,1.2,0,0.3,0.5,0.7,0.8,0.9,1,1.1,1.1,1.2,1.2,1.2,1.2,1.2,1.1,0.9,-0.4,-0.1,0,0.2,0.3,0.5,0.6,0.7,0.8,0.9,0.9,1,1,1,0.9,0.7,-0.9,-0.6,-0.4,-0.2,0,0.2,0.3,0.4,0.6,0.7,0.8,0.8,0.8,0.8,0.7,0.5,-1.2,-0.9,-0.7,-0.5,-0.3,-0.1,0.1,0.2,0.4,0.6,0.7,0.8,0.8,0.7,0.6,0.4,-1.6,-1.3,-1,-0.7,-0.5,-0.3,-0.1,0.1,0.3,0.5,0.6,0.8,0.7,0.7,0.5,0.4,-1.9,-1.6,-1.3,-0.9,-0.6,-0.4,-0.2,0,0.2,0.4,0.5,0.6,0.6,0.6,0.4,0.3,-2.3,-2,-1.7,-1.3,-1,-0.7,-0.5,-0.3,0,0.2,0.4,0.5,0.5,0.5,0.3,0.2,-2.8,-2.4,-2.1,-1.8,-1.4,-1,-0.8,-0.5,-0.3,-0.1,0,0.2,0.2,0.2,0.1,-0.1,-3.4,-3.1,-2.7,-2.3,-1.9,-1.6,-1.3,-1,-0.8,-0.5,-0.3,-0.2,-0.1,-0.1,-0.2,-0.4,-4.1,-3.7,-3.3,-2.9,-2.5,-2.2,-1.8,-1.6,-1.3,-1.1,-0.9,-0.8,-0.7,-0.7,-0.7,-0.8,-4.7,-4.3,-3.9,-3.6,-3.2,-2.9,-2.5,-2.2,-1.9,-1.7,-1.5,-1.4,-1.3,-1.3,-1.3,-1.4,-5.3,-4.9,-4.6,-4.2,-3.9,-3.6,-3.2,-2.9,-2.6,-2.4,-2.2,-2.1,-2,-2,-1.9,-2,-5.9,-5.6,-5.3,-5,-4.6,-4.3,-4,-3.7,-3.4,-3.2,-3,-2.9,-2.8,-2.7,-2.7,-2.8]
+  }
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+const design = {
+  front: 3,
+  tone: { wall: '8f8074', wall2: '4c5e38', trim: 'b4aa9a', base: '74685e', roof: '67625c', glass: '34404a', door: '3c2c20' },
+  mat: { wall: 'stone_drywall', wall2: 'stone_drywall', roof: 'membrane' },
+  masses: [
+    {
+      of: { ring: [[13.5,-27],[-5.6,-27],[-5.6,22],[13.5,22]] },
+      h: 12,
+      floors: 3,
+      face: { style: 'georgian', bay: 3.6, w: 1.3, h: 0.55, trim: 'd8d2c4', frame: 'e8e4d8', surround: 'flat' },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6, crenel: { w: 0.8, gap: 0.7, h: 0.8 } }
+    },
+    {
+      of: { ring: [[37.6,-33],[13,-33],[13,-16.8],[37.6,-16.8]] },
+      h: 12.5,
+      floors: 3,
+      y: 0.02,
+      slot: 'wall2',
+      face: { style: 'georgian', bay: 3.6, w: 1.3, h: 0.55, trim: 'd8d2c4', frame: 'e8e4d8', surround: 'flat' },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6, crenel: { w: 0.8, gap: 0.7, h: 0.8 } }
+    },
+    {
+      of: { ring: [[19.6,20.6],[2.4,20.6],[2.4,34],[19.6,34]] },
+      h: 9,
+      floors: 2,
+      y: 0.03,
+      face: { style: 'gothic', bay: 4, w: 1.6, h: 0.6 },
+      cornice: 'band',
+      roof: { type: 'gable', pitch: 34, dir: 0, verge: 'coped' }
+    },
+    {
+      of: { ring: [[37,18],[13,18],[13,27.4],[37,27.4]] },
+      h: 9,
+      floors: 2,
+      y: 0.04,
+      face: { style: 'georgian', bay: 3.6, w: 1.3, h: 0.55, trim: 'd8d2c4', frame: 'e8e4d8', surround: 'flat' },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6, crenel: { w: 0.8, gap: 0.7, h: 0.8 } }
+    },
+    {
+      of: { ring: [[-5,10.4],[-37.8,10.4],[-37.8,17.4],[-5,17.4]] },
+      h: 7,
+      floors: 2,
+      y: 0.05,
+      face: { style: 'georgian', bay: 3.6, w: 1.3, h: 0.55, trim: 'd8d2c4', frame: 'e8e4d8', surround: 'flat' },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6, crenel: { w: 0.8, gap: 0.7, h: 0.8 } }
+    },
+    {
+      of: { ring: [[23.5,-12],[13,-12],[13,13],[23.5,13]] },
+      h: 5,
+      floors: 1,
+      y: 0.06,
+      face: { style: 'arched', bay: 2.7, w: 1.7, h: 0.72, frame: 'f0ece0', glass: '54646e' },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6, crenel: { w: 0.8, gap: 0.7, h: 0.8 } }
+    }
+  ],
+  parts: [
+    {
+      t: 'tower',
+      at: [14.5,0.8],
+      w: 7,
+      d: 7,
+      h: 21,
+      stages: [1],
+      shrink: 0,
+      belfry: false,
+      top: 'crenel',
+      color: '8f8074',
+      y: 0,
+      clock: { r: 0.9 },
+      windows: true
+    },
+    { t: 'window', mass: 5, edge: 3, u: 0.5, y: 0.8, w: 2.4, h: 3.2, head: 'round', surround: 'arch', lights: [3,4] },
+    { t: 'boxes', slot: 'trim', color: 'd8d2c4', at: [[18.15,7,0.8,0.18,3,2.6]] },
+    { t: 'boxes', slot: 'glass', color: '34404a', at: [[18.28,7.3,0.8,0.12,2.4,2]], near: 1 },
+    { t: 'boxes', slot: 'glass', color: '34404a', at: [[18.15,12,0.8,0.18,2.2,1.6]] },
+    { t: 'turned', at: [18.2,0.8], n: 8, slot: 'trim', color: 'e8e4d8', layers: [[21,0.1],[25,0.08]] },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'd8a828',
+      faces: [[[18.2,25,0.8],[18.2,23.6,0.8],[18.2,23.9,-1.6],[18.2,25,-1.4]]]
+    },
+    {
+      t: 'tower',
+      at: [-36,14],
+      w: 6,
+      d: 6,
+      h: 13,
+      stages: [1],
+      shrink: 0,
+      belfry: false,
+      top: 'crenel',
+      color: '8f8074',
+      y: 0
+    },
+    {
+      t: 'tower',
+      at: [11,-30],
+      w: 5.5,
+      d: 5.5,
+      h: 15.5,
+      stages: [1],
+      shrink: 0,
+      belfry: false,
+      top: 'crenel',
+      color: '8f8074',
+      y: 0
+    },
+    {
+      t: 'tower',
+      at: [-3,-24],
+      w: 4.5,
+      d: 4.5,
+      h: 15,
+      stages: [1],
+      shrink: 0,
+      belfry: false,
+      top: 'crenel',
+      color: '8f8074',
+      y: 0
+    },
+    {
+      t: 'tower',
+      at: [34,23],
+      w: 5,
+      d: 5,
+      h: 11.5,
+      stages: [1],
+      shrink: 0,
+      belfry: false,
+      top: 'crenel',
+      color: '8f8074',
+      y: 0
+    },
+    {
+      t: 'tower',
+      at: [11,10],
+      w: 4,
+      d: 4,
+      h: 16,
+      stages: [1],
+      shrink: 0,
+      belfry: false,
+      top: 'crenel',
+      color: '8f8074',
+      y: 0
+    },
+    { t: 'chimneys', at: [[2,-8,15,1.2,1.2],[2,8,15,1.2,1.2]] }
+  ],
+  bury: 0.93
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

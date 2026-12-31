@@ -1,7 +1,7 @@
 # Star Ferry Pier, Tsim Sha Tsui
 
-Green and white Kowloon ferry terminal with stacked decks, curved corners and a flat roof.
+The Star Ferry pier at Tsim Sha Tsui: two long two-storey ferry piers with rounded ends side by side in the harbor, green below and white above, on dark piles, joined by the hall on the land side. The clock tower next to it is a separate landmark.
 
-Qualla star-ferry-pier-tsim-sha-tsui-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/star_ferry_pier_tsim_sha_tsui/models/generate.mjs`, then import and rebuild runtime levels with `--ids=star_ferry_pier_tsim_sha_tsui`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/star_ferry_pier_tsim_sha_tsui/models/generate.mjs`, then import and rebuild runtime levels with `--ids=star_ferry_pier_tsim_sha_tsui`.

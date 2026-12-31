@@ -1,11 +1,7 @@
 # Kokawa-dera
 
-Kokawa-dera — broad main hall with imposing double eaves and a shaded outer veranda.
+The main hall of Kokawa-dera: a very large hall of dark weathered timber under two tiers of grey tile roof, the upper one hip-and-gable, with a stair porch under a gable and a curved eave at the front, on a stone platform with a railed veranda.
 
-Qualla kokawa-dera-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/kokawa_dera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kokawa_dera`.
-
-## Exterior revision
-
-Red columns and transverse beams span a large central passage. A gold-edged plaque and dark raised roof crown the gate. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/kokawa_dera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kokawa_dera`.

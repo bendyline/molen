@@ -1,11 +1,7 @@
 # Castle of Capdepera
 
-Castle of Capdepera — irregular fortified hilltop town with masonry towers and a northern sanctuary.
+Fourteenth-century walled hilltop above Capdepera in Majorca. Battlemented golden stone walls climb the hill from a square gate tower in the south to the church of Our Lady of Hope, and an old watchtower with a round mill tower on top stands inside.
 
-Qualla castle-of-capdepera-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sp/sp4/castle_of_capdepera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_capdepera`.
-
-## Exterior revision
-
-Golden stone curtain and square gate tower with alternating broad merlons and a small projecting corbelled balcony above a dark arch. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sp/sp4/castle_of_capdepera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_capdepera`.

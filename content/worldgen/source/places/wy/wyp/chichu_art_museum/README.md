@@ -1,11 +1,7 @@
 # Chichu Art Museum
 
-Chichu Art Museum — Entrance approach has low plain concrete flanks with narrow vertical joints and only a small amount of glazing.
+Chichu Art Museum: Tadao Ando built it into the hill, so only cut-out shapes show: concrete rims round a square and a triangular court, the slit of the ramp between them, the skylights of the rooms, and the concrete frame of the café that looks out to the sea. The planted hill itself is the live terrain.
 
-Qualla chichu-art-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wy/wyp/chichu_art_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chichu_art_museum`.
-
-## Exterior revision
-
-Entrance approach has low plain concrete flanks with narrow vertical joints and only a small amount of glazing. The planted roof is obscured. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wy/wyp/chichu_art_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chichu_art_museum`.

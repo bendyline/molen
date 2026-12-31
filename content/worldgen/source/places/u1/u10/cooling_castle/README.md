@@ -1,11 +1,7 @@
 # Cooling Castle
 
-Cooling Castle — paired gatehouse drums with splayed gunports and short lengths of curtain.
+A moated castle of flint and ragstone by the road: a gatehouse of two round towers with projecting battlements on arched corbels, and behind it the ruined inner ward with broken round towers and low walls.
 
-Qualla cooling-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/cooling_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cooling_castle`.
-
-## Exterior revision
-
-The visible ruin has round open broken grey-brown shafts with climbing vegetation. The surviving parapet is low and irregular. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/cooling_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cooling_castle`.

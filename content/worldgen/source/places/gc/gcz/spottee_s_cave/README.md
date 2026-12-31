@@ -1,7 +1,7 @@
 # Spottee's Cave
 
-A blockwork plug closes off an arched opening around a narrow dark doorway. This frequently photographed tunnel is probably not the legendary cave. Exposed portal and lip only.
+Spottee's Cave: an arched opening in tan rock closed by a rough stone wall with a narrow dark doorway.
 
-Qualla spottee-s-cave-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcz/spottee_s_cave/models/generate.mjs`, then import and rebuild runtime levels with `--ids=spottee_s_cave`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcz/spottee_s_cave/models/generate.mjs`, then import and rebuild runtime levels with `--ids=spottee_s_cave`.

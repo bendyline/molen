@@ -1,95 +1,384 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Golden Buddha (statue): The Phra Maha Mondop of Wat Traimit, which houses the Golden Buddha: stepped white marble storeys with gilded gables and a tall golden tiered spire. Two white lions sit at the foot of the front stair.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "wat_traimit_golden_buddha_shrine",
-  "title": "Golden Buddha (statue)",
-  "description": "Wat Traimit’s exterior shrine pavilion marks the location of the Golden Buddha. Stacked white galleries support a gilded spire.",
-  "anchor": [
-    100.51397549,
-    13.73807898
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 6 m east and -1 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/golden-buddha-statue-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Golden Buddha (statue) article coordinate 100.51392,13.73807. 5.5 tonnes golden Buddha statue in Bangkok, Thailand"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=24742907",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Golden Buddha (statue)."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/1365347016",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35185737435848, building bounds -3, -19, 16, 16 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/241879483",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184613968315, วัดไตรมิตรวิทยารามวรวิหาร bounds -29, 8, -29, 8 m in local east and south offsets from story."
-    }
-  ],
-  "footprint": [
-    20,
-    32
-  ]
+export const site = {
+  id: 'wat_traimit_golden_buddha_shrine',
+  title: 'Golden Buddha (statue)',
+  anchor: [100.51397549,13.73807898],
+  heading: 0,
+  description: 'The Phra Maha Mondop of Wat Traimit, which houses the Golden Buddha: stepped white marble storeys with gilded gables and a tall golden tiered spire. Two white lions sit at the foot of the front stair.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-for(let i=0;i<3;i++){let w=19-2.5*i,t=30-5*i,y=5.4*i;b(0,y-.37,0,w,5.45,t,W);b(0,y+4.86,0,w+1.39,.62,t+1.63,P);for(let s of sides){b(0,y+1,s*t*.5,w*.82,3.25,.25,G);if(d)for(let j=-3;j<=3;j++){let x=w*j/7;b(x,y+.41,s*t*.51,.54,4.57,.62,W);if(d>1)b(x,y+4.13,s*t*.51,.86,.62,.96,Y)}}}for(let i=0;i<4;i++){let w=16-i*3.5,y=16.5+i*2.75;l(0,0,[[y,w*.73],[y+.39,w*.74],[y+4,w*.29]],Y,'roof',4,.7854);for(let s of sides)for(let z of sides)f(w*.46*s,y,w*.46*z,w*.59*s,y+2.67,w*.59*z,.22,.22,Y)}l(0,0,[[27,1.47],[31,.63],[37,.12]],Y,'roof');if(d>1)for(let i=0;i<12;i++)b(0,.13,15+i*.27,6.4,3.2-.26*i,.32,P)
-  function exteriorDetails(){
-    if(d)for(let i=0;i<9;i++){
-      let y=27.41+.91*i,r=y<=31?1.47-(y-27)*.21:.63-.085*(y-31)
-      l(0,0,[[y,r*1.13],[y+.103,r*1.19],[y+.29,r*1.03]],i%2?Y:C('b78130'),'roof')
-    }
-  }
-  exteriorDetails();
-  
-}
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[-7.88,3.11],[-5.56,2.82],[-4.4,12.39],[-2.37,12.1],[-1.79,16.74],[7.49,15.58],[6.91,11.52],[8.65,11.23],[7.49,1.94],[9.81,1.65],[8.65,-8.5],[6.33,-8.21],[5.46,-13.72],[3.43,-13.43],[3.14,-16.91],[1.11,-16.62],[1.11,-18.07],[-4.69,-17.49],[-4.4,-15.46],[-6.43,-15.17],[-5.85,-11.11],[-7.59,-10.82],[-7.01,-5.89],[-8.75,-5.02]]
+    }
+  ],
+  parts: []
+};
+
+const design = {
+  ground: false,
+  tone: { wall: 'efece4', trim: 'dba63a', roof: 'e3ded2', base: 'd8d4ca', glass: '3a2e28', door: '7a1f18', gold: 'dba63a' },
+  mat: { wall: 'stone_marble', roof: 'tile_glazed', trim: 'stone_marble', base: 'stone_marble' },
+  masses: [
+    {
+      of: 'plan',
+      y: 0,
+      h: 6.2,
+      floors: 1,
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.3,
+        h: 0.62,
+        surround: 'pediment',
+        trim: 'dba63a',
+        frame: 'dba63a',
+        glass: '3a2a20'
+      },
+      base: { h: 0.6, out: 0.3 },
+      cornice: 'classical',
+      roof: { type: 'flat', parapet: 0.9, coping: 'efece4' }
+    },
+    {
+      of: { rect: [0.5,-1.75,14.6,22.5,0] },
+      y: 6.2,
+      h: 5.6,
+      floors: 1,
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.3,
+        h: 0.62,
+        surround: 'pediment',
+        trim: 'dba63a',
+        frame: 'dba63a',
+        glass: '3a2a20'
+      },
+      base: { h: 0.6, out: 0.3 },
+      cornice: 'classical',
+      roof: { type: 'flat', parapet: 0.9, coping: 'efece4' }
+    },
+    {
+      of: { rect: [0,-1,11.6,15,0] },
+      y: 11.8,
+      h: 5.4,
+      floors: 1,
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 1.3,
+        h: 0.62,
+        surround: 'pediment',
+        trim: 'dba63a',
+        frame: 'dba63a',
+        glass: '3a2a20'
+      },
+      base: { h: 0.6, out: 0.3 },
+      cornice: 'classical',
+      roof: { type: 'flat', parapet: 0.9, coping: 'efece4' }
+    },
+    {
+      of: { rect: [0,-1,10,10,0] },
+      y: 17.2,
+      h: 6,
+      floors: 1,
+      color: 'efece4',
+      face: { style: 'arched', bay: 2.4, w: 1, h: 0.62, surround: 'pediment', trim: 'dba63a', frame: 'dba63a' },
+      cornice: 'band',
+      corniceColor: 'dba63a',
+      roof: { type: 'flared', rise: 2.4, over: 1.1, lift: 0.5, color: 'dba63a', trim: 'b8802c' }
+    },
+    {
+      of: { rect: [0,-1,8,8,0] },
+      y: 24,
+      h: 2.2,
+      floors: 1,
+      color: 'efece4',
+      face: { style: 'arched', bay: 2.4, w: 1, h: 0.62, surround: 'pediment', trim: 'dba63a', frame: 'dba63a' },
+      cornice: 'band',
+      corniceColor: 'dba63a',
+      roof: { type: 'flared', rise: 2, over: 1.1, lift: 0.5, color: 'dba63a', trim: 'b8802c' }
+    },
+    {
+      of: { rect: [0,-1,6,6,0] },
+      y: 27.4,
+      h: 1.8,
+      floors: 1,
+      color: 'efece4',
+      face: { style: 'arched', bay: 2.4, w: 1, h: 0.62, surround: 'pediment', trim: 'dba63a', frame: 'dba63a' },
+      cornice: 'band',
+      corniceColor: 'dba63a',
+      roof: { type: 'flared', rise: 1.8, over: 1.1, lift: 0.5, color: 'dba63a', trim: 'b8802c' }
+    },
+    {
+      of: { rect: [0,-1,4.4,4.4,0] },
+      y: 30.4,
+      h: 1.4,
+      floors: 1,
+      color: 'efece4',
+      face: { style: 'arched', bay: 2.4, w: 1, h: 0.62, surround: 'pediment', trim: 'dba63a', frame: 'dba63a' },
+      cornice: 'band',
+      corniceColor: 'dba63a',
+      roof: { type: 'flared', rise: 1.6, over: 1.1, lift: 0.5, color: 'dba63a', trim: 'b8802c' }
+    },
+    {
+      of: { rect: [0,6.6,5,3,0] },
+      y: 17.2,
+      h: 3.4,
+      floors: 1,
+      color: 'efece4',
+      face: { style: 'arched', bay: 4, w: 1.8, h: 0.75, trim: 'dba63a', frame: 'dba63a' },
+      cornice: 'band',
+      corniceColor: 'dba63a',
+      roof: { type: 'gable', pitch: 52, dir: 90, over: 0.5, gableColor: 'dba63a', color: 'dba63a', verge: 'board' }
+    },
+    {
+      of: { rect: [-6.3,-1,5,3,90] },
+      y: 17.2,
+      h: 3.4,
+      floors: 1,
+      color: 'efece4',
+      face: { style: 'arched', bay: 4, w: 1.8, h: 0.75, trim: 'dba63a', frame: 'dba63a' },
+      cornice: 'band',
+      corniceColor: 'dba63a',
+      roof: { type: 'gable', pitch: 52, dir: 180, over: 0.5, gableColor: 'dba63a', color: 'dba63a', verge: 'board' }
+    },
+    {
+      of: { rect: [6.3,-1,5,3,90] },
+      y: 17.2,
+      h: 3.4,
+      floors: 1,
+      color: 'efece4',
+      face: { style: 'arched', bay: 4, w: 1.8, h: 0.75, trim: 'dba63a', frame: 'dba63a' },
+      cornice: 'band',
+      corniceColor: 'dba63a',
+      roof: { type: 'gable', pitch: 52, dir: 180, over: 0.5, gableColor: 'dba63a', color: 'dba63a', verge: 'board' }
+    }
+  ],
+  parts: [
+    {
+      t: 'turned',
+      at: [0,-1],
+      layers: [[33,2.3],[33.7,2],[34.4,1.3],[35,1.45],[35.4,1],[36.2,1.1],[36.6,0.7],[38,0.55],[38.4,0.75],[38.8,0.45],[40.6,0.28],[41,0.42],[41.4,0.2],[45.5,0.05]],
+      n: 12,
+      slot: 'trim',
+      color: 'dba63a'
+    },
+    {
+      t: 'turned',
+      at: [-5.6,-11.8],
+      layers: [[11.8,0.935],[12.82,0.85],[12.99,1.36],[13.670000000000002,0.68],[13.925,0.9774999999999999],[14.520000000000001,0.51],[14.775,0.7224999999999999],[15.370000000000001,0.34],[16.05,0.3825],[16.39,0.17],[18.175,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [6.6,-11.8],
+      layers: [[11.8,0.935],[12.82,0.85],[12.99,1.36],[13.670000000000002,0.68],[13.925,0.9774999999999999],[14.520000000000001,0.51],[14.775,0.7224999999999999],[15.370000000000001,0.34],[16.05,0.3825],[16.39,0.17],[18.175,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-5.6,8.3],
+      layers: [[11.8,0.935],[12.82,0.85],[12.99,1.36],[13.670000000000002,0.68],[13.925,0.9774999999999999],[14.520000000000001,0.51],[14.775,0.7224999999999999],[15.370000000000001,0.34],[16.05,0.3825],[16.39,0.17],[18.175,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [6.6,8.3],
+      layers: [[11.8,0.935],[12.82,0.85],[12.99,1.36],[13.670000000000002,0.68],[13.925,0.9774999999999999],[14.520000000000001,0.51],[14.775,0.7224999999999999],[15.370000000000001,0.34],[16.05,0.3825],[16.39,0.17],[18.175,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-4.8,-7.5],
+      layers: [[17.2,0.77],[18.04,0.7],[18.18,1.1199999999999999],[18.74,0.5599999999999999],[18.95,0.8049999999999999],[19.439999999999998,0.42],[19.65,0.595],[20.14,0.27999999999999997],[20.7,0.315],[20.98,0.13999999999999999],[22.45,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.8,-7.5],
+      layers: [[17.2,0.77],[18.04,0.7],[18.18,1.1199999999999999],[18.74,0.5599999999999999],[18.95,0.8049999999999999],[19.439999999999998,0.42],[19.65,0.595],[20.14,0.27999999999999997],[20.7,0.315],[20.98,0.13999999999999999],[22.45,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-4.8,5.5],
+      layers: [[17.2,0.77],[18.04,0.7],[18.18,1.1199999999999999],[18.74,0.5599999999999999],[18.95,0.8049999999999999],[19.439999999999998,0.42],[19.65,0.595],[20.14,0.27999999999999997],[20.7,0.315],[20.98,0.13999999999999999],[22.45,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.8,5.5],
+      layers: [[17.2,0.77],[18.04,0.7],[18.18,1.1199999999999999],[18.74,0.5599999999999999],[18.95,0.8049999999999999],[19.439999999999998,0.42],[19.65,0.595],[20.14,0.27999999999999997],[20.7,0.315],[20.98,0.13999999999999999],[22.45,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-7,1],
+      layers: [[6.2,0.8800000000000001],[7.16,0.8],[7.32,1.2800000000000002],[7.960000000000001,0.6400000000000001],[8.2,0.9199999999999999],[8.760000000000002,0.48],[9,0.68],[9.56,0.32000000000000006],[10.2,0.36000000000000004],[10.52,0.16000000000000003],[12.2,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [7.8,0],
+      layers: [[6.2,0.8800000000000001],[7.16,0.8],[7.32,1.2800000000000002],[7.960000000000001,0.6400000000000001],[8.2,0.9199999999999999],[8.760000000000002,0.48],[9,0.68],[9.56,0.32000000000000006],[10.2,0.36000000000000004],[10.52,0.16000000000000003],[12.2,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.4,15],
+      layers: [[6.2,0.8800000000000001],[7.16,0.8],[7.32,1.2800000000000002],[7.960000000000001,0.6400000000000001],[8.2,0.9199999999999999],[8.760000000000002,0.48],[9,0.68],[9.56,0.32000000000000006],[10.2,0.36000000000000004],[10.52,0.16000000000000003],[12.2,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.4,-15],
+      layers: [[6.2,0.8800000000000001],[7.16,0.8],[7.32,1.2800000000000002],[7.960000000000001,0.6400000000000001],[8.2,0.9199999999999999],[8.760000000000002,0.48],[9,0.68],[9.56,0.32000000000000006],[10.2,0.36000000000000004],[10.52,0.16000000000000003],[12.2,0.04]],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'dba63a',
+      near: 1
+    },
+    { t: 'steps', mass: 0, edge: 4, n: 14, w: 7, h: 5.4, out: 6, color: 'e4e1d8', slot: 'base' },
+    { t: 'door', mass: 1, edge: 0, w: 2.2, h: 3.8, color: '7a1f18', surround: 'flat' },
+    {
+      t: 'front',
+      mass: 1,
+      edge: 0,
+      shape: 'triangle',
+      w: 6,
+      h: 3,
+      thick: 0.35,
+      out: 0.1,
+      color: 'dba63a',
+      finial: 'spire'
+    },
+    {
+      t: 'front',
+      mass: 0,
+      edge: 4,
+      shape: 'triangle',
+      w: 6.4,
+      h: 2.6,
+      thick: 0.35,
+      out: 0.1,
+      color: 'dba63a',
+      finial: 'spire'
+    },
+    {
+      t: 'front',
+      near: 1,
+      mass: 1,
+      edge: 1,
+      shape: 'triangle',
+      w: 6,
+      h: 2.6,
+      thick: 0.35,
+      out: 0.1,
+      color: 'dba63a',
+      finial: 'spire'
+    },
+    {
+      t: 'front',
+      near: 1,
+      mass: 1,
+      edge: 3,
+      shape: 'triangle',
+      w: 6,
+      h: 2.6,
+      thick: 0.35,
+      out: 0.1,
+      color: 'dba63a',
+      finial: 'spire'
+    },
+    { t: 'door', mass: 0, edge: 4, w: 2.4, h: 3.6, y: 0, color: '7a1f18', surround: 'flat' },
+    { t: 'box', slot: 'base', color: 'd8d4ca', at: [8.5,0,24], size: [1.3,1.3,1.9], deg: -7 },
+    {
+      t: 'statue',
+      kind: 'lion',
+      pose: 'sit',
+      at: [8.5,24],
+      y: 1.3,
+      deg: -7,
+      h: 2.7,
+      pedestal: [0,0],
+      color: 'f3f1ea',
+      slot: 'base'
+    },
+    { t: 'box', slot: 'base', color: 'd8d4ca', at: [-0.7,0,25.1], size: [1.3,1.3,1.9], deg: -7 },
+    {
+      t: 'statue',
+      kind: 'lion',
+      pose: 'sit',
+      at: [-0.7,25.1],
+      y: 1.3,
+      deg: -7,
+      h: 2.7,
+      pedestal: [0,0],
+      color: 'f3f1ea',
+      slot: 'base'
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

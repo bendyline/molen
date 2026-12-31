@@ -1,11 +1,7 @@
 # Leeds Industrial Museum at Armley Mills
 
-Leeds Industrial Museum at Armley Mills — The canal elevation shows warm brown stone, gray pitches, short projecting end stacks and repeated light-framed windows.
+Armley Mills, the Leeds Industrial Museum, on an island in the River Aire: a long four-storey stone mill with many small-paned windows, lower stone ranges under grey slate round the yard and a tall stone chimney.
 
-Qualla leeds-industrial-museum-at-armley-mills-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/leeds_industrial_museum_at_armley_mills/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leeds_industrial_museum_at_armley_mills`.
-
-## Exterior revision
-
-The canal elevation shows warm brown stone, gray pitches, short projecting end stacks and repeated light-framed windows. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/leeds_industrial_museum_at_armley_mills/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leeds_industrial_museum_at_armley_mills`.

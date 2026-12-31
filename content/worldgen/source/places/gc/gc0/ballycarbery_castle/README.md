@@ -1,11 +1,7 @@
 # Ballycarbery Castle
 
-Ballycarbery Castle — broken tower house with a tall surviving corner and irregular flanking walls.
+Ballycarbery Castle near Cahersiveen: the roofless shell of a tall tower house with jagged corner tops, open arched windows, thick ivy over much of the wall and a low ruined bawn wall in front.
 
-Qualla ballycarbery-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc0/ballycarbery_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ballycarbery_castle`.
-
-## Exterior revision
-
-A deep green climbing plant covers nearly one entire wall of this tall ragged ruin. Slender openings show through the adjacent wall, with an exposed pale corner pier. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc0/ballycarbery_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ballycarbery_castle`.

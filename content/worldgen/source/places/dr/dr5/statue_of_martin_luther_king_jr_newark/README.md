@@ -1,11 +1,7 @@
 # Statue of Martin Luther King Jr. (Newark)
 
-Essex County Hall of Records bronze with open hands and bowed head
+Bronze of Martin Luther King Jr. before the justice building in Newark: standing in a suit and tie, the right hand held out as in speech and a tablet held at his left side, on a grey granite block with his name.
 
-Qualla statue-of-martin-luther-king-jr-newark-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/statue_of_martin_luther_king_jr_newark/models/generate.mjs`, then import and rebuild runtime levels with `--ids=statue_of_martin_luther_king_jr_newark`.
-
-## Exterior revision
-
-Dark grey bronze figure with one hand raised, one extended and long lapels above a grey stone block with a dark inset plaque. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/statue_of_martin_luther_king_jr_newark/models/generate.mjs`, then import and rebuild runtime levels with `--ids=statue_of_martin_luther_king_jr_newark`.

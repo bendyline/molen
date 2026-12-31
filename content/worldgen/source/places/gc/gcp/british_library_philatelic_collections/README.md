@@ -1,7 +1,7 @@
 # British Library Philatelic Collections
 
-British Library Philatelic Collections in London Borough of Islington, United Kingdom. Philatelic gallery interior. Enclosing British Library model follows its courtyard outline, rooflights and upper plant inferred.
+The British Library beside St Pancras in London, opened in 1997, whose Philatelic Collections gallery is inside: long red-brick volumes with bands of dark red metal sunshades and overhanging slate roofs that rise in steps, a square brick clock tower at the piazza and the bronze Newton on its high plinth.
 
-Qualla british-library-philatelic-collections-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/british_library_philatelic_collections/models/generate.mjs`, then import and rebuild runtime levels with `--ids=british_library_philatelic_collections`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/british_library_philatelic_collections/models/generate.mjs`, then import and rebuild runtime levels with `--ids=british_library_philatelic_collections`.

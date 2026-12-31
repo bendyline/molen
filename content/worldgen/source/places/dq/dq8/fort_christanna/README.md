@@ -1,11 +1,7 @@
 # Fort Christanna
 
-Fort Christanna memorial. A horizontal cannon rests on a tapered stone marker beside a low information panel. The historic fort perimeter is absent.
+Fort Christanna monument: an old iron cannon lying on a tapered granite block, with an interpretive panel beside it. Nothing of the fort stands above ground.
 
-Qualla fort-christanna-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dq/dq8/fort_christanna/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_christanna`.
-
-## Exterior revision
-
-Current memorial is a horizontal brown metal cannon on a pale, slightly tapered stone block, with a stepped dark granite base and a nearby panel on two posts. Fort Christanna memorial. A horizontal cannon rests on a tapered stone marker beside a low information panel. The historic fort perimeter is absent. The location follows the story pin. Exact marker position, direction and panel spacing are approximate. See the credited image in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dq/dq8/fort_christanna/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_christanna`.

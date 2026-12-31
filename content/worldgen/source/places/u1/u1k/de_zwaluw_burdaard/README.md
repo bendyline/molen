@@ -1,11 +1,7 @@
 # De Zwaluw, Burdaard
 
-De Zwaluw smock mill with a 12.5 m staging ring and 23.6 m span shuttered sails.
+A tall smock mill on the Dokkumer Ee at Burdaard: an eight-sided red brick base, a timber stage on struts, a thatched upper body with white-edged cap and four sails, with a white gabled mill shed beside it.
 
-Qualla de-zwaluw-burdaard-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1k/de_zwaluw_burdaard/models/generate.mjs`, then import and rebuild runtime levels with `--ids=de_zwaluw_burdaard`.
-
-## Exterior revision
-
-The broad reddish brick lower stage supports a dark gallery, tapered grey upper smock and light lattice sails. Tower dimensions and existing foundation position retained. Frame spacing, shutter pitch, rotor phase and concealed returns are estimated. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1k/de_zwaluw_burdaard/models/generate.mjs`, then import and rebuild runtime levels with `--ids=de_zwaluw_burdaard`.

@@ -1,11 +1,7 @@
 # Temple of Aphaia
 
-Temple of Aphaia — Doric hexastyle sanctuary with twenty-five surviving perimeter columns and interrupted lintels.
+The Doric Temple of Aphaia on Aegina, about 500 BC: tapered limestone columns on a stepped platform, most still carrying their beams, round the low walls and two-tiered inner columns of the cella.
 
-Qualla temple-of-aphaia-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/sw8/temple_of_aphaia/models/generate.mjs`, then import and rebuild runtime levels with `--ids=temple_of_aphaia`.
-
-## Exterior revision
-
-Stone beams rest on broad square abaci above weathered tapered columns. The surviving upper masonry is stepped and incomplete. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. The replacement boundary follows openstreetmap.org/way/613801136 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/sw8/temple_of_aphaia/models/generate.mjs`, then import and rebuild runtime levels with `--ids=temple_of_aphaia`.

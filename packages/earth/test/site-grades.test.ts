@@ -122,14 +122,18 @@ it('grades the mapped embankment consistently across tile joins and keeps the su
         await readFile(new URL(`../../../content/earth/${name}`, import.meta.url), 'utf8'),
       ),
   } as unknown as Pack;
-  const { siteGrades } = await loadEarthContent([pack], { stylePack: false });
+  const content = await loadEarthContent([pack], { stylePack: false });
   const descriptor = {
     coordinateSpace: { kind: 'geospatial' },
     features: { profile: 'protomaps-basemap@1' },
   } as TerrainPackageDescriptor;
-  const grade = createEarthSiteGrading(siteGrades, descriptor);
-  if (!grade) throw new Error('Expected the embankment grade');
   const anchor = [30.316953067, 59.94262064] as const;
+  // Only the embankment's own grades: other landmarks nearby grade the ground around it.
+  const siteGrades = content.siteGrades?.filter(
+    (site) => site.anchor[0] === anchor[0] && site.anchor[1] === anchor[1],
+  );
+  const grade = createEarthSiteGrading(siteGrades, descriptor);
+  if (!grade || siteGrades?.length !== 2) throw new Error('Expected the embankment grades');
   const scale = Math.cos((anchor[1] * Math.PI) / 180);
   const [x, z] = wgs84ToWorld(scale, ...anchor);
   const source: TerrainPyramidHeightSource = { load: async () => undefined };

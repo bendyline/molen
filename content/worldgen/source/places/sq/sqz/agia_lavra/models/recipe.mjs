@@ -1,405 +1,1642 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Agia Lavra: Agia Lavra near Kalavryta: stone ranges with red tile roofs round a court with yellow timber galleries, a long arcaded front with groups of arched windows over the valley, a square bell tower, and in front the small old church with its wide eight-sided drum.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "agia_lavra",
-  "title": "Agia Lavra",
-  "anchor": [
-    22.0809743,
-    38.012795
-  ],
-  "heading": 67,
-  "footprint": [
-    13,
-    21
-  ],
-  "description": "Agia Lavra — small tiled monastery church with round drum and enclosed side aisles.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/agia-lavra-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Built in 961 AD on the slopes of Mount Chelmos, the monastery of Agia Lavra is revered as the symbolic birthplace of modern Greece — the place where Bishop Germanos of Patras raised the flag of revolution on 25 March 1821."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/240415217",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -24, 19, 0, 39 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    },
-    {
-      "url": "https://www.openstreetmap.org/relation/3243370",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "building control at east/south bounds -49, -8, 24, 63 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/354242363",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "place_of_worship control at east/south bounds -5, 31, -5, 31 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    }
-  ],
-  "wikidata": "Q2519943"
+  id: 'agia_lavra',
+  title: 'Agia Lavra',
+  anchor: [22.0809743,38.012795],
+  heading: 67,
+  description: 'Agia Lavra near Kalavryta: stone ranges with red tile roofs round a court with yellow timber galleries, a long arcaded front with groups of arched windows over the valley, a square bell tower, and in front the small old church with its wide eight-sided drum.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [{"ring":[[6.66,-10.49],[-6.1,-10.54],[-6.27,10.34],[6.79,10.27]]}], parts: [] };
 
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(target,d){
-  // Track the exact tier allowance while constructing the structural masses.
-  const budget=[1000,4000,16000,64000][d],planes=[],arches=[];
-  let faces=0,collect=true;
-  const forward=method=>(slot,ref,p,n,...rest)=>{
-    faces+=p.length-2;
-    if(collect&&method==='addQuad'&&['roof','wall','window','foundation'].includes(slot)){
-      const i=p.findIndex((v,i)=>Math.abs(v[1]-p[(i+1)%4][1])<.001&&p[(i+2)%4][1]>v[1]+.12);
-      if(i!==-1){
-        const [A,B,C,D]=[0,1,2,3].map(k=>p[(i+k)%4]);
-        const L=(a,b)=>Math.hypot(...a.map((v,j)=>v-b[j])),w=L(A,B),u=L(C,D),h=(L(A,D)+L(B,C))*.5;
-        if(w>.18&&h>.21&&u>.02&&w*h>.21&&n[1]>-.1)
-          planes.push({A,B,C,D,n,w,u,h,slot,color:rest[1],area:h*(w+u)/2});
-      }
-    }
-    target[method](slot,ref,p,n,...rest);
-  };
-  const out={addQuad:forward('addQuad'),addTriangle:forward('addTriangle'),addConvexPolygon:forward('addConvexPolygon')};
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    if(collect&&w>.16&&h>.5)arches.push({F,u,y,w,h,c,slot,offset,rise});
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(collect?-.12:-.14-offset*.91);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(collect?-.04:-.063-depth*.768);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('cbbba3'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=6.5, b=10.5, H=6.67,pitch=3.13,style="aisle drum great",bays=4, T=0, tw=0, domes=1, masonry=rgb('948476'),topColor=rgb('a65843');
-  const has=s=>style.includes(s), crossed=has('cross'), aisle=has('aisle');
-  const a=crossed?w*(has('broad')?.73:.53):w, c=aisle?a*.52:a, e=aisle?H*.6:H, xz=has('center')?0:has('early')?.16*b:-b*.29;
-  const edge=has('timber')?wood:masonry;
-  box('wall',0,0,a,b,0,e,masonry);
-  hip(out,'roof',0,0,e+.04,aisle?pitch*.69:pitch,a+.36,b+.36,.12,b+.26,topColor);
-  if(aisle){
-    box('wall',0,0,c,b-.39,0,H,masonry);
-    hip(out,'roof',0,0,H+.03,pitch,c+.48,b+.03,.12,b-.1,topColor);
-  }
-  if(crossed){
-    const depth=Math.min(.31*b,w*.4);
-    box('wall',0,xz,w,depth,0,H-.47,masonry);
-    hip(out,'roof',0,xz,H-.39,pitch*.92,w+.32,depth+.36,w+.2,.12,topColor);
-    if(d)for(const [F] of walls(0,xz,w,depth).slice(2))for(const s of [-1,1])windowBay(F,s*depth*.36,H*.23,depth*.22,H*.54);
-  }
-  const front=walls(0,0,a,b)[0][0],door=Math.min(a*.34,H*.18);
-  if(d){
-    box('foundation',0,0,a+.17,b+.22,0,.51,stone);
-    for(const [side,[F]] of walls(0,0,a,b).slice(2).entries()){
-      for(let i=0;i<bays;i++){
-        let u=b*((2*i+1)/bays-1),bw=Math.min(.27*e,b*.42/bays);
-        windowBay(F,u,e*.28,bw,e*.52,!has('square'));
-        if(d&&has('gothic')&&i){
-          const v=u-b/bays,r=Math.min(.81,bw*.78);
-          band('wall',F,v,r,.12,e*.96,masonry,1.6,-.34);
-          if(d>=2){
-            band('trim',F,v,r*.62,e*.95,e*1.11,edge,1.21,-.18);
-            band('trim',F,v,r+.08,e*.73,e*.76,light,1.71,-.24);
+const design = {
+  front: 3,
+  ground: false,
+  bury: 6,
+  tone: { wall: 'a9a192', wall2: 'bfa283', roof: 'b0604a', base: '8f887a', door: '5b3524', trim: 'cfc7b6', glass: '2b2a28' },
+  mat: { wall: 'stone_drywall', wall2: 'stone_drywall', roof: 'tile_ceramic', base: 'stone_drywall' },
+  masses: [
+    {
+      of: { rect: [-21.2,0.05,8,57.3,0] },
+      y: -1.7000000000000002,
+      h: 5.6,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      color: '8f887a',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [-22.475,0.05,10.55,57.8,0] },
+      y: -8.5,
+      h: 6.8,
+      slot: 'base',
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [3.475,-22.8,41.35,12.1,0] },
+      y: -6.5,
+      h: 8.5,
+      slot: 'base',
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [3.625,22.55,41.65,12,0] },
+      y: -6.5,
+      h: 8.5,
+      slot: 'base',
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [18.25,-0.1,12,33.2,0] },
+      y: -6.5,
+      h: 8.5,
+      slot: 'base',
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [0.3,-0.1,12.6,20.6,0] },
+      y: -6.5,
+      h: 8.5,
+      slot: 'base',
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [4.6,-29.025,5.1,2.05,0] },
+      y: -6.5,
+      h: 8.5,
+      slot: 'base',
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    { of: { rect: [-26.4,0.05,2.4,57.4,0] }, y: -1.7000000000000002, h: 5.6, hidden: true },
+    {
+      of: { rect: [-22.4,0.05,10.4,57.5,0] },
+      y: 3.92,
+      h: 4.4,
+      floors: 1,
+      color: 'a9a192',
+      face: {
+        style: 'arched',
+        bay: 3.3,
+        w: 0.8,
+        h: 1.35,
+        sillAt: 0.4,
+        lights: [1,2],
+        frame: '6d6154',
+        trim: 'cfc7b6',
+        surround: 'flat',
+        glass: '2b2a28',
+        sill: false
+      },
+      faces: { "3": 'blank' },
+      base: { h: 0.25, out: 0.12, color: 'cfc7b6' },
+      cornice: 'simple',
+      corniceColor: 'cfc7b6',
+      roof: { type: 'hip', pitch: 21, over: 0.5, color: 'b0604a' }
+    },
+    {
+      of: { rect: [3.475,-22.8,41.45,12.2,0] },
+      h: 6.2,
+      floors: 2,
+      face: {
+        style: 'arched',
+        bay: 3.3,
+        w: 0.8,
+        h: 1.35,
+        sillAt: 0.4,
+        lights: [1,2],
+        frame: '6d6154',
+        trim: 'cfc7b6',
+        surround: 'flat',
+        glass: '2b2a28',
+        sill: false,
+        rows: {
+          "0": {
+            style: 'arched',
+            bay: 3.3,
+            w: 0.7,
+            h: 0.9,
+            sillAt: 0.4,
+            lights: [1,2],
+            frame: '6d6154',
+            trim: 'cfc7b6',
+            surround: 'flat',
+            glass: '2b2a28',
+            sill: false
           }
-        }else if(d>1){
-          if(i)band('trim',F,u-b/bays,Math.min(.35,bw*.47),.22,e*.91,edge,.54);
-          if(aisle)windowBay(walls(0,0,c,b-.39)[side+2][0],u,H*.74,bw*.8,.18*H);
         }
-      }
-    }
-    if(!has('west')&&!has('porch')){
-      arch(front,0,.22,door,Math.min(H*.45,e*.57),wood,'door',.32);
-      if(has('rose')){
-        const y=e*.79,r=Math.min(a*.29,e*.155);
-        roundel(front,0,y,r,.21,light);
-        roundel(front,0,y,r*.83,.26,glass,'window');
-        if(d>1)for(let i=0;i<8;i++)roundel(front,r*.6*Math.cos(i*.7854),y+r*.6*Math.sin(i*.7854),r*.12,.31,light);
-      }
-    }
-    if(has('stripe'))for(let j=1;j<=6;j++)box('trim',0,0,a+.06,b+.06,e*j/7,e*j/7+.3,light);
-  }
-  const belfries=[];
-  function bell(x,z,h,t){
-    const tower=has('spire')?h*.65:has('peak')?h*.75:h*.94,oct=has('oct');
-    belfries.push({x,z,h,t,tower});
-    if(oct)cyl('wall',x,z,0,tower,t*1.02,masonry,8);
-    else box('wall',x,z,t,t,0,tower,masonry);
-    if(d){
-      for(let [F] of walls(x,z,t,t)){
-        arch(F,0,tower*.73,t*.38,tower*.21,shade,'door',.24);
-        if(d>1){
-          band('trim',F,0,.083,tower*.73,tower*.9,edge,.31);
-          for(let j=0;j<6;j++)band('trim',F,0,t*.31,tower*(.74+j*.021),tower*(.746+j*.021),stone,.28);
+      },
+      cornice: 'none',
+      base: false,
+      roof: { type: 'gable', pitch: 20, dir: 0, over: 0.45, color: 'b0604a', gableColor: 'a9a192', verge: 'none' },
+      y: 2.02,
+      faces: { "0": 'blank' }
+    },
+    {
+      of: { rect: [3.625,22.55,41.75,12.1,0] },
+      h: 6.2,
+      floors: 2,
+      face: {
+        style: 'arched',
+        bay: 3.3,
+        w: 0.8,
+        h: 1.35,
+        sillAt: 0.4,
+        lights: [1,2],
+        frame: '6d6154',
+        trim: 'cfc7b6',
+        surround: 'flat',
+        glass: '2b2a28',
+        sill: false,
+        rows: {
+          "0": {
+            style: 'arched',
+            bay: 3.3,
+            w: 0.7,
+            h: 0.9,
+            sillAt: 0.4,
+            lights: [1,2],
+            frame: '6d6154',
+            trim: 'cfc7b6',
+            surround: 'flat',
+            glass: '2b2a28',
+            sill: false
+          }
         }
-      }
-      if(has('west'))arch(walls(x,z,t,t)[0][0],0,.4,t*.47,Math.min(tower*.32,2.4*t),wood,'door',.36);
-      for(let p of [.68,.98])box('trim',x,z,t+.17,t+.17,p*tower,p*tower+.23,light);
-    }
-    if(has('steeple')){
-      cyl('roof',x,z,tower-.04,h,t+.28,topColor,8,.1);
-    }else if(has('flat')){
-      box('trim',x,z,t+.22,t+.22,tower-.08,h,edge);
-      for(let s of [-1,1])for(let v of [-1,1])box('wall',x+t*s,z+t*v,.13*t,.13*t,h-.12,h+t*.8,masonry);
-    }else if(has('cupola'))cap(x,z,tower-.07,t*1.14,t*1.22,topColor);
-    else hip(out,'roof',x,z,tower+.03,h-tower,t+.33,t+.33,.09,.09,topColor);
-  }
-  if(has('apse')){
-    const r=c*.86;
-    cyl('wall',0,-b,0,e*.95,r,masonry,n);
-    cyl('roof',0,-b,e*.94,e*.95+pitch*.7,r+.35,topColor,n,.1);
-    if(d>1)for(let j=-1;j<=1;j++)windowBay(radial(0,-b,r,Math.PI+j*.8),0,e*.29,Math.min(.92,r*.22),e*.37);
-  }
-  if(has('porch')){
-    const W=Math.min(a*.64,door*1.54), B=.89*W;
-    box('wall',0,b+B*.5,W,B*.58,0,e*.59,masonry);
-    hip(out,'roof',0,b+.46*B,e*.6-.01,pitch*.63,W+.29,B*.84,.06,B*.81,topColor,.061+e*.01);
-    arch(walls(0,b+B*.5,W,B*.58)[0][0],0,.07,W*.54,.46*e,wood,'door',.23);
-  }
-  if(has('west'))bell(0,b-tw*.65,T,tw);
-  if(has('side'))bell(a-tw*.15,b-tw*.8,T,tw);
-  if(has('middle'))bell(0,xz,T,tw);
-  if(has('twin')||has('four'))for(const s of [-1,1]){
-    bell(s*(a-.64*tw),b-.81*tw,T,tw);
-    if(has('four'))bell(s*(a-.67*tw),-b+tw*.96,T*.98,tw);
-  }
-  const domed=[];
-  function lantern(x,z,y,r,s){
-    const high=y+r*(has('drum')?1.042:.92);
-    domed.push({x,z,y,r,s,high});
-    cyl('wall',x,z,Math.max(.11,y-pitch-2.04),high,r,masonry,n);
-    if(d>1){
-      cyl('trim',x,z,high-.26,high+.05,r+.26,light,n);
-      for(let j=0;j<8;j++)arch(radial(x,z,r,Math.PI*j/4),0,y+.04,r*.17,r*.64,shade,'door',.16);
-    }
-    const domeColor=has('gilt')?gold:topColor;
-    if(has('onion')){
-      lathe(out,'roof',[x,z],[[high,r*.93,r*.93],[high+s*.38,r*1.18,r*1.18],[high+s*.65,r*.86,r*.86],[high+s,.08,.08 ]],n,domeColor,{capBottom:true});
-    }else cyl('roof',x,z,high-.019,high+s*.473,r*1.114,domeColor,8,.114);
-    if(d&&!has('plain')){
-      box('trim',x,z,.09,.09,high+s*.47-.2,high+s*.47+1.66,gold);
-      box('trim',x,z,.53,.1,high+s*.47+.95,high+s*.47+1.15,gold);
-    }
-  }
-  if(domes){
-    const r=Math.min(c*(has('great')?1.12:.85),b*.34),h=H+pitch*.81;
-    if(has('row'))for(let i=0;i<domes;i++)lantern(0,b*((2*i+1)/domes-1),h,Math.min(r,.8*b/domes),r*.86);
-    else{
-      lantern(0,xz,h,r,r);
-      if(domes>=3)for(let x of [-1,1])lantern(x*.57*a,.64*b,e+pitch*.65,r*.48,r*.74);
-      if(domes>=5)for(let x of [-1,1])lantern(x*.67*a,-b*.62,e+pitch*.55,r*.41,r*.75);
-      if(domes>=7)for(let x of [-1,1])lantern(x*.81*a,0,e+pitch*.45,r*.39,r*.68);
-    }
-  }
-
-cyl('wall',0,-b,0,H*.826,3.564,masonry,8);
-      cyl('roof',0,-b,H*.814,H*.829+1.688,3.796,topColor,8,.089);
-      arch(radial(0,-b,3.557,Math.PI),0,2.236,.617,1.437,shade);
-  // Work in each facade or roof plane. Profiles have front and back faces and four returns.
-  collect=false;
-  const vary=(c,f)=>c.map(v=>Math.min(1,v*f));
-  const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
-  function relief(s,front,rear,color){
-    quad4(out,s,...front,color);
-    for(let i=0;i<4;i++){
-      let j=(i+1)%4;
-      quad4(out,s,front[i],rear[i],rear[j],front[j],color);
-    }
-    quad4(out,s,...rear.reverse(),color);
-  }
-  function panel(p,x,X,y,Y,t,c){
-    const {A,B,C,D,n,slot}=p;
-    const P=(u,v,z)=>mix(mix(A,D,v),mix(B,C,v),u).map((a,k)=>a+z*n[k]);
-    const edge=z=>[P(x,y,z),P(X,y,z),P(X,Y,z),P(x,Y,z)];
-    relief(slot,edge(t),edge(-Math.min(.03,t)),c);
-  }
-  planes.sort((a,b)=>b.area-a.area);
-  const roofs=planes.filter(p=>p.slot==='roof'&&p.n[1]>.02&&p.area>.7);
-  const fronts=planes.filter(p=>p.slot==='wall'||p.slot==='foundation');
-  const frames=planes.filter(p=>p.slot==='window');
-  const room=cost=>faces+cost<=budget;
-if(d)for(let {x,z,y,r,s,high}of domed)if(room(200)){
-     cyl('trim',x,z,high-.476,high-.251,r+.161,light,n);
-     cyl('trim',x,z,y+.013,y+.148,r+.149,light,n);
-     if(d>1)for(let i=0;i<8;i++)if(room(42)){
-       const t=(i+.5)*Math.PI/4;
-       cyl('trim',x+r*Math.sin(t),z+r*Math.cos(t),y+.051,high-.066,r*.052,light,7);
-     }
-     
-   }
-  // Profiles around openings. Keep the reveals as a complete group at each distance.
-  arches.sort((a,b)=>b.w*b.h-a.w*a.h);
-  const wedges=[3,5,9,15][d];
-  for(const {F,u,y,w,h,rise,offset,slot,c} of arches){
-    if(!room((wedges+2)*12)||faces>budget*.54)break;
-    const spring=y+h-rise,frame=Math.min(.09+h*.032,w*.32,.46),tone=surfaces.wall.graph==='wood_vertical'?wood:light;
-    for(let sign of [-1,1])band('trim',F,u+sign*(w+frame*.42),frame*.5,y,spring+.01,tone,offset+.08,offset-.065);
-    for(let j=0;j<wedges;j++){
-      const a=(j+.01)*Math.PI/wedges,b=(j+.99)*Math.PI/wedges;
-      const key=j===Math.floor(wedges/2),q=key?1.32:1;
-      const P=(t,r,z)=>F.P(u+(w+frame*r)*Math.cos(t),spring+(rise+frame*r)*Math.sin(t),z);
-      const edge=z=>[P(a,-.08,z),P(a,q,z),P(b,q,z),P(b,-.08,z)];
-      relief('trim',edge(offset+(key?.124:.085)),edge(offset-.066),vary(tone,j%2?.92:1));
-    }
-    if(d>=2&&room(72)&&slot==='window'&&w>.28){
-      for(let sign of [-1,1])band('trim',F,u+sign*w*.52,Math.min(.046,w*.068),y,spring+rise*.77,tone,offset+.087,offset-.03);
-      for(let j=1;j<=3;j++)band('trim',F,u,.97*w,y+(spring-y)*j/4,y+(spring-y)*j/4+.041,tone,offset+.063,offset-.02);
-      band('trim',F,u,w,spring-.042,spring+.041,tone,offset+.077,offset-.02);
-    }else if(d>=2&&room(60)&&slot==='door'&&y<1&&h>1.25){
-      for(let i=0;i<5;i++)band('door',F,u+w*((2*i+1)/5-1),.189*w,y,spring,vary(c,i%2?.96:1.2),offset+.031,offset-.05);
-    }
-  }
-  // Dress eaves, window casings and cap stones before allocating small-scale surface relief.
-  for(let p of roofs){
-    if(!room(12)||faces>budget*.76)break;
-    panel(p,.001,.999,.001,Math.min(.35,.16/p.h),.065,vary(p.color,.82));
-  }
-  if(d>0)for(let p of frames){
-    if(!room(48)||faces>budget*.72)break;
-    let m=Math.min(.13,.055/p.w),v=Math.min(.15,.06/p.h);
-    for(let x of [0,1-m])panel(p,x,x+m,.001,.999,.052,stone);
-    for(let y of [0,1-v])panel(p,m,1-m,y,y+v,.049,stone);
-  }
-  for(let p of fronts){
-    if(!room(12)||faces>budget*.78)break;
-    if(p.h<1||p.w<.7)continue;
-    panel(p,.002,.998,1-Math.min(.12,.22/p.h),.998,.085,vary(p.color,1.16));
-  }
-  const wall=surfaces.wall.graph,woodwork=wall==='wood_vertical',plaster=wall==='plaster_lime';
-  // Stagger the joints of ashlar and brick courses, and align timber boards, roof tiles and seams to their host faces.
-  function courses(items,limit,roof){
-    const sum=items.reduce((s,p)=>s+p.area,0);
-    const size=Math.sqrt(Math.max(.01,sum*12/Math.max(12,limit-faces)));
-    for(let p of items){
-      if(!room(12)||faces>=limit)break;
-      const boards=!roof&&woodwork&&p.slot==='wall',ribs=roof&&surfaces.roof.graph==='metal_painted';
-      const sy=Math.max(.13,size*(roof?.85:.69));
-      const rows=boards||ribs?1:Math.max(1,Math.ceil(p.h/sy-.24));
-      if((boards||ribs)&&p.w<.35)continue;
-      for(let j=0;j<rows;j++){
-        let v0=j/rows,v1=(j+1)/rows,span=p.w+(p.u-p.w)*(v0+v1)*.5;
-        const count=boards||ribs?Math.min(Math.ceil(span/.105),Math.max(2,Math.round(p.area/(size*size)))):Math.max(1,Math.round(span/size*(roof?.84:.71)));
-        const stagger=(j%2&&count>1)?.5:0;
-        const depth=roof?.028:plaster?.019:.037;
-        const margin=Math.min(.04,.011*count/span);
-        if(rows===1&&count===1)continue;
-        for(let i=0;i<count+stagger;i++){
-          if(!room(12)||faces>=limit)return;
-          const x=(Math.max(0,i-stagger)+margin)/count,X=(Math.min(count,i+1-stagger)-margin)/count;
-          const q=Math.sin(i*5.29+j*2.77+p.A[0]*4.32+p.C[2]*1.51);
-          const tint=1+q*(plaster?.04:boards?.14:.1);
-          panel(p,x,ribs?x+(X-x)*.09:X,v0+.018/rows,v1-.018/rows,depth*(1.09+.24*q),vary(p.color,tint));
+      },
+      cornice: 'none',
+      base: false,
+      roof: { type: 'gable', pitch: 20, dir: 0, over: 0.45, color: 'b0604a', gableColor: 'a9a192', verge: 'none' },
+      y: 2.03,
+      faces: { "2": 'blank' }
+    },
+    {
+      of: { rect: [18.25,-0.1,12.1,33.3,0] },
+      h: 6.2,
+      floors: 2,
+      face: {
+        style: 'arched',
+        bay: 3.3,
+        w: 0.8,
+        h: 1.35,
+        sillAt: 0.4,
+        lights: [1,2],
+        frame: '6d6154',
+        trim: 'cfc7b6',
+        surround: 'flat',
+        glass: '2b2a28',
+        sill: false,
+        rows: {
+          "0": {
+            style: 'arched',
+            bay: 3.3,
+            w: 0.7,
+            h: 0.9,
+            sillAt: 0.4,
+            lights: [1,2],
+            frame: '6d6154',
+            trim: 'cfc7b6',
+            surround: 'flat',
+            glass: '2b2a28',
+            sill: false
+          }
         }
-      }
+      },
+      cornice: 'none',
+      base: false,
+      roof: { type: 'gable', pitch: 20, dir: 90, over: 0.45, color: 'b0604a', gableColor: 'a9a192', verge: 'none' },
+      y: 2.04,
+      faces: { "3": 'blank' }
+    },
+    {
+      of: { rect: [4.6,-27.5,5.2,5.2,0] },
+      h: 7.3,
+      y: 2.05,
+      floors: 2,
+      color: 'a9a192',
+      face: {
+        style: 'arched',
+        bay: 3.3,
+        w: 0.8,
+        h: 1.35,
+        sillAt: 0.4,
+        lights: [1,2],
+        frame: '6d6154',
+        trim: 'cfc7b6',
+        surround: 'flat',
+        glass: '2b2a28',
+        sill: false,
+        n: 2
+      },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [4.6,-27.5,5.1,5.1,0] },
+      y: 9.35,
+      h: 3.5,
+      floors: 1,
+      color: 'b3aa99',
+      face: {
+        style: 'arched',
+        n: 2,
+        w: 1.25,
+        h: 2.6,
+        sillAt: 0.12,
+        lights: [1,1],
+        surround: 'arch',
+        trim: 'cfc7b6',
+        frame: 'a9a192',
+        glass: '1f1c19',
+        sill: false
+      },
+      base: { h: 0.25, out: 0.15, color: 'cfc7b6' },
+      cornice: 'none',
+      roof: { type: 'hip', pitch: 22, over: 0.5, color: 'b0604a' }
+    },
+    {
+      of: 'plan',
+      h: 7,
+      y: 2.06,
+      floors: 1,
+      color: 'bdb4a2',
+      face: {
+        style: 'arched',
+        bay: 3.6,
+        w: 0.95,
+        h: 2.6,
+        sillAt: 0.42,
+        lights: [1,3],
+        frame: '6d6154',
+        trim: 'cfc7b6',
+        glass: '2b2a28'
+      },
+      courses: false,
+      cornice: 'classical',
+      corniceColor: 'cfc7b6',
+      base: { h: 0.7, out: 0.1, color: '8f887a' },
+      roof: { type: 'gable', pitch: 22, dir: 90, over: 0.45, color: 'b0604a', gableColor: 'a9a192', verge: 'none' }
+    },
+    {
+      of: { circle: [0.2,-1.5,3.3,8,22.5] },
+      y: 10.1,
+      h: 3,
+      floors: 1,
+      color: 'bdb4a2',
+      face: {
+        style: 'arched',
+        n: 1,
+        w: 0.8,
+        h: 1.9,
+        sillAt: 0.2,
+        lights: [1,2],
+        frame: '6d6154',
+        trim: 'cfc7b6',
+        glass: '2b2a28'
+      },
+      base: false,
+      cornice: 'corbel',
+      roof: { type: 'pyramid', rise: 1.7, over: 0.45, color: 'b0604a' }
+    },
+    {
+      of: { rect: [39.482,44.447,7.1,13.2,21] },
+      y: 4,
+      h: 6,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      slot: 'wall2',
+      roof: { type: 'flat' }
+    },
+    {
+      of: {
+        ring: [[35.39,45.34],[34.359,43.98],[35.327,41.459],[37.003,41.139],[43.538,43.647],[44.569,45.007],[43.602,47.528],[41.925,47.848]]
+      },
+      y: 4.05,
+      h: 5.95,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      slot: 'wall2',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { ring: [[40.271,37.787],[43.352,38.97],[43.423,37.39],[41.275,36.566]] },
+      y: 4.1,
+      h: 5.9,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      slot: 'wall2',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [39.482,44.447,7.2,13.3,21] },
+      h: 4,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      slot: 'wall2',
+      roof: { type: 'gable', pitch: 27, dir: 111, over: 0.35, color: 'b0604a', gableColor: 'bfa283', verge: 'none' },
+      y: 10
+    },
+    {
+      of: {
+        ring: [[35.279,45.35],[34.295,44.009],[35.298,41.395],[36.928,41.056],[43.649,43.636],[44.634,44.978],[43.63,47.592],[42.001,47.931]]
+      },
+      y: 10.03,
+      h: 3.95,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'simple',
+      slot: 'wall2',
+      corniceColor: 'a87f60',
+      roof: { type: 'hip', pitch: 24, over: 0.35, color: 'b0604a' }
+    },
+    {
+      of: { ring: [[40.242,37.723],[43.416,38.941],[43.487,37.361],[41.247,36.501]] },
+      y: 10.04,
+      h: 3.3,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      slot: 'wall2',
+      roof: { type: 'hip', pitch: 24, over: 0.35, color: 'b0604a' }
     }
-  }
-  const share=roofs.length&&fronts.length?.4:1;
-  courses(roofs,faces+(budget-faces)*share,true);
-  courses(fronts,budget,false);
+  ],
+  parts: [
+    {
+      t: 'arcade',
+      mass: 7,
+      edges: [3],
+      depth: 0,
+      h: 5.6,
+      bay: 3.2,
+      w: 2.35,
+      open: 4.7,
+      thick: 0.75,
+      head: 'round',
+      color: 'a9a192',
+      near: 1
+    },
+    {
+      t: 'arcade',
+      mass: 7,
+      edges: [0,2],
+      depth: 0,
+      h: 5.6,
+      bay: 2.4,
+      w: 1.6,
+      open: 4.2,
+      thick: 0.6,
+      head: 'round',
+      color: 'a9a192',
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,-26.9],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-25.3],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-23.7],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,-28.35,0.7,3.95,0.24,90],[-27.65,4.8,-26.1,0.2,2.2,0.16,90],[-27.65,4.8,-24.5,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,-20.58],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-18.98],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-17.38],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,-22.03,0.7,3.95,0.24,90],[-27.65,4.8,-19.78,0.2,2.2,0.16,90],[-27.65,4.8,-18.18,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,-14.26],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-12.66],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-11.06],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,-15.71,0.7,3.95,0.24,90],[-27.65,4.8,-13.46,0.2,2.2,0.16,90],[-27.65,4.8,-11.86,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,-7.94],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-6.34],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-4.74],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,-9.39,0.7,3.95,0.24,90],[-27.65,4.8,-7.14,0.2,2.2,0.16,90],[-27.65,4.8,-5.54,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,-1.62],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,-0.02],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,1.58],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,-3.07,0.7,3.95,0.24,90],[-27.65,4.8,-0.82,0.2,2.2,0.16,90],[-27.65,4.8,0.78,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,4.7],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,6.3],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,7.9],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,3.25,0.7,3.95,0.24,90],[-27.65,4.8,5.5,0.2,2.2,0.16,90],[-27.65,4.8,7.1,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,11.02],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,12.62],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,14.22],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,9.57,0.7,3.95,0.24,90],[-27.65,4.8,11.82,0.2,2.2,0.16,90],[-27.65,4.8,13.42,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,17.34],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,18.94],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,20.54],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,15.89,0.7,3.95,0.24,90],[-27.65,4.8,18.14,0.2,2.2,0.16,90],[-27.65,4.8,19.74,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    {
+      t: 'window',
+      at: [-27.63,23.66],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,25.26],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'window',
+      at: [-27.63,26.86],
+      deg: 90,
+      y: 4.9,
+      w: 1.25,
+      h: 2.6,
+      head: 'round',
+      surround: 'none',
+      frame: '8b8273',
+      glass: '3a4146',
+      lights: [1,2],
+      sill: false
+    },
+    {
+      t: 'boxes',
+      color: 'cfc7b6',
+      at: [[-27.65,4.199999999999999,22.21,0.7,3.95,0.24,90],[-27.65,4.8,24.46,0.2,2.2,0.16,90],[-27.65,4.8,26.06,0.2,2.2,0.16,90]],
+      near: 1
+    },
+    { t: 'box', at: [-27.65,4.199999999999999,28.4], size: [0.7,3.95,0.24], color: 'cfc7b6', deg: 90, near: 1 },
+    {
+      t: 'chimneys',
+      at: [[-20.3,-25,11.4,0.6,0.8],[-24.1,-18.8,11.4,0.6,0.8],[-20.3,-12.6,11.4,0.6,0.8],[-24.1,-6.399999999999999,11.4,0.6,0.8],[-20.3,-0.1999999999999993,11.4,0.6,0.8],[-24.1,6,11.4,0.6,0.8],[-20.3,12.200000000000003,11.4,0.6,0.8],[-24.1,18.4,11.4,0.6,0.8],[-20.3,24.6,11.4,0.6,0.8]],
+      pots: 0,
+      near: 1
+    },
+    {
+      t: 'sheet',
+      slot: 'roof',
+      color: 'b0604a',
+      faces: [
+        [[-11.7,8.35,-16.8],[-11.7,7.45,-14],[9.7,7.45,-14],[9.7,8.35,-16.8]],
+        [[9.7,7.3,-14],[9.7,7.45,-14],[-11.7,7.45,-14],[-11.7,7.3,-14]]
+      ]
+    },
+    { t: 'box', at: [-1,4.95,-15.575], size: [21.4,0.3,2.25], color: 'b59550', deg: 0, near: 1 },
+    { t: 'box', at: [-1,7.12,-14.57], size: [21.4,0.26,0.24], color: 'cda350', deg: 0, near: 1 },
+    {
+      t: 'boxes',
+      color: 'cda350',
+      at: [[-11.55,5.25,-14.57,0.26,1.9,0.26,0],[-8.536,5.25,-14.57,0.26,1.9,0.26,0],[-5.521,5.25,-14.57,0.26,1.9,0.26,0],[-2.507,5.25,-14.57,0.26,1.9,0.26,0],[0.507,5.25,-14.57,0.26,1.9,0.26,0],[3.521,5.25,-14.57,0.26,1.9,0.26,0],[6.536,5.25,-14.57,0.26,1.9,0.26,0],[9.55,5.25,-14.57,0.26,1.9,0.26,0]],
+      near: 1
+    },
+    {
+      t: 'boxes',
+      color: 'cda350',
+      at: [[-11.55,6.92,-14.57,0.9,0.2,0.22,0],[-8.536,6.92,-14.57,0.9,0.2,0.22,0],[-5.521,6.92,-14.57,0.9,0.2,0.22,0],[-2.507,6.92,-14.57,0.9,0.2,0.22,0],[0.507,6.92,-14.57,0.9,0.2,0.22,0],[3.521,6.92,-14.57,0.9,0.2,0.22,0],[6.536,6.92,-14.57,0.9,0.2,0.22,0],[9.55,6.92,-14.57,0.9,0.2,0.22,0]],
+      near: 3
+    },
+    {
+      t: 'rods',
+      color: '6d5233',
+      lines: [[[-11.7,6.2,-14.57],[9.7,6.2,-14.57],0.035],[[-11.7,5.4,-14.57],[9.7,5.4,-14.57],0.03]],
+      near: 2
+    },
+    {
+      t: 'rods',
+      color: '6d5233',
+      lines: [
+        [[-11.475,5.25,-14.57],[-11.475,6.2,-14.57],0.018],
+        [[-11.025,5.25,-14.57],[-11.025,6.2,-14.57],0.018],
+        [[-10.575,5.25,-14.57],[-10.575,6.2,-14.57],0.018],
+        [[-10.125,5.25,-14.57],[-10.125,6.2,-14.57],0.018],
+        [[-9.675,5.25,-14.57],[-9.675,6.2,-14.57],0.018],
+        [[-9.225,5.25,-14.57],[-9.225,6.2,-14.57],0.018],
+        [[-8.775,5.25,-14.57],[-8.775,6.2,-14.57],0.018],
+        [[-8.325,5.25,-14.57],[-8.325,6.2,-14.57],0.018],
+        [[-7.875,5.25,-14.57],[-7.875,6.2,-14.57],0.018],
+        [[-7.425,5.25,-14.57],[-7.425,6.2,-14.57],0.018],
+        [[-6.975,5.25,-14.57],[-6.975,6.2,-14.57],0.018],
+        [[-6.525,5.25,-14.57],[-6.525,6.2,-14.57],0.018],
+        [[-6.075,5.25,-14.57],[-6.075,6.2,-14.57],0.018],
+        [[-5.625,5.25,-14.57],[-5.625,6.2,-14.57],0.018],
+        [[-5.175,5.25,-14.57],[-5.175,6.2,-14.57],0.018],
+        [[-4.725,5.25,-14.57],[-4.725,6.2,-14.57],0.018],
+        [[-4.275,5.25,-14.57],[-4.275,6.2,-14.57],0.018],
+        [[-3.825,5.25,-14.57],[-3.825,6.2,-14.57],0.018],
+        [[-3.375,5.25,-14.57],[-3.375,6.2,-14.57],0.018],
+        [[-2.925,5.25,-14.57],[-2.925,6.2,-14.57],0.018],
+        [[-2.475,5.25,-14.57],[-2.475,6.2,-14.57],0.018],
+        [[-2.025,5.25,-14.57],[-2.025,6.2,-14.57],0.018],
+        [[-1.575,5.25,-14.57],[-1.575,6.2,-14.57],0.018],
+        [[-1.125,5.25,-14.57],[-1.125,6.2,-14.57],0.018],
+        [[-0.675,5.25,-14.57],[-0.675,6.2,-14.57],0.018],
+        [[-0.225,5.25,-14.57],[-0.225,6.2,-14.57],0.018],
+        [[0.225,5.25,-14.57],[0.225,6.2,-14.57],0.018],
+        [[0.675,5.25,-14.57],[0.675,6.2,-14.57],0.018],
+        [[1.125,5.25,-14.57],[1.125,6.2,-14.57],0.018],
+        [[1.575,5.25,-14.57],[1.575,6.2,-14.57],0.018],
+        [[2.025,5.25,-14.57],[2.025,6.2,-14.57],0.018],
+        [[2.475,5.25,-14.57],[2.475,6.2,-14.57],0.018],
+        [[2.925,5.25,-14.57],[2.925,6.2,-14.57],0.018],
+        [[3.375,5.25,-14.57],[3.375,6.2,-14.57],0.018],
+        [[3.825,5.25,-14.57],[3.825,6.2,-14.57],0.018],
+        [[4.275,5.25,-14.57],[4.275,6.2,-14.57],0.018],
+        [[4.725,5.25,-14.57],[4.725,6.2,-14.57],0.018],
+        [[5.175,5.25,-14.57],[5.175,6.2,-14.57],0.018],
+        [[5.625,5.25,-14.57],[5.625,6.2,-14.57],0.018],
+        [[6.075,5.25,-14.57],[6.075,6.2,-14.57],0.018],
+        [[6.525,5.25,-14.57],[6.525,6.2,-14.57],0.018],
+        [[6.975,5.25,-14.57],[6.975,6.2,-14.57],0.018],
+        [[7.425,5.25,-14.57],[7.425,6.2,-14.57],0.018],
+        [[7.875,5.25,-14.57],[7.875,6.2,-14.57],0.018],
+        [[8.325,5.25,-14.57],[8.325,6.2,-14.57],0.018],
+        [[8.775,5.25,-14.57],[8.775,6.2,-14.57],0.018],
+        [[9.225,5.25,-14.57],[9.225,6.2,-14.57],0.018],
+        [[9.675,5.25,-14.57],[9.675,6.2,-14.57],0.018]
+      ],
+      near: 3
+    },
+    {
+      t: 'boxes',
+      color: '7d8790',
+      at: [[-10.171,2.1,-16.67,1,2.1,0.08,0],[-7.114,2.1,-16.67,1,2.1,0.08,0],[-4.057,2.1,-16.67,1,2.1,0.08,0],[-1,2.1,-16.67,1,2.1,0.08,0],[2.057,2.1,-16.67,1,2.1,0.08,0],[5.114,2.1,-16.67,1,2.1,0.08,0],[8.171,2.1,-16.67,1,2.1,0.08,0]],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: '6a4b34',
+      at: [[-10.171,5.3,-16.67,0.95,1.7,0.08,0],[-7.114,5.3,-16.67,0.95,1.7,0.08,0],[-4.057,5.3,-16.67,0.95,1.7,0.08,0],[-1,5.3,-16.67,0.95,1.7,0.08,0],[2.057,5.3,-16.67,0.95,1.7,0.08,0],[5.114,5.3,-16.67,0.95,1.7,0.08,0],[8.171,5.3,-16.67,0.95,1.7,0.08,0]],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'roof',
+      color: 'b0604a',
+      faces: [
+        [[9.7,8.35,16.6],[9.7,7.45,13.8],[-11.7,7.45,13.8],[-11.7,8.35,16.6]],
+        [[-11.7,7.3,13.8],[-11.7,7.45,13.8],[9.7,7.45,13.8],[9.7,7.3,13.8]]
+      ]
+    },
+    { t: 'box', at: [-1,4.95,15.375], size: [21.4,0.3,2.25], color: 'b59550', deg: 180, near: 1 },
+    { t: 'box', at: [-1,7.12,14.37], size: [21.4,0.26,0.24], color: 'cda350', deg: 180, near: 1 },
+    {
+      t: 'boxes',
+      color: 'cda350',
+      at: [[9.55,5.25,14.37,0.26,1.9,0.26,180],[6.536,5.25,14.37,0.26,1.9,0.26,180],[3.521,5.25,14.37,0.26,1.9,0.26,180],[0.507,5.25,14.37,0.26,1.9,0.26,180],[-2.507,5.25,14.37,0.26,1.9,0.26,180],[-5.521,5.25,14.37,0.26,1.9,0.26,180],[-8.536,5.25,14.37,0.26,1.9,0.26,180],[-11.55,5.25,14.37,0.26,1.9,0.26,180]],
+      near: 1
+    },
+    {
+      t: 'boxes',
+      color: 'cda350',
+      at: [[9.55,6.92,14.37,0.9,0.2,0.22,180],[6.536,6.92,14.37,0.9,0.2,0.22,180],[3.521,6.92,14.37,0.9,0.2,0.22,180],[0.507,6.92,14.37,0.9,0.2,0.22,180],[-2.507,6.92,14.37,0.9,0.2,0.22,180],[-5.521,6.92,14.37,0.9,0.2,0.22,180],[-8.536,6.92,14.37,0.9,0.2,0.22,180],[-11.55,6.92,14.37,0.9,0.2,0.22,180]],
+      near: 3
+    },
+    {
+      t: 'rods',
+      color: '6d5233',
+      lines: [[[9.7,6.2,14.37],[-11.7,6.2,14.37],0.035],[[9.7,5.4,14.37],[-11.7,5.4,14.37],0.03]],
+      near: 2
+    },
+    {
+      t: 'rods',
+      color: '6d5233',
+      lines: [
+        [[9.475,5.25,14.37],[9.475,6.2,14.37],0.018],
+        [[9.025,5.25,14.37],[9.025,6.2,14.37],0.018],
+        [[8.575,5.25,14.37],[8.575,6.2,14.37],0.018],
+        [[8.125,5.25,14.37],[8.125,6.2,14.37],0.018],
+        [[7.675,5.25,14.37],[7.675,6.2,14.37],0.018],
+        [[7.225,5.25,14.37],[7.225,6.2,14.37],0.018],
+        [[6.775,5.25,14.37],[6.775,6.2,14.37],0.018],
+        [[6.325,5.25,14.37],[6.325,6.2,14.37],0.018],
+        [[5.875,5.25,14.37],[5.875,6.2,14.37],0.018],
+        [[5.425,5.25,14.37],[5.425,6.2,14.37],0.018],
+        [[4.975,5.25,14.37],[4.975,6.2,14.37],0.018],
+        [[4.525,5.25,14.37],[4.525,6.2,14.37],0.018],
+        [[4.075,5.25,14.37],[4.075,6.2,14.37],0.018],
+        [[3.625,5.25,14.37],[3.625,6.2,14.37],0.018],
+        [[3.175,5.25,14.37],[3.175,6.2,14.37],0.018],
+        [[2.725,5.25,14.37],[2.725,6.2,14.37],0.018],
+        [[2.275,5.25,14.37],[2.275,6.2,14.37],0.018],
+        [[1.825,5.25,14.37],[1.825,6.2,14.37],0.018],
+        [[1.375,5.25,14.37],[1.375,6.2,14.37],0.018],
+        [[0.925,5.25,14.37],[0.925,6.2,14.37],0.018],
+        [[0.475,5.25,14.37],[0.475,6.2,14.37],0.018],
+        [[0.025,5.25,14.37],[0.025,6.2,14.37],0.018],
+        [[-0.425,5.25,14.37],[-0.425,6.2,14.37],0.018],
+        [[-0.875,5.25,14.37],[-0.875,6.2,14.37],0.018],
+        [[-1.325,5.25,14.37],[-1.325,6.2,14.37],0.018],
+        [[-1.775,5.25,14.37],[-1.775,6.2,14.37],0.018],
+        [[-2.225,5.25,14.37],[-2.225,6.2,14.37],0.018],
+        [[-2.675,5.25,14.37],[-2.675,6.2,14.37],0.018],
+        [[-3.125,5.25,14.37],[-3.125,6.2,14.37],0.018],
+        [[-3.575,5.25,14.37],[-3.575,6.2,14.37],0.018],
+        [[-4.025,5.25,14.37],[-4.025,6.2,14.37],0.018],
+        [[-4.475,5.25,14.37],[-4.475,6.2,14.37],0.018],
+        [[-4.925,5.25,14.37],[-4.925,6.2,14.37],0.018],
+        [[-5.375,5.25,14.37],[-5.375,6.2,14.37],0.018],
+        [[-5.825,5.25,14.37],[-5.825,6.2,14.37],0.018],
+        [[-6.275,5.25,14.37],[-6.275,6.2,14.37],0.018],
+        [[-6.725,5.25,14.37],[-6.725,6.2,14.37],0.018],
+        [[-7.175,5.25,14.37],[-7.175,6.2,14.37],0.018],
+        [[-7.625,5.25,14.37],[-7.625,6.2,14.37],0.018],
+        [[-8.075,5.25,14.37],[-8.075,6.2,14.37],0.018],
+        [[-8.525,5.25,14.37],[-8.525,6.2,14.37],0.018],
+        [[-8.975,5.25,14.37],[-8.975,6.2,14.37],0.018],
+        [[-9.425,5.25,14.37],[-9.425,6.2,14.37],0.018],
+        [[-9.875,5.25,14.37],[-9.875,6.2,14.37],0.018],
+        [[-10.325,5.25,14.37],[-10.325,6.2,14.37],0.018],
+        [[-10.775,5.25,14.37],[-10.775,6.2,14.37],0.018],
+        [[-11.225,5.25,14.37],[-11.225,6.2,14.37],0.018],
+        [[-11.675,5.25,14.37],[-11.675,6.2,14.37],0.018]
+      ],
+      near: 3
+    },
+    {
+      t: 'boxes',
+      color: '7d8790',
+      at: [[8.171,2.1,16.47,1,2.1,0.08,180],[5.114,2.1,16.47,1,2.1,0.08,180],[2.057,2.1,16.47,1,2.1,0.08,180],[-1,2.1,16.47,1,2.1,0.08,180],[-4.057,2.1,16.47,1,2.1,0.08,180],[-7.114,2.1,16.47,1,2.1,0.08,180],[-10.171,2.1,16.47,1,2.1,0.08,180]],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: '6a4b34',
+      at: [[8.171,5.3,16.47,0.95,1.7,0.08,180],[5.114,5.3,16.47,0.95,1.7,0.08,180],[2.057,5.3,16.47,0.95,1.7,0.08,180],[-1,5.3,16.47,0.95,1.7,0.08,180],[-4.057,5.3,16.47,0.95,1.7,0.08,180],[-7.114,5.3,16.47,0.95,1.7,0.08,180],[-10.171,5.3,16.47,0.95,1.7,0.08,180]],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'roof',
+      color: 'b0604a',
+      faces: [
+        [[12.3,8.35,-14.3],[9.5,7.45,-14.3],[9.5,7.45,14.3],[12.3,8.35,14.3]],
+        [[9.5,7.3,14.3],[9.5,7.45,14.3],[9.5,7.45,-14.3],[9.5,7.3,-14.3]]
+      ]
+    },
+    { t: 'box', at: [11.075,4.95,0], size: [28.6,0.3,2.25], color: 'b59550', deg: 90, near: 1 },
+    { t: 'box', at: [10.07,7.12,0], size: [28.6,0.26,0.24], color: 'cda350', deg: 90, near: 1 },
+    {
+      t: 'boxes',
+      color: 'cda350',
+      at: [[10.07,5.25,-14.15,0.26,1.9,0.26,90],[10.07,5.25,-11.32,0.26,1.9,0.26,90],[10.07,5.25,-8.49,0.26,1.9,0.26,90],[10.07,5.25,-5.66,0.26,1.9,0.26,90],[10.07,5.25,-2.83,0.26,1.9,0.26,90],[10.07,5.25,0,0.26,1.9,0.26,90],[10.07,5.25,2.83,0.26,1.9,0.26,90],[10.07,5.25,5.66,0.26,1.9,0.26,90],[10.07,5.25,8.49,0.26,1.9,0.26,90],[10.07,5.25,11.32,0.26,1.9,0.26,90],[10.07,5.25,14.15,0.26,1.9,0.26,90]],
+      near: 1
+    },
+    {
+      t: 'boxes',
+      color: 'cda350',
+      at: [[10.07,6.92,-14.15,0.9,0.2,0.22,90],[10.07,6.92,-11.32,0.9,0.2,0.22,90],[10.07,6.92,-8.49,0.9,0.2,0.22,90],[10.07,6.92,-5.66,0.9,0.2,0.22,90],[10.07,6.92,-2.83,0.9,0.2,0.22,90],[10.07,6.92,0,0.9,0.2,0.22,90],[10.07,6.92,2.83,0.9,0.2,0.22,90],[10.07,6.92,5.66,0.9,0.2,0.22,90],[10.07,6.92,8.49,0.9,0.2,0.22,90],[10.07,6.92,11.32,0.9,0.2,0.22,90],[10.07,6.92,14.15,0.9,0.2,0.22,90]],
+      near: 3
+    },
+    {
+      t: 'rods',
+      color: '6d5233',
+      lines: [[[10.07,6.2,-14.3],[10.07,6.2,14.3],0.035],[[10.07,5.4,-14.3],[10.07,5.4,14.3],0.03]],
+      near: 2
+    },
+    {
+      t: 'rods',
+      color: '6d5233',
+      lines: [
+        [[10.07,5.25,-14.075],[10.07,6.2,-14.075],0.018],
+        [[10.07,5.25,-13.625],[10.07,6.2,-13.625],0.018],
+        [[10.07,5.25,-13.175],[10.07,6.2,-13.175],0.018],
+        [[10.07,5.25,-12.725],[10.07,6.2,-12.725],0.018],
+        [[10.07,5.25,-12.275],[10.07,6.2,-12.275],0.018],
+        [[10.07,5.25,-11.825],[10.07,6.2,-11.825],0.018],
+        [[10.07,5.25,-11.375],[10.07,6.2,-11.375],0.018],
+        [[10.07,5.25,-10.925],[10.07,6.2,-10.925],0.018],
+        [[10.07,5.25,-10.475],[10.07,6.2,-10.475],0.018],
+        [[10.07,5.25,-10.025],[10.07,6.2,-10.025],0.018],
+        [[10.07,5.25,-9.575],[10.07,6.2,-9.575],0.018],
+        [[10.07,5.25,-9.125],[10.07,6.2,-9.125],0.018],
+        [[10.07,5.25,-8.675],[10.07,6.2,-8.675],0.018],
+        [[10.07,5.25,-8.225],[10.07,6.2,-8.225],0.018],
+        [[10.07,5.25,-7.775],[10.07,6.2,-7.775],0.018],
+        [[10.07,5.25,-7.325],[10.07,6.2,-7.325],0.018],
+        [[10.07,5.25,-6.875],[10.07,6.2,-6.875],0.018],
+        [[10.07,5.25,-6.425],[10.07,6.2,-6.425],0.018],
+        [[10.07,5.25,-5.975],[10.07,6.2,-5.975],0.018],
+        [[10.07,5.25,-5.525],[10.07,6.2,-5.525],0.018],
+        [[10.07,5.25,-5.075],[10.07,6.2,-5.075],0.018],
+        [[10.07,5.25,-4.625],[10.07,6.2,-4.625],0.018],
+        [[10.07,5.25,-4.175],[10.07,6.2,-4.175],0.018],
+        [[10.07,5.25,-3.725],[10.07,6.2,-3.725],0.018],
+        [[10.07,5.25,-3.275],[10.07,6.2,-3.275],0.018],
+        [[10.07,5.25,-2.825],[10.07,6.2,-2.825],0.018],
+        [[10.07,5.25,-2.375],[10.07,6.2,-2.375],0.018],
+        [[10.07,5.25,-1.925],[10.07,6.2,-1.925],0.018],
+        [[10.07,5.25,-1.475],[10.07,6.2,-1.475],0.018],
+        [[10.07,5.25,-1.025],[10.07,6.2,-1.025],0.018],
+        [[10.07,5.25,-0.575],[10.07,6.2,-0.575],0.018],
+        [[10.07,5.25,-0.125],[10.07,6.2,-0.125],0.018],
+        [[10.07,5.25,0.325],[10.07,6.2,0.325],0.018],
+        [[10.07,5.25,0.775],[10.07,6.2,0.775],0.018],
+        [[10.07,5.25,1.225],[10.07,6.2,1.225],0.018],
+        [[10.07,5.25,1.675],[10.07,6.2,1.675],0.018],
+        [[10.07,5.25,2.125],[10.07,6.2,2.125],0.018],
+        [[10.07,5.25,2.575],[10.07,6.2,2.575],0.018],
+        [[10.07,5.25,3.025],[10.07,6.2,3.025],0.018],
+        [[10.07,5.25,3.475],[10.07,6.2,3.475],0.018],
+        [[10.07,5.25,3.925],[10.07,6.2,3.925],0.018],
+        [[10.07,5.25,4.375],[10.07,6.2,4.375],0.018],
+        [[10.07,5.25,4.825],[10.07,6.2,4.825],0.018],
+        [[10.07,5.25,5.275],[10.07,6.2,5.275],0.018],
+        [[10.07,5.25,5.725],[10.07,6.2,5.725],0.018],
+        [[10.07,5.25,6.175],[10.07,6.2,6.175],0.018],
+        [[10.07,5.25,6.625],[10.07,6.2,6.625],0.018],
+        [[10.07,5.25,7.075],[10.07,6.2,7.075],0.018],
+        [[10.07,5.25,7.525],[10.07,6.2,7.525],0.018],
+        [[10.07,5.25,7.975],[10.07,6.2,7.975],0.018],
+        [[10.07,5.25,8.425],[10.07,6.2,8.425],0.018],
+        [[10.07,5.25,8.875],[10.07,6.2,8.875],0.018],
+        [[10.07,5.25,9.325],[10.07,6.2,9.325],0.018],
+        [[10.07,5.25,9.775],[10.07,6.2,9.775],0.018],
+        [[10.07,5.25,10.225],[10.07,6.2,10.225],0.018],
+        [[10.07,5.25,10.675],[10.07,6.2,10.675],0.018],
+        [[10.07,5.25,11.125],[10.07,6.2,11.125],0.018],
+        [[10.07,5.25,11.575],[10.07,6.2,11.575],0.018],
+        [[10.07,5.25,12.025],[10.07,6.2,12.025],0.018],
+        [[10.07,5.25,12.475],[10.07,6.2,12.475],0.018],
+        [[10.07,5.25,12.925],[10.07,6.2,12.925],0.018],
+        [[10.07,5.25,13.375],[10.07,6.2,13.375],0.018],
+        [[10.07,5.25,13.825],[10.07,6.2,13.825],0.018],
+        [[10.07,5.25,14.275],[10.07,6.2,14.275],0.018]
+      ],
+      near: 3
+    },
+    {
+      t: 'boxes',
+      color: '7d8790',
+      at: [[12.17,2.1,-12.87,1,2.1,0.08,90],[12.17,2.1,-10.01,1,2.1,0.08,90],[12.17,2.1,-7.15,1,2.1,0.08,90],[12.17,2.1,-4.29,1,2.1,0.08,90],[12.17,2.1,-1.43,1,2.1,0.08,90],[12.17,2.1,1.43,1,2.1,0.08,90],[12.17,2.1,4.29,1,2.1,0.08,90],[12.17,2.1,7.15,1,2.1,0.08,90],[12.17,2.1,10.01,1,2.1,0.08,90],[12.17,2.1,12.87,1,2.1,0.08,90]],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: '6a4b34',
+      at: [[12.17,5.3,-12.87,0.95,1.7,0.08,90],[12.17,5.3,-10.01,0.95,1.7,0.08,90],[12.17,5.3,-7.15,0.95,1.7,0.08,90],[12.17,5.3,-4.29,0.95,1.7,0.08,90],[12.17,5.3,-1.43,0.95,1.7,0.08,90],[12.17,5.3,1.43,0.95,1.7,0.08,90],[12.17,5.3,4.29,0.95,1.7,0.08,90],[12.17,5.3,7.15,0.95,1.7,0.08,90],[12.17,5.3,10.01,0.95,1.7,0.08,90],[12.17,5.3,12.87,0.95,1.7,0.08,90]],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'roof',
+      color: 'b0604a',
+      faces: [
+        [[-17.3,8.35,14.3],[-11.35,7.45,14.3],[-11.35,7.45,-14.3],[-17.3,8.35,-14.3]],
+        [[-11.35,7.3,-14.3],[-11.35,7.45,-14.3],[-11.35,7.45,14.3],[-11.35,7.3,14.3]]
+      ]
+    },
+    { t: 'box', at: [-14.5,4.95,0], size: [28.6,0.3,5.4], color: 'b59550', deg: -90, near: 1 },
+    { t: 'box', at: [-11.92,7.12,0], size: [28.6,0.26,0.24], color: 'cda350', deg: -90, near: 1 },
+    {
+      t: 'boxes',
+      color: 'cda350',
+      at: [[-11.92,5.25,14.15,0.26,1.9,0.26,-90],[-11.92,5.25,11.32,0.26,1.9,0.26,-90],[-11.92,5.25,8.49,0.26,1.9,0.26,-90],[-11.92,5.25,5.66,0.26,1.9,0.26,-90],[-11.92,5.25,2.83,0.26,1.9,0.26,-90],[-11.92,5.25,0,0.26,1.9,0.26,-90],[-11.92,5.25,-2.83,0.26,1.9,0.26,-90],[-11.92,5.25,-5.66,0.26,1.9,0.26,-90],[-11.92,5.25,-8.49,0.26,1.9,0.26,-90],[-11.92,5.25,-11.32,0.26,1.9,0.26,-90],[-11.92,5.25,-14.15,0.26,1.9,0.26,-90]],
+      near: 1
+    },
+    {
+      t: 'boxes',
+      color: 'cda350',
+      at: [[-11.92,6.92,14.15,0.9,0.2,0.22,-90],[-11.92,6.92,11.32,0.9,0.2,0.22,-90],[-11.92,6.92,8.49,0.9,0.2,0.22,-90],[-11.92,6.92,5.66,0.9,0.2,0.22,-90],[-11.92,6.92,2.83,0.9,0.2,0.22,-90],[-11.92,6.92,0,0.9,0.2,0.22,-90],[-11.92,6.92,-2.83,0.9,0.2,0.22,-90],[-11.92,6.92,-5.66,0.9,0.2,0.22,-90],[-11.92,6.92,-8.49,0.9,0.2,0.22,-90],[-11.92,6.92,-11.32,0.9,0.2,0.22,-90],[-11.92,6.92,-14.15,0.9,0.2,0.22,-90]],
+      near: 3
+    },
+    {
+      t: 'rods',
+      color: '6d5233',
+      lines: [[[-11.92,6.2,14.3],[-11.92,6.2,-14.3],0.035],[[-11.92,5.4,14.3],[-11.92,5.4,-14.3],0.03]],
+      near: 2
+    },
+    {
+      t: 'rods',
+      color: '6d5233',
+      lines: [
+        [[-11.92,5.25,14.075],[-11.92,6.2,14.075],0.018],
+        [[-11.92,5.25,13.625],[-11.92,6.2,13.625],0.018],
+        [[-11.92,5.25,13.175],[-11.92,6.2,13.175],0.018],
+        [[-11.92,5.25,12.725],[-11.92,6.2,12.725],0.018],
+        [[-11.92,5.25,12.275],[-11.92,6.2,12.275],0.018],
+        [[-11.92,5.25,11.825],[-11.92,6.2,11.825],0.018],
+        [[-11.92,5.25,11.375],[-11.92,6.2,11.375],0.018],
+        [[-11.92,5.25,10.925],[-11.92,6.2,10.925],0.018],
+        [[-11.92,5.25,10.475],[-11.92,6.2,10.475],0.018],
+        [[-11.92,5.25,10.025],[-11.92,6.2,10.025],0.018],
+        [[-11.92,5.25,9.575],[-11.92,6.2,9.575],0.018],
+        [[-11.92,5.25,9.125],[-11.92,6.2,9.125],0.018],
+        [[-11.92,5.25,8.675],[-11.92,6.2,8.675],0.018],
+        [[-11.92,5.25,8.225],[-11.92,6.2,8.225],0.018],
+        [[-11.92,5.25,7.775],[-11.92,6.2,7.775],0.018],
+        [[-11.92,5.25,7.325],[-11.92,6.2,7.325],0.018],
+        [[-11.92,5.25,6.875],[-11.92,6.2,6.875],0.018],
+        [[-11.92,5.25,6.425],[-11.92,6.2,6.425],0.018],
+        [[-11.92,5.25,5.975],[-11.92,6.2,5.975],0.018],
+        [[-11.92,5.25,5.525],[-11.92,6.2,5.525],0.018],
+        [[-11.92,5.25,5.075],[-11.92,6.2,5.075],0.018],
+        [[-11.92,5.25,4.625],[-11.92,6.2,4.625],0.018],
+        [[-11.92,5.25,4.175],[-11.92,6.2,4.175],0.018],
+        [[-11.92,5.25,3.725],[-11.92,6.2,3.725],0.018],
+        [[-11.92,5.25,3.275],[-11.92,6.2,3.275],0.018],
+        [[-11.92,5.25,2.825],[-11.92,6.2,2.825],0.018],
+        [[-11.92,5.25,2.375],[-11.92,6.2,2.375],0.018],
+        [[-11.92,5.25,1.925],[-11.92,6.2,1.925],0.018],
+        [[-11.92,5.25,1.475],[-11.92,6.2,1.475],0.018],
+        [[-11.92,5.25,1.025],[-11.92,6.2,1.025],0.018],
+        [[-11.92,5.25,0.575],[-11.92,6.2,0.575],0.018],
+        [[-11.92,5.25,0.125],[-11.92,6.2,0.125],0.018],
+        [[-11.92,5.25,-0.325],[-11.92,6.2,-0.325],0.018],
+        [[-11.92,5.25,-0.775],[-11.92,6.2,-0.775],0.018],
+        [[-11.92,5.25,-1.225],[-11.92,6.2,-1.225],0.018],
+        [[-11.92,5.25,-1.675],[-11.92,6.2,-1.675],0.018],
+        [[-11.92,5.25,-2.125],[-11.92,6.2,-2.125],0.018],
+        [[-11.92,5.25,-2.575],[-11.92,6.2,-2.575],0.018],
+        [[-11.92,5.25,-3.025],[-11.92,6.2,-3.025],0.018],
+        [[-11.92,5.25,-3.475],[-11.92,6.2,-3.475],0.018],
+        [[-11.92,5.25,-3.925],[-11.92,6.2,-3.925],0.018],
+        [[-11.92,5.25,-4.375],[-11.92,6.2,-4.375],0.018],
+        [[-11.92,5.25,-4.825],[-11.92,6.2,-4.825],0.018],
+        [[-11.92,5.25,-5.275],[-11.92,6.2,-5.275],0.018],
+        [[-11.92,5.25,-5.725],[-11.92,6.2,-5.725],0.018],
+        [[-11.92,5.25,-6.175],[-11.92,6.2,-6.175],0.018],
+        [[-11.92,5.25,-6.625],[-11.92,6.2,-6.625],0.018],
+        [[-11.92,5.25,-7.075],[-11.92,6.2,-7.075],0.018],
+        [[-11.92,5.25,-7.525],[-11.92,6.2,-7.525],0.018],
+        [[-11.92,5.25,-7.975],[-11.92,6.2,-7.975],0.018],
+        [[-11.92,5.25,-8.425],[-11.92,6.2,-8.425],0.018],
+        [[-11.92,5.25,-8.875],[-11.92,6.2,-8.875],0.018],
+        [[-11.92,5.25,-9.325],[-11.92,6.2,-9.325],0.018],
+        [[-11.92,5.25,-9.775],[-11.92,6.2,-9.775],0.018],
+        [[-11.92,5.25,-10.225],[-11.92,6.2,-10.225],0.018],
+        [[-11.92,5.25,-10.675],[-11.92,6.2,-10.675],0.018],
+        [[-11.92,5.25,-11.125],[-11.92,6.2,-11.125],0.018],
+        [[-11.92,5.25,-11.575],[-11.92,6.2,-11.575],0.018],
+        [[-11.92,5.25,-12.025],[-11.92,6.2,-12.025],0.018],
+        [[-11.92,5.25,-12.475],[-11.92,6.2,-12.475],0.018],
+        [[-11.92,5.25,-12.925],[-11.92,6.2,-12.925],0.018],
+        [[-11.92,5.25,-13.375],[-11.92,6.2,-13.375],0.018],
+        [[-11.92,5.25,-13.825],[-11.92,6.2,-13.825],0.018],
+        [[-11.92,5.25,-14.275],[-11.92,6.2,-14.275],0.018]
+      ],
+      near: 3
+    },
+    {
+      t: 'boxes',
+      color: '7d8790',
+      at: [[-17.17,2.1,12.87,1,2.1,0.08,-90],[-17.17,2.1,10.01,1,2.1,0.08,-90],[-17.17,2.1,7.15,1,2.1,0.08,-90],[-17.17,2.1,4.29,1,2.1,0.08,-90],[-17.17,2.1,1.43,1,2.1,0.08,-90],[-17.17,2.1,-1.43,1,2.1,0.08,-90],[-17.17,2.1,-4.29,1,2.1,0.08,-90],[-17.17,2.1,-7.15,1,2.1,0.08,-90],[-17.17,2.1,-10.01,1,2.1,0.08,-90],[-17.17,2.1,-12.87,1,2.1,0.08,-90]],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: '6a4b34',
+      at: [[-17.17,5.3,12.87,0.95,1.7,0.08,-90],[-17.17,5.3,10.01,0.95,1.7,0.08,-90],[-17.17,5.3,7.15,0.95,1.7,0.08,-90],[-17.17,5.3,4.29,0.95,1.7,0.08,-90],[-17.17,5.3,1.43,0.95,1.7,0.08,-90],[-17.17,5.3,-1.43,0.95,1.7,0.08,-90],[-17.17,5.3,-4.29,0.95,1.7,0.08,-90],[-17.17,5.3,-7.15,0.95,1.7,0.08,-90],[-17.17,5.3,-10.01,0.95,1.7,0.08,-90],[-17.17,5.3,-12.87,0.95,1.7,0.08,-90]],
+      near: 2
+    },
+    { t: 'door', mass: 10, edge: 0, x: 24.8, w: 2.8, h: 3.4, head: 'round', surround: 'arch', color: '5b3524' },
+    {
+      t: 'chimneys',
+      at: [[-8,-23,11.6,0.7,0.7],[14,-23,11.6,0.7,0.7],[-8,23,11.6,0.7,0.7],[6,23,11.6,0.7,0.7],[18,6,11.6,0.7,0.7],[18,-8,11.6,0.7,0.7]],
+      pots: 0,
+      near: 1
+    },
+    {
+      t: 'boxes',
+      color: '33342f',
+      at: [[4.6,13.8,-27.5,0.081,1.35,0.081,0],[4.6,14.610000000000001,-27.5,0.7200000000000001,0.081,0.081,0]],
+      near: 1
+    },
+    { t: 'boxes', color: '33342f', at: [[0.2,14.7,-1.5,0.09,1.5,0.09,0],[0.2,15.6,-1.5,0.8,0.09,0.09,0]], near: 1 },
+    { t: 'door', mass: 14, edge: 2, w: 1.7, h: 2.9, head: 'round', surround: 'arch', color: '5b3524' },
+    {
+      t: 'turned',
+      at: [39.464,44.493],
+      layers: [[14.4,2.6518608907163657],[17.35,2.6518608907163657]],
+      color: 'b89777',
+      n: 8,
+      deg: 43.5,
+      slot: 'wall2'
+    },
+    {
+      t: 'turned',
+      at: [39.464,44.493],
+      layers: [[17.3,2.7817479547514528],[17.42,3.1930569908625626],[18.85,0.1]],
+      color: 'b0604a',
+      n: 8,
+      deg: 43.5,
+      slot: 'roof'
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[37.968,16.35,46.564],[38.08,16.35,46.607],[38.025,16.57,46.586],[37.928,16.509999999999998,46.549]],
+        [[37.928,16.509999999999998,46.549],[38.025,16.57,46.586],[37.875,16.731,46.529],[37.819,16.627,46.507]],
+        [[37.819,16.627,46.507],[37.875,16.731,46.529],[37.669,16.79,46.45],[37.669,16.67,46.45]],
+        [[37.669,16.67,46.45],[37.669,16.79,46.45],[37.464,16.731,46.371],[37.52,16.627,46.392]],
+        [[37.52,16.627,46.392],[37.464,16.731,46.371],[37.314,16.57,46.313],[37.411,16.509999999999998,46.35]],
+        [[37.411,16.509999999999998,46.35],[37.314,16.57,46.313],[37.259,16.35,46.292],[37.371,16.35,46.335]]
+      ],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[39.787,16.35,47.263],[39.899,16.35,47.306],[39.844,16.57,47.285],[39.747,16.509999999999998,47.247]],
+        [[39.747,16.509999999999998,47.247],[39.844,16.57,47.285],[39.694,16.731,47.227],[39.638,16.627,47.205]],
+        [[39.638,16.627,47.205],[39.694,16.731,47.227],[39.488,16.79,47.148],[39.488,16.67,47.148]],
+        [[39.488,16.67,47.148],[39.488,16.79,47.148],[39.283,16.731,47.069],[39.339,16.627,47.091]],
+        [[39.339,16.627,47.091],[39.283,16.731,47.069],[39.133,16.57,47.012],[39.23,16.509999999999998,47.049]],
+        [[39.23,16.509999999999998,47.049],[39.133,16.57,47.012],[39.078,16.35,46.99],[39.19,16.35,47.033]]
+      ],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: 'd2b795',
+      at: [[37.66,15.1,46.446,0.1,1.3,0.08,21],[38.579,15.1,46.799,0.1,1.3,0.08,21]],
+      near: 2
+    },
+    { t: 'box', at: [38.124,15.15,46.624], size: [0.24,1.15,0.06], color: '2b2a28', deg: 21, near: 1 },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[36.941,16.35,44.9],[36.99,16.35,45.01],[36.966,16.57,44.956],[36.924,16.509999999999998,44.861]],
+        [[36.924,16.509999999999998,44.861],[36.966,16.57,44.956],[36.901,16.731,44.809],[36.876,16.627,44.754]],
+        [[36.876,16.627,44.754],[36.901,16.731,44.809],[36.811,16.79,44.608],[36.811,16.67,44.608]],
+        [[36.811,16.67,44.608],[36.811,16.79,44.608],[36.722,16.731,44.407],[36.746,16.627,44.461]],
+        [[36.746,16.627,44.461],[36.722,16.731,44.407],[36.656,16.57,44.26],[36.699,16.509999999999998,44.354]],
+        [[36.699,16.509999999999998,44.354],[36.656,16.57,44.26],[36.632,16.35,44.206],[36.681,16.35,44.315]]
+      ],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[37.734,16.35,46.68],[37.783,16.35,46.79],[37.759,16.57,46.736],[37.717,16.509999999999998,46.641]],
+        [[37.717,16.509999999999998,46.641],[37.759,16.57,46.736],[37.693,16.731,46.589],[37.669,16.627,46.534]],
+        [[37.669,16.627,46.534],[37.693,16.731,46.589],[37.604,16.79,46.388],[37.604,16.67,46.388]],
+        [[37.604,16.67,46.388],[37.604,16.79,46.388],[37.514,16.731,46.187],[37.539,16.627,46.241]],
+        [[37.539,16.627,46.241],[37.514,16.731,46.187],[37.449,16.57,46.04],[37.491,16.509999999999998,46.134]],
+        [[37.491,16.509999999999998,46.134],[37.449,16.57,46.04],[37.425,16.35,45.986],[37.474,16.35,46.095]]
+      ],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: 'd2b795',
+      at: [[36.807,15.1,44.598,0.1,1.3,0.08,66],[37.208,15.1,45.498,0.1,1.3,0.08,66]],
+      near: 2
+    },
+    { t: 'box', at: [37.406,15.15,45.943], size: [0.24,1.15,0.06], color: '2b2a28', deg: 66, near: 1 },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[37.393,16.35,42.997],[37.35,16.35,43.109],[37.371,16.57,43.054],[37.408,16.509999999999998,42.957]],
+        [[37.408,16.509999999999998,42.957],[37.371,16.57,43.054],[37.428,16.731,42.904],[37.45,16.627,42.848]],
+        [[37.45,16.627,42.848],[37.428,16.731,42.904],[37.507,16.79,42.698],[37.507,16.67,42.698]],
+        [[37.507,16.67,42.698],[37.507,16.79,42.698],[37.586,16.731,42.493],[37.565,16.627,42.549]],
+        [[37.565,16.627,42.549],[37.586,16.731,42.493],[37.644,16.57,42.343],[37.607,16.509999999999998,42.44]],
+        [[37.607,16.509999999999998,42.44],[37.644,16.57,42.343],[37.665,16.35,42.288],[37.622,16.35,42.4]]
+      ],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[36.694,16.35,44.816],[36.651,16.35,44.928],[36.672,16.57,44.873],[36.71,16.509999999999998,44.776]],
+        [[36.71,16.509999999999998,44.776],[36.672,16.57,44.873],[36.73,16.731,44.723],[36.752,16.627,44.667]],
+        [[36.752,16.627,44.667],[36.73,16.731,44.723],[36.809,16.79,44.517],[36.809,16.67,44.517]],
+        [[36.809,16.67,44.517],[36.809,16.79,44.517],[36.888,16.731,44.312],[36.866,16.627,44.368]],
+        [[36.866,16.627,44.368],[36.888,16.731,44.312],[36.945,16.57,44.162],[36.908,16.509999999999998,44.259]],
+        [[36.908,16.509999999999998,44.259],[36.945,16.57,44.162],[36.967,16.35,44.107],[36.924,16.35,44.219]]
+      ],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: 'd2b795',
+      at: [[37.511,15.1,42.689,0.1,1.3,0.08,111],[37.158,15.1,43.608,0.1,1.3,0.08,111]],
+      near: 2
+    },
+    { t: 'box', at: [37.333,15.15,43.153], size: [0.24,1.15,0.06], color: '2b2a28', deg: 111, near: 1 },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[39.057,16.35,41.97],[38.947,16.35,42.019],[39.001,16.57,41.995],[39.096,16.509999999999998,41.953]],
+        [[39.096,16.509999999999998,41.953],[39.001,16.57,41.995],[39.148,16.731,41.93],[39.203,16.627,41.905]],
+        [[39.203,16.627,41.905],[39.148,16.731,41.93],[39.349,16.79,41.84],[39.349,16.67,41.84]],
+        [[39.349,16.67,41.84],[39.349,16.79,41.84],[39.55,16.731,41.751],[39.496,16.627,41.775]],
+        [[39.496,16.627,41.775],[39.55,16.731,41.751],[39.697,16.57,41.685],[39.603,16.509999999999998,41.728]],
+        [[39.603,16.509999999999998,41.728],[39.697,16.57,41.685],[39.751,16.35,41.661],[39.642,16.35,41.71]]
+      ],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[37.277,16.35,42.763],[37.167,16.35,42.812],[37.221,16.57,42.788],[37.316,16.509999999999998,42.746]],
+        [[37.316,16.509999999999998,42.746],[37.221,16.57,42.788],[37.368,16.731,42.722],[37.423,16.627,42.698]],
+        [[37.423,16.627,42.698],[37.368,16.731,42.722],[37.569,16.79,42.633],[37.569,16.67,42.633]],
+        [[37.569,16.67,42.633],[37.569,16.79,42.633],[37.77,16.731,42.543],[37.716,16.627,42.568]],
+        [[37.716,16.627,42.568],[37.77,16.731,42.543],[37.917,16.57,42.478],[37.823,16.509999999999998,42.52]],
+        [[37.823,16.509999999999998,42.52],[37.917,16.57,42.478],[37.971,16.35,42.454],[37.862,16.35,42.503]]
+      ],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: 'd2b795',
+      at: [[39.359,15.1,41.836,0.1,1.3,0.08,156],[38.459,15.1,42.237,0.1,1.3,0.08,156]],
+      near: 2
+    },
+    { t: 'box', at: [38.014,15.15,42.435], size: [0.24,1.15,0.06], color: '2b2a28', deg: 156, near: 1 },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[40.96,16.35,42.422],[40.848,16.35,42.379],[40.903,16.57,42.4],[41,16.509999999999998,42.437]],
+        [[41,16.509999999999998,42.437],[40.903,16.57,42.4],[41.053,16.731,42.457],[41.109,16.627,42.479]],
+        [[41.109,16.627,42.479],[41.053,16.731,42.457],[41.259,16.79,42.536],[41.259,16.67,42.536]],
+        [[41.259,16.67,42.536],[41.259,16.79,42.536],[41.464,16.731,42.615],[41.408,16.627,42.594]],
+        [[41.408,16.627,42.594],[41.464,16.731,42.615],[41.614,16.57,42.673],[41.517,16.509999999999998,42.636]],
+        [[41.517,16.509999999999998,42.636],[41.614,16.57,42.673],[41.669,16.35,42.694],[41.557,16.35,42.651]]
+      ],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[39.141,16.35,41.723],[39.029,16.35,41.68],[39.084,16.57,41.701],[39.181,16.509999999999998,41.739]],
+        [[39.181,16.509999999999998,41.739],[39.084,16.57,41.701],[39.234,16.731,41.759],[39.29,16.627,41.781]],
+        [[39.29,16.627,41.781],[39.234,16.731,41.759],[39.44,16.79,41.838],[39.44,16.67,41.838]],
+        [[39.44,16.67,41.838],[39.44,16.79,41.838],[39.645,16.731,41.917],[39.589,16.627,41.895]],
+        [[39.589,16.627,41.895],[39.645,16.731,41.917],[39.795,16.57,41.974],[39.698,16.509999999999998,41.937]],
+        [[39.698,16.509999999999998,41.937],[39.795,16.57,41.974],[39.85,16.35,41.996],[39.738,16.35,41.953]]
+      ],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: 'd2b795',
+      at: [[41.268,15.1,42.54,0.1,1.3,0.08,201],[40.349,15.1,42.187,0.1,1.3,0.08,201]],
+      near: 2
+    },
+    { t: 'box', at: [40.804,15.15,42.362], size: [0.24,1.15,0.06], color: '2b2a28', deg: 201, near: 1 },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[41.987,16.35,44.086],[41.938,16.35,43.976],[41.962,16.57,44.03],[42.004,16.509999999999998,44.125]],
+        [[42.004,16.509999999999998,44.125],[41.962,16.57,44.03],[42.027,16.731,44.177],[42.052,16.627,44.232]],
+        [[42.052,16.627,44.232],[42.027,16.731,44.177],[42.117,16.79,44.378],[42.117,16.67,44.378]],
+        [[42.117,16.67,44.378],[42.117,16.79,44.378],[42.206,16.731,44.579],[42.182,16.627,44.525]],
+        [[42.182,16.627,44.525],[42.206,16.731,44.579],[42.272,16.57,44.726],[42.229,16.509999999999998,44.632]],
+        [[42.229,16.509999999999998,44.632],[42.272,16.57,44.726],[42.296,16.35,44.78],[42.247,16.35,44.671]]
+      ],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[41.194,16.35,42.306],[41.145,16.35,42.196],[41.169,16.57,42.25],[41.211,16.509999999999998,42.345]],
+        [[41.211,16.509999999999998,42.345],[41.169,16.57,42.25],[41.235,16.731,42.397],[41.259,16.627,42.452]],
+        [[41.259,16.627,42.452],[41.235,16.731,42.397],[41.324,16.79,42.598],[41.324,16.67,42.598]],
+        [[41.324,16.67,42.598],[41.324,16.79,42.598],[41.414,16.731,42.799],[41.389,16.627,42.745]],
+        [[41.389,16.627,42.745],[41.414,16.731,42.799],[41.479,16.57,42.946],[41.437,16.509999999999998,42.852]],
+        [[41.437,16.509999999999998,42.852],[41.479,16.57,42.946],[41.503,16.35,43],[41.454,16.35,42.891]]
+      ],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: 'd2b795',
+      at: [[42.121,15.1,44.388,0.1,1.3,0.08,246],[41.72,15.1,43.488,0.1,1.3,0.08,246]],
+      near: 2
+    },
+    { t: 'box', at: [41.522,15.15,43.043], size: [0.24,1.15,0.06], color: '2b2a28', deg: 246, near: 1 },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[41.535,16.35,45.989],[41.578,16.35,45.877],[41.557,16.57,45.932],[41.52,16.509999999999998,46.029]],
+        [[41.52,16.509999999999998,46.029],[41.557,16.57,45.932],[41.5,16.731,46.082],[41.478,16.627,46.138]],
+        [[41.478,16.627,46.138],[41.5,16.731,46.082],[41.421,16.79,46.288],[41.421,16.67,46.288]],
+        [[41.421,16.67,46.288],[41.421,16.79,46.288],[41.342,16.731,46.493],[41.363,16.627,46.437]],
+        [[41.363,16.627,46.437],[41.342,16.731,46.493],[41.284,16.57,46.643],[41.321,16.509999999999998,46.546]],
+        [[41.321,16.509999999999998,46.546],[41.284,16.57,46.643],[41.263,16.35,46.698],[41.306,16.35,46.586]]
+      ],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[42.234,16.35,44.17],[42.277,16.35,44.058],[42.256,16.57,44.113],[42.218,16.509999999999998,44.21]],
+        [[42.218,16.509999999999998,44.21],[42.256,16.57,44.113],[42.198,16.731,44.263],[42.176,16.627,44.319]],
+        [[42.176,16.627,44.319],[42.198,16.731,44.263],[42.119,16.79,44.469],[42.119,16.67,44.469]],
+        [[42.119,16.67,44.469],[42.119,16.79,44.469],[42.04,16.731,44.674],[42.062,16.627,44.618]],
+        [[42.062,16.627,44.618],[42.04,16.731,44.674],[41.983,16.57,44.824],[42.02,16.509999999999998,44.727]],
+        [[42.02,16.509999999999998,44.727],[41.983,16.57,44.824],[41.961,16.35,44.879],[42.004,16.35,44.767]]
+      ],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: 'd2b795',
+      at: [[41.417,15.1,46.297,0.1,1.3,0.08,291],[41.77,15.1,45.378,0.1,1.3,0.08,291]],
+      near: 2
+    },
+    { t: 'box', at: [41.595,15.15,45.833], size: [0.24,1.15,0.06], color: '2b2a28', deg: 291, near: 1 },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[39.871,16.35,47.016],[39.981,16.35,46.967],[39.927,16.57,46.991],[39.832,16.509999999999998,47.033]],
+        [[39.832,16.509999999999998,47.033],[39.927,16.57,46.991],[39.78,16.731,47.056],[39.725,16.627,47.081]],
+        [[39.725,16.627,47.081],[39.78,16.731,47.056],[39.579,16.79,47.146],[39.579,16.67,47.146]],
+        [[39.579,16.67,47.146],[39.579,16.79,47.146],[39.378,16.731,47.235],[39.432,16.627,47.211]],
+        [[39.432,16.627,47.211],[39.378,16.731,47.235],[39.231,16.57,47.301],[39.325,16.509999999999998,47.258]],
+        [[39.325,16.509999999999998,47.258],[39.231,16.57,47.301],[39.177,16.35,47.325],[39.286,16.35,47.276]]
+      ],
+      near: 2
+    },
+    {
+      t: 'sheet',
+      slot: 'wall2',
+      color: 'd2b795',
+      faces: [
+        [[41.651,16.35,46.223],[41.761,16.35,46.174],[41.707,16.57,46.198],[41.612,16.509999999999998,46.24]],
+        [[41.612,16.509999999999998,46.24],[41.707,16.57,46.198],[41.56,16.731,46.264],[41.505,16.627,46.288]],
+        [[41.505,16.627,46.288],[41.56,16.731,46.264],[41.359,16.79,46.353],[41.359,16.67,46.353]],
+        [[41.359,16.67,46.353],[41.359,16.79,46.353],[41.158,16.731,46.443],[41.212,16.627,46.418]],
+        [[41.212,16.627,46.418],[41.158,16.731,46.443],[41.011,16.57,46.508],[41.105,16.509999999999998,46.466]],
+        [[41.105,16.509999999999998,46.466],[41.011,16.57,46.508],[40.957,16.35,46.532],[41.066,16.35,46.483]]
+      ],
+      near: 2
+    },
+    {
+      t: 'boxes',
+      color: 'd2b795',
+      at: [[39.569,15.1,47.15,0.1,1.3,0.08,336],[40.469,15.1,46.749,0.1,1.3,0.08,336]],
+      near: 2
+    },
+    { t: 'box', at: [40.914,15.15,46.551], size: [0.24,1.15,0.06], color: '2b2a28', deg: 336, near: 1 },
+    {
+      t: 'boxes',
+      color: '33342f',
+      at: [[39.464,18.8,44.493,0.09,1.5,0.09,21],[39.464,19.700000000000003,44.493,0.8,0.09,0.09,21]],
+      near: 1
+    },
+    { t: 'door', mass: 19, edge: 0, w: 1.35, h: 2.5, head: 'round', surround: 'arch', color: '5b3524' },
+    { t: 'box', at: [37.092,14.25,50.674], size: [0.42,0.65,0.1], color: '2b2a28', deg: 21, near: 1 },
+    { t: 'box', at: [37.092,13.05,50.674], size: [0.62,0.95,0.1], color: '8d7458', deg: 21, near: 1 },
+    {
+      t: 'boxes',
+      color: 'a87f60',
+      at: [[36.009,13.72,43.114,0.35,0.24,13.2,21],[42.955,13.72,45.78,0.35,0.24,13.2,21]],
+      near: 1,
+      slot: 'wall2'
+    },
+    { t: 'box', at: [34.778,11.7,42.694], size: [0.75,1.15,0.1], color: '2b2a28', deg: 111, near: 1 },
+    {
+      t: 'boxes',
+      color: '2b2a28',
+      at: [[37.697,11.6,38.995,0.35,1.1,0.1,111],[34.544,11.6,47.21,0.35,1.1,0.1,111]],
+      near: 1
+    },
+    { t: 'box', at: [44.151,11.7,46.292], size: [0.75,1.15,0.1], color: '2b2a28', deg: -69, near: 1 },
+    {
+      t: 'boxes',
+      color: '2b2a28',
+      at: [[41.303,11.6,49.805,0.35,1.1,0.1,-69],[44.456,11.6,41.59,0.35,1.1,0.1,-69]],
+      near: 1
+    }
+  ]
+};
 
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

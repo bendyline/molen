@@ -1,11 +1,7 @@
 # Edison Memorial Tower at Menlo Park
 
-A tapered Art Deco shaft with eight repeated buttresses, a stepped stone terrace and an outsized segmented glass bulb on a ribbed socket.
+Thomas Edison Memorial Tower at Menlo Park: a tall pale eight-sided concrete shaft with narrow dark slits on a round stepped terrace, crowned by a giant golden light bulb.
 
-Qualla edison-menlo-park-wk. 8 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/edison_memorial_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=edison_memorial_tower`.
-
-## Exterior revision
-
-White fluted taper and warm bulb on a circular grey paved apron with a larger pale ring broken by radial paths. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/edison_memorial_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=edison_memorial_tower`.

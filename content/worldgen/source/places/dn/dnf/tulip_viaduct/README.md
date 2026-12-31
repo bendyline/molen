@@ -1,11 +1,7 @@
 # Tulip Viaduct
 
-Tulip Viaduct's high open steel bents with crossed braces and continuous dark rail girders.
+Tulip Viaduct: a long, high rail trestle of dark rusty steel. Deep plate girders carry one open track on braced towers, each two bents with legs spread across the line, with longer girder spans between the towers. The number of towers (18), their spacing and the member sizes are estimated from the photographs.
 
-Qualla tulip-viaduct-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnf/tulip_viaduct/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tulip_viaduct`.
-
-## Exterior revision
-
-Straight dark high deck over many fine open steel trestles and intermittent larger gaps. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnf/tulip_viaduct/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tulip_viaduct`.

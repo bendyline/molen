@@ -1,11 +1,7 @@
 # Henan Museum
 
-Henan Museum — Steep stepped pale pyramid marked by horizontal dark slits and an emphatic triangular entrance at the base.
+The main hall of the Henan Museum in Zhengzhou (1998): a broad pale stone base carries a tall truncated pyramid with a flaring crown, modeled on the ancient observatory of Dengfeng, and a steep triangular porch marks the entrance.
 
-Qualla henan-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww0/henan_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=henan_museum`.
-
-## Exterior revision
-
-Steep stepped pale pyramid marked by horizontal dark slits and an emphatic triangular entrance at the base. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/725153429 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww0/henan_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=henan_museum`.

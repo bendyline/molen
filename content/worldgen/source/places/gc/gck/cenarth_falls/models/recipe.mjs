@@ -595,7 +595,7 @@ function riverFlow(out,d,n,inset){
   if(Math.abs(p-r)<Math.abs(s-q))return a>b?p+(s-p)*a+(r-s)*b:p+(q-p)*b+(r-q)*a;
   return a+b<1?p+(s-p)*a+(q-p)*b:r+(q-r)*(1-a)+(s-r)*(1-b)
  };
- const pieces=[16,70,192,462][d],columns=[5,9,15,24][d],white=rgb('f2f7f2'),mist=rgb('b2d3d0');
+ const pieces=[12,56,160,345][d],columns=[3,7,11,15][d],white=rgb('f2f7f2'),mist=rgb('b2d3d0');
  let length=[0];
  for(let i=1;i<river.length;i++)length.push(length.at(-1)+Math.hypot(...river[i].slice(0,3).map((v,j)=>v-river[i-1][j])));
  const interpolate=t=>{
@@ -604,14 +604,20 @@ function riverFlow(out,d,n,inset){
    const f=(dist-length[k-1])/(length[k]-length[k-1]);
    return river[k-1].map((v,i)=>v+(river[k][i]-v)*f)
  };
+ // The cascade is a closed volume. The estimated 35 cm depth hides its
+ // underside in the bed except where the water projects over a ledge.
+ const bed=([x,y,z])=>[x,y-.35,z];
  const put=(a,b,c,col)=>{
-   const dy=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
-   if(Math.abs(dy)<.0006)return;
-   if(dy>0)tri(out,'relief',a,b,c,col);else tri(out,'relief',c,b,a,col)
+   tri(out,'relief',a,b,c,col);
+   tri(out,'relief',bed(c),bed(b),bed(a),poolColour);
+ };
+ const hem=(a,b)=>{
+   tri(out,'relief',b,a,bed(a),poolColour);
+   tri(out,'relief',b,bed(a),bed(b),poolColour);
  };
  let previous=null;
  for(let i=0;i<=pieces;i++){
-  const t=i/pieces,[x,z,h,w]=interpolate(t),[a,b,p]=interpolate(t-.015),[A,B,P]=interpolate(t+.015);
+  const t=i/pieces,[x,z,h,w]=interpolate(t),[a,b,p]=interpolate(t-.055),[A,B,P]=interpolate(t+.055);
   const angle=Math.atan2(B-b,A-a),slope=clamp((p-P)/Math.max(.001,Math.hypot(A-a,B-b))*.91);
   const row=[],fade=clamp(Math.min(t,1-t)*24);
   for(let j=0;j<=columns;j++){
@@ -622,6 +628,10 @@ function riverFlow(out,d,n,inset){
    const Y=Math.max(y+.13,Math.min(y+width/n*.28,h+.06));
    const crest=.025+Math.min(.15,w*.007)*foam*slope;
    row.push([u,Y+crest-site.elevation-(edge*(.31+.16*foam)+(1-fade)*1.65),l]);
+   if(j&&i===0)hem(row[j],row[j-1]);
+   if(j&&i===pieces)hem(row[j-1],row[j]);
+   if(previous&&j===0)hem(previous[0],row[0]);
+   if(previous&&j===columns)hem(row[j],previous[j]);
    if(!previous||!j)continue;
    const ray=.5+.5*Math.sin(j*2.18+1.6*Math.sin(t*22)+.32*Math.cos(t*61));
    const foamIndex=clamp(.012+slope*1.67+edge*slope*.18+.015*Math.sin(t*36+v*5));

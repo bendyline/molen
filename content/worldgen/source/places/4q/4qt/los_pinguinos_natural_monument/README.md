@@ -1,11 +1,7 @@
 # Los Pingüinos Natural Monument
 
-Magdalena Island, a low treeless island with a 1902 lighthouse beside the penguin colony.
+The lighthouse of Magdalena Island in the Strait of Magellan, built in 1902: a round white tower with a red band and lantern that rises from the old keepers house, now the visitor center above the penguin colony.
 
-Qualla los-pinguinos-natural-monument-wp. 7 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/4q/4qt/los_pinguinos_natural_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=los_pinguinos_natural_monument`.
-
-## Exterior revision
-
-Ground view of dry dusty brown burrow terrain. Only the land surface informs the palette. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/4q/4qt/los_pinguinos_natural_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=los_pinguinos_natural_monument`.

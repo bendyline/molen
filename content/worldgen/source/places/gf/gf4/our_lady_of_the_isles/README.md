@@ -1,11 +1,7 @@
 # Our Lady of the Isles
 
-Granite Madonna holding child in front of a folded mantle
+A tall pale granite Madonna, crowned, with the child high on her right shoulder, looking west over South Uist.
 
-Qualla our-lady-of-the-isles-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gf4/our_lady_of_the_isles/models/generate.mjs`, then import and rebuild runtime levels with `--ids=our_lady_of_the_isles`.
-
-## Exterior revision
-
-A narrow warm grey figure tapering up to a hood, with the child held unusually high at one shoulder. Plain vertical folds descend almost to the base. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gf4/our_lady_of_the_isles/models/generate.mjs`, then import and rebuild runtime levels with `--ids=our_lady_of_the_isles`.

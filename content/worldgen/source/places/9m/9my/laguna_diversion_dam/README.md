@@ -1,11 +1,7 @@
 # Laguna Diversion Dam
 
-Low Laguna diversion weir, an extended pale ridge with a small gate group at the upstream end.
+Laguna: a very low, wide rock weir with a paved top running across the valley, and at its north-west end a gate house of concrete piers and hoists beside a small pavilion with a red hip roof. Pavilion position is estimated.
 
-Qualla laguna-diversion-dam-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9m/9my/laguna_diversion_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=laguna_diversion_dam`.
-
-## Exterior revision
-
-A raised operating deck above short dark bays at the control structure with warm earth alongside. Existing dam axis and structural dimensions retained. Facing colours, joints, parapet and operating rail details are approximate. The view establishes only the visible surface. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9m/9my/laguna_diversion_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=laguna_diversion_dam`.

@@ -503,7 +503,37 @@ function sample(u,v){
 }
 export function build(out,d){
  const n=[12,40,86,176][d],m=36,waterline=site.elevation;
+ // Keep the coast under the dynamic ocean and preserve the shared
+ // lighthouse terrace. Give coarser faces clearance beneath nearby paths.
+ const fit=([x,y,z])=>{
+   // Recess the east skirt into the graded host. At the steep northern inlet,
+   // return the first shore vertex 2.3 m inland to follow the sampled toe.
+   if(x===width/2&&Math.abs(z+247.917)<.01)z+=2.3;
+   if(x>width/2-24)y=Math.max(floorElevation+.09-waterline,y-2.25*clamp((x-width/2+24)/24));
+   if(y+waterline<.02)return [x,Math.max(floorElevation+.09-waterline,y-.65),z];
+   if(d===3)return [x,y,z];
+   const r=Math.hypot(x+23.6152,z+20.3692);
+   const drop=[7,2.55,1.14][d]*clamp((r-10)/9)*clamp((75-r)/25);
+   return [x,y-drop,z];
+ };
  const face=(a,b,c)=>{
+   if(!d){
+     // Bisect long edges in the lighthouse sector. Both adjoining
+     // triangles use the same midpoint and edge test.
+     let edge,limit=19;
+     for(const t of [[a,b,c],[b,c,a],[c,a,b]]){
+       const [p,q]=t,x=(p[0]+q[0])*.5,z=(p[2]+q[2])*.5;
+       const length=Math.hypot(p[0]-q[0],p[2]-q[2]);
+       if(length>limit && Math.hypot(x+23.6152,z+20.3692)<42){edge=t;limit=length}
+     }
+     if(edge){
+       const [p,q,r]=edge;
+       const mid=at(.5+(p[0]+q[0])/(2*width),.5+(p[2]+q[2])/(2*width));
+       face(p,mid,r); face(mid,q,r); return;
+     }
+   }
+   a=fit(a);b=fit(b);c=fit(c);
+
   const dx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]);
   const dy=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
   const dz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
@@ -548,7 +578,7 @@ export function build(out,d){
      else {face(outer[j],inner[i],outer[j+1]);j++}
    }
    for(let k=0;k<m;k++){
-     const a=outer[k],b=outer[k+1],p=[a[0],y,a[2]],q=[b[0],y,b[2]];
+     const a=fit(outer[k]),b=fit(outer[k+1]),p=[a[0],y,a[2]],q=[b[0],y,b[2]];
      tri(out,'relief',a,b,q,shale);tri(out,'relief',a,q,p,shale);tri(out,'relief',p,q,centre,shale)
    }
  }
@@ -566,3 +596,5 @@ export const district = (out)=>build(out,1);
 export const street = (out)=>build(out,2);
 export const closeup = (out)=>build(out,3);
 export const buildMaster = closeup;
+
+

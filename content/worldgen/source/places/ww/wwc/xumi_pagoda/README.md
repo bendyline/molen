@@ -1,11 +1,7 @@
 # Xumi Pagoda
 
-Xumi Pagoda — 48 m square Tang pagoda with nine stepped brick stages.
+The Xumi Pagoda of Kaiyuan Temple in Zhengding: a square Tang brick tower with a tall plain ground storey with one arched door, nine closely stacked dark tiled eaves that narrow upward and a small finial.
 
-Qualla xumi-pagoda-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwc/xumi_pagoda/models/generate.mjs`, then import and rebuild runtime levels with `--ids=xumi_pagoda`.
-
-## Exterior revision
-
-Dark grey square eaves project well beyond a brown-grey masonry core. The tapering tower has narrow openings and a dark finial. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwc/xumi_pagoda/models/generate.mjs`, then import and rebuild runtime levels with `--ids=xumi_pagoda`.

@@ -1,11 +1,7 @@
 # Hillforest
 
-Hillforest — 2-level study with cupola, veranda.
+Hillforest, the 1855 Gaff mansion on the bluff at Aurora, Indiana: yellow with white trim and green shutters, a rounded two-level porch on slender columns like a riverboat’s bow, deep bracketed eaves and a round belvedere on top.
 
-Qualla hillforest-wp. 7 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/hillforest/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hillforest`.
-
-## Exterior revision
-
-Round two-level center porch with white balustrades and thin columns against yellow siding. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/hillforest/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hillforest`.

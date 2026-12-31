@@ -1,11 +1,7 @@
 # Leiden Centraal railway station
 
-White space frame over the cross-track concourse, with a glazed gable portal and two side covers.
+Leiden Centraal of 1996: a free white steel grid bent round the glazed entrance hall on the Stationsplein, with a raking cage and a clock over the middle between two raised frames; behind it dark roofs hung from white arched trusses rise to a glazed vault over the axis, with a second glass front on the sea side.
 
-Qualla leiden-centraal-railway-station-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/leiden_centraal_railway_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leiden_centraal_railway_station`.
-
-## Exterior revision
-
-Large white truss grid framing an open glazed concourse. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/leiden_centraal_railway_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leiden_centraal_railway_station`.

@@ -1,11 +1,7 @@
 # Monymusk Priory
 
-Monymusk Priory — compact parish church and square western tower on the priory site.
+Monymusk church (the former priory church of St Mary): a tall plain west tower with a battlemented top, a low slate-roofed nave with round-headed windows and a smaller east end.
 
-Qualla monymusk-priory-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfn/monymusk_priory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monymusk_priory`.
-
-## Exterior revision
-
-A broad masonry tower has an even crenellated top and narrow upper slit windows. A low, dark, pitched nave roof and arched windows extend behind it. Outer profile and visible material contrasts follow the cited view. Existing mapped site controls are retained. Unseen faces repeat the bay spacing, roof and trim dimensions derive from the nave width and wall height, and unmeasured projections and roof colors are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfn/monymusk_priory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monymusk_priory`.

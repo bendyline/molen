@@ -1,11 +1,7 @@
 # Castanhão Dam
 
-Castanhão's long ochre shoulders interrupted by the short group of twelve spillway bays.
+Castanhão: long grey rock shoulders, a straight pale concrete wall with a square intake tower at its corner, and twelve spillway bays at the far end. Tower size is estimated.
 
-Qualla castanhao-dam-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/7p/7ph/castanhao_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castanhao_dam`.
-
-## Exterior revision
-
-A long low brow between green water and a pale bare face, with a broader near end. Existing dam axis and structural dimensions retained. Facing colours, joints, parapet and operating rail details are approximate. The view establishes only the visible surface. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/7p/7ph/castanhao_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castanhao_dam`.

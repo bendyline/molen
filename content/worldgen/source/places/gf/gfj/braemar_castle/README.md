@@ -1,11 +1,7 @@
 # Braemar Castle
 
-Braemar Castle — harled L-plan tower house with five storeys and small corbelled turrets.
+Braemar Castle: a tall harled L-plan tower house with battlemented round turrets and stair tower, square chimneys and a low star-shaped curtain wall.
 
-Qualla braemar-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/braemar_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=braemar_castle`.
-
-## Exterior revision
-
-The dominant square tower has several high narrow rectangular stacks and small projecting corner turrets with steep caps. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/braemar_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=braemar_castle`.

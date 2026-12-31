@@ -1,11 +1,7 @@
 # Jug Rock
 
-Jug Rock, a bulging 42-foot sandstone pillar with a projecting flat stopper above its eroded neck.
+Jug Rock near Shoals, Indiana, a free-standing table rock of layered sandstone about 13 m high, with a broad dark slab balanced on a narrow neck.
 
-Qualla jug-rock-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnf/jug_rock/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jug_rock`.
-
-## Exterior revision
-
-A thin sandstone shaft has an abruptly projecting flat, dark-topped cap above horizontal tan ledges in sparse woodland. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnf/jug_rock/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jug_rock`.

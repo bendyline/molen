@@ -1,7 +1,7 @@
 # Bridalveil Fall
 
-Bridalveil Fall. Bridalveil Creek tumbles northwest from a hanging valley at the eastern edge of this sector. A bright free-falling column spreads into spray over a broad charcoal streak beneath pale granite.
+Bridalveil Fall: 188 m of water widening into spray down a sheer gray granite wall.
 
-Qualla bridalveil-fall-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qd/bridalveil_fall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bridalveil_fall`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qd/bridalveil_fall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bridalveil_fall`.

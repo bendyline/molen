@@ -1,11 +1,7 @@
 # Utrecht Centraal station
 
-Utrecht Centraal station — The elevated concourse roof undulates above bright flat platform canopies. Deep dark fascia and narrow supports punctuate the long edges.
+The central railway station of Utrecht in the Netherlands. A raised glass hall crosses the tracks under a metal roof that rises and falls in three long waves, and white round-ended canopies cover the platforms on both sides.
 
-Qualla utrecht-centraal-station-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/utrecht_centraal_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=utrecht_centraal_station`.
-
-## Exterior revision
-
-The elevated concourse roof undulates above bright flat platform canopies. Deep dark fascia and narrow supports punctuate the long edges. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/utrecht_centraal_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=utrecht_centraal_station`.

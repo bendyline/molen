@@ -1,11 +1,7 @@
 # Bonțida Bánffy Castle
 
-Bonțida Bánffy Castle — northern manor range with terminal circular towers and a projecting gate.
+Banffy Castle at Bontida: a pale U-shaped palace with steep red tile roofs, two round corner towers under conical caps and a Neogothic centrepiece with a tall pointed window and pinnacled gable.
 
-Qualla bontida-banffy-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u8/u82/bontida_banffy_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bontida_banffy_castle`.
-
-## Exterior revision
-
-Night view shows a raised central stone surround, a sequence of tall openings and hipped roofs with highlighted ridges. Colors are estimated because of the event lighting. Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u8/u82/bontida_banffy_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bontida_banffy_castle`.

@@ -1,11 +1,7 @@
 # MeerKAT
 
-A representative cluster of three offset dishes from the 64-element Karoo array.
+A group of MeerKAT radio dishes in the Karoo: white offset reflectors with a lattice back and a second small reflector on an arm below, each on a single steel post.
 
-Qualla meerkat-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/k6/k6x/meerkat/models/generate.mjs`, then import and rebuild runtime levels with `--ids=meerkat`.
-
-## Exterior revision
-
-Pale parabolic reflector with a deep triangulated back, prominent offset receiver truss and a slender cylindrical support. Three representative dishes. Array positions and fittings estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/k6/k6x/meerkat/models/generate.mjs`, then import and rebuild runtime levels with `--ids=meerkat`.

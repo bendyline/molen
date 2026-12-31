@@ -1,7 +1,7 @@
 # Museum of the Imperial Collections
 
-Museum of the Imperial Collections in Special wards of Tokyo, Japan. Long dark tiled gable over a deeply recessed central entrance.
+Sannomaru Shozokan in the Imperial Palace East Gardens: a long low museum with white walls under broad dark grey tiled hip roofs, its glazed entrance front set behind slim columns below deep eaves.
 
-Qualla museum-of-the-imperial-collections-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/museum_of_the_imperial_collections/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_the_imperial_collections`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/museum_of_the_imperial_collections/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_the_imperial_collections`.

@@ -1,11 +1,7 @@
 # Sun Tower
 
-Vancouver newspaper offices with an angled podium, rising hexagonal tower and domed copper roof.
+Beaux-Arts newspaper tower of 1912 in Vancouver, 82 m: a hexagonal brown shaft on an eight-storey corner block with a tall arcade, under a steep green dome with dormers and an open lantern.
 
-Qualla sun-tower-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c2b/sun_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sun_tower`.
-
-## Exterior revision
-
-Recessed dark windows between buff pilasters under the green crown. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c2b/sun_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sun_tower`.

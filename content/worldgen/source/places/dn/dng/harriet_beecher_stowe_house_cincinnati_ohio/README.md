@@ -1,11 +1,7 @@
 # Harriet Beecher Stowe House (Cincinnati, Ohio)
 
-Harriet Beecher Stowe House (Cincinnati, Ohio) — 2-level study with ridge.
+The Stowe House on Gilbert Avenue in Cincinnati: a plain two-storey house painted ochre yellow, green shutters at its windows, a white door with sidelights, a low side-gabled roof with chimneys at both ends and lower wings behind.
 
-Qualla harriet-beecher-stowe-house-cincinnati-ohio-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/harriet_beecher_stowe_house_cincinnati_ohio/models/generate.mjs`, then import and rebuild runtime levels with `--ids=harriet_beecher_stowe_house_cincinnati_ohio`.
-
-## Exterior revision
-
-Two-story yellow ochre elevation with green shutters around tall windows and a light central doorway with narrow sidelights. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/harriet_beecher_stowe_house_cincinnati_ohio/models/generate.mjs`, then import and rebuild runtime levels with `--ids=harriet_beecher_stowe_house_cincinnati_ohio`.

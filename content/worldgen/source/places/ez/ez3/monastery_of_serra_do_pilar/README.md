@@ -1,11 +1,7 @@
 # Monastery of Serra do Pilar
 
-Monastery of Serra do Pilar — circular church and adjacent round cloister with a narrow connecting wing.
+The Monastery of Serra do Pilar on the cliff above the Douro, opposite Porto: a white round church of the 17th century with two stone cornices, tall windows, a ring of pinnacles and a low tiled roof with a lantern, beside it a square bell tower, a round cloister and long white wings.
 
-Qualla monastery-of-serra-do-pilar-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ez/ez3/monastery_of_serra_do_pilar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monastery_of_serra_do_pilar`.
-
-## Exterior revision
-
-Two dark stone cornices gird a white rotunda with tall rectangular upper windows, projecting piers and a green double door. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ez/ez3/monastery_of_serra_do_pilar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monastery_of_serra_do_pilar`.

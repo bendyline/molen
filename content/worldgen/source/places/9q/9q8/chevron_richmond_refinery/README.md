@@ -1,11 +1,7 @@
 # Chevron Richmond Refinery
 
-Pale storage forms and slender red stacks above a waterfront industrial hall.
+The Chevron refinery at Richmond on San Francisco Bay, shown by its largest mapped process unit: white spheres behind a field of columns, black stacks over a dark furnace, a tall fractionating column with many decks, twin dark red stacks wound with strakes, and pipe racks across the front.
 
-Qualla chevron-richmond-refinery-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/chevron_richmond_refinery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chevron_richmond_refinery`.
-
-## Exterior revision
-
-Slender stacks rise above repeated silver horizontal runs and rounded tanks. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/chevron_richmond_refinery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chevron_richmond_refinery`.

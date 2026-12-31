@@ -3,66 +3,80 @@
   "title": "Cape Reinga",
   "asset": "molen.worldgen.structure.cape_reinga",
   "anchor": [
-    172.6797222222222,
-    -34.42138888888889
+    172.6775761,
+    -34.4267154
   ],
-  "heading": 0,
+  "heading": 0.415714,
   "orientation": "fixed",
-  "datum": "sea-level",
+  "datum": "terrain",
   "elevation": 0,
   "bounds": [
-    172.67008465467674,
-    -34.428260969377575,
-    172.68935978976768,
-    -34.41451680840021
+    172.67752705625733,
+    -34.42678373530674,
+    172.67761775713007,
+    -34.42668006036029
   ],
   "minLevel": 10,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/#map=15/-34.42138888888889/172.6797222222222",
-  "note": "Cape Reinga. A compact white tower on a steep narrow ridge overlooking the Tasman and Pacific confluence. Concrete base, parapet, light and the shallow-water colours are interpreted at relief scale.",
-  "groundCutout": {
+  "replaceFootprint": true,
+  "source": "https://www.openstreetmap.org/way/631916985",
+  "note": "The lighthouse of Cape Reinga at the northern tip of New Zealand: a short white eight-sided tower with a railed gallery and a glazed lantern, and beside it the yellow signpost with the distances to far places. Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "buildingCutout": {
     "outline": [
       [
-        -869.07,
-        -751.23
+        -2.78,
+        3.71
       ],
       [
-        869.07,
-        -751.23
+        -1.23,
+        4.41
       ],
       [
-        869.07,
-        751.23
+        1.58,
+        4.41
       ],
       [
-        -869.07,
-        751.23
+        2.96,
+        3.48
+      ],
+      [
+        4.29,
+        1.22
+      ],
+      [
+        4.22,
+        -1.6
+      ],
+      [
+        3.52,
+        -2.83
+      ],
+      [
+        1.13,
+        -4.44
+      ],
+      [
+        -2.11,
+        -4.03
+      ],
+      [
+        -4.03,
+        -1.81
+      ],
+      [
+        -4.4,
+        1.11
       ]
     ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+    "minimumCoverage": 0.57,
+    "basis": "Replace the mapped building the model stands on, by its own outline."
   },
-  "waterCutout": {
-    "outlines": [
-      [
-        [
-          -869.07,
-          -751.23
-        ],
-        [
-          869.07,
-          -751.23
-        ],
-        [
-          869.07,
-          751.23
-        ],
-        [
-          -869.07,
-          751.23
-        ]
-      ]
+  "terrainReference": {
+    "anchor": [
+      172.6775761,
+      -34.4267154
     ],
-    "basis": "Use the authored water inside the relief where it meets the measured banks."
+    "modelHeight": 0,
+    "basis": "Fit local zero at the model’s own spot to the terrain."
   }
 }

@@ -1,7 +1,7 @@
 # Listoghil
 
-Low circular cairn in light stone, sloped sides and a narrow entry toward the chamber.
+Listoghil, the central monument of Carrowmore: a wide low cairn of pale loose stones, rebuilt with a narrow walled passage into an open center where a chamber of boulders carries a flat capstone.
 
-Qualla listoghil-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc9/listoghil/models/generate.mjs`, then import and rebuild runtime levels with `--ids=listoghil`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc9/listoghil/models/generate.mjs`, then import and rebuild runtime levels with `--ids=listoghil`.

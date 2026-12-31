@@ -1,7 +1,7 @@
 # Galway City Museum
 
-Galway City Museum in Galway, Ireland. Pale angular upper storeys and large windows above the waterfront.
+Galway City Museum behind the Spanish Arch: a modern building of pale cream blocks and large glazing over grey limestone, with a taller tower block carrying a blue museum sign.
 
-Qualla galway-city-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc3/galway_city_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=galway_city_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc3/galway_city_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=galway_city_museum`.

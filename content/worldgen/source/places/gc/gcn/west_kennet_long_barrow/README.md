@@ -1,11 +1,7 @@
 # West Kennet Long Barrow
 
-Elongated chalk and earth mound with large sarsens around the eastern end and dark entrance passage.
+West Kennet Long Barrow: a long grassy mound about a hundred meters from west to east, closed at the east end by a front of tall lichen covered sarsen stones.
 
-Qualla west-kennet-long-barrow-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/west_kennet_long_barrow/models/generate.mjs`, then import and rebuild runtime levels with `--ids=west_kennet_long_barrow`.
-
-## Exterior revision
-
-Several dark and pale grey uprights varying strongly in height near a very low grass bank. One tall narrow pillar and one broader low stone dominate the near side. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/west_kennet_long_barrow/models/generate.mjs`, then import and rebuild runtime levels with `--ids=west_kennet_long_barrow`.

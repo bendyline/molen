@@ -1,11 +1,7 @@
 # Tellico Dam
 
-Grass embankment with compact concrete outlet gates and a narrow walkway above the Little Tennessee.
+Tellico Dam: a short concrete wall with three gated spillway bays between heavy sloping piers, joined to grassy embankments. The extent of the embankments is estimated.
 
-Qualla tellico-dam-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnk/tellico_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tellico_dam`.
-
-## Exterior revision
-
-The spillway interruptions and concrete dividers are pale against the grass-covered slope. Existing dam axis and structural dimensions retained. Facing colours, joints, parapet and operating rail details are approximate. The view establishes only the visible surface. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnk/tellico_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tellico_dam`.

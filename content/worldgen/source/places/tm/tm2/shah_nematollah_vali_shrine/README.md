@@ -1,11 +1,7 @@
 # Shah Nematollah Vali Shrine
 
-Twin tiled minarets frame an aquamarine dome, enclosed court and central reflecting pool at Mahan.
+The shrine of the Sufi master Shah Nematollah Vali at Mahan: a string of garden courts with pointed niches along one axis, the tomb with its turquoise dome patterned with stars in the middle, small brick domes around it, and two pairs of tiled minarets at the outer gates.
 
-Qualla shah-nematollah-vali-shrine-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tm/tm2/shah_nematollah_vali_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=shah_nematollah_vali_shrine`.
-
-## Exterior revision
-
-Turquoise and blue glazed dome and drum with a repeating contrasting angular border. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tm/tm2/shah_nematollah_vali_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=shah_nematollah_vali_shrine`.

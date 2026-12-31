@@ -1,7 +1,7 @@
 # Royal Hospital Chelsea
 
-Royal Hospital Chelsea in City of Westminster, United Kingdom. Long red wings and white classical portico with a small roof lantern.
+Wren's long red brick ranges round three courts, with a giant white portico, low colonnades and a clock cupola over the middle.
 
-Qualla royal-hospital-chelsea-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/royal_hospital_chelsea/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_hospital_chelsea`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/royal_hospital_chelsea/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_hospital_chelsea`.

@@ -1,7 +1,7 @@
 # Anderson Valley Brewing Company
 
-Low ribbed cream brewery shed with cylindrical fermenters and a broad entrance canopy.
+Anderson Valley Brewing Company at Boonville: low cream sheds of corrugated steel under wide shallow metal roofs, a dark upright pressure tank with its pipes under a deep eave, fenced plant beside the brewery, and the openwork oval name sign between two dark posts at the drive.
 
-Qualla anderson-valley-brewing-company-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qb/anderson_valley_brewing_company/models/generate.mjs`, then import and rebuild runtime levels with `--ids=anderson_valley_brewing_company`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qb/anderson_valley_brewing_company/models/generate.mjs`, then import and rebuild runtime levels with `--ids=anderson_valley_brewing_company`.

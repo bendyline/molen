@@ -1,11 +1,7 @@
 # Epupa Falls
 
-Epupa Falls. Broken channels and whitewater on the Kunene along the arid Angolan and Namibian border.
+Epupa Falls: the Kunene drops in many streams between orange rocks.
 
-Qualla epupa-falls-wk. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/kk/kkc/epupa_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=epupa_falls`.
-
-## Exterior revision
-
-A wide turbulent river splits into several unequal drops around rough tan-brown outcrops. Dark wet faces contrast with the dry crown of each rock. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/kk/kkc/epupa_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=epupa_falls`.

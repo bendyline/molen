@@ -1,292 +1,169 @@
-// Tung Wah Museum — 1-level study with arch, eaves.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "tung_wah_museum", "title": "Tung Wah Museum", "anchor": [114.1718421, 22.31500447], "heading": -55.713, "description": "Tung Wah Museum — 1-level study with arch, eaves.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 6 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/tung-wah-museum-wp", "license": "Qualla story overlay, textual facts", "facts": "Housed in the sole surviving building of Kwong Wah Hospital's 1911 original campus, the Tung Wah Museum preserves the archives and imperial-era artifacts of Hong Kong's most important charitable hospital network." }, { "url": "https://www.openstreetmap.org/way/100768015", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 27 × 18 metres." }], "footprint": [26.74, 18.215] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":447,"rings":[[[-13.369860638158492,-9.10727866503775],[13.369860638158492,-9.10727866503775],[13.369860638158492,9.10727866503775],[-13.369860638158492,9.10727866503775]]],"faces":[2,3,0,2,0,1],"w":26.74,"d":18.215,"h":6,"floors":1,"pitch":3.3,"bays":6.3,"features":["few"],"palette":["94312b","484549","843829","344554","e9bc77"]};
-function build(out, level) {
-  const sink=out;let made=0;
-  function room(n=12){return made+n<=[998,3994,15994,63994][level]}
-  const counted=k=>(s,m,a,...rest)=>{made+=a.length-2;sink[k](s,m,a,...rest)};
-  out={addTriangle:counted('addTriangle'),addQuad:counted('addQuad'),addConvexPolygon:counted('addConvexPolygon')};
+// Tung Wah Museum: The Tung Wah Museum in Kwong Wah Hospital, Hong Kong: the old 1911 hall, one storey of grey brick under a broad Chinese tiled roof with a decorated ridge, its open entrance porch framed by red columns with name boards above.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const panes=[], links=[];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  let budget = S(0, 132, 264, 528);
-  if (L) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / bays)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        panes.push({side,center,y,width,ph}); budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const top = h + Math.max(pitch, eave);
-  if (has("arch") || has("parapet") || has("mural")) {
-    const length = front.length;
-    if (has("parapet")) for (let k = 0; k < 9; k++) panel(front, length * (k + 0.5) / 9, h, length * 0.059, 1.48, 0.74, -0.24, trim);
-    if (has("arch") && L) {
-      const n = Math.max(2, Math.min(17, Math.round(length / 4.5))), step = length / n;
-      for (let j = 0; j < n; j++) {
-        let c = step * (j + 0.5);
-        panel(front, c, 0.1, step * 0.64, unit * 0.56, 0.31, 0, glass);
-        for (let i = 0; i < 4; i++) panel(front, c, unit * 0.57 + unit * i * 0.055, step * (0.64 - 0.032 * i * i), unit * 0.055, 0.31, 0, glass);
-      }
-    }
-    if (has("mural")) for (let i = 0; i < 13; i++) panel(front, length * (i + 0.5) / 13, h * 0.32, length / 13, h * (0.45 + 0.15 * cos(i)), 0.25, 0.15, [roof, "a84736", "cd8732", "206867"][i % 4]);
-  }
-  box(0, top - 0.23, 0, w * 1.035, 0.54, 0.51, "597775");
-  for (let s of [-1, 1]) {
-    beam([w * 0.489 * s, top, 0], [w * 0.545 * s, top + 1.07, 0], 0.29, "5d8377");
-    box(0, h - 0.4, d * 0.516 * s, w * 1.056, 0.46, 1.42, "4a624e");
-  }
-  hip(0, h * 0.71, d * 0.499, w * 0.46, 1.62, 5.36, "4e6f66", 0.69);
-  {
-  // The visible facade follows the original exterior wall. All offsets are local metres.
-  const tagged=k=>["gate"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
-  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
-  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
-  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
-  const gable=(u,y,b,r,D,C)=>{
-    const n=S(4,8,18,32);
-    if(room(12*n+48)){
-      for(let i=0;i<n;i++){
-        const q=(i+.5)/n;
-        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
-      }
-      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
-      slab(u,y-.172,b+.27,.191,D+.157,trim)
-    }
-  };
-  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
-    if(!room(N*16))return
-    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
-    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
-  };
-  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
-
-  for(const s of sides){
-    for(const k of [.17,.29]){
-      const [x,,z]=point(M+s*W*k,1.012,0),R=Math.min(.385,W*.018)
-      if(room(164))profile(x,z,[[0,R*1.35],[.47,R*1.34],[.55,R],[h*.73,R],[h*.78,R*1.43]],["787168","635d51","ae271f","cba75a"],S(5,8,10,14))
-    }
-    ridge(M+s*W*.362,h*.87,1.48,M+s*W*.493,h*1.017,1.494,.215,trim)
-  }
-  slab(M,h*.739,W*.74,.74,1.71,trim)
-  slab(M,h*.764,W*.32,.47,1.94,accent)
-
-  if(L>0){
-    for(const side of links){
-      if(!room(48))break
-      line(side,h-.235,.149,.234,trim)
-      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
-        for(let i=1;i<floors&&room(36);i++){
-          const y=unit*i;
-          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
-          if(tagged("balcony")){
-            line(side,y+.743,.085,.824,trim)
-            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
-          }
-        }
-      }
-      if(tagged('cornice')){
-        line(side,h-.48,.12,.35,trim)
-        line(side,h-.724,.082,.219,body)
-      }
-      if(tagged('pier')){
-        const n=Math.max(2,Math.round(side.length/bays));
-        for(let k=0;k<=n&&room(36);k++){
-          const u=.36+(side.length-.72)*k/n
-          panel(side,u,.182,.41,h-.581,.346,-.089,body)
-          if(L>1){
-            panel(side,u,.16,.584,.476,.482,-.052,trim)
-            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
-          }
-        }
-      }
-    }
-  }
-  if(L>1){
-    for(const {side,center:u,y,width:B,ph:H} of panes){
-      if(!room(60))break
-      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
-      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
-      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
-    }
-  }
-  if(L===3){
-    for(const {side,center:u,y,width:B,ph:H} of panes){
-      if(!room(192))break
-      if(tagged('arch')){
-        const ry=Math.min(B*.46,H*.34)
-        for(let i=0;i<9;i++){
-          const t=Math.PI*(i+.5)/9
-          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
-        }
-      }else if(tagged('artdeco')){
-        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
-      }else if(tagged('sash')||tagged('ribbon')){
-        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
-        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
-      }
-      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
-    }
-    if(tagged('boards')||tagged('slats'))for(const side of links){
-      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
-    }
-    if(tagged('cornice'))for(const side of links){
-      const n=Math.floor(side.length/.438)
-      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
-    }
-  }
-
-  }
-
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'tung_wah_museum',
+  title: 'Tung Wah Museum',
+  anchor: [114.1718421,22.31500447],
+  heading: -55.713,
+  description: 'The Tung Wah Museum in Kwong Wah Hospital, Hong Kong: the old 1911 hall, one storey of grey brick under a broad Chinese tiled roof with a decorated ridge, its open entrance porch framed by red columns with name boards above.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  ground: false,
+  front: 0,
+  tone: { wall: '87807a', trim: 'b8b2a6', roof: '7f939a', base: '9a948a', glass: '2b2624', door: '7a2620' },
+  mat: { wall: 'brick', roof: 'tile_ceramic', base: 'stone_granite' },
+  masses: [
+    {
+      of: { rect: [-8.6,1.5,8.6,15.2,0] },
+      h: 5.6,
+      floors: 1,
+      face: {
+        style: 'georgian',
+        bay: 3.4,
+        w: 1.6,
+        h: 2.4,
+        sillAt: 0.2,
+        lights: [3,4],
+        frame: '8c2a22',
+        surround: 'flat',
+        trim: 'b8b2a6'
+      },
+      base: { h: 0.8, out: 0.1 },
+      cornice: 'none',
+      roof: { type: 'none' }
+    },
+    {
+      of: { rect: [9.3,1.5,8.6,15.2,0] },
+      h: 5.6,
+      floors: 1,
+      face: {
+        style: 'georgian',
+        bay: 3.4,
+        w: 1.6,
+        h: 2.4,
+        sillAt: 0.2,
+        lights: [3,4],
+        frame: '8c2a22',
+        surround: 'flat',
+        trim: 'b8b2a6'
+      },
+      base: { h: 0.8, out: 0.1 },
+      cornice: 'none',
+      roof: { type: 'none' }
+    },
+    {
+      of: { rect: [0.35,-0.5,9.3,11.4,0] },
+      y: 0.02,
+      h: 5.6,
+      floors: 1,
+      face: 'blank',
+      faces: { "0": { style: 'georgian', n: 4, w: 1.1, h: 3.4, sillAt: 0.14, lights: [2,6], frame: '9a3024' } },
+      color: '7c2a22',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'none' }
+    },
+    {
+      of: { rect: [0.3,-7.4,7.8,3,0] },
+      y: 0.02,
+      h: 4.6,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 24, dir: 0, over: 0.4 }
+    },
+    {
+      of: { rect: [0.35,1.5,26.5,15.2,0] },
+      y: 5.6,
+      h: 0.25,
+      face: 'blank',
+      color: '6b2620',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 22, dir: 0, over: 0.7, maxGable: 18, gableColor: '87807a', verge: 'coped', cap: '4f8a72' }
+    }
+  ],
+  parts: [
+    { t: 'door', mass: 2, edge: 0, w: 2.6, h: 3.8, color: '1d1714' },
+    { t: 'box', at: [0.35,0.06,7.2], size: [9.3,0.12,4], color: '8a2e26' },
+    { t: 'turned', at: [-4.3,8.7], layers: [[0,0.46],[0.3,0.46],[0.45,0.34],[0.9,0.3]], color: 'b8b2a6' },
+    { t: 'turned', at: [-4.3,8.7], layers: [[0.9,0.27],[5.6,0.24]], color: 'a3251d' },
+    { t: 'box', at: [-4.3,2.7,8.99], size: [0.2,2.8,0.06], color: 'c9a44a' },
+    { t: 'turned', at: [-1.9,8.7], layers: [[0,0.46],[0.3,0.46],[0.45,0.34],[0.9,0.3]], color: 'b8b2a6' },
+    { t: 'turned', at: [-1.9,8.7], layers: [[0.9,0.27],[5.6,0.24]], color: 'a3251d' },
+    { t: 'box', at: [-1.9,2.7,8.99], size: [0.2,2.8,0.06], color: 'c9a44a' },
+    { t: 'turned', at: [2.6,8.7], layers: [[0,0.46],[0.3,0.46],[0.45,0.34],[0.9,0.3]], color: 'b8b2a6' },
+    { t: 'turned', at: [2.6,8.7], layers: [[0.9,0.27],[5.6,0.24]], color: 'a3251d' },
+    { t: 'box', at: [2.6,2.7,8.99], size: [0.2,2.8,0.06], color: 'c9a44a' },
+    { t: 'turned', at: [5,8.7], layers: [[0,0.46],[0.3,0.46],[0.45,0.34],[0.9,0.3]], color: 'b8b2a6' },
+    { t: 'turned', at: [5,8.7], layers: [[0.9,0.27],[5.6,0.24]], color: 'a3251d' },
+    { t: 'box', at: [5,2.7,8.99], size: [0.2,2.8,0.06], color: 'c9a44a' },
+    { t: 'box', at: [0.35,4.2,9.06], size: [6.2,1.15,0.14], color: 'c9a44a' },
+    { t: 'box', at: [0.35,4.2,9.15], size: [5.9,0.92,0.06], color: 'ded0a6' },
+    { t: 'box', at: [0.35,5.33,9.12], size: [4.6,0.85,0.14], color: 'b9963f' },
+    { t: 'box', at: [0.35,5.33,9.2], size: [4.4,0.68,0.06], color: '1f1c1c' },
+    { t: 'box', at: [-1.2999999999999998,4.2,9.2], size: [0.62,0.62,0.04], color: '24262c' },
+    { t: 'box', at: [-0.19999999999999996,4.2,9.2], size: [0.62,0.62,0.04], color: '24262c' },
+    { t: 'box', at: [0.9,4.2,9.2], size: [0.62,0.62,0.04], color: '24262c' },
+    { t: 'box', at: [2,4.2,9.2], size: [0.62,0.62,0.04], color: '24262c' },
+    { t: 'box', at: [-1.45,5.33,9.25], size: [0.34,0.38,0.03], color: 'd9b85a' },
+    { t: 'box', at: [-0.85,5.33,9.25], size: [0.34,0.38,0.03], color: 'd9b85a' },
+    { t: 'box', at: [-0.25,5.33,9.25], size: [0.34,0.38,0.03], color: 'd9b85a' },
+    { t: 'box', at: [0.34999999999999987,5.33,9.25], size: [0.34,0.38,0.03], color: 'd9b85a' },
+    { t: 'box', at: [0.95,5.33,9.25], size: [0.34,0.38,0.03], color: 'd9b85a' },
+    { t: 'box', at: [1.55,5.33,9.25], size: [0.34,0.38,0.03], color: 'd9b85a' },
+    { t: 'box', at: [2.1499999999999995,5.33,9.25], size: [0.34,0.38,0.03], color: 'd9b85a' },
+    { t: 'ridge', at: [0.35,1.5], w: 27.4, y: 8.45, h: 0.8, tail: 1.1, color: '3f7d68' },
+    { t: 'box', at: [-9.65,9.2,1.5], size: [0.42,0.34,0.3], color: 'b0453a' },
+    { t: 'box', at: [-8.99,9.26,1.5], size: [0.42,0.5,0.3], color: '3f7d68' },
+    { t: 'box', at: [-8.33,9.319999999999999,1.5], size: [0.42,0.34,0.3], color: 'd3a94e' },
+    { t: 'box', at: [-7.67,9.2,1.5], size: [0.42,0.5,0.3], color: '4a6a94' },
+    { t: 'box', at: [-7.01,9.26,1.5], size: [0.42,0.34,0.3], color: 'd8d2c4' },
+    { t: 'box', at: [-6.35,9.319999999999999,1.5], size: [0.42,0.5,0.3], color: 'b0453a' },
+    { t: 'box', at: [-5.69,9.2,1.5], size: [0.42,0.34,0.3], color: '3f7d68' },
+    { t: 'box', at: [-5.03,9.26,1.5], size: [0.42,0.5,0.3], color: 'd3a94e' },
+    { t: 'box', at: [-4.37,9.319999999999999,1.5], size: [0.42,0.34,0.3], color: '4a6a94' },
+    { t: 'box', at: [-3.71,9.2,1.5], size: [0.42,0.5,0.3], color: 'd8d2c4' },
+    { t: 'box', at: [-3.05,9.26,1.5], size: [0.42,0.34,0.3], color: 'b0453a' },
+    { t: 'box', at: [-2.3899999999999997,9.319999999999999,1.5], size: [0.42,0.5,0.3], color: '3f7d68' },
+    { t: 'box', at: [-1.7300000000000004,9.2,1.5], size: [0.42,0.34,0.3], color: 'd3a94e' },
+    { t: 'box', at: [-1.0700000000000003,9.26,1.5], size: [0.42,0.5,0.3], color: '4a6a94' },
+    { t: 'box', at: [-0.41000000000000014,9.319999999999999,1.5], size: [0.42,0.34,0.3], color: 'd8d2c4' },
+    { t: 'box', at: [0.25,9.2,1.5], size: [0.42,0.5,0.3], color: 'b0453a' },
+    { t: 'box', at: [0.9100000000000001,9.26,1.5], size: [0.42,0.34,0.3], color: '3f7d68' },
+    { t: 'box', at: [1.5700000000000003,9.319999999999999,1.5], size: [0.42,0.5,0.3], color: 'd3a94e' },
+    { t: 'box', at: [2.2300000000000004,9.2,1.5], size: [0.42,0.34,0.3], color: '4a6a94' },
+    { t: 'box', at: [2.8900000000000006,9.26,1.5], size: [0.42,0.5,0.3], color: 'd8d2c4' },
+    { t: 'box', at: [3.5500000000000007,9.319999999999999,1.5], size: [0.42,0.34,0.3], color: 'b0453a' },
+    { t: 'box', at: [4.210000000000001,9.2,1.5], size: [0.42,0.5,0.3], color: '3f7d68' },
+    { t: 'box', at: [4.870000000000001,9.26,1.5], size: [0.42,0.34,0.3], color: 'd3a94e' },
+    { t: 'box', at: [5.530000000000001,9.319999999999999,1.5], size: [0.42,0.5,0.3], color: '4a6a94' },
+    { t: 'box', at: [6.1899999999999995,9.2,1.5], size: [0.42,0.34,0.3], color: 'd8d2c4' },
+    { t: 'box', at: [6.85,9.26,1.5], size: [0.42,0.5,0.3], color: 'b0453a' },
+    { t: 'box', at: [7.51,9.319999999999999,1.5], size: [0.42,0.34,0.3], color: '3f7d68' },
+    { t: 'box', at: [8.17,9.2,1.5], size: [0.42,0.5,0.3], color: 'd3a94e' },
+    { t: 'box', at: [8.83,9.26,1.5], size: [0.42,0.34,0.3], color: '4a6a94' },
+    { t: 'box', at: [9.49,9.319999999999999,1.5], size: [0.42,0.5,0.3], color: 'd8d2c4' },
+    { t: 'box', at: [10.15,9.2,1.5], size: [0.42,0.34,0.3], color: 'b0453a' },
+    { t: 'bands', mass: 4, edges: [0,2], ys: [0], h: 0.18, out: 0.72, color: '4f8a72' }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

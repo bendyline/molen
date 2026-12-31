@@ -1,11 +1,7 @@
 # Kelvingrove Art Gallery and Museum
 
-Kelvingrove Art Gallery and Museum — 4-level study with twin, dome, gables.
+Red sandstone museum of 1901 in the shape of a long H: twin lantern towers beside the great hall on the north side, a south entrance block with two square lead-roofed towers and a three-arched porch, wings of five arched bays, and domed end pavilions with four corner towers. Heights are estimated from the photographs.
 
-Qualla kelvingrove-art-gallery-and-museum-wp. 33 Wikidata sitelinks
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcu/kelvingrove_art_gallery_and_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kelvingrove_art_gallery_and_museum`.
-
-## Exterior revision
-
-Extended red sandstone frontage, varied gables, projecting end towers and a grey roof. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcu/kelvingrove_art_gallery_and_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kelvingrove_art_gallery_and_museum`.

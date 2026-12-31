@@ -1,228 +1,100 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Tellico Dam: Tellico Dam: a short concrete wall with three gated spillway bays between heavy sloping piers, joined to grassy embankments. The extent of the embankments is estimated.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'tellico_dam',
+  title: 'Tellico Dam',
+  anchor: [-84.25971134,35.77785213],
+  heading: 16,
+  description: 'Tellico Dam: a short concrete wall with three gated spillway bays between heavy sloping piers, joined to grassy embankments. The extent of the embankments is estimated.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -185.4,
+    z: -76.7,
+    step: 7,
+    nx: 55,
+    h: [2.1,1.1,0.1,-0.9,-1.9,-3,-4.1,-5.3,-6.6,-7.9,-9.2,-10.3,-11.3,-12.1,-12.4,-12.6,-13.1,-13.5,-14.3,-15.6,-16.5,-16.7,-17,-16.9,-16.9,-16.8,-16.8,-16.7,-16.4,-16.1,-15.5,-14.8,-14.2,-13.5,-13,-12.5,-12.1,-11.8,-11.5,-11,-10.4,-9.6,-12.5,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.8,4.3,7.5,6.8,1.6,0.6,-0.3,-1.2,-2.1,-3.1,-4.1,-5.3,-6.5,-7.7,-9,-10.2,-11.1,-11.6,-11.4,-11.2,-11.4,-11.8,-12.7,-14.3,-16.1,-16.4,-16.8,-16.8,-16.7,-16.6,-16.6,-16.6,-16.3,-16,-15.3,-14.6,-13.9,-13.2,-12.6,-12.2,-11.8,-11.5,-11,-10.2,-9.4,-8.6,-12.5,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.8,4.3,7.1,6.2,0.9,0.1,-0.6,-1.3,-2,-3,-4.1,-5.3,-6.5,-7.7,-9,-10.2,-11.1,-9.4,-9.4,-9.4,-9.6,-10.1,-11.1,-13.2,-15.2,-15.9,-16.4,-16.6,-16.4,-16.3,-16.4,-16.5,-16.1,-15.7,-15,-14.3,-13.6,-12.9,-12.2,-11.7,-11.1,-10.5,-9.9,-9.2,-8.4,-7.6,-12.5,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.8,4.3,6.5,5.8,0.4,-0.1,-0.6,-1.1,-2,-3,-4,-5.3,-6.5,-7.7,-9,-10.1,-11.1,-7.2,-7.4,-7.5,-7.8,-9,-10.5,-12.4,-14.3,-15.4,-15.9,-16.5,-16.6,-16.6,-16.6,-16.5,-16,-15.4,-14.7,-13.8,-12.9,-12.2,-11.4,-10.9,-10.3,-9.7,-8.9,-7.8,-6.8,-5.9,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.8,4.3,5.8,5.3,-0.1,-0.5,-0.8,-1,-2,-3,-4,-5.3,-6.5,-7.7,-9,-10.1,-11.1,-6.8,-4.8,-5.3,-6,-7.6,-9.6,-11.9,-13.9,-15.6,-16.3,-16.9,-17,-17.1,-17,-16.6,-15.9,-15,-13.9,-13,-12,-11.3,-10.7,-9.9,-9,-8,-6.8,-5.6,-4.7,-4,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.8,4.3,5.4,5.2,-0.2,-0.2,-0.1,-1,-2,-3,-4,-5.3,-6.5,-7.7,-9,-10.1,-11.1,-6.9,-2.1,-2.8,-4.2,-6.9,-9.5,-12.5,-14.4,-16.2,-16.8,-17.2,-17.4,-17.6,-17.5,-16.8,-15.8,-14.8,-13.6,-12.6,-11.6,-10.8,-9.8,-9,-8,-7,-5.2,-3.4,-2.3,-3.5,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.8,4.3,5.2,5.1,0.6,0.7,0,-1,-2,-3,-4,-5.3,-6.5,-7.7,-9,-10.1,-11.1,-6.9,0.2,-0.8,-2.7,-6.9,-9.5,-13,-14.8,-16.3,-17.2,-17.6,-17.9,-18.1,-18.3,-17.2,-15.8,-14.8,-13.6,-12.6,-11.6,-10.8,-9.8,-9,-8,-7,-5.2,-0.5,0.8,-3.5,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.8,4.3,5.1,5,1.5,1.8,0,-1,-2,-3,-4,-5.3,-6.5,-7.7,-9,-10.1,-11.1,-6.9,2.1,1.5,-1.7,-6.9,-9.5,-12.1,-14.1,-16,-17.5,-17.9,-18.4,-17.8,-17.2,-16.6,-15.8,-14.8,-13.6,-12.6,-11.6,-10.8,-9.8,-9,-8,-7,-5.2,2.4,3.8,-3.5,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.8,4.3,5.1,5.1,3.5,3.8,0,-1,-2,-3,-4,-5.3,-6.5,-7.6,-9,-10.1,-11.1,-7,2.1,3.3,-1.7,-6.9,-9.5,-12.1,-14.1,-15.9,-16.5,-17,-17.2,-17.3,-17.2,-16.6,-15.8,-14.8,-13.6,-12.6,-11.6,-10.8,-9.8,-9,-8,-7,-5.2,3.9,5.5,-3.5,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.7,4.4,5,5.1,5.6,5.8,0,-1,-2,-3,-4,-5.3,-6.5,-7.6,-9,-10.1,-11.1,-7,2.1,4.1,-1.7,-6.9,-9.5,-12.1,-14.1,-15.9,-16.5,-17,-17.2,-17.3,-17.2,-16.6,-15.8,-14.8,-13.6,-12.6,-11.6,-10.8,-9.8,-9,-8,-7,-5.2,3.9,5.6,-3.5,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.7,4.4,5.1,5.1,7.9,6.2,0,-1,-2,-3,-4,-5.3,-6.5,-7.6,-9,-10.1,-11.1,-7,2.1,4.8,-1.7,-6.9,-9.5,-12.1,-14.1,-15.9,-16.5,-17,-17.2,-17.3,-17.2,-16.6,-15.8,-14.8,-13.6,-12.6,-11.6,-10.8,-9.8,-9,-8,-7,-5.2,3.9,5.6,-3.5,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.7,4.4,5.1,5.1,10.3,6.2,0,-1,-2,-3,-4,-5.3,-6.5,-7.6,-9,-10.1,-11.1,-7,2.1,5.3,-1.7,-6.9,-9.5,-12.1,-14.1,-15.9,-16.5,-17,-17.2,-17.3,-17.2,-16.6,-15.8,-14.8,-13.6,-12.6,-11.6,-10.8,-9.8,-9,-8,-7,-5.2,3.9,5.6,-3.5,-12.6,-12.9,-12.7,-12.4,-12.2,-12,-11.8,-11.7,-11.4,-4.7,4.4,5.1,5.1,12.6,12.8,12.9,12.6,12.1,11.5,10.7,10,9.5,9,8.5,7.9,7.3,6.8,6.2,5.7,5.2,4.6,4.3,4.2,4.3,4.5,3.7,3.2,2.5,2.3,2.8,3.8,4.3,4,4,5.4,5.7,5.7,5.8,5.8,5.9,6.2,6.6,6.8,6.8,6.8,6.7,6.7,6.6,6.3,6.1,5.6,5.2,5.1,5,5,5.1,5.1,5.1,14.6,14.9,15,14.8,14.2,13.8,13.2,12.5,11.9,11.2,10.5,9.7,8.8,8,6.9,6.1,5.4,5,5.2,5.7,6,6.1,5.2,4.7,4.7,5.1,5.9,6.9,7,6,5.3,5.3,5.4,5.4,5.4,5.3,5.7,5.9,6.1,6.1,6.1,6.1,6,6,5.9,5.8,5.6,5.4,5.1,5,5,5.1,5.1,5.1,5.1,16.6,16.9,17.1,17.3,16.9,16.5,15.9,15.1,14.3,13.6,12.8,11.9,10.7,9.4,7.9,6.6,5.7,5,5.3,5.5,5.5,5.5,5.4,5.8,6.4,6.5,6.5,6.3,6.1,5.6,5.4,5.3,5.2,5.1,5.1,5.1,5.3,5.5,5.5,5.5,5.4,5.5,5.5,5.5,5.5,5.3,5.2,5.1,5,5,5.1,5.1,5.1,5.1,5.1,18.3,18.7,19.1,19.6,19.5,19,18.3,17.5,16.8,16.1,15.4,14.2,12.8,11,8.9,7,6,4.9,5,5.2,5.1,5.1,5.2,5.5,5.7,5.7,5.6,5.3,5.1,5,5.2,5.3,5.2,5,5,5,5.1,5.1,5.2,5.2,5.2,5.2,5.2,5.1,5,5,5,5,5,5,5.1,5.1,5.1,5.1,5.1,20,20.4,20.6,20.9,20.9,20.6,20.4,19.8,19.4,18.6,17.7,16.3,14.4,12.4,10,7.4,6.3,5.2,4.9,5.1,5.2,5.1,5,5.1,5.1,5,4.9,4.9,4.9,4.9,5,5.2,5.1,5,5,5,5,5,5,5,5,5,5,5,5,5,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,20.8,21,21.3,21.7,22.1,22.1,22,21.4,21,20.3,19.4,18.2,16.1,13.9,11,8.1,6.5,5.4,4.9,5.1,5.2,5.1,5,5,4.9,4.9,4.9,4.9,4.8,4.8,4.9,5,5.1,5,5,5,5,4.9,4.9,4.9,5,5,5,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,21.3,21.6,22,22.2,22.4,22.3,22.4,22.3,22.2,22,21.1,19.8,17.1,14.3,11.4,8.6,6.6,5.6,4.8,5,5.2,5.1,5,4.9,4.9,4.8,4.8,4.8,4.9,4.9,5,5,5,5,5.1,5.1,5,5,5,5,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,21.4,21.5,21.7,21.9,22.1,22.3,22.6,22.8,22.7,22.7,21.3,19.9,17.5,14.6,11.7,9,6.6,5.8,5,5,5.1,5.1,5,5,4.9,4.9,4.9,5,5,5.1,5.1,5,5,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,21,21.3,21.5,21.7,21.9,22.1,22.5,22.8,22.8,22.8,21.7,20.1,17.7,14.6,11.5,9,6.8,5.8,5.2,5,5.1,5.1,5.1,5,5,5,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,20.6,21,21.2,21.5,21.7,21.9,22.3,22.7,22.7,22.5,21.5,19.6,17.4,14.3,11.2,8.9,6.9,5.8,5.3,5,5,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,20.3,20.7,20.9,21.2,21.4,21.6,21.9,22.2,22.2,21.9,21.2,19.1,17,13.9,10.9,8.6,7,5.7,5.3,5,5,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,20,20.4,20.6,20.9,21.1,21.2,21.4,21.6,21.6,21.3,20.7,18.6,16.2,13.5,10.6,8.2,6.8,5.6,5.3,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1,5.1]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "tellico_dam",
-  "title": "Tellico Dam",
-  "description": "Grass embankment with compact concrete outlet gates and a narrow walkway above the Little Tennessee.",
-  "anchor": [
-    -84.25971134,
-    35.77785213
-  ],
-  "heading": 16,
-  "estimates": [
-    "Follow the mapped crest road from the short western abutment round the bend to the long earth embankment. Use a short tapered transition into the continuing road.",
-    "Armour slopes, rail spacing, gate machinery, and the extent of the eastern approach are estimates."
-  ],
-  "sources": [
+const design = {
+  masses: [],
+  parts: [
     {
-      "url": "https://qualla.com/a/tellico-dam-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Use the article and story location for identification. The mapped spillway sets the anchor."
+      t: 'dam',
+      type: 'gravity',
+      path: [[-82.4,2.8],[92.3,2.7]],
+      down: [-27.6,-96.1],
+      y: 10,
+      h: 39,
+      walk: 8,
+      batter: 0.12,
+      color: 'a5a195',
+      block: 12,
+      parapet: { h: 1.2, t: 0.25, color: '6f7672' },
+      spill: [
+        {
+          at: 96,
+          w: 62,
+          bays: 3,
+          rise: 0.25,
+          gate: 13,
+          pier: 5,
+          gates: true,
+          gateColor: '565a58',
+          pierColor: 'bdb8aa',
+          nose: 4,
+          wall: 7,
+          flow: true,
+          bridge: true
+        }
+      ]
     },
     {
-      "url": "https://en.wikipedia.org/?curid=1457274",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Tellico Dam."
+      t: 'dam',
+      type: 'embankment',
+      path: [[-181.2,3.1],[-81.4,2.8]],
+      down: [-123.7,-68.6],
+      y: 9.85,
+      h: 32,
+      walk: 8,
+      batter: 2.2,
+      up: 2.2,
+      color: '6d7c45',
+      road: '8c877a',
+      parapet: false
     },
     {
-      "url": "https://www.openstreetmap.org/way/974374824",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185346463656, dam bounds -75, -57, 95, 29 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/43466929",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184415555761, Little Tennessee River bounds -6, 0, 377, 528 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://en.wikipedia.org/wiki/Tellico_Dam",
-      "license": "Wikimedia contributors, CC BY-SA. Factual reference only.",
-      "facts": "987 m long and 39 m high."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/1036340226",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Service road on the crest from Protomaps, snapshot 2026-10-21. The embankment turns northeast of the central outlets."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/466741440",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Service road on the crest from Protomaps, snapshot 2026-10-21. The embankment turns northeast of the central outlets."
-    },
-    {
-      "url": "https://npgallery.nps.gov/GetAsset/02e4a64d-6f89-4eea-9a14-8a068185dfa2#page=4",
-      "license": "US National Park Service. Measurements only.",
-      "facts": "The dam deck and earth embankment are at elevation 830 feet. A service road runs along the crest."
+      t: 'dam',
+      type: 'embankment',
+      path: [[91.3,2.6],[182.8,2.7]],
+      down: [82.3,-75.6],
+      y: 9.85,
+      h: 28,
+      walk: 8,
+      batter: 2.2,
+      up: 2.2,
+      color: '6d7c45',
+      road: '8c877a',
+      parapet: false
     }
   ],
-  "camera": [
-    0.47,
-    0.42
-  ],
-  "controlPoints": [
-    [
-      554,
-      -15.7,
-      -589
-    ],
-    [
-      524,
-      0,
-      -547
-    ],
-    [
-      422,
-      0,
-      -405
-    ],
-    [
-      371,
-      0,
-      -332
-    ],
-    [
-      158,
-      0,
-      -35
-    ],
-    [
-      143,
-      0,
-      -18
-    ],
-    [
-      119,
-      0,
-      -4
-    ],
-    [
-      92,
-      0,
-      0
-    ],
-    [
-      -153,
-      0,
-      0
-    ],
-    [
-      -181,
-      0,
-      6
-    ]
-  ]
+  bury: 2.5
 };
-const form={"length":987,"height":39,"width":10,"curve":0,"toe":1.97,"gates":4,"bay":15,"color":"9eaa75"};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- const {length:L,height:H,width:w,curve:q,toe:T0,gates:m,bay,color}=form;
- // The reservoir lies on the positive-Z side of the spillway. Trace the
- // service road back toward the short abutment so the gates face downstream.
- const p=site.controlPoints,front=()=>0,toe=46;
- sweep(out,p,[[toe,-H],[-44,-H],[-w/2,-.22],[w/2,-.22],[38,-17]],'base',[I,A,S,C(color),C(color)]);
- ribbon(out,p,'base',w,0,-.3,.11,S);
- for(let s of sides)ribbon(out,p,'stone',.45,w*s*.485,-.1,.84,P);
- if(m){
- const h=Math.min(H*.23,12);
- for(let i=0;i<m;i++){
- let x=(i-(m-1)*.5)*bay-5,z=-w*.51;
- b(x,-h,z-T0*h*.68,bay*.9,h+.2,T0*h+.91,G,'steel');
- b(x,.1,z+1,bay*.96,1,1.32,Y,'steel');
- if(d)for(let j=1;j<6;j++)b(x,-h*j/6,z-T0*h*1.17-.49,bay*.91,.25,.29,A,'steel')
- }
- for(let i=0;i<=m;i++){
- let x=(i-m*.5)*bay-5,z=-w*.47;
- b(x,-h-1,z-T0*h*.5,1.6,h+4,T0*h*1.6+2.66,P);
- f(x,-h,z-T0*h*1.15,x,-H+.7,-toe,1.86,H*.07,A,'base');
- }
- }
- if(d){
- // Interpolate posts between the same corner offsets as the rail ribbons.
- const offset=(i,s)=>{
-  const a=p[Math.max(0,i-1)],b=p[Math.min(i+1,p.length-1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return [p[i][0]-s*sin(t),p[i][1],p[i][2]+s*cos(t)];
- };
- for(let i=1;i<p.length;i++)for(let side of sides){
-  const a=offset(i-1,side*w*.47),c=offset(i,side*w*.47);
-  const n=Math.ceil(Math.hypot(a[0]-c[0],a[2]-c[2])/[100,35,10,4.5][d]);
-  for(let j=0;j<n;j++){
-   const [x,y,z]=a.map((v,k)=>v+(j+.5)/n*(c[k]-v));
-   b(x,y+.62,z,.16,.58,.16,K,'steel');
-  }
- }
- for(let s of sides)ribbon(out,p,'steel',.13,s*w*.47,1.16,1.29,K)
- }
- for(let s of sides){
-  b(38*s-5,.08,0,6,3.8,8,P);
-  b(22*s-5,-H,-35,2,34,36,A)
- }
-}
-
-export const skyline=(out)=>build(out,0);
-export const district=(out)=>build(out,1);
-export const street=(out)=>build(out,2);
-export const closeup=(out)=>build(out,3);
-export const buildMaster=closeup;
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
+export const buildMaster = closeup;

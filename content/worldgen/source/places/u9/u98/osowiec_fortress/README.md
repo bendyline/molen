@@ -1,11 +1,7 @@
 # Osowiec Fortress
 
-An interpretation of Osowiec’s historic earth-covered brick architecture. Rusticated plinths support reddish pilasters and pale cornices, with a central arched portal facing a shallow forecourt.
+Osowiec Fortress in the Biebrza marshes: Fort I with its long grey gorge barracks, bent round the yard under a cover of earth and grass, the red brick portal of the west tunnel, and brick and concrete casemates.
 
-Qualla osowiec-fortress-wp. 8 top-page days
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u9/u98/osowiec_fortress/models/generate.mjs`, then import and rebuild runtime levels with `--ids=osowiec_fortress`.
-
-## Exterior revision
-
-Weathered grey-brown masonry above the buried passage. A heavy broken horizontal coping and deep recess appear below scrub on the low bank. Anchor and site bearing retained. Proportions, dimensions, unseen elevations and precise material shades remain estimates from the credited reference. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u9/u98/osowiec_fortress/models/generate.mjs`, then import and rebuild runtime levels with `--ids=osowiec_fortress`.

@@ -1,11 +1,7 @@
 # Dongba Culture Museum
 
-Dongba Culture Museum — A band of pale roof patches sits below the wooded edge.
+City museum by the Black Dragon Pool in Lijiang that keeps the Dongba scriptures of the Naxi people: white-walled ranges with grey tiled roofs and wooden lattice windows round two courts, and a taller entrance hall in the middle.
 
-Qualla dongba-culture-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wh/whz/dongba_culture_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dongba_culture_museum`.
-
-## Exterior revision
-
-A band of pale roof patches sits below the wooded edge. Keep the low range and shelter its main frontage beneath a continuous veranda. The 2016 Sentinel mosaic supplies setting only. Vertical scale, finishes, openings and fine details estimated.  See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wh/whz/dongba_culture_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dongba_culture_museum`.

@@ -1,11 +1,7 @@
 # Huddersfield Town Hall
 
-Huddersfield Town Hall — Gray-buff stone wall has regularly spaced pilasters, arched windows along the upper floor and a continuous projecting cornice.
+Huddersfield Town Hall in warm brown sandstone: an Italianate concert hall block with rusticated ground floor, round-arched windows between Corinthian columns, a pedimented end front to Princess Street and a lower office range behind.
 
-Qualla huddersfield-town-hall-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building and 2 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/huddersfield_town_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=huddersfield_town_hall`.
-
-## Exterior revision
-
-Gray-buff stone wall has regularly spaced pilasters, arched windows along the upper floor and a continuous projecting cornice. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/huddersfield_town_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=huddersfield_town_hall`.

@@ -1,11 +1,7 @@
 # Cherokee Heritage Center
 
-Cherokee Heritage Center — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The Cherokee Heritage Center museum: a long low stone building with a dark wide-eaved roof and glazed fronts, with the three brick columns that survive from the Cherokee Female Seminary standing before it.
 
-Qualla cherokee-heritage-center-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yk/cherokee_heritage_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cherokee_heritage_center`.
-
-## Exterior revision
-
-A very narrow roof stands out between dark trees. Keep this long single range independent of the neighboring village features. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yk/cherokee_heritage_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cherokee_heritage_center`.

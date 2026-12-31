@@ -1,7 +1,7 @@
 # Dinosaur National Monument
 
-Dinosaur National Monument. Braided dark water curves sharply around pale ribbed fins, with rust-red exposures on southern slopes. Regional context within the national monument only. Tan and pale banded badlands characterize this park. Focus on folded canyon terrain at Echo Park and the Green and Yampa confluence.
+Quarry Exhibit Hall of Dinosaur National Monument: a glass hall built against the bone quarry between two tilted ridges, under a lopsided butterfly roof that falls from the high glazed long side to a valley and turns up again at the back.
 
-Qualla dinosaur-national-monument-wk. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9x/9x4/dinosaur_national_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dinosaur_national_monument`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9x/9x4/dinosaur_national_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dinosaur_national_monument`.

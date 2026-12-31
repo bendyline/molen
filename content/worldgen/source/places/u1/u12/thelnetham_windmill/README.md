@@ -1,11 +1,7 @@
 # Thelnetham Windmill
 
-Four-storey brick mill with projecting fantail and four ladder-like vanes.
+Thelnetham Windmill, a tower mill of 1819 type form: black tarred brick tower, white ogee cap, four white patent sails and a fantail.
 
-Qualla thelnetham-windmill-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/thelnetham_windmill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=thelnetham_windmill`.
-
-## Exterior revision
-
-The barrel is almost black. White shutters and a pale cap stand out against it. Tower dimensions and existing foundation position retained. Frame spacing, shutter pitch, rotor phase and concealed returns are estimated. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/thelnetham_windmill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=thelnetham_windmill`.

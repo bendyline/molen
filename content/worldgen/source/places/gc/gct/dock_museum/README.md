@@ -1,7 +1,7 @@
 # Dock Museum
 
-Dock Museum in Barrow-in-Furness, United Kingdom. Large triangular roof planes and dark glazed facade on harbour side.
+The Dock Museum in Barrow-in-Furness, built over a Victorian graving dock: a steep grey hall roof with a glazed gable towards the dock water, a glazed half cone at the other end and low brick wings under pale metal roofs.
 
-Qualla dock-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gct/dock_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dock_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gct/dock_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dock_museum`.

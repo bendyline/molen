@@ -1,420 +1,345 @@
-export const site={
-  "id": "durham_bulls_athletic_park",
-  "title": "Durham Bulls Athletic Park",
-  "anchor": [
-    -78.9038862,
-    35.99168
-  ],
-  "heading": 24,
-  "description": "Brick Durham ballpark with long roof along both foul lines and a raised blue-grey broadcast gallery.",
-  "sources": [
-    {
-      "url": "https://qualla.com/a/durham-bulls-athletic-park-wp",
-      "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location -78.904186, 35.991689."
-    },
-    {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1388610460",
-      "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Durham Bulls Athletic Park identification and published description. All undocumented dimensions are estimates."
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Durham_Bulls_Athletic_Park,_Durham,_NC_(49160936218).jpg",
-      "license": "CC0",
-      "creator": "Warren LeMay from Covington, KY, United States",
-      "facts": "Brick Durham ballpark with long roof along both foul lines and a raised blue-grey broadcast gallery. Approximate exterior interpretation, including inferred details."
-    },
-    {
-      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=322&height=322&bbox=-78.9210619,35.9780347,-78.8873101,36.0053433",
-      "license": "CC BY 4.0",
-      "creator": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
-      "facts": "Brick Durham ballpark with long roof along both foul lines and a raised blue-grey broadcast gallery. Approximate exterior interpretation, including inferred details."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/433493705",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Mapped field or venue control point. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
-    }
-  ],
-  "estimates": [
-    "Local centre 27 m east and -1 m north of the story point. Geometry follows the estimated scale of the field and spectator facilities.",
-    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
-  ],
-  "orientationPolicy": "approximate-visualization"
-};
-import { abox, lathe, rgb, quad4, tri, fan } from "../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs";
-export const surfaces = {
-  stone: { slot: "wall", graph: "stone_ashlar", roughness: 0.92, metallic: 0 },
-  base: { slot: "foundation", graph: "concrete_plain", roughness: 0.92, metallic: 0 },
-  steel: { slot: "trim", graph: "metal_painted", roughness: 0.57, metallic: 0.25 },
-  glass: { slot: "window", graph: "window_grid", roughness: 0.28, metallic: 0.21 },
-  roof: { slot: "roof", graph: "metal_painted", roughness: 0.66, metallic: 0.21 },
-  wall: { slot: "wall", graph: "concrete_plain", roughness: 0.91, metallic: 0 }
-};
-function beam(out, slot, A, B, w, h, c) {
-  const [dx, dy, dz] = B.map((v, i) => v - A[i]), length = Math.hypot(dx, dy, dz), t = Math.atan2(dz, dx);
-  const a = [-Math.sin(t), 0, Math.cos(t)], b = [dy * Math.cos(t) / length, -Math.hypot(dx, dz) / length, dy * Math.sin(t) / length];
-  const loop = (p) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t2]) => p.map((v, i) => v + 0.5 * (s * w * a[i] + t2 * h * b[i])));
-  const L = loop(A), R = loop(B);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    quad4(out, slot, L[i], L[j], R[j], R[i], c);
-  }
-  quad4(out, slot, ...L.reverse(), c);
-  quad4(out, slot, ...R, c);
-}
-function roof(out, x, y, z, w, l, rise, c, inset = 0, ridgeX = true) {
-  const a = (w + 0.57) / 2, b = (l + 0.57) / 2;
-  const ring = (x1, z1, h) => [[-x1, -z1], [-x1, z1], [x1, z1], [x1, -z1]].map(([u, v]) => [x + u, y + h, z + v]);
-  const B = ring(a, b, 0), A = ring(a, b, 0.17), T = ring(ridgeX ? a - inset : 0.078, ridgeX ? 0.078 : b - inset, rise);
-  for (let j = 0; j < 4; j++) {
-    const k = (j + 1) % 4;
-    quad4(out, "roof", B[j], B[k], A[k], A[j], c);
-    quad4(out, "roof", A[j], A[k], T[k], T[j], c);
-  }
-  quad4(out, "roof", ...B.reverse(), c);
-  quad4(out, "roof", ...T, c);
-}
-export function build(out, d) {
-  const b = (x, y, z, w, h, t, c, s = "wall") => abox(out, s, [x - w / 2, y, z - t / 2], [x + w / 2, y + h, z + t / 2], c);
-  const f = (x, y, z, u, v, w, a, h, c, s = "steel") => beam(out, s, [x, y, z], [u, v, w], a, h, c);
-  const l = (x, z, rows2, c, s = "stone", n2 = [8, 12, 20, 32][d], rot = 0) => lathe(out, s, [x, z], rows2.map(([y, r, q = r]) => [y, r, q]), n2, c, { capBottom: true, rotation: rot });
-  const C = rgb, W = C("e8e5d9"), K = C("272d32"), G = C("405c68"), A = C("a7a295"), S = C("797e7e"), I = C("575851"), R = C("bb3e2a"), Y = C("dca845"), T = C("956646"), B = C("875243"), U = C("697656"), P = C("c5b399"), Q = C("ccbaa1");
-  const sides = [-1, 1], tau = Math.PI * 2, cos = Math.cos, sin = Math.sin;
-  let used = 0;
-  const writer = out;
-  const count = (name) => (slot, ref, pts, ...args) => {
-    used += pts.length - 2;
-    writer[name](slot, ref, pts, ...args);
-  };
-  out = { addQuad: count("addQuad"), addTriangle: count("addTriangle"), addConvexPolygon: count("addConvexPolygon") };
-  const limit = [990, 3970, 15950, 63800][d], room = (n2) => limit - used >= n2;
-  const phases = Array.from({ length: 8 }, () => []), defer = (p, n2, f2) => phases[p].push([n2, f2]);
-  const fill = () => {
-    for (let list of phases) for (let [cost, put] of list) if (room(cost)) put();
-  };
-  const shade = (color, a) => color.map((v) => a * v);
-  const blue = C("46697e"), ash = C("a99886"), oak = C("78513a"), dusk = C("364248"), cream = C("e3cb9e"), russet = C("a34e32"), mint = C("78a794");
-  const hall = (x, z, w, t, e, levels = 2, c = B, top = I, rise = Math.min(2.9, 0.25 * Math.min(w, t)), opt = "") => {
-    const metal = opt.includes("metal"), hip = opt.includes("hip"), plain = opt.includes("plain"), gable = !hip && rise > 0;
-    const off = rise ? 0.28 : 0.12, axis = w >= t, W0 = axis ? w : t, T0 = axis ? t : w;
-    const slot = opt.includes("stone") ? "stone" : metal ? "steel" : "wall", edge = shade(c, 1.25);
-    b(x, -0.28, z, w, e + 0.28, t, c, slot);
-    if (!rise) b(x, e - 0.029, z, w + 0.3, 0.32, t + 0.3, top, "roof");
-    else roof(out, x, e - 0.068, z, w, t, rise, top, hip ? Math.min(W0 * 0.41, T0 * 0.42) : 0, axis);
-    const wide = axis ? x : z;
-    const slope = (u, y, v, u1, y1, v1, a, h, c2, slot2 = "roof") => axis ? f(x + u, y, z + v, x + u1, y1, z + v1, a, h, c2, slot2) : f(x + v, y, z + u, x + v1, y1, z + u1, a, h, c2, slot2);
-    defer(0, 24, () => {
-      b(x, -0.26, z, w + 0.264, 0.73, t + 0.264, S, "base");
-      b(x, e - 0.24, z, w + 0.21, 0.21, t + 0.21, edge, "steel");
-    });
-    const cw = levels > 0 ? Math.min(4.2, e / levels) : 2.9;
-    for (let side = 0; side < 2; side++) {
-      let dir = side === 0, width = dir ? w : t, dep = dir ? t : w;
-      let bays = plain ? 0 : Math.max(1, Math.min(32, Math.round(width / (metal ? 6.78 : 3.34)))), story = e / Math.max(1, levels);
-      const dx = width / bays;
-      for (let sign of sides) {
-        const face = (u, y, q, a, h, v, c2, slot2 = "steel") => dir ? b(x + u, y, z + sign * (dep / 2 + q), a, h, v, c2, slot2) : b(x + sign * (dep / 2 + q), y, z + u, v, h, a, c2, slot2);
-        const brace = (u, y, v, u1, y1, v1, a, h, c2, m = "steel") => dir ? f(x + u, y, z + sign * (dep / 2 + v), x + u1, y1, z + sign * (dep / 2 + v1), a, h, c2, m) : f(x + sign * (dep / 2 + v), y, z + u, x + sign * (dep / 2 + v1), y1, z + u1, a, h, c2, m);
-        if (!plain) for (let i = 0; i < bays; i++) {
-          let u = -width / 2 + (i + 0.5) * dx, win = dx * (metal ? 0.736 : opt.includes("glass") ? 0.899 : 0.526), h = Math.min(story * 0.64, metal ? 4.7 : 2.81), door = dir && i === Math.floor(bays / 2) && sign === 1;
-          for (let j = 0; j < levels; j++) {
-            let y = j * story + Math.min(2, (story - h) * 0.51), entrance = door && j === 0;
-            if (entrance) {
-              let D = Math.min(story * 0.84, 5.1), dw = dx * (metal ? 0.86 : 0.67);
-              defer(0, 24, () => {
-                face(u, 0.033, 0.053, dw, D, 0.26, metal ? S : oak);
-                face(u, D, 0.141, dw + 0.41, 0.22, 0.61, edge);
-              });
-              defer(1, 48, () => {
-                for (let s of sides) face(u + s * (dw * 0.5 + 0.113), 0.12, 0.037, 0.19, D, 0.37, edge);
-                face(u, 0.027, 0.45, dw + 0.79, 0.21, 1.13, A);
-                face(u, 0.076, 0.19, 0.087, D - 0.12, 0.094, K);
-              });
-              if (d > 1) defer(5, 144, () => {
-                for (let k = 0; k < 10; k++) face(u + (k - 4.5) * dw * 0.094, 0.249, 0.195, dw * 0.083, D - 0.36, 0.048, metal ? S : T);
-                for (let s of sides) face(u + 0.24 * s, 1.04, 0.249, 0.067, 0.37, 0.089, Y);
-              });
-              continue;
-            }
-            if (!d) {
-              if (i === 0) defer(1, 12, () => face(0, y, 0.021, width * 0.928, h, 0.157, G, "glass"));
-              continue;
-            }
-            defer(1, 12, () => face(u, y, 0.039, win, h, 0.194, G, "glass"));
-            if (d > 1) {
-              defer(2, 24, () => {
-                face(u, y - 0.145, 0.06, win + 0.31, 0.145, 0.352, edge);
-                face(u, y + h, 0.053, win + 0.25, 0.171, 0.347, edge);
-              });
-              defer(3, 48, () => {
-                for (let k of sides) face(u + (win * 0.5 + 0.068) * k, y, 0.048, 0.129, h, 0.304, edge);
-                face(u, y, 0.147, 0.064, h, 0.068, edge);
-                face(u, y + h * 0.54, 0.146, win, 0.064, 0.068, edge);
-              });
-            }
-            if (d === 3) {
-              defer(5, 60, () => {
-                for (let k of sides) {
-                  face(u + k * win * 0.24, y, 0.147, 0.032, h, 0.052, edge);
-                  face(u, y + h * (0.506 + k * 0.245), 0.145, win, 0.031, 0.053, edge);
-                }
-                face(u, y - 0.21, 0.039, win + 0.14, 0.081, 0.29, edge);
-              });
-              if (opt.includes("arch")) defer(5, 96, () => {
-                for (let k = 0; k < 8; k++) {
-                  let theta = tau * k / 16, g = tau * (k + 1) / 16;
-                  brace(u + win * 0.53 * cos(theta), y + h + 0.38 * sin(theta), 0.165, u + win * 0.53 * cos(g), y + h + 0.38 * sin(g), 0.165, 0.138, 0.18, edge);
-                }
-              });
-            }
-          }
-          if (d && i > 0) defer(3, 12, () => face(u - dx * 0.5, 0.25, 0.042, metal ? 0.24 : 0.196, e - 0.41, 0.27, shade(c, 0.828)));
-        }
-        if (d) for (let s of sides) defer(2, 24, () => {
-          face(s * (width / 2 - 0.23), 0.27, 0.078, 0.38, e - 0.37, 0.213, edge);
-          face(s * (width / 2 - 0.57), 0.19, 0.179, 0.113, e - 0.34, 0.125, I);
-        });
-        if (d >= 2) for (let i = 1; i < levels; i++) defer(3, 12, () => face(0, i * story, 0.026, width - 0.18, 0.141, 0.23, shade(edge, 0.92)));
-        if (d === 3) {
-          let nx = Math.ceil(width / (metal ? 0.62 : 1.12)), ny = Math.ceil(e / (metal ? 1.02 : 0.46));
-          for (let j = 0; j < ny; j++) defer(7, 12 * nx, () => {
-            for (let k = 0; k < nx; k++) face((k + 0.5) * width / nx - width / 2, j * e / ny + 0.02, 0.02, width / nx - 0.024, e / ny - 0.037, 0.062, shade(c, 0.92 + 0.071 * sin(k * 30 + j * 13)), slot);
-          });
-        }
-      }
-    }
-    if (d >= 1) {
-      for (let s of sides) {
-        defer(2, 12, () => slope(-W0 * 0.5 - off, e + 0.018, s * (T0 * 0.5 + off), W0 * 0.5 + off, e + 0.018, s * (T0 * 0.5 + off), 0.12, 0.13, S, "steel"));
-        if (rise) {
-          let cols = Math.ceil(W0 / (d === 1 ? 1.64 : d === 2 ? 0.88 : 0.43));
-          for (let i = 0; i < cols; i++) {
-            let u = (i + 0.5) * W0 / cols - W0 / 2, end = hip ? Math.min(1, (W0 * 0.5 + 0.24 - Math.abs(u)) / Math.min(W0 * 0.41, T0 * 0.42)) : 1;
-            defer(4, 12, () => slope(u, e + 0.115, s * (T0 * 0.5 + 0.275), u, e + 0.113 + (rise - 0.17) * end, s * ((T0 * 0.5 + 0.275) * (1 - end) + 0.074 * end), 0.063, 0.081, shade(top, 0.82)));
-          }
-          if (d === 3 && rise > 0.26) {
-            let rows2 = Math.ceil(T0 / (metal ? 1.91 : 0.75));
-            for (let i = 1; i < rows2; i++) {
-              let u = i / rows2, v = (T0 * 0.5 + 0.29) * (1 - u) + 0.078 * u, y = e + 0.119 + (rise - 0.17) * u, r = W0 * 0.5 + 0.27 - (hip ? Math.min(W0 * 0.41, T0 * 0.42) * u : 0);
-              defer(4, 12, () => slope(-r, y, v * s, r, y, v * s, 0.054, 0.061, shade(top, 1.12)));
-            }
-          }
-        } else {
-          defer(2, 12, () => slope(-W0 * 0.5, e + 0.31, T0 * 0.49 * s, W0 * 0.5, e + 0.31, T0 * 0.49 * s, 0.28, 0.266, edge));
-          if (d > 1) for (let k = 0; k < Math.min(W0 / 2, 44); k++) defer(4, 12, () => slope(k * 2 - W0 * 0.5, e + 0.306, 0, k * 2 - W0 * 0.5, e + 0.306, s * T0 * 0.48, 0.041, 0.049, shade(top, 0.86)));
-        }
-      }
-    }
-  };
-  const stack = (x, z, h, r, c = B, a = 0.65) => {
-    let n2 = [8, 14, 24, 40][d];
-    l(x, z, [[-0.49, r], [h - 0.4, r * a], [h, r * a * 1.08]], c, "wall", n2);
-    defer(0, 4 * n2, () => l(x, z, [[h - 0.155, r * a * 1.036], [h + 0.019, r * a * 0.97]], K, "steel", n2));
-    if (d) {
-      for (let i = 0; i < 5; i++) {
-        let t = (i + 1) / 5.25, r0 = r * (1 + (a - 1) * t) + 0.065;
-        defer(2, 4 * n2, () => l(x, z, [[h * t, r0], [h * t + 0.11, r0]], I, "steel", n2));
-      }
-      defer(1, 12, () => b(x, -0.36, z, r * 2.28, h * 0.13, r * 2.28, S, "base"));
-      if (d === 3) for (let j = 1; j < h / 0.48; j++) {
-        let y = j * 0.48, r0 = r * (1 + (a - 1) * y / h) + 0.026;
-        defer(6, 68, () => l(x, z, [[y, r0], [y + 0.033, r0]], shade(c, 0.78), "wall", 17));
-      }
-    }
-  };
-  const kiln = (x, z, h, w, c = I) => {
-    const r = w * 0.694;
-    l(x, z, [[h - 0.34, r], [h + w * 0.35, r * 0.24], [h + w * 0.45, r * 0.25]], c, "roof", 4, Math.PI / 4);
-    l(x, z, [[h + w * 0.43, r * 0.33], [h + w * 0.49, r * 0.33], [h + w * 0.62, 0.063]], c, "roof", 4, Math.PI / 4);
-    if (d) for (let s of sides) {
-      defer(1, 24, () => {
-        b(x + 0.13 * w * s, h + w * 0.32, z, 0.16, w * 0.154, w * 0.31, W);
-        b(x, h + w * 0.32, z + 0.13 * w * s, w * 0.31, w * 0.154, 0.16, W);
-      });
-      if (d > 1) for (let i = 1; i <= 6; i++) {
-        let u = i / 7, y = h + w * 0.35 * u - 0.34 + 0.34 * u, q = w * (0.49 - 0.37 * u);
-        defer(4, 24, () => {
-          b(x + q * s, y, z, 0.17, 0.12, q * 2, A);
-          b(x, y, z + q * s, q * 2, 0.12, 0.17, A);
-        });
-      }
-    }
-  };
-  const battlements = (x, z, w, t, y, c) => {
-    for (let s of sides) {
-      b(x, y - 0.26, z + s * (t * 0.5 - 0.15), w, 0.81, 0.57, c, "stone");
-      b(x + s * (w * 0.5 - 0.16), y - 0.25, z, 0.57, 0.815, t, c, "stone");
-      for (let i = 0; i <= w / 1.71; i++) defer(0, 12, () => b(x - w * 0.5 + 0.35 + i * 1.64, y + 0.51, z + s * (t * 0.5 - 0.15), 0.89, 0.72, 0.63, c, "stone"));
-      for (let i = 1; i < t / 1.61 - 0.3; i++) defer(0, 12, () => b(x + s * (w * 0.5 - 0.15), y + 0.51, z - t * 0.5 + i * 1.61, 0.63, 0.72, 0.87, c, "stone"));
-    }
-  };
-  const turret = (x, z, r, foot, y, c, cap = 0, slate = I) => {
-    let n2 = [8, 14, 24, 36][d];
-    l(x, z, [[foot - 0.21, r * 0.78], [foot + 0.93, r], [y - 0.48, r], [y - 0.32, r * 1.11], [y, r * 1.12]], c, "stone", n2);
-    if (cap) l(x, z, [[y - 0.054, r * 1.19], [y + 0.18, r * 1.22], [y + cap, 0.098]], slate, "roof", n2);
-    else for (let i = 0; i < 8; i++) {
-      let a = i * tau / 8;
-      defer(0, 12, () => b(x + r * 0.976 * cos(a), y - 0.08, z + r * 0.976 * sin(a), r * 0.46, r * 0.39, r * 0.45, c, "stone"));
-    }
-    for (let s of sides) for (let j = 1; j < (y - foot - 0.5) / 3; j++) {
-      defer(1, 24, () => {
-        b(x, y - j * 3, z + s * r, 0.42, 1.19, 0.38, K, "glass");
-        b(x + s * r, y - j * 3, z, 0.32, 1.21, 0.44, K, "glass");
-      });
-    }
-    if (d) for (let j = 0; j <= 3; j++) defer(2, 4 * n2, () => l(x, z, [[y - 0.49 - j * 0.177, r * 1.055], [y - 0.41 - j * 0.177, r * 1.058]], shade(c, 0.78), "stone", n2));
-    if (d >= 2) {
-      let M = Math.max(12, Math.round(r * tau / 0.48)), J = Math.ceil((y - foot) / 0.31);
-      for (let j = 1; j < J; j++) defer(6, M * 12, () => {
-        for (let i = 0; i < M; i++) {
-          let a = (i + j % 2 * 0.5) * tau / M, b0 = a + 0.967 * tau / M, Y2 = foot + (y - foot) * (j + 0.5) / J;
-          f(x + r * cos(a), Y2, z + r * sin(a), x + r * cos(b0), Y2, z + r * sin(b0), 0.115, (y - foot) / J - 0.018, shade(c, 0.86 + 0.139 * cos(i * 58 + j * 11)), "stone");
-        }
-      });
-    }
-  };
-  const clad = (y0, y1, R2, F, material, palette, maxRows = 99, maxCols = 72, cap = limit) => {
-    const target = Math.min(cap, limit) - used;
-    if (target < 12 * 12) return;
-    const height = y1 - y0, rf = F || 12, run = tau * R2((y0 + y1) * 0.5);
-    const rows2 = Math.min(maxRows, Math.floor(Math.sqrt(target * height / (6 * run))));
-    if (rows2 < 2) return;
-    let cols = Math.min(Math.floor(target / 12 / rows2), maxCols);
-    if (F) cols = F * Math.floor(cols / F);
-    if (cols < rf) return;
-    const point = (i, y, dep) => {
-      let a = tau * i / cols + (F ? Math.PI / F : 0), w = F ? tau / F : 1;
-      const j = i * F / cols % 1;
-      const r = (F ? R2(y) * cos(w / 2) / cos((j - 0.5) * w) : R2(y)) + dep;
-      return [r * cos(a), y, r * sin(a)];
-    };
-    const emit = (a, b2, c, d2, C2) => quad4(out, material, a, b2, c, d2, C2);
-    const rise = height / rows2, thick = Math.min(0.057, 0.12 * rise), gap = Math.min(0.018, 0.027 * rise);
-    for (let k = 0; k < rows2; k++) {
-      let low = y0 + k * rise + gap, high = low + rise - gap * 2;
-      let tone2 = palette((low + high) / 2);
-      for (let j = 0; j < cols; j++) {
-        let u = j + (F ? 0 : k % 2 * 0.5) + 0.012, v = u + 0.976;
-        let outY = thick * (0.95 + 0.12 * cos(j * 1.83 + k * 17)), inner = -thick - 0.042;
-        let A2 = point(u, low, outY), B2 = point(v, low, outY), C2 = point(v, high, outY), D = point(u, high, outY);
-        let E = point(u, low, inner), F0 = point(v, low, inner), G2 = point(v, high, inner), I2 = point(u, high, inner);
-        const c = tone2.map((t) => t * (0.956 + 0.038 * sin(k * 68 + j * 5.85)));
-        emit(A2, D, C2, B2, c);
-        emit(E, F0, G2, I2, c);
-        emit(E, A2, B2, F0, c);
-        emit(I2, G2, C2, D, c);
-        emit(E, I2, D, A2, c);
-        emit(B2, C2, G2, F0, c);
-      }
-    }
-  };
-  const n = [10, 18, 36, 64][d];
-  const course = (x, z, h, r, q, c, facets = n, y = -0.36) => l(x, z, [[y, r], [h, q]], c, "stone", facets, Math.PI / facets);
-  const shaft = (h, r, q, c, N2 = n) => {
-    course(0, 0, h, r, q, c, N2);
-    fill();
-    clad(0.05, h - 0.018, (y) => r + (q - r) * (y + 0.36) / (h + 0.36), N2 === n ? 0 : N2, "stone", () => c, 185, 130);
-  };
-  const dial = (x, y, z, r) => {
-    let count2 = [8, 18, 36, 60][d];
-    for (let k = 0; k < count2; k++) {
-      let a = tau * k / count2, t = tau * (k + 1) / count2;
-      f(x + r * cos(a), y + r * sin(a), z, x + r * cos(t), y + r * sin(t), z, 0.3, r * 0.17, Y);
-      if (d) f(x + 0.94 * r * cos(a), y + 0.94 * r * sin(a), z, x, y, z, 0.21, r * 0.96 * tau / count2, K);
-    }
-    for (let a of [0.53, 2.19]) f(x, y, z + 0.2, x + r * 0.81 * cos(a), y + r * 0.81 * sin(a), z + 0.2, 0.11, r * 0.086, W);
-    if (d) for (let i = 0; i < 12; i++) {
-      let a = tau * i / 12;
-      f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
-    }
-  };
-  const RANK = 3991, kind = "base", rx = 59, rz = 59, H = 18, rows = 23, covered = 0.88, tone = C("895d45");
-  const baseball = kind === "base", cricket = kind === "cricket", arena = kind === "fan", tr = RANK === 2839, small = RANK === 5204;
-  const arc = cricket ? tau : baseball ? 2.36 : small ? 3.14 : 2.66, depth = rows * (small ? 0.51 : 0.85), N = [7, 20, 43, 88][d], grass = C("638648"), sand = C("b9885d");
-  const at = (u, t, y) => {
-    let a = (u - 0.5) * arc;
-    return [(rx + t) * sin(a), y, (rz + t) * cos(a)];
-  };
-  if (arena) {
-    l(0, 0, [[-0.39, rx, rz], [0.11, rx, rz]], A, "base", n);
-    b(0, -0.41, -rz * 0.43, rx * 1.67, 0.97, rz * 0.88, T);
-    if (!small) hall(0, -rz * 0.89, rx * 1.82, rz * 0.27, H * 0.85, 1, I, K, 0.67, "metal");
-    if (RANK === 5142) for (let s of sides) hall(s * 29, -23, 8, 13, 23, 5, A, I, 0, "stone");
-  }
-  if (cricket) {
-    l(0, 0, [[-0.41, rx, rz], [0.11, rx, rz]], grass, "base", n);
-    b(0, 0.139, 0, 3.48, 0.07, 21.7, P);
-    for (let s of sides) defer(1, 48, () => {
-      for (let j = -1; j <= 1; j++) b(0.151 * j, 0.038, 10.04 * s, 0.053, 0.91, 0.063, W);
-      b(0, 0.19, 8.88 * s, 3.61, 0.041, 0.123, W);
-    });
-    if (tr) {
-      hall(-57, 51, 27, 16, 10, 2, B, I, 3.54, "hip");
-      for (let s of sides) turret(-57 + s * 11, 44, 1.64, 5.31, 11.28, P, 2.42);
-    } else hall(0, rz + depth + 2, 122, 13, 21, 4, A, I, 0.41, "glass");
-  }
-  if (baseball) {
-    b(0, -0.49, 0, rx * 2.24, 0.49, rz * 1.77, grass, "base");
-    let home = rz * 0.79;
-    l(0, home - 19.41, [[0.014, 26.1], [0.094, 26.1]], sand, "base", 4);
-    l(0, home - 19.41, [[0.103, 16.32], [0.149, 16.32]], grass, "base", 4);
-    l(0, home - 19.41, [[0.15, 2.94], [0.38, 2.11]], sand, "base", d ? 14 : 6);
-    for (let s of sides) {
-      f(0, 0.211, home, s * rx * 1.11, 0.211, home - rx * 1.11, 0.182, 0.084, W);
-      b(s * rx * 1.11, -0.34, home - rx * 1.11, 0.26, 15.6, 0.26, Y);
-      if (s > 0) defer(0, 12, () => b(0, 0.02, -0.88 * rz, rx * 2.24, 3.88, 0.42, C("31554a")));
-    }
-    for (let j = 0; j < 4; j++) defer(2, 12, () => b(19.31 * cos(j * tau / 4), 0.164, home - 19.41 + 19.31 * sin(j * tau / 4), 0.54, 0.15, 0.54, W));
-    hall(0, rz + depth + 1, 20, 7, H + 2, 3, tone, I, RANK === 4911 ? 4 : 0.25, "hip glass");
-  }
-  for (let j = 0; j < N; j++) {
-    let u = j / N, v = (j + 1) / N, mid = (u + v) / 2;
-    const tilt = cricket ? 0.86 + 0.14 * cos(2 * tau * mid) : 1;
-    let h = H * tilt, roofed = covered > 0 && Math.abs(0.5 - mid) * 2 < covered;
-    const rib = (a, b2, y, z, c, w, r) => f(...at(a, z, y), ...at(b2, z, y), w, r, c);
-    quad4(out, "stone", at(u, 0, 0.29), at(u, depth, h), at(v, depth, h), at(v, 0, 0.29), arena ? tone : baseball ? G : S);
-    quad4(out, "wall", at(v, depth, -0.26), at(v, depth, h), at(u, depth, h), at(u, depth, -0.26), tone);
-    quad4(out,"base",at(u,0,-.26),at(u,0,.29),at(v,0,.29),at(v,0,-.26),tone);
-    quad4(out,"base",at(v,0,-.26),at(v,depth,-.26),at(u,depth,-.26),at(u,0,-.26),tone);
-    for(let a of [u,v])if(!cricket&&(a===0||a===1)){
-      let row=[at(a,0,-.26),at(a,depth,-.26),at(a,depth,h),at(a,0,.29)]
-      quad4(out,'wall',...(a===0?row:row.reverse()),tone)
-    }
-    if (roofed) {
-      let color = tr ? C("618b87") : baseball ? I : W;
-      quad4(out, "roof", at(u, -0.26, h + 4), at(u, depth + 2, h + 2.71), at(v, depth + 2, h + 2.71), at(v, -0.26, h + 4), color);
-      quad4(out, "roof", at(u, -0.26, h + 3.49), at(v, -0.26, h + 3.49), at(v, depth + 2, h + 2.22), at(u, depth + 2, h + 2.22), A);
-      defer(0, 12, () => rib(u+.01/N, v-.01/N, h + 3.74, -0.26, color, 1.04, 0.71));
-      defer(1, 12, () => f(...at(u, depth, 0), ...at(u, depth, h + 2.56), 0.4, 0.41, I));
-      defer(2, 24, () => {
-        f(...at(u, depth, h + 0.17), ...at(u, 0, h + 3.51), 0.38, 0.31, S);
-        f(...at(u, depth, h + 2.36), ...at(u, 0, h + 3.51), 0.31, 0.28, S);
-      });
-    }
-    if (!arena && j % Math.ceil(N / 4) === 0) {
-      let [x, y, z] = at(mid, depth + 1.5, 0);
-      b(x, -0.36, z, 0.76, h + 18, 0.79, S);
-      b(x, h + 16, z, 6.62, 3.13, 0.65, I);
-      for (let k = 0; k < 8; k++) for (let p = 0; p < 4; p++) defer(3, 12, () => b(x + (k - 3.5) * 0.814, h + 16.14 + p * 0.73, z - 0.38, 0.72, 0.57, 0.24, cream));
-    }
-    if (j % 3 === 0) defer(2, 12, () => f(...at(u, 0, 0.49), ...at(u, depth, h + 0.29), small ? 0.49 : 1.24, 0.29, A));
-    let steps = [2, 5, 11, rows][d];
-    for (let i = 0; i < steps; i++) {
-      let t = i / steps, z = t * depth, Y2 = 0.28 + t * (h - 0.29);
-      defer(2, 12, () => rib(u+.023/N, v-.023/N, Y2+j*.00082, z, shade(arena ? tone : baseball ? G : S, 0.82 + 0.131 * sin(i * 54 + j)), depth * .849 / steps, 0.215));
-      if (d > 1) defer(4, 12, () => rib(u, v, Y2 + 0.23, z + 0.34, arena ? S : blue, 0.16, 0.39));
-    }
-    if (d === 3) for (let k = 0; k < 5; k++) for (let i = 0; i < rows; i++) defer(6, 12, () => {
-      let [x, y, z] = at(u + (k + 0.5) / 5 / N, depth * i / rows + 0.42, 0.46 + (h - 0.27) * i / rows);
-      b(x, y, z, 0.45, 0.43, 0.34, arena ? tone : G);
-    });
-  }
-  fill();
-}
+// Durham Bulls Athletic Park: Durham Bulls Athletic Park: a red brick ballpark with a curved entrance block at home plate, blue seats under a dark green roof along both lines, a tall blue left field wall with the bull sign and tall light masts.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const site = {
+  id: 'durham_bulls_athletic_park',
+  title: 'Durham Bulls Athletic Park',
+  anchor: [-78.9038862,35.99168],
+  heading: 24,
+  description: 'Durham Bulls Athletic Park: a red brick ballpark with a curved entrance block at home plate, blue seats under a dark green roof along both lines, a tall blue left field wall with the bull sign and tall light masts.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  ground: false,
+  front: 8,
+  tone: { wall: '9a5540', trim: 'd8ceb8', base: '8a7a6a', roof: '4a5a58', roof2: '4f7a3a', glass: '3a4c52', door: '46695e' },
+  mat: { wall: 'brick', roof: 'metal_standing_seam', roof2: 'gravel' },
+  masses: [
+    {
+      of: {
+        ring: [[-83,-46],[-96,26],[-86,55],[-62,75],[-35,79],[10,79],[45,79],[48.06,64.72],[14.42,65.74],[-26.5,66.96],[-53.5,64.12],[-74.44,49.56],[-83.08,25.32],[-71.44,-43.45]]
+      },
+      h: 11,
+      floors: 3,
+      face: { style: 'victorian', bay: 4.4, w: 1.9, h: 0.55, frame: '5a7a70', trim: 'd8ceb8' },
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6 },
+      corniceColor: '4f7a6e',
+      courses: [1]
+    },
+    {
+      of: { ring: [[45,79],[88,76],[89,33],[83.6,-40],[74.9,-35.92],[79.14,20.08],[78.48,60.7],[48.06,64.72]] },
+      h: 6,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6 },
+      corniceColor: '4f7a6e',
+      courses: [1]
+    },
+    {
+      of: { circle: [-75,57,13,20,0] },
+      y: 0.02,
+      h: 16.5,
+      floors: [5.5,5.5,5.5],
+      face: { style: 'victorian', bay: 4.4, w: 2.2, h: 0.62, frame: '5a7a70', trim: 'd8ceb8' },
+      cornice: 'band',
+      corniceColor: '4f7a6e',
+      roof: { type: 'flat', parapet: 0.8 }
+    }
+  ],
+  parts: [
+    {
+      t: 'sheet',
+      slot: 'roof',
+      color: '33567e',
+      faces: [
+        [[-49,1.2,-38.5],[-58,1.2,24],[-81.56,8.5,25.24],[-70.08,8.5,-43.15]],
+        [[-58,1.2,24],[-52,1.2,39],[-73.08,8.5,48.92],[-81.56,8.5,25.24]],
+        [[-52,1.2,39],[-37,1.2,43],[-52.5,8.5,62.84],[-73.08,8.5,48.92]],
+        [[-37,1.2,43],[-10,1.2,43.6],[-25.5,8.5,65.55],[-52.5,8.5,62.84]],
+        [[-10,1.2,43.6],[23,1.2,40],[14.94,8.5,64.18],[-25.5,8.5,65.55]],
+        [[23,1.2,40],[54,1.2,37],[48.42,8.5,63.04],[14.94,8.5,64.18]]
+      ]
+    },
+    {
+      t: 'sheet',
+      near: 1,
+      slot: 'trim',
+      color: 'd8d6cc',
+      faces: [
+        [[-49,-0.4,-38.5],[-58,-0.4,24],[-58.04,1.2,24],[-49.03,1.2,-38.51]],
+        [[-58,-0.4,24],[-52,-0.4,39],[-52.03,1.2,39.02],[-58.04,1.2,24]],
+        [[-52,-0.4,39],[-37,-0.4,43],[-37.02,1.2,43.03],[-52.03,1.2,39.02]],
+        [[-37,-0.4,43],[-10,-0.4,43.6],[-10.02,1.2,43.64],[-37.02,1.2,43.03]],
+        [[-10,-0.4,43.6],[23,-0.4,40],[22.99,1.2,40.04],[-10.02,1.2,43.64]],
+        [[23,-0.4,40],[54,-0.4,37],[53.99,1.2,37.04],[22.99,1.2,40.04]]
+      ]
+    },
+    {
+      t: 'sheet',
+      near: 1,
+      slot: 'roof',
+      color: 'b9b8b0',
+      faces: [
+        [[-50.66,2.02,-38.87],[-59.85,2.02,24.1],[-60.52,2.23,24.13],[-51.26,2.23,-39]],
+        [[-59.85,2.02,24.1],[-53.66,2.02,39.78],[-54.26,2.23,40.06],[-60.52,2.23,24.13]],
+        [[-53.66,2.02,39.78],[-38.22,2.02,44.56],[-38.66,2.23,45.13],[-54.26,2.23,40.06]],
+        [[-38.22,2.02,44.56],[-11.22,2.02,45.32],[-11.66,2.23,45.95],[-38.66,2.23,45.13]],
+        [[-11.22,2.02,45.32],[22.37,2.02,41.9],[22.14,2.23,42.59],[-11.66,2.23,45.95]],
+        [[22.37,2.02,41.9],[53.56,2.02,39.05],[53.4,2.23,39.79],[22.14,2.23,42.59]],
+        [[-53.67,3.07,-39.53],[-63.22,3.07,24.27],[-63.89,3.28,24.31],[-54.27,3.28,-39.66]],
+        [[-63.22,3.07,24.27],[-56.67,3.07,41.2],[-57.27,3.28,41.48],[-63.89,3.28,24.31]],
+        [[-56.67,3.07,41.2],[-40.43,3.07,47.39],[-40.87,3.28,47.96],[-57.27,3.28,41.48]],
+        [[-40.43,3.07,47.39],[-13.43,3.07,48.46],[-13.87,3.28,49.09],[-40.87,3.28,47.96]],
+        [[-13.43,3.07,48.46],[21.22,3.07,45.35],[20.99,3.28,46.05],[-13.87,3.28,49.09]],
+        [[21.22,3.07,45.35],[52.76,3.07,42.77],[52.61,3.28,43.51],[20.99,3.28,46.05]],
+        [[-56.68,4.11,-40.19],[-66.58,4.11,24.45],[-67.26,4.32,24.49],[-57.28,4.32,-40.33]],
+        [[-66.58,4.11,24.45],[-59.68,4.11,42.61],[-60.28,4.32,42.9],[-67.26,4.32,24.49]],
+        [[-59.68,4.11,42.61],[-42.65,4.11,50.23],[-43.09,4.32,50.79],[-60.28,4.32,42.9]],
+        [[-42.65,4.11,50.23],[-15.65,4.11,51.6],[-16.09,4.32,52.22],[-43.09,4.32,50.79]],
+        [[-15.65,4.11,51.6],[20.06,4.11,48.81],[19.83,4.32,49.5],[-16.09,4.32,52.22]],
+        [[20.06,4.11,48.81],[51.97,4.11,46.49],[51.81,4.32,47.23],[19.83,4.32,49.5]],
+        [[-59.69,5.15,-40.86],[-69.95,5.15,24.63],[-70.62,5.36,24.66],[-60.29,5.36,-40.99]],
+        [[-69.95,5.15,24.63],[-62.69,5.15,44.03],[-63.29,5.36,44.31],[-70.62,5.36,24.66]],
+        [[-62.69,5.15,44.03],[-44.86,5.15,53.06],[-45.3,5.36,53.63],[-63.29,5.36,44.31]],
+        [[-44.86,5.15,53.06],[-17.86,5.15,54.73],[-18.3,5.36,55.36],[-45.3,5.36,53.63]],
+        [[-17.86,5.15,54.73],[18.91,5.15,52.26],[18.68,5.36,52.95],[-18.3,5.36,55.36]],
+        [[18.91,5.15,52.26],[51.17,5.15,50.21],[51.01,5.36,50.95],[18.68,5.36,52.95]],
+        [[-62.7,6.19,-41.52],[-73.31,6.19,24.81],[-73.99,6.4,24.84],[-63.3,6.4,-41.66]],
+        [[-73.31,6.19,24.81],[-65.7,6.19,45.45],[-66.3,6.4,45.73],[-73.99,6.4,24.84]],
+        [[-65.7,6.19,45.45],[-47.07,6.19,55.9],[-47.52,6.4,56.46],[-66.3,6.4,45.73]],
+        [[-47.07,6.19,55.9],[-20.07,6.19,57.87],[-20.52,6.4,58.49],[-47.52,6.4,56.46]],
+        [[-20.07,6.19,57.87],[17.76,6.19,55.72],[17.53,6.4,56.41],[-20.52,6.4,58.49]],
+        [[17.76,6.19,55.72],[50.37,6.19,53.93],[50.21,6.4,54.67],[17.53,6.4,56.41]],
+        [[-65.71,7.24,-42.19],[-76.68,7.24,24.98],[-77.35,7.45,25.02],[-66.32,7.45,-42.32]],
+        [[-76.68,7.24,24.98],[-68.71,7.24,46.87],[-69.32,7.45,47.15],[-77.35,7.45,25.02]],
+        [[-68.71,7.24,46.87],[-49.29,7.24,58.73],[-49.73,7.45,59.3],[-69.32,7.45,47.15]],
+        [[-49.29,7.24,58.73],[-22.29,7.24,61],[-22.73,7.45,61.63],[-49.73,7.45,59.3]],
+        [[-22.29,7.24,61],[16.61,7.24,59.17],[16.38,7.45,59.86],[-22.73,7.45,61.63]],
+        [[16.61,7.24,59.17],[49.58,7.24,57.65],[49.42,7.45,58.39],[16.38,7.45,59.86]],
+        [[-68.72,8.28,-42.85],[-80.05,8.28,25.16],[-80.72,8.49,25.2],[-69.33,8.49,-42.98]],
+        [[-80.05,8.28,25.16],[-71.72,8.28,48.28],[-72.33,8.49,48.57],[-80.72,8.49,25.2]],
+        [[-71.72,8.28,48.28],[-51.5,8.28,61.56],[-51.95,8.49,62.13],[-72.33,8.49,48.57]],
+        [[-51.5,8.28,61.56],[-24.5,8.28,64.14],[-24.95,8.49,64.76],[-51.95,8.49,62.13]],
+        [[-24.5,8.28,64.14],[15.46,8.28,62.63],[15.23,8.49,63.32],[-24.95,8.49,64.76]],
+        [[15.46,8.28,62.63],[48.78,8.28,61.37],[48.62,8.49,62.11],[15.23,8.49,63.32]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'd8d6cc',
+      faces: [
+        [[-49,-0.4,-38.5],[-70.08,-0.4,-43.15],[-70.08,8.5,-43.15],[-49,1.2,-38.5]],
+        [[54,-0.4,37],[48.42,-0.4,63.04],[48.42,8.5,63.04],[54,1.2,37]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'roof',
+      color: '3f5a54',
+      faces: [
+        [[-59.2,17.5,-40.75],[-69.4,17.5,24.6],[-92.2,16.5,25.8],[-79.6,16.5,-45.25]],
+        [[-69.4,17.5,24.6],[-62.2,17.5,43.8],[-82.6,16.5,53.4],[-92.2,16.5,25.8]],
+        [[-62.2,17.5,43.8],[-44.5,17.5,52.6],[-59.5,16.5,71.8],[-82.6,16.5,53.4]],
+        [[-44.5,17.5,52.6],[-17.5,17.5,54.22],[-32.5,16.5,75.46],[-59.5,16.5,71.8]],
+        [[-17.5,17.5,54.22],[19.1,17.5,51.7],[11.3,16.5,75.1],[-32.5,16.5,75.46]],
+        [[19.1,17.5,51.7],[51.3,17.5,49.6],[45.9,16.5,74.8],[11.3,16.5,75.1]]
+      ]
+    },
+    {
+      t: 'sheet',
+      near: 1,
+      slot: 'trim',
+      color: '35504a',
+      faces: [
+        [[-59.2,16.4,-40.75],[-69.4,16.4,24.6],[-69.48,17.5,24.6],[-59.27,17.5,-40.76]],
+        [[-69.4,16.4,24.6],[-62.2,16.4,43.8],[-62.27,17.5,43.83],[-69.48,17.5,24.6]],
+        [[-62.2,16.4,43.8],[-44.5,16.4,52.6],[-44.55,17.5,52.66],[-62.27,17.5,43.83]],
+        [[-44.5,16.4,52.6],[-17.5,16.4,54.22],[-17.55,17.5,54.29],[-44.55,17.5,52.66]],
+        [[-17.5,16.4,54.22],[19.1,16.4,51.7],[19.07,17.5,51.78],[-17.55,17.5,54.29]],
+        [[19.1,16.4,51.7],[51.3,16.4,49.6],[51.28,17.5,49.68],[19.07,17.5,51.78]]
+      ]
+    },
+    {
+      t: 'rods',
+      near: 1,
+      color: '5a6064',
+      lines: [
+        [[-78.24,10.5,-44.95],[-78.24,16.7,-44.95],0.22],
+        [[-90.68,10.5,25.72],[-90.68,16.7,25.72],0.22],
+        [[-81.24,10.5,52.76],[-81.24,16.7,52.76],0.22],
+        [[-58.5,10.5,70.52],[-58.5,16.7,70.52],0.22],
+        [[-31.5,10.5,74.04],[-31.5,16.7,74.04],0.22],
+        [[11.82,10.5,73.54],[11.82,16.7,73.54],0.22],
+        [[46.26,10.5,73.12],[46.26,16.7,73.12],0.22]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'roof',
+      color: '33567e',
+      faces: [
+        [[54,1.2,37],[60,1.2,31],[77.36,6,58.9],[48.42,6,63.04]],
+        [[60,1.2,31],[60,1.2,-5],[77.98,6,18.56],[77.36,6,58.9]],
+        [[60,1.2,-5],[58,1.2,-28],[73.87,6,-35.44],[77.98,6,18.56]]
+      ]
+    },
+    {
+      t: 'sheet',
+      near: 1,
+      slot: 'trim',
+      color: 'd8d6cc',
+      faces: [
+        [[54,-0.4,37],[60,-0.4,31],[60.03,1.2,31.05],[53.99,1.2,37.04]],
+        [[60,-0.4,31],[60,-0.4,-5],[60.03,1.2,-4.96],[60.03,1.2,31.05]],
+        [[60,-0.4,-5],[58,-0.4,-28],[58.03,1.2,-28.01],[60.03,1.2,-4.96]]
+      ]
+    },
+    {
+      t: 'sheet',
+      near: 1,
+      slot: 'roof',
+      color: 'b9b8b0',
+      faces: [
+        [[53.56,1.83,39.05],[61.36,1.83,33.19],[61.86,1.96,33.99],[53.4,1.96,39.79]],
+        [[61.36,1.83,33.19],[61.41,1.83,-3.15],[61.93,1.96,-2.48],[61.86,1.96,33.99]],
+        [[61.41,1.83,-3.15],[59.25,1.83,-28.58],[59.7,1.96,-28.8],[61.93,1.96,-2.48]],
+        [[52.76,2.51,42.77],[63.84,2.51,37.18],[64.34,2.65,37.98],[52.61,2.65,43.51]],
+        [[63.84,2.51,37.18],[63.98,2.51,0.22],[64.5,2.65,0.89],[64.34,2.65,37.98]],
+        [[63.98,2.51,0.22],[61.51,2.51,-29.65],[61.97,2.65,-29.86],[64.5,2.65,0.89]],
+        [[51.97,3.2,46.49],[66.32,3.2,41.16],[66.82,3.34,41.96],[51.81,3.34,47.23]],
+        [[66.32,3.2,41.16],[66.55,3.2,3.58],[67.06,3.34,4.26],[66.82,3.34,41.96]],
+        [[66.55,3.2,3.58],[63.78,3.2,-30.71],[64.24,3.34,-30.92],[67.06,3.34,4.26]],
+        [[51.17,3.88,50.21],[68.8,3.88,45.15],[69.3,4.02,45.95],[51.01,4.02,50.95]],
+        [[68.8,3.88,45.15],[69.12,3.88,6.95],[69.63,4.02,7.62],[69.3,4.02,45.95]],
+        [[69.12,3.88,6.95],[66.05,3.88,-31.77],[66.5,4.02,-31.99],[69.63,4.02,7.62]],
+        [[50.37,4.57,53.93],[71.28,4.57,49.14],[71.78,4.71,49.93],[50.21,4.71,54.67]],
+        [[71.28,4.57,49.14],[71.69,4.57,10.31],[72.2,4.71,10.99],[71.78,4.71,49.93]],
+        [[71.69,4.57,10.31],[68.32,4.57,-32.84],[68.77,4.71,-33.05],[72.2,4.71,10.99]],
+        [[49.58,5.26,57.65],[73.76,5.26,53.12],[74.26,5.39,53.92],[49.42,5.39,58.39]],
+        [[73.76,5.26,53.12],[74.26,5.26,13.68],[74.77,5.39,14.35],[74.26,5.39,53.92]],
+        [[74.26,5.26,13.68],[70.58,5.26,-33.9],[71.04,5.39,-34.11],[74.77,5.39,14.35]],
+        [[48.78,5.94,61.37],[76.24,5.94,57.11],[76.74,6.08,57.9],[48.62,6.08,62.11]],
+        [[76.24,5.94,57.11],[76.82,5.94,17.05],[77.34,6.08,17.72],[76.74,6.08,57.9]],
+        [[76.82,5.94,17.05],[72.85,5.94,-34.96],[73.31,6.08,-35.17],[77.34,6.08,17.72]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'd8d6cc',
+      faces: [
+        [[54,-0.4,37],[48.42,-0.4,63.04],[48.42,6,63.04],[54,1.2,37]],
+        [[58,-0.4,-28],[73.87,-0.4,-35.44],[73.87,6,-35.44],[58,1.2,-28]]
+      ]
+    },
+    {
+      t: 'sign',
+      at: [-84.9,66.8],
+      deg: 45,
+      y: 11.2,
+      h: 1.1,
+      text: 'DURHAM BULLS\nATHLETIC PARK',
+      color: 'f2ecdc',
+      w: 16,
+      board: '5a2e24'
+    },
+    {
+      t: 'sheet',
+      slot: 'roof2',
+      color: '4f7a3a',
+      faces: [
+        [[-5,0.12,0],[-31.5,0.12,-68],[6,0.12,-69]],
+        [[-5,0.12,0],[6,0.12,-69],[38,0.12,-64]],
+        [[-5,0.12,0],[38,0.12,-64],[55,0.12,-52]],
+        [[-5,0.12,0],[55,0.12,-52],[61,0.12,-30]],
+        [[-5,0.12,0],[61,0.12,-30],[61,0.12,24]],
+        [[-5,0.12,0],[61,0.12,24],[56,0.12,33]],
+        [[-5,0.12,0],[56,0.12,33],[20,0.12,37]],
+        [[-5,0.12,0],[20,0.12,37],[-12,0.12,40]],
+        [[-5,0.12,0],[-12,0.12,40],[-36,0.12,40]],
+        [[-5,0.12,0],[-36,0.12,40],[-48,0.12,36]],
+        [[-5,0.12,0],[-48,0.12,36],[-54,0.12,24]],
+        [[-5,0.12,0],[-54,0.12,24],[-45.5,0.12,-40]],
+        [[-5,0.12,0],[-45.5,0.12,-40],[-31.5,0.12,-68]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'roof2',
+      color: 'a96f4a',
+      faces: [
+        [[-27.34,0.24,10.93],[-41.24,0.24,16.19],[-9.09,0.24,22.33]],
+        [[-27.34,0.24,10.93],[-9.09,0.24,22.33],[-9.13,0.24,17.27]],
+        [[-27.34,0.24,10.93],[-9.13,0.24,17.27],[-10.04,0.24,12.3]],
+        [[-27.34,0.24,10.93],[-10.04,0.24,12.3],[-11.8,0.24,7.56]],
+        [[-27.34,0.24,10.93],[-11.8,0.24,7.56],[-14.36,0.24,3.2]],
+        [[-27.34,0.24,10.93],[-14.36,0.24,3.2],[-17.64,0.24,-0.65]],
+        [[-27.34,0.24,10.93],[-17.64,0.24,-0.65],[-21.53,0.24,-3.87]],
+        [[-27.34,0.24,10.93],[-21.53,0.24,-3.87],[-25.93,0.24,-6.37]],
+        [[-27.34,0.24,10.93],[-25.93,0.24,-6.37],[-30.69,0.24,-8.06]],
+        [[-27.34,0.24,10.93],[-30.69,0.24,-8.06],[-35.67,0.24,-8.91]],
+        [[-27.34,0.24,10.93],[-35.67,0.24,-8.91],[-41.24,0.24,16.19]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'roof2',
+      color: '56863f',
+      faces: [[[-34.01,0.33,20.32],[-12.08,0.33,22.09],[-9.82,0.33,-3.98],[-35.91,0.33,-5.92],[-37.68,0.33,16.01]]]
+    },
+    { t: 'turned', near: 1, at: [-23.99,8.07], color: 'a96f4a', layers: [[0.34,2.7],[0.65,1]] },
+    {
+      t: 'sheet',
+      near: 1,
+      slot: 'trim',
+      color: 'eeeee6',
+      faces: [
+        [[-37.97995026891778,0.42,19.75080528038594],[53.72004973108222,0.42,27.13080528038594],[53.679950268917786,0.42,27.62919471961406],[-38.02004973108222,0.42,20.24919471961406]],
+        [[-38.24919471961406,0.42,19.979950268917786],[-30.86919471961406,0.42,-71.72004973108221],[-30.37080528038594,0.42,-71.67995026891779],[-37.75080528038594,0.42,20.020049731082214]]
+      ]
+    },
+    { t: 'wall', path: [[-31.5,-68],[6,-69],[38,-64]], thick: 0.6, h: 9.6, color: '24365a' },
+    { t: 'wall', path: [[38,-64],[55,-52],[61,-30],[61,24]], thick: 0.4, h: 2.8, color: '24365a' },
+    { t: 'box', at: [-24,2.4,-68.3], size: [6,4.2,0.2], color: 'd8703a', slot: 'trim' },
+    { t: 'box', at: [-13,2.4,-68.3], size: [5,4.2,0.2], color: 'e8e6de', slot: 'trim' },
+    { t: 'box', at: [-2,2.4,-68.3], size: [7,4.2,0.2], color: '2f5a9c', slot: 'trim' },
+    { t: 'box', at: [18,2.4,-66.61999999999999], size: [10,4.2,0.2], color: '1c1c20', slot: 'trim' },
+    { t: 'statue', at: [-19,-68.4], y: 9.6, h: 6.5, kind: 'horse', deg: 90, color: '7a4a34', pedestal: [0,0] },
+    { t: 'box', at: [-19,9.6,-68.6], size: [9,1.6,0.4], color: '4a7a44' },
+    { t: 'rods', color: 'a9adad', lines: [[[-88,0,-30],[-88,34,-30],0.4]] },
+    { t: 'box', at: [-88,32.6,-30], size: [5.5,3,0.6], color: 'e2e2da', deg: -45 },
+    { t: 'rods', color: 'a9adad', lines: [[[-92,0,50],[-92,34,50],0.4]] },
+    { t: 'box', at: [-92,32.6,50], size: [5.5,3,0.6], color: 'e2e2da', deg: -119.05 },
+    { t: 'rods', color: 'a9adad', lines: [[[-30,0,76],[-30,34,76],0.4]] },
+    { t: 'box', at: [-30,32.6,76], size: [5.5,3,0.6], color: 'e2e2da', deg: 171.87 },
+    { t: 'rods', color: 'a9adad', lines: [[[45,0,76],[45,34,76],0.4]] },
+    { t: 'box', at: [45,32.6,76], size: [5.5,3,0.6], color: 'e2e2da', deg: 124.01 },
+    { t: 'rods', color: 'a9adad', lines: [[[86,0,20],[86,34,20],0.4]] },
+    { t: 'box', at: [86,32.6,20], size: [5.5,3,0.6], color: 'e2e2da', deg: 90 },
+    { t: 'rods', color: 'a9adad', lines: [[[50,0,-66],[50,34,-66],0.4]] },
+    { t: 'box', at: [50,32.6,-66], size: [5.5,3,0.6], color: 'e2e2da', deg: 45.66 },
+    { t: 'rods', color: 'a9adad', lines: [[[0,0,-72],[0,34,-72],0.4]] },
+    { t: 'box', at: [0,32.6,-72], size: [5.5,3,0.6], color: 'e2e2da', deg: 22.44 }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

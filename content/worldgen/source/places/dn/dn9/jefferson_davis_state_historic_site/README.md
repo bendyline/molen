@@ -1,11 +1,7 @@
 # Jefferson Davis State Historic Site
 
-Fairview poured concrete obelisk with pyramidal summit and narrow lookout windows
+The Jefferson Davis monument at Fairview: a very tall plain concrete obelisk with a small pointed cap and small windows near the top, on a square base with a doorway, raised on a low grass mound with a broad stair.
 
-Qualla jefferson-davis-state-historic-site-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dn9/jefferson_davis_state_historic_site/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jefferson_davis_state_historic_site`.
-
-## Exterior revision
-
-Pale grey concrete shaft with very narrow high dark openings beneath the small pyramidion. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dn9/jefferson_davis_state_historic_site/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jefferson_davis_state_historic_site`.

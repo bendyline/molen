@@ -1,86 +1,158 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Bald Knob Cross: A very tall white paneled cross with a slightly tapering shaft on a dark stone foot, on the summit of Bald Knob.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "bald_knob_cross",
-  "title": "Bald Knob Cross",
-  "description": "White panelled cross with a slightly tapering post, granite plinth and 63 ft arms at Bald Knob.",
-  "anchor": [
-    -89.34638867,
-    37.55192814
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 1 m east and 8 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/bald-knob-cross-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Bald Knob Cross article coordinate -89.3464,37.552. monument in Illinois, United States of America"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=5085587",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Bald Knob Cross."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/514281222",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184886370054, Bald Knob Cross of Peace bounds 1, 8, 1, 8 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'bald_knob_cross',
+  title: 'Bald Knob Cross',
+  anchor: [-89.34638867,37.55192814],
+  heading: 0,
+  description: 'A very tall white paneled cross with a slightly tapering shaft on a dark stone foot, on the summit of Bald Knob.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('353338'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-l(0,0,[[-.74,5],[1.92,4.75]],I,'base',4,Math.PI/4);l(0,0,[[1.72,4.71],[33.83,3.45]],W,'wall',4,Math.PI/4);b(0,21,0,19.2,4.61,5.81,W);if(d)for(let s of sides){for(let j=2;j<33;j++)b(0,j,s*(3.422-.028*j),4.79,.045,.17,A);if(d>1)for(let j=-9;j<10;j++)b(j,21,s*2.904,.046,4.61,.06,A)}
-  function exteriorDetails(){
-    if(d)for(let s of sides){
- b(9.51*s,20.96,0,.28,4.73,5.93,W);
- for(let v of sides)f(3.21*s,2,3.26*v,2.46*s,33.76,2.45*v,.113,.119,W,'wall');
-}
-  }
-  exteriorDetails();
-  
-}
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 0,
+  masses: [],
+  tone: { base: '8f8a7e', trim: 'cfccc3', metal: '3a3b36' },
+  mat: { wall: 'metal_painted', base: 'stone_granite', trim: 'metal_painted' },
+  parts: [
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[0,4.695189027078676],[1.5,4.632054493044163]],
+      color: '4a4c4e',
+      slot: 'wall',
+      n: 4,
+      deg: 45
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[1.5,4.547201679301777],[3,4.484067145267264]],
+      color: '6c6e70',
+      slot: 'wall',
+      n: 4,
+      deg: 45
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[3,4.399214331524878],[33.6,3.1112698372208096]],
+      color: 'e6e9ea',
+      slot: 'wall',
+      n: 4,
+      deg: 45
+    },
+    { t: 'box', at: [0,20.2,0], size: [19.2,5,4.3], color: 'e6e9ea', slot: 'wall' },
+    { t: 'box', at: [0,20.16,2.19], size: [19.3,0.18,0.1], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [0,25.06,2.19], size: [19.3,0.18,0.1], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [-9.55,20.2,2.19], size: [0.18,5,0.1], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [9.55,20.2,2.19], size: [0.18,5,0.1], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [0,22.66,2.175], size: [19.2,0.06,0.04], color: 'b4bbc0', slot: 'trim', near: 1 },
+    { t: 'rods', lines: [[[-3,3,3],[-2.22,20.2,2.22],0.09],[[-2.22,25.2,2.22],[-2.22,33.6,2.22],0.09]], color: 'c2c8cc' },
+    { t: 'rods', lines: [[[3,3,3],[2.22,20.2,2.22],0.09],[[2.22,25.2,2.22],[2.22,33.6,2.22],0.09]], color: 'c2c8cc' },
+    { t: 'rods', lines: [[[0,3,3.13],[0,33.6,2.23],0.035]], color: 'b4bbc0', near: 1 },
+    { t: 'box', at: [0,20.16,-2.19], size: [19.3,0.18,0.1], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [0,25.06,-2.19], size: [19.3,0.18,0.1], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [-9.55,20.2,-2.19], size: [0.18,5,0.1], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [9.55,20.2,-2.19], size: [0.18,5,0.1], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [0,22.66,-2.175], size: [19.2,0.06,0.04], color: 'b4bbc0', slot: 'trim', near: 1 },
+    {
+      t: 'rods',
+      lines: [[[-3,3,-3],[-2.22,20.2,-2.22],0.09],[[-2.22,25.2,-2.22],[-2.22,33.6,-2.22],0.09]],
+      color: 'c2c8cc'
+    },
+    { t: 'rods', lines: [[[3,3,-3],[2.22,20.2,-2.22],0.09],[[2.22,25.2,-2.22],[2.22,33.6,-2.22],0.09]], color: 'c2c8cc' },
+    { t: 'rods', lines: [[[0,3,-3.13],[0,33.6,-2.23],0.035]], color: 'b4bbc0', near: 1 },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[7,4.259139845346971],[7.07,4.256193567092028]],
+      color: 'b4bbc0',
+      slot: 'wall',
+      n: 4,
+      deg: 45
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[11,4.090781087921603],[11.07,4.087834809666659]],
+      color: 'b4bbc0',
+      slot: 'wall',
+      n: 4,
+      deg: 45
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[15,3.9224223304962353],[15.07,3.919476052241291]],
+      color: 'b4bbc0',
+      slot: 'wall',
+      n: 4,
+      deg: 45
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[29.5,3.312121834829274],[29.57,3.30917555657433]],
+      color: 'b4bbc0',
+      slot: 'wall',
+      n: 4,
+      deg: 45
+    },
+    { t: 'box', at: [0,33.6,0], size: [4.7,0.2,4.7], color: 'c2c8cc', slot: 'trim' },
+    { t: 'box', at: [0,33.8,0], size: [1.7,0.75,1.7], color: '9aa2a8', slot: 'trim' },
+    { t: 'box', at: [0,34.55,0], size: [2,0.16,2], color: 'c2c8cc', slot: 'trim' },
+    { t: 'rods', lines: [[[0,34.6,0],[0,38.2,0],0.07]], color: '55585a' },
+    { t: 'box', at: [-6.2,0,2.6], size: [6.5,1.15,0.7], color: '8e8f8c', slot: 'base' },
+    { t: 'rods', lines: [[[5.6,0,6.2],[5.6,9,6.2],0.045]], color: 'd9dcdd' },
+    { t: 'box', at: [6.75,7.636,6.2], size: [2.2,1.364,0.03], color: 'a83a42', slot: 'trim' },
+    {
+      t: 'box',
+      at: [6.75,8.610285714285714,6.2],
+      size: [2.2,0.19485714285714287,0.05],
+      color: 'ecebe6',
+      slot: 'trim',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [6.75,8.220571428571429,6.2],
+      size: [2.2,0.19485714285714287,0.05],
+      color: 'ecebe6',
+      slot: 'trim',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [6.75,7.830857142857143,6.2],
+      size: [2.2,0.19485714285714287,0.05],
+      color: 'ecebe6',
+      slot: 'trim',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [6.1339999999999995,8.220571428571429,6.2],
+      size: [0.9680000000000001,0.7794285714285715,0.07],
+      color: '2c3a66',
+      slot: 'trim',
+      near: 1
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

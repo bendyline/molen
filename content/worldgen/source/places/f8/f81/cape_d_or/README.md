@@ -1,7 +1,7 @@
 # Cape d'Or
 
-Cape d'Or. The green southwest projection has narrow steep sides and a pale approach road. A squat white square light with a red lantern joins a small signal block below detached keeper cottages.
+The lighthouse at Cape d Or on the Bay of Fundy: a square white tower with a red lantern and gallery beside a low flat-roofed fog signal building.
 
-Qualla cape-d-or-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f8/f81/cape_d_or/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cape_d_or`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f8/f81/cape_d_or/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cape_d_or`.

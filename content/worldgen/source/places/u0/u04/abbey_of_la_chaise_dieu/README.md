@@ -1,11 +1,7 @@
 # Abbey of La Chaise-Dieu
 
-Abbey of La Chaise-Dieu — granite abbey church with paired massive crenellated western towers and tall lancets.
+Fortified abbey church in granite: one long tall hall with deep buttresses and a polygonal apse, two square west towers with paired round-arched openings and low tiled caps, the battlemented Clementine tower beside the choir and a cloister walk with traceried arches.
 
-Qualla abbey-of-la-chaise-dieu-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u0/u04/abbey_of_la_chaise_dieu/models/generate.mjs`, then import and rebuild runtime levels with `--ids=abbey_of_la_chaise_dieu`.
-
-## Exterior revision
-
-A wide recessed arch with tall narrow glazing sits over a second carved arch encircling the main doorway. The towers have flat tops. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u0/u04/abbey_of_la_chaise_dieu/models/generate.mjs`, then import and rebuild runtime levels with `--ids=abbey_of_la_chaise_dieu`.

@@ -1,7 +1,7 @@
 # Jameh Mosque of Shushtar
 
-Jameh Mosque of Shushtar. Exposed tan masonry, a deep open court and a tall turret with green ceramic surface.
+Jameh Mosque of Shushtar: a tan brick courtyard mosque with a tall two-tier wall of pointed arches between great round buttresses, a turquoise tiled octagonal lantern, a patterned round brick minaret and a steel canopy over the court.
 
-Qualla jameh-mosque-of-shushtar-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tj/tjd/jameh_mosque_of_shushtar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jameh_mosque_of_shushtar`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tj/tjd/jameh_mosque_of_shushtar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jameh_mosque_of_shushtar`.

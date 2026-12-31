@@ -1,11 +1,7 @@
 # Jade Spring Hill
 
-Wooded Jade Spring Hill with the historic octagonal Yufeng Pagoda rising above its crest.
+The Yufeng Pagoda on the crest of Jade Spring Hill west of Beijing, an eight-sided tower of brick and stone with seven storeys, each a little narrower and marked by its own row of eaves.
 
-Qualla jade-spring-hill-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/jade_spring_hill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jade_spring_hill`.
-
-## Exterior revision
-
-Wooded oval broken by narrow paths with much lighter ground at the perimeter. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/jade_spring_hill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jade_spring_hill`.

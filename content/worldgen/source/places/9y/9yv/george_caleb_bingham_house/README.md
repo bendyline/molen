@@ -1,11 +1,7 @@
 # George Caleb Bingham House
 
-George Caleb Bingham House — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The painter George Caleb Bingham’s house in Arrow Rock: a low red-painted brick house on a stone footing with white windows, gray shingle gables and tall red end chimneys, joined to a white clapboard wing by a corner porch.
 
-Qualla george-caleb-bingham-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yv/george_caleb_bingham_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=george_caleb_bingham_house`.
-
-## Exterior revision
-
-A compact light roof is barely resolved among trees. The documented house is a one-storey brick dwelling with three front bays, end chimneys and a side-gable roof. Fit the narrow rear extension to the traced walls. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yv/george_caleb_bingham_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=george_caleb_bingham_house`.

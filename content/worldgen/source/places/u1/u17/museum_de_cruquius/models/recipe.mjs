@@ -1,298 +1,150 @@
-// Museum De Cruquius — 3-level study with rotunda, chimney.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "museum_de_cruquius", "title": "Museum De Cruquius", "anchor": [4.63812649, 52.33807488], "heading": 75.466, "description": "Museum De Cruquius — 3-level study with rotunda, chimney.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 11 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/museum-de-cruquius-wp", "license": "Qualla story overlay, textual facts", "facts": "The 1849 steam engine that swallowed a lake and created the land beneath Schiphol Airport." }, { "url": "https://www.openstreetmap.org/way/48603162", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 41 × 32 metres." }], "footprint": [40.656, 31.765] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":1723,"rings":[[[-20.328,14.52],[-19.826,12.584],[-19.826,-15.309],[-3.836,-13.229],[-2.115,-15.882],[-0.681,-13.444],[9.752,-13.839],[16.994,-9.895],[20.328,-2.832],[19.539,4.195],[15.596,11.437],[8.533,14.771],[-1.649,14.197],[-3.119,15.882],[-4.553,13.444]]],"faces":[14,0,1,14,1,2,14,2,3,14,3,4,14,4,5,14,5,6,14,6,7,14,7,8,14,8,9,14,9,10,14,10,11,14,11,12,14,12,13],"w":40.656,"d":31.765,"h":11,"floors":2,"pitch":0,"bays":3.8,"features":["rotunda","chimney"],"palette":["a1684b","624536","703930","2a3a45","d3be9e"]};
-function build(out, level) {
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const cap = [1e3, 4e3, 16e3, 64e3][L];
-  let used = 0;
-  const sink = out;
-  out = { addQuad(...a) {
-    used += 2;
-    sink.addQuad(...a);
-  }, addTriangle(...a) {
-    used++;
-    sink.addTriangle(...a);
-  } };
-  function room(n = 12) {
-    return used + n <= cap;
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const panes = [], links = [];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  let budget = S(0, 132, 680, 2176);
-  if (L && !has("court")) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / bays)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        panes.push({ side, center, y, width, ph });
-        budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const top = h + Math.max(pitch, eave);
-  if (has("chimney") || has("millwheel")) {
-    const x = w * 0.39, z = d * 0.4;
-    if (has("chimney")) profile(x, z, [[-0.61, 2.8], [h * 0.91, 2.6], [h * 2.41, 1.46], [h * 2.5, 1.72]], ["934434", "ae5b44", "c8986b"], S(6, 11, 19, 27));
-    else for (let k = 0; k < 14; k++) {
-      const p = (t) => [1.92 * cos(t), 2 + 1.92 * sin(t), d * 0.5 + 0.58];
-      beam(p(k * tau / 14), p((k + 1) * tau / 14), 0.156, accent);
-      if (L) beam([0, 2, d * 0.5 + 0.58], p(k * tau / 14), 0.055, roof);
-    }
-  }
-  if (has("rotunda")) {
-    const x = w * 0.22, z = d * 0.26, r = edge * 0.194;
-    profile(x, z, [[-0.58, r], [h * 1.19, r], [h * 1.25, r * 1.09], [h * 1.35, 0.32 * r]], [body, trim, roof], S(9, 20, 37, 60));
-    if (L) for (let j = 0; j < 23; j++) box(x + r * cos(tau * j / 23), h * 0.22, z + r * sin(tau * j / 23), 0.61, h * 0.78, 0.58, glass);
-  }
+// Museum De Cruquius: The Cruquius pumping station of 1849: a round castellated engine house with pointed windows and a ring of white iron beams over the water, joined to a crenellated boiler house with its chimney.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-  {
-  // The visible facade follows the original exterior wall. All offsets are local metres.
-  const tagged=k=>["crenel","arch"].includes(k),W=frontWidth,M=W*.5,sides=[-1,1];
-  const point=(u,v,y)=>[front.x+u*front.dx+v*front.dz,y,front.z+u*front.dz-v*front.dx];
-  const slab=(u,y,width,height,depth,color,v=-.058)=>{if(front&&room())panel(front,u,y,width,height,depth,v,color)};
-  const ridge=(u,y,V,U,Y,R,t,color)=>{if(front&&room(16))beam(point(u,V,y),point(U,R,Y),t,color)};
-  const gable=(u,y,b,r,D,C)=>{
-    const n=S(4,8,18,32);
-    if(room(12*n+48)){
-      for(let i=0;i<n;i++){
-        const q=(i+.5)/n;
-        slab(u,y+r*i/n,b*(1-q),r/n+.008,D,C)
-      }
-      for(let s of sides)ridge(u+s*b*.5,y,D,u,y+r,D,Math.min(.238,r*.095),trim)
-      slab(u,y-.172,b+.27,.191,D+.157,trim)
-    }
-  };
-  const curve=(u,y,R,ry,D,C,N=S(6,10,18,29),thick=.152)=>{
-    if(!room(N*16))return
-    const q=i=>point(u+R*cos(i*Math.PI/N),D,y+ry*sin(i*Math.PI/N));
-    for(let i=0;i<N;i++)beam(q(i),q(i+1),thick,C)
-  };
-  const line=(side,y,t,depth,C)=>{if(room())panel(side,side.length/2,y,side.length,t,depth,-.061,C)};
-
-  if(layout.rank===1723){
-    const R=edge*.378
-    profile(0,0,[[h-.091,R],[h+2.297,R],[h+2.69,R*1.09]],body,S(10,18,31,49))
-    if(L)for(let j=0;j<42&&room(24);j++){
-      const x=R*cos(j*tau/42),z=R*sin(j*tau/42)
-      box(x,h+2.483,z,.72,1.182,.712,body)
-      box(x*1.039,h+1.962,z*1.039,.447,.523,.447,trim)
-    }
-  }else for(let j=0;j<12;j++)slab(W*(j+.5)/12,h,.498,.728,.817,trim)
-
-
-  if(L>0){
-    for(const side of links){
-      if(!room(48))break
-      line(side,h-.235,.149,.234,trim)
-      if(tagged("ribbon")||tagged("balcony")||tagged("artdeco")){
-        for(let i=1;i<floors&&room(36);i++){
-          const y=unit*i;
-          line(side,y-.16,.263,tagged('balcony')?.839:.26,trim)
-          if(tagged("balcony")){
-            line(side,y+.743,.085,.824,trim)
-            if(L>1)for(let u=.2;u<side.length&&room(24);u+=2.34)panel(side,u,y,.063,.817,.089,.641,trim)
-          }
-        }
-      }
-      if(tagged('cornice')){
-        line(side,h-.48,.12,.35,trim)
-        line(side,h-.724,.082,.219,body)
-      }
-      if(tagged('pier')){
-        const n=Math.max(2,Math.round(side.length/bays));
-        for(let k=0;k<=n&&room(36);k++){
-          const u=.36+(side.length-.72)*k/n
-          panel(side,u,.182,.41,h-.581,.346,-.089,body)
-          if(L>1){
-            panel(side,u,.16,.584,.476,.482,-.052,trim)
-            panel(side,u,h-.743,.614,.23,.448,-.038,trim)
-          }
-        }
-      }
-    }
-  }
-  if(L>1){
-    for(const {side,center:u,y,width:B,ph:H} of panes){
-      if(!room(60))break
-      for(let s of sides)panel(side,u+s*B*.5,y-.03,.097,H+.123,.194,-.041,trim)
-      panel(side,u,y+.624*H,B,.062,.107,.047,trim)
-      if(tagged('sash')||tagged('ribbon'))panel(side,u,y,.058,H,.114,.057,trim)
-    }
-  }
-  if(L===3){
-    for(const {side,center:u,y,width:B,ph:H} of panes){
-      if(!room(192))break
-      if(tagged('arch')){
-        const ry=Math.min(B*.46,H*.34)
-        for(let i=0;i<9;i++){
-          const t=Math.PI*(i+.5)/9
-          panel(side,u+B*.489*cos(t),y+H-ry+ry*sin(t),B*.171*sin(t)+.093,.14+.29*ry*Math.abs(cos(t)),.282,-.033,trim)
-        }
-      }else if(tagged('artdeco')){
-        for(let i=-2;i<=2;i++)panel(side,u+i*B*.176,y-.479,.119,.411,.259,-.031,trim)
-      }else if(tagged('sash')||tagged('ribbon')){
-        for(const s of sides)panel(side,u+s*B*.265,y,.033,H,.123,.067,trim)
-        panel(side,u,y+H*.332,B,.031,.115,.087,trim)
-      }
-      panel(side,u,y-.178,B+.235,.067,.269,-.016,trim)
-    }
-    if(tagged('boards')||tagged('slats'))for(const side of links){
-      for(let i=1;i<h/.216&&room();i++)panel(side,side.length/2,i*.216,side.length,.038,.065,-.024,body)
-    }
-    if(tagged('cornice'))for(const side of links){
-      const n=Math.floor(side.length/.438)
-      for(let i=0;i<n&&room();i++)panel(side,(i+.5)*side.length/n,h-.644,.167,.178,.239,-.033,trim)
-    }
-  }
-
-  }
-
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'museum_de_cruquius',
+  title: 'Museum De Cruquius',
+  anchor: [4.63812649,52.33807488],
+  heading: 75.466,
+  description: 'The Cruquius pumping station of 1849: a round castellated engine house with pointed windows and a ring of white iron beams over the water, joined to a crenellated boiler house with its chimney.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 6,
+  ground: false,
+  tone: { wall: '86604e', trim: 'e4e0d4', roof: '565a60', base: '6b5548', glass: '3a4650', door: '3a2c24', metal: 'e4e0d4' },
+  mat: { wall: 'brick', roof: 'slate', base: 'brick' },
+  masses: [
+    {
+      of: { circle: [9,0,13,20] },
+      h: 4.4,
+      face: 'blank',
+      base: false,
+      cornice: 'band',
+      slot: 'base',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { circle: [9,0,9.6,16,11.25] },
+      y: 4.4,
+      h: 10.4,
+      floors: [4.6,3.4,2.4],
+      face: { style: 'lancet', bay: 3.7, w: 1.5, h: 0.72, trim: 'e4e0d4', frame: 'e4e0d4' },
+      cornice: 'corbel',
+      corniceColor: 'e4e0d4',
+      corniceScale: 1.5,
+      roof: { type: 'flat', parapet: 0.9, crenel: { w: 0.7, gap: 0.6, h: 0.7 }, coping: 'e4e0d4' }
+    },
+    {
+      of: { rect: [-10.3,0.09999999999999964,18.6,27,0] },
+      h: 9,
+      floors: [4.4,4.6],
+      face: { style: 'lancet', bay: 3.6, w: 1.4, h: 0.7, trim: 'e4e0d4', rows: { "0": { h: 0.45 } } },
+      cornice: 'corbel',
+      corniceColor: 'e4e0d4',
+      roof: { type: 'flat', parapet: 0.9, crenel: true },
+      y: 0.02
+    }
+  ],
+  parts: [
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[17.622809847471125,12,3.483841318767982],[23.278631360328525,12,5.768941538605045],0.22],
+        [[17.622809847471125,10,3.483841318767982],[23.278631360328525,10.6,5.768941538605045],0.2],
+        [[23.278631360328525,10.6,5.768941538605045],[23.278631360328525,12,5.768941538605045],0.14],
+        [[17.622809847471125,10,3.483841318767982],[19.4771775566047,12,4.233054505599806],0.1],
+        [[19.4771775566047,12,4.233054505599806],[21.331545265738274,10.3,4.9822676924316305],0.1],
+        [[21.331545265738274,10.3,4.9822676924316305],[23.278631360328525,12,5.768941538605045],0.1]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[12.633799494950248,12,8.560695137107695],[15.017259378734819,12,14.17577474316758],0.22],
+        [[12.633799494950248,10,8.560695137107695],[15.017259378734819,10.6,14.17577474316758],0.2],
+        [[15.017259378734819,10.6,14.17577474316758],[15.017259378734819,12,14.17577474316758],0.14],
+        [[12.633799494950248,10,8.560695137107695],[13.415261751928796,12,10.401704844012576],0.1],
+        [[13.415261751928796,12,10.401704844012576],[14.196724008907344,10.3,12.242714550917457],0.1],
+        [[14.196724008907344,10.3,12.242714550917457],[15.017259378734819,12,14.17577474316758],0.1]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[5.516158681232017,12,8.622809847471125],[3.2310584613949542,12,14.278631360328527],0.22],
+        [[5.516158681232017,10,8.622809847471125],[3.2310584613949542,10.6,14.278631360328527],0.2],
+        [[3.2310584613949542,10.6,14.278631360328527],[3.2310584613949542,12,14.278631360328527],0.14],
+        [[5.516158681232017,10,8.622809847471125],[4.766945494400193,12,10.4771775566047],0.1],
+        [[4.766945494400193,12,10.4771775566047],[4.0177323075683695,10.3,12.331545265738274],0.1],
+        [[4.0177323075683695,10.3,12.331545265738274],[3.2310584613949542,12,14.278631360328527],0.1]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[5.366200505049753,12,-8.560695137107695],[2.982740621265183,12,-14.17577474316758],0.22],
+        [[5.366200505049753,10,-8.560695137107695],[2.982740621265183,10.6,-14.17577474316758],0.2],
+        [[2.982740621265183,10.6,-14.17577474316758],[2.982740621265183,12,-14.17577474316758],0.14],
+        [[5.366200505049753,10,-8.560695137107695],[4.584738248071205,12,-10.401704844012576],0.1],
+        [[4.584738248071205,12,-10.401704844012576],[3.803275991092658,10.3,-12.242714550917457],0.1],
+        [[3.803275991092658,10.3,-12.242714550917457],[2.982740621265183,12,-14.17577474316758],0.1]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[12.48384131876798,12,-8.622809847471125],[14.768941538605045,12,-14.278631360328527],0.22],
+        [[12.48384131876798,10,-8.622809847471125],[14.768941538605045,10.6,-14.278631360328527],0.2],
+        [[14.768941538605045,10.6,-14.278631360328527],[14.768941538605045,12,-14.278631360328527],0.14],
+        [[12.48384131876798,10,-8.622809847471125],[13.233054505599807,12,-10.4771775566047],0.1],
+        [[13.233054505599807,12,-10.4771775566047],[13.98226769243163,10.3,-12.331545265738274],0.1],
+        [[13.98226769243163,10.3,-12.331545265738274],[14.768941538605045,12,-14.278631360328527],0.1]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[17.560695137107693,12,-3.6337994949502552],[23.175774743167576,12,-6.017259378734831],0.22],
+        [[17.560695137107693,10,-3.6337994949502552],[23.175774743167576,10.6,-6.017259378734831],0.2],
+        [[23.175774743167576,10.6,-6.017259378734831],[23.175774743167576,12,-6.017259378734831],0.14],
+        [[17.560695137107693,10,-3.6337994949502552],[19.40170484401257,12,-4.415261751928805],0.1],
+        [[19.40170484401257,12,-4.415261751928805],[21.24271455091745,10.3,-5.196724008907354],0.1],
+        [[21.24271455091745,10.3,-5.196724008907354],[23.175774743167576,12,-6.017259378734831],0.1]
+      ]
+    },
+    {
+      t: 'boxes',
+      near: 1,
+      color: '1c1f22',
+      at: [[21.412146867814528,0.1,3.3258247295673913,0.5,2.6,3.4,15],[15.425,0.1,11.128426438630036,0.5,2.6,3.4,60],[20.128426438630036,0.1,-6.424999999999999,0.5,2.6,3.4,-30],[12.32582472956739,0.1,-12.412146867814528,0.5,2.6,3.4,-75]]
+    },
+    { t: 'balustrade', near: 1, mass: 0, edges: 'all', y: 4.4, h: 0.9 },
+    { t: 'turned', at: [-9,0], n: 12, color: '8a5a48', layers: [[9,1.5],[22,1.1]] },
+    { t: 'turned', at: [-9,0], n: 12, color: 'd8d0c0', layers: [[22,1.35],[22.6,1.35]] },
+    { t: 'turned', at: [9,0], n: 16, slot: 'roof', layers: [[14.8,6],[16.4,1.5]] },
+    { t: 'door', mass: 2, edge: 3, w: 2.4, h: 3.4, head: 'pointed' }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

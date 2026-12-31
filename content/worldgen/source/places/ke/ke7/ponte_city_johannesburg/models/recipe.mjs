@@ -1,130 +1,79 @@
-import { abox, quad4, rgb, facade, fbox } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Ponte City: Ponte City in Johannesburg: a 173 m hollow concrete cylinder of flats with dark window bands, a great lit advertising crown and a curved parking podium.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "ponte_city_johannesburg",
-  "title": "Ponte City",
-  "anchor": [
-    28.0571631,
-    -26.1905785
-  ],
-  "heading": -5.7,
-  "footprint": [
-    83,
-    82
-  ],
-  "description": "Ponte City's open cylindrical apartment tower above a curved parking podium in Johannesburg, with a continuous advertising band at the crown.",
-  "estimates": [
-    "The central opening is kept clear to ground. Inner radius, vertical ribs, spacing within 54 levels and red crown treatment are estimates. Signage is abstracted."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/ponte-city-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Hollow concrete cylinder, 54 storeys and 173 metres tall, with a prominent illuminated ring."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/759354705",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Main building diameter about 44 m, height 173 m. Center about eight metres east of the article marker. (Qualla / Protomaps z15 archive, OSM sequence 123645 on 2026-10-21, per-feature revisions unavailable.)"
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/759354703",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Parking structure curves around the east side with a west return, 27 m high. The straight southern edge trends approximately six degrees north of east. (Qualla / Protomaps z15 archive, OSM sequence 123645 on 2026-10-21, per-feature revisions unavailable.)"
-    }
-  ]
+  id: 'ponte_city_johannesburg',
+  title: 'Ponte City',
+  anchor: [28.0571631,-26.1905785],
+  heading: -5.7,
+  description: 'Ponte City in Johannesburg: a 173 m hollow concrete cylinder of flats with dark window bands, a great lit advertising crown and a curved parking podium.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "metal_painted",
-    "roughness": 0.49,
-    "metallic": 0.36
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[-19.64,9.04],[-13.66,16.64],[-5.21,20.99],[4.47,21.14],[13.21,17.17],[19.34,9.7],[21.61,0.5],[19.58,-8.86],[13.9,-16.69],[5.15,-20.79],[-4.52,-20.95],[-13,-16.96],[-21.67,-0.31]],
+      holes: [
+        [[-13.93,-4.93],[-14.67,2.54],[-11.34,9.6],[-5.03,13.73],[2.44,14.47],[9.5,11.14],[13.64,4.82],[14.38,-2.64],[11.02,-9.44],[4.73,-13.84],[-2.76,-14.32],[-6.36,-13.33]]
+      ]
+    },
+    {
+      ring: [[-43.81,38.13],[3.57,38.28],[10.66,37.37],[17.11,34.79],[29.75,26.9],[37.42,14.74],[40.72,0.53],[38.88,-13.39],[32.61,-26.13],[27.68,-30.66],[15.68,-37.25],[2.46,-39.64],[0.38,-21.54],[9.84,-19.25],[17.04,-13.14],[21.02,-4.4],[20.86,5.28],[16.79,13.76],[8.92,19.7],[-2.76,23.38],[-43.66,23.07]]
+    }
+  ],
+  parts: []
 };
 
-
-export function build(out,d){
-  const concrete=rgb('afb1b3'),glass=rgb('374a54'),red=rgb('b03836'),edge=rgb('c0c1c1'),base=rgb('888683');
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-
-  // Continuous annular skin with an open vertical shaft. Radius increases outwards.
-  function drum(n,lo,outer,ri,half=false){
-    const inc=Math.PI*(half?1:2)/n;
-    const p=(i,y,r)=>[r*Math.sin(i*inc),y,-r*Math.cos(i*inc)];
-    for(let i=0;i<n;i++){
-      const slab=(a,b,s,c)=>quad4(out,s,p(i,...a),p(i,...b),p(i+1,...b),p(i+1,...a),c);
-      let last=[lo,ri];
-      for(const [y,r,s,c] of outer){
-        slab(last,[y,r],s,c);
-        last=[y,r];
-      }
-      slab(last,[last[0],ri],'wall',edge);
-      slab([last[0],ri],[lo,ri],'foundation',base);
+const design = {
+  ground: false,
+  tone: { wall: 'a9a8a3', trim: 'bdbcb6', roof: '6f6f6c', base: '8b8984', glass: '29333c' },
+  mat: { wall: 'concrete_plain', trim: 'concrete_plain' },
+  masses: [
+    {
+      of: 'plan',
+      h: 161,
+      floors: 52,
+      face: { style: 'modern', bay: 2.4, w: 1.75, h: 0.55, glass: '39434c', frame: '8a8c8e' },
+      courtFace: { style: 'modern', bay: 2.4, w: 1.75, h: 0.55, glass: '39434c', frame: '8a8c8e' },
+      cornice: 'band',
+      roof: { type: 'flat' }
+    },
+    {
+      of: 'plan',
+      grow: 0.45,
+      y: 161,
+      h: 12,
+      floors: 1,
+      face: 'blank',
+      color: '1f4f9a',
+      cornice: 'band',
+      corniceColor: 'd8d8d4',
+      roof: { type: 'flat', parapet: 0.6 }
+    },
+    {
+      of: 'plan:1',
+      h: 27,
+      floors: 8,
+      face: { style: 'ribbon', h: 0.45, glass: '22272b' },
+      roof: { type: 'flat', parapet: 1 }
     }
-    if(half){
-      const [h,r]=outer.at(-1);
-      quad4(out,'foundation',p(0,lo,ri),p(0,h,ri),p(0,h,r),p(0,lo,r),base);
-      quad4(out,'foundation',p(n,lo,ri),p(n,lo,r),p(n,h,r),p(n,h,ri),base);
-    }
-  }
-  const n=[12,13,48,64][d],outer=[[0,21.78,'foundation',base]];
-  if(d)for(let i=0;i<54;i++){
-    const y=i*3.03;
-    outer.push([y+1.37,21.78,'wall',concrete],[y+3.03,21.78,'window',glass]);
-  }
-  else {
-    // Combine six adjacent floors into one ribbon in distant views.
-    for(let i=0;i<9;i++)outer.push([i*18.18+2.1,21.78,'wall',concrete],[(i+1)*18.18,21.78,'window',rgb('657079')]);
-  }
-  outer.push([164.6,22.24,'wall',edge],[171.5,22.24,'trim',red],[173,21.96,'wall',edge]);
-  drum(n,0,outer,8.78);
-  const park=[[0,40.44,'foundation',base]];
-  if(d)for(let j=0;j<9;j++)park.push([3*j+1.72,40.44,'window',glass],[3*j+3,40.44,'wall',concrete]);
-  else park.push([27,40.44,'wall',concrete]);
-  drum([8,8,28,42][d],0,park,21.57,true);
-  box('foundation',-21,31.18,21.02,9.26,0,26.92,base);
+  ],
+  parts: [
+    { t: 'fins', mass: 0, edges: 'all', bay: 4.8, d: 0.42, w: 0.3, y: 6, h: 155, color: 'b9b7b1', near: 2 },
+    { t: 'bands', mass: 1, ys: [2.2,9.4], h: 0.7, out: 0.14, color: 'e8e8e4' }
+  ],
+  bury: 0.9
+};
 
-  if(d){
-    for(const s of [-1,1])for(let j=0;j<9;j++)
-      box('window',-20.96,31.18+s*9.26,20.63,.12,j*3+.17,j*3+1.81,glass);
-    for(let i=0;i<(d===3?64:16);i++){
-      const t=i*Math.PI/(d===3?32:8),side=facade([21.78*Math.sin(t),-21.78*Math.cos(t)],[-Math.cos(t),-Math.sin(t)]);
-      band('wall',side,0,i%4===0?.374:.145,0,163.91,edge,.29,-.87);
-      if(i%(d===3?16:4)===0)band('trim',side,0,.37,165.3,170.73,edge,.69);
-    }
-    if(d===3){
-      for(let i=0;i<54;i++)for(let j=0;j<n;j++){
-        const t=j*Math.PI*2/n,side=facade([8.78*Math.sin(t),-8.78*Math.cos(t)],[Math.cos(t),Math.sin(t)]);
-        band('window',side,0,.31,i*3.03+1.12,i*3.03+2.64,glass,.054,-.11);
-      }
-    }
-  }
-}
-
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

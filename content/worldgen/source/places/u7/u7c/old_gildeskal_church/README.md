@@ -1,11 +1,7 @@
 # Old Gildeskål Church
 
-Old Gildeskål Church — low pale stone church with a steeply pitched entrance porch and ridge turret.
+Old Gildeskål Church in Nordland: a whitewashed medieval stone church with steep red tile roofs, several white gables edged in dark boards, small round-headed windows and a brown wooden lean-to.
 
-Qualla old-gildeskal-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u7/u7c/old_gildeskal_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_gildeskal_church`.
-
-## Exterior revision
-
-White gable ends contrast with steep red tile roofs, dark verge boards and small dark round-headed side windows. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u7/u7c/old_gildeskal_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_gildeskal_church`.

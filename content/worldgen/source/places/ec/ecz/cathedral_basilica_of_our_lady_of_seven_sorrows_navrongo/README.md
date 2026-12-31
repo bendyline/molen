@@ -1,11 +1,7 @@
 # Cathedral Basilica of Our Lady of Seven Sorrows, Navrongo
 
-Cathedral Basilica of Our Lady of Seven Sorrows, Navrongo — earthen basilica with long clerestory and paired square bell towers.
+Navrongo Cathedral: a long earth-brown mud-brick church with many small white-framed arched windows, and a front with a tall square tower between two lower ones, each with a white flat cap, over a blue arched door.
 
-Qualla cathedral-basilica-of-our-lady-of-seven-sorrows-navrongo-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ec/ecz/cathedral_basilica_of_our_lady_of_seven_sorrows_navrongo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cathedral_basilica_of_our_lady_of_seven_sorrows_navrongo`.
-
-## Exterior revision
-
-Tall square flat-topped central entrance tower with low flanking boxes, pale slit windows and a strongly marked blue arched door in a warm earthen facade. Outer profile and visible material contrasts follow the cited view. Existing mapped site controls are retained. Unseen faces repeat the bay spacing, roof and trim dimensions derive from the nave width and wall height, and unmeasured projections and roof colors are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ec/ecz/cathedral_basilica_of_our_lady_of_seven_sorrows_navrongo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cathedral_basilica_of_our_lady_of_seven_sorrows_navrongo`.

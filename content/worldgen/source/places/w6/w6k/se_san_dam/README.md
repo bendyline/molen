@@ -1,11 +1,7 @@
 # Sê San Dam
 
-Principal concrete spillway and generating hall at the Sê San 4 crossing.
+Sê San 4: a long grey concrete gravity dam with a gated spillway at the river and the generating hall below it on the west side. Crest line and hall outline are mapped; height (about 60 m), six bays, slope and colors are estimated. The terrain is older than the dam and buries the northern part of the crest.
 
-Qualla se-san-dam-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w6/w6k/se_san_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=se_san_dam`.
-
-## Exterior revision
-
-A pale narrow crossing lies at an angle to the upstream bank. A second embankment bends sharply away at its western end. Existing dam axis and structural dimensions retained. Facing colours, joints, parapet and operating rail details are approximate. The view establishes only the visible surface. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w6/w6k/se_san_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=se_san_dam`.

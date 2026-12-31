@@ -1,11 +1,7 @@
 # Old St. Andrew's Parish Church
 
-Old St. Andrew's Parish Church — cruciform red brick parish church with round-headed windows and pine-coloured roof.
+Old St. Andrew's Parish Church near Charleston, begun in 1706: a small cross shaped church with thick white walls, steep gables with a round vent, arched windows with dark shutters and a pale metal roof. The church itself is missing from the map; it stands here on the free ground east of the church drive, and the exact spot is an estimate.
 
-Qualla old-st-andrew-s-parish-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djz/old_st_andrew_s_parish_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_st_andrew_s_parish_church`.
-
-## Exterior revision
-
-Whitewashed gabled face with a compact round attic vent and a pale semicircular fanlight over a dark rectangular door. Outer profile and visible material contrasts follow the cited view. Existing mapped site controls are retained. Unseen faces repeat the bay spacing, roof and trim dimensions derive from the nave width and wall height, and unmeasured projections and roof colors are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djz/old_st_andrew_s_parish_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_st_andrew_s_parish_church`.

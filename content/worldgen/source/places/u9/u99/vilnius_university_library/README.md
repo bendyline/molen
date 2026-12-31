@@ -1,7 +1,7 @@
 # Vilnius University Library
 
-Vilnius University Library in Vilnius, Lithuania. Decorated dark entrance door in a framed stone portal on pale plaster.
+The library of Vilnius University on Universiteto street: a long pale plastered three-storey wing of the old university with buttresses on one side and a steep red tile roof, entered through a stone portal with a gilded bronze door of reliefs.
 
-Qualla vilnius-university-library-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u9/u99/vilnius_university_library/models/generate.mjs`, then import and rebuild runtime levels with `--ids=vilnius_university_library`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u9/u99/vilnius_university_library/models/generate.mjs`, then import and rebuild runtime levels with `--ids=vilnius_university_library`.

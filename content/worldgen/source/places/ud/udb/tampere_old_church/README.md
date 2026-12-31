@@ -1,11 +1,7 @@
 # Tampere Old Church
 
-Tampere Old Church — small timber cross church with central dome and a separate stepped clock belfry.
+Tampere Old Church: a small yellow wooden church of 1824 in the shape of a cross with white cornices, dark gabled roofs and a domed eight-sided lantern over the crossing, and beside it the separate bell tower with a square yellow base, pale upper stages with clock faces and a steep black cap.
 
-Qualla tampere-old-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ud/udb/tampere_old_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tampere_old_church`.
-
-## Exterior revision
-
-A square yellow lower stage supports a pale tier with a dark clock and steep black cap beside the domed church. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ud/udb/tampere_old_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tampere_old_church`.

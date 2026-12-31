@@ -1,7 +1,7 @@
 # St James's Church, Piccadilly
 
-St James's Church, Piccadilly. Brick belfry with a visible clock below the dark pointed lantern.
+Wren's St James's Church on Piccadilly: a dark red brick hall with stone quoins and two tiers of windows, and a square west tower carrying a clock and a slender grey lead spire.
 
-Qualla st-james-s-church-piccadilly-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/st_james_s_church_piccadilly/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_james_s_church_piccadilly`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/st_james_s_church_piccadilly/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_james_s_church_piccadilly`.

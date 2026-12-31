@@ -1,11 +1,7 @@
 # Centennial Land Run Monument
 
-A team of horses pulls a wagon beside two mounted riders. Bronze rims, open spokes, tilted hats and forward poses evoke the larger procession.
+Bronze column of the 1889 land run: galloping riders, teams and covered wagons strung out over the prairie at larger than life size.
 
-Qualla centennial-land-run-monument-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y6/centennial_land_run_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=centennial_land_run_monument`.
-
-## Exterior revision
-
-Dark patinated bronze, fine wheel spokes and harness lines between the riders and horses. Deeply separated bodies and legs. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y6/centennial_land_run_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=centennial_land_run_monument`.

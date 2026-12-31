@@ -1,11 +1,7 @@
 # Colțea Church
 
-Colțea Church — Small Brâncovenesc church with vaulted entrance loggia and lantern over a cross plan.
+Coltea Church in Bucharest: a cream Brancovan-style Orthodox church with an open porch of stone columns and arches, a carved string course, and two slim white octagonal towers with dark caps over brown tiled roofs.
 
-Qualla coltea-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxf/coltea_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=coltea_church`.
-
-## Exterior revision
-
-Two slender, light, faceted lanterns with dark caps rise from the roof. Tall slots separate the pale ribs. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxf/coltea_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=coltea_church`.

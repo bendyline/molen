@@ -1,11 +1,7 @@
 # Chapelle du Rosaire de Vence
 
-Chapelle du Rosaire de Vence — L-shaped white chapel with blue tile, stained glass bays and slender openwork cross.
+The Chapelle du Rosaire in Vence, designed by Henri Matisse and finished in 1951: a small white chapel with a roof of blue and white tiles, two groups of tall narrow windows on the south side and a slender wrought-iron cross with crescents about 12 m above the ridge.
 
-Qualla chapelle-du-rosaire-de-vence-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sp/spv/chapelle_du_rosaire_de_vence/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chapelle_du_rosaire_de_vence`.
-
-## Exterior revision
-
-The small white chapel wall has groups of very narrow dark rectangular slots, a very low roofline and a fine open cross above. Outer profile and visible material contrasts follow the cited view. Existing mapped site controls are retained. Unseen faces repeat the bay spacing, roof and trim dimensions derive from the nave width and wall height, and unmeasured projections and roof colors are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sp/spv/chapelle_du_rosaire_de_vence/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chapelle_du_rosaire_de_vence`.

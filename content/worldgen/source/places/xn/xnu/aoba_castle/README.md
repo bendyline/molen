@@ -1,7 +1,7 @@
 # Aoba Castle
 
-Aoba Castle. High dark grey stone retaining wall surviving beside the visitor route. Only the exposed wall is represented.
+The Waki-yagura beside the Otemon site of Sendai Castle: a white plaster turret on a dark stone base, two tiers at one end and a gabled wing at the other, grey tiled roofs.
 
-Qualla aoba-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xnu/aoba_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=aoba_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xnu/aoba_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=aoba_castle`.

@@ -1,11 +1,7 @@
 # Xiaotang Mountain Han Shrine
 
-Xiaotang Mountain Han Shrine — small gabled stone offering chamber with side walls and central support.
+The Han dynasty stone shrine on Xiaotang Mountain stands inside a modern protective hall with red columns and a grey tile roof; a small white gatehouse with a red door and stone balustrades closes the court at the head of a flight of steps. The old stone shrine itself is not visible from outside.
 
-Qualla xiaotang-mountain-han-shrine-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww6/xiaotang_mountain_han_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=xiaotang_mountain_han_shrine`.
-
-## Exterior revision
-
-The shallow pale stone ridge and projecting rafters shelter a dark stone chamber with two square supports. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww6/xiaotang_mountain_han_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=xiaotang_mountain_han_shrine`.

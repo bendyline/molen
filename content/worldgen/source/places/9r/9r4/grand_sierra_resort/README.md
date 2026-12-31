@@ -1,11 +1,7 @@
 # Grand Sierra Resort
 
-Grand Sierra Resort — A tall white tower has nearly full-height vertical bronze glazing strips separated by strongly projecting pale piers, with broad solid ends.
+The Grand Sierra Resort in Reno: a tall white hotel tower of three wings, striped from foot to top with bronze glass between white piers, with blank white end walls, over a broad low casino.
 
-Qualla grand-sierra-resort-wp. 7 top-page days
+Outline and wall positions follow the mapped building and 1 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9r/9r4/grand_sierra_resort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=grand_sierra_resort`.
-
-## Exterior revision
-
-A tall white tower has nearly full-height vertical bronze glazing strips separated by strongly projecting pale piers, with broad solid ends. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9r/9r4/grand_sierra_resort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=grand_sierra_resort`.

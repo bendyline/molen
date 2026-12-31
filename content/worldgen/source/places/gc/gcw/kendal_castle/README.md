@@ -1,11 +1,7 @@
 # Kendal Castle
 
-Kendal Castle — low ring on the drumlin with remnants of a tall chamber block and circular tower.
+Kendal Castle: dark limestone ruins on a grassy hilltop, a ring of low broken curtain wall round an open court, the tall roofless hall block with window openings on the north side and the stumps of round and square towers.
 
-Qualla kendal-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/kendal_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kendal_castle`.
-
-## Exterior revision
-
-A grassy enclosed court with low interrupted walls and a single larger broken curved tower rising at the near edge. Dark openings puncture the remaining high fragments. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/kendal_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kendal_castle`.

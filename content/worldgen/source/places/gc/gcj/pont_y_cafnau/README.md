@@ -1,11 +1,7 @@
 # Pont-y-Cafnau
 
-Black iron A-frames straddle the narrow former tramway, with an upper water trough and closely spaced struts.
+Pont-y-Cafnau: the small black cast-iron bridge of the Merthyr ironworks, an A-shaped frame on each side holding a plate deck with a water trough below, between stone abutments, now with a mesh fence. Only a close view of one joint was available: frame proportions, trough and abutments are estimates.
 
-Qualla pont-y-cafnau-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcj/pont_y_cafnau/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pont_y_cafnau`.
-
-## Exterior revision
-
-Deep dark metal plate with pronounced joint bosses and braced cast-iron angles. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcj/pont_y_cafnau/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pont_y_cafnau`.

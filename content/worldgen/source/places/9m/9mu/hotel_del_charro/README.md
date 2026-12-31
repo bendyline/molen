@@ -1,7 +1,7 @@
 # Hotel Del Charro
 
-Hotel Del Charro in La Jolla, California. Historical resort diagram shows low lodge wings beside garden and pool. Wing dimensions and layout estimated.
+The Hotel del Charro at La Jolla as it was in the 1950s: long, low motel wings and bungalows spread round a kidney-shaped pool, with a small tiled office and the Jacaranda Room restaurant.
 
-Qualla hotel-del-charro-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/hotel_del_charro/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hotel_del_charro`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/hotel_del_charro/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hotel_del_charro`.

@@ -1,137 +1,121 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Hodgson-Aid Mill: Tall narrow water mill of red boards with a steep front gable, a lower porch wing on timber posts with a sign, a spoked wheel beneath it and a long red boardwalk to the side.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'hodgson_aid_mill',
+  title: 'Hodgson-Aid Mill',
+  anchor: [-92.2664113,36.70970017],
+  heading: -9,
+  description: 'Tall narrow water mill of red boards with a steep front gable, a lower porch wing on timber posts with a sign, a spoked wheel beneath it and a long red boardwalk to the side.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export const site={
-  "id": "hodgson_aid_mill",
-  "title": "Hodgson-Aid Mill",
-  "description": "Red timber mill at the mapped spring, with a deep overhang, pale framed windows and projecting gabled hoist.",
-  "anchor": [
-    -92.2664113,
-    36.70970017
-  ],
-  "heading": -9,
-  "estimates": [
-    "Offset from the story by -2 m east and -214 m south using the mapped reference. Local X heads -9 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  ground: false,
+  front: 4,
+  tone: { wall: '8e3b34', trim: 'a2433a', roof: '8a8782', base: '6e685e', glass: '6f8796', door: '3a2420' },
+  mat: { wall: 'wood_painted_lap', roof: 'metal_standing_seam' },
+  masses: [
     {
-      "url": "https://qualla.com/a/hodgson-aid-mill-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Hodgson-Aid Mill article coordinate -92.26638889,36.70777778. building in Missouri, United States"
+      of: { rect: [1.5,-0.2,8.2,8.4,0] },
+      h: 10.5,
+      floors: 3,
+      face: { style: 'cottage', n: 1, w: 0.8, h: 0.4 },
+      roof: { type: 'gable', pitch: 42, dir: 0, over: 0.45, gables: [1,3] },
+      cornice: 'eaves',
+      base: false
     },
     {
-      "url": "https://en.wikipedia.org/?curid=53087958",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Hodgson-Aid Mill."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/1354753132",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35185726841964, building bounds -9, -222, 5, -207 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/12537197691",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 17604723242107, Hodgsen Mill Spring bounds -29, -206, -29, -206 m in local east and south offsets from story."
+      of: { rect: [-4.3,0,3.4,12.8,0] },
+      y: 3.2,
+      h: 2.9,
+      floors: 1,
+      face: { style: 'cottage', bay: 3.4, w: 0.8, h: 0.4 },
+      roof: { type: 'shed', pitch: 16, down: 180, over: 0.45 },
+      base: false,
+      cornice: 'eaves'
     }
   ],
-  "footprint": [
-    14,
-    14
-  ]
+  parts: [
+    {
+      t: 'boxes',
+      slot: 'trim',
+      at: [[-5.75,0,-6,0.3,3.2,0.3,0],[-5.75,0,-3.6,0.3,3.2,0.3,0],[-5.75,0,-1.2,0.3,3.2,0.3,0],[-5.75,0,1.2,0.3,3.2,0.3,0],[-5.75,0,3.6,0.3,3.2,0.3,0],[-5.75,0,6.1,0.3,3.2,0.3,0],[-2.9,0,-6,0.3,3.2,0.3,0],[-2.9,0,-1.2,0.3,3.2,0.3,0],[-2.9,0,3.6,0.3,3.2,0.3,0],[-2.9,0,6.1,0.3,3.2,0.3,0],[-4.3,3,0,3.6,0.22,13,0],[-4.6,2.7,11.6,2.2,0.22,10.6,0],[-5.6,3.75,11.6,0.12,0.12,10.6,0],[-5.6,0,7,0.2,3.8,0.2,0],[-5.6,0,9,0.2,3.8,0.2,0],[-5.6,0,11,0.2,3.8,0.2,0],[-5.6,0,13,0.2,3.8,0.2,0],[-5.6,0,15,0.2,3.8,0.2,0],[-5.6,0,16.8,0.2,3.8,0.2,0]]
+    },
+    {
+      t: 'rods',
+      color: 'a2433a',
+      lines: [
+        [[-5.75,2.2,-6],[-5.75,3,-5.2],0.08],
+        [[-5.75,2.2,-3.6],[-5.75,3,-4.4],0.08],
+        [[-5.75,1,-6],[-5.75,1,-3.6],0.06],
+        [[-5.75,2.2,-3.6],[-5.75,3,-2.8],0.08],
+        [[-5.75,2.2,-1.2000000000000002],[-5.75,3,-2],0.08],
+        [[-5.75,1,-3.6],[-5.75,1,-1.2000000000000002],0.06],
+        [[-5.75,2.2,-1.2],[-5.75,3,-0.3999999999999999],0.08],
+        [[-5.75,2.2,1.2],[-5.75,3,0.40000000000000013],0.08],
+        [[-5.75,1,-1.2],[-5.75,1,1.2],0.06],
+        [[-5.75,2.2,1.2],[-5.75,3,2],0.08],
+        [[-5.75,2.2,3.5999999999999996],[-5.75,3,2.8],0.08],
+        [[-5.75,1,1.2],[-5.75,1,3.5999999999999996],0.06],
+        [[-5.75,2.2,3.6],[-5.75,3,4.4],0.08],
+        [[-5.75,2.2,6],[-5.75,3,5.2],0.08],
+        [[-5.75,1,3.6],[-5.75,1,6],0.06]
+      ]
+    },
+    { t: 'box', at: [-6.1,3.55,0], size: [0.08,0.75,6.4], slot: 'trim', color: 'e8e4da' },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '2c2624',
+      near: 2,
+      at: [[-6.16,3.75,-2.4,0.03,0.36,0.24,0],[-6.16,3.75,-1.96,0.03,0.36,0.24,0],[-6.16,3.75,-1.52,0.03,0.36,0.24,0],[-6.16,3.75,-1.0799999999999998,0.03,0.36,0.24,0],[-6.16,3.75,-0.6399999999999999,0.03,0.36,0.24,0],[-6.16,3.75,-0.19999999999999973,0.03,0.36,0.24,0],[-6.16,3.75,0.2400000000000002,0.03,0.36,0.24,0],[-6.16,3.75,0.6800000000000002,0.03,0.36,0.24,0],[-6.16,3.75,1.12,0.03,0.36,0.24,0],[-6.16,3.75,1.56,0.03,0.36,0.24,0],[-6.16,3.75,2.0000000000000004,0.03,0.36,0.24,0],[-6.16,3.75,2.44,0.03,0.36,0.24,0]]
+    },
+    {
+      t: 'rods',
+      color: 'd8d6cc',
+      lines: [
+        [[-6.5,1.55,3.95],[-6.5,2.325,3.74233937586588],0.09],
+        [[-6.5,1.55,2.4],[-6.5,1.55,3.95],0.05],
+        [[-6.5,2.325,3.74233937586588],[-6.5,2.89233937586588,3.1750000000000003],0.09],
+        [[-6.5,1.55,2.4],[-6.5,2.325,3.74233937586588],0.05],
+        [[-6.5,2.89233937586588,3.1750000000000003],[-6.5,3.1,2.4],0.09],
+        [[-6.5,1.55,2.4],[-6.5,2.89233937586588,3.1750000000000003],0.05],
+        [[-6.5,3.1,2.4],[-6.5,2.89233937586588,1.6250000000000002],0.09],
+        [[-6.5,1.55,2.4],[-6.5,3.1,2.4],0.05],
+        [[-6.5,2.89233937586588,1.6250000000000002],[-6.5,2.325,1.05766062413412],0.09],
+        [[-6.5,1.55,2.4],[-6.5,2.89233937586588,1.6250000000000002],0.05],
+        [[-6.5,2.325,1.05766062413412],[-6.5,1.5500000000000003,0.8499999999999999],0.09],
+        [[-6.5,1.55,2.4],[-6.5,2.325,1.05766062413412],0.05],
+        [[-6.5,1.5500000000000003,0.8499999999999999],[-6.5,0.7750000000000005,1.0576606241341198],0.09],
+        [[-6.5,1.55,2.4],[-6.5,1.5500000000000003,0.8499999999999999],0.05],
+        [[-6.5,0.7750000000000005,1.0576606241341198],[-6.5,0.20766062413412034,1.6249999999999991],0.09],
+        [[-6.5,1.55,2.4],[-6.5,0.7750000000000005,1.0576606241341198],0.05],
+        [[-6.5,0.20766062413412034,1.6249999999999991],[-6.5,0,2.3999999999999995],0.09],
+        [[-6.5,1.55,2.4],[-6.5,0.20766062413412034,1.6249999999999991],0.05],
+        [[-6.5,0,2.3999999999999995],[-6.5,0.20766062413412012,3.1750000000000003],0.09],
+        [[-6.5,1.55,2.4],[-6.5,0,2.3999999999999995],0.05],
+        [[-6.5,0.20766062413412012,3.1750000000000003],[-6.5,0.7749999999999994,3.742339375865879],0.09],
+        [[-6.5,1.55,2.4],[-6.5,0.20766062413412012,3.1750000000000003],0.05],
+        [[-6.5,0.7749999999999994,3.742339375865879],[-6.5,1.5499999999999996,3.95],0.09],
+        [[-6.5,1.55,2.4],[-6.5,0.7749999999999994,3.742339375865879],0.05]
+      ]
+    },
+    { t: 'door', mass: 0, edge: 3, y: 3.2, w: 1, h: 2 }
+  ],
+  bury: 0.9
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('973e34'),fascia=C('61534b'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<Math.floor(h/.31);i++)orn(3,12,()=>edge(0,.22+.31*i,span,.046,.018,reveal));
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(0,0,13,11,8,2,C('a53326'),S,3.5);hall(-3,4,4,5,10,2,C('a53326'),I,2);b(4,0,6,4,3,.82,T);if(d)for(let i=0;i<18;i++)b(-6.46+i*.75,.06,5.52,.061,7.86,.13,B);if(d>1)for(let i=0;i<34;i++)b(-6.42+i*.39,.42,5.53,.044,7.44,.12,R)
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

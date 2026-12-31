@@ -1,11 +1,7 @@
 # Norwich Cathedral
 
-Norwich Cathedral — Norwich’s fourteen-bay Norman nave and circular choir beneath the stone crossing spire.
+Long Norman cathedral of cream limestone with a square arcaded crossing tower carrying a very tall stone spire, flying buttresses round the east arm, round chapels, turreted west front and the cloister on the south side.
 
-Qualla norwich-cathedral-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/norwich_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=norwich_cathedral`.
-
-## Exterior revision
-
-Narrow paired stage openings and four corner pinnacles flank the tall, fine spire above the crossing. Relative spacing and profile depth estimated from the view. Existing site and plan retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/norwich_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=norwich_cathedral`.

@@ -1,11 +1,7 @@
 # Falkenberg Bridge
 
-Tullbron, a low stone road crossing with five open arches, raised central deck and masonry parapets.
+Tullbron, Falkenberg: five stone arches over the Ätran with pointed cutwaters, a gently raised deck and the white parapet of small openings. Spans and rise are estimated from photographs.
 
-Qualla falkenberg-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u6/u60/falkenberg_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=falkenberg_bridge`.
-
-## Exterior revision
-
-Five stone arches with lighter squared arch stones, low broad parapet, dark tapered cutwaters and regular pale posts along the top edge. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u6/u60/falkenberg_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=falkenberg_bridge`.

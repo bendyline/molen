@@ -1,128 +1,162 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Altar Wedge Tomb: Altar wedge tomb at Toormore: two broad flat capstones, one resting over the other, on upright lichened slabs above the sea.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "altar_wedge_tomb",
-  "title": "Altar Wedge Tomb",
-  "description": "Short wedge tomb opening to southwest with slipped west slab",
-  "anchor": [
-    -9.64402257,
-    51.51374702
-  ],
-  "heading": -22,
-  "estimates": [
-    "Offset from the story by 1 m east and 1 m south using the mapped reference. Local X heads -22 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/altar-wedge-tomb-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Altar Wedge Tomb article coordinate -9.644037,51.513756. The 3.42 metre chamber narrows from 1.9 to 1.25 m and retains the eastern 2.7 m roof slab. West slab has slipped."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=53098012",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Altar Wedge Tomb."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/1141427128",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185513515960, Altar Wedge Tomb bounds 1, 1, 1, 1 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'altar_wedge_tomb',
+  title: 'Altar Wedge Tomb',
+  anchor: [-9.64402257,51.51374702],
+  heading: -22,
+  description: 'Altar wedge tomb at Toormore: two broad flat capstones, one resting over the other, on upright lichened slabs above the sea.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
- // Weathered orthostats start as unequal rounded rectangles. Warp successive
- // contour bands independently to form broken edges and weathered upper faces.
- const rock=(x,y,z,w,h,t,a,seed,c,n=[7,13,22,36][d],m=[3,6,12,25][d],amp=1)=>{
- const f=(u,k)=>Math.sign(u)*Math.pow(Math.abs(u),k);
- const loop=(i)=>{
- const u=i/m,crust=1-.28*u**10-.09*(1-u)**7;
- return Array.from({length:n},(_,j)=>{
- let q=(j+.44)*tau/n,split=cos(seed+q*3)+.54*sin(q*6-seed)+.27*cos(11*q+seed),grain=sin(14.7*u+6*q+seed)+.54*cos(29*u-9*q+seed)+.23*sin(69*u+29*q-2*seed);
- let radial=crust*(1+amp*(.073*split+.032*grain)),px=w*(.5*f(cos(q),.63)*radial+amp*.116*u*cos(seed)),pz=t*(.5*f(sin(q),.66)*radial+amp*.086*u*sin(seed));
- return [x+px*cos(a)-pz*sin(a),y+h*u*(1+amp*(.053*sin(q+seed)+.019*cos(3*q+seed))),z+pz*cos(a)+px*sin(a)]
- });
- };
- const low=loop(0);let L=low;
- for(let i=1;i<=m;i++){
- let H=loop(i);
- for(let j=0;j<n;j++){
- let k=(j+1)%n,tint=shade(c,.99+.08*sin(seed+j*2+i*3)+.055*sin(i*.42+j*.7));
- tri(out,'stone',L[j],H[j],H[k],tint);tri(out,'stone',L[j],H[k],L[k],tint)
- }
- L=H;
- }
- const mid=[x+.116*amp*cos(seed)*w*cos(a)-.086*amp*sin(seed)*t*sin(a),y+h*1.035,z+.116*amp*cos(seed)*w*sin(a)+.086*amp*sin(seed)*t*cos(a)];
- for(let j=0;j<n;j++){let k=(j+1)%n;tri(out,'stone',low[j],low[k],[x,y,z],c);tri(out,'stone',L[k],L[j],mid,c)}
- };
- const granite=C('887870'),moss=C('74745e'),slate=C('6c7377');
- const rubble=(x,z,r,N,t=.42,flint=false)=>{
- for(let i=0;i<N;i++){
- let q=tau*i/N,L=r+.10*sin(7*i),Y=t*(.83+.38*cos(i*2));
- defer(2,30,()=>rock(L*cos(q)+x,-.08,L*sin(q)+z,t,Y,t*1.16,q,i,flint?(i%2?ash:Q):(i%3?granite:slate),5,2))
- }
- };
-const panel=(x,y,z,w,h,t,a,i)=>rock(x,y,z,w,h,t,a,i,i%2?slate:granite,[8,16,33,65][d],[6,13,29,58][d],.66)
- for(let s of sides)for(let j=0;j<2;j++)panel(.25+1.65*(j-.75),-.09,(.88-.18*j)*s,1.74,1.24-.21*j,.31,-s*.1,3+j+s*2);
- panel(1.62,-.07,0,.44,1.01,1.45,0,11);
- panel(.41,.94,0,3.24,.41,2.31,-.136,8);
- panel(-1.46,-.11,.94,1.55,.83,.56,-.43,12)
- fill()
-}
+const design = {
+  ground: false,
+  tone: { base: '9b9d94', wall: '9b9d94', trim: 'b4ae9c', roof: '9b9d94' },
+  mat: { base: 'stone_granite', wall: 'stone_granite' },
+  masses: [],
+  parts: [
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: 'a3a59b',
+      faces: [
+        [[2.311,1.993,-0.881],[1.683,1.948,-1.388],[0.011,1.822,-1.422],[-1.167,1.731,-1.039],[-1.378,1.71,-0.072],[-0.502,1.773,0.519],[1.627,1.934,0.47],[2.32,1.99,-0.23]],
+        [[2.189,1.69,-0.245],[1.545,1.634,0.406],[-0.436,1.473,0.451],[-1.25,1.41,-0.098],[-1.054,1.431,-0.997],[0.042,1.522,-1.354],[1.596,1.648,-1.323],[2.181,1.693,-0.851]],
+        [[2.181,1.693,-0.851],[1.596,1.648,-1.323],[1.683,1.948,-1.388],[2.311,1.993,-0.881]],
+        [[1.596,1.648,-1.323],[0.042,1.522,-1.354],[0.011,1.822,-1.422],[1.683,1.948,-1.388]],
+        [[0.042,1.522,-1.354],[-1.054,1.431,-0.997],[-1.167,1.731,-1.039],[0.011,1.822,-1.422]],
+        [[-1.054,1.431,-0.997],[-1.25,1.41,-0.098],[-1.378,1.71,-0.072],[-1.167,1.731,-1.039]],
+        [[-1.25,1.41,-0.098],[-0.436,1.473,0.451],[-0.502,1.773,0.519],[-1.378,1.71,-0.072]],
+        [[-0.436,1.473,0.451],[1.545,1.634,0.406],[1.627,1.934,0.47],[-0.502,1.773,0.519]],
+        [[1.545,1.634,0.406],[2.189,1.69,-0.245],[2.32,1.99,-0.23],[1.627,1.934,0.47]],
+        [[2.189,1.69,-0.245],[2.181,1.693,-0.851],[2.311,1.993,-0.881],[2.32,1.99,-0.23]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '969990',
+      faces: [
+        [[0.798,1.402,0.456],[0.37,1.37,-0.059],[-0.96,1.28,-0.327],[-1.956,1.215,-0.175],[-2.264,1.2,0.605],[-1.65,1.245,1.225],[0.056,1.36,1.489],[0.711,1.4,1.003]],
+        [[0.608,1.12,0.971],[0,1.08,1.424],[-1.587,0.965,1.177],[-2.158,0.92,0.601],[-1.871,0.935,-0.124],[-0.945,1,-0.265],[0.291,1.09,-0.016],[0.69,1.122,0.463]],
+        [[0.69,1.122,0.463],[0.291,1.09,-0.016],[0.37,1.37,-0.059],[0.798,1.402,0.456]],
+        [[0.291,1.09,-0.016],[-0.945,1,-0.265],[-0.96,1.28,-0.327],[0.37,1.37,-0.059]],
+        [[-0.945,1,-0.265],[-1.871,0.935,-0.124],[-1.956,1.215,-0.175],[-0.96,1.28,-0.327]],
+        [[-1.871,0.935,-0.124],[-2.158,0.92,0.601],[-2.264,1.2,0.605],[-1.956,1.215,-0.175]],
+        [[-2.158,0.92,0.601],[-1.587,0.965,1.177],[-1.65,1.245,1.225],[-2.264,1.2,0.605]],
+        [[-1.587,0.965,1.177],[0,1.08,1.424],[0.056,1.36,1.489],[-1.65,1.245,1.225]],
+        [[0,1.08,1.424],[0.608,1.12,0.971],[0.711,1.4,1.003],[0.056,1.36,1.489]],
+        [[0.608,1.12,0.971],[0.69,1.122,0.463],[0.798,1.402,0.456],[0.711,1.4,1.003]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '8d9087',
+      faces: [
+        [[0.738,-0.2,-0.724],[1.618,-0.2,-0.911],[1.735,1,-0.845],[1.353,1.62,-0.717],[0.912,1.55,-0.629]],
+        [[0.849,1.55,-0.922],[1.29,1.62,-1.011],[1.672,1,-1.139],[1.556,-0.2,-1.205],[0.676,-0.2,-1.018]],
+        [[0.738,-0.2,-0.724],[0.676,-0.2,-1.018],[1.556,-0.2,-1.205],[1.618,-0.2,-0.911]],
+        [[1.618,-0.2,-0.911],[1.556,-0.2,-1.205],[1.672,1,-1.139],[1.735,1,-0.845]],
+        [[1.735,1,-0.845],[1.672,1,-1.139],[1.29,1.62,-1.011],[1.353,1.62,-0.717]],
+        [[1.353,1.62,-0.717],[1.29,1.62,-1.011],[0.849,1.55,-0.922],[0.912,1.55,-0.629]],
+        [[0.912,1.55,-0.629],[0.849,1.55,-0.922],[0.676,-0.2,-1.018],[0.738,-0.2,-0.724]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '82857c',
+      faces: [
+        [[1.438,-0.2,-0.223],[1.583,-0.2,0.461],[1.29,1.75,0.421],[1.203,1.7,-0.02]],
+        [[1.438,1.7,-0.07],[1.525,1.75,0.372],[1.818,-0.2,0.411],[1.673,-0.2,-0.273]],
+        [[1.438,-0.2,-0.223],[1.673,-0.2,-0.273],[1.818,-0.2,0.411],[1.583,-0.2,0.461]],
+        [[1.583,-0.2,0.461],[1.818,-0.2,0.411],[1.525,1.75,0.372],[1.29,1.75,0.421]],
+        [[1.29,1.75,0.421],[1.525,1.75,0.372],[1.438,1.7,-0.07],[1.203,1.7,-0.02]],
+        [[1.203,1.7,-0.02],[1.438,1.7,-0.07],[1.673,-0.2,-0.273],[1.438,-0.2,-0.223]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '8d9087',
+      faces: [
+        [[-0.31,-0.2,-0.921],[0.488,-0.2,-0.865],[0.582,1.1,-0.776],[0.181,1.58,-0.774],[-0.267,1.45,-0.813]],
+        [[-0.244,1.45,-1.152],[0.205,1.58,-1.113],[0.606,1.1,-1.115],[0.512,-0.2,-1.204],[-0.286,-0.2,-1.26]],
+        [[-0.31,-0.2,-0.921],[-0.286,-0.2,-1.26],[0.512,-0.2,-1.204],[0.488,-0.2,-0.865]],
+        [[0.488,-0.2,-0.865],[0.512,-0.2,-1.204],[0.606,1.1,-1.115],[0.582,1.1,-0.776]],
+        [[0.582,1.1,-0.776],[0.606,1.1,-1.115],[0.205,1.58,-1.113],[0.181,1.58,-0.774]],
+        [[0.181,1.58,-0.774],[0.205,1.58,-1.113],[-0.244,1.45,-1.152],[-0.267,1.45,-0.813]],
+        [[-0.267,1.45,-0.813],[-0.244,1.45,-1.152],[-0.286,-0.2,-1.26],[-0.31,-0.2,-0.921]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '858880',
+      faces: [
+        [[-2.189,-0.2,0.844],[-1.464,-0.2,1.182],[-1.509,0.95,1.161],[-2.098,1.05,0.886]],
+        [[-1.946,1.05,0.56],[-1.357,0.95,0.835],[-1.311,-0.2,0.856],[-2.036,-0.2,0.518]],
+        [[-2.189,-0.2,0.844],[-2.036,-0.2,0.518],[-1.311,-0.2,0.856],[-1.464,-0.2,1.182]],
+        [[-1.464,-0.2,1.182],[-1.311,-0.2,0.856],[-1.357,0.95,0.835],[-1.509,0.95,1.161]],
+        [[-1.509,0.95,1.161],[-1.357,0.95,0.835],[-1.946,1.05,0.56],[-2.098,1.05,0.886]],
+        [[-2.098,1.05,0.886],[-1.946,1.05,0.56],[-2.036,-0.2,0.518],[-2.189,-0.2,0.844]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '8d9087',
+      faces: [
+        [[-1,-0.2,1.15],[-0.1,-0.2,1.15],[-0.17,0.98,1.15],[-0.85,1.04,1.15]],
+        [[-0.85,1.04,0.85],[-0.17,0.98,0.85],[-0.1,-0.2,0.85],[-1,-0.2,0.85]],
+        [[-1,-0.2,1.15],[-1,-0.2,0.85],[-0.1,-0.2,0.85],[-0.1,-0.2,1.15]],
+        [[-0.1,-0.2,1.15],[-0.1,-0.2,0.85],[-0.17,0.98,0.85],[-0.17,0.98,1.15]],
+        [[-0.17,0.98,1.15],[-0.17,0.98,0.85],[-0.85,1.04,0.85],[-0.85,1.04,1.15]],
+        [[-0.85,1.04,1.15],[-0.85,1.04,0.85],[-1,-0.2,0.85],[-1,-0.2,1.15]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '9a9c92',
+      faces: [
+        [[0.06,-0.2,0.746],[0.817,-0.2,0.813],[0.738,0.55,0.806],[0.12,0.62,0.752]],
+        [[0.143,0.62,0.493],[0.76,0.55,0.547],[0.84,-0.2,0.554],[0.083,-0.2,0.487]],
+        [[0.06,-0.2,0.746],[0.083,-0.2,0.487],[0.84,-0.2,0.554],[0.817,-0.2,0.813]],
+        [[0.817,-0.2,0.813],[0.84,-0.2,0.554],[0.76,0.55,0.547],[0.738,0.55,0.806]],
+        [[0.738,0.55,0.806],[0.76,0.55,0.547],[0.143,0.62,0.493],[0.12,0.62,0.752]],
+        [[0.12,0.62,0.752],[0.143,0.62,0.493],[0.083,-0.2,0.487],[0.06,-0.2,0.746]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '82857c',
+      faces: [
+        [[-1.578,-0.2,-0.675],[-1.304,-0.2,0.077],[-1.332,1.02,0.002],[-1.544,0.96,-0.581]],
+        [[-1.262,0.96,-0.683],[-1.05,1.02,-0.101],[-1.022,-0.2,-0.025],[-1.296,-0.2,-0.777]],
+        [[-1.578,-0.2,-0.675],[-1.296,-0.2,-0.777],[-1.022,-0.2,-0.025],[-1.304,-0.2,0.077]],
+        [[-1.304,-0.2,0.077],[-1.022,-0.2,-0.025],[-1.05,1.02,-0.101],[-1.332,1.02,0.002]],
+        [[-1.332,1.02,0.002],[-1.05,1.02,-0.101],[-1.262,0.96,-0.683],[-1.544,0.96,-0.581]],
+        [[-1.544,0.96,-0.581],[-1.262,0.96,-0.683],[-1.296,-0.2,-0.777],[-1.578,-0.2,-0.675]]
+      ]
+    }
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

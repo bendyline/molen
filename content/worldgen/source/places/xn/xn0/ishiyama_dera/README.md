@@ -1,11 +1,7 @@
 # Ishiyama-dera
 
-Ishiyama-dera — main wooden sanctuary with projecting terrace and a long dark ridge.
+The main hall of Ishiyama-dera: two joined halls of dark timber under broad brown bark roofs, with the front hall raised on posts over the slope and ringed by a railed veranda. The roof arrangement is estimated.
 
-Qualla ishiyama-dera-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/ishiyama_dera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ishiyama_dera`.
-
-## Exterior revision
-
-Slender dark wood posts and continuous rails support a shaded open gallery beneath a broad weathered brown roof. Dimensions and unseen returns are approximate. Existing placement retained. The replacement boundary follows openstreetmap.org/way/183543317 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/ishiyama_dera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ishiyama_dera`.

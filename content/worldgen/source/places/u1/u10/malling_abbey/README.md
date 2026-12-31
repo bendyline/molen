@@ -1,11 +1,7 @@
 # Malling Abbey
 
-Malling Abbey — convent courtyard with a separate medieval tower and roofless fragments.
+Malling Abbey at West Malling: the broken Norman west tower of the abbey church with tiers of round arches, ragstone ranges with red tile roofs round the cloister, and the gatehouse arch.
 
-Qualla malling-abbey-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/malling_abbey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=malling_abbey`.
-
-## Exterior revision
-
-A large stone arch and smaller side door pierce the masonry gatehouse. A square window sits just below the red roof. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. The replacement boundary follows openstreetmap.org/way/205401038 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/malling_abbey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=malling_abbey`.

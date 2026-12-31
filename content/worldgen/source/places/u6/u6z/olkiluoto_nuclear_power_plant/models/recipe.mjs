@@ -1,123 +1,165 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Olkiluoto Nuclear Power Plant: Nuclear station on the Finnish coast: the twin Olkiluoto units, tall brick-red reactor blocks with white vertical stripes and a stack on each roof.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'olkiluoto_nuclear_power_plant',
+  title: 'Olkiluoto Nuclear Power Plant',
+  anchor: [21.44222222,61.23666667],
+  heading: 0,
+  description: 'Nuclear station on the Finnish coast: the twin Olkiluoto units, tall brick-red reactor blocks with white vertical stripes and a stack on each roof.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -436.2,
+    z: -68.1,
+    step: 23,
+    nx: 25,
+    h: [-15,-14.8,-14.7,-15,-15.3,-15.5,-15.5,-15.2,-14.7,-14.1,-13.6,-13.7,-13.9,-14.2,-14.1,-13.5,-12.4,-11.3,-10.6,-10.7,-11.3,-11.6,-10.7,-8.2,-4.7,-13.9,-13.6,-13.6,-14.2,-14.9,-15.3,-15.1,-14.6,-13.9,-13.1,-12.7,-12.9,-13.3,-13.5,-12.9,-11.4,-9.2,-7.2,-6,-6.5,-8.1,-9.3,-9.3,-7.8,-5.4,-12.8,-12.7,-13.1,-13.8,-14.5,-14.8,-14.4,-13.7,-12.6,-11.9,-11.9,-12.4,-12.9,-12.7,-11.4,-9,-5.7,-2.9,-1.6,-2.5,-4.6,-6.5,-7.3,-7,-5.8,-13,-13,-13.3,-13.6,-13.7,-13.5,-13,-12.2,-11.5,-11.3,-11.7,-12.2,-12.4,-11.8,-10.3,-7.6,-4.1,-1,0.5,0,-2,-3.9,-5.5,-6.4,-7,-13.7,-13.4,-13,-12.3,-11.6,-10.9,-10.4,-10,-10.3,-10.8,-11.4,-11.9,-11.9,-11.4,-10.1,-7.7,-4.4,-1.3,0.5,0.7,-0.7,-2.9,-5.2,-7.4,-9.1,-13.6,-12.7,-11.3,-9.5,-7.8,-6.7,-6.6,-7.5,-8.9,-10.3,-11.2,-11.7,-11.8,-11.5,-10.5,-8.7,-5.8,-2.9,-0.9,-0.5,-1.7,-4,-6.8,-9.4,-11.4,-12.6,-10.9,-8.2,-5.1,-2.7,-1.8,-2.6,-4.8,-7.6,-9.9,-11.3,-11.8,-12,-11.9,-11.4,-9.9,-7.6,-5.2,-3.5,-3.2,-4.6,-6.9,-9.4,-11.7,-13.2,-10.9,-8,-4.1,0.1,2.8,3.2,1.1,-2.5,-6.6,-9.7,-11.5,-12.2,-12.3,-12.2,-11.8,-10.6,-8.9,-7.3,-6.5,-6.9,-8.3,-10.1,-11.9,-13.3,-14.1,-9.2,-5,0.4,5.7,8.5,8.2,5,-0.2,-5.4,-9.3,-11.5,-12.3,-12.4,-12.3,-11.9,-11,-10.2,-9.6,-9.6,-10.1,-10.9,-11.7,-12.6,-13.6,-14.2,-8,-2.3,4.6,10.7,13.6,12.6,8.2,1.8,-4.4,-9,-11.6,-12.5,-12.4,-12.3,-12.2,-12.1,-12.1,-12,-11.8,-11.3,-10.9,-11.1,-12,-13.3,-14.4,-7.3,-0.6,6.8,12.9,15.3,13.6,8.4,1.3,-5.4,-10.2,-12.5,-13.1,-12.9,-13,-13.2,-13.5,-13.4,-12.7,-11.5,-10.1,-9.4,-10,-11.4,-13.2,-14.7,-7.6,-1.6,4.6,9.5,10.9,8.6,3.1,-3.8,-9.4,-12.7,-14,-14.1,-13.8,-13.7,-13.6,-13.5,-12.8,-11.7,-10.2,-8.9,-8.7,-9.6,-11.4,-13.4,-15,-9.6,-5.6,-1.4,1.6,1.8,-1,-5.7,-10.3,-13.3,-14.6,-14.7,-14.2,-13.6,-13,-12.4,-11.9,-11.5,-10.7,-9.6,-8.8,-8.9,-10.1,-11.9,-13.8,-15.3,-12.6,-10.5,-8.6,-7.5,-8.3,-10.4,-12.6,-14.2,-14.7,-14.5,-13.9,-12.9,-11.7,-10.5,-9.7,-9.7,-10.1,-10.2,-9.9,-9.7,-10,-11.2,-12.9,-14.6,-15.9]
+  }
+};
 
-export const site={
-  "id": "olkiluoto_nuclear_power_plant",
-  "title": "Olkiluoto Nuclear Power Plant",
-  "description": "Generalized pale coastal industrial exterior with stepped orange masonry and vertical facade screens at the public story point. Dimensions and composition are illustrative.",
-  "anchor": [
-    21.44222222,
-    61.23666667
-  ],
-  "heading": 0,
-  "estimates": [
-    "Use the public story point as the approximate center. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  tone: { wall: '9c5443', wall2: 'd5d2ca', trim: 'e8e5de', roof: '77706a', base: '8a8078', glass: '4a5560' },
+  mat: { wall: 'metal_painted', wall2: 'metal_painted', trim: 'metal_painted', roof: 'membrane' },
+  masses: [
     {
-      "url": "https://qualla.com/a/olkiluoto-nuclear-power-plant-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Olkiluoto Nuclear Power Plant article coordinate 21.44222222,61.23666667. nuclear power plant in Eurajoki, Finland"
+      of: {
+        ring: [[-72,-18],[-106,1],[-119,-23],[-108,-29],[-110,-33],[-77,-52],[-61,-24],[-52,-29],[-61,-43],[-61,-43],[-67,-53],[-48,-64],[-42,-54],[-44,-53],[-35,-37],[1,-58],[46,22],[31,30],[34,35],[65,18],[82,50],[86,48],[94,63],[49,87],[42,73],[7,93],[16,109],[-28,134],[-35,123],[-55,134],[-76,98],[-36,75],[-39,70],[-52,78],[-70,45],[-60,39],[-65,30],[-50,22],[-72,-18]]
+      },
+      h: 17,
+      floors: 3,
+      face: { style: 'ribbon', h: 0.2 },
+      base: { h: 1.5 },
+      roof: { type: 'flat', parapet: 0.8 }
     },
     {
-      "url": "https://en.wikipedia.org/?curid=1977274",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Olkiluoto Nuclear Power Plant."
+      of: { rect: [-8,26,58,46,-29] },
+      h: 62,
+      floors: 1,
+      face: 'blank',
+      cornice: 'band',
+      corniceColor: 'e8e5de',
+      corniceScale: 2,
+      roof: { type: 'flat', parapet: 1.4, coping: 'e8e5de' }
+    },
+    {
+      of: { rect: [-8,26,30,24,-29] },
+      y: 62,
+      h: 8,
+      floors: 1,
+      slot: 'wall2',
+      face: { style: 'ribbon', h: 0.3 },
+      roof: { type: 'flat', parapet: 0.8 }
+    },
+    {
+      of: {
+        ring: [[-432,39],[-417,30],[-422,21],[-432,27],[-432,13],[-372,-21],[-370,-17],[-409,5],[-406,12],[-418,19],[-413,28],[-393,17],[-365,69],[-341,56],[-326,85],[-336,90],[-329,102],[-323,98],[-290,158],[-248,134],[-226,173],[-262,193],[-267,184],[-300,201],[-295,210],[-305,215],[-310,206],[-341,223],[-350,207],[-370,202],[-384,210],[-399,182],[-389,176],[-389,160],[-403,135],[-394,130],[-432,63],[-432,39]]
+      },
+      h: 17,
+      floors: 3,
+      face: { style: 'ribbon', h: 0.2 },
+      base: { h: 1.5 },
+      roof: { type: 'flat', parapet: 0.8 }
+    },
+    {
+      of: { rect: [-325,96,58,46,-29] },
+      h: 62,
+      floors: 1,
+      face: 'blank',
+      cornice: 'band',
+      corniceColor: 'e8e5de',
+      corniceScale: 2,
+      roof: { type: 'flat', parapet: 1.4, coping: 'e8e5de' }
+    },
+    {
+      of: { rect: [-325,96,30,24,-29] },
+      y: 62,
+      h: 8,
+      floors: 1,
+      slot: 'wall2',
+      face: { style: 'ribbon', h: 0.3 },
+      roof: { type: 'flat', parapet: 0.8 }
     }
-  ]
+  ],
+  parts: [
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-36.71573685149062,17,15.448746184649732,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-24.908370805108774,17,8.903816311324181,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-13.538314612296631,17,2.6012912481218002,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-1.7309485659147867,17,-3.94363862520375,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-14.269051434085213,17,55.94363862520375,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-2.461685387703369,17,49.3987087518782,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[8.908370805108774,17,43.09618368867582,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[20.715736851490618,17,36.551253815350265,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-40.2824991465621,17,27.887524530229186,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-33.49516446311338,17,40.132200430180724,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-26.707829779664664,17,52.37687633013226,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[10.707829779664664,17,-0.37687633013226396,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[17.495164463113383,17,11.867799569819276,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[24.282499146562103,17,24.112475469770814,0.5,43,2.6,-29]] },
+    {
+      t: 'turned',
+      at: [3.370056192812145,19.69747493679762],
+      layers: [[62,3.2],[116,2.4]],
+      color: '9c5645',
+      n: 14,
+      slot: 'trim'
+    },
+    {
+      t: 'turned',
+      at: [3.370056192812145,19.69747493679762],
+      layers: [[104,3],[108,2.9]],
+      color: 'e8e5de',
+      n: 10,
+      slot: 'trim',
+      capBottom: false
+    },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-353.71573685149065,17,85.44874618464972,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-341.9083708051088,17,78.90381631132418,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-330.53831461229663,17,72.6012912481218,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-318.7309485659148,17,66.05636137479625,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-331.2690514340852,17,125.94363862520375,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-319.46168538770337,17,119.3987087518782,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-308.0916291948912,17,113.09618368867582,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-296.28426314850935,17,106.55125381535028,2.6,43,0.5,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-357.2824991465621,17,97.88752453022917,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-350.4951644631134,17,110.13220043018072,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-343.7078297796647,17,122.37687633013226,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-306.2921702203353,17,69.62312366986774,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-299.5048355368866,17,81.86779956981928,0.5,43,2.6,-29]] },
+    { t: 'boxes', slot: 'trim', color: 'e8e5de', at: [[-292.7175008534379,17,94.11247546977083,0.5,43,2.6,-29]] },
+    {
+      t: 'turned',
+      at: [-313.62994380718783,89.69747493679762],
+      layers: [[62,3.2],[116,2.4]],
+      color: '9c5645',
+      n: 14,
+      slot: 'trim'
+    },
+    {
+      t: 'turned',
+      at: [-313.62994380718783,89.69747493679762],
+      layers: [[104,3],[108,2.9]],
+      color: 'e8e5de',
+      n: 10,
+      slot: 'trim',
+      capBottom: false
+    }
+  ],
+  bury: 0.9
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('b56349'),fascia=C('d7d8c9'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<N;i++)for(let j of [-1,1])orn(2,12,()=>edge((i+.5+j*.374)*dx-span*.5,.174,.069,h-.48,.096,fascia));
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(-27,0,57,53,47,5,C('ae654a'),A);hall(36,4,69,48,24,2,C('cf8060'),S);hall(-18,30,84,17,14,3,W,K);for(let j=0;j<5;j++)b(-48+9*j,26,26.6,2.5,20,1,W)
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

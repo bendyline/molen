@@ -1,11 +1,7 @@
 # Calouste Gulbenkian Museum
 
-Calouste Gulbenkian Museum — Long beige horizontal concrete block projects over a deeply shadowed opening.
+The Calouste Gulbenkian Museum in Lisbon: a low, long modernist block of beige board-marked concrete, built as deep horizontal slabs that project over dark recessed glazing, with planted courtyards.
 
-Qualla calouste-gulbenkian-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyc/calouste_gulbenkian_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=calouste_gulbenkian_museum`.
-
-## Exterior revision
-
-Long beige horizontal concrete block projects over a deeply shadowed opening. Narrow seams break up the largely blank elevation. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyc/calouste_gulbenkian_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=calouste_gulbenkian_museum`.

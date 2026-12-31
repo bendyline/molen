@@ -1,11 +1,7 @@
 # Castle of Almansa
 
-Castle of Almansa — Almansa’s hilltop keep and round towers with elongated ramparts and barbican.
+The castle of Almansa, strung out along a narrow white limestone crag: a tall square keep in the middle, a high battlemented platform on each side of it, and lower walls with small round towers beside the gates.
 
-Qualla castle-of-almansa-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyz/castle_of_almansa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_almansa`.
-
-## Exterior revision
-
-A tall pale square keep rises prominently above a crenellated outer curtain. Very small dark openings are clustered on the upper section, with an arcaded entrance on a lower projection. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyz/castle_of_almansa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_almansa`.

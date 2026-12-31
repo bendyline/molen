@@ -1,7 +1,7 @@
 # YWCA Building (Oakland, California)
 
-YWCA Building (Oakland, California) in Oakland, United States. Pale masonry, tall arched lights, recessed upper windows and heavy cornice.
+Julia Morgan’s 1915 Oakland YWCA: cream walls over a two-storey tan brick base, five tall arched windows on the street front under a heavy cornice, and a set-back top floor behind a railed terrace.
 
-Qualla ywca-building-oakland-california-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/ywca_building_oakland_california/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ywca_building_oakland_california`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/ywca_building_oakland_california/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ywca_building_oakland_california`.

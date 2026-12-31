@@ -10,7 +10,7 @@
     "longitude": 143.503556,
     "latitude": -14.7810917
   },
-  "visualBrief": "Musgrave’s raised former office with wraparound louvres, a hipped corrugated roof, exposed timber stumps, rear steps, and a telegraph pole on the eastern frontage.",
+  "visualBrief": "The former Musgrave telegraph station on Cape York, now a roadhouse: a high timber house on stumps with a closed-in upper verandah of many windows, partly enclosed below, under a broad hipped iron roof.",
   "referencePages": [
     "https://qualla.com/a/musgrave-telegraph-station-wp",
     "https://qualla.com/a/musgrave-telegraph-station-wp",
@@ -27,43 +27,85 @@
     "export": "skyline",
     "surfaces": {
       "wall": {
-        "slot": "trim",
-        "graph": "concrete_plain",
-        "roughness": 0.92,
+        "slot": "wall",
+        "graph": "wood_painted_lap",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "wall2": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
         "metallic": 0
       },
       "roof": {
-        "slot": "wall",
-        "graph": "metal_painted",
-        "roughness": 0.59,
-        "metallic": 0.25
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.8,
+        "metallic": 0.2
       },
-      "post": {
-        "slot": "trim",
-        "graph": "wood_plain",
-        "roughness": 0.92,
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
         "metallic": 0
       },
-      "window": {
-        "slot": "window",
-        "graph": "window_grid",
-        "roughness": 0.28,
-        "metallic": 0.22
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.8,
+        "metallic": 0
       },
       "base": {
         "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.94,
+        "graph": "stone_ashlar",
+        "roughness": 0.88,
         "metallic": 0
       },
-      "edge": {
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
+      },
+      "dark": {
         "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.57,
-        "metallic": 0.28
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
+        "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.53,
     "module": "content/worldgen/source/places/rj/rjq/musgrave_telegraph_station/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -71,124 +113,250 @@
         "export": "district",
         "surfaces": {
           "wall": {
-            "slot": "trim",
-            "graph": "concrete_plain",
-            "roughness": 0.92,
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
-            "slot": "wall",
-            "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.25
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8,
+            "metallic": 0.2
           },
-          "post": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.92,
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
             "metallic": 0
           },
-          "window": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.28,
-            "metallic": 0.22
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.94,
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
             "metallic": 0
           },
-          "edge": {
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.28
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
+            "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 0.75
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
-            "slot": "trim",
-            "graph": "concrete_plain",
-            "roughness": 0.92,
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
-            "slot": "wall",
-            "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.25
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8,
+            "metallic": 0.2
           },
-          "post": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.92,
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
             "metallic": 0
           },
-          "window": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.28,
-            "metallic": 0.22
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.94,
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
             "metallic": 0
           },
-          "edge": {
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.28
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
+            "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.25
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
-            "slot": "trim",
-            "graph": "concrete_plain",
-            "roughness": 0.92,
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
-            "slot": "wall",
-            "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.25
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8,
+            "metallic": 0.2
           },
-          "post": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.92,
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
             "metallic": 0
           },
-          "window": {
-            "slot": "window",
-            "graph": "window_grid",
-            "roughness": 0.28,
-            "metallic": 0.22
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.94,
+            "graph": "stone_ashlar",
+            "roughness": 0.88,
             "metallic": 0
           },
-          "edge": {
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.28
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
+            "metallic": 0
           }
         },
         "errorMeters": 0
@@ -196,66 +364,64 @@
     }
   },
   "limitations": [
-    "Use the building immediately west of the Musgrave Roadhouse fuel marker. The article coordinates are around 2 km west of the mapped roadhouse. The long side runs about 5.5° south of east.",
-    "Estimate heights, stumps, roof ridges and window divisions. Simplify the roofed-in U plan and clipped rear corner. The former office is the focus, excluding later neighboring service buildings. Seat stumps below ground.",
-    "Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. The replacement boundary follows openstreetmap.org/way/677769430 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace."
+    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -7.730000019073486,
-      -0.3700000047683716,
-      -11.460000038146973
+      -7.8882880210876465,
+      -0.8999999761581421,
+      -12.046194076538086
     ],
     "max": [
-      7.730000019073486,
-      9.420000076293945,
-      12.359999656677246
+      13.046194076538086,
+      9.399999618530273,
+      12.046194076538086
     ]
   },
   "size": [
-    15.460000038146973,
-    9.790000081062317,
-    23.81999969482422
+    20.934482097625732,
+    10.299999594688416,
+    24.092388153076172
   ],
   "mesh": {
-    "triangles": 3236,
-    "vertices": 6472,
+    "triangles": 6048,
+    "vertices": 12114,
     "materials": 6,
-    "bytes": 275652,
-    "sha256": "sha256:23331b33eb9e77d9d74401ee2615fdf34fc7069d46a23b0bebb901d8e27276cc"
+    "bytes": 512512,
+    "sha256": "sha256:195610ef48369e4257362adfa7a3c3bdf2c0ddd45d1dc46721b4cb5298611197"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.storefront",
+      "slot": "window",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.window_grid",
-      "slot": "window",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
@@ -263,42 +429,42 @@
     {
       "name": "overview",
       "position": [
-        14.317971078659342,
-        17.86419986486435,
-        23.80320374284586
+        30.49,
+        13.68,
+        -17.39
       ],
       "lookAt": [
-        0,
-        4.525000035762787,
-        0.4499998092651367
+        2.58,
+        4.25,
+        0
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        2.948759623035276,
-        10.479999959468842,
-        29.83923846172167
+        36.65,
+        9.65,
+        1.46
       ],
       "lookAt": [
-        0,
-        4.525000035762787,
-        0.4499998092651367
+        2.58,
+        4.25,
+        0
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        4.955352341229008,
-        38.34939960241318,
-        5.262710354434261
+        19.08,
+        36.07,
+        -23.43
       ],
       "lookAt": [
-        0,
-        4.525000035762787,
-        0.4499998092651367
+        2.58,
+        4.25,
+        0
       ],
       "fov": 50
     }
@@ -308,11 +474,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0,
-        4.525000035762787,
-        0.4499998092651367
+        2.5789528981247947,
+        4.25,
+        0
       ]
     },
-    "cameraYaw": 0.10000000000000003
+    "cameraYaw": 1.927865594595534
   }
 }

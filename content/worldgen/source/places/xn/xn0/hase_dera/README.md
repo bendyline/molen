@@ -1,11 +1,7 @@
 # Hase-dera
 
-Hase-dera — main temple with a deep timber viewing platform and descending stairway.
+Main hall of Hase-dera: a large dark timber hall under sweeping grey tile roofs with a big side gable, its wooden stage on posts over the valley hung with five-colour curtains, and the red five-storey pagoda nearby.
 
-Qualla hase-dera-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/hase_dera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hase_dera`.
-
-## Exterior revision
-
-A strip of light wall panels appears through dark timber under the broad grey gable on the hillside. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/hase_dera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hase_dera`.

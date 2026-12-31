@@ -1,11 +1,7 @@
 # Nishina Shinmei Shrine
 
-Nishina Shinmei Shrine — Raised cypress honden with heavy bark gable, roof logs and projecting ridge endposts.
+Nishina Shinmei Shrine near Omachi: unpainted weathered timber shrine buildings in shinmei style with shingled gable roofs, crossed end beams and log weights on the ridges, behind a plain wooden torii.
 
-Qualla nishina-shinmei-shrine-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/nishina_shinmei_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nishina_shinmei_shrine`.
-
-## Exterior revision
-
-Widely spaced brown planks line the raised shrine with heavy vertical posts and short timbers crossing the roof ridge. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/nishina_shinmei_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nishina_shinmei_shrine`.

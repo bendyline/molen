@@ -1,11 +1,7 @@
 # Linked Hybrid
 
-A representative group of staggered apartment towers and elevated sky bridges.
+Eight housing towers and a round hotel in Beijing by Steven Holl, finished in 2009. Square grids of deep windows cover the pale metal towers, and glazed bridges with bright undersides join them in a ring high above a pond and a cinema.
 
-Qualla linked-hybrid-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/linked_hybrid/models/generate.mjs`, then import and rebuild runtime levels with `--ids=linked_hybrid`.
-
-## Exterior revision
-
-Broad cream gridded concrete faces and projecting roof blocks connected by distinct blue glazed bridges at different levels. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/linked_hybrid/models/generate.mjs`, then import and rebuild runtime levels with `--ids=linked_hybrid`.

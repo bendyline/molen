@@ -1,11 +1,7 @@
 # Beachy Head Lighthouse
 
-Wave-washed white tower with a broad red daymark and red lantern.
+Beachy Head Lighthouse in the sea below the chalk cliffs: a tapering tower on a dark granite base, white with one broad red belt, with a red gallery and a red lantern.
 
-Qualla beachy-head-lighthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/beachy_head_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=beachy_head_lighthouse`.
-
-## Exterior revision
-
-Single red central belt with a longer white base and top against the cliff. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/beachy_head_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=beachy_head_lighthouse`.

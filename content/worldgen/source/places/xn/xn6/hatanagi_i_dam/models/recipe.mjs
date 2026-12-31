@@ -1,180 +1,202 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Hatanagi-I Dam: Hatanagi I Dam: a steep grey concrete wall in a wooded gorge with three pale spillway chutes under gate piers, and a steel switchyard on the powerhouse at the foot. Spillway and powerhouse sizes are estimated.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'hatanagi_i_dam',
+  title: 'Hatanagi-I Dam',
+  anchor: [138.18324272,35.32150567],
+  heading: -66,
+  description: 'Hatanagi I Dam: a steep grey concrete wall in a wooded gorge with three pale spillway chutes under gate piers, and a steel switchyard on the powerhouse at the foot. Spillway and powerhouse sizes are estimated.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -148.2,
+    z: -13.3,
+    step: 6,
+    nx: 49,
+    h: [23.8,21.9,19.6,17,13.7,9.5,6.4,4.7,3.4,5.1,7.8,11.2,14.5,17.3,19.1,19.6,19.9,19.8,19.4,18.1,16,13.9,11.8,9.7,8,6.6,4.4,1.9,-1.1,-6.6,-12.5,-18.5,-22.1,-24,-23,-20,-17.9,-15.3,-12.8,-10.6,-9.7,-9.2,-9.1,-7.7,-5.9,-2.6,1.5,5.5,9.2,23.8,21.5,18.7,15.3,11.5,7.6,4.6,3.1,2,3.4,7,11.2,14.1,16.7,19.1,19.5,19.6,18.5,16.5,14.4,12.2,10.1,8.1,6.2,4.8,3.4,1.4,-1.2,-4.1,-9.2,-13.6,-17.1,-19.1,-20.5,-21.2,-19,-17.5,-15.8,-13.6,-12.3,-11.8,-11.7,-11.7,-9.3,-5.9,-2.4,1.3,5.2,8.9,24,21.6,18.4,14.9,11.1,6.9,2.5,1.3,0.7,2,6.1,10.2,13.7,16.2,18.5,18.2,16.6,15.1,13.2,10.9,8.5,6.4,4.7,3.1,1.7,0.3,-1.3,-4,-6,-8.4,-11.9,-14.9,-16.7,-17.6,-18,-17,-15.6,-14.5,-13.4,-13,-13.2,-12.1,-10.7,-9.2,-5.7,-2.3,1.3,5.2,9,23.3,1.4,-6.4,-14.2,-22,-29.8,-37.6,-45.4,-53.2,-61,-63.8,-65.1,-66,-66.8,-67.8,-69,-70.5,-72.2,-72.5,-72.4,-71.9,-70.6,-70,-69.7,-69.5,-69,-67.9,-66.5,-65.2,-63.4,-61.2,-58.5,-56.2,-53.7,-51,-47.5,-43.7,-39.6,-35.6,-31.5,-27.2,-22.5,-18.1,-14,-10.1,-6.3,-2.3,5.8,9.3,21.9,1.4,-6.4,-14.2,-22,-29.8,-37.6,-45.4,-53.2,-61,-63.8,-65.1,-66,-66.8,-67.8,-69,-70.5,-72.2,-72.5,-72.4,-71.9,-70.6,-70,-69.7,-69.5,-69,-67.9,-66.5,-65.2,-63.4,-61.2,-58.5,-56.2,-53.7,-51,-47.5,-43.7,-39.6,-35.6,-31.5,-27.2,-22.5,-18.1,-14,-10.1,-6.3,-2.3,6.5,9.9,20.2,1.5,-6.3,-14.1,-21.9,-29.7,-37.5,-45.3,-53.1,-60.9,-63.8,-65.1,-66,-66.8,-67.8,-69,-70.5,-72.2,-72.5,-72.4,-71.9,-70.6,-70,-69.7,-69.5,-69,-67.9,-66.5,-65.2,-63.5,-61.2,-58.6,-56.2,-53.8,-51.1,-47.6,-43.7,-39.6,-35.7,-31.6,-27.2,-22.6,-18.2,-14,-10.1,-6.3,-2.3,7.7,11.1,17.4,1.5,-6.3,-14.1,-21.9,-29.7,-37.5,-45.3,-53.1,-60.9,-63.8,-65.1,-66,-66.8,-67.8,-69,-70.5,-72.2,-72.5,-72.4,-71.9,-70.6,-70,-69.7,-69.5,-69,-67.9,-66.5,-65.2,-63.5,-61.2,-58.6,-56.2,-53.8,-51.1,-47.6,-43.7,-39.6,-35.7,-31.6,-27.2,-22.6,-18.2,-14,-10.1,-6.3,-2.3,9.1,12.4,13.9,1.5,-6.3,-14.1,-21.9,-29.7,-37.5,-45.3,-53.1,-60.9,-63.8,-65.1,-66,-66.8,-67.8,-69,-70.5,-72.2,-72.5,-72.4,-71.9,-70.6,-70,-69.7,-69.5,-69,-67.9,-66.5,-65.2,-63.5,-61.2,-58.6,-56.2,-53.8,-51.1,-47.6,-43.7,-39.6,-35.7,-31.6,-27.2,-22.6,-18.2,-14,-10.1,-6.3,-2.3,10.4,13.9,10.4,1.6,-6.2,-14,-21.8,-29.6,-37.4,-45.2,-53,-60.8,-63.8,-65.1,-66,-66.8,-67.8,-69,-70.5,-72.2,-72.5,-72.4,-71.9,-70.6,-70,-69.7,-69.5,-69,-67.9,-66.5,-65.2,-63.5,-61.2,-58.6,-56.2,-53.8,-51.1,-47.6,-43.7,-39.6,-35.7,-31.6,-27.2,-22.6,-18.2,-14,-10.1,-6.3,-2.3,11,14.4,5.8,1.6,-6.2,-14,-21.8,-29.6,-37.4,-45.2,-53,-60.8,-63.7,-65.1,-66,-66.8,-67.8,-69,-70.4,-72.2,-72.6,-72.4,-72,-70.6,-70,-69.7,-69.5,-69,-68,-66.5,-65.2,-63.5,-61.3,-58.6,-56.3,-53.8,-51.1,-47.6,-43.8,-39.7,-35.7,-31.6,-27.3,-22.6,-18.2,-14,-10.1,-6.4,-2.4,11.2,14.8,1,0.5,-6.2,-14,-21.8,-29.6,-37.4,-45.2,-53,-60.8,-63.7,-65.1,-66,-66.8,-67.8,-69,-70.4,-72.2,-72.6,-72.4,-72,-70.6,-70,-69.7,-69.5,-69,-68,-66.5,-65.2,-63.5,-61.3,-58.6,-56.3,-53.8,-51.1,-47.6,-43.8,-39.7,-35.7,-31.6,-27.3,-22.6,-18.2,-14,-10.1,-6.4,-2.4,11.1,14.6,-3.9,-4.8,-6.5,-14,-21.8,-29.6,-37.4,-45.2,-53,-60.8,-63.7,-65.1,-66,-66.8,-67.8,-69,-70.4,-72.2,-72.6,-72.4,-72,-70.6,-70,-69.7,-69.5,-69,-68,-66.5,-65.2,-63.5,-61.3,-58.6,-56.3,-53.8,-51.1,-47.6,-43.8,-39.7,-35.7,-31.6,-27.3,-22.6,-18.2,-14,-10.1,-6.4,-2.4,10.1,13.6,-9.9,-11,-12.3,-14.1,-21.7,-29.5,-37.3,-45.1,-52.9,-60.7,-63.7,-65.1,-66,-66.8,-67.8,-69,-70.4,-72.2,-72.6,-72.4,-72,-70.6,-70,-69.7,-69.5,-69,-68,-66.5,-65.2,-63.5,-61.3,-58.6,-56.3,-53.8,-51.1,-47.6,-43.8,-39.7,-35.7,-31.6,-27.3,-22.6,-18.2,-14,-10.1,-6.4,-2.4,8.8,12.5,-16.2,-17.3,-18.4,-20.4,-22.8,-29.5,-37.3,-45.1,-52.9,-60.7,-63.7,-65.1,-66,-66.8,-67.8,-69,-70.4,-72.2,-72.6,-72.4,-72,-70.6,-70,-69.7,-69.5,-69,-68,-66.5,-65.2,-63.5,-61.3,-58.6,-56.3,-53.8,-51.1,-47.6,-43.8,-39.7,-35.7,-31.6,-27.3,-22.6,-18.2,-14,-10.1,-6.4,-2.4,7.7,11.3,-22.5,-23.8,-25.4,-27.4,-29.9,-32.5,-37.3,-45.1,-52.9,-60.7,-63.7,-65.1,-65.9,-66.8,-67.8,-68.9,-70.4,-72.2,-72.6,-72.4,-72,-70.7,-70,-69.7,-69.6,-69,-68,-66.6,-65.3,-63.5,-61.3,-58.7,-56.3,-53.8,-51.2,-47.7,-43.9,-39.7,-35.8,-31.7,-27.4,-22.7,-18.3,-14.1,-10.2,-6.5,-2.5,6.6,10.2,-29.1,-30.6,-32.3,-34.3,-36.8,-39,-41.3,-45,-52.8,-60.6,-63.7,-65.1,-65.9,-66.8,-67.8,-68.9,-70.4,-72.2,-72.6,-72.4,-72,-70.7,-70,-69.7,-69.6,-69,-68,-66.6,-65.3,-63.5,-61.3,-58.7,-56.3,-53.8,-51.2,-47.7,-44.2,-41.1,-37,-32.5,-27.9,-23.1,-18.3,-14.1,-10.2,-6.5,-2.5,5.7,9.2,-35.6,-37.1,-38.9,-40.5,-42.4,-44.6,-46.9,-49.4,-52.8,-60.6,-63.7,-65.1,-65.9,-66.8,-67.8,-68.9,-70.4,-72.2,-72.6,-72.4,-72,-70.7,-70,-69.7,-69.6,-69,-68,-66.6,-65.3,-63.5,-61.3,-58.7,-56.3,-53.8,-51.2,-48.1,-45,-41.8,-38.2,-33.7,-29.1,-24.1,-19,-14.1,-10.2,-6.5,-2.5,4.9,8.4,-41.5,-42.6,-44,-45.8,-47.8,-50.1,-52.5,-53.7,-55.3,-60.6,-63.7,-65.1,-65.9,-66.8,-67.8,-68.9,-70.4,-72.2,-72.6,-72.4,-72,-70.7,-70,-69.7,-69.6,-69,-68,-66.6,-65.3,-63.5,-61.3,-58.7,-56.3,-53.8,-51.2,-48.7,-45.9,-42.6,-39.1,-34.3,-29.3,-24.4,-19.5,-14.7,-10.2,-6.5,-2.5,4.2,7.6,-46.1,-47.3,-48.9,-50.9,-52.7,-53.9,-55.1,-56.4,-58.2,-60.6,-63.7,-65.1,-65.9,-66.8,-67.8,-68.9,-70.4,-72.2,-72.6,-72.4,-72,-70.7,-70,-69.7,-69.6,-69,-68,-66.6,-65.3,-63.5,-61.3,-58.7,-56.3,-53.8,-51.4,-49.3,-46.6,-42.4,-38.3,-34.1,-29.2,-24.4,-19.7,-15,-10.5,-6.5,-2.5,3.3,6.9,-50.5,-51.9,-53.1,-54.1,-55.2,-56.3,-57.6,-59.1,-60.6,-62,-63.7,-65.1,-65.9,-66.8,-67.8,-68.9,-70.4,-72.2,-72.6,-72.4,-72,-70.7,-70,-69.7,-69.6,-69,-68,-66.6,-65.3,-63.6,-61.4,-58.7,-56.3,-54.2,-51.8,-48.7,-45.3,-41.4,-37.4,-33.6,-28.9,-24,-19.3,-14.8,-10.6,-6.5,-2.5,2.3,6.3,-54.1,-54.9,-55.7,-56.6,-57.7,-58.8,-59.8,-60.4,-61,-62.2,-63.7,-65.1,-66,-66.8,-67.8,-68.9,-70.4,-72.2,-72.6,-72.9,-72.1,-70.7,-70,-69.7,-69.6,-69,-68,-66.6,-65.3,-63.6,-61.4,-58.7,-56.4,-54,-51.3,-48,-44.3,-40.3,-36.4,-32.3,-27.9,-23.2,-18.7,-14.4,-10.4,-6.6,-2.5,1.6,5.5,-56.7,-57.5,-58.3,-59.1,-59.7,-60,-60.3,-61,-61.6,-62.4,-63.8,-64.8,-65.8,-66.7,-67.7,-69,-70.6,-71.8,-72,-71.9,-71.6,-70.7,-70.4,-70.5,-69.9,-69.4,-68.7,-67.3,-66.1,-64.5,-61.6,-58.9,-56.4,-53.8,-51,-47.5,-43.5,-39.2,-35,-30.9,-26.6,-22.1,-17.9,-14,-10.1,-6.5,-2.7,1.1,4.8,-59.1,-60.1,-60.2,-60.2,-60.4,-60.7,-61,-61.5,-62.1,-62.6,-63.5,-64.5,-65.4,-66.4,-67.5,-68.6,-69.8,-70.7,-71.2,-71,-70.6,-70.5,-70.6,-70.8,-70.6,-70,-69.5,-68.2,-66.1,-64.1,-61.5,-58.9,-56.6,-53.8,-50.7,-47.2,-42.9,-38.3,-33.8,-29.6,-25.4,-21.3,-17.4,-13.5,-9.8,-6.2,-2.8,1,4.8]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "hatanagi_i_dam",
-  "title": "Hatanagi-I Dam",
-  "description": "Steep Oi River dam exterior with a compact spillway group and contrasting steel headworks.",
-  "anchor": [
-    138.18324272,
-    35.32150567
-  ],
-  "heading": -66,
-  "estimates": [
-    "Offset from the story by 17 m east and -13 m south using the mapped reference. Local X heads -66 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  masses: [
     {
-      "url": "https://qualla.com/a/hatanagi-i-dam-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Hatanagi-I Dam article coordinate 138.18305555555554,35.32138888888889. dam in Shizuoka Prefecture, Japan"
+      h: 16,
+      floors: 2,
+      color: 'cfcdc3',
+      face: { style: 'modern', bay: 6, w: 3 },
+      roof: { type: 'flat', parapet: 0.8 },
+      of: { ring: [[-6.3,90.1],[-70.3,90.4],[-70.2,112.5],[-6.2,112.2]] }
     },
     {
-      "url": "https://en.wikipedia.org/?curid=22535405",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Hatanagi-I Dam."
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-9.2,93.2],[-10.4,93.2],[-10.4,94.4],[-9.2,94.4]] }
     },
     {
-      "url": "https://www.openstreetmap.org/way/671752022",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35185043840854, dam bounds -29, -118, 108, 92 m in local east and south offsets from story."
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-9.2,108.2],[-10.4,108.2],[-10.4,109.4],[-9.2,109.4]] }
+    },
+    {
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-22.2,93.3],[-23.4,93.3],[-23.4,94.5],[-22.2,94.5]] }
+    },
+    {
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-22.2,108.3],[-23.4,108.3],[-23.4,109.5],[-22.2,109.5]] }
+    },
+    {
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-36.2,93.3],[-37.4,93.3],[-37.4,94.5],[-36.2,94.5]] }
+    },
+    {
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-36.2,108.3],[-37.4,108.3],[-37.4,109.5],[-36.2,109.5]] }
+    },
+    {
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-50.2,93.4],[-51.5,93.4],[-51.5,94.6],[-50.3,94.6]] }
+    },
+    {
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-50.2,108.4],[-51.5,108.4],[-51.5,109.6],[-50.3,109.6]] }
+    },
+    {
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-64.3,93.4],[-65.5,93.4],[-65.5,94.6],[-64.3,94.6]] }
+    },
+    {
+      y: 16.5,
+      h: 11,
+      color: 'c9ccca',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-64.3,108.4],[-65.5,108.4],[-65.5,109.6],[-64.3,109.6]] }
+    },
+    {
+      y: 26.8,
+      h: 0.9,
+      color: 'b9bdbb',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-8.2,93.4],[-66.8,93.7],[-66.8,94.4],[-8.2,94.2]] }
+    },
+    {
+      y: 26.8,
+      h: 0.9,
+      color: 'b9bdbb',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      of: { ring: [[-8.2,108.4],[-66.8,108.7],[-66.8,109.4],[-8.2,109.2]] }
     }
   ],
-  "camera": [
-    0.47,
-    0.42
-  ]
+  parts: [
+    {
+      t: 'dam',
+      type: 'gravity',
+      path: [[133.4,-0.3],[-144.2,0.7]],
+      down: [6.2,161.4],
+      y: 4,
+      h: 125,
+      walk: 9,
+      batter: 0.75,
+      color: '96968f',
+      block: 15,
+      parapet: { h: 1.2, t: 0.4, color: 'd5d4cc' },
+      spill: [
+        {
+          at: 170,
+          w: 56,
+          bays: 3,
+          rise: 0.25,
+          gate: 12,
+          pier: 5,
+          color: 'c6c6bd',
+          pierColor: 'dddcd2',
+          gates: true,
+          gateColor: '3a3d3c',
+          wall: 5,
+          nose: 5,
+          bridge: true
+        }
+      ],
+      houses: [{"at":40,"w":14,"d":8,"h":6,"roof":"8d918f"}]
+    }
+  ],
+  bury: 2.5
 };
-const form={"length":231,"height":125,"width":7.6,"curve":0,"toe":0.55,"gates":3,"bay":11,"color":"aca394"};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[998,3980,15950,63950][d],room=n=>limit-used>=n;
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- const {length:L,height:H,width:w,curve:q,toe:T0,gates:m,bay,color}=form;
- const toe=w/2+T0*H,front=x=>q*(2*x/L)**2,point=x=>[x,0,front(x)];
- const n=q?[12,21,38,55][d]:2,p=Array.from({length:n+1},(_,i)=>point(L*(i/n-.5)));
- sweep(out,p,[[toe,-H],[-w*.62,-H],[-w/2,-.22],[w/2,-.22]],'base',[I,A,S,C(color)]);
- ribbon(out,p,'base',w,0,-.3,.11,S);
- for(let s of sides)ribbon(out,p,'stone',.45,w*s*.485,-.1,.84,P);
- if(m){
- const h=Math.min(H*.23,12);
- for(let i=0;i<m;i++){
- let x=(i-(m-1)*.5)*bay,z=front(x)+w*.51;
- b(x,-h,z+T0*h*.68,bay*.9,h+.2,T0*h+.91,G,'steel');
- b(x,.1,z-1,bay*.96,1,1.32,Y,'steel');
- if(d)for(let j=1;j<6;j++)b(x,-h*j/6,z+T0*h*1.17+.49,bay*.91,.25,.29,A,'steel')
- }
- for(let i=0;i<=m;i++){
- let x=(i-m*.5)*bay,z=front(x)+w*.47;
- b(x,-h-1,z+T0*h*.5,1.6,h+4,T0*h*1.6+2.66,P);
- f(x,-h,z+T0*h*1.15,x,-H+.7,z+H*T0*1.06,1.86,H*.07,A,'base');
- }
- }
- if(d){
- const k=d===1?20:d===2?46:112;
- for(let i=0;i<k;i++){
- let x=L*((i+.5)/k-.5),z=front(x);
- for(let s of sides)b(x,.62,z+s*w*.47,.16,.58,.16,K,'steel');
- if(Math.abs(x)>m*bay*.54)f(x,-.55,z+w*.507,x,-H,z+toe,.23,.22,I,'base');
- }
- for(let s of sides)ribbon(out,p,'steel',.13,s*w*.47,1.16,1.29,K)
- }
-for(let i=-1;i<2;i++){b(i*11,2.83,0,9,4.5,7,W);b(i*11,7.3,0,10,.51,8,C('457275'),'roof');b(i*11,4.53,3.51,7.51,1.98,.18,G,'glass')}
- // Crest edging, gate operating frames and the rhythm of the concrete lifts.
- const railTone=C('686863'),qPoint=(x,y,z)=>{const a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,front(x)+cos(a)*z]};
- const lower=-.22,pitch=T0;
- const lay=(cost,phase,build)=>{if(room(cost))build()};
- const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
- if(d){
-  for(let side of sides)lay(8*p.length,0,()=>ribbon(out,p,'steel',.163,side*w*.482,.863,.942,railTone));
-  const gateLeft=-m*bay*.5;
-  for(let k=0;k<m;k++){
-   const center=gateLeft+(k+.5)*bay;
-   for(const s of sides)lay(36,1,()=>{
-    const z=w*.47,top=2.43;
-    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
-    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
-    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
-   })
-  }
-  for(let i=0;i<numPosts;i++){
-   const x=L*((i+.5)/numPosts-.5);
-   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
-  }
-  // Vary neighbouring cast panels or bands of exposed fill.
-  const courses=Math.min([0,3,7,27][d],Math.ceil(H/1.16)),bays=Math.min([0,19,58,168][d],Math.ceil(L/3.42));
-  const material=C('aca394');
-  for(let j=0;j<courses&&room(12);j++)for(let i=0;i<bays&&room(12);i++){
-   const u=L*((i+.5)/bays-.5);
-   if(m&&Math.abs(u)<(m*bay+L/bays)*.52)continue;
-   const v=(j+.5)/courses,dx=L*.499/bays,y=lower-(H+lower)*v,z=w*.5+pitch*H*v;
-   const factor=.945+.063*sin(j*63+i*22);
-   const thick=Math.min(1.02,(H+lower)*.941/courses);
-   const near=qPoint(u-dx,y,z),far=qPoint(u+dx,y,z)
-   if(Math.hypot(near[0]-far[0],near[2]-far[2])>.16)beam(out,'base',near,far,.31,thick,material.map(x=>x*factor))
-  }
- }
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

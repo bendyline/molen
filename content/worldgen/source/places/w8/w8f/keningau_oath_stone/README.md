@@ -1,7 +1,7 @@
 # Keningau Oath Stone
 
-Weathered Keningau oath stone with dark bronze lettering panel on the stepped granite plinth.
+The oath stone of Keningau: an upright reddish-brown rock with a black tablet of white lettering, set in a small rock garden with log-style railings.
 
-Qualla keningau-oath-stone-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w8/w8f/keningau_oath_stone/models/generate.mjs`, then import and rebuild runtime levels with `--ids=keningau_oath_stone`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w8/w8f/keningau_oath_stone/models/generate.mjs`, then import and rebuild runtime levels with `--ids=keningau_oath_stone`.

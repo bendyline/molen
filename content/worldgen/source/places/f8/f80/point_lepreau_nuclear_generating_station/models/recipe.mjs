@@ -1,105 +1,91 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Point Lepreau Nuclear Generating Station: Point Lepreau, a single CANDU unit on the Bay of Fundy: a pale concrete cylinder reactor building with a shallow dome beside a tall turbine hall and lower service wings.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'point_lepreau_nuclear_generating_station',
+  title: 'Point Lepreau Nuclear Generating Station',
+  anchor: [-66.4547888,45.0688873],
+  heading: -0.274239,
+  description: 'Point Lepreau, a single CANDU unit on the Bay of Fundy: a pale concrete cylinder reactor building with a shallow dome beside a tall turbine hall and lower service wings.',
+  estimates: ["Outline and wall positions follow the mapped building and 1 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-
-export const site={
-  "id": "point_lepreau_nuclear_generating_station",
-  "title": "Point Lepreau Nuclear Generating Station",
-  "description": "Generic coastal industrial silhouette with a low rounded roof, flat wings and pale blue trim. Scale and arrangement are artistic.",
-  "anchor": [
-    -66.45555556,
-    45.06944444
-  ],
-  "heading": 0,
-  "estimates": [
-    "Use the public story point as the approximate center. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
     {
-      "url": "https://qualla.com/a/point-lepreau-nuclear-generating-station-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Point Lepreau Nuclear Generating Station article coordinate -66.45555556,45.06944444. Nuclear power station in Musquash Parish, New Brunswick"
-    },
+      ring: [[0.24,70.91],[6.58,70.88],[6.78,65.35],[33.34,65.54],[33.54,51.47],[35.44,46.55],[41.25,43.82],[45.98,39.64],[49.31,34.33],[51.51,27.35],[51.25,20.19],[48.84,13.21],[48.68,-11.5],[88.22,-11.9],[88.01,-22.79],[69.65,-22.66],[69.58,-28.33],[57.36,-28.19],[57.4,-37.39],[78.83,-37.51],[78.78,-53.26],[59.08,-53.2],[59.11,-59.34],[48.41,-59.18],[48.24,-66.8],[28.54,-66.73],[28.53,-62.13],[-37.43,-62.2],[-37.46,-54.52],[-72.3,-54.58],[-72.64,77.39],[-11.49,77.5]]
+    }
+  ],
+  parts: [
     {
-      "url": "https://en.wikipedia.org/?curid=937832",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Point Lepreau Nuclear Generating Station."
+      ring: [[45.98,39.64],[49.31,34.33],[51.51,27.35],[51.25,20.19],[48.84,13.21],[43.8,6.96],[37.13,2.71],[29.26,1.19],[21.26,2.35],[14.2,6.08],[8.85,11.97],[5.95,19.58],[5.57,27.57],[7.95,35.22],[12.99,41.47],[19.66,45.73],[27.59,47.44],[35.44,46.55],[41.25,43.82]]
     }
   ]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- b(x,y-.24,z,w,h+.24,t,c);
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(0,0,89,39,26,3,C("afb4b4"),S);hall(14,22,55,18,11,2,C("b8bfbb"));l(-18,-8,[[-.18,19],[30,19],[32,18.8],[34,17.91],[36,15.71],[38,11.8],[39.32,6.01],[39.93,1.28]],W,'roof',d?32:12);b(0,23,19.45,89,3,.85,C('6895a7'))
-  function exteriorDetails(){
-    for(let j=0;j<16;j++){
-      let x=-42+j*5.56
-      l(x,-22.4+.81*cos(j),[[-.83,1.866],[2.16,2.604],[5.87+1.55*sin(7*j),.496]],j%2?C('475943'):U,'wall',d?9:6,j)
+const design = {
+  front: 29,
+  ground: false,
+  tone: { wall: 'c8c6be', trim: 'dcdad2', roof: '7d7c77', base: '8e8b83', glass: '3e5868', wall2: '6f8798' },
+  mat: { wall: 'concrete_panel', wall2: 'metal_painted', roof: 'membrane' },
+  masses: [
+    {
+      of: 'plan',
+      h: 13,
+      floors: 3,
+      face: { style: 'ribbon', h: 0.3, sillAt: 0.45 },
+      base: { h: 1 },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.8 }
+    },
+    {
+      of: { rect: [-40,4,48,104,0] },
+      h: 30,
+      floors: 1,
+      color: 'd2d2cc',
+      face: 'blank',
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 1 },
+      y: 0.02
+    },
+    {
+      of: { rect: [-6,-38,56,34,0] },
+      h: 20,
+      floors: 4,
+      face: { style: 'modern', bay: 4.4, w: 2, h: 0.4 },
+      cornice: 'simple',
+      roof: { type: 'flat', parapet: 0.8 },
+      y: 0.03
+    },
+    {
+      of: 'part:0',
+      h: 39,
+      floors: 1,
+      color: 'cbc7ba',
+      face: 'blank',
+      cornice: 'band',
+      corniceScale: 2,
+      roof: { type: 'saucer', rise: 9, over: 0.2 }
     }
-  }
-  exteriorDetails();
-  
-}
+  ],
+  parts: [
+    { t: 'bands', mass: 1, ys: [22.5], h: 3.2, out: 0.12, color: '5f7c92' },
+    { t: 'bands', mass: 3, ys: [13,26], h: 0.5, out: 0.15, color: 'b6b2a6' },
+    { t: 'bands', mass: 3, ys: [35.5], h: 1.4, out: 0.6, color: 'd6d3c8' },
+    { t: 'box', at: [28.6,46,23.9], size: [6,2.4,6], color: 'b9b6ab', deg: 0 },
+    { t: 'turned', at: [62,-44], n: 10, color: 'd5d3cc', layers: [[0,1.8],[46,1.2],[46,0.05]] }
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

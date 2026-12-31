@@ -1,11 +1,7 @@
 # Gurgi Mosque
 
-Gurgi Mosque — Gurgi’s fifteen small domes set in ranks above the old city and a tall balcony minaret.
+Gurgi Mosque in Tripoli: white walls, a roof of small domes, a doorway framed in marble and tile with a green door, and the tall octagonal minaret with two galleries and a green pointed cap.
 
-Qualla gurgi-mosque-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sm/smc/gurgi_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gurgi_mosque`.
-
-## Exterior revision
-
-Two projecting circular balconies break up a tall near-white minaret below a short green point. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sm/smc/gurgi_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gurgi_mosque`.

@@ -1,7 +1,7 @@
 # Saidu Sharif Stupa
 
-Saidu Sharif Stupa. Low square stone courses and adjacent foundations to either side of the ruined main stupa. No vanished dome.
+Excavated Gandharan stupa terrace: the square stone plinth of the main stupa with a stair up one side and broken courses on top, and rows of small square bases of votive stupas with round drum stumps.
 
-Qualla saidu-sharif-stupa-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tw/tw5/saidu_sharif_stupa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=saidu_sharif_stupa`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tw/tw5/saidu_sharif_stupa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=saidu_sharif_stupa`.

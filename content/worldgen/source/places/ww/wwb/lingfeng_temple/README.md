@@ -1,11 +1,7 @@
 # Lingfeng Temple
 
-Lingfeng Temple — Octagonal brick stupa with a stone throne and clustered shallow second-storey niches.
+Slender octagonal pagoda of tan brick: a tall first storey with doors, then five shrinking storeys divided by corbelled, tiled eaves, and a small spire; a low tiled house stands below it.
 
-Qualla lingfeng-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwb/lingfeng_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lingfeng_temple`.
-
-## Exterior revision
-
-The pale tower has red brick bands, small rectangular niches and narrow corbelled roofs between diminishing stages. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwb/lingfeng_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lingfeng_temple`.

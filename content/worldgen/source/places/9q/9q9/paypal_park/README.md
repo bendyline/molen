@@ -1,11 +1,7 @@
 # PayPal Park
 
-PayPal Park — Dark open roof trusses converge over the side stand with a continuous line of bright lights at the edge.
+PayPal Park in San Jose, the soccer ground of the Earthquakes: steep stands of blue seats on three sides under dark trussed roofs with lines of lamps along their edges, open at one end where the scoreboard stands.
 
-Qualla paypal-park-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/paypal_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=paypal_park`.
-
-## Exterior revision
-
-Dark open roof trusses converge over the side stand with a continuous line of bright lights at the edge. Visible stand finishes and profiles follow the photograph, including its historical period where applicable. Structural depths, spacing, secondary elevations and colors are approximate. Field center and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/paypal_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=paypal_park`.

@@ -1,11 +1,7 @@
 # Pope–Leighey House
 
-Pope–Leighey House — 1-level study with ribbon, cornice.
+Frank Lloyd Wright’s Pope–Leighey House: a small L-shaped Usonian house of wide weathered cypress boards and red brick, flat roofs with deep eaves, tall narrow glass doors and a band of cut-out clerestory windows.
 
-Qualla pope-leighey-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dq/dqc/pope_leighey_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pope_leighey_house`.
-
-## Exterior revision
-
-Close view of warm horizontal timber siding, deep low projecting eaves and a sequence of narrow glass doors in wooden frames. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dq/dqc/pope_leighey_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pope_leighey_house`.

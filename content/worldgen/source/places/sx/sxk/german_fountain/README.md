@@ -1,7 +1,7 @@
 # German Fountain
 
-Istanbul German Fountain with eight dark columns, pale arches, green copper dome and central drum.
+The German Fountain in Istanbul: an octagonal pavilion of dark columns and pale arches under a green ribbed dome, on a marble drum with basins.
 
-Qualla german-fountain-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/german_fountain/models/generate.mjs`, then import and rebuild runtime levels with `--ids=german_fountain`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/german_fountain/models/generate.mjs`, then import and rebuild runtime levels with `--ids=german_fountain`.

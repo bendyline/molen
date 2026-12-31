@@ -1,11 +1,7 @@
 # Surabaya City Hall
 
-Surabaya City Hall — 2-level study with veranda.
+Surabaya City Hall (Balai Kota): a long white 1920s building with deep red tiled roofs and a taller central entrance block with narrow upright windows and a second roof behind it.
 
-Qualla surabaya-city-hall-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/qw/qw8/surabaya_city_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=surabaya_city_hall`.
-
-## Exterior revision
-
-Symmetrical pale frontage with a long red-brown pitched roof, repeated dark upper windows and a higher block centered on the approach. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/qw/qw8/surabaya_city_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=surabaya_city_hall`.

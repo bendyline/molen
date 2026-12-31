@@ -1,7 +1,7 @@
 # Flatiron Building (Bellingham, Washington)
 
-Flatiron Building (Bellingham, Washington) in Bellingham, United States. Dark brown wedge of offices with narrow pale vertical strips and a strong ground floor.
+Bellingham’s wedge-shaped Flatiron Building of 1908: six storeys with narrow chamfered ends, continuous brown piers with paler edges rising past the cornice, dark window groups and a shopfront ground floor.
 
-Qualla flatiron-building-bellingham-washington-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/flatiron_building_bellingham_washington/models/generate.mjs`, then import and rebuild runtime levels with `--ids=flatiron_building_bellingham_washington`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/flatiron_building_bellingham_washington/models/generate.mjs`, then import and rebuild runtime levels with `--ids=flatiron_building_bellingham_washington`.

@@ -1,11 +1,7 @@
 # Calcanhar Lighthouse
 
-Black and white tapered concrete tower with four projecting ribs continuing up the bands.
+Calcanhar Lighthouse at Touros: a 62 m tower ringed in many black and white bands, with a black drum and gallery under a small lantern, and the row of low white station houses beside it.
 
-Qualla calcanhar-lighthouse-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/7p/7pn/calcanhar_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=calcanhar_lighthouse`.
-
-## Exterior revision
-
-Four dark bands alternate with white along a long taper under a dark dome. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/7p/7pn/calcanhar_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=calcanhar_lighthouse`.

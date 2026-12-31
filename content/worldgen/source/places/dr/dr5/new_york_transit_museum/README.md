@@ -1,11 +1,7 @@
 # New York Transit Museum
 
-Subway museum stair entrance, dark metal railings, paired globe lamps and a station sign.
+The street entrance of the New York Transit Museum, which lies underground in the former Court Street subway station: a stairwell with dark green iron railings, two globe lamps and a name sign.
 
-Qualla new-york-transit-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/new_york_transit_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=new_york_transit_museum`.
-
-## Exterior revision
-
-The dense street blocks supply context only. Model just the surviving street stair entrance to the underground collection with continuous side rails and globe supports. The 2016 Sentinel mosaic supplies setting only. Vertical scale, finishes, openings and fine details estimated.  See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/new_york_transit_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=new_york_transit_museum`.

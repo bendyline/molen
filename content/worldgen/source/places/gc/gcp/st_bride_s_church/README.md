@@ -1,11 +1,7 @@
 # St Bride's Church
 
-St Bride's Church — Wren church with four diminishing octagonal stages beneath a stone spire.
+St Bride's Church off Fleet Street: Wren's Portland stone church with round-headed windows and a west tower carrying a spire of four diminishing open octagonal tiers, the shape said to have given the tiered wedding cake, ending in a slender obelisk.
 
-Qualla st-bride-s-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/st_bride_s_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_bride_s_church`.
-
-## Exterior revision
-
-A narrow brown panelled door sits within two projecting grey stone pilasters below a shallow triangular pediment. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. The replacement boundary follows openstreetmap.org/way/4076420 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/st_bride_s_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_bride_s_church`.

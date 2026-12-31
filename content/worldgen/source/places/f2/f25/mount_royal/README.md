@@ -1,11 +1,7 @@
 # Mount Royal
 
-Mount Royal. Steel cross on the high ground of Montréal’s wooded park.
+The Mount Royal Cross on the north-east summit of the mountain, a riveted steel lattice 31 m high that carries lamps along its outline and faces the east of Montréal.
 
-Qualla mount-royal-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f2/f25/mount_royal/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mount_royal`.
-
-## Exterior revision
-
-Dense irregular canopy over the rounded slope. Discount the brightest autumn tones. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f2/f25/mount_royal/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mount_royal`.

@@ -1,11 +1,7 @@
 # Choragic Monument of Lysicrates
 
-Choragic drum with six Corinthian half columns, acanthus crown and podium
+The Choragic Monument of Lysicrates in the Plaka of Athens, set up in 334 BC to hold a prize tripod: a slender marble drum with six engaged Corinthian columns, a carved frieze and an acanthus finial on a tall square podium of pale stone.
 
-Qualla choragic-monument-of-lysicrates-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/choragic_monument_of_lysicrates/models/generate.mjs`, then import and rebuild runtime levels with `--ids=choragic_monument_of_lysicrates`.
-
-## Exterior revision
-
-Pale cylindrical monument with engaged columns under a layered projecting cornice and a narrow carved crown. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/choragic_monument_of_lysicrates/models/generate.mjs`, then import and rebuild runtime levels with `--ids=choragic_monument_of_lysicrates`.

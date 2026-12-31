@@ -1,7 +1,7 @@
 # Pioneer Woman
 
-Pioneer Woman. Standing 17-foot bronze with sunbonnet, long skirt and book, holding a smaller child’s hand. Pale stepped stone terrace and podium.
+Bronze monument of 1930 in Ponca City: a woman in a long dress and sunbonnet, 17 feet tall, walks hand in hand with her young son on a stepped base of rough pale limestone.
 
-Qualla pioneer-woman-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yd/pioneer_woman/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pioneer_woman`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yd/pioneer_woman/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pioneer_woman`.

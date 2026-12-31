@@ -1,7 +1,7 @@
 # Concordia Log Cabin College (Altenburg, Missouri)
 
-Concordia Log Cabin College (Altenburg, Missouri) in Jackson, United States. Horizontal dark logs with pale chinking beneath a pitched roof. Cabin size from story, shelter omitted.
+The 1839 log cabin college of the Saxon Lutherans, dark squared logs with pale chinking, standing under an open protective pavilion with a hip roof and small white gables.
 
-Qualla concordia-log-cabin-college-altenburg-missouri-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dn8/concordia_log_cabin_college_altenburg_missouri/models/generate.mjs`, then import and rebuild runtime levels with `--ids=concordia_log_cabin_college_altenburg_missouri`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dn8/concordia_log_cabin_college_altenburg_missouri/models/generate.mjs`, then import and rebuild runtime levels with `--ids=concordia_log_cabin_college_altenburg_missouri`.

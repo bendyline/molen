@@ -1,11 +1,7 @@
 # The Casements
 
-The Casements — A white flat portico on thin supports has an open balustrade across the top and a broad arched grille above the entry.
+A rambling cream clapboard winter house with maroon window awnings, a raised centre storey under hipped roofs and a white porte-cochere with a balustrade on top.
 
-Qualla the-casements-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/the_casements/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_casements`.
-
-## Exterior revision
-
-A white flat portico on thin supports has an open balustrade across the top and a broad arched grille above the entry. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/the_casements/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_casements`.

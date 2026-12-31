@@ -1,11 +1,7 @@
 # Chaoyang North Tower
 
-Thirteen close-set eaves on a square brick pagoda above a wide stepped Sumeru base.
+The North Pagoda of Chaoyang: a square brick pagoda on a broad platform, with a tall first storey carved with a seated Buddha and attendants on each face, thirteen close-set eaves above it and a green glazed finial.
 
-Qualla chaoyang-north-tower-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wxm/chaoyang_north_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chaoyang_north_tower`.
-
-## Exterior revision
-
-Dark layered eaves above a tall weathered brick base. Paired projecting stone details flank a deep arched opening. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wxm/chaoyang_north_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chaoyang_north_tower`.

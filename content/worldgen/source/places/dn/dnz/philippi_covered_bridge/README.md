@@ -1,11 +1,7 @@
 # Philippi Covered Bridge
 
-Double-barreled covered bridge with separated timber carriageways, red side cladding and gable ends.
+A white covered bridge of two lanes that carries a street over the Tygart Valley River. Twin arched portals, two great timber arches showing on the siding, an open strip under a red roof, and stone and concrete piers identify it.
 
-Qualla philippi-covered-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnz/philippi_covered_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=philippi_covered_bridge`.
-
-## Exterior revision
-
-A long pale-sided enclosed bridge with a distinctly red uninterrupted roof, separated by a thin dark eave. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnz/philippi_covered_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=philippi_covered_bridge`.

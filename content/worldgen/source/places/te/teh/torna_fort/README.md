@@ -1,11 +1,7 @@
 # Torna Fort
 
-Torna Fort — representative ridge curtain and rounded projecting bastion on the large hill fort.
+Zunzar Machi, the most photographed part of Torna Fort (Prachandagad): two dark basalt walls with a walk behind their parapets wind along the edges of a narrow ridge, swell into bastions and meet at a high, narrow last bastion. The model stands on the mapped point of that name; lengths and heights are estimated from the photographs and the terrain.
 
-Qualla torna-fort-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/te/teh/torna_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=torna_fort`.
-
-## Exterior revision
-
-Aerial shows thin dark retaining faces following a sharp change in direction along a steep green grass-covered ridge. A high narrow mass marks the projecting bend. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/te/teh/torna_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=torna_fort`.

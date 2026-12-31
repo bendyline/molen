@@ -1,7 +1,7 @@
 # McLean Museum
 
-McLean Museum in Greenock, United Kingdom. Tall stone range behind trees, regular sash rows and a dark cornice.
+The McLean Museum and Watt buildings in Greenock: grey stone Tudor Gothic ranges with battlements, mullioned windows, octagonal turrets with pointed stone caps and a balustraded wall to the street.
 
-Qualla mclean-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcu/mclean_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mclean_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcu/mclean_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mclean_museum`.

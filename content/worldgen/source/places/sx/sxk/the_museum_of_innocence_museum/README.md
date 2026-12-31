@@ -1,11 +1,7 @@
 # The Museum of Innocence (museum)
 
-The Museum of Innocence (museum) — Saturated red corner building with a projecting enclosed upper bay and narrow red-framed windows and shutters set into its walls.
+The Museum of Innocence in Çukurcuma: a narrow corner house painted deep red, with enclosed bays jutting over the street, red-framed windows and a hanging museum banner.
 
-Qualla the-museum-of-innocence-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/the_museum_of_innocence_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_museum_of_innocence_museum`.
-
-## Exterior revision
-
-Saturated red corner building with a projecting enclosed upper bay and narrow red-framed windows and shutters set into its walls. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/247448144 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/the_museum_of_innocence_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_museum_of_innocence_museum`.

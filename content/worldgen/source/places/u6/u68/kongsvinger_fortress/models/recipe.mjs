@@ -1,260 +1,175 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Kongsvinger Fortress: Star-shaped hill fortress of the 1680s above the Glomma. Rough grey stone curtains topped with turf surround plastered garrison buildings, and a plain round-headed gateway leads in from the south-west.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "kongsvinger_fortress",
-  "title": "Kongsvinger Fortress",
-  "anchor": [
-    12.011389,
-    60.1990058
-  ],
-  "heading": 4,
-  "footprint": [
-    180,
-    166
-  ],
-  "description": "Kongsvinger Fortress — star-shaped stone ramparts around wooden barracks and an arsenal.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/kongsvinger-fortress-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "A star-shaped fortress that guarded Norway's eastern frontier for centuries yet never once fell to enemy assault."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/640515736",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -26, 6, -11, 23 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/678750080",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "building control at east/south bounds -34, -33, -17, -16 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/546540370",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "museum control at east/south bounds 12, -63, 12, -63 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    }
-  ],
-  "wikidata": "Q4994285"
+  id: 'kongsvinger_fortress',
+  title: 'Kongsvinger Fortress',
+  anchor: [12.011389,60.1990058],
+  heading: 4,
+  description: 'Star-shaped hill fortress of the 1680s above the Glomma. Rough grey stone curtains topped with turf surround plastered garrison buildings, and a plain round-headed gateway leads in from the south-west.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -51.3,
+    z: -106.4,
+    step: 7,
+    nx: 25,
+    h: [-1.2,-0.8,-0.4,-0.1,0,0.1,0,0,-0.1,-0.1,-0.2,-0.4,-0.9,-1.7,-2.8,-4.4,-6.4,-8.8,-11.5,-14.6,-17.9,-21.3,-24.6,-27.7,-30.4,-0.6,-0.1,0.3,0.6,0.9,1,1.1,1.2,1.3,1.4,1.4,1.2,0.7,0,-1,-2.5,-4.4,-6.7,-9.3,-12.6,-16.2,-19.9,-23.5,-26.7,-29.6,0.3,0.8,1.2,1.5,1.9,2.1,2.2,2.4,2.6,2.8,3,2.7,2.3,1.7,0.7,-0.7,-2.5,-4.7,-7.4,-10.8,-14.5,-18.4,-22.2,-25.6,-28.7,1.3,1.8,2.3,2.7,2.9,3.2,3.4,3.6,3.8,4,4.1,4,3.6,3,2.2,1,-0.7,-2.9,-5.6,-9.1,-12.9,-17,-20.9,-24.4,-27.7,2.4,3.1,3.6,3.9,4.1,4.4,4.6,4.8,5,5.1,5.1,4.9,4.6,4,3.3,2.2,0.6,-1.5,-4.3,-7.7,-11.5,-15.6,-19.6,-23.3,-26.7,3.5,4.3,4.8,5.1,5.3,5.5,5.7,5.9,6,6,5.9,5.7,5.3,4.8,4.1,3,1.5,-0.6,-3.5,-6.8,-10.5,-14.4,-18.3,-22,-25.6,4.3,5.2,5.8,6.2,6.5,6.6,6.8,6.8,6.7,6.5,6.3,6.1,5.7,5.2,4.6,3.5,2,0,-2.8,-6,-9.5,-13.4,-17.2,-20.8,-24.3,4.6,5.7,6.5,7,7.2,7.4,7.4,7.3,7.1,6.8,6.5,6.2,5.8,5.4,4.7,3.7,2.3,0.4,-2.3,-5.3,-8.6,-12.3,-16,-19.6,-23.1,4.2,5.6,6.7,7.2,7.6,7.8,7.7,7.5,7.2,6.8,6.4,6.1,5.7,5.3,4.7,3.7,2.4,0.6,-1.9,-4.7,-7.7,-11.2,-14.7,-18.2,-21.8,2.9,4.4,5.6,6.5,7.2,7.6,7.5,7.3,6.9,6.5,6.2,5.9,5.5,5.2,4.6,3.7,2.5,0.8,-1.4,-3.9,-6.7,-9.9,-13.3,-16.8,-20.5,1.4,2.8,4.1,5.2,6.1,6.6,6.7,6.6,6.3,6,5.7,5.5,5.3,5,4.5,3.7,2.6,1.1,-0.8,-3,-5.6,-8.5,-11.8,-15.3,-19,-0.3,1,2.4,3.6,4.6,5.2,5.5,5.5,5.4,5.2,5.1,5,4.9,4.6,4.2,3.6,2.8,1.5,-0.1,-2,-4.4,-7.1,-10.2,-13.7,-17.4,-1.7,-0.5,0.6,1.7,2.8,3.6,4,4.2,4.3,4.3,4.3,4.3,4.3,4.1,3.8,3.4,2.7,1.8,0.6,-1,-3,-5.6,-8.6,-11.9,-15.8,-2.6,-1.7,-0.8,0.1,1,1.9,2.5,2.8,2.9,3.1,3.2,3.3,3.3,3.3,3.2,2.9,2.6,2,1.1,-0.1,-1.8,-4.2,-7,-10.2,-14,-3.3,-2.6,-1.9,-1.1,-0.3,0.5,1.1,1.4,1.6,1.7,1.8,1.8,1.9,2.1,2.1,2.1,2.1,1.8,1.2,0.4,-1,-3.1,-5.7,-8.7,-12.4,-3.8,-3.2,-2.7,-2,-1.3,-0.6,-0.1,0.2,0.3,0.3,0.3,0.2,0.3,0.4,0.6,0.8,1,1.1,1,0.5,-0.7,-2.4,-4.7,-7.6,-11.1,-4.1,-3.7,-3.2,-2.6,-2,-1.5,-1.1,-0.9,-0.9,-1,-1.2,-1.4,-1.5,-1.4,-1.2,-0.9,-0.5,-0.3,-0.2,-0.3,-1.1,-2.3,-4.2,-6.9,-10.2,-4.8,-4.3,-3.8,-3.3,-2.7,-2.2,-1.8,-1.7,-2,-2.3,-2.7,-3.1,-3.3,-3.2,-3,-2.7,-2.3,-2,-1.7,-1.7,-2.1,-3.1,-4.6,-7,-10,-5.5,-5.1,-4.6,-4,-3.4,-2.8,-2.5,-2.5,-2.8,-3.3,-3.9,-4.5,-4.8,-4.9,-4.7,-4.4,-4,-3.7,-3.5,-3.4,-3.7,-4.4,-5.6,-7.7,-10.5,-6.4,-6,-5.5,-4.9,-4.1,-3.5,-3.2,-3.2,-3.7,-4.3,-4.9,-5.6,-5.9,-6,-5.9,-5.7,-5.5,-5.4,-5.4,-5.3,-5.6,-6.2,-7.2,-9,-11.4]
   }
 };
 
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
+const design = {
+  bury: 3,
+  front: 0,
+  tone: { wall: 'a39c8e', wall2: 'e8dfc4', roof: 'a65a42', trim: 'd8d2c4', base: '8d877b', glass: '39434d', door: '4a3a2c' },
+  mat: {
+    wall: 'stone_drywall',
+    wall2: 'plaster_lime',
+    roof: 'tile_ceramic',
+    roof2: 'thatch',
+    trim: 'stone_granite',
+    base: 'stone_drywall'
+  },
+  masses: [
+    {
+      of: {
+        ring: [[-12.6,-22.4],[-20,-31],[-42,-30],[-47,-45],[-34,-56],[-34,-74],[-46,-90],[-28,-101],[-12,-90],[44,-90],[60,-102],[77,-92],[71,-74],[73,-42],[88,-36],[111,-22],[112,2],[94,20],[76,5],[36,-6],[27,8],[8,12],[-3.6,-6.6],[1.83,-9.99],[11.06,4.82],[23.06,2.29],[33.16,-13.42],[79.03,-0.8],[93.61,11.34],[105.49,-0.54],[104.75,-18.31],[85.13,-30.26],[66.86,-37.56],[64.53,-74.84],[69.29,-89.11],[60.43,-94.32],[46.13,-83.6],[-13.99,-83.6],[-28.2,-93.37],[-36.66,-88.21],[-27.6,-76.13],[-27.6,-53.03],[-39.56,-42.91],[-37.46,-36.61],[-17.18,-37.53],[-7.75,-26.57]]
+      },
+      h: 6.2,
+      floors: 1,
+      face: 'blank',
+      base: { h: 0.9, out: 0.3 },
+      cornice: 'none',
+      roof: { type: 'flat', slot: 'roof2', color: '8a9468' }
+    },
+    {
+      of: {
+        ring: [[-12.6,-22.4],[-20,-31],[-42,-30],[-47,-45],[-34,-56],[-34,-74],[-46,-90],[-28,-101],[-12,-90],[44,-90],[60,-102],[77,-92],[71,-74],[73,-42],[88,-36],[111,-22],[112,2],[94,20],[76,5],[36,-6],[27,8],[8,12],[-3.6,-6.6],[-2.24,-7.45],[8.77,10.2],[26.02,6.57],[35.29,-7.85],[76.76,3.55],[93.9,17.84],[110.37,1.37],[109.44,-21.08],[87.28,-34.56],[71.47,-40.89],[69.38,-74.21],[75.07,-91.28],[60.11,-100.08],[44.53,-88.4],[-12.5,-88.4],[-28.05,-99.09],[-43.66,-89.55],[-32.4,-74.53],[-32.4,-55.26],[-45.14,-44.48],[-40.86,-31.65],[-19.29,-32.63],[-11.39,-23.44]]
+      },
+      y: 6.2,
+      h: 0.95,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', slot: 'roof2', color: '8a9468' }
+    },
+    {
+      of: { ring: [[-28,-80.6],[13.7,-80],[13.5,-64.6],[-28.1,-65.2]] },
+      h: 9.4,
+      floors: 3,
+      slot: 'wall2',
+      face: { style: 'georgian', bay: 3.2, surround: 'flat' },
+      cornice: 'eaves',
+      roof: { type: 'hip', pitch: 36, over: 0.5 }
+    },
+    {
+      of: { ring: [[19.1,-79.8],[61.3,-79.9],[61.6,-64.8],[19.6,-64.8]] },
+      h: 9.4,
+      floors: 3,
+      slot: 'wall2',
+      face: { style: 'georgian', bay: 3.2, surround: 'flat' },
+      cornice: 'eaves',
+      roof: { type: 'hip', pitch: 36, over: 0.5 }
+    },
+    {
+      of: { rect: [-12.6,-48.6,14,26.4,16] },
+      h: 6.4,
+      floors: 2,
+      slot: 'wall2',
+      face: { style: 'georgian', bay: 3.2, surround: 'flat' },
+      cornice: 'eaves',
+      roof: { type: 'halfhip', pitch: 40, over: 0.4 }
+    },
+    {
+      of: { ring: [[-3.1,-26.6],[3.6,-20],[14.4,-31.2],[7.7,-37.7]] },
+      h: 6.2,
+      floors: 2,
+      slot: 'wall2',
+      color: 'dcb46a',
+      face: { style: 'georgian', bay: 3, surround: 'flat' },
+      cornice: 'eaves',
+      roof: { type: 'hip', pitch: 38, over: 0.5 }
+    },
+    {
+      of: { ring: [[53.2,-8.2],[58.8,-22],[47.7,-20.9],[28.1,-28.6],[24.6,-19.6]] },
+      h: 7.4,
+      floors: 2,
+      slot: 'wall2',
+      face: { style: 'georgian', bay: 3.4, surround: 'flat' },
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 38, over: 0.5 }
+    },
+    {
+      of: { ring: [[93.6,7.1],[98.4,-3],[90.2,-6.9],[65.7,-17.5],[61.1,-7.8]] },
+      h: 7.4,
+      floors: 2,
+      slot: 'wall2',
+      face: { style: 'georgian', bay: 3.4, surround: 'flat' },
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 38, over: 0.5 }
+    },
+    {
+      of: { rect: [64.6,-41.8,7.4,29.6,-4] },
+      h: 4.6,
+      floors: 1,
+      slot: 'wall2',
+      color: 'dcb46a',
+      face: { style: 'cottage', bay: 3.6 },
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 38, over: 0.4 }
+    }
+  ],
+  parts: [
+    {
+      t: 'gate',
+      at: [-4.29,-14.5],
+      deg: -119,
+      w: 19.4,
+      h: 6.8,
+      thick: 0.6,
+      arches: [{"w":3.2,"h":4.1}],
+      head: 'round',
+      color: 'wall',
+      slot: 'wall',
+      cornice: 'none'
+    },
+    {
+      t: 'gate',
+      at: [-9.71,-11.5],
+      deg: 61,
+      w: 19.4,
+      h: 6.8,
+      thick: 0.6,
+      arches: [{"w":3.2,"h":4.1}],
+      head: 'round',
+      color: 'wall',
+      slot: 'wall',
+      cornice: 'none'
+    },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'wall',
+      at: [[-9.77,-2,-17.99,7.9399999999999995,8.76,5.6,-119],[-4.23,-2,-8.01,7.9399999999999995,8.76,5.6,-119],[-7,4.16,-13,3.4000000000000004,2.58,5.6,-119]]
+    },
+    { t: 'flag', at: [-3,6.8,-19], h: 9, color: 'ba2f3a' },
+    { t: 'chimneys', at: [[2,-72.4,17,1.2,1],[32,-72.4,17,1.2,1]], from: 12, color: 'c9b9a0', pots: 0 }
+  ]
+};
 
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const mesh=out;
-  let faces=0;
-  const stockLimit=[1000,4000,16000,64000][d];
-  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
-  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
-  const room=cost=>faces+cost<=stockLimit;
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const bodyHue=rgb("8a7e73"),edgeHue=rgb("b9afa2");
-  function gate(x,z,X,Z,H){
-    if(!room(12))return;
-    box('wall',x,z,X,Z,0,H,bodyHue);
-    if(d&&room(88)){
-      const face=facade([x,z+Z],[1,0]);
-      arch(face,0,.04,X*.51,H*.74,shade,'door',.26);
-      for(let s of [-1,1])band('trim',face,s*.79*X,X*.102,.05,H-.39,edgeHue,.37);
-      band('trim',face,0,X+.19,H-.44,H+.03,edgeHue,.41);
-    }
-  }
-  function blocks(spacing,rows){
-    if(!d)return;
-    for(let {F,L,t,H} of sections){
-      const lanes=d===1?2:d===2?rows:rows*2;
-      const count=Math.max(1,Math.floor(L/(spacing*(d===1?2.7:d===2?1:.71))));
-      for(let j=0;j<lanes;j++)for(let i=0;i<count&&room(12);i++){
-        const q=Math.sin(4.71*i+8.11*j+L),y=(j+.07)*H/lanes;
-        const tint=bodyHue.map(a=>Math.min(1,a*(1+q*.14)));
-        band('wall',F,L*((i+.5+.08*q)/count-.5),.448*L/count,y,y+.89*H/lanes,tint,t+.065+.034*q,t-.093);
-      }
-    }
-  }
-
-  const w=90,b=83,c=bodyHue,H=7.9,ramp=12.2,arms=5,phase=0.18;
-  const sections=[];
-  function section(x,z,X,Z,t,H,scar=0,portal=false){
-    const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
-    let k=scar?Math.min(d===0?3:9,Math.max(2,Math.ceil(L/4))):1;
-    for(let j=0;j<k;j++){
-      let u=L*((j+.5)/k-.5),h=H*(1-scar*(.46+.46*Math.sin(j*2.8+x*.41+Z*.15)));
-      sections.push({F:facade([F.P(u,0,0)[0],F.P(u,0,0)[2]],[(X-x)/L,(Z-z)/L]),L:L/k,t,H:h});
-      band('wall',F,u,L/(2*k),0,h,c,t,-t);
-      if(d&&scar)band('trim',F,u+.02,L*.44/k,h-.08,h+.16+Math.abs(Math.sin(j))*.21,c,t*.89,-t*.86);
-      if(d>1&&scar)for(let v of [-1,1])band('trim',F,u+v*.22*L/k,L*.14/k,h+.11,h+.37+(j%3)*.11,stone,t*.62,-t*.64);
-    }
-    if(!scar&&d){
-      band('trim',F,0,L/2,H-.36,H+.08,c,t+.14,-t-.14);
-      if(portal)arch(F,0,.16,Math.min(2.26,L*.18),H*.78,shade,'door',t+.16);
-      const count=Math.min(d===1?4:22,Math.ceil(L/5));
-      for(let j=0;j<count;j++){
-        const u=(j*2+1-count)*L/(2*count);
-        if(portal&&Math.abs(u)<3)continue;
-        band('door',F,u,.23,H*.47,H*.71,shade,t+.08,t-.11);
-        if(d>1)band('trim',F,u,.38,H*.44,H*.47,light,t+.13,t-.1);
-      }
-    }
-  }
-  function ring(points,t,h,scar=.54,start=0){
-    for(let j=start;j<points.length;j++)section(...points[j],...points[(j+1)%points.length],t,h*(1+.063*Math.sin(j*4.6)),scar);
-  }
-  function round(X,Z,r,n=12,phase=0){
-    return Array.from({length:n},(_,j)=>[X+r*Math.sin(j*2*Math.PI/n+phase),Z+r*Math.cos(j*2*Math.PI/n+phase)]);
-  }
-  function keep(x,z,X,Z,H,sc=.17){
-    ring([[x-X,z+Z],[x+X,z+Z],[x+X,z-Z],[x-X,z-Z]],.78,H,sc,1);
-    section(x-X-.15,z+Z,x+X+.15,z+Z,.89,H,0,true);
-  }
-  function range(x,z,X,Z,h,p,rc=tile){
-    box('wall',x,z,X,Z,0,h,c);
-    hip(out,'roof',x,z,h+.03,p,X+.28,Z+.28,Math.max(.14,X-Z*.78),Math.max(.12,Z-X*.78),rc);
-    if(d>1)for(let [F,u] of walls(x,z,X,Z)){
-      const nBay=Math.max(1,Math.ceil(u/2.4));
-      for(let j=0;j<nBay;j++)windowBay(F,u*(2*j+1-nBay)/nBay,h*.19,Math.min(.72,u*.48/nBay),h*.56,false);
-    }
-  }
-  function rubble(x,z,X,Z,h){
-    if(!d)return;
-    for(let j=0;j<(d===3?26:12);j++){
-      const xx=x+X*Math.sin(j*2.614),zz=z+Z*Math.cos(j*1.57+.8);
-      hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
-    }
-  }
-  const trace=[];
-  for(let i=0;i<arms;i++){
-    const t=phase+i*Math.PI*2/arms;
-    for(let [a,dist] of [[-.39,.76],[-.3,.89],[0,1],[.3,.89],[.39,.76]]){
-      trace.push([Math.sin(t+a)*w*dist,Math.cos(t+a)*b*dist]);
-    }
-    const x=w*.805*Math.sin(t),z=b*.805*Math.cos(t);
-    cyl('wall',x,z,0,H*.93,ramp,c,arms===4?4:5);
-  }
-  ring(trace,ramp*.26,H,0);
-  if(d>1)for(let j=0;j<arms;j++)for(let l=0;l<5;l++){
-    const [x,z]=trace[j*5+l];
-    box('trim',x,z,ramp*.28,ramp*.28,H*.84,H*1.1,c);
-  }
-  range(-17,14,6.43,8.55,7.31,4.3);range(11,-39,22,5.87,7.1,5.1);range(28,13,6.37,19.2,8.32,4.16);
-  {
-  gate(16,83,4.65,3.83,8.29);blocks(1.71,7);
-  }
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

@@ -1,11 +1,7 @@
 # Okayama Castle
 
-Okayama Castle — Crow Castle keep in near-black timber with layered gables, broad eaves and gilt ridge ends.
+Okayama Castle, called the Crow Castle for its black boarded walls: a keep of 1597 with six floors on an irregular five-sided stone base, white eaves and barred windows, gilt fish on the ridges and a lower salt store on its west side. Rebuilt in concrete in 1966, 20.45 meters high.
 
-Qualla okayama-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wy/wyp/okayama_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=okayama_castle`.
-
-## Exterior revision
-
-Black tiered keep with light triangular gable ends, narrow contrasting plaster strips under the eaves and light gold accents at projecting ridges. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. The replacement boundary follows openstreetmap.org/way/363563168 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wy/wyp/okayama_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=okayama_castle`.

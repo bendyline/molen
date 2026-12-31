@@ -116,6 +116,8 @@ model and its placement share one frame and nothing sits crosswise:
    with `emitPlaceMaster` from `place-master-emitter.mjs`. The emitter reprojects UVs onto shared
    material graphs and writes `models/source.glb`, `spec.json`, `scene.json`, `source.json` and
    `README.md`. Register the generator in `asset-build.json`.
+   For most buildings, a [design-kit recipe](DESIGN-KIT.md) replaces the hand-written generator:
+   the mapped outline plus a short description of volumes, roofs, walls and parts.
 3. Copy the anchor and heading from `footprint.json` into the placement, with
    `replaceFootprint: true`, then import, generate runtime LODs and rebuild the placement
    catalogs.

@@ -1,11 +1,7 @@
 # Monument Rocks (Kansas)
 
-Prairie chalk group with a broad natural window, freestanding pinnacles and horizontal weathering bands.
+Monument Rocks, chalk towers and thin walls up to about 20 m high that stand on open prairie in western Kansas. The rocks spread at the foot, narrow to a neck and end in a harder cap; one wall has a window worn through it.
 
-Qualla monument-rocks-kansas-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yb/monument_rocks_kansas/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monument_rocks_kansas`.
-
-## Exterior revision
-
-Layered pale golden outcrops have an irregular tabular crown with horizontal breaks at the bases and below the cap. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yb/monument_rocks_kansas/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monument_rocks_kansas`.

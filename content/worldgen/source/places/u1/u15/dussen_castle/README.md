@@ -1,11 +1,7 @@
 # Dussen Castle
 
-Dussen Castle — small moated house with heavy round entrance towers and red roof.
+Red brick moated castle with two tall polygonal entrance towers under pointed grey-green caps, a low gate between them, and steep-roofed wings with stepped gables round a small court.
 
-Qualla dussen-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/dussen_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dussen_castle`.
-
-## Exterior revision
-
-Twin tall red brick entrance towers with light projecting eaves under contrasting pointed grey-green caps. A small recessed gateway stands between. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/dussen_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dussen_castle`.

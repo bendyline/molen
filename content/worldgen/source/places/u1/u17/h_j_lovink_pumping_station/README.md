@@ -1,11 +1,7 @@
 # H. J. Lovink Pumping Station
 
-H. J. Lovink Pumping Station — 1-level study with mural, ribbon.
+The H. J. Lovink pumping station on the dyke near Biddinghuizen: a tall modernist block with a white concrete frame, deep window walls toward the water, grey brick ends with a ceramic relief of a farmer and a fisherman, a roof gallery and a white chimney shaft.
 
-Qualla h-j-lovink-pumping-station-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/h_j_lovink_pumping_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=h_j_lovink_pumping_station`.
-
-## Exterior revision
-
-The distant waterside view shows a tall rectangular industrial block with two long horizontal bands of gridded glazing, separated by light piers. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/h_j_lovink_pumping_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=h_j_lovink_pumping_station`.

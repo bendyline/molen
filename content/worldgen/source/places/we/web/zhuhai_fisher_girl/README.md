@@ -1,11 +1,7 @@
 # Zhuhai Fisher Girl
 
-Fisher Girl balanced on coastal granite with both arms lifting a pearl
+Statue on a tawny granite boulder in Xianglu Bay: a slender girl in flowing dress, swaying at the hip, holding a pearl up above her head in both hands.
 
-Qualla zhuhai-fisher-girl-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/web/zhuhai_fisher_girl/models/generate.mjs`, then import and rebuild runtime levels with `--ids=zhuhai_fisher_girl`.
-
-## Exterior revision
-
-Slender pale grey body leaning to one side, finely folded drapery and a small bright pearl framed by two closely spaced hands. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/web/zhuhai_fisher_girl/models/generate.mjs`, then import and rebuild runtime levels with `--ids=zhuhai_fisher_girl`.

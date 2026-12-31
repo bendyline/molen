@@ -1,11 +1,7 @@
 # Lulworth Castle
 
-Lulworth Castle — 3-level study with battlements, parapet.
+Lulworth Castle: a square pale stone block of three tall storeys over a basement, with a great round battlemented tower at each corner rising above it and a balustraded terrace before the door.
 
-Qualla lulworth-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/lulworth_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lulworth_castle`.
-
-## Exterior revision
-
-Aerial view shows pale masonry, taller rounded corner turrets above an open center and a deeply shadowed inner wall. Fine details retain earlier estimates. Visible massing and material values read from distant views. Bay spacing, offsets and fine decoration approximated on the existing site anchor. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/lulworth_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lulworth_castle`.

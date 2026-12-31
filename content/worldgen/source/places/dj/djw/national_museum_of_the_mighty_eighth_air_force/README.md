@@ -1,11 +1,7 @@
 # National Museum of the Mighty Eighth Air Force
 
-National Museum of the Mighty Eighth Air Force — Broad shallow arched entrance canopy over a full-height glazed portal between massive pale columns.
+The Museum of the Mighty Eighth in Pooler: a broad cream hall with a central glass entrance between massive pale pillars, sheltered by a wide shallow white arched roof, glazed bays to either side and a flagpole in front.
 
-Qualla national-museum-of-the-mighty-eighth-air-force-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/national_museum_of_the_mighty_eighth_air_force/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_museum_of_the_mighty_eighth_air_force`.
-
-## Exterior revision
-
-Broad shallow arched entrance canopy over a full-height glazed portal between massive pale columns. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/national_museum_of_the_mighty_eighth_air_force/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_museum_of_the_mighty_eighth_air_force`.

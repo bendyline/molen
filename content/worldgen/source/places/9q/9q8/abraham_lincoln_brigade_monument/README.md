@@ -1,7 +1,7 @@
 # Abraham Lincoln Brigade Monument
 
-Abraham Lincoln Brigade Monument. Open waterfront setting. Steel framework and a contrasting grid of pale translucent onyx panels. The street photo establishes context only. Grid spacing inferred, without portraits or inscriptions.
+A long free-standing wall of translucent onyx panels in an open black steel frame on the Embarcadero, with the name in red along the top row.
 
-Qualla abraham-lincoln-brigade-monument-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/abraham_lincoln_brigade_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=abraham_lincoln_brigade_monument`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/abraham_lincoln_brigade_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=abraham_lincoln_brigade_monument`.

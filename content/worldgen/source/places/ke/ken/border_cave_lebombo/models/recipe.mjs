@@ -1,138 +1,138 @@
-// Border Cave — A broad Lebombo shelter showing a deep rock visor and exposed occupation floor.
+// Border Cave: Border Cave: a very wide, low rock shelter in the Lebombo scarp with a dusty floor and a wooden walkway with railings across it.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
 export const site = {
-  "id": "border_cave_lebombo",
-  "title": "Border Cave",
-  "anchor": [
-    31.99050249,
-    -27.02036228
-  ],
-  "heading": 90,
-  "description": "A broad Lebombo shelter showing a deep rock visor and exposed occupation floor.",
-  "estimates": [
-    "The scarp is a representative section. Bedding, ledges, weathering and shelter dimensions are illustrative."
-  ],
-  "sources": [
+  id: 'border_cave_lebombo',
+  title: 'Border Cave',
+  anchor: [31.99050249,-27.02036228],
+  heading: 90,
+  description: 'Border Cave: a very wide, low rock shelter in the Lebombo scarp with a dusty floor and a wooden walkway with railings across it.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -12.5,
+    z: -33,
+    step: 6,
+    nx: 10,
+    h: [3.4,3.7,3.7,3.7,3.6,3.2,2.9,2.8,2.8,2.8,2.9,3.1,3.1,3.1,3,2.7,2.4,2.3,2.2,2.1,2.3,2.4,2.4,2.4,2.4,2.2,2.1,1.9,1.7,1.4,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.5,1.1,0.8,1,1,1,1,1,1,1,0.8,0.5,0.1,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.1,-0.2,-0.6,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.6,-0.9,-1.3,-1.8,-1.8,-1.6,-1.5,-1.5,-1.6,-1.7,-2,-2.3,-2.7,-3.2,-3.2,-2.9,-2.6,-2.6,-2.9,-3.1,-3.4,-3.8,-4.1,-4.7,-4.6,-4.3,-3.9,-3.8,-4.1,-4.5,-4.8,-5.1,-5.5,-6.4,-6.4,-6,-5.6,-5.5,-5.5,-5.6,-5.8,-6.2,-6.5,-8.2,-8.1,-7.7,-7.4,-7.1,-6.9,-6.8,-6.9,-7.2,-7.6]
+  }
+};
+
+const design = {
+  front: 0,
+  tone: { base: '7d6d5c', wall: '7d6d5c', roof2: '55643a' },
+  mat: { base: 'stone_basalt_raw' },
+  masses: [],
+  parts: [
     {
-      "url": "https://qualla.com/a/border-cave-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "A west-facing shelter in the Lebombo Mountains holds one of Africa's longest human records, including grass beds, a counting bone, and a child laid to rest with care. Preserved grass beds on ash."
+      t: 'cave',
+      at: [0,0],
+      toward: [-1,0],
+      w: 32,
+      h: 7.5,
+      arch: 3.2,
+      skew: 0.2,
+      wide: 58,
+      high: 17,
+      depth: 13,
+      batter: 0.15,
+      taper: 0.7,
+      beds: 0.5,
+      rough: 0.6,
+      color: '7d6d5c',
+      stain: '4e453d',
+      cap: '55643a',
+      floor: 'b39b7c',
+      seed: 6
     },
     {
-      "url": "https://www.openstreetmap.org/node/4976668322",
-      "license": "ODbL 1.0 © OpenStreetMap contributors. Protomaps Qualla archive z15, sequence 123645, 2026-10-21. Element revisions unavailable.",
-      "facts": "Archaeological site mapped against the western escarpment."
+      t: 'rods',
+      lines: [
+        [[-7,1.1,-14],[-4,1.1,-7],0.09],
+        [[-4,1.1,-7],[-4.5,1.1,2],0.09],
+        [[-4.5,1.1,2],[-3,1.1,9],0.09],
+        [[-3,1.1,9],[-6,1.1,15],0.09],
+        [[-7,0.55,-14],[-4,0.55,-7],0.06],
+        [[-4,0.55,-7],[-4.5,0.55,2],0.06],
+        [[-4.5,0.55,2],[-3,0.55,9],0.06],
+        [[-3,0.55,9],[-6,0.55,15],0.06],
+        [[-7,-0.6,-14],[-7,1.15,-14],0.08],
+        [[-6.4,-0.6,-12.6],[-6.4,1.15,-12.6],0.08],
+        [[-5.8,-0.6,-11.2],[-5.8,1.15,-11.2],0.08],
+        [[-5.2,-0.6,-9.8],[-5.2,1.15,-9.8],0.08],
+        [[-4.6,-0.6,-8.4],[-4.6,1.15,-8.4],0.08],
+        [[-4,-0.6,-7],[-4,1.15,-7],0.08],
+        [[-4.1,-0.6,-5.2],[-4.1,1.15,-5.2],0.08],
+        [[-4.2,-0.6,-3.4],[-4.2,1.15,-3.4],0.08],
+        [[-4.3,-0.6,-1.5999999999999996],[-4.3,1.15,-1.5999999999999996],0.08],
+        [[-4.4,-0.6,0.20000000000000018],[-4.4,1.15,0.20000000000000018],0.08],
+        [[-4.5,-0.6,2],[-4.5,1.15,2],0.08],
+        [[-4.2,-0.6,3.4],[-4.2,1.15,3.4],0.08],
+        [[-3.9,-0.6,4.8],[-3.9,1.15,4.8],0.08],
+        [[-3.6,-0.6,6.2],[-3.6,1.15,6.2],0.08],
+        [[-3.3,-0.6,7.6],[-3.3,1.15,7.6],0.08],
+        [[-3,-0.6,9],[-3,1.15,9],0.08],
+        [[-3.6,-0.6,10.2],[-3.6,1.15,10.2],0.08],
+        [[-4.2,-0.6,11.4],[-4.2,1.15,11.4],0.08],
+        [[-4.8,-0.6,12.6],[-4.8,1.15,12.6],0.08],
+        [[-5.4,-0.6,13.8],[-5.4,1.15,13.8],0.08]
+      ],
+      color: '8a6644',
+      slot: 'paint',
+      near: 1
+    },
+    { t: 'wall', path: [[-7,-14],[-4,-7],[-4.5,2],[-3,9],[-6,15]], h: 0.25, thick: 1.6, color: '7a5c40' },
+    {
+      t: 'rods',
+      lines: [
+        [[-8.5,-0.8,-16],[-8.5,3.2,-16],0.06],
+        [[-8.5,-0.8,-13.85],[-8.5,3.2,-13.85],0.06],
+        [[-8.5,-0.8,-11.7],[-8.5,3.2,-11.7],0.06],
+        [[-8.5,-0.8,-9.55],[-8.5,3.2,-9.55],0.06],
+        [[-8.5,-0.8,-7.4],[-8.5,3.2,-7.4],0.06],
+        [[-8.5,-0.8,-5.25],[-8.5,3.2,-5.25],0.06],
+        [[-8.5,-0.8,-3.1000000000000014],[-8.5,3.2,-3.1000000000000014],0.06],
+        [[-8.5,-0.8,-0.9500000000000011],[-8.5,3.2,-0.9500000000000011],0.06],
+        [[-8.5,-0.8,1.1999999999999993],[-8.5,3.2,1.1999999999999993],0.06],
+        [[-8.5,-0.8,3.349999999999998],[-8.5,3.2,3.349999999999998],0.06],
+        [[-8.5,-0.8,5.5],[-8.5,3.2,5.5],0.06],
+        [[-8.5,-0.8,7.649999999999999],[-8.5,3.2,7.649999999999999],0.06],
+        [[-8.5,-0.8,9.799999999999997],[-8.5,3.2,9.799999999999997],0.06],
+        [[-8.5,-0.8,11.95],[-8.5,3.2,11.95],0.06],
+        [[-8.5,-0.8,14.099999999999998],[-8.5,3.2,14.099999999999998],0.06],
+        [[-8.5,-0.8,16.25],[-8.5,3.2,16.25],0.06]
+      ],
+      color: '8d9092',
+      slot: 'paint',
+      near: 1
+    },
+    {
+      t: 'rods',
+      lines: [
+        [[-8.5,1.2,-16],[-8.5,1.2,16.3],0.04],
+        [[-8.5,2.2,-16],[-8.5,2.2,16.3],0.04],
+        [[-8.5,3.1,-16],[-8.5,3.1,16.3],0.04]
+      ],
+      color: '8d9092',
+      slot: 'paint',
+      near: 1
     }
   ],
-  "camera": [
-    0.33,
-    0.28
-  ]
+  bury: 1.14
 };
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_sandstone_raw",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-import { abox, extrude, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
-// Local metres. Profiles run from the bottom up with two horizontal radii.
-export function build(out, level) {
- const L=level,S=(a,b,c,d)=>[a,b,c,d][L],tau=2*Math.PI,cos=Math.cos,sin=Math.sin;
- const shade=(color,f=1)=>rgb(color).map(v=>Math.min(1,v*f))
- function box(x,y,z,w,h,d,c,slot='wall'){
-   abox(out,slot,[x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],shade(c))
- }
- function profile(x,z,bands,c,n=8,jitter=0,slot='wall',phase=0){
-   const rings=bands.map(([y,a,b=a,u=0,v=0],j)=>Array.from({length:n},(_,i)=>{
-     const t=phase+tau*i/n,k=1+jitter*(.6*sin(3*t+x)+.3*cos(5*t-z)+.1*cos(j+t*2))
-     return [x+u+a*k*cos(t),y,z+v+b*k*sin(t)]
-   }))
-   for(let i=0;i<n;i++){
-     const k=(i+1)%n
-     for(let j=1;j<rings.length;j++){
-       const a=rings[j-1],b=rings[j],v=shade(Array.isArray(c)?c[(j-1)%c.length]:c,1+jitter*cos(3*i))
-       tri(out,slot,a[i],b[i],b[k],v);tri(out,slot,a[i],b[k],a[k],v)
-     }
-     if(i>0&&i<n-1){
-       const a=rings[0],b=rings.at(-1)
-       tri(out,slot,a[0],a[i],a[k],shade(Array.isArray(c)?c[0]:c))
-       tri(out,slot,b[0],b[k],b[i],shade(Array.isArray(c)?c[(rings.length-2)%c.length]:c))
-     }
-   }
- }
- function rock(x,y,z,a,h,b,c,n=S(5,8,11,16),j=.14){
-   profile(x,z,[[y,a*.92,b*.87],[y+.52*h,a,b],[y+.86*h,a*.79,b*.8,a*.07],[y+h,a*.42,b*.36]],c,n,j)
- }
- function beam(p,q,r,c,slot='wall'){
-   const [dx,dy,dz]=q.map((v,i)=>v-p[i]),d=Math.hypot(dx,dy,dz)
-   if(d<.00001)return
-   const a=Math.atan2(dz,dx),u=[-sin(a),0,cos(a)],v=[dy*cos(a)/d,-Math.hypot(dx,dz)/d,dy*sin(a)/d]
-   const ring=b=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>b.map((a,i)=>a+r*(s*u[i]+t*v[i])))
-   const A=ring(p),B=ring(q)
-   for(let i=0;i<4;i++){let k=(i+1)%4;quad4(out,slot,A[i],A[k],B[k],B[i],rgb(c))}
-   quad4(out,slot,...A.reverse(),rgb(c));quad4(out,slot,...B,rgb(c))
- }
-
-const [w,h,d,exponent,lean,seed,pale,tone,deep]=[20,6,14,.48,.13,3,'886d53','645043','3d332c']
- // A vaulted shell with a continuous soffit, shoulders, outer brow and buried returns.
- const n=S(12,24,48,80),rows=S(3,5,9,16)
- const vertex=(i,j,outer)=>{
-  const t=i*Math.PI/n,f=j/rows,co=cos(t),si=sin(t)
-  const facet=.032*sin(7*t+seed)+.017*cos(11*t-f*2)+.006*sin(23*t+f*3+seed)
-  const x=w*(co*(outer?1.93-.3*f:1-.36*f)*(1+facet)+.052*sin(4*t+seed)+lean*si)
-  const y=h*(Math.pow(si,exponent)*(outer?1.37-.16*f:1-.43*f)*(1+facet)+.076)-h*(si<.001?.25:0)
-  const z=d*(-f+.021*sin(8*t+f*1.2+seed)+.02*cos(t*5+f)+(outer?.05-.32*f:0))
-  return [x,y,z]
- }
- const patch=(a,b,c,d,color,f=1)=>{
-  tri(out,'wall',a,c,b,shade(color,f));tri(out,'wall',a,d,c,shade(color,f*.974))
- }
- for(let i=0;i<n;i++){
-  for(let j=0;j<rows;j++){
-    const a=(u,v,k)=>vertex(i+u,j+v,k), variation=1+.082*cos(41*i+seed+j)
-    patch(a(0,0,1),a(1,0,1),a(1,1,1),a(0,1,1),pale,variation)
-    patch(a(0,0,0),a(0,1,0),a(1,1,0),a(1,0,0),deep,variation*(1-j/rows*.64))
-    if(j===0)patch(a(0,0,0),a(1,0,0),a(1,0,1),a(0,0,1),tone,variation)
-    if(j===rows-1)patch(a(0,1,0),a(0,1,1),a(1,1,1),a(1,1,0),deep)
-    if(!i)patch(a(0,0,0),a(0,0,1),a(0,1,1),a(0,1,0),deep)
-    if(i===n-1)patch(a(1,0,0),a(1,1,0),a(1,1,1),a(1,0,1),deep)
-  }
- }
- rock(0,-.18*h,-d*.91,1.13*w,h*1.16,d*.45,'372c25',S(7,12,21,36),.048)
- profile(0,0,[[-.19*h,1.78*w,d*1.18],[.009*h,1.67*w,d*1.07],[.06*h,1.3*w,d*.94]],deep,S(10,18,28,54),.073)
- for(let s of [-1,1]){
-  for(let i=0;i<S(2,6,13,24);i++){
-   const t=i/S(2,6,13,24)
-   rock(s*w*(1.47-.29*t),h*(t*.64-.19),d*(.07+.09*cos(7*t)),w*(.53-.15*t),h*(.48+.09*sin(14*t)),.25*d,i%3?pale:tone,S(5,7,10,15),.16)
-  }
- }
- if(L)for(let i=0;i<S(0,10,41,110);i++){
-   const u=.034+.109*(.55+.45*sin(i*13))
-   rock(w*(.76+cos(9*i)*.41)*(i%2?-1:1),.02*h,d*(.43+.33*cos(i*4)),w*u,h*u,d*u,i%2?pale:tone,S(0,4,6,9))
- }
-
- for(let j=0;j<S(2,5,10,18);j++){
-   const t=j/S(2,5,10,18)
-   rock(0,7.32+t*4,-6,34-4*t,1.8,13-t*2,j%2?pale:'634f44',S(6,12,32,68),.11)
- }
- // A guarded viewing walk runs along the exposed floor of the shelter.
- box(0,.15,2.7,25,.37,2.38,'65594b')
- if(L)for(let s of [-1,1]){
-   for(let k=-7;k<=7;k++)box(k*1.75,.48,2.7+s*1.12,.08,1.12,.08,'302f2c')
-   for(let y of [.62,1.57])box(0,y,2.7+s*1.12,24.69,.064,.091,'423c36')
-   if(L>1)for(let i=-91;i<=91;i++)if(i%13)box(i*1.75/13,.67,2.7+s*1.12,.022,.914,.024,'413c33')
- }
- if(L>1)for(let k=-62;k<=62;k++)box(k*.2,.51,2.7,.192,.061,2.36,k%3?'6d5e4e':'78664f')
-
-
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

@@ -1,11 +1,7 @@
 # Barbegal aqueduct and mills
 
-Barbegal's twin runs of ruined wheel pits and cross walls stepping down the hillside, with the broken headrace at the top.
+Ruins of a Roman aqueduct and of the flour mills that it drove. A tall broken wall with round arches leads to a rock edge, and below it two flights of eight chambers step down the hill.
 
-Qualla barbegal-aqueduct-and-mills-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sp/spg/barbegal_aqueduct_and_mills/models/generate.mjs`, then import and rebuild runtime levels with `--ids=barbegal_aqueduct_and_mills`.
-
-## Exterior revision
-
-The surviving stonework is fractured, pale and irregular with short uneven courses and damaged crests. Dark recesses distinguish standing walls from the floor. The photograph constrains the rough, broken limestone masonry. Retain the paired stepped runs of eight mill bays at the model location. Separate aqueduct arches are outside this footprint. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sp/spg/barbegal_aqueduct_and_mills/models/generate.mjs`, then import and rebuild runtime levels with `--ids=barbegal_aqueduct_and_mills`.

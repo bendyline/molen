@@ -1,97 +1,1064 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Tomb of Daniel: The shrine of the Tomb of Daniel in Susa: a tall white cone built in stepped, toothed tiers above a low courtyard building with pointed arches in blue tile and two slender minarets.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "tomb_of_daniel",
-  "title": "Tomb of Daniel",
-  "description": "Daniel’s shrine at Susa, with a white stepped conical spire rising above a courtyard facade.",
-  "anchor": [
-    48.24394376,
-    32.19044846
-  ],
-  "heading": -4,
-  "estimates": [
-    "Offset from the story by -21 m east and -19 m south using the mapped reference. Local X heads -4 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/tomb-of-daniel-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Tomb of Daniel article coordinate 48.244166666667,32.190277777778. Tomb of Daniel"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=9810623",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Tomb of Daniel."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/378357183",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184750446015, آرامگاه دانیال نبی bounds -21, -19, -21, -19 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/378357183",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184750446015, building bounds -34, -33, -6, -3 m in local east and south offsets from story."
-    }
-  ],
-  "footprint": [
-    28,
-    29
-  ]
+export const site = {
+  id: 'tomb_of_daniel',
+  title: 'Tomb of Daniel',
+  anchor: [48.24394376,32.19044846],
+  heading: -4,
+  description: 'The shrine of the Tomb of Daniel in Susa: a tall white cone built in stepped, toothed tiers above a low courtyard building with pointed arches in blue tile and two slender minarets.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-b(0,-.72,0,26,7.7,23,P);b(0,6.95,0,26.6,.45,23.63,W);b(0,0,11,7.63,9.7,4,C('438295'));b(0,0,13,4.86,7.46,.44,K);let n=d?17:8;for(let i=0;i<n;i++){let t=i/n,r=6.3*(1-t)+.35,y=7.17+t*18;l(0,-2,[[y,r],[y+18/n+.06,r*.795]],W,'stone',d?16:9,i*.193)}for(let s of sides)for(let i=0;i<3;i++){let x=s*(5.5+2.96*i);b(x,.46,11.46,2.19,4.76,.22,G);if(d>1)for(let j=0;j<9;j++)b(x,.79+j*.44,11.61,2.29,.085,.15,A)}
-  function exteriorDetails(){
-    b(0,24.876,-2,.11,2.338,.11,A,'steel')
-    for(let s of sides)l(s*10.73,8.5,[[6.9,.985],[12.45,.846],[12.84,1.03],[13.57,.751],[14.8,.16]],W,'stone',[5,9,13,21][d])
-    if(d>1)for(let i=1;i<17;i++)for(let j=0;j<16;j++){
-      let a=(j+.5*(i%2))*tau/16,r=6.3*(1-i/17)+.35,y=7.17+i*18/17,w=.19*r
-      l((r-.327)*cos(a),-2+(r-.327)*sin(a),[[y,w],[y+.122,w*1.04],[y+1.18,.066]],j%2?W:C('ddd8c7'),'stone',4,a)
-    }
-  }
-  exteriorDetails();
-  
-}
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    { ring: [[8.25,-12.48],[6.24,-9.09],[-3.03,-14.3],[-12.82,2.5],[-7.23,5.93],[-9.53,9.82],[1.67,16.44],[15.8,-8.16]] }
+  ],
+  parts: []
+};
+
+const design = {
+  front: 6,
+  ground: false,
+  tone: { wall: 'c9b189', trim: 'e9e5da', roof: 'b6a582', base: '9b8a6a', glass: '2c4a5c', door: '3d2c1e', wall2: '3f6f8c' },
+  mat: { wall: 'brick', wall2: 'tile_glazed', roof: 'earth_adobe', trim: 'plaster_lime' },
+  masses: [
+    {
+      of: 'plan',
+      h: 6.4,
+      floors: 1,
+      face: { style: 'islamic', bay: 3.4, w: 2, h: 0.7, glass: '2c4a5c', trim: 'e9e5da' },
+      base: { h: 0.6 },
+      cornice: 'band',
+      corniceColor: '3f6f8c',
+      roof: { type: 'flat', parapet: 0.6, coping: '3f6f8c' }
+    }
+  ],
+  parts: [
+    {
+      t: 'arcade',
+      near: 1,
+      mass: 0,
+      edges: [6],
+      depth: 0.5,
+      thick: 0.4,
+      h: 6.2,
+      bay: 4.6,
+      w: 3.4,
+      open: 5.2,
+      head: 'pointed',
+      color: '3f6f8c',
+      roof: 0
+    },
+    { t: 'front', mass: 0, edge: 6, w: 8, h: 3, shape: 'raised', thick: 0.8, out: 0.5, color: '3f6f8c', trim: 'e9e5da' },
+    { t: 'door', mass: 0, edge: 6, w: 2.6, h: 4.4, head: 'pointed' },
+    {
+      t: 'turned',
+      at: [1,0],
+      layers: [[7,5.4],[8,5.4],[8.02,5],[9.416666666666666,3.96923076923077],[9.436666666666666,4.615384615384616],[10.833333333333334,3.6384615384615384],[10.853333333333333,4.230769230769231],[12.25,3.3076923076923075],[12.27,3.846153846153846],[13.666666666666668,2.976923076923077],[13.686666666666667,3.4615384615384617],[15.083333333333332,2.646153846153846],[15.103333333333332,3.076923076923077],[16.5,2.315384615384615],[16.52,2.692307692307692],[17.916666666666664,1.984615384615385],[17.936666666666664,2.307692307692308],[19.333333333333336,1.6538461538461537],[19.353333333333335,1.923076923076923],[20.75,1.323076923076923],[20.77,1.5384615384615385],[22.166666666666664,0.9923076923076922],[22.186666666666664,1.1538461538461537],[23.583333333333336,0.6615384615384615],[23.603333333333335,0.7692307692307693],[25,0.33076923076923054],[25.6,0.3],[26.4,0.05]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 8
+    },
+    { t: 'turned', at: [5.5,0], layers: [[8,1],[9.770833333333334,0.03]], color: 'e9e5da', slot: 'trim', n: 4, near: 1 },
+    {
+      t: 'turned',
+      at: [4.897114317029974,2.2499999999999996],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.2500000000000004,3.8971143170299736],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.0000000000000002,4.5],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.2499999999999991,3.8971143170299745],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.8971143170299745,2.2499999999999996],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-3.5,5.51091059616309e-16],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.8971143170299736,-2.2500000000000004],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.2500000000000022,-3.8971143170299736],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.9999999999999992,-4.5],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.2500000000000004,-3.8971143170299736],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.897114317029972,-2.250000000000002],
+      layers: [[8,1],[9.770833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [5.012307278431515,1.0750944950412402],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.9372127833902746,2.9372127833902746],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.07509449504124,4.012307278431515],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.07509449504124066,4.012307278431515],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.9372127833902746,2.9372127833902746],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-3.012307278431514,1.0750944950412413],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-3.012307278431515,-1.0750944950412384],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.937212783390275,-2.9372127833902746],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.07509449504123955,-4.012307278431515],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.075094495041238,-4.012307278431515],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.937212783390274,-2.937212783390275],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [5.012307278431515,-1.0750944950412398],
+      layers: [[9.416666666666666,0.9230769230769232],[11.1875,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.807692307692308,0],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.297558268256132,1.9038461538461535],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.903846153846154,3.2975582682561315],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.0000000000000002,3.807692307692308],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.9038461538461531,3.297558268256132],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.297558268256132,1.9038461538461535],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.807692307692308,4.663078196753384e-16],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.2975582682561315,-1.9038461538461544],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.9038461538461555,-3.297558268256131],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.9999999999999993,-3.807692307692308],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.903846153846154,-3.2975582682561315],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.297558268256131,-1.9038461538461555],
+      layers: [[10.833333333333334,0.8461538461538463],[12.604166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.2921187102524545,1.0696742112978948],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.034641257935484,2.8004434420671256],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.0000000000000002,3.4615384615384612],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.0346412579354833,2.8004434420671256],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.2921187102524545,1.069674211297895],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.2921187102524545,-1.0696742112978959],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.0346412579354842,-2.800443442067125],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.9999999999999993,-3.4615384615384612],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.034641257935483,-2.800443442067126],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.2921187102524545,-1.0696742112978954],
+      layers: [[12.25,0.7692307692307692],[14.020833333333334,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.115384615384615,0],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.5203990978604134,1.831177132141936],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.9627067901681055,2.9629068392272093],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.03729320983189466,2.9629068392272093],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.520399097860413,1.831177132141936],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.1153846153846154,3.8152457973436775e-16],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.5203990978604134,-1.8311771321419354],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.0372932098318941,-2.9629068392272093],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.962706790168105,-2.9629068392272093],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.520399097860413,-1.8311771321419363],
+      layers: [[13.666666666666668,0.6923076923076924],[15.437500000000002,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.633694968201964,0.8557393690383159],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.6277130063483876,2.2403547536537007],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.0000000000000002,2.7692307692307696],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.6277130063483871,2.2403547536537007],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.6336949682019641,0.8557393690383163],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.6336949682019641,-0.8557393690383168],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.6277130063483876,-2.2403547536537007],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.9999999999999994,-2.7692307692307696],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.6277130063483867,-2.240354753653701],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.633694968201964,-0.8557393690383165],
+      layers: [[15.083333333333332,0.6153846153846154],[16.854166666666664,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [3.423076923076923,0],
+      layers: [[16.5,0.5384615384615384],[18.270833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.7133741236443267,1.7133741236443265],
+      layers: [[16.5,0.5384615384615384],[18.270833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.0000000000000002,2.423076923076923],
+      layers: [[16.5,0.5384615384615384],[18.270833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.7133741236443265,1.7133741236443267],
+      layers: [[16.5,0.5384615384615384],[18.270833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-1.423076923076923,2.967413397933971e-16],
+      layers: [[16.5,0.5384615384615384],[18.270833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.713374123644327,-1.7133741236443265],
+      layers: [[16.5,0.5384615384615384],[18.270833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.9999999999999996,-2.423076923076923],
+      layers: [[16.5,0.5384615384615384],[18.270833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.7133741236443263,-1.713374123644327],
+      layers: [[16.5,0.5384615384615384],[18.270833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.9188267213695953,0.7948040518351865],
+      layers: [[17.916666666666664,0.4615384615384616],[19.687499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.7948040518351867,1.9188267213695955],
+      layers: [[17.916666666666664,0.4615384615384616],[19.687499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.20519594816481357,1.9188267213695955],
+      layers: [[17.916666666666664,0.4615384615384616],[19.687499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.9188267213695955,0.7948040518351869],
+      layers: [[17.916666666666664,0.4615384615384616],[19.687499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-0.918826721369596,-0.7948040518351863],
+      layers: [[17.916666666666664,0.4615384615384616],[19.687499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.20519594816481224,-1.918826721369595],
+      layers: [[17.916666666666664,0.4615384615384616],[19.687499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [1.794804051835187,-1.9188267213695955],
+      layers: [[17.916666666666664,0.4615384615384616],[19.687499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.9188267213695953,-0.7948040518351879],
+      layers: [[17.916666666666664,0.4615384615384616],[19.687499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [2.730769230769231,0],
+      layers: [[19.333333333333336,0.3846153846153846],[21.104166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [2.2238386597459474,1.2238386597459476],
+      layers: [[19.333333333333336,0.3846153846153846],[21.104166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [1,1.7307692307692306],
+      layers: [[19.333333333333336,0.3846153846153846],[21.104166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-0.22383865974594763,1.2238386597459476],
+      layers: [[19.333333333333336,0.3846153846153846],[21.104166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-0.7307692307692306,2.119580998524265e-16],
+      layers: [[19.333333333333336,0.3846153846153846],[21.104166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-0.22383865974594785,-1.2238386597459476],
+      layers: [[19.333333333333336,0.3846153846153846],[21.104166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [0.9999999999999997,-1.7307692307692306],
+      layers: [[19.333333333333336,0.3846153846153846],[21.104166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [2.2238386597459474,-1.2238386597459479],
+      layers: [[19.333333333333336,0.3846153846153846],[21.104166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [2.1991120975476846,0.6923076923076923],
+      layers: [[20.75,0.3076923076923077],[22.520833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [1,1.3846153846153848],
+      layers: [[20.75,0.3076923076923077],[22.520833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-0.19911209754768455,0.6923076923076923],
+      layers: [[20.75,0.3076923076923077],[22.520833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-0.19911209754768433,-0.6923076923076925],
+      layers: [[20.75,0.3076923076923077],[22.520833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [0.9999999999999998,-1.3846153846153848],
+      layers: [[20.75,0.3076923076923077],[22.520833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [2.199112097547684,-0.692307692307693],
+      layers: [[20.75,0.3076923076923077],[22.520833333333332,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [2.0384615384615383,0],
+      layers: [[22.166666666666664,0.23076923076923075],[23.937499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [1.5192307692307692,0.8993340731607631],
+      layers: [[22.166666666666664,0.23076923076923075],[23.937499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [0.48076923076923095,0.8993340731607632],
+      layers: [[22.166666666666664,0.23076923076923075],[23.937499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-0.038461538461538325,1.271748599114559e-16],
+      layers: [[22.166666666666664,0.23076923076923075],[23.937499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [0.4807692307692303,-0.899334073160763],
+      layers: [[22.166666666666664,0.23076923076923075],[23.937499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [1.5192307692307692,-0.8993340731607631],
+      layers: [[22.166666666666664,0.23076923076923075],[23.937499999999996,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [1.5995560487738423,0.34615384615384615],
+      layers: [[23.583333333333336,0.15384615384615385],[25.354166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [1,0.6923076923076924],
+      layers: [[23.583333333333336,0.15384615384615385],[25.354166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [0.4004439512261577,0.34615384615384615],
+      layers: [[23.583333333333336,0.15384615384615385],[25.354166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [0.40044395122615783,-0.34615384615384626],
+      layers: [[23.583333333333336,0.15384615384615385],[25.354166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [0.9999999999999999,-0.6923076923076924],
+      layers: [[23.583333333333336,0.15384615384615385],[25.354166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [1.599556048773842,-0.3461538461538465],
+      layers: [[23.583333333333336,0.15384615384615385],[25.354166666666668,0.03]],
+      color: 'e9e5da',
+      slot: 'trim',
+      n: 4,
+      near: 2
+    },
+    { t: 'finial', at: [1,26.3,0], h: 2.6, kind: 'spire' },
+    {
+      t: 'minaret',
+      at: [-0.5,15.6],
+      r: 0.75,
+      h: 12.5,
+      balconies: 1,
+      color: '3f6f8c',
+      top: 'onion',
+      topColor: '3d8f93',
+      near: 1
+    },
+    {
+      t: 'minaret',
+      at: [14.4,-7],
+      r: 0.75,
+      h: 12.5,
+      balconies: 1,
+      color: '3f6f8c',
+      top: 'onion',
+      topColor: '3d8f93',
+      near: 1
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

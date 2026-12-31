@@ -1,11 +1,7 @@
 # Lissan House
 
-Lissan House — 3-level study with chimneys.
+Lissan House near Cookstown, County Tyrone, the Staples family home: a long three-storey cream rendered house with a low slate hipped roof and tall white chimneys, a rounded single-storey bay in the middle of the garden front and lower stone service ranges behind.
 
-Qualla lissan-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gce/lissan_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lissan_house`.
-
-## Exterior revision
-
-A long pale three-tier range with sparse dark rectangular windows, a charcoal hipped roof and tall stacks. Scaffolding obscures much of the lower entrance. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gce/lissan_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lissan_house`.

@@ -1,11 +1,7 @@
 # Western Pacific Railroad Museum
 
-Western Pacific Railroad Museum — Long steel-framed upper panes run in a repeated row along the train hall facing the tracks.
+The former Western Pacific diesel shop at Portola, a long white metal shed with tall many-paned windows, with the collection on the tracks beside it: the orange and silver streamlined diesel, a red caboose and a black rotary snowplow.
 
-Qualla western-pacific-railroad-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9r/9r4/western_pacific_railroad_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=western_pacific_railroad_museum`.
-
-## Exterior revision
-
-Long steel-framed upper panes run in a repeated row along the train hall facing the tracks. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9r/9r4/western_pacific_railroad_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=western_pacific_railroad_museum`.

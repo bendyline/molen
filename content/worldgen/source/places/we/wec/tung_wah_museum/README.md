@@ -1,11 +1,7 @@
 # Tung Wah Museum
 
-Tung Wah Museum — Red round entrance columns flank a dark door under a wide gold-framed lintel.
+The Tung Wah Museum in Kwong Wah Hospital, Hong Kong: the old 1911 hall, one storey of grey brick under a broad Chinese tiled roof with a decorated ridge, its open entrance porch framed by red columns with name boards above.
 
-Qualla tung-wah-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/tung_wah_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tung_wah_museum`.
-
-## Exterior revision
-
-Red round entrance columns flank a dark door under a wide gold-framed lintel. Slim gold vertical bands repeat to either side. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/tung_wah_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tung_wah_museum`.

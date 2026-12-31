@@ -1,217 +1,190 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Fort São Tiago da Barra: Fort São Tiago da Barra, the 1629 fort that guarded the entrance to the Inner Harbour of Macau, now with the white tile-roofed Pousada de São Tiago built on top: a high ivy-grown stone wall toward the road, terraces above it, arcaded white wings and the small chapel of Saint James.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "fort_sao_tiago_da_barra",
-  "title": "Fort São Tiago da Barra",
-  "anchor": [
-    113.5307,
-    22.1826886
-  ],
-  "heading": 84,
-  "footprint": [
-    47,
-    64
-  ],
-  "description": "Fort São Tiago da Barra — fort hotel with terracotta roofs rising behind a dark stone retaining wall.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
+  id: 'fort_sao_tiago_da_barra',
+  title: 'Fort São Tiago da Barra',
+  anchor: [113.5307,22.1826886],
+  heading: 84,
+  description: 'Fort São Tiago da Barra, the 1629 fort that guarded the entrance to the Inner Harbour of Macau, now with the white tile-roofed Pousada de São Tiago built on top: a high ivy-grown stone wall toward the road, terraces above it, arcaded white wings and the small chapel of Saint James.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
     {
-      "url": "https://qualla.com/a/fort-sao-tiago-da-barra-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Built in 1629 to guard Macau's inner anchorage, Fort São Tiago da Barra stood watch over the Pearl River approaches for centuries — and its patron saint, legend says, still walks the ramparts at night."
+      ring: [[-7.24,18.65],[6.85,24.85],[37.02,15.51],[35.93,7.34],[20.85,7.97],[13.05,5.49],[12.8,-5.38],[41.15,-13.24],[40.74,-25.24],[-25.47,-14.13],[-40.39,14.06],[-15.33,18.91],[-15.91,24.41],[-7.44,25.85]]
+    }
+  ],
+  parts: [],
+  ground: {
+    x: -44.5,
+    z: -29.5,
+    step: 6,
+    nx: 16,
+    h: [6.2,7,7.8,8.5,8.9,9.4,9.7,9.3,8.9,8.3,6.5,4.7,2.8,0.9,-1,-2.9,2.9,3.8,4.7,5.5,6.2,6.8,7.3,7,6.7,6.1,4.5,2.9,1.2,-0.6,-2.4,-4.1,-0.3,0.6,1.6,2.6,3.5,4.3,4.9,4.7,4.6,4,2.6,1.2,-0.3,-1.8,-3.4,-4.9,-1.6,-0.8,0.1,0.9,1.7,2.5,2.9,2.8,2.6,2,0.7,-0.5,-1.8,-3,-4.4,-5.7,-2.8,-2,-1.2,-0.4,0.4,1.2,1.5,1.4,1.2,0.6,-0.4,-1.5,-2.6,-3.8,-5,-6.3,-4,-3.3,-2.5,-1.7,-0.9,0,0.2,0,-0.2,-0.8,-1.5,-2.4,-3.4,-4.4,-5.5,-6.5,-3.7,-3.3,-2.8,-2.3,-1.7,-1.1,-1.1,-1.3,-1.6,-2,-2.6,-3.2,-4,-5,-6,-6.8,-3.5,-3.3,-3.1,-2.8,-2.4,-2,-2.1,-2.4,-2.6,-3,-3.5,-4,-4.6,-5.4,-6.2,-6.9,-3.4,-3.4,-3.4,-3.3,-3.2,-3,-3.2,-3.4,-3.6,-3.9,-4.3,-4.7,-5.2,-5.7,-6.3,-6.8,-3.2,-3.5,-3.7,-3.7,-3.8,-3.8,-3.9,-4.1,-4.3,-4.7,-5.1,-5.4,-5.7,-6,-6.3,-6.8,-3.1,-3.6,-4,-4.2,-4.4,-4.5,-4.4,-4.3,-4.4,-4.7,-5.1,-5.5,-5.9,-6.3,-6.6,-7]
+  }
+};
+
+const design = {
+  front: 1,
+  tone: { wall: 'f1eee6', wall2: '71873f', trim: 'f4f1ea', roof: 'b8674a', base: '8b8170', glass: '3c4348', door: '4a3428' },
+  mat: { wall: 'stucco', wall2: 'shingle_cedar', trim: 'plaster_lime', roof: 'tile_ceramic', base: 'stone_drywall' },
+  masses: [
+    {
+      of: 'plan',
+      h: 5,
+      floors: 1,
+      slot: 'base',
+      color: '8b8170',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.95, coping: 'b5a88f', color: 'b7a283' }
     },
     {
-      "url": "https://www.openstreetmap.org/way/484946408",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -26, -60, 29, 19 m from story point. Mapped height 25.3 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
+      of: { rect: [8.5,-15,61,9.6,-9.5] },
+      y: 4.9,
+      h: 7.2,
+      floors: 2,
+      face: {
+        style: 'arched',
+        bay: 4.4,
+        w: 3,
+        h: 0.7,
+        sillAt: 0.12,
+        lights: [3,2],
+        surround: 'arch',
+        frame: '4a4238',
+        trim: 'f6f3ec'
+      },
+      faces: { "2": { style: 'cottage', bay: 4.4, w: 1.1 } },
+      cornice: 'simple',
+      roof: { type: 'hip', pitch: 21, over: 0.6, trim: 'e8e2d4' }
+    },
+    {
+      of: { rect: [-22.6,2.6,17.6,11.6,-28] },
+      y: 4.9,
+      h: 4,
+      floors: 1,
+      face: {
+        style: 'arched',
+        bay: 4.4,
+        w: 3,
+        h: 0.7,
+        sillAt: 0.12,
+        lights: [3,2],
+        surround: 'arch',
+        frame: '4a4238',
+        trim: 'f6f3ec'
+      },
+      cornice: 'simple',
+      roof: { type: 'hip', pitch: 20, over: 0.6, trim: 'e8e2d4' }
+    },
+    {
+      of: { rect: [26,11.2,19.4,6.8,-4] },
+      y: 4.9,
+      h: 3.8,
+      floors: 1,
+      face: {
+        style: 'arched',
+        bay: 4.4,
+        w: 3,
+        h: 0.7,
+        sillAt: 0.12,
+        lights: [3,2],
+        surround: 'arch',
+        frame: '4a4238',
+        trim: 'f6f3ec'
+      },
+      cornice: 'simple',
+      roof: { type: 'gable', pitch: 22, over: 0.5, trim: 'e8e2d4' }
+    },
+    {
+      of: { rect: [1.4,3.4,5.6,9.4,0] },
+      y: 4.9,
+      h: 4.8,
+      floors: 1,
+      face: { style: 'arched', bay: 4, w: 1, h: 0.42 },
+      faces: { "0": 'blank' },
+      cornice: 'simple',
+      roof: { type: 'gable', pitch: 32, dir: 90, over: 0.2, verge: 'none' }
+    },
+    {
+      of: { ring: [[-15.9,24.3],[-7.5,25.7],[-7.2,16.4],[-15.3,16.7]] },
+      grow: -0.6,
+      h: 7.7,
+      floors: [4.9,2.8],
+      face: { style: 'arched', bay: 3.6, w: 1.4, h: 0.6, rows: { "0": 'blank' } },
+      roof: { type: 'hip', pitch: 20, over: 0.4, trim: 'e8e2d4' }
     }
   ],
-  "wikidata": "Q15955926"
+  parts: [
+    { t: 'relief', mass: 0, edge: 10, x: 4.6, w: 8.4, y: -8, h: 12.2, d: 0.16, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 10, x: 14.4, w: 10.4, y: -8, h: 13.5, d: 0.2, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 10, x: 21.8, w: 4, y: -8, h: 11.6, d: 0.16, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 1, x: 4.6, w: 8.6, y: -8, h: 13.4, d: 0.2, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 1, x: 13.4, w: 8.2, y: -8, h: 12.4, d: 0.16, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 1, x: 21, w: 6.6, y: -8, h: 13.2, d: 0.2, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 1, x: 28, w: 5.6, y: -8, h: 11.4, d: 0.16, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 0, x: 3.6, w: 6.4, y: -8, h: 12.6, d: 0.16, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 0, x: 11.2, w: 7.8, y: -8, h: 13.3, d: 0.2, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 12, x: 4.2, w: 7.6, y: -8, h: 12.8, d: 0.16, slot: 'wall2', color: '71873f' },
+    { t: 'relief', mass: 0, edge: 2, x: 3.8, w: 7, y: -8, h: 12.2, d: 0.16, slot: 'wall2', color: '71873f' },
+    {
+      t: 'front',
+      mass: 4,
+      edge: 0,
+      w: 5.8,
+      h: 3.2,
+      y: 4.6,
+      thick: 0.45,
+      shape: 'baroque',
+      finial: 'cross',
+      finialH: 1.2,
+      holes: [{"x":0,"y":1.4,"w":0.8,"h":1.1}]
+    },
+    { t: 'door', mass: 4, edge: 0, w: 1.5, h: 2.7, surround: 'arch', head: 'round', color: '4a3428' },
+    {
+      t: 'colonnade',
+      mass: 1,
+      edge: 0,
+      y: 0.1,
+      h: 2.8,
+      depth: 2.6,
+      bay: 4.4,
+      r: 0.22,
+      order: 'square',
+      color: 'f4f1ea',
+      rise: 0.6,
+      roofColor: 'b8674a'
+    },
+    {
+      t: 'gate',
+      at: [-34.6,9.2],
+      y: 4.98,
+      deg: -28,
+      w: 4.4,
+      h: 3,
+      thick: 4.4,
+      arches: [{"u":0.5,"w":3.2,"h":2.5,"head":"segment"}],
+      color: 'f1eee6',
+      roof: { type: 'hip', pitch: 24, over: 0.35, color: 'd9d4c8' }
+    },
+    { t: 'door', mass: 0, edge: 13, w: 2.2, h: 3, y: -4.6, head: 'round', surround: 'arch', color: '2d2723' },
+    { t: 'chimneys', from: 10, at: [[-10,-12.6,15.4,1,1],[24,-18,15.4,1,1]], color: 'f1eee6', pots: 0 }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const mesh=out;
-  let faces=0;
-  const stockLimit=[1000,4000,16000,64000][d];
-  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
-  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
-  const room=cost=>faces+cost<=stockLimit;
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const bodyHue=rgb("ede7db"),edgeHue=rgb("5d584c");
-
-  const w=23.5,b=32,c=bodyHue;
-  function section(x,z,X,Z,t,H,scar=0,portal=false){
-    const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
-    let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
-    for(let j=0;j<k;j++){
-      let u=L*((j+.5)/k-.5),h=H*(1-scar*(.46+.46*Math.sin(j*2.8+x*.41+Z*.15)));
-      band('wall',F,u,L/(2*k),0,h,edgeHue,t,-t);
-      if(d&&scar)band('trim',F,u+.02,L*.44/k,h-.08,h+.16+Math.abs(Math.sin(j))*.21,c,t*.89,-t*.86);
-      if(d>1&&scar)for(let v of [-1,1])band('trim',F,u+v*.22*L/k,L*.14/k,h+.11,h+.37+(j%3)*.11,stone,t*.62,-t*.64);
-    }
-    if(!scar&&d){
-      band('trim',F,0,L/2,H-.36,H+.08,c,t+.14,-t-.14);
-      if(portal)arch(F,0,.16,Math.min(2.26,L*.18),H*.78,shade,'door',t+.16);
-      const count=Math.ceil(L/5);
-      for(let j=0;j<count;j++){
-        const u=(j*2+1-count)*L/(2*count);
-        if(portal&&Math.abs(u)<3)continue;
-        band('door',F,u,.23,H*.47,H*.71,shade,t+.08,t-.11);
-        if(d>1)band('trim',F,u,.38,H*.44,H*.47,light,t+.13,t-.1);
-      }
-    }
-  }
-  function ring(points,t,h,scar=.54,start=0){
-    for(let j=start;j<points.length;j++)section(...points[j],...points[(j+1)%points.length],t,h*(1+.063*Math.sin(j*4.6)),scar);
-  }
-  function round(X,Z,r,n=12,phase=0){
-    return Array.from({length:n},(_,j)=>[X+r*Math.sin(j*2*Math.PI/n+phase),Z+r*Math.cos(j*2*Math.PI/n+phase)]);
-  }
-  function keep(x,z,X,Z,H,sc=.17){
-    ring([[x-X,z+Z],[x+X,z+Z],[x+X,z-Z],[x-X,z-Z]],.78,H,sc,1);
-    section(x-X-.15,z+Z,x+X+.15,z+Z,.89,H,0,true);
-  }
-  function range(x,z,X,Z,h,p,rc=tile){
-    box('wall',x,z,X,Z,0,h,bodyHue);
-    hip(out,'roof',x,z,h+.03,p,X+.28,Z+.28,Math.max(.14,X-Z*.78),Math.max(.12,Z-X*.78),rc);
-    if(d)for(let [F,u] of walls(x,z,X,Z)){
-      const nBay=Math.max(1,Math.ceil(u/2.4));
-      for(let j=0;j<nBay;j++)windowBay(F,u*(2*j+1-nBay)/nBay,h*.19,Math.min(.72,u*.48/nBay),h*.56,false);
-    }
-  }
-  function rubble(x,z,X,Z,h){
-    if(!d)return;
-    for(let j=0;j<(d===3?26:12);j++){
-      const xx=x+X*Math.sin(j*2.614),zz=z+Z*Math.cos(j*1.57+.8);
-      hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
-    }
-  }
-  section(-22,28,23,28,2.2,12,0,true);section(-22,28,-22,-21,1.87,10,.08);range(2,-7,17,18,18,6);range(-11,16,7.31,9,14,5);
-  function exteriorDetails(){
-  if(d)for(let i=-20;i<=20&&room(24);i++){
- let q=Math.sin(5.57*i);
- box('wall',i,30.22,.42,.13,8.92+.84*q,11.94,i%3?edgeHue:rgb('4f5836'));
- box('wall',i,30.24,.363,.14,5.82+1.24*q,8.85+.84*q,i%4?edgeHue:rgb('54613d'));
-}
-  }
-  exteriorDetails();
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

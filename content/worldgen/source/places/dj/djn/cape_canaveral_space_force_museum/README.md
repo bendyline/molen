@@ -1,11 +1,7 @@
 # Cape Canaveral Space Force Museum
 
-Cape Canaveral Space Force Museum — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The Space Force Museum at Launch Complex 26 on Cape Canaveral: a plain white exhibit hall and the old launch blockhouse, and on the grounds a dark blue U.S. Air Force switching engine, the red Gemini-Titan white room, a Delta IV booster core on its side, a globe-shaped antenna housing and a black Gemini capsule.
 
-Qualla cape-canaveral-space-force-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/cape_canaveral_space_force_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cape_canaveral_space_force_museum`.
-
-## Exterior revision
-
-The launch complex occupies an open strip along straight service routes. Keep the small mapped structure at this pin without adding an upright rocket against its side. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited image in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/cape_canaveral_space_force_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cape_canaveral_space_force_museum`.

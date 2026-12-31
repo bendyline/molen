@@ -1,11 +1,7 @@
 # Sunspot Solar Observatory
 
-Sunspot Solar Observatory — Aerial view above the trees shows the tall tapering white observatory tower and separate lower domed structure.
+The Dunn Solar Telescope at Sunspot on Sacramento Peak: a tall white tower that tapers from a broad round foot to a small square platform, its upper part cut by flat faces, with a railing and a little domed turret at the edge, and a plain white building with a rust-brown gate at its foot.
 
-Qualla sunspot-solar-observatory-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9t/9tu/sunspot_solar_observatory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sunspot_solar_observatory`.
-
-## Exterior revision
-
-Aerial view above the trees shows the tall tapering white observatory tower and separate lower domed structure. Lower walls are concealed. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9t/9tu/sunspot_solar_observatory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sunspot_solar_observatory`.

@@ -1,11 +1,7 @@
 # The Outsiders House Museum
 
-The Outsiders House Museum — 1-level study with gable, veranda.
+The Outsiders House in Tulsa: a small white clapboard bungalow with a low front gable over a deep porch, tapered white posts on brick piers, brackets under the eaves and a second gable behind.
 
-Qualla the-outsiders-house-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y7/the_outsiders_house_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_outsiders_house_museum`.
-
-## Exterior revision
-
-Pale timber bungalow with an open porch and a low front gable. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y7/the_outsiders_house_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_outsiders_house_museum`.

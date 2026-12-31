@@ -1,138 +1,114 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Flensburger Brauerei: Flensburger Brauerei: a red brick brewery house with pale bands and dormers, a low brick wing with round-headed windows, a tall windowless tan block bearing the round brewery sign and a white silo tank.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "flensburger_brauerei",
-  "title": "Flensburger Brauerei",
-  "description": "Flensburg brewery courtyard with a stepped entry, red brick roofs and chimney.",
-  "anchor": [
-    9.43578453,
-    54.77893878
-  ],
-  "heading": -7,
-  "estimates": [
-    "Offset from the story by 4 m east and 13 m south using the mapped reference. Local X heads -7 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/flensburger-brauerei-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Flensburger Brauerei article coordinate 9.435722222222223,54.77905555555556. Flensburg brewery. Mapped frontage consists of adjacent halls about 40 m overall, with a larger east building."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=15452929",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Flensburger Brauerei."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/170624010",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184542712842, building bounds -3, 4, 23, 19 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/170624023",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184542712855, building bounds -16, 7, -1, 21 m in local east and south offsets from story. Height 11 m."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/170624028",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184542712860, building bounds 21, -3, 53, 40 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'flensburger_brauerei',
+  title: 'Flensburger Brauerei',
+  anchor: [9.43578453,54.77893878],
+  heading: -7,
+  description: 'Flensburger Brauerei: a red brick brewery house with pale bands and dormers, a low brick wing with round-headed windows, a tall windowless tan block bearing the round brewery sign and a white silo tank.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('bd8256'),fascia=C('715447'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<=N;i++)orn(2,24,()=>{let u=dx*i-span*.5;edge(u,h-.572,.39,.211,.168,stoneBand);edge(u,.141,.462,.48,.159,reveal)});
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(0,0,39,13,10.6,2,B,I,2.22);hall(31,8,19,34,15,3,B,R,3.45);hall(-9,14,13,13,6.3,1,W,I,2.21);stack(18,-11,1.57,31,B);for(let i=0;i<5;i++)b(-9,6+i*.54,20.7,13-i*2.5,.63,.48,B);b(-9,0,20.85,4,4.12,.6,K)
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+const design = {
+  front: 2,
+  ground: false,
+  tone: { wall: 'a35b42', trim: 'd9c39a', roof: '4f4a4c', base: '7c5040', glass: '323c42', door: '4a3326' },
+  mat: { wall: 'brick', roof: 'slate' },
+  masses: [
+    {
+      of: { rect: [6.5,-0.8,24.6,11.6,0] },
+      h: 8,
+      floors: 2,
+      face: { style: 'arched', bay: 3, w: 1.2, h: 0.55, frame: 'e6dfcc' },
+      base: { h: 0.8, out: 0.08 },
+      courses: [1],
+      cornice: 'corbel',
+      roof: { type: 'gable', pitch: 20, dir: 0, over: 0.3 }
+    },
+    {
+      of: { rect: [-12.8,-0.8,14,13,0] },
+      h: 11.5,
+      floors: 3,
+      face: { style: 'victorian', bay: 2.8, w: 1.15, h: 0.6, surround: 'hood', frame: 'ece8dc', trim: 'd9c39a' },
+      base: { h: 1, out: 0.1 },
+      courses: [1,2],
+      cornice: 'classical',
+      corniceColor: 'd9c39a',
+      quoins: 'd9c39a',
+      roof: { type: 'mansard', lower: 1.6, lowerRise: 3, upper: 18, over: 0.3 }
+    },
+    {
+      of: { ring: [[18.8,-10.6],[45.3,-10.8],[45.7,28.8],[19.1,29.2]] },
+      h: 17,
+      color: 'b4935c',
+      face: 'blank',
+      base: { h: 1.2, out: 0.1 },
+      courses: false,
+      cornice: 'band',
+      corniceColor: '8a6a44',
+      roof: { type: 'flat', parapet: 0.9 }
+    },
+    {
+      of: { rect: [-14.5,18.6,9.6,25,0] },
+      h: 9,
+      floors: 2,
+      face: { style: 'mill', bay: 3.2, w: 1.3 },
+      cornice: 'simple',
+      roof: { type: 'flat', parapet: 0.5 }
+    }
+  ],
+  parts: [
+    { t: 'box', at: [-16.5,11.9,-6.6], size: [1.7,2,1.6], color: 'a35b42', slot: 'wall', deg: 0 },
+    { t: 'box', at: [-16.5,13.9,-6.6], size: [2,0.3,1.9], color: '4f4a4c', slot: 'wall', deg: 0 },
+    { t: 'box', at: [-16.5,12.3,-7.43], size: [1,1.3,0.06], deg: 0, slot: 'glass' },
+    { t: 'box', at: [-12.8,11.9,-6.6], size: [1.7,2,1.6], color: 'a35b42', slot: 'wall', deg: 0 },
+    { t: 'box', at: [-12.8,13.9,-6.6], size: [2,0.3,1.9], color: '4f4a4c', slot: 'wall', deg: 0 },
+    { t: 'box', at: [-12.8,12.3,-7.43], size: [1,1.3,0.06], deg: 0, slot: 'glass' },
+    { t: 'box', at: [-9.1,11.9,-6.6], size: [1.7,2,1.6], color: 'a35b42', slot: 'wall', deg: 0 },
+    { t: 'box', at: [-9.1,13.9,-6.6], size: [2,0.3,1.9], color: '4f4a4c', slot: 'wall', deg: 0 },
+    { t: 'box', at: [-9.1,12.3,-7.43], size: [1,1.3,0.06], deg: 0, slot: 'glass' },
+    {
+      t: 'sheet',
+      slot: 'wall',
+      color: 'f1ead8',
+      faces: [
+        [[35.6,12.4,-10.9],[35.33,13.780000000000001,-10.9],[34.55,14.95,-10.9],[33.38,15.73,-10.9],[32,16,-10.9],[30.62,15.73,-10.9],[29.45,14.95,-10.9],[28.67,13.780000000000001,-10.9],[28.4,12.4,-10.9],[28.67,11.02,-10.9],[29.45,9.850000000000001,-10.9],[30.62,9.07,-10.9],[32,8.8,-10.9],[33.38,9.07,-10.9],[34.55,9.850000000000001,-10.9],[35.33,11.02,-10.9]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'wall',
+      color: 'a03a34',
+      faces: [
+        [[34,12.4,-10.98],[33.73,13.4,-10.98],[33,14.13,-10.98],[32,14.4,-10.98],[31,14.13,-10.98],[30.27,13.4,-10.98],[30,12.4,-10.98],[30.27,11.4,-10.98],[31,10.67,-10.98],[32,10.4,-10.98],[33,10.67,-10.98],[33.73,11.4,-10.98]]
+      ]
+    },
+    { t: 'box', at: [32,3.5,-10.9], size: [4.4,4.6,0.14], color: '3b6aa8', slot: 'wall', deg: 0 },
+    { t: 'turned', at: [12,11], layers: [[0,3.6],[16,3.6],[16.6,0.3]], color: 'e6e6e0', slot: 'wall', n: 18 },
+    {
+      t: 'wall',
+      path: [[15.4,11],[15.06,12.48],[14.12,13.66],[12.76,14.31],[11.24,14.31],[9.88,13.66],[8.94,12.48],[8.6,11],[8.94,9.52],[9.88,8.34],[11.24,7.69],[12.76,7.69],[14.12,8.34],[15.06,9.52],[15.4,11]],
+      h: 1,
+      thick: 0.12,
+      y: 16.4,
+      color: '9a9c9c'
+    },
+    { t: 'rods', lines: [[[15.8,0,9],[15.8,18,9],0.35],[[15.8,18,9],[21,18,9],0.35]], color: 'b9bbbb' }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

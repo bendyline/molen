@@ -1,11 +1,7 @@
 # Peter Roose Homestead
 
-Peter Roose Homestead — Small white pitched-roof house, plain gable end with a single door, light horizontal siding and very sparse windows.
+Small white clapboard cabin with a weathered shingle gable roof, a gray plank door in the gable end, two square windows on the long side and a stovepipe.
 
-Qualla peter-roose-homestead-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c0/c0x/peter_roose_homestead/models/generate.mjs`, then import and rebuild runtime levels with `--ids=peter_roose_homestead`.
-
-## Exterior revision
-
-Small white pitched-roof house, plain gable end with a single door, light horizontal siding and very sparse windows. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/703280723 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c0/c0x/peter_roose_homestead/models/generate.mjs`, then import and rebuild runtime levels with `--ids=peter_roose_homestead`.

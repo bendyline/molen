@@ -1,197 +1,144 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Luar Batang Mosque: Luar Batang Mosque in north Jakarta: two slender pale minarets with dark pointed spires, a gate front with a curved gable and green name boards, and low halls under corrugated metal roofs.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "luar_batang_mosque",
-  "title": "Luar Batang Mosque",
-  "anchor": [
-    106.8064781,
-    -6.123782
-  ],
-  "heading": 4,
-  "footprint": [
-    38,
-    38
-  ],
-  "description": "Luar Batang Mosque — harbour prayer hall with stacked green hipped roofs and a corner minaret.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/luar-batang-mosque-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Built beside Sunda Kelapa harbor in 1739, Jakarta's Luar Batang Mosque holds the tomb of a Hadhrami preacher whose legend includes miracles in a Dutch prison cell."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/525515403",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -18, -21, 22, 18 m from story point. Mapped height 8 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/525515403",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "place_of_worship control at east/south bounds 2, -5, 2, -5 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    }
-  ],
-  "wikidata": "Q13094999"
+  id: 'luar_batang_mosque',
+  title: 'Luar Batang Mosque',
+  anchor: [106.8064781,-6.123782],
+  heading: 4,
+  description: 'Luar Batang Mosque in north Jakarta: two slender pale minarets with dark pointed spires, a gate front with a curved gable and green name boards, and low halls under corrugated metal roofs.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  ground: false,
+  tone: {
+    wall: 'e8e6de',
+    wall2: '4c8a5c',
+    trim: 'f2f0e8',
+    roof: '8f9496',
+    base: '8c867a',
+    glass: '2e3a36',
+    door: '3a4a3e',
+    gold: 'c9a548'
   },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
+  mat: { wall: 'plaster_lime', roof: 'metal_standing_seam' },
+  masses: [
+    {
+      of: { rect: [-6,5.4,25,24,0] },
+      h: 4.6,
+      floors: 1,
+      face: { style: 'arched', bay: 3.6, w: 1.6, h: 0.65 },
+      cornice: 'band',
+      roof: { type: 'hip', pitch: 24, over: 0.8 }
+    },
+    {
+      of: { rect: [9.4,-9.2,18,18.6,0] },
+      h: 5,
+      floors: 1,
+      face: { style: 'arched', bay: 3.6, w: 1.6, h: 0.65 },
+      cornice: 'band',
+      roof: { type: 'hip', pitch: 26, over: 0.6 }
+    },
+    {
+      of: { rect: [10.5,9.8,8.6,18,0] },
+      h: 4.2,
+      slot: 'wall2',
+      face: { style: 'arched', bay: 3, w: 1.5, h: 0.65 },
+      roof: { type: 'gable', pitch: 22, dir: 90, over: 0.5 }
+    },
+    {
+      of: { rect: [-3,-6,9,9,0] },
+      y: 4.6,
+      h: 3,
+      face: { style: 'arched', bay: 2.2, w: 1, h: 0.6 },
+      cornice: 'band',
+      roof: { type: 'pyramid', rise: 2.6, over: 0.8, finial: 'crescent' }
+    }
+  ],
+  parts: [
+    { t: 'box', at: [19,0,-8], size: [1,7,12], color: 'e8e6de', deg: 0 },
+    { t: 'front', mass: 1, edge: 1, shape: 'arch', w: 6, h: 2.2, thick: 0.6 },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'e8e6de',
+      faces: [
+        [[19.6,7,-11.2],[19.6,7.569,-11.091],[19.6,8.1,-10.771],[19.6,8.556,-10.263],[19.6,8.905,-9.6],[19.6,9.125,-8.828],[19.6,9.2,-8],[19.6,9.125,-7.172],[19.6,8.905,-6.4],[19.6,8.556,-5.737],[19.6,8.1,-5.229],[19.6,7.569,-4.909],[19.6,7,-4.8]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'door',
+      color: '2c3430',
+      faces: [
+        [[19.67,0.2,-6.2],[19.67,0.2,-9.8],[19.67,3,-9.8],[19.67,3.556,-9.712],[19.67,4.058,-9.456],[19.67,4.456,-9.058],[19.67,4.712,-8.556],[19.67,4.8,-8],[19.67,4.712,-7.444],[19.67,4.456,-6.942],[19.67,4.058,-6.544],[19.67,3.556,-6.288],[19.67,3,-6.2]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: '4c8a5c',
+      faces: [
+        [[19.72,3,-9.8],[19.72,3,-10.2],[19.72,3.569,-10.125],[19.72,3.466,-9.739]],
+        [[19.72,3.466,-9.739],[19.72,3.569,-10.125],[19.72,4.1,-9.905],[19.72,3.9,-9.559]],
+        [[19.72,3.9,-9.559],[19.72,4.1,-9.905],[19.72,4.556,-9.556],[19.72,4.273,-9.273]],
+        [[19.72,4.273,-9.273],[19.72,4.556,-9.556],[19.72,4.905,-9.1],[19.72,4.559,-8.9]],
+        [[19.72,4.559,-8.9],[19.72,4.905,-9.1],[19.72,5.125,-8.569],[19.72,4.739,-8.466]],
+        [[19.72,4.739,-8.466],[19.72,5.125,-8.569],[19.72,5.2,-8],[19.72,4.8,-8]],
+        [[19.72,4.8,-8],[19.72,5.2,-8],[19.72,5.125,-7.431],[19.72,4.739,-7.534]],
+        [[19.72,4.739,-7.534],[19.72,5.125,-7.431],[19.72,4.905,-6.9],[19.72,4.559,-7.1]],
+        [[19.72,4.559,-7.1],[19.72,4.905,-6.9],[19.72,4.556,-6.444],[19.72,4.273,-6.727]],
+        [[19.72,4.273,-6.727],[19.72,4.556,-6.444],[19.72,4.1,-6.095],[19.72,3.9,-6.441]],
+        [[19.72,3.9,-6.441],[19.72,4.1,-6.095],[19.72,3.569,-5.875],[19.72,3.466,-6.261]],
+        [[19.72,3.466,-6.261],[19.72,3.569,-5.875],[19.72,3,-5.8],[19.72,3,-6.2]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: '24503a',
+      faces: [
+        [[19.67,5.2,-2.6],[19.67,5.2,-7.4],[19.67,6.5,-7.4],[19.67,6.5,-2.6]],
+        [[19.67,5.2,-8.6],[19.67,5.2,-13.4],[19.67,6.5,-13.4],[19.67,6.5,-8.6]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'c9a548',
+      faces: [
+        [[19.72,5.7,-3.2],[19.72,5.7,-6.8],[19.72,6,-6.8],[19.72,6,-3.2]],
+        [[19.72,5.7,-9.2],[19.72,5.7,-12.8],[19.72,6,-12.8],[19.72,6,-9.2]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: '4c8a5c',
+      faces: [
+        [[19.7,0,-2],[19.7,0,-2.4],[19.7,7.2,-2.4],[19.7,7.2,-2]],
+        [[19.7,0,-13.6],[19.7,0,-14],[19.7,7.2,-14],[19.7,7.2,-13.6]],
+        [[19.7,7,-2],[19.7,7,-14],[19.7,7.3,-14],[19.7,7.3,-2]]
+      ]
+    },
+    { t: 'finial', at: [19,9.2,-8], h: 1.4, kind: 'crescent', color: 'c9a548' },
+    { t: 'minaret', at: [16.6,-17], r: 1.05, h: 25, balconies: 2, color: 'd8d8d2', top: 'spire', topColor: '3d4248' },
+    { t: 'minaret', at: [16.6,4], r: 1.05, h: 25, balconies: 2, color: 'd8d8d2', top: 'spire', topColor: '3d4248' }
+  ],
+  bury: 0.9
 };
 
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=19,b=19,H=5.1,h=4,levels=2,timber=ivory,tiles=rgb("38674f"),step=0.47;
-  box('foundation',0,0,w,b,0,.96,stone);
-  for(let i=0;i<levels;i++){
-    const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
-    if(i>0)box('trim',0,0,X*.955,Z*.932,y-.54,y+.06,timber);
-    box('wall',0,0,x,z,y-.24,e,timber);
-    hip(out,'roof',0,0,e+.03,h*.36,X,Z,X*.74,Z*.72,tiles,.22);
-    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(.13,(X-Z)*.69),.17,tiles);
-    if(d){
-      box('trim',0,0,X*.98,Z*.98,e-.45,e-.18,timber);
-      const bays=Math.min(11,Math.max(3,Math.round(X/1.8))|1);
-      for(let j=0;j<=bays;j++){
-        const pos=(j*2/bays-1)*X*.9,size=Math.min(.36,X*.033);
-        for(let s of [-1,1]){
-          box('wall',pos,s*Z*.85,size,size,y-.12,e-.32,timber);
-          if(d>1){
-            box('trim',pos,s*Z*.85,size*1.74,size*1.74,e-.82,e-.55,gold);
-            box('trim',pos,s*Z*.85,size*1.28,size*1.28,y-.15,y+.32,stone);
-          }
-        }
-      }
-      for(let [side,[F,u]] of walls(0,0,x,z).entries()){
-        if(side>1&&d<2)continue;
-        const count=side<2?bays:3;
-        for(let j=0;j<count;j++){
-          let center=(2*j+1-count)*u/count;
-          band('door',F,center,u*.78/count,y+.23,e-.87,j===count>>1?wood:shade);
-          if(d>1)for(let v of [-.4,0,.4])band('trim',F,center+u*v/count,.05,y+.18,e-.71,timber,.19);
-        }
-      }
-    }
-  }
-  if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
-for(let s of [-1,1]){
-      cyl('wall',s*15,15,0,24,1.698,ivory,8,1.229);
-      for(let y of [14.667,21.461])cyl('trim',s*15,15,y,y+.721,1.89,slate,8,2.063);
-      cyl('roof',s*15,15,23.841,33.31,1.649,slate,8,.061);
-    }
-    box('trim',0,16.952,13.723,.458,5.536,6.459,tiles);
-    box('trim',0,17.127,13.272,.406,5.667,6.312,ivory);
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

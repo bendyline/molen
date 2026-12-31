@@ -1,11 +1,7 @@
 # Heraion of Perachora
 
-Heraion of Perachora — sanctuary remains with perpendicular low foundations and stone column drums.
+The sanctuary of Hera at Perachora: low tan limestone foundations of the temple and its neighbours, rows of squared blocks, and short standing column stumps of the stoa on the rocky shore.
 
-Qualla heraion-of-perachora-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/heraion_of_perachora/models/generate.mjs`, then import and rebuild runtime levels with `--ids=heraion_of_perachora`.
-
-## Exterior revision
-
-Short, separated wall blocks and stone column remnants follow the uneven rocky edge. The archaeological remains are light tan. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/heraion_of_perachora/models/generate.mjs`, then import and rebuild runtime levels with `--ids=heraion_of_perachora`.

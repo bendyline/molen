@@ -1,11 +1,7 @@
 # Paderborn Cathedral
 
-Paderborn Cathedral — massive square western tower with a 93 m pointed roof and two narrow eastern belfries.
+Paderborn Cathedral: a huge square Romanesque west tower pierced by tiers of round-arched openings under a tall dark pyramid spire, slim round stair turrets beside it, and a long hall church whose side is a row of steep cross gables.
 
-Qualla paderborn-cathedral-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1n/paderborn_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=paderborn_cathedral`.
-
-## Exterior revision
-
-The square tower has paired upper apertures beneath a tall dark pyramidal cap and slender cross. Dimensions and unseen returns are approximate. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1n/paderborn_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=paderborn_cathedral`.

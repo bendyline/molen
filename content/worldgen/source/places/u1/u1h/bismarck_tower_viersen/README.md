@@ -1,11 +1,7 @@
 # Bismarck Tower (Viersen)
 
-Viersen greywacke tower on a square plinth, engaged corner shafts, deep cornice and fire basket.
+The Viersen Bismarck tower: a square pier of rough buff stone with a rounded column at each corner, on a stepped plinth, under a deep capital and a low stepped top.
 
-Qualla bismarck-tower-viersen-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1h/bismarck_tower_viersen/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bismarck_tower_viersen`.
-
-## Exterior revision
-
-Coarse buff masonry with a projecting upper ledge and an open top. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1h/bismarck_tower_viersen/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bismarck_tower_viersen`.

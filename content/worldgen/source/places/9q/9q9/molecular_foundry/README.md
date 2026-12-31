@@ -1,11 +1,7 @@
 # Molecular Foundry
 
-Long glazed Berkeley hillside volume with a recessed end stair and continuous projecting sun shelves.
+Charcoal metal-clad nanoscience laboratory on a Berkeley hillside, with a framed glass end block toward the bay, a silver stair tower and white base walls.
 
-Qualla molecular-foundry-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/molecular_foundry/models/generate.mjs`, then import and rebuild runtime levels with `--ids=molecular_foundry`.
-
-## Exterior revision
-
-Dark glazed front between pale solid returns. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/molecular_foundry/models/generate.mjs`, then import and rebuild runtime levels with `--ids=molecular_foundry`.

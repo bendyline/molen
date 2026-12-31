@@ -1,11 +1,7 @@
 # Temple of Olympian Zeus, Athens
 
-Temple of Olympian Zeus, Athens — ruins with fifteen surviving Corinthian columns, fallen drums and a broken entablature.
+Remains of the largest temple in Greece, finished under Hadrian in the second century. Thirteen giant Corinthian columns, some still joined by stone beams, stand at the south-east corner, two more stand alone to the west, and one lies fallen in drums.
 
-Qualla temple-of-olympian-zeus-athens-wp. 38 Wikidata sitelinks
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/temple_of_olympian_zeus_athens/models/generate.mjs`, then import and rebuild runtime levels with `--ids=temple_of_olympian_zeus_athens`.
-
-## Exterior revision
-
-Pale fluted shafts carry ornate flaring capitals. Two stepped horizontal stone bands cross the tops of the surviving columns. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/temple_of_olympian_zeus_athens/models/generate.mjs`, then import and rebuild runtime levels with `--ids=temple_of_olympian_zeus_athens`.

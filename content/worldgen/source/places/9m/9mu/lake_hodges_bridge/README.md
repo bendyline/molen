@@ -1,11 +1,7 @@
 # Lake Hodges Bridge
 
-Lake Hodges freeway viaduct, split concrete roadway with a central division and rows of round supports.
+Lake Hodges Bridge: the low I-15 crossing, two wide concrete roadways with solid barriers on rows of round columns. The one photograph shows it only from far off: bent spacing, column count and girder depth are estimates. The second picture in the set shows another, railway bridge and was not used.
 
-Qualla lake-hodges-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/lake_hodges_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lake_hodges_bridge`.
-
-## Exterior revision
-
-Long low tan crossing over open ground. Distant aerial view gives broad proportions only. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/lake_hodges_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lake_hodges_bridge`.

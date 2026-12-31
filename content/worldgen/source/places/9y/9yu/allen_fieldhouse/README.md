@@ -1,7 +1,7 @@
 # Allen Fieldhouse
 
-Allen Fieldhouse with buff masonry shoulders, high side windows and arched roof over the main court.
+Allen Fieldhouse at the University of Kansas: a long limestone hall under a broad arched metal roof, entered on the east through the Booth Family Hall of Athletics with its tall gridded windows and the statue of Phog Allen in front.
 
-Qualla allen-fieldhouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/allen_fieldhouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=allen_fieldhouse`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/allen_fieldhouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=allen_fieldhouse`.

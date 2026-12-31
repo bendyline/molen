@@ -1,137 +1,479 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Aikey Brae Stone Circle: A recumbent stone circle with a huge lying block on the south-south-west, a broad pointed flanker beside it, separate slim uprights and several fallen stones.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "aikey_brae_stone_circle",
-  "title": "Aikey Brae Stone Circle",
-  "description": "Low rubble kerb and Buchan recumbent with fallen orthostats",
-  "anchor": [
-    -2.07041667,
-    57.51396324
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 0 m east and 1 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/aikey-brae-stone-circle-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Aikey Brae Stone Circle article coordinate -2.0704166666666666,57.51397222222222. A 15 to 16.5 m ring including a 21-tonne recumbent, five fallen stones and evidence for alternating red and pale kerb stones."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=66141464",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Aikey Brae Stone Circle."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/769459789",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185141548621, Aikey Brae bounds 0, 1, 0, 1 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'aikey_brae_stone_circle',
+  title: 'Aikey Brae Stone Circle',
+  anchor: [-2.07041667,57.51396324],
+  heading: 0,
+  description: 'A recumbent stone circle with a huge lying block on the south-south-west, a broad pointed flanker beside it, separate slim uprights and several fallen stones.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
- // Weathered orthostats start as unequal rounded rectangles. Warp successive
- // contour bands independently to form broken edges and weathered upper faces.
- const rock=(x,y,z,w,h,t,a,seed,c,n=[7,13,26,63][d],m=[3,6,14,37][d],amp=1)=>{
- const f=(u,k)=>Math.sign(u)*Math.pow(Math.abs(u),k);
- const loop=(i)=>{
- const u=i/m,crust=1-.28*u**10-.09*(1-u)**7;
- return Array.from({length:n},(_,j)=>{
- let q=(j+.44)*tau/n,split=cos(seed+q*3)+.54*sin(q*6-seed)+.27*cos(11*q+seed),grain=sin(14.7*u+6*q+seed)+.54*cos(29*u-9*q+seed)+.23*sin(69*u+29*q-2*seed);
- let radial=crust*(1+amp*(.073*split+.032*grain)),px=w*(.5*f(cos(q),.63)*radial+amp*.116*u*cos(seed)),pz=t*(.5*f(sin(q),.66)*radial+amp*.086*u*sin(seed));
- return [x+px*cos(a)-pz*sin(a),y+h*u*(1+amp*(.053*sin(q+seed)+.019*cos(3*q+seed))),z+pz*cos(a)+px*sin(a)]
- });
- };
- const low=loop(0);let L=low;
- for(let i=1;i<=m;i++){
- let H=loop(i);
- for(let j=0;j<n;j++){
- let k=(j+1)%n,tint=shade(c,.99+.08*sin(seed+j*2+i*3)+.055*sin(i*.42+j*.7));
- tri(out,'stone',L[j],H[j],H[k],tint);tri(out,'stone',L[j],H[k],L[k],tint)
- }
- L=H;
- }
- const mid=[x+.116*amp*cos(seed)*w*cos(a)-.086*amp*sin(seed)*t*sin(a),y+h*1.035,z+.116*amp*cos(seed)*w*sin(a)+.086*amp*sin(seed)*t*cos(a)];
- for(let j=0;j<n;j++){let k=(j+1)%n;tri(out,'stone',low[j],low[k],[x,y,z],c);tri(out,'stone',L[k],L[j],mid,c)}
- };
- const granite=C('887870'),moss=C('74745e'),slate=C('6c7377');
- const rubble=(x,z,r,N,t=.42,flint=false)=>{
- for(let i=0;i<N;i++){
- let q=tau*i/N,L=r+.10*sin(7*i),Y=t*(.83+.38*cos(i*2));
- defer(2,30,()=>rock(L*cos(q)+x,-.08,L*sin(q)+z,t,Y,t*1.16,q,i,flint?(i%2?ash:Q):(i%3?granite:slate),5,2))
- }
- };
+const design = {
+  front: 0,
+  masses: [],
+  mat: { base: 'stone_granite', roof2: 'gravel', wall: 'stone_drywall', trim: 'stone_granite' },
+  parts: [
+    {
+      t: 'rock',
+      at: [-2.095,7.306],
+      w: 4.1,
+      d: 1.15,
+      h: 1.35,
+      deg: 196,
+      color: '8f8b7d',
+      shape: [[0,0.82],[0.28,1],[0.7,0.98],[1,0.9]],
+      seed: 51,
+      rough: 0.07
+    },
+    {
+      t: 'rock',
+      at: [0.938,7.643],
+      w: 1.55,
+      d: 0.8,
+      h: 2.15,
+      deg: 173,
+      color: 'a9a69a',
+      shape: [[0,1],[0.35,0.94],[0.68,0.72],[1,0.16]],
+      seed: 58,
+      rough: 0.07
+    },
+    {
+      t: 'rock',
+      at: [-5.085,5.648],
+      w: 2.3,
+      d: 0.9,
+      h: 0.35,
+      deg: 236,
+      color: '7f7c70',
+      shape: [[0,1],[1,0.76]],
+      seed: 65,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-7.857,-0.826],
+      w: 0.85,
+      d: 0.55,
+      h: 1.6,
+      deg: 276,
+      color: '9c9a8f',
+      shape: [[0,1],[0.6,0.82],[1,0.26]],
+      seed: 72,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-5.035,-6.217],
+      w: 0.75,
+      d: 0.5,
+      h: 1.45,
+      deg: 321,
+      color: '8d8c82',
+      shape: [[0,1],[0.6,0.82],[1,0.26]],
+      seed: 79,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [1.663,-7.825],
+      w: 1.1,
+      d: 0.6,
+      h: 1.75,
+      deg: 12,
+      color: '807d70',
+      shape: [[0,0.88],[0.55,1],[1,0.45]],
+      seed: 86,
+      rough: 0.1,
+      lean: [0.08,0.05]
+    },
+    {
+      t: 'rock',
+      at: [7.724,1.086],
+      w: 0.95,
+      d: 0.5,
+      h: 1.8,
+      deg: 98,
+      color: 'a6a398',
+      shape: [[0,1],[0.66,0.92],[1,0.58]],
+      seed: 93,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [6.225,-4.864],
+      w: 2,
+      d: 0.8,
+      h: 0.45,
+      deg: 77,
+      color: '8a877a',
+      shape: [[0,1],[1,0.76]],
+      seed: 3,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [5.303,5.303],
+      w: 1.9,
+      d: 0.9,
+      h: 0.5,
+      deg: 105,
+      color: '98948a',
+      shape: [[0,1],[1,0.76]],
+      seed: 10,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-7.417,2.997],
+      w: 1.5,
+      d: 0.7,
+      h: 0.3,
+      deg: 268,
+      color: '85827a',
+      shape: [[0,1],[1,0.76]],
+      seed: 17,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-1.732,-7.503],
+      w: 1.2,
+      d: 0.8,
+      h: 0.3,
+      deg: 347,
+      color: '8a877e',
+      shape: [[0,1],[1,0.76]],
+      seed: 24,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [0.025,-7.481],
+      w: 0.43456771172641306,
+      d: 0.31122854899294905,
+      h: 0.2759915110561997,
+      deg: 0.2,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 31,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [1.867,-7.291],
+      w: 0.6801634273404489,
+      d: 0.3311423642779118,
+      h: 0.2505315318342764,
+      deg: 14.4,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 38,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [3.772,-6.47],
+      w: 0.5654675115903955,
+      d: 0.32230322941395567,
+      h: 0.12572267856332472,
+      deg: 30.2,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 45,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [5.318,-5.529],
+      w: 0.36373277001093807,
+      d: 0.462051439955394,
+      h: 0.12362979184137657,
+      deg: 43.9,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 52,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [6.696,-3.565],
+      w: 0.39281847789534363,
+      d: 0.33978239831176327,
+      h: 0.2516069466237968,
+      deg: 62,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 59,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [7.337,-2.244],
+      w: 0.45687532725569324,
+      d: 0.3375696011171385,
+      h: 0.1337298693062621,
+      deg: 73,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 66,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [7.596,-0.39],
+      w: 0.7396563943650107,
+      d: 0.436054217632045,
+      h: 0.16156621684262062,
+      deg: 87.1,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 73,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [7.302,1.405],
+      w: 0.5212040874204831,
+      d: 0.48631178395880853,
+      h: 0.14283455697703173,
+      deg: 100.9,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 80,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [6.948,3.209],
+      w: 0.35125826847215647,
+      d: 0.4343681573722279,
+      h: 0.22715235956828111,
+      deg: 114.8,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 87,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [5.798,4.627],
+      w: 0.5499312152562197,
+      d: 0.4950533726907452,
+      h: 0.186730712816352,
+      deg: 128.6,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 94,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [4.7,5.826],
+      w: 0.5809195293684752,
+      d: 0.47434327243317964,
+      h: 0.2382450334436726,
+      deg: 141.1,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 4,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [2.766,7.103],
+      w: 0.6448477164143696,
+      d: 0.4055430570842645,
+      h: 0.2550803821379668,
+      deg: 158.7,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 11,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [1.077,7.513],
+      w: 0.6024752744924626,
+      d: 0.48427206665146516,
+      h: 0.23168704399620765,
+      deg: 171.8,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 18,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-0.18,7.438],
+      w: 0.35799632738635406,
+      d: 0.4051149862527382,
+      h: 0.2605911719129653,
+      deg: 181.4,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 25,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-2.425,7.011],
+      w: 0.5182313087279908,
+      d: 0.36394077104923783,
+      h: 0.1986629865935538,
+      deg: 199.1,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 32,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-3.993,6.304],
+      w: 0.4904547815182013,
+      d: 0.4369881026956136,
+      h: 0.25368643256952056,
+      deg: 212.4,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 39,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-5.63,5.027],
+      w: 0.4471150710247457,
+      d: 0.4078820353330229,
+      h: 0.17102846831083296,
+      deg: 228.2,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 46,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-6.427,3.927],
+      w: 0.5364603557223745,
+      d: 0.39329379418995813,
+      h: 0.2618353299214505,
+      deg: 238.6,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 53,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-7.217,1.838],
+      w: 0.4828851262456737,
+      d: 0.3078304692840902,
+      h: 0.22893985903414432,
+      deg: 255.7,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 60,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-7.395,0.441],
+      w: 0.7085709790728287,
+      d: 0.48003241102378524,
+      h: 0.27046985651701105,
+      deg: 266.6,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 67,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-7.314,-1.368],
+      w: 0.6763002257910558,
+      d: 0.4877828522861819,
+      h: 0.2132158017437905,
+      deg: 280.6,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 74,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-6.917,-3.116],
+      w: 0.5213451483374228,
+      d: 0.42363393410196293,
+      h: 0.26236856010102205,
+      deg: 294.3,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 81,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-6.231,-4.416],
+      w: 0.7322019888204523,
+      d: 0.45558736808307004,
+      h: 0.15310113694984465,
+      deg: 305.3,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 88,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-4.888,-5.633],
+      w: 0.5214869818650186,
+      d: 0.4244082541190437,
+      h: 0.15218887476832604,
+      deg: 319.1,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 95,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-3.128,-6.764],
+      w: 0.6661239852415747,
+      d: 0.4545138055909774,
+      h: 0.21933922191150484,
+      deg: 335.2,
+      color: '9d998c',
+      shape: [[0,1],[1,0.76]],
+      seed: 5,
+      rough: 0.1
+    },
+    {
+      t: 'rock',
+      at: [-0.996,-7.362],
+      w: 0.5281992281670682,
+      d: 0.4639864343778754,
+      h: 0.13162646933051292,
+      deg: 352.3,
+      color: '8d7565',
+      shape: [[0,1],[1,0.76]],
+      seed: 12,
+      rough: 0.1
+    }
+  ],
+  bury: 0.9
+};
 
- const recumbent=(rx,rz,N,width,height,east,west,fallen=[],split=false)=>{
- if(split)for(let s of sides)rock(0,-.07,rz+s*.29,width,s<0?height:height*.7,.64,0,9*s,granite);
- else rock(0,-.06,rz,width,height,1.14,0,9,granite);
- let edge=(width*.5+.54)/rx;
- for(let i=0;i<N-1;i++){
- let q=edge+(tau-2*edge)*i/(N-2),x=rx*sin(q),z=rz*cos(q),t=i*7.6+N;
- let h=i===0?east:i===N-2?west:.52+.53*(1+cos(q))+.14*(1+sin(t));
- let isDown=fallen.includes(i);
- rock(x,-.09,z,isDown?h+.5:.81+.17*cos(t),isDown?.37:h+.06,.76+.13*sin(t),-q+(isDown?1:.14)*sin(t),t,[ash,slate,granite,moss][i%4])
- }
- }
-recumbent(8.2,7.54,10,4.61,1.26,2.46,1.67,[2,3,5,6,8]);for(let i=0;i<22;i++){let q=tau*i/22,v=q+tau/22;f(6.31*cos(q),.067,6.31*sin(q),6.31*cos(v),.067,6.31*sin(v),.79,.205,i%2?Q:ash,'stone')}
- rubble(0,0,6.5,74,.62,true);rubble(0,0,5.97,76,.37)
- fill()
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

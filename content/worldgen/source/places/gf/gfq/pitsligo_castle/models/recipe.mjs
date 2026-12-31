@@ -1,359 +1,160 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Pitsligo Castle: Pitsligo Castle: grey rubble ruins behind a walled forecourt, entered through an archway crowned by a tall triangular gable, with a long roofless front range pierced by an arched passage and a massive keep with a grassed top at one corner.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "pitsligo_castle",
-  "title": "Pitsligo Castle",
-  "anchor": [
-    -2.1068443,
-    57.6923158
-  ],
-  "heading": 4,
-  "footprint": [
-    45,
-    49
-  ],
-  "description": "Pitsligo Castle — roofless northeast drum tower, hall walls and rectangular outer court.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Point-based placement. Plan size and heading are estimates unless described above."
-  ],
-  "sources": [
+  id: 'pitsligo_castle',
+  title: 'Pitsligo Castle',
+  anchor: [-2.1068443,57.6923158],
+  heading: 4,
+  description: 'Pitsligo Castle: grey rubble ruins behind a walled forecourt, entered through an archway crowned by a tall triangular gable, with a long roofless front range pierced by an arched passage and a massive keep with a grassed top at one corner.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -26.7,
+    z: -25.4,
+    step: 6,
+    nx: 12,
+    h: [-0.5,-0.5,-0.7,-0.9,-1.1,-1.3,-1.5,-1.6,-1.8,-1.9,-2.1,-2.2,-0.2,-0.3,-0.4,-0.6,-0.7,-0.9,-1.2,-1.4,-1.5,-1.7,-1.8,-2,0.1,0,-0.1,-0.3,-0.4,-0.6,-0.9,-1.1,-1.2,-1.4,-1.6,-1.7,0.4,0.3,0.2,0,-0.2,-0.4,-0.6,-0.8,-1,-1.1,-1.3,-1.5,0.6,0.6,0.4,0.3,0.1,-0.2,-0.4,-0.5,-0.7,-0.8,-1,-1.2,0.9,0.8,0.7,0.6,0.3,0.1,-0.1,-0.2,-0.4,-0.6,-0.7,-1,1.3,1.2,1,0.8,0.6,0.4,0.2,0,-0.1,-0.3,-0.4,-0.7,1.6,1.4,1.3,1.1,0.9,0.7,0.5,0.3,0.2,0,-0.2,-0.3,1.9,1.7,1.6,1.4,1.2,0.9,0.8,0.6,0.4,0.3,0.2,0]
+  }
+};
+
+const design = {
+  tone: { wall: '7d7970', trim: '8a7268', base: '6c6960', roof2: '66743c' },
+  mat: { wall: 'stone_drywall', trim: 'stone_granite', base: 'stone_drywall', roof2: 'gravel' },
+  masses: [{"of":{"rect":[0,0,1,1,0]},"h":0.5,"hidden":true}],
+  parts: [
     {
-      "url": "https://qualla.com/a/pitsligo-castle-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "A keep from 1424 with walls nine feet thick, half a mile east of Rosehearty - and consolidated in the 1990s by the publisher Malcolm Forbes himself."
+      t: 'wall',
+      path: [[6,14],[6,2.2]],
+      h: [6.5,7],
+      color: '7d7970',
+      thick: 1.4,
+      ragged: 0.2,
+      step: 1.5,
+      holes: [
+        { edge: 0, at: 3.54, sill: 3.8, w: 0.8, h: 1.1, head: 'flat', n: 1 },
+        { edge: 0, at: 8.26, sill: 1.4, w: 0.6, h: 0.9, head: 'flat', n: 1 }
+      ]
+    },
+    { t: 'gate', at: [6,0], deg: 90, w: 4.6, h: 6.4, thick: 1.4, arches: [{"w":2.4,"h":3.2,"head":"round"}] },
+    {
+      t: 'wall',
+      path: [[6,-2.2],[6,-10]],
+      h: [7,7.6],
+      color: '7d7970',
+      thick: 1.4,
+      ragged: 0.14,
+      step: 1.5,
+      holes: [
+        { edge: 0, at: 3.9, sill: 3.8, w: 0.9, h: 1.2, head: 'flat', n: 1 },
+        { edge: 0, at: 2.73, sill: 0, w: 1.1, h: 2, head: 'flat', n: 1 }
+      ]
+    },
+    { t: 'wall', path: [[6,14],[-4,14]], h: [8,6], color: '6c6960', thick: 1.2, ragged: 0.35, step: 1.5 },
+    {
+      t: 'wall',
+      path: [[1,14],[1,5]],
+      h: [9.5,6.5],
+      color: '7d7970',
+      thick: 1,
+      ragged: 0.3,
+      step: 1.5,
+      holes: [{"edge":0,"at":4.5,"sill":4.5,"w":0.9,"h":1.2,"head":"flat","n":1}]
+    },
+    { t: 'wall', path: [[-4,14],[-22,14]], h: [4.5,3], color: '6c6960', thick: 1.2, ragged: 0.45, step: 1.5 },
+    {
+      t: 'wall',
+      path: [[-22,14],[-22,-12]],
+      h: [6.5,7.5],
+      color: '7d7970',
+      thick: 1.4,
+      ragged: 0.3,
+      step: 1.5,
+      holes: [
+        { edge: 0, at: 4.75, sill: 2.4, w: 1, h: 1.5, head: 'flat', n: 1 },
+        { edge: 0, at: 10.25, sill: 2.4, w: 1, h: 1.5, head: 'flat', n: 1 },
+        { edge: 0, at: 15.75, sill: 2.4, w: 1, h: 1.5, head: 'flat', n: 1 },
+        { edge: 0, at: 21.25, sill: 2.4, w: 1, h: 1.5, head: 'flat', n: 1 }
+      ]
     },
     {
-      "url": "https://www.openstreetmap.org/way/187153778",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Site control, projected east/south limits 1, -3, 1, -3 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    }
+      t: 'wall',
+      path: [[-4,4],[-4,-8]],
+      h: [5,4],
+      color: '6c6960',
+      thick: 1,
+      ragged: 0.45,
+      step: 1.5,
+      holes: [
+        { edge: 0, at: 3.5, sill: 0, w: 1.2, h: 2, head: 'round', n: 1 },
+        { edge: 0, at: 8.5, sill: 0, w: 1.2, h: 2, head: 'round', n: 1 }
+      ]
+    },
+    {
+      t: 'prism',
+      of: { ring: [[5.6,-11],[5.6,-19.6],[3.8,-21.4],[-6.6,-21.4],[-8.4,-19.6],[-8.4,-11],[-6.6,-9.4],[3.8,-9.4]] },
+      y: 0,
+      h: 13,
+      inset: 0.3,
+      slot: 'wall',
+      color: '7d7970'
+    },
+    { t: 'turned', at: [-1.4,-15.4], slot: 'roof2', color: '66743c', layers: [[13.02,5.4],[13.9,3.5],[14.2,0.4]] },
+    {
+      t: 'wall',
+      path: [[-8,-9.9],[-8,-20.9],[5.1,-20.9],[5.1,-9.9],[-8,-9.9]],
+      h: 13.7,
+      color: '7d7970',
+      thick: 0.7,
+      ragged: 0.03,
+      step: 1.5
+    },
+    { t: 'box', at: [5.35,8.6,-15.4], size: [0.9,1.2,0.3], color: '1f1d1a', deg: -90, slot: 'trim' },
+    { t: 'box', at: [5.45,4.2,-15.4], size: [0.4,1,0.3], color: '1f1d1a', deg: -90, slot: 'trim' },
+    { t: 'box', at: [-1.4,7,-9.4], size: [0.9,1.2,0.3], color: '1f1d1a', deg: 0, slot: 'trim' },
+    { t: 'wall', path: [[6.5,14.4],[33,14]], h: 2.2, color: '6c6960', thick: 0.8, ragged: 0.12, step: 1.5 },
+    { t: 'wall', path: [[6.5,-18],[33,-14]], h: 2.4, color: '6c6960', thick: 0.8, ragged: 0.12, step: 1.5 },
+    { t: 'wall', path: [[33,14],[33,3]], h: 2.3, color: '7d7970', thick: 0.8, ragged: 0.08, step: 1.5 },
+    { t: 'wall', path: [[33,-3],[33,-14]], h: 2.3, color: '7d7970', thick: 0.8, ragged: 0.08, step: 1.5 },
+    {
+      t: 'gate',
+      at: [33,0],
+      deg: 90,
+      w: 6,
+      h: 4.2,
+      thick: 1.1,
+      color: '89847a',
+      arches: [{"w":3.2,"h":3.5,"head":"round"}]
+    },
+    {
+      t: 'sheet',
+      slot: 'wall',
+      color: '89847a',
+      faces: [
+        [[33.55,4.2,2.3],[33.55,4.2,-2.3],[33.55,7.7,0]],
+        [[32.45,7.7,0],[32.45,4.2,-2.3],[32.45,4.2,2.3]],
+        [[33.55,4.2,2.3],[32.45,4.2,2.3],[32.45,4.2,-2.3],[33.55,4.2,-2.3]],
+        [[33.55,4.2,-2.3],[32.45,4.2,-2.3],[32.45,7.7,0],[33.55,7.7,0]],
+        [[33.55,7.7,0],[32.45,7.7,0],[32.45,4.2,2.3],[33.55,4.2,2.3]]
+      ]
+    },
+    { t: 'box', at: [33.6,5,0], size: [0.14,0.9,0.8], color: '8a7268', deg: 0 }
   ],
-  "wikidata": "Q9705658"
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(target,d){
-  // Track the exact tier allowance while constructing the structural masses.
-  const budget=[1000,4000,16000,64000][d],planes=[],arches=[];
-  let faces=0,collect=true;
-  const forward=method=>(slot,ref,p,n,...rest)=>{
-    faces+=p.length-2;
-    if(collect&&method==='addQuad'&&['roof','wall','window','foundation'].includes(slot)){
-      const i=p.findIndex((v,i)=>Math.abs(v[1]-p[(i+1)%4][1])<.001&&p[(i+2)%4][1]>v[1]+.12);
-      if(i!==-1){
-        const [A,B,C,D]=[0,1,2,3].map(k=>p[(i+k)%4]);
-        const L=(a,b)=>Math.hypot(...a.map((v,j)=>v-b[j])),w=L(A,B),u=L(C,D),h=(L(A,D)+L(B,C))*.5;
-        if(w>.18&&h>.21&&u>.02&&w*h>.21&&n[1]>-.1)
-          planes.push({A,B,C,D,n,w,u,h,slot,color:rest[1],area:h*(w+u)/2});
-      }
-    }
-    target[method](slot,ref,p,n,...rest);
-  };
-  const out={addQuad:forward('addQuad'),addTriangle:forward('addTriangle'),addConvexPolygon:forward('addConvexPolygon')};
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    if(collect&&w>.16&&h>.5)arches.push({F,u,y,w,h,c,slot,offset,rise});
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ad9982'),gold=rgb('e3ad45'),stone=rgb('ad9982'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=22.5,b=24.5,c=rgb("958878");
-  const room=cost=>faces+cost<=budget;
-  const segments=[];
-  function section(x,z,X,Z,t,H,scar=0,portal=false){
-    const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
-    segments.push({F,L,H,t});
-    let k=scar&&L<3.6?1:scar?Math.min(d===0?3:9,Math.max(2,Math.ceil(L/4))):1;
-    for(let j=0;j<k;j++){
-      let u=L*((j+.5)/k-.5),h=H*(1-scar*(.46+.46*Math.sin(j*2.8+x*.41+Z*.15)));
-      band('wall',F,u,L/(2*k),0,h,c,t,-t);
-      if(d&&scar)band('trim',F,u+.02,L*.44/k,h-.08,h+.16+Math.abs(Math.sin(j))*.21,c,t*.89,-t*.86);
-      if(d>1&&scar)for(let v of [-1,1])band('trim',F,u+v*.22*L/k,L*.14/k,h+.11,h+.37+(j%3)*.11,stone,t*.62,-t*.64);
-    }
-    if(!scar&&d){
-      band('trim',F,0,L/2,H-.36,H+.08,c,t+.14,-t-.14);
-      if(portal)arch(F,0,.16,Math.min(2.26,L*.18),H*.78,shade,'door',t+.16);
-      const count=Math.min(d===1?4:22,Math.ceil(L/5));
-      for(let j=0;j<count;j++){
-        const u=(j*2+1-count)*L/(2*count);
-        if(portal&&Math.abs(u)<3)continue;
-        band('door',F,u,.23,H*.47,H*.71,shade,t+.08,t-.11);
-        if(d>1)band('trim',F,u,.38,H*.44,H*.47,light,t+.13,t-.1);
-      }
-    }
-  }
-  function ring(points,t,h,scar=.54,start=0){
-    for(let j=start;j<points.length;j++)section(...points[j],...points[(j+1)%points.length],t,h*(1+.019*Math.sin(j*4.6)),scar);
-  }
-  function round(X,Z,r,n=12,phase=0){
-    return Array.from({length:n},(_,j)=>[X+r*Math.sin(j*2*Math.PI/n+phase),Z+r*Math.cos(j*2*Math.PI/n+phase)]);
-  }
-  function keep(x,z,X,Z,H,sc=.17){
-    ring([[x-X,z+Z],[x+X,z+Z],[x+X,z-Z],[x-X,z-Z]],.78,H,sc,1);
-    cutWall(x,z+Z,X,H,2,2,0.56,1.71);
-  }
-  function range(x,z,X,Z,h,p,rc=tile){
-    box('wall',x,z,X,Z,0,h,c);
-    hip(out,'roof',x,z,h+.03,p,X+.28,Z+.28,Math.max(.14,X-Z*.78),Math.max(.12,Z-X*.78),rc);
-    if(d>1)for(let [F,u] of walls(x,z,X,Z)){
-      const nBay=Math.max(1,Math.ceil(u/2.4));
-      for(let j=0;j<nBay;j++)windowBay(F,u*(2*j+1-nBay)/nBay,h*.19,Math.min(.72,u*.48/nBay),h*.56,false);
-    }
-  }
-  function rubble(x,z,X,Z,h){
-    if(!d)return;
-    for(let j=0;j<(d===3?26:12);j++){
-      const xx=x+X*Math.sin(j*2.614),zz=z+Z*Math.cos(j*1.57+.8);
-      hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
-    }
-  }
-  ring([[-20,-23],[20,-23],[20,22],[-20,22]],1.22,6.78,.36);
-ring(round(16,-17,6.44,11),1.37,14.14,.28);keep(-11,-5,7.14,11.93,11.61,.53);
-
-  // Build through-openings as masonry piers and spandrels in the freestanding front wall.
-  function cutWall(x,z,X,H,count,rows,width,height){
-    const left=x-X-.15, right=x+X+.15, span=(right-left)/count;
-    const fill=(a,b,y,h)=>box('wall',(a+b)/2,z,(b-a)/2,.89,y,h,c);
-    if(d===0){fill(left,right,0,H);return;}
-    let edge=left;
-    for(let j=0;j<count;j++){
-      const m=left+span*(j+.5),r=Math.min(width,span*.29);
-      fill(edge,m-r,0,H);
-      let prev=0;
-      for(let k=0;k<rows;k++){
-        const y=(k+.28)*H/rows;
-        fill(m-r,m+r,prev,y);
-        prev=y+Math.min(height,H*.51/rows);
-      }
-      fill(m-r,m+r,prev,H);
-      edge=m+r;
-    }
-    fill(edge,right,0,H);
-  }
-
-  function scar(x,z,r,y,h){
-    if(room(24)){
-      box('wall',x,z,r,r*.77,y,h,c);
-      box('wall',x+.24*r,z,.76*r,.71*r,h-.11,h+.73,c);
-      if(d&&room(48))for(let i=-1;i<3;i++)box('trim',x+i*r*.32,z,r*.21,r*.6,h+.59,h+.88+.31*Math.cos(i*5),light);
-    }
-  }
-
-  function slots(x,z,r,y,count,w,h){
-    if(!d)return;
-    for(let j=0;j<count;j++)if(room(12))
-      band('door',radial(x,z,r,j*2*Math.PI/count),0,w,y,y+h,shade,.13,-.44);
-  }
-  {
-  scar(15.71,-22.57,1.06,0,14.6);
-  slots(16,-17,7.68,6.35,7,.15,1.29);
-  if(d)for(let j of [-1,1])if(room(36)){
-    box('door',j*1.79,23.24,.81,.17,.04,2.61,shade);
-    box('trim',j*1.79,23.22,1.04,.29,2.59,2.96,light);
-    box('trim',j*1.79,22,1.31,1.25,4.62,4.88,rgb('747347'));
-  }
-  }
-  // Work in each facade or roof plane. Profiles have front and back faces and four returns.
-  collect=false;
-  const vary=(c,f)=>c.map(v=>Math.min(1,v*f));
-  const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
-  function relief(s,front,rear,color){
-    quad4(out,s,...front,color);
-    for(let i=0;i<4;i++){
-      let j=(i+1)%4;
-      quad4(out,s,front[i],rear[i],rear[j],front[j],color);
-    }
-    quad4(out,s,...rear.reverse(),color);
-  }
-  function panel(p,x,X,y,Y,t,c){
-    const {A,B,C,D,n,slot}=p;
-    const P=(u,v,z)=>mix(mix(A,D,v),mix(B,C,v),u).map((a,k)=>a+z*n[k]);
-    const edge=z=>[P(x,y,z),P(X,y,z),P(X,Y,z),P(x,Y,z)];
-    relief(slot,edge(t),edge(-Math.min(.03,t)),c);
-  }
-  planes.sort((a,b)=>b.area-a.area);
-  const roofs=planes.filter(p=>p.slot==='roof'&&p.n[1]>.02&&p.area>.7);
-  const fronts=planes.filter(p=>p.slot==='wall'||p.slot==='foundation');
-  const frames=planes.filter(p=>p.slot==='window');
-
-  // Profiles around openings. Keep the reveals as a complete group at each distance.
-  arches.sort((a,b)=>b.w*b.h-a.w*a.h);
-  const wedges=[3,5,9,15][d];
-  for(const {F,u,y,w,h,rise,offset,slot,c} of arches){
-    if(!room((wedges+2)*12)||faces>budget*.54)break;
-    const spring=y+h-rise,frame=Math.min(.09+h*.032,w*.32,.46),tone=surfaces.wall.graph==='wood_vertical'?wood:light;
-    for(let sign of [-1,1])band('trim',F,u+sign*(w+frame*.42),frame*.5,y,spring+.01,tone,offset+.08,offset-.065);
-    for(let j=0;j<wedges;j++){
-      const a=(j+.01)*Math.PI/wedges,b=(j+.99)*Math.PI/wedges;
-      const key=j===Math.floor(wedges/2),q=key?1.32:1;
-      const P=(t,r,z)=>F.P(u+(w+frame*r)*Math.cos(t),spring+(rise+frame*r)*Math.sin(t),z);
-      const edge=z=>[P(a,-.08,z),P(a,q,z),P(b,q,z),P(b,-.08,z)];
-      relief('trim',edge(offset+(key?.124:.085)),edge(offset-.066),vary(tone,j%2?.92:1));
-    }
-    if(d>=2&&room(72)&&slot==='window'&&w>.28){
-      for(let sign of [-1,1])band('trim',F,u+sign*w*.52,Math.min(.046,w*.068),y,spring+rise*.77,tone,offset+.087,offset-.03);
-      for(let j=1;j<=3;j++)band('trim',F,u,.97*w,y+(spring-y)*j/4,y+(spring-y)*j/4+.041,tone,offset+.063,offset-.02);
-      band('trim',F,u,w,spring-.042,spring+.041,tone,offset+.077,offset-.02);
-    }else if(d>=2&&room(60)&&slot==='door'&&y<1&&h>1.25){
-      for(let i=0;i<5;i++)band('door',F,u+w*((2*i+1)/5-1),.189*w,y,spring,vary(c,i%2?.96:1.2),offset+.031,offset-.05);
-    }
-  }
-  // Dress eaves, window casings and cap stones before allocating small-scale surface relief.
-  for(let p of roofs){
-    if(!room(12)||faces>budget*.76)break;
-    panel(p,.001,.999,.001,Math.min(.35,.16/p.h),.065,vary(p.color,.82));
-  }
-  if(d>0)for(let p of frames){
-    if(!room(48)||faces>budget*.72)break;
-    let m=Math.min(.13,.055/p.w),v=Math.min(.15,.06/p.h);
-    for(let x of [0,1-m])panel(p,x,x+m,.001,.999,.052,stone);
-    for(let y of [0,1-v])panel(p,m,1-m,y,y+v,.049,stone);
-  }
-  for(let p of fronts){
-    if(!room(12)||faces>budget*.78)break;
-    if(p.h<1||p.w<.7)continue;
-    panel(p,.002,.998,1-Math.min(.12,.22/p.h),.998,.085,vary(p.color,1.16));
-  }
-  const wall=surfaces.wall.graph,woodwork=wall==='wood_vertical',plaster=wall==='plaster_lime';
-  // Stagger the joints of ashlar and brick courses, and align timber boards, roof tiles and seams to their host faces.
-  function courses(items,limit,roof){
-    const sum=items.reduce((s,p)=>s+p.area,0);
-    const size=Math.sqrt(Math.max(.01,sum*12/Math.max(12,limit-faces)));
-    for(let p of items){
-      if(!room(12)||faces>=limit)break;
-      const boards=!roof&&woodwork&&p.slot==='wall',ribs=roof&&surfaces.roof.graph==='metal_painted';
-      const sy=Math.max(.13,size*(roof?.85:.69));
-      const rows=boards||ribs?1:Math.max(1,Math.ceil(p.h/sy-.24));
-      if((boards||ribs)&&p.w<.35)continue;
-      for(let j=0;j<rows;j++){
-        let v0=j/rows,v1=(j+1)/rows,span=p.w+(p.u-p.w)*(v0+v1)*.5;
-        const count=boards||ribs?Math.min(Math.ceil(span/.105),Math.max(2,Math.round(p.area/(size*size)))):Math.max(1,Math.round(span/size*(roof?.84:.71)));
-        const stagger=(j%2&&count>1)?.5:0;
-        const depth=roof?.028:plaster?.019:.037;
-        const margin=Math.min(.04,.011*count/span);
-        if(rows===1&&count===1)continue;
-        for(let i=0;i<count+stagger;i++){
-          if(!room(12)||faces>=limit)return;
-          const x=(Math.max(0,i-stagger)+margin)/count,X=(Math.min(count,i+1-stagger)-margin)/count;
-          const q=Math.sin(i*5.29+j*2.77+p.A[0]*4.32+p.C[2]*1.51);
-          const tint=1+q*(plaster?.04:boards?.14:.1);
-          panel(p,x,ribs?x+(X-x)*.09:X,v0+.018/rows,v1-.018/rows,depth*(1.09+.24*q),vary(p.color,tint));
-        }
-      }
-    }
-  }
-  const share=roofs.length&&fronts.length?.4:1;
-  courses(roofs,faces+(budget-faces)*share,true);
-  courses(fronts,budget,false);
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

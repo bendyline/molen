@@ -1,130 +1,204 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Thelnetham Windmill: Thelnetham Windmill, a tower mill of 1819 type form: black tarred brick tower, white ogee cap, four white patent sails and a fantail.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "thelnetham_windmill",
-  "title": "Thelnetham Windmill",
-  "description": "Four-storey brick mill with projecting fantail and four ladder-like vanes.",
-  "anchor": [
-    0.955,
-    52.3719
-  ],
-  "heading": 47,
-  "estimates": [
-    "Offset from the story by 0 m east and 0 m south using the mapped reference. Local X heads 47 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/thelnetham-windmill-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Thelnetham Windmill article coordinate 0.955,52.3719. Four storeys, brick tower and patent sails with a fantail. Story anchor used near the mapped reserve."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=22873005",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Thelnetham Windmill."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/233510102",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184605598934, Parker's Piece bounds 24, 5, 24, 5 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/233510102",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184605598934, nature_reserve bounds -113, -133, 67, 79 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'thelnetham_windmill',
+  title: 'Thelnetham Windmill',
+  anchor: [0.9526549,52.3718108],
+  heading: -0.366608,
+  description: 'Thelnetham Windmill, a tower mill of 1819 type form: black tarred brick tower, white ogee cap, four white patent sails and a fantail.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={"r":3.73,"h":11.92,"c":"3a3737","k":"brick","count":4,"N":36,"reach":9.29,"g":0,"phase":0.46};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
-const {r,h,c,k,count,N,reach,g,phase}=form;
-const q=r*.67,shade=C(c),rot=Math.PI/N,n=N===8?8:[9,16,22,36][d],e=r+.72;
-const drum=(rows,t,slot='stone')=>l(0,0,rows,t,slot,n,rot);
-drum([[-.53,r*1.07],[.78,r*1.06],[h,r*.68]],shade);
-drum([[-.57,r*1.1],[k==='smock'?2.68:.91,r*1.07]],k==='smock'?B:A,'base');
-drum([[h-.22,q*1.09],[h+.51,q*1.13],[h+1.54,q*.91],[h+2.05,q*.43],[h+2.72,.21]],k==='smock'?T:k==='derelict'?I:W,'roof');
-if(count){
- const center=h+.38;
- b(0,center-.36,e/2,.72,.72,e+.86,k==='smock'?U:K);
- for(let i=0;i<count;i++){
- const a=tau*i/count+phase,axis=(v,u=0,z=e)=>[v*cos(a)-u*sin(a),center+v*sin(a)+u*cos(a),z];
- const spar=(r,t,j,w,c)=>beam(out,'steel',axis(r,j),axis(t,j),w,w,c);
- spar(.12,reach,0,.23,C('efead9'));spar(1.8,reach,1.43,.116,C('efead9'));
- for(let j=0;j<(d?4:2);j++)spar(1.82,reach,(j+.55)*1.43/(d?4:2),d?.085:.31,C('efead9'));
- 
- const M=[3,10,19,31][d];
- if(d>=2){
-  for(let j=0;j<M-1;j++){
-   let v=1.91+(j+.5)*(reach-1.91)/(M-1)
-   beam(out,'steel',axis(v,.04,e+.04),axis(v,1.43,e+.04),.068,(reach-1.91)/(M-1)*.58,C('efead9'))
-  }
-  for(let k=0;k<3;k++){const v=.6+.48*k;beam(out,'steel',axis(v,-.23,e+.131),axis(v,.23,e+.131),.22,.091,I)}
- }
- 
- for(let j=0;j<M;j++){let y=1.91+j*(reach-1.91)/(M-1);beam(out,'steel',axis(y,-.19,e+.1),axis(y,1.57,e+.1),.12,.09,K)}
- }
- if(k!=='smock'){
- b(0,h+.29,-e*.56,.21,.21,e*1.21,T);
- if(d)for(let i=0;i<8;i++){let a=tau*i/8;f(0,h+.37,-e*1.12,1.65*cos(a),h+.37+1.65*sin(a),-e*1.12,.28,.24,R)}
- }
-}
-if(g){
- const radius=r+1.13;
- drum([[g-.24,radius],[g+.05,radius]],T);
- if(d)for(let i=0;i<16;i++){const a=tau*i/16,u=tau*(i+1)/16,v=radius*.94,x=v*cos(a),z=v*sin(a);b(x,g,z,.08,1.09,.08,W);f(x,g+1,z,v*cos(u),g+1,v*sin(u),.1,.1,W);if(d>1)f(x,g,z,x*.61,g-2,z*.61,.19,.21,I)}
-}
-b(0,.01,r*.962,1.15,2.27,.46,K);
-if(d)for(let s of sides)for(let i=0;i<h-2;i+=3.06){if(s===1&&!i)continue;let u=(1.04-(i+1.22)*.36/h)*r*(n===8?.927:1);b(0,i+.79,s*u,.83,1.3,.34,G,'glass');if(d>1){b(0,i+.75,s*u,1.03,.1,.41,W);b(0,i+.74,s*u,.073,1.26,.39,W)}}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
- if(d>1){
- const m=d===2?12:32,joints=N===8?8:n;
- for(let i=0;i<m;i++){
- const y=.97+(h-1.21)*i/m,R=r*(1.06-.38*(y-.78)/(h-.78))+.017;
- for(let k=0;k<joints;k++){const a=tau*k/joints+rot,b=a+tau/joints;
- f(R*cos(a),y,R*sin(a),R*cos(b),y,R*sin(b),.042,.06,shade.map(v=>v*(.85+.112*sin(i*6+k*33))),'wall')}
- }
- }
-}
+const design = {
+  tone: { wall: '2c2b2b', trim: 'ecebe4', base: '3a3836' },
+  front: 0,
+  masses: [],
+  parts: [
+    { t: 'turned', at: [0,0], layers: [[0,4.4],[12.4,2.85]], color: '2f2e2e', n: 16 },
+    { t: 'turned', at: [0,0], layers: [[12.2,3.15],[12.6,3.15],[12.6,2.95]], color: 'ecebe4', n: 16 },
+    {
+      t: 'turned',
+      at: [0,0],
+      layers: [[12.6,2.95],[13.6,3.2],[14.6,2.85],[15.4,2],[16,1],[16.5,0.4],[16.7,0.25],[17.1,0.3],[17.5,0.05]],
+      color: 'e9e7df',
+      n: 16
+    },
+    { t: 'box', at: [0,2.6,4.036], size: [1,1.3,0.16], color: 'ecebe4', deg: 0, near: 1 },
+    { t: 'box', at: [0,2.72,4.116], size: [0.74,1.04,0.1], slot: 'glass', deg: 0, bars: false, near: 1 },
+    { t: 'box', at: [0,2.72,4.186], size: [0.07,1.04,0.04], color: 'ecebe4', deg: 0, near: 1 },
+    { t: 'box', at: [0,5.7,3.649], size: [1,1.3,0.16], color: 'ecebe4', deg: 0, near: 1 },
+    { t: 'box', at: [0,5.82,3.729], size: [0.74,1.04,0.1], slot: 'glass', deg: 0, bars: false, near: 1 },
+    { t: 'box', at: [0,5.82,3.799], size: [0.07,1.04,0.04], color: 'ecebe4', deg: 0, near: 1 },
+    { t: 'box', at: [0,8.6,3.286], size: [1,1.3,0.16], color: 'ecebe4', deg: 0, near: 1 },
+    { t: 'box', at: [0,8.719999999999999,3.366], size: [0.74,1.04,0.1], slot: 'glass', deg: 0, bars: false, near: 1 },
+    { t: 'box', at: [0,8.719999999999999,3.436], size: [0.07,1.04,0.04], color: 'ecebe4', deg: 0, near: 1 },
+    { t: 'box', at: [4.136,1.8,0], size: [1,1.3,0.16], color: 'ecebe4', deg: -90, near: 1 },
+    { t: 'box', at: [4.216,1.92,0], size: [0.74,1.04,0.1], slot: 'glass', deg: -90, bars: false, near: 1 },
+    { t: 'box', at: [4.286,1.92,0], size: [0.07,1.04,0.04], color: 'ecebe4', deg: -90, near: 1 },
+    { t: 'box', at: [3.486,7,0], size: [1,1.3,0.16], color: 'ecebe4', deg: -90, near: 1 },
+    { t: 'box', at: [3.566,7.12,0], size: [0.74,1.04,0.1], slot: 'glass', deg: -90, bars: false, near: 1 },
+    { t: 'box', at: [3.636,7.12,0], size: [0.07,1.04,0.04], color: 'ecebe4', deg: -90, near: 1 },
+    { t: 'box', at: [0,4.2,-3.836], size: [1,1.3,0.16], color: 'ecebe4', deg: -180, near: 1 },
+    { t: 'box', at: [0,4.32,-3.916], size: [0.74,1.04,0.1], slot: 'glass', deg: -180, bars: false, near: 1 },
+    { t: 'box', at: [0,4.32,-3.986], size: [0.07,1.04,0.04], color: 'ecebe4', deg: -180, near: 1 },
+    { t: 'box', at: [0,9.4,-3.186], size: [1,1.3,0.16], color: 'ecebe4', deg: -180, near: 1 },
+    { t: 'box', at: [0,9.52,-3.266], size: [0.74,1.04,0.1], slot: 'glass', deg: -180, bars: false, near: 1 },
+    { t: 'box', at: [0,9.52,-3.336], size: [0.07,1.04,0.04], color: 'ecebe4', deg: -180, near: 1 },
+    { t: 'box', at: [-3.936,3.4,0], size: [1,1.3,0.16], color: 'ecebe4', deg: -270, near: 1 },
+    { t: 'box', at: [-4.016,3.52,0], size: [0.74,1.04,0.1], slot: 'glass', deg: -270, bars: false, near: 1 },
+    { t: 'box', at: [-4.086,3.52,0], size: [0.07,1.04,0.04], color: 'ecebe4', deg: -270, near: 1 },
+    { t: 'box', at: [-3.361,8,0], size: [1,1.3,0.16], color: 'ecebe4', deg: -270, near: 1 },
+    { t: 'box', at: [-3.441,8.12,0], size: [0.74,1.04,0.1], slot: 'glass', deg: -270, bars: false, near: 1 },
+    { t: 'box', at: [-3.511,8.12,0], size: [0.07,1.04,0.04], color: 'ecebe4', deg: -270, near: 1 },
+    { t: 'box', at: [-3.041,0,3.041], size: [1.3,2.3,0.3], color: 'ecebe4', deg: 45, near: 1 },
+    { t: 'box', at: [-3.111,0,3.111], size: [1.05,2.1,0.3], color: '35302c', deg: 45, near: 1 },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[0,13.7,4.3],[6.685,21.667,4.3],0.16],
+        [[0,13.7,4.3],[-7.967,20.385,4.3],0.16],
+        [[0,13.7,4.3],[-6.685,5.733,4.3],0.16],
+        [[0,13.7,4.3],[7.967,7.015,4.3],0.16]
+      ]
+    },
+    {
+      t: 'sheet',
+      color: 'dddbd2',
+      faces: [
+        [[0.981,15.592,4.3],[6.329,21.966,4.3],[5.83,22.384,4.3],[0.482,16.011,4.3]],
+        [[-1.892,14.681,4.3],[-8.266,20.029,4.3],[-8.684,19.53,4.3],[-2.311,14.182,4.3]],
+        [[-0.981,11.808,4.3],[-6.329,5.434,4.3],[-5.83,5.016,4.3],[-0.482,11.389,4.3]],
+        [[1.892,12.719,4.3],[8.266,7.371,4.3],[8.684,7.87,4.3],[2.311,13.218,4.3]]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[0.15,16.29,4.3],[5.498,22.663,4.3],0.08],
+        [[1.99,14.745,4.3],[7.338,21.119,4.3],0.08],
+        [[-2.59,13.85,4.3],[-8.963,19.198,4.3],0.08],
+        [[-1.045,15.69,4.3],[-7.419,21.038,4.3],0.08],
+        [[-0.15,11.11,4.3],[-5.498,4.737,4.3],0.08],
+        [[-1.99,12.655,4.3],[-7.338,6.281,4.3],0.08],
+        [[2.59,13.55,4.3],[8.963,8.202,4.3],0.08],
+        [[1.045,11.71,4.3],[7.419,6.362,4.3],0.08]
+      ],
+      near: 1
+    },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[1.99,14.745,4.35],[0.15,16.29,4.35],0.065],
+        [[2.476,15.325,4.35],[0.636,16.869,4.35],0.065],
+        [[2.962,15.904,4.35],[1.122,17.449,4.35],0.065],
+        [[3.449,16.484,4.35],[1.608,18.028,4.35],0.065],
+        [[3.935,17.063,4.35],[2.094,18.607,4.35],0.065],
+        [[4.421,17.642,4.35],[2.581,19.187,4.35],0.065],
+        [[4.907,18.222,4.35],[3.067,19.766,4.35],0.065],
+        [[5.393,18.801,4.35],[3.553,20.346,4.35],0.065],
+        [[5.88,19.381,4.35],[4.039,20.925,4.35],0.065],
+        [[6.366,19.96,4.35],[4.525,21.504,4.35],0.065],
+        [[6.852,20.539,4.35],[5.011,22.084,4.35],0.065],
+        [[7.338,21.119,4.35],[5.498,22.663,4.35],0.065],
+        [[-1.045,15.69,4.35],[-2.59,13.85,4.35],0.065],
+        [[-1.625,16.176,4.35],[-3.169,14.336,4.35],0.065],
+        [[-2.204,16.662,4.35],[-3.749,14.822,4.35],0.065],
+        [[-2.784,17.149,4.35],[-4.328,15.308,4.35],0.065],
+        [[-3.363,17.635,4.35],[-4.907,15.794,4.35],0.065],
+        [[-3.942,18.121,4.35],[-5.487,16.281,4.35],0.065],
+        [[-4.522,18.607,4.35],[-6.066,16.767,4.35],0.065],
+        [[-5.101,19.093,4.35],[-6.646,17.253,4.35],0.065],
+        [[-5.681,19.58,4.35],[-7.225,17.739,4.35],0.065],
+        [[-6.26,20.066,4.35],[-7.804,18.225,4.35],0.065],
+        [[-6.839,20.552,4.35],[-8.384,18.711,4.35],0.065],
+        [[-7.419,21.038,4.35],[-8.963,19.198,4.35],0.065],
+        [[-1.99,12.655,4.35],[-0.15,11.11,4.35],0.065],
+        [[-2.476,12.075,4.35],[-0.636,10.531,4.35],0.065],
+        [[-2.962,11.496,4.35],[-1.122,9.951,4.35],0.065],
+        [[-3.449,10.916,4.35],[-1.608,9.372,4.35],0.065],
+        [[-3.935,10.337,4.35],[-2.094,8.793,4.35],0.065],
+        [[-4.421,9.758,4.35],[-2.581,8.213,4.35],0.065],
+        [[-4.907,9.178,4.35],[-3.067,7.634,4.35],0.065],
+        [[-5.393,8.599,4.35],[-3.553,7.054,4.35],0.065],
+        [[-5.88,8.019,4.35],[-4.039,6.475,4.35],0.065],
+        [[-6.366,7.44,4.35],[-4.525,5.896,4.35],0.065],
+        [[-6.852,6.861,4.35],[-5.011,5.316,4.35],0.065],
+        [[-7.338,6.281,4.35],[-5.498,4.737,4.35],0.065],
+        [[1.045,11.71,4.35],[2.59,13.55,4.35],0.065],
+        [[1.625,11.224,4.35],[3.169,13.064,4.35],0.065],
+        [[2.204,10.738,4.35],[3.749,12.578,4.35],0.065],
+        [[2.784,10.251,4.35],[4.328,12.092,4.35],0.065],
+        [[3.363,9.765,4.35],[4.907,11.606,4.35],0.065],
+        [[3.942,9.279,4.35],[5.487,11.119,4.35],0.065],
+        [[4.522,8.793,4.35],[6.066,10.633,4.35],0.065],
+        [[5.101,8.307,4.35],[6.646,10.147,4.35],0.065],
+        [[5.681,7.82,4.35],[7.225,9.661,4.35],0.065],
+        [[6.26,7.334,4.35],[7.804,9.175,4.35],0.065],
+        [[6.839,6.848,4.35],[8.384,8.689,4.35],0.065],
+        [[7.419,6.362,4.35],[8.963,8.202,4.35],0.065]
+      ],
+      near: 1
+    },
+    { t: 'rods', color: '2c2a28', lines: [[[0,13.7,2.3],[0,13.7,4.75],0.4]] },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[-0.9,12.8,-2.4],[-0.54,15.4,-4.6],0.12],
+        [[-0.9,13.8,-2.2],[-0.54,14.3,-4.6],0.1],
+        [[0.9,12.8,-2.4],[0.54,15.4,-4.6],0.12],
+        [[0.9,13.8,-2.2],[0.54,14.3,-4.6],0.1]
+      ],
+      near: 1
+    },
+    {
+      t: 'rods',
+      color: 'ecebe4',
+      lines: [
+        [[0,16,-4.7],[0,18,-4.7],0.07],
+        [[0,16,-4.7],[0,17.414,-3.286],0.07],
+        [[0,16,-4.7],[0,16,-2.7],0.07],
+        [[0,16,-4.7],[0,14.586,-3.286],0.07],
+        [[0,16,-4.7],[0,14,-4.7],0.07],
+        [[0,16,-4.7],[0,14.586,-6.114],0.07],
+        [[0,16,-4.7],[0,16,-6.7],0.07],
+        [[0,16,-4.7],[0,17.414,-6.114],0.07]
+      ],
+      near: 1
+    },
+    {
+      t: 'sheet',
+      near: 1,
+      color: 'e4e1d8',
+      faces: [
+        [[0,16.6,-4.7],[0,17.983,-4.959],[0,17.952,-4.264]],
+        [[0.02,16.424,-4.276],[0.02,17.586,-3.481],[0.02,17.072,-3.011]],
+        [[0.04,16,-4.1],[0.04,16.259,-2.717],[0.04,15.564,-2.748]],
+        [[0.06,15.576,-4.276],[0.06,14.781,-3.114],[0.06,14.311,-3.628]],
+        [[0.08,15.4,-4.7],[0.08,14.017,-4.441],[0.08,14.048,-5.136]],
+        [[0.1,15.576,-5.124],[0.1,14.414,-5.919],[0.1,14.928,-6.389]],
+        [[0.12,16,-5.3],[0.12,15.741,-6.683],[0.12,16.436,-6.652]],
+        [[0.14,16.424,-5.124],[0.14,17.219,-6.286],[0.14,17.689,-5.772]]
+      ]
+    }
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

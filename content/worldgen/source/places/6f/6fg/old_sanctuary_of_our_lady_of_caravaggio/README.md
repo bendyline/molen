@@ -1,7 +1,7 @@
 # Old Sanctuary of Our Lady of Caravaggio
 
-Old Sanctuary of Our Lady of Caravaggio. White triangular entrance frame and central round light, high arched doorway with square bell stage to left.
+The old sanctuary of Our Lady of Caravaggio in Farroupilha: a white church with a gabled front, pilasters, a round window and pinnacles, and beside it a bell tower of dark basalt with a clock, a buff belfry, small spires and a white angel on top.
 
-Qualla old-sanctuary-of-our-lady-of-caravaggio-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/6f/6fg/old_sanctuary_of_our_lady_of_caravaggio/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_sanctuary_of_our_lady_of_caravaggio`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/6f/6fg/old_sanctuary_of_our_lady_of_caravaggio/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_sanctuary_of_our_lady_of_caravaggio`.

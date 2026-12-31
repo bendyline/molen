@@ -1,11 +1,7 @@
 # Drachenfels (Siebengebirge)
 
-Drachenfels. Fragments of the summit keep and rock terrace above the Rhine.
+The castle ruin on the summit of the Drachenfels above the Rhine: the broken shell of the keep with two walls still standing high, on a trachyte crag, and low remains of the ring wall.
 
-Qualla drachenfels-siebengebirge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1j/drachenfels_siebengebirge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=drachenfels_siebengebirge`.
-
-## Exterior revision
-
-A small pale crest clearing and dark wooded slope reaching down toward water to the west. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1j/drachenfels_siebengebirge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=drachenfels_siebengebirge`.

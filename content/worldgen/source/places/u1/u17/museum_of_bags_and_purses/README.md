@@ -1,7 +1,7 @@
 # Museum of Bags and Purses
 
-Museum of Bags and Purses in Amsterdam, Netherlands. Amsterdam canal house with tall white-framed windows over an arched pale stone base.
+The Museum of Bags and Purses on the Herengracht: a broad dark brick canal house over a pale stone ground floor with arched openings and dark green doors, a carved stone centre bay with a pediment, tall white windows and two red banners.
 
-Qualla museum-of-bags-and-purses-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/museum_of_bags_and_purses/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_bags_and_purses`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/museum_of_bags_and_purses/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_bags_and_purses`.

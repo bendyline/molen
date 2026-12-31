@@ -1,11 +1,7 @@
 # Arevalo Church
 
-Arevalo Church — Portico and four pilasters flanked by a square tower with two diminishing octagonal bell stages.
+Santo Niño de Arevalo Church in Iloilo: a white church with a broad triangular pediment topped by a cross, round-arched doors and windows, and a white octagonal bell tower with open arched stages and a small cupola on the left of the front.
 
-Qualla arevalo-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w9/w9z/arevalo_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=arevalo_church`.
-
-## Exterior revision
-
-A cross crowns the white triangular pediment. Open arches step back into a smaller bell stage on the left. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w9/w9z/arevalo_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=arevalo_church`.

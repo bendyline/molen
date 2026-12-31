@@ -1,11 +1,7 @@
 # Yellowstone Falls
 
-Upper Yellowstone Falls. White plunge over the 109 ft lip into a gold and ochre gorge.
+The falls of the Yellowstone: the Upper Falls (33 m) and the Lower Falls (94 m), where the river leaves its valley for a yellow canyon.
 
-Qualla yellowstone-falls-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9x/9xc/yellowstone_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yellowstone_falls`.
-
-## Exterior revision
-
-A bright white drop clears a steep tan rock face between wooded shoulders. The green river bends below closely spaced conifers. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9x/9xc/yellowstone_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yellowstone_falls`.

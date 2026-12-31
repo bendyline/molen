@@ -8,17 +8,47 @@
   ],
   "heading": 0.17453292519943295,
   "orientation": "fixed",
-  "datum": "sea-level",
+  "datum": "terrain",
   "elevation": 0,
   "bounds": [
-    6.30978075393859,
-    53.24853943791126,
-    6.312943522435456,
-    53.249209169869566
+    6.309785194037604,
+    53.24862972930437,
+    6.312928589502995,
+    53.24915667190041
   ],
   "minLevel": 12,
   "status": "preview",
-  "replaceFootprint": false,
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        -6.07,
+        12.81
+      ],
+      [
+        2.72,
+        12.76
+      ],
+      [
+        2.61,
+        24.43
+      ],
+      [
+        -6.18,
+        24.47
+      ]
+    ],
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
+  },
   "source": "https://www.openstreetmap.org/way/278972960",
-  "note": "Long Dutch canal chamber, paired mitre gates, bollards and blue guard rails beneath a low control house. Offset from the story by 4 m east and -8 m south using the mapped reference. Local X heads -10 degrees clockwise from east. Origin height 0 m above sea datum."
+  "note": "Ship lock in the Van Starkenborgh Canal west of Groningen. Two long concrete quay walls enclose a chamber of 190 by 16 metres, with steel gates at both ends, tall street lamps and a control tower with a blue roof band. Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "terrainReference": {
+    "anchor": [
+      6.31134894,
+      53.24891909
+    ],
+    "modelHeight": 0,
+    "basis": "Fit local zero at the model’s own spot to the terrain."
+  }
 }

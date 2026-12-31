@@ -1,7 +1,7 @@
 # La Paloma Theatre
 
-Pale stucco cinema with terra-cotta cap, narrow vertical blade and marquee.
+The 1928 La Paloma cinema on Coast Highway in Encinitas: cream stucco with red tile caps, a taller middle bay with a little balcony and a brown upright LA PALOMA sign, and a white letter-board marquee over the pavement.
 
-Qualla la-paloma-theatre-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/la_paloma_theatre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=la_paloma_theatre`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/la_paloma_theatre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=la_paloma_theatre`.

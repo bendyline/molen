@@ -1,11 +1,7 @@
 # Emperors Yan and Huang
 
-Twin granite imperial faces emerging from the mountainside
+The giant busts of the Emperors Yan and Huang above the Yellow River near Zhengzhou, finished in 2007. Two bearded faces look out of tall blocky slabs of concrete and stone, over broad stepped shoulders on a dish-shaped base of banded red rock.
 
-Qualla emperors-yan-and-huang-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww0/emperors_yan_and_huang/models/generate.mjs`, then import and rebuild runtime levels with `--ids=emperors_yan_and_huang`.
-
-## Exterior revision
-
-Two dark rugged heads standing distinctly above broad, deeply stepped rocky shoulders. The photograph is a distant rear view and does not show the facial relief. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww0/emperors_yan_and_huang/models/generate.mjs`, then import and rebuild runtime levels with `--ids=emperors_yan_and_huang`.

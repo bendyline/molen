@@ -1,150 +1,139 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Hotel Habana Riviera: The 1957 Hotel Riviera on the Havana seafront: a twenty-storey Y-shaped slab with turquoise walls, white framed windows and floor lines and a named roof box, over a low white base with a flat entrance canopy, an egg-shaped mosaic dome and a pool with a diving tower.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "hotel_habana_riviera",
-  "title": "Hotel Habana Riviera",
-  "anchor": [
-    -82.404,
-    23.1397
-  ],
-  "heading": -40,
-  "footprint": [
-    132,
-    68
-  ],
-  "description": "A midcentury Malecón hotel with turquoise glazed wings and continuous white terraces over a broad low entertainment podium.",
-  "estimates": [
-    "The 21 levels are apportioned within the mapped tower height. The three diverging wall runs approximate the mapped shape. Podium elevation, club roof, room divisions and the treatment of balconies are estimates."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/hotel-habana-riviera/",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "A 21-floor midcentury hotel on Havana's seafront, with the Copa entertainment venue."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/279927642",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Tower height 53 m, three angled branches. The longest straight tower edge aligns 40 degrees west of north. (Qualla / Protomaps z15 archive, OSM sequence 123645 on 2026-10-21, per-feature revisions unavailable.)"
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/279927646",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Long base approximately 131 m along the axis 40 degrees north of east with a rounded projection near the northeast end. (Qualla / Protomaps z15 archive, OSM sequence 123645 on 2026-10-21, per-feature revisions unavailable.)"
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/3562571393",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Copa room near the northern side of the hotel. (Qualla / Protomaps z15 archive, OSM sequence 123645 on 2026-10-21, per-feature revisions unavailable.)"
-    }
-  ]
+  id: 'hotel_habana_riviera',
+  title: 'Hotel Habana Riviera',
+  anchor: [-82.404,23.1397],
+  heading: -40,
+  description: 'The 1957 Hotel Riviera on the Havana seafront: a twenty-storey Y-shaped slab with turquoise walls, white framed windows and floor lines and a named roof box, over a low white base with a flat entrance canopy, an egg-shaped mosaic dome and a pool with a diving tower.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "plaster_lime",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "metal_painted",
-    "roughness": 0.49,
-    "metallic": 0.36
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "metal_painted",
-    "roughness": 0.49,
-    "metallic": 0.36
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  }
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[-66.89,22.88],[62.87,24.58],[53.75,-6],[63.95,-5.33],[62.95,-21.22],[57.64,-21.73],[57.11,-30.07],[52.7,-35.92],[46.38,-39.07],[20.72,-40.53],[-11.69,-32.23],[-10.69,-12.05],[-9.34,-7.69],[5.35,15.39],[-2.47,19.58],[-8.61,14.07],[-31.53,14.91],[-34.22,19.82],[-41.17,16.14],[-30.33,-7.02],[-66.02,-5.07]]
+    }
+  ],
+  parts: []
 };
 
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-// Closed positive-order plan, optional inset crown.
-  function plan(s,p,y,h,c,upper=p){
-    const lo=p.map(([x,z])=>[x,y,z]),hi=upper.map(([x,z])=>[x,h,z]);
-    fan(out,s,lo,c);
-    for(let i=0;i<p.length;i++){
-      const j=(i+1)%p.length;
-      quad4(out,s,lo[i],hi[i],hi[j],lo[j],c);
+const design = {
+  ground: false,
+  tone: { wall: 'e9ebe6', trim: 'e9ebe6', roof: 'b9b8b0', base: 'bcb8ac', glass: '33505a', door: '2e3234' },
+  mat: { wall: 'stucco', roof: 'membrane' },
+  masses: [
+    {
+      of: 'plan',
+      h: 6.4,
+      floors: 2,
+      face: { style: 'ribbon', h: 0.55, frame: '3a4448' },
+      base: { h: 0.5, out: 0.1 },
+      cornice: 'band',
+      corniceColor: 'e9ebe6',
+      roof: { type: 'flat', parapet: 0.5 }
+    },
+    {
+      of: {
+        ring: [[-41.2,16.1],[-34.2,19.8],[-31.5,14.9],[-8.6,14.1],[-2.5,19.6],[5.3,15.4],[-9.3,-7.7],[-10.7,-12.1],[-12.1,-36.9],[-30,-36.9],[-29.5,-11],[-30.3,-7]]
+      },
+      y: 6.4,
+      h: 51,
+      floors: 18,
+      color: '6aa9a6',
+      face: {
+        style: 'modern',
+        bay: 3,
+        w: 2.2,
+        h: 0.56,
+        lights: [3,1],
+        surround: 'flat',
+        trim: 'e9ebe6',
+        frame: 'e9ebe6',
+        edge: 0.25
+      },
+      base: false,
+      cornice: 'simple',
+      corniceColor: 'e9ebe6',
+      roof: { type: 'flat', parapet: 1, coping: 'e9ebe6' }
+    },
+    {
+      of: { rect: [-21,-30,13,10,0] },
+      y: 57.4,
+      h: 6,
+      floors: 1,
+      color: '9fb4b2',
+      face: { style: 'slits', bay: 1.6 },
+      base: false,
+      cornice: 'simple',
+      corniceColor: 'e9ebe6',
+      roof: { type: 'flat', parapet: 0.5 }
+    },
+    {
+      of: { rect: [-20,2,10,8,0] },
+      y: 57.4,
+      h: 3,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'flat' }
     }
-    fan(out,s,hi.reverse(),c);
-  }
+  ],
+  parts: [
+    {
+      t: 'bands',
+      mass: 1,
+      ys: [2.83,5.67,8.5,11.33,14.17,17,19.83,22.67,25.5,28.33,31.17,34,36.83,39.67,42.5,45.33,48.17],
+      h: 0.28,
+      out: 0.22,
+      color: 'e9ebe6',
+      near: 1
+    },
+    { t: 'sign', at: [-14.3,-30], deg: -90, y: 59, h: 2.4, text: 'RIVIERA', color: 'f4f4ee', board: '2e5a78', w: 9.6 },
+    { t: 'box', at: [69,4.4,-1], size: [20,0.9,30], color: 'e9ebe6' },
+    { t: 'box', at: [66,0,-6], size: [1.2,4.4,14], color: '35383a' },
+    { t: 'boxes', at: [[77,0,11,0.5,4.4,0.5],[77,0,-13,0.5,4.4,0.5]], color: 'e9ebe6' },
+    {
+      t: 'sculpt',
+      at: [72,-2],
+      deg: 90,
+      y: 0,
+      h: 5,
+      tall: 5,
+      color: 'e8e6de',
+      shapes: [
+        {
+          limb: [[-1.6,0.3,0,0.45],[-1.9,2.2,0,0.35],[-0.4,3.9,0,0.4],[1.3,3.2,0,0.3],[0.3,2.2,0,0.3],[1.7,1.2,0,0.45],[0.2,0.4,0,0.35]]
+        }
+      ]
+    },
+    {
+      t: 'sculpt',
+      at: [30,-17],
+      y: 6.4,
+      h: 8,
+      tall: 8,
+      color: '7f9fb4',
+      detail: 1.4,
+      shapes: [{"ball":[0,0,0],"r":[14,8,10]}]
+    },
+    { t: 'box', at: [-80,0,-30], size: [1.1,10,1.4], color: 'e9ebe6' },
+    { t: 'box', at: [-78.6,5.5,-30], size: [4.4,0.35,3], color: 'e9ebe6' },
+    { t: 'box', at: [-78.2,10,-30], size: [5,0.35,3], color: 'e9ebe6' }
+  ],
+  bury: 0.9
+};
 
-  const frame=rgb('f3eadd'),aqua=rgb('62969a'),glass=rgb('406676'),tile=rgb('ac7757'),sand=rgb('d6bd97');
-  const slab=[[-66,-5],[-24,-31],[22,-40],[53,-38],[64,-21],[64,23],[-66,23]];
-  plan('foundation',slab,0,7.28,sand);
-  plan('trim',slab,7.22,7.89,frame);
-  box('wall',-21,-2,9.31,11.68,7.56,53,aqua);
-  for(const [x,z,X,Z,w] of [[-21,-2,-21,-36.7,8.78],[-21,-2,-36.88,17.94,4.15],[-21,-2,1.28,16.64,4.51]]){
-    const lift=X===-21?0:X<0?.076:.152;
-    const L=Math.hypot(X-x,Z-z),ax=(X-x)/L,az=(Z-z)/L;
-    const F=facade([(x+X)/2,(z+Z)/2],[ax,az]);
-    band('wall',F,0,L/2,7.71,52.47,aqua,w,-w);
-    band('window',F,0,L/2-.34,8.12,52.1,glass,w+.071,-w-.071);
-    band('trim',F,0,L/2+.42,52.24+lift,52.77+lift,frame,w+.77,-w-.77);
-    if(!d)continue;
-    for(let j=0;j<18;j++){
-      const y=8.1+lift+j*2.45;
-      band('trim',F,0,L/2+.08,y,y+.353,frame,w+1.128,-w-1.128);
-      if(d>=2)for(const s of [-1,1]){
-        const v=s*(w+.82);
-        band('trim',F,0,L/2-.24,y+1.044,y+1.21,frame,v+.153,v-.153);
-      }
-    }
-
-    if(d>=2)for(let j=0;j<8;j++){
-      const u=L*(j/8-.45);
-      band('trim',F,u,.146,8.14,52.46,frame,w+.21,-w-.21);
-      if(d===3)for(const s of [-1,1]){
-        const v=s*(w+.82);
-        band('trim',F,u,.051,8.64,51.67,frame,v+.094,v-.094);
-      }
-    }
-  }
-  lathe(out,'roof',[6,-23],[[7.73,13.8,13.8],[9.41,13.35,13.35],[11.38,10.73,10.73],[13.76,6.41,6.41],[14.39,.61,.61]],[10,14,20,32][d],tile,{capBottom:true});
-  cyl('wall',46,-26,0,9.77,12.18,aqua,[8,12,20,28][d]);
-  cyl('trim',46,-26,9.49,10.32,12.57,frame,[8,12,20,28][d]);
-  box('roof',-41,-11,12.34,9.74,4.94,5.66,frame);
-  if(d){
-    for(let i=0;i<24;i++){
-      const F=facade([0,23],[1,0]);
-      band('window',F,(i-11.5)*5.16,2.16,.74,6.63,glass,.21);
-    }
-    for(let i=0;i<5;i++)box('trim',-51+i*4.61,-19.34,.23,.24,0,5.23,frame);
-  }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

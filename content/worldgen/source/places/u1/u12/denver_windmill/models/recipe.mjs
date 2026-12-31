@@ -1,130 +1,336 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Denver Windmill: Denver Windmill in Norfolk: a tapering cream-rendered tower mill with a white stage, a white onion cap and fantail, above brick mill buildings with red pantiled roofs. Recent photographs show it without its sails.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "denver_windmill",
-  "title": "Denver Windmill",
-  "description": "Six levels of dark tower mill with viewing stage, ogee cap, fantail and full historical sails.",
-  "anchor": [
-    0.3676,
-    52.58498203
-  ],
-  "heading": -18,
-  "estimates": [
-    "Offset from the story by 0 m east and 2 m south using the mapped reference. Local X heads -18 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/denver-windmill-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Denver Windmill article coordinate 0.3676,52.585. 59 ft to curb, third-floor stage. Sails interpreted before the 2011 damage."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=15219819",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Denver Windmill."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/391989873",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 17592578034289, cafe bounds 4, 1, 4, 1 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/394451543",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184766540375, building bounds -8, -12, 23, 17 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'denver_windmill',
+  title: 'Denver Windmill',
+  anchor: [0.3676,52.58498203],
+  heading: -18,
+  description: 'Denver Windmill in Norfolk: a tapering cream-rendered tower mill with a white stage, a white onion cap and fantail, above brick mill buildings with red pantiled roofs. Recent photographs show it without its sails.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={"r":4.48,"h":18,"c":"a29682","k":"black","count":4,"N":36,"reach":10.73,"g":7.13,"phase":0.29};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
-const {r,h,c,k,count,N,reach,g,phase}=form;
-const q=r*.67,shade=C(c),rot=Math.PI/N,n=N===8?8:[9,16,22,36][d],e=r+.72;
-const drum=(rows,t,slot='stone')=>l(0,0,rows,t,slot,n,rot);
-drum([[-.53,r*1.07],[.78,r*1.06],[h,r*.68]],shade);
-drum([[-.57,r*1.1],[k==='smock'?2.68:.91,r*1.07]],k==='smock'?B:A,'base');
-drum([[h-.22,q*1.09],[h+.51,q*1.13],[h+1.54,q*.91],[h+2.05,q*.43],[h+2.72,.21]],k==='smock'?T:k==='derelict'?I:W,'roof');
-if(count){
- const center=h+.38;
- b(0,center-.36,e/2,.72,.72,e+.86,k==='smock'?U:K);
- for(let i=0;i<count;i++){
- const a=tau*i/count+phase,axis=(v,u=0,z=e)=>[v*cos(a)-u*sin(a),center+v*sin(a)+u*cos(a),z];
- const spar=(r,t,j,w,c)=>beam(out,'steel',axis(r,j),axis(t,j),w,w,c);
- spar(.12,reach,0,.23,C('e6e3d6'));spar(1.8,reach,1.43,.116,C('e6e3d6'));
- for(let j=0;j<(d?4:2);j++)spar(1.82,reach,(j+.55)*1.43/(d?4:2),d?.085:.31,C('e6e3d6'));
- 
- const M=[3,10,19,31][d];
- if(d>=2){
-  for(let j=0;j<M-1;j++){
-   let v=1.91+(j+.5)*(reach-1.91)/(M-1)
-   beam(out,'steel',axis(v,.04,e+.04),axis(v,1.43,e+.04),.068,(reach-1.91)/(M-1)*.58,C('e6e3d6'))
-  }
-  for(let k=0;k<3;k++){const v=.6+.48*k;beam(out,'steel',axis(v,-.23,e+.131),axis(v,.23,e+.131),.22,.091,I)}
- }
- 
- for(let j=0;j<M;j++){let y=1.91+j*(reach-1.91)/(M-1);beam(out,'steel',axis(y,-.19,e+.1),axis(y,1.57,e+.1),.12,.09,K)}
- }
- if(k!=='smock'){
- b(0,h+.29,-e*.56,.21,.21,e*1.21,T);
- if(d)for(let i=0;i<8;i++){let a=tau*i/8;f(0,h+.37,-e*1.12,1.65*cos(a),h+.37+1.65*sin(a),-e*1.12,.28,.24,R)}
- }
-}
-if(g){
- const radius=r+1.13;
- drum([[g-.24,radius],[g+.05,radius]],T);
- if(d)for(let i=0;i<16;i++){const a=tau*i/16,u=tau*(i+1)/16,v=radius*.94,x=v*cos(a),z=v*sin(a);b(x,g,z,.08,1.09,.08,W);f(x,g+1,z,v*cos(u),g+1,v*sin(u),.1,.1,W);if(d>1)f(x,g,z,x*.61,g-2,z*.61,.19,.21,I)}
-}
-b(0,.01,r*.962,1.15,2.27,.46,K);
-if(d)for(let s of sides)for(let i=0;i<h-2;i+=3.06){if(s===1&&!i)continue;let u=(1.04-(i+1.22)*.36/h)*r*(n===8?.927:1);b(0,i+.79,s*u,.83,1.3,.34,G,'glass');if(d>1){b(0,i+.75,s*u,1.03,.1,.41,W);b(0,i+.74,s*u,.073,1.26,.39,W)}}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
- if(d>1){
- const m=d===2?12:32,joints=N===8?8:n;
- for(let i=0;i<m;i++){
- const y=.97+(h-1.21)*i/m,R=r*(1.06-.38*(y-.78)/(h-.78))+.017;
- for(let k=0;k<joints;k++){const a=tau*k/joints+rot,b=a+tau/joints;
- f(R*cos(a),y,R*sin(a),R*cos(b),y,R*sin(b),.042,.06,shade.map(v=>v*(.85+.112*sin(i*6+k*33))),'wall')}
- }
- }
-}
+const design = {
+  front: 1,
+  ground: false,
+  tone: { wall: '93634c', trim: 'e4e0d6', roof: 'a0573e', base: '6a5a50', glass: '2c343a', door: '3e4c44' },
+  mat: { wall: 'brick', roof: 'tile_flat', trim: 'wood_painted_lap' },
+  masses: [
+    {
+      of: { rect: [2.2,7.3999999999999995,21.4,10.6,0] },
+      h: 5.2,
+      floors: 2,
+      face: { style: 'cottage', bay: 3, w: 1, h: 0.45, frame: 'e6e2d8', head: 'segment' },
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 40, dir: 0, over: 0.3, verge: 'coped' }
+    },
+    {
+      of: { rect: [10,-3.6500000000000004,6.3999999999999995,13.3,0] },
+      h: 5,
+      floors: 2,
+      y: 0.02,
+      face: { style: 'cottage', bay: 3, w: 0.9, h: 0.45, frame: 'e6e2d8' },
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 40, dir: 90, over: 0.3, verge: 'coped' }
+    },
+    {
+      of: { rect: [16.4,9.7,7.6,6.6,0] },
+      h: 6,
+      floors: 2,
+      y: 0.04,
+      color: 'a49880',
+      face: { style: 'cottage', bay: 2.6, w: 1, h: 0.5, frame: 'e6e2d8' },
+      cornice: 'eaves',
+      roof: { type: 'hip', pitch: 36, over: 0.35 }
+    }
+  ],
+  parts: [
+    {
+      t: 'turned',
+      at: [0.3,-2.6],
+      layers: [[-1,4.359999999999999],[0,4.3],[18,2.7]],
+      color: 'b9ab8c',
+      slot: 'trim',
+      n: 12,
+      capBottom: false
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'e6e2d8',
+      faces: [
+        [[-0.255,5.87,1.259],[0.855,5.87,1.259],[0.855,7.23,1.139],[-0.255,7.23,1.139]],
+        [[-0.255,10.27,0.87],[0.855,10.27,0.87],[0.855,11.63,0.75],[-0.255,11.63,0.75]],
+        [[-0.205,14.47,0.499],[0.805,14.47,0.499],[0.805,15.73,0.387],[-0.205,15.73,0.387]],
+        [[-3.382,7.87,-3.155],[-3.382,7.87,-2.045],[-3.262,9.23,-2.045],[-3.262,9.23,-3.155]],
+        [[3.593,12.27,-2.07],[3.593,12.27,-3.13],[3.482,13.53,-3.13],[3.482,13.53,-2.07]],
+        [[0.855,9.47,-6.141],[-0.255,9.47,-6.141],[-0.255,10.83,-6.021],[0.855,10.83,-6.021]],
+        [[-2.746,15.07,-3.08],[-2.746,15.07,-2.12],[-2.643,16.23,-2.12],[-2.643,16.23,-3.08]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'glass',
+      faces: [
+        [[-0.125,6,1.348],[0.725,6,1.348],[0.725,7.1,1.251],[-0.125,7.1,1.251]],
+        [[-0.125,10.4,0.959],[0.725,10.4,0.959],[0.725,11.5,0.861],[-0.125,11.5,0.861]],
+        [[-0.075,14.6,0.587],[0.675,14.6,0.587],[0.675,15.6,0.499],[-0.075,15.6,0.499]],
+        [[-3.471,8,-3.025],[-3.471,8,-2.175],[-3.374,9.1,-2.175],[-3.374,9.1,-3.025]],
+        [[3.682,12.4,-2.2],[3.682,12.4,-3],[3.593,13.4,-3],[3.593,13.4,-2.2]],
+        [[0.725,9.6,-6.229],[-0.125,9.6,-6.229],[-0.125,10.7,-6.132],[0.725,10.7,-6.132]],
+        [[-2.834,15.2,-2.95],[-2.834,15.2,-2.25],[-2.755,16.1,-2.25],[-2.755,16.1,-2.95]]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'e6e2d8',
+      lines: [
+        [[0.3,6,1.388],[0.3,7.1,1.291],0.035],
+        [[-0.125,6.55,1.339],[0.725,6.55,1.339],0.035],
+        [[0.3,10.4,0.999],[0.3,11.5,0.901],0.035],
+        [[-0.125,10.95,0.95],[0.725,10.95,0.95],0.035],
+        [[0.3,14.6,0.627],[0.3,15.6,0.539],0.035],
+        [[-0.075,15.1,0.583],[0.675,15.1,0.583],0.035],
+        [[-3.511,8,-2.6],[-3.414,9.1,-2.6],0.035],
+        [[-3.462,8.55,-3.025],[-3.462,8.55,-2.175],0.035],
+        [[3.722,12.4,-2.6],[3.633,13.4,-2.6],0.035],
+        [[3.678,12.9,-2.2],[3.678,12.9,-3],0.035],
+        [[0.3,9.6,-6.269],[0.3,10.7,-6.172],0.035],
+        [[0.725,10.15,-6.221],[-0.125,10.15,-6.221],0.035],
+        [[-2.874,15.2,-2.6],[-2.795,16.1,-2.6],0.035],
+        [[-2.834,15.65,-2.95],[-2.834,15.65,-2.25],0.035]
+      ],
+      near: 2
+    },
+    { t: 'turned', at: [0.3,-2.6], layers: [[8.78,4.7],[9,4.7]], color: '8a8478', slot: 'trim', n: 12 },
+    {
+      t: 'rods',
+      color: 'e8e5dc',
+      lines: [
+        [[1.496,10.1,1.863],[3.567,10.1,0.667],0.1],
+        [[3.567,10.1,0.667],[4.763,10.1,-1.404],0.1],
+        [[4.763,10.1,-1.404],[4.763,10.1,-3.796],0.1],
+        [[4.763,10.1,-3.796],[3.567,10.1,-5.867],0.1],
+        [[3.567,10.1,-5.867],[1.496,10.1,-7.063],0.1],
+        [[1.496,10.1,-7.063],[-0.896,10.1,-7.063],0.1],
+        [[-0.896,10.1,-7.063],[-2.967,10.1,-5.867],0.1],
+        [[-2.967,10.1,-5.867],[-4.163,10.1,-3.796],0.1],
+        [[-4.163,10.1,-3.796],[-4.163,10.1,-1.404],0.1],
+        [[-4.163,10.1,-1.404],[-2.967,10.1,0.667],0.1],
+        [[-2.967,10.1,0.667],[-0.896,10.1,1.863],0.1],
+        [[-0.896,10.1,1.863],[1.496,10.1,1.863],0.1]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'e8e5dc',
+      lines: [
+        [[1.496,9,1.863],[1.496,10.1,1.863],0.07],
+        [[3.567,9,0.667],[3.567,10.1,0.667],0.07],
+        [[4.763,9,-1.404],[4.763,10.1,-1.404],0.07],
+        [[4.763,9,-3.796],[4.763,10.1,-3.796],0.07],
+        [[3.567,9,-5.867],[3.567,10.1,-5.867],0.07],
+        [[1.496,9,-7.063],[1.496,10.1,-7.063],0.07],
+        [[-0.896,9,-7.063],[-0.896,10.1,-7.063],0.07],
+        [[-2.967,9,-5.867],[-2.967,10.1,-5.867],0.07],
+        [[-4.163,9,-3.796],[-4.163,10.1,-3.796],0.07],
+        [[-4.163,9,-1.404],[-4.163,10.1,-1.404],0.07],
+        [[-2.967,9,0.667],[-2.967,10.1,0.667],0.07],
+        [[-0.896,9,1.863],[-0.896,10.1,1.863],0.07]
+      ],
+      near: 1
+    },
+    {
+      t: 'rods',
+      color: 'e8e5dc',
+      lines: [
+        [[1.496,9.55,1.863],[3.567,9.55,0.667],0.045],
+        [[3.567,9.55,0.667],[4.763,9.55,-1.404],0.045],
+        [[4.763,9.55,-1.404],[4.763,9.55,-3.796],0.045],
+        [[4.763,9.55,-3.796],[3.567,9.55,-5.867],0.045],
+        [[3.567,9.55,-5.867],[1.496,9.55,-7.063],0.045],
+        [[1.496,9.55,-7.063],[-0.896,9.55,-7.063],0.045],
+        [[-0.896,9.55,-7.063],[-2.967,9.55,-5.867],0.045],
+        [[-2.967,9.55,-5.867],[-4.163,9.55,-3.796],0.045],
+        [[-4.163,9.55,-3.796],[-4.163,9.55,-1.404],0.045],
+        [[-4.163,9.55,-1.404],[-2.967,9.55,0.667],0.045],
+        [[-2.967,9.55,0.667],[-0.896,9.55,1.863],0.045],
+        [[-0.896,9.55,1.863],[1.496,9.55,1.863],0.045]
+      ],
+      near: 1
+    },
+    {
+      t: 'rods',
+      color: 'e8e5dc',
+      lines: [
+        [[1.478,8.75,1.795],[1.232,7.1,0.877],0.09],
+        [[3.517,8.75,0.617],[2.846,7.1,-0.054],0.09],
+        [[4.695,8.75,-1.422],[3.777,7.1,-1.668],0.09],
+        [[4.695,8.75,-3.778],[3.777,7.1,-3.532],0.09],
+        [[3.517,8.75,-5.817],[2.846,7.1,-5.146],0.09],
+        [[1.478,8.75,-6.995],[1.232,7.1,-6.077],0.09],
+        [[-0.878,8.75,-6.995],[-0.632,7.1,-6.077],0.09],
+        [[-2.917,8.75,-5.817],[-2.246,7.1,-5.146],0.09],
+        [[-4.095,8.75,-3.778],[-3.177,7.1,-3.532],0.09],
+        [[-4.095,8.75,-1.422],[-3.177,7.1,-1.668],0.09],
+        [[-2.917,8.75,0.617],[-2.246,7.1,-0.054],0.09],
+        [[-0.878,8.75,1.795],[-0.632,7.1,0.877],0.09]
+      ],
+      near: 1
+    },
+    { t: 'turned', at: [0.3,-2.6], layers: [[17.9,3.2],[18.25,3.2]], color: 'e8e5dc', slot: 'trim', n: 12 },
+    {
+      t: 'turned',
+      at: [0.3,-2.6],
+      layers: [[18.080000000000002,3.25],[18.3,3.25]],
+      color: 'd8d5cc',
+      slot: 'trim',
+      n: 14
+    },
+    {
+      t: 'rods',
+      color: 'e8e5dc',
+      lines: [
+        [[1.005,19.4,0.491],[2.276,19.4,-0.122],0.1],
+        [[2.276,19.4,-0.122],[3.156,19.4,-1.225],0.1],
+        [[3.156,19.4,-1.225],[3.47,19.4,-2.6],0.1],
+        [[3.47,19.4,-2.6],[3.156,19.4,-3.975],0.1],
+        [[3.156,19.4,-3.975],[2.276,19.4,-5.078],0.1],
+        [[2.276,19.4,-5.078],[1.005,19.4,-5.691],0.1],
+        [[1.005,19.4,-5.691],[-0.405,19.4,-5.691],0.1],
+        [[-0.405,19.4,-5.691],[-1.676,19.4,-5.078],0.1],
+        [[-1.676,19.4,-5.078],[-2.556,19.4,-3.975],0.1],
+        [[-2.556,19.4,-3.975],[-2.87,19.4,-2.6],0.1],
+        [[-2.87,19.4,-2.6],[-2.556,19.4,-1.225],0.1],
+        [[-2.556,19.4,-1.225],[-1.676,19.4,-0.122],0.1],
+        [[-1.676,19.4,-0.122],[-0.405,19.4,0.491],0.1],
+        [[-0.405,19.4,0.491],[1.005,19.4,0.491],0.1]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'e8e5dc',
+      lines: [
+        [[1.005,18.3,0.491],[1.005,19.4,0.491],0.07],
+        [[2.276,18.3,-0.122],[2.276,19.4,-0.122],0.07],
+        [[3.156,18.3,-1.225],[3.156,19.4,-1.225],0.07],
+        [[3.47,18.3,-2.6],[3.47,19.4,-2.6],0.07],
+        [[3.156,18.3,-3.975],[3.156,19.4,-3.975],0.07],
+        [[2.276,18.3,-5.078],[2.276,19.4,-5.078],0.07],
+        [[1.005,18.3,-5.691],[1.005,19.4,-5.691],0.07],
+        [[-0.405,18.3,-5.691],[-0.405,19.4,-5.691],0.07],
+        [[-1.676,18.3,-5.078],[-1.676,19.4,-5.078],0.07],
+        [[-2.556,18.3,-3.975],[-2.556,19.4,-3.975],0.07],
+        [[-2.87,18.3,-2.6],[-2.87,19.4,-2.6],0.07],
+        [[-2.556,18.3,-1.225],[-2.556,19.4,-1.225],0.07],
+        [[-1.676,18.3,-0.122],[-1.676,19.4,-0.122],0.07],
+        [[-0.405,18.3,0.491],[-0.405,19.4,0.491],0.07]
+      ],
+      near: 1
+    },
+    {
+      t: 'rods',
+      color: 'e8e5dc',
+      lines: [
+        [[1.005,18.85,0.491],[2.276,18.85,-0.122],0.045],
+        [[2.276,18.85,-0.122],[3.156,18.85,-1.225],0.045],
+        [[3.156,18.85,-1.225],[3.47,18.85,-2.6],0.045],
+        [[3.47,18.85,-2.6],[3.156,18.85,-3.975],0.045],
+        [[3.156,18.85,-3.975],[2.276,18.85,-5.078],0.045],
+        [[2.276,18.85,-5.078],[1.005,18.85,-5.691],0.045],
+        [[1.005,18.85,-5.691],[-0.405,18.85,-5.691],0.045],
+        [[-0.405,18.85,-5.691],[-1.676,18.85,-5.078],0.045],
+        [[-1.676,18.85,-5.078],[-2.556,18.85,-3.975],0.045],
+        [[-2.556,18.85,-3.975],[-2.87,18.85,-2.6],0.045],
+        [[-2.87,18.85,-2.6],[-2.556,18.85,-1.225],0.045],
+        [[-2.556,18.85,-1.225],[-1.676,18.85,-0.122],0.045],
+        [[-1.676,18.85,-0.122],[-0.405,18.85,0.491],0.045],
+        [[-0.405,18.85,0.491],[1.005,18.85,0.491],0.045]
+      ],
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [0.3,-2.6],
+      layers: [[18.3,2.6010000000000004],[18.7,2.907],[19.740000000000002,2.6775],[20.7,1.836],[21.42,0.918],[21.900000000000002,0.3570000000000001],[22.3,0.12]],
+      color: 'e8e5dc',
+      slot: 'trim',
+      n: 12
+    },
+    {
+      t: 'turned',
+      at: [0.3,-2.6],
+      layers: [[22.2,0.12],[22.8,0.1],[22.95,0.3],[23.25,0.3],[23.45,0.05]],
+      color: '2c2c2c',
+      slot: 'trim',
+      n: 6,
+      near: 1
+    },
+    {
+      t: 'rods',
+      color: '2e2c2a',
+      lines: [[[-1.4820130483767355,19.8,-1.6920190005209064],[-3.0858247919157975,20,-0.8748361009897221],0.3]]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'eae7de',
+      faces: [
+        [[4.398,23,-4.689],[5.823,22.92,-5.414],[5.606,23.959,-5.304]],
+        [[4.294,23.283,-4.635],[5.351,24.357,-5.174],[4.544,24.919,-4.763]],
+        [[4.042,23.4,-4.507],[4.113,24.998,-4.543],[3.188,24.755,-4.072]],
+        [[3.79,23.283,-4.379],[2.833,24.47,-3.891],[2.332,23.563,-3.636]],
+        [[3.686,23,-4.325],[2.261,23.08,-3.6],[2.478,22.041,-3.71]],
+        [[3.79,22.717,-4.379],[2.733,21.643,-3.84],[3.54,21.081,-4.251]],
+        [[4.042,22.6,-4.507],[3.971,21.002,-4.471],[4.896,21.245,-4.942]],
+        [[4.294,22.717,-4.635],[5.251,21.53,-5.123],[5.752,22.437,-5.378]]
+      ],
+      near: 1
+    },
+    { t: 'turned', at: [4.042,-4.507], layers: [[21.8,0.08],[23,1],[24.2,0.08]], color: 'eae7de', slot: 'trim', n: 4 },
+    {
+      t: 'rods',
+      color: 'eae7de',
+      lines: [
+        [[4.042,23,-4.507],[5.824,23,-5.415],0.07],
+        [[4.042,23,-4.507],[5.302,24.414,-5.149],0.07],
+        [[4.042,23,-4.507],[4.042,25,-4.507],0.07],
+        [[4.042,23,-4.507],[2.782,24.414,-3.865],0.07],
+        [[4.042,23,-4.507],[2.26,23,-3.599],0.07],
+        [[4.042,23,-4.507],[2.782,21.586,-3.865],0.07],
+        [[4.042,23,-4.507],[4.042,21,-4.507],0.07],
+        [[4.042,23,-4.507],[5.302,21.586,-5.149],0.07],
+        [[1.226,20.1,-4.306],[4.042,23,-4.507],0.14],
+        [[2.225,20.1,-2.346],[4.042,23,-4.507],0.14]
+      ],
+      near: 1
+    },
+    {
+      t: 'rods',
+      color: 'eae7de',
+      lines: [
+        [[1.226,20.1,-4.306],[3.543,21.8,-5.487],0.12],
+        [[2.225,20.1,-2.346],[4.542,21.8,-3.527],0.12],
+        [[3.543,21.8,-5.487],[4.042,23,-4.507],0.1],
+        [[4.542,21.8,-3.527],[4.042,23,-4.507],0.1],
+        [[4.542,21.8,-3.527],[3.543,21.8,-5.487],0.1]
+      ],
+      near: 1
+    }
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

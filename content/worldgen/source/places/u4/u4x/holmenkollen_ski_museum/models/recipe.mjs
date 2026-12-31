@@ -1,179 +1,228 @@
-// Ski jump museum at the base of a sloping steel launch ramp with twin edge girders.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "holmenkollen_ski_museum", "title": "Holmenkollen Ski Museum", "anchor": [10.6666136, 59.96460647], "heading": 0, "description": "Ski jump museum at the base of a sloping steel launch ramp with twin edge girders.", "estimates": ["Selected exterior, section or symbolic exhibit. Original geometric study with estimated dimensions, colors, headings and details. "], "sources": [{ "url": "https://qualla.com/a/holmenkollen-ski-museum-wp", "license": "Qualla story overlay, textual facts", "facts": "The world's oldest ski museum sits beneath one of Norway's most iconic ski jumps, housing four millennia of skiing history from Stone Age rock carvings to polar expedition gear." }, { "url": "https://www.openstreetmap.org/node/6593517789", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Mapped position of Skimuseet." }] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = { "r": 1574 };
-function build(out, level) {
-  const L = level, S = (a, b, c, d) => [a, b, c, d][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w, h, d, c, slot = "stone") {
-    abox(out, slot, [x - w / 2, y, z - d / 2], [x + w / 2, y + h, z + d / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings.length; j++) {
-        const a = rings[j - 1], b = rings[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings[0], b = rings.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h, a, b], [y + 0.86 * h, a * 0.79, b * 0.8, a * 0.07], [y + h, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r2, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d = Math.hypot(dx, dy, dz);
-    if (d < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d, -Math.hypot(dx, dz) / d, dy * sin(a) / d];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r2 * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w, h, d, c, top = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w / 2, d / 2, 0), B = ring(w / 2, d / 2, over), C = ring(w * top / 2, d * 0.09, h);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const cap = [1e3, 4e3, 16e3, 64e3][L];
-  let used = 0;
-  const sink = out;
-  out = { addQuad(...a) {
-    used += 2;
-    sink.addQuad(...a);
-  }, addTriangle(...a) {
-    used++;
-    sink.addTriangle(...a);
-  } };
-  function room(n = 12) {
-    return used + n <= cap;
-  }
-  const { r } = layout;
-  let step = 0;
-  const N = (a, b, c, d) => Math.max(3, Math.floor(S(a, b, c, d) * Math.pow(0.76, step)));
-  const paper = "f1e1c0", gold = "d6a349", bronze = "b87534", slate = "394556", sky = "608697", red = "994937", leaf = "617347", wood = "826149", sand = "bc9871", dark = "253240", steel = "a6afb3";
-  function ell(x, y, z, a, h, b, c, q = 1) {
-    let n = N(5, 11, 24, 46), v = N(3, 6, 13, 28);
-    while (!room(2 * n * (v + 1)) && n > 4) {
-      n--;
-      v = Math.max(3, v - 1);
-    }
-    ;
-    if (!room(2 * n * (v + 1))) return;
-    profile(x, z, Array.from({ length: v + 1 }, (_, i) => {
-      const t = (i / v - 0.5) * 3.104;
-      return [y + h * sin(t), a * cos(t), b * cos(t)];
-    }), c, n, q === 1 ? 0 : 0.047);
-  }
-  function drum(x, z, y, h, a, c, n = N(7, 15, 35, 71), b = a) {
-    if (room(n * 4 - 4)) profile(x, z, [[y, a, b], [y + h, a, b]], c, n);
-  }
-  function arc(x, y, z, a, h, c, w, m = N(8, 21, 47, 87), u = 0, v = 1) {
-    for (let j = 0; j < m && room(); j++) {
-      const pt = (i) => [x + a * cos(tau * (u + (v - u) * i / m)), y + h * sin(tau * (u + (v - u) * i / m)), z];
-      beam(pt(j), pt(j + 1), w, c);
-    }
-  }
-  function grids(x, z, y, w, h, d, cols, rows, c = sky) {
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) for (let s of [1, -1]) if (room()) {
-      box(x + w * ((i + 0.5) / cols - 0.5), y + (j + 0.22) * h / rows, z + d * s * 0.5, w * 0.73 / cols, h * 0.62 / rows, 0.15, c);
-    }
-  }
-  function courses(x, y, z, w, h, d, c) {
-    const run = Math.max(0.2, Math.sqrt(4 * (w + d) * h / Math.max(6, (cap - used) / 12)));
-    const rows = Math.max(2, Math.floor(h * 2 / run));
-    for (let k = 0; k < rows; k++) for (let side = 0; side < 2; side++) {
-      let a = side ? d : w, n = Math.max(2, Math.ceil(a / run));
-      for (let i = 0; i < n && room(); i++) for (let s of [-1, 1]) if (room()) {
-        let u = a * ((i + 0.5) / n - 0.5), l = a * 0.982 / n;
-        box(x + (side ? w * s * 0.5 : u), y + (k + 0.02) * h / rows, z + (side ? u : d * s * 0.5), side ? 0.052 : l, h * 0.942 / rows, side ? l : 0.052, c[(k * 17 + i * 11) % c.length]);
-      }
-    }
-  }
-  function colonnade(a, b, y, h, rad, n, c, twist = 0) {
-    for (let j = 0; j < n && room(); j++) {
-      const t = tau * j / n + twist;
-      beam([a * cos(t), y, b * sin(t)], [a * cos(t), y + h, b * sin(t)], rad, c);
-    }
-  }
-  if (r === 1291) {
-    for (let i = -2; i <= 2; i++) box(i * 29, -1, 0, 4.2, 8, 22, steel);
-    box(0, 6, 0, 201, 16, 29, sky);
-    box(0, 22, 0, 202, 0.7, 29.7, steel);
-    const n = N(10, 23, 39, 50);
-    for (let k = 0; k < n; k++) for (let s of [1, -1]) beam([-100 + k * 200 / n, k % 2 ? 6 : 22, s * 14.6], [-100 + (k + 1) * 200 / n, k % 2 ? 22 : 6, s * 14.6], 0.22, paper);
-    grids(0, 0, 6, 200, 16, 29, N(6, 36, 113, 204), S(1, 2, 4, 9), "446777");
-    courses(0, 6, 0, 201, 16, 29, ["4a7589", "648290", "537689"]);
-  }
-  if (r === 1363 || r === 2382 || r === 2103) {
-    const w = r === 1363 ? 158 : r === 2382 ? 114 : 103, d = r === 1363 ? 77 : 46, h = r === 1363 ? 14 : r === 2382 ? 31 : 21;
-    const n = N(17, 64, 190, 450), color = r === 1363 ? leaf : r === 2382 ? "508477" : steel;
-    for (let j = 0; j < n; j++) {
-      const t = j / n, z = d * (r === 2382 ? 1 - 0.4 * t : 1), y = 1.2 + h * (r === 2382 ? t * t : t);
-      box((t - 0.5 + 0.5 / n) * w, -0.45, 0, w / n + 2e-3, y + 0.43, z, r === 1363 ? slate : color);
-      box((t - 0.5 + 0.5 / n) * w, y - 0.09, 0, w / n + 0.013, 0.25, z + 0.67, j % 4 ? color : r === 1363 ? "768446" : r === 2382 ? "618f7c" : "8b969e");
-    }
-    if (r === 1363 || r === 2382) {
-      for (let i = 0; i < 120; i++) for (let side of [-1, 1]) if (room()) {
-        let t = i / 120, y = 1.2 + h * (r === 2382 ? t * t : t), z = d * 0.5 * (r === 2382 ? 1 - 0.4 * t : 1);
-        box((t - 0.5) * w, 0.28, z * side, 0.143, y - 0.31, 0.51, steel);
-      }
-    }
-    for (let j = 0; j < n; j++) for (let k = 0; k < 10 && room(); k++) {
-      let t = j / n, y = 1.2 + h * (r === 2382 ? t * t : t), z = d * (r === 2382 ? 1 - 0.4 * t : 1);
-      box((t - 0.5 + 0.5 / n) * w, y + 0.156, (k - 4.5) * z / 10, w / n * 0.967, 0.035, z * 0.098, r === 1363 ? ["677c48", "637b4b", "738251"][(k + 3 * j) % 3] : r === 2382 ? "699589" : "838771");
-    }
-  }
-  if (r === 1574) {
-    box(0, -1, 0, 42, 9, 17, slate);
-    grids(0, 0, 0, 42, 8, 17, N(6, 16, 26, 34), 1);
-    const pt = (t, s) => [71 * t - 31, 10 + 42 * t * t, 6 * s];
-    for (let s of [-1, 1]) for (let i = 0; i < N(10, 31, 44, 78); i++) {
-      let a = i / N(10, 31, 44, 78), b = (i + 1) / N(10, 31, 44, 78);
-      beam(pt(a,s),pt(b,s),.72,steel);if(L>=2&&room(24)){const rail=t=>{const [x,y,z]=pt(t,s);return [x,y+1.168,z]};beam(rail(a),rail(b),.087,steel);if(i%2===0)beam(pt(a,s),rail(a),.098,steel)}
-      beam(pt(a, s), pt(a, -s * 0.03), 0.62, "abc2c9");
-    }
-    for (let i = 0; i < 7; i++) for (let s of [1, -1]) beam([13, 0, s * 5], pt(0.4 + i * 0.1, s), 0.5, steel);
-    for (let s of [-1, 1]) for (let j = 0; j < N(3,11,24,47) && room(); j++) {
-      let t=j/N(3,11,24,47),p=pt(.42+.58*t,s)
- beam([13,.2,s*5.7],p,.3,j%2?"84969d":steel)
- if(L)for(let k=1;k<N(1,5,17,47)&&room();k++){
- const u=k/N(1,5,17,47),z=s*(5.7+.3*u)
- const a=pt(.42+.58*(j+1)/N(3,11,24,47),s)
- beam([13+(p[0]-13)*u,u*p[1],z],[13+(a[0]-13)*u,u*a[1],z],.095,"84969d")
- }
-    }
-  }
-}
-export {
-  build,
-  site,
-  surfaces
+// Holmenkollen Ski Museum: Ski museum at the foot of the Holmenkollen ski jump in Oslo. The low museum stands below the steel jump, a long screen-sided beam that climbs from two spreading wings to a lookout about 60 m up.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
+export const site = {
+  id: 'holmenkollen_ski_museum',
+  title: 'Holmenkollen Ski Museum',
+  anchor: [10.6666136,59.96460647],
+  heading: 0,
+  description: 'Ski museum at the foot of the Holmenkollen ski jump in Oslo. The low museum stands below the steel jump, a long screen-sided beam that climbs from two spreading wings to a lookout about 60 m up.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[0.93,-7.51],[-6.69,2.66],[-12.07,-0.48],[-13.42,2.06],[-9.53,4.45],[-8.49,7.29],[-12.37,16.41],[-7.14,18.5],[-1.46,5.94],[6.76,-4.97],[7.36,-10.2],[2.87,-5.86]]
+    },
+    {
+      ring: [[-31.5,-1.98],[-29.56,2.21],[-25.97,5.2],[-21.49,6.09],[-17.01,5.05],[-13.42,2.06],[-12.07,-0.48],[-11.48,-5.12],[-13.12,-9.45],[-16.41,-12.59],[-20.89,-14.08],[-25.37,-13.34],[-29.11,-10.65],[-31.35,-6.61]]
+    },
+    {
+      ring: [[26.78,29.86],[24.09,28.06],[23.65,25.37],[29.17,15.51],[42.18,17.75],[48.75,14.01],[-17.9,3.7],[-38.38,-2.87],[-74.69,-19.61],[-114.9,-43.08],[-120.28,-33.96],[-80.37,-10.2],[-48.39,13.86],[-32.1,29.11],[-18.5,43.9],[9.75,78.43],[9.75,71.25],[1.83,62.73],[8.25,53.47],[12.74,54.96],[13.78,53.17],[-1.31,42.56],[-26.72,20.44],[-26.27,17.15],[-22.54,12.82],[-2.51,19.54],[25.59,31.8]]
+    }
+  ],
+  parts: [],
+  ground: {
+    x: -125.5,
+    z: -47.8,
+    step: 8,
+    nx: 24,
+    h: [7.6,7.6,7.4,7.3,7.3,7.3,7.4,7.5,7.7,7.7,7.4,6.7,5.6,4.2,2.5,0.6,-1.2,-3.3,-5.4,-7.7,-9.9,-12.1,-14.1,-15.8,7.9,7.8,7.7,7.6,7.6,7.6,7.8,7.9,8,8.2,8,7.4,6.5,5.1,3.4,1.5,-0.4,-2.5,-4.7,-6.9,-9.2,-11.4,-13.4,-15.3,8.1,8.1,8,7.8,7.8,7.9,8,8.2,8.3,8.4,8.3,7.8,6.9,5.6,4,2.1,0.2,-1.9,-4.1,-6.2,-8.4,-10.7,-12.9,-14.9,8.2,8.2,8.2,8.1,8.1,8.2,8.3,8.4,8.5,8.5,8.3,7.8,7,5.8,4.2,2.4,0.5,-1.6,-3.7,-5.8,-8,-10.2,-12.5,-14.6,8.4,8.4,8.4,8.3,8.3,8.4,8.4,8.5,8.6,8.5,8.2,7.6,6.7,5.5,4,2.3,0.5,-1.5,-3.6,-5.6,-7.8,-10,-12.3,-14.6,8.3,8.3,8.3,8.4,8.4,8.4,8.5,8.6,8.5,8.3,7.8,7.1,6.2,5,3.5,1.9,0.2,-1.8,-3.7,-5.7,-7.8,-10.1,-12.5,-14.8,8.2,8.2,8.2,8.3,8.4,8.4,8.4,8.4,8.2,7.9,7.3,6.5,5.4,4.2,2.7,1.1,-0.5,-2.3,-4.2,-6.1,-8.2,-10.5,-13,-15.5,8.1,8.1,8,8,8.1,8.2,8.2,8.1,7.8,7.3,6.6,5.6,4.4,3.1,1.7,0.2,-1.5,-3.1,-4.8,-6.8,-9,-11.3,-14,-16.6,7.9,7.8,7.6,7.6,7.8,7.9,7.9,7.7,7.2,6.5,5.6,4.5,3.2,1.8,0.4,-1,-2.5,-4.1,-5.9,-7.8,-10,-12.6,-15.4,-18.2,7.6,7.4,7.3,7.3,7.3,7.3,7.2,6.9,6.3,5.5,4.4,3.1,1.8,0.4,-1,-2.4,-3.8,-5.4,-7.2,-9.2,-11.6,-14.4,-17.5,-20.4,7.3,7,6.8,6.7,6.7,6.6,6.4,6,5.3,4.2,3,1.7,0.3,-1.1,-2.4,-3.8,-5.3,-6.9,-8.8,-10.9,-13.5,-16.6,-19.8,-22.8,7.1,6.6,6.2,6.1,6,5.8,5.5,4.9,4.1,3,1.6,0.3,-1.1,-2.5,-3.9,-5.3,-6.8,-8.5,-10.5,-12.9,-15.7,-18.9,-22.3,-25.3,6.9,6.2,5.7,5.3,5.1,4.9,4.4,3.8,2.8,1.6,0.3,-1.1,-2.6,-4,-5.4,-6.8,-8.4,-10.3,-12.4,-15,-18,-21.4,-24.8,-27.6,6.7,5.8,5,4.4,4.1,3.8,3.2,2.5,1.6,0.3,-1.1,-2.5,-3.9,-5.3,-6.7,-8.2,-10,-12,-14.4,-17.1,-20.2,-23.7,-26.9,-29.6,6.5,5.5,4.5,3.6,3,2.6,2,1.2,0.3,-1,-2.4,-3.8,-5.2,-6.6,-8,-9.6,-11.5,-13.7,-16.2,-19.1,-22.2,-25.5,-28.6,-31.1,6.2,4.9,3.7,2.7,2,1.4,0.7,-0.1,-1,-2.3,-3.7,-5.1,-6.4,-7.8,-9.3,-11,-13,-15.3,-17.9,-20.8,-23.7,-26.8,-29.7,-31.8,5.6,4.3,2.8,1.7,0.9,0.3,-0.4,-1.3,-2.3,-3.6,-4.9,-6.2,-7.6,-9,-10.6,-12.3,-14.4,-16.7,-19.3,-22.1,-24.9,-27.7,-30.2,-32.1,4.8,3.3,1.8,0.7,-0.1,-0.8,-1.6,-2.5,-3.6,-4.8,-6.1,-7.5,-8.8,-10.2,-11.8,-13.5,-15.7,-18,-20.5,-23.1,-25.7,-28.2,-30.4,-32.1]
+  }
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+const design = {
+  bury: 2,
+  tone: {
+    wall: 'c9cdcf',
+    wall2: '8f9496',
+    roof: 'a9aeb0',
+    roof2: 'e6e9ea',
+    trim: 'b4babd',
+    base: '8f8d88',
+    glass: '3d4f5a',
+    door: '39434a',
+    metal: '8d9497'
+  },
+  mat: {
+    wall: 'metal_painted',
+    wall2: 'concrete_plain',
+    roof: 'membrane',
+    roof2: 'metal_painted',
+    trim: 'metal_painted',
+    base: 'concrete_plain'
+  },
+  masses: [
+    {
+      of: 'plan',
+      h: 5.4,
+      floors: 1,
+      slot: 'wall2',
+      face: { style: 'curtain', h: 0.66, sillAt: 0.12 },
+      cornice: 'modern',
+      roof: { type: 'flat', parapet: 0.4 }
+    },
+    {
+      of: 'plan:1',
+      h: 6,
+      floors: 1,
+      slot: 'wall2',
+      face: { style: 'ribbon', h: 0.3, sillAt: 0.5 },
+      cornice: 'modern',
+      roof: { type: 'flat', parapet: 0.5 }
+    },
+    { of: 'plan:2', h: 1, hidden: true },
+    {
+      of: {
+        ring: [[-22.5,12.8],[-20.6,3.2],[3,7.4],[48.6,14.2],[42.2,17.8],[29,15.5],[23.7,25.4],[26.6,29.9],[25.6,31.7],[-2.5,19.5]]
+      },
+      y: 9.4,
+      h: 5,
+      floors: 1,
+      face: { style: 'ribbon', h: 0.24, sillAt: 0.2, mullion: 3 },
+      base: false,
+      cornice: 'modern',
+      roof: { type: 'flat', color: 'b4babd' }
+    },
+    {
+      of: {
+        ring: [[-26.7,20.4],[-1.3,42.6],[13.8,53.2],[12.7,54.8],[8.3,53.5],[1.8,62.7],[9.6,71.4],[9.8,78.3],[-18.5,43.9],[-33.9,26.7]]
+      },
+      y: 9.4,
+      h: 5,
+      floors: 1,
+      face: { style: 'ribbon', h: 0.24, sillAt: 0.2, mullion: 3 },
+      base: false,
+      cornice: 'modern',
+      roof: { type: 'flat', color: 'b4babd' }
+    },
+    {
+      of: { ring: [[-116,-43.7],[-108.6,-39.5],[-114,-30.2],[-121.4,-34.6]] },
+      y: 60.4,
+      h: 4.4,
+      floors: 1,
+      face: { style: 'curtain', h: 0.7, sillAt: 0.18 },
+      base: false,
+      cornice: 'modern',
+      roof: { type: 'flat', parapet: 1.1 }
+    }
+  ],
+  parts: [
+    {
+      t: 'sheet',
+      slot: 'wall',
+      color: 'c9cdcf',
+      faces: [
+        [[-114.9,57,-43.1],[-105,50.4,-37.5],[-105,58.6,-37.5],[-114.9,64,-43.1]],
+        [[-120.3,57,-34],[-110.4,50.4,-27.9],[-110.4,58.6,-27.9],[-120.3,64,-34]],
+        [[-105,50.4,-37.5],[-95,43.4,-31.9],[-95,52,-31.9],[-105,58.6,-37.5]],
+        [[-110.4,50.4,-27.9],[-100.6,43.4,-22],[-100.6,52,-22],[-110.4,58.6,-27.9]],
+        [[-95,43.4,-31.9],[-85,37,-25.9],[-85,45.6,-25.9],[-95,52,-31.9]],
+        [[-100.6,43.4,-22],[-90.6,37,-15.8],[-90.6,45.6,-15.8],[-100.6,52,-22]],
+        [[-85,37,-25.9],[-75,31,-19.6],[-75,39.4,-19.6],[-85,45.6,-25.9]],
+        [[-90.6,37,-15.8],[-80.4,31,-9.6],[-80.4,39.4,-9.6],[-90.6,45.6,-15.8]],
+        [[-75,31,-19.6],[-64.5,25.4,-14.3],[-64.5,33.4,-14.3],[-75,39.4,-19.6]],
+        [[-80.4,31,-9.6],[-70.6,25.4,-3.4],[-70.6,33.4,-3.4],[-80.4,39.4,-9.6]],
+        [[-64.5,25.4,-14.3],[-53.8,19.6,-9.3],[-53.8,28,-9.3],[-64.5,33.4,-14.3]],
+        [[-70.6,25.4,-3.4],[-61.4,19.6,3.4],[-61.4,28,3.4],[-70.6,33.4,-3.4]],
+        [[-53.8,19.6,-9.3],[-46.1,13,-6],[-46.1,24,-6],[-53.8,28,-9.3]],
+        [[-61.4,19.6,3.4],[-55,13,8.5],[-55,24,8.5],[-61.4,28,3.4]],
+        [[-46.1,13,-6],[-38.4,5,-2.8],[-38.4,20,-2.8],[-46.1,24,-6]],
+        [[-55,13,8.5],[-48.4,5,13.9],[-48.4,20,13.9],[-55,24,8.5]],
+        [[-38.4,5,-2.8],[-30,-1,-0.2],[-30,16.8,-0.2],[-38.4,20,-2.8]],
+        [[-48.4,5,13.9],[-41.8,-1,19.1],[-41.8,16.8,19.1],[-48.4,20,13.9]],
+        [[-30,-1,-0.2],[-20.6,-3,3.2],[-20.6,14.4,3.2],[-30,16.8,-0.2]],
+        [[-41.8,-1,19.1],[-33.9,-3,26.7],[-33.9,14.4,26.7],[-41.8,16.8,19.1]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'roof2',
+      color: 'e6e9ea',
+      faces: [
+        [[-114.9,61.4,-43.1],[-105,56,-37.5],[-110.4,56,-27.9],[-120.3,61.4,-34]],
+        [[-105,56,-37.5],[-95,49.4,-31.9],[-100.6,49.4,-22],[-110.4,56,-27.9]],
+        [[-95,49.4,-31.9],[-85,43,-25.9],[-90.6,43,-15.8],[-100.6,49.4,-22]],
+        [[-85,43,-25.9],[-75,36.8,-19.6],[-80.4,36.8,-9.6],[-90.6,43,-15.8]],
+        [[-75,36.8,-19.6],[-64.5,30.799999999999997,-14.3],[-70.6,30.799999999999997,-3.4],[-80.4,36.8,-9.6]],
+        [[-64.5,30.799999999999997,-14.3],[-53.8,25.4,-9.3],[-61.4,25.4,3.4],[-70.6,30.799999999999997,-3.4]],
+        [[-53.8,25.4,-9.3],[-46.1,21.4,-6],[-55,21.4,8.5],[-61.4,25.4,3.4]],
+        [[-46.1,21.4,-6],[-38.4,17.4,-2.8],[-48.4,17.4,13.9],[-55,21.4,8.5]],
+        [[-38.4,17.4,-2.8],[-30,14.200000000000001,-0.2],[-41.8,14.200000000000001,19.1],[-48.4,17.4,13.9]],
+        [[-30,14.200000000000001,-0.2],[-20.6,11.8,3.2],[-33.9,11.8,26.7],[-41.8,14.200000000000001,19.1]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: '8d9497',
+      faces: [
+        [[-114.9,57,-43.1],[-105,50.4,-37.5],[-110.4,50.4,-27.9],[-120.3,57,-34]],
+        [[-105,50.4,-37.5],[-95,43.4,-31.9],[-100.6,43.4,-22],[-110.4,50.4,-27.9]],
+        [[-95,43.4,-31.9],[-85,37,-25.9],[-90.6,37,-15.8],[-100.6,43.4,-22]],
+        [[-85,37,-25.9],[-75,31,-19.6],[-80.4,31,-9.6],[-90.6,37,-15.8]],
+        [[-75,31,-19.6],[-64.5,25.4,-14.3],[-70.6,25.4,-3.4],[-80.4,31,-9.6]],
+        [[-64.5,25.4,-14.3],[-53.8,19.6,-9.3],[-61.4,19.6,3.4],[-70.6,25.4,-3.4]],
+        [[-53.8,19.6,-9.3],[-46.1,13,-6],[-55,13,8.5],[-61.4,19.6,3.4]],
+        [[-46.1,13,-6],[-38.4,5,-2.8],[-48.4,5,13.9],[-55,13,8.5]],
+        [[-38.4,5,-2.8],[-30,-1,-0.2],[-41.8,-1,19.1],[-48.4,5,13.9]],
+        [[-30,-1,-0.2],[-20.6,-3,3.2],[-33.9,-3,26.7],[-41.8,-1,19.1]],
+        [[-114.9,57,-43.1],[-120.3,57,-34],[-120.3,61.4,-34],[-114.9,61.4,-43.1]],
+        [[-20.6,-3,3.2],[-33.9,-3,26.7],[-33.9,11.8,26.7],[-20.6,11.8,3.2]]
+      ]
+    },
+    {
+      t: 'rods',
+      color: '9ba2a5',
+      lines: [
+        [[-114.9,57,-43.1],[-105,58.6,-37.5],0.16],
+        [[-120.3,57,-34],[-110.4,58.6,-27.9],0.16],
+        [[-105,50.4,-37.5],[-95,52,-31.9],0.16],
+        [[-110.4,50.4,-27.9],[-100.6,52,-22],0.16],
+        [[-95,43.4,-31.9],[-85,45.6,-25.9],0.16],
+        [[-100.6,43.4,-22],[-90.6,45.6,-15.8],0.16],
+        [[-85,37,-25.9],[-75,39.4,-19.6],0.16],
+        [[-90.6,37,-15.8],[-80.4,39.4,-9.6],0.16],
+        [[-75,31,-19.6],[-64.5,33.4,-14.3],0.16],
+        [[-80.4,31,-9.6],[-70.6,33.4,-3.4],0.16],
+        [[-64.5,25.4,-14.3],[-53.8,28,-9.3],0.16],
+        [[-70.6,25.4,-3.4],[-61.4,28,3.4],0.16],
+        [[-53.8,19.6,-9.3],[-46.1,24,-6],0.16],
+        [[-61.4,19.6,3.4],[-55,24,8.5],0.16],
+        [[-46.1,13,-6],[-38.4,20,-2.8],0.16],
+        [[-55,13,8.5],[-48.4,20,13.9],0.16],
+        [[-38.4,5,-2.8],[-30,16.8,-0.2],0.16],
+        [[-48.4,5,13.9],[-41.8,16.8,19.1],0.16],
+        [[-30,-1,-0.2],[-20.6,14.4,3.2],0.16],
+        [[-41.8,-1,19.1],[-33.9,14.4,26.7],0.16]
+      ]
+    },
+    {
+      t: 'rods',
+      color: '8f8d88',
+      lines: [
+        [[-13,-4,11],[-13,9.5,11],0.5],
+        [[14,-4,17],[14,9.5,17],0.5],
+        [[24,-4,23],[24,9.5,23],0.5],
+        [[36,-4,14.6],[36,9.5,14.6],0.5],
+        [[-18,-4,33],[-18,9.5,33],0.5],
+        [[-4,-4,48],[-4,9.5,48],0.5],
+        [[4,-4,63],[4,9.5,63],0.5]
+      ]
+    },
+    { t: 'flag', at: [-117.2,64.8,-38.4], h: 6, color: 'ba2f3a' }
+  ]
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

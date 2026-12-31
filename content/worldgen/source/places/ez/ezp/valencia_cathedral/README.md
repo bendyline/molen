@@ -1,11 +1,7 @@
 # Valencia Cathedral
 
-Valencia Cathedral — broad nave with octagonal Miguelete tower beside the entrance and a crossing lantern.
+Valencia Cathedral: pale limestone with terracotta terraces, the octagonal Micalet tower, the octagonal crossing lantern, the arcaded galleries round the apse, the Gothic Apostles door with its rose and the Baroque Iron Door.
 
-Qualla valencia-cathedral-wp. 30 Wikidata sitelinks
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ez/ezp/valencia_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=valencia_cathedral`.
-
-## Exterior revision
-
-The pale stone portal has a high triangular hood below a pierced rose. Deep narrow stone ribs separate the window segments. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ez/ezp/valencia_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=valencia_cathedral`.

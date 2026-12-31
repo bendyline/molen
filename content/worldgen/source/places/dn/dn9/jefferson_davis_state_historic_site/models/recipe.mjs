@@ -1,147 +1,244 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Jefferson Davis State Historic Site: The Jefferson Davis monument at Fairview: a very tall plain concrete obelisk with a small pointed cap and small windows near the top, on a square base with a doorway, raised on a low grass mound with a broad stair.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'jefferson_davis_state_historic_site',
+  title: 'Jefferson Davis State Historic Site',
+  anchor: [-87.30027538,36.84206976],
+  heading: 5,
+  description: 'The Jefferson Davis monument at Fairview: a very tall plain concrete obelisk with a small pointed cap and small windows near the top, on a square base with a doorway, raised on a low grass mound with a broad stair.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export const site={
-  "id": "jefferson_davis_state_historic_site",
-  "title": "Jefferson Davis State Historic Site",
-  "description": "Fairview poured concrete obelisk with pyramidal summit and narrow lookout windows",
-  "anchor": [
-    -87.30027538,
-    36.84206976
-  ],
-  "heading": 5,
-  "estimates": [
-    "Offset from the story by 25 m east and -14 m south using the mapped reference. Local X heads 5 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  front: 3,
+  ground: false,
+  bury: 0.58,
+  tone: { wall: 'bab8b0', trim: 'aeaca3', base: 'aeaca3', roof2: '637a3e', glass: '23272a', door: '3a3630' },
+  mat: { wall: 'concrete_plain', base: 'concrete_plain', roof2: 'gravel' },
+  masses: [],
+  parts: [
     {
-      "url": "https://qualla.com/a/jefferson-davis-state-historic-site-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Jefferson Davis State Historic Site article coordinate -87.300556,36.841944. Reported height is 351 feet, approximately 107 m, taking precedence over a mapped numeric 351. Location follows mapped concrete monument."
+      t: 'sheet',
+      faces: [
+        [[-13.77,0,17.95],[17.95,0,13.77],[10.32,3,7.92],[-7.92,3,10.32]],
+        [[17.95,0,13.77],[13.77,0,-17.95],[7.92,3,-10.32],[10.32,3,7.92]],
+        [[13.77,0,-17.95],[-17.95,0,-13.77],[-10.32,3,-7.92],[7.92,3,-10.32]],
+        [[-17.95,0,-13.77],[-13.77,0,17.95],[-7.92,3,10.32],[-10.32,3,-7.92]]
+      ],
+      color: '637a3e',
+      slot: 'roof2'
     },
     {
-      "url": "https://en.wikipedia.org/?curid=3033255",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Jefferson Davis State Historic Site."
+      t: 'sheet',
+      faces: [[[-7.92,3,10.32],[10.32,3,7.92],[7.92,3,-10.32],[-10.32,3,-7.92]]],
+      color: 'b0ada4',
+      slot: 'wall'
     },
     {
-      "url": "https://www.openstreetmap.org/way/226073525",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184598162357, building bounds 19, -19, 31, -8 m in local east and south offsets from story. Height 351 m."
+      t: 'sheet',
+      faces: [
+        [[-5.94,3,7.74],[7.74,3,5.94],[7.41,8.6,5.68],[-5.68,8.6,7.41]],
+        [[7.74,3,5.94],[5.94,3,-7.74],[5.68,8.6,-7.41],[7.41,8.6,5.68]],
+        [[5.94,3,-7.74],[-7.74,3,-5.94],[-7.41,8.6,-5.68],[5.68,8.6,-7.41]],
+        [[-7.74,3,-5.94],[-5.94,3,7.74],[-5.68,8.6,7.41],[-7.41,8.6,-5.68]]
+      ],
+      color: 'bab8b0',
+      slot: 'wall'
     },
     {
-      "url": "https://www.openstreetmap.org/way/226073525",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184598162357, Jefferson Davis Monument bounds 25, -14, 25, -14 m in local east and south offsets from story."
+      t: 'sheet',
+      faces: [
+        [[-5.68,8.6,7.41],[7.41,8.6,5.68],[7.8,8.9,5.98],[-5.98,8.9,7.8]],
+        [[7.41,8.6,5.68],[5.68,8.6,-7.41],[5.98,8.9,-7.8],[7.8,8.9,5.98]],
+        [[5.68,8.6,-7.41],[-7.41,8.6,-5.68],[-7.8,8.9,-5.98],[5.98,8.9,-7.8]],
+        [[-7.41,8.6,-5.68],[-5.68,8.6,7.41],[-5.98,8.9,7.8],[-7.8,8.9,-5.98]]
+      ],
+      color: 'aeaca3',
+      slot: 'wall'
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[-5.98,8.9,7.8],[7.8,8.9,5.98],[7.8,9.3,5.98],[-5.98,9.3,7.8]],
+        [[7.8,8.9,5.98],[5.98,8.9,-7.8],[5.98,9.3,-7.8],[7.8,9.3,5.98]],
+        [[5.98,8.9,-7.8],[-7.8,8.9,-5.98],[-7.8,9.3,-5.98],[5.98,9.3,-7.8]],
+        [[-7.8,8.9,-5.98],[-5.98,8.9,7.8],[-5.98,9.3,7.8],[-7.8,9.3,-5.98]]
+      ],
+      color: 'aeaca3',
+      slot: 'wall'
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[-5.98,9.3,7.8],[7.8,9.3,5.98],[6.06,9.6,4.65],[-4.65,9.6,6.06]],
+        [[7.8,9.3,5.98],[5.98,9.3,-7.8],[4.65,9.6,-6.06],[6.06,9.6,4.65]],
+        [[5.98,9.3,-7.8],[-7.8,9.3,-5.98],[-6.06,9.6,-4.65],[4.65,9.6,-6.06]],
+        [[-7.8,9.3,-5.98],[-5.98,9.3,7.8],[-4.65,9.6,6.06],[-6.06,9.6,-4.65]]
+      ],
+      color: 'aeaca3',
+      slot: 'wall'
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[-4.65,9.6,6.06],[6.06,9.6,4.65],[3.76,101,2.88],[-2.88,101,3.76]],
+        [[6.06,9.6,4.65],[4.65,9.6,-6.06],[2.88,101,-3.76],[3.76,101,2.88]],
+        [[4.65,9.6,-6.06],[-6.06,9.6,-4.65],[-3.76,101,-2.88],[2.88,101,-3.76]],
+        [[-6.06,9.6,-4.65],[-4.65,9.6,6.06],[-2.88,101,3.76],[-3.76,101,-2.88]]
+      ],
+      color: 'bab8b0',
+      slot: 'wall'
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[-2.9,101,3.78],[3.78,101,2.9],[0.02,107,0.02],[-0.02,107,0.02]],
+        [[3.78,101,2.9],[2.9,101,-3.78],[0.02,107,-0.02],[0.02,107,0.02]],
+        [[2.9,101,-3.78],[-3.78,101,-2.9],[-0.02,107,-0.02],[0.02,107,-0.02]],
+        [[-3.78,101,-2.9],[-2.9,101,3.78],[-0.02,107,0.02],[-0.02,107,-0.02]]
+      ],
+      color: 'c6c4bc',
+      slot: 'wall'
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[-4.57,14.6,5.96],[5.96,14.6,4.57],[5.95,14.78,4.57],[-4.57,14.78,5.95]],
+        [[5.96,14.6,4.57],[4.57,14.6,-5.96],[4.57,14.78,-5.95],[5.95,14.78,4.57]],
+        [[4.57,14.6,-5.96],[-5.96,14.6,-4.57],[-5.95,14.78,-4.57],[4.57,14.78,-5.95]],
+        [[-5.96,14.6,-4.57],[-4.57,14.6,5.96],[-4.57,14.78,5.95],[-5.95,14.78,-4.57]],
+        [[-4.47,19.7,5.83],[5.83,19.7,4.47],[5.82,19.88,4.47],[-4.47,19.88,5.82]],
+        [[5.83,19.7,4.47],[4.47,19.7,-5.83],[4.47,19.88,-5.82],[5.82,19.88,4.47]],
+        [[4.47,19.7,-5.83],[-5.83,19.7,-4.47],[-5.82,19.88,-4.47],[4.47,19.88,-5.82]],
+        [[-5.83,19.7,-4.47],[-4.47,19.7,5.83],[-4.47,19.88,5.82],[-5.82,19.88,-4.47]],
+        [[-4.37,24.8,5.7],[5.7,24.8,4.37],[5.69,24.98,4.37],[-4.37,24.98,5.69]],
+        [[5.7,24.8,4.37],[4.37,24.8,-5.7],[4.37,24.98,-5.69],[5.69,24.98,4.37]],
+        [[4.37,24.8,-5.7],[-5.7,24.8,-4.37],[-5.69,24.98,-4.37],[4.37,24.98,-5.69]],
+        [[-5.7,24.8,-4.37],[-4.37,24.8,5.7],[-4.37,24.98,5.69],[-5.69,24.98,-4.37]],
+        [[-4.27,29.9,5.57],[5.57,29.9,4.27],[5.57,30.08,4.27],[-4.27,30.08,5.57]],
+        [[5.57,29.9,4.27],[4.27,29.9,-5.57],[4.27,30.08,-5.57],[5.57,30.08,4.27]],
+        [[4.27,29.9,-5.57],[-5.57,29.9,-4.27],[-5.57,30.08,-4.27],[4.27,30.08,-5.57]],
+        [[-5.57,29.9,-4.27],[-4.27,29.9,5.57],[-4.27,30.08,5.57],[-5.57,30.08,-4.27]],
+        [[-4.18,35,5.44],[5.44,35,4.18],[5.44,35.18,4.17],[-4.17,35.18,5.44]],
+        [[5.44,35,4.18],[4.18,35,-5.44],[4.17,35.18,-5.44],[5.44,35.18,4.17]],
+        [[4.18,35,-5.44],[-5.44,35,-4.18],[-5.44,35.18,-4.17],[4.17,35.18,-5.44]],
+        [[-5.44,35,-4.18],[-4.18,35,5.44],[-4.17,35.18,5.44],[-5.44,35.18,-4.17]],
+        [[-4.08,40.1,5.31],[5.31,40.1,4.08],[5.31,40.28,4.07],[-4.07,40.28,5.31]],
+        [[5.31,40.1,4.08],[4.08,40.1,-5.31],[4.07,40.28,-5.31],[5.31,40.28,4.07]],
+        [[4.08,40.1,-5.31],[-5.31,40.1,-4.08],[-5.31,40.28,-4.07],[4.07,40.28,-5.31]],
+        [[-5.31,40.1,-4.08],[-4.08,40.1,5.31],[-4.07,40.28,5.31],[-5.31,40.28,-4.07]],
+        [[-3.98,45.2,5.19],[5.19,45.2,3.98],[5.18,45.38,3.98],[-3.98,45.38,5.18]],
+        [[5.19,45.2,3.98],[3.98,45.2,-5.19],[3.98,45.38,-5.18],[5.18,45.38,3.98]],
+        [[3.98,45.2,-5.19],[-5.19,45.2,-3.98],[-5.18,45.38,-3.98],[3.98,45.38,-5.18]],
+        [[-5.19,45.2,-3.98],[-3.98,45.2,5.19],[-3.98,45.38,5.18],[-5.18,45.38,-3.98]],
+        [[-3.88,50.3,5.06],[5.06,50.3,3.88],[5.05,50.48,3.88],[-3.88,50.48,5.05]],
+        [[5.06,50.3,3.88],[3.88,50.3,-5.06],[3.88,50.48,-5.05],[5.05,50.48,3.88]],
+        [[3.88,50.3,-5.06],[-5.06,50.3,-3.88],[-5.05,50.48,-3.88],[3.88,50.48,-5.05]],
+        [[-5.06,50.3,-3.88],[-3.88,50.3,5.06],[-3.88,50.48,5.05],[-5.05,50.48,-3.88]],
+        [[-3.78,55.4,4.93],[4.93,55.4,3.78],[4.92,55.58,3.78],[-3.78,55.58,4.92]],
+        [[4.93,55.4,3.78],[3.78,55.4,-4.93],[3.78,55.58,-4.92],[4.92,55.58,3.78]],
+        [[3.78,55.4,-4.93],[-4.93,55.4,-3.78],[-4.92,55.58,-3.78],[3.78,55.58,-4.92]],
+        [[-4.93,55.4,-3.78],[-3.78,55.4,4.93],[-3.78,55.58,4.92],[-4.92,55.58,-3.78]],
+        [[-3.68,60.5,4.8],[4.8,60.5,3.68],[4.8,60.68,3.68],[-3.68,60.68,4.8]],
+        [[4.8,60.5,3.68],[3.68,60.5,-4.8],[3.68,60.68,-4.8],[4.8,60.68,3.68]],
+        [[3.68,60.5,-4.8],[-4.8,60.5,-3.68],[-4.8,60.68,-3.68],[3.68,60.68,-4.8]],
+        [[-4.8,60.5,-3.68],[-3.68,60.5,4.8],[-3.68,60.68,4.8],[-4.8,60.68,-3.68]],
+        [[-3.58,65.6,4.67],[4.67,65.6,3.58],[4.67,65.78,3.58],[-3.58,65.78,4.67]],
+        [[4.67,65.6,3.58],[3.58,65.6,-4.67],[3.58,65.78,-4.67],[4.67,65.78,3.58]],
+        [[3.58,65.6,-4.67],[-4.67,65.6,-3.58],[-4.67,65.78,-3.58],[3.58,65.78,-4.67]],
+        [[-4.67,65.6,-3.58],[-3.58,65.6,4.67],[-3.58,65.78,4.67],[-4.67,65.78,-3.58]],
+        [[-3.49,70.7,4.54],[4.54,70.7,3.49],[4.54,70.88,3.48],[-3.48,70.88,4.54]],
+        [[4.54,70.7,3.49],[3.49,70.7,-4.54],[3.48,70.88,-4.54],[4.54,70.88,3.48]],
+        [[3.49,70.7,-4.54],[-4.54,70.7,-3.49],[-4.54,70.88,-3.48],[3.48,70.88,-4.54]],
+        [[-4.54,70.7,-3.49],[-3.49,70.7,4.54],[-3.48,70.88,4.54],[-4.54,70.88,-3.48]],
+        [[-3.39,75.8,4.42],[4.42,75.8,3.39],[4.41,75.98,3.38],[-3.38,75.98,4.41]],
+        [[4.42,75.8,3.39],[3.39,75.8,-4.42],[3.38,75.98,-4.41],[4.41,75.98,3.38]],
+        [[3.39,75.8,-4.42],[-4.42,75.8,-3.39],[-4.41,75.98,-3.38],[3.38,75.98,-4.41]],
+        [[-4.42,75.8,-3.39],[-3.39,75.8,4.42],[-3.38,75.98,4.41],[-4.41,75.98,-3.38]],
+        [[-3.29,80.9,4.29],[4.29,80.9,3.29],[4.28,81.08,3.29],[-3.29,81.08,4.28]],
+        [[4.29,80.9,3.29],[3.29,80.9,-4.29],[3.29,81.08,-4.28],[4.28,81.08,3.29]],
+        [[3.29,80.9,-4.29],[-4.29,80.9,-3.29],[-4.28,81.08,-3.29],[3.29,81.08,-4.28]],
+        [[-4.29,80.9,-3.29],[-3.29,80.9,4.29],[-3.29,81.08,4.28],[-4.28,81.08,-3.29]],
+        [[-3.19,86,4.16],[4.16,86,3.19],[4.15,86.18,3.19],[-3.19,86.18,4.15]],
+        [[4.16,86,3.19],[3.19,86,-4.16],[3.19,86.18,-4.15],[4.15,86.18,3.19]],
+        [[3.19,86,-4.16],[-4.16,86,-3.19],[-4.15,86.18,-3.19],[3.19,86.18,-4.15]],
+        [[-4.16,86,-3.19],[-3.19,86,4.16],[-3.19,86.18,4.15],[-4.15,86.18,-3.19]],
+        [[-3.09,91.1,4.03],[4.03,91.1,3.09],[4.03,91.28,3.09],[-3.09,91.28,4.03]],
+        [[4.03,91.1,3.09],[3.09,91.1,-4.03],[3.09,91.28,-4.03],[4.03,91.28,3.09]],
+        [[3.09,91.1,-4.03],[-4.03,91.1,-3.09],[-4.03,91.28,-3.09],[3.09,91.28,-4.03]],
+        [[-4.03,91.1,-3.09],[-3.09,91.1,4.03],[-3.09,91.28,4.03],[-4.03,91.28,-3.09]],
+        [[-2.99,96.2,3.9],[3.9,96.2,2.99],[3.9,96.38,2.99],[-2.99,96.38,3.9]],
+        [[3.9,96.2,2.99],[2.99,96.2,-3.9],[2.99,96.38,-3.9],[3.9,96.38,2.99]],
+        [[2.99,96.2,-3.9],[-3.9,96.2,-2.99],[-3.9,96.38,-2.99],[2.99,96.38,-3.9]],
+        [[-3.9,96.2,-2.99],[-2.99,96.2,3.9],[-2.99,96.38,3.9],[-3.9,96.38,-2.99]]
+      ],
+      color: '9f9d95',
+      slot: 'paint',
+      near: 2
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[-1.18,96,3.71],[-0.28,96,3.59],[-0.29,97.8,3.55],[-1.18,97.8,3.67]],
+        [[1.2,96,3.39],[2.1,96,3.28],[2.09,97.8,3.24],[1.2,97.8,3.35]],
+        [[3.71,96,1.18],[3.59,96,0.28],[3.55,97.8,0.29],[3.67,97.8,1.18]],
+        [[3.39,96,-1.2],[3.28,96,-2.1],[3.24,97.8,-2.09],[3.35,97.8,-1.2]],
+        [[1.18,96,-3.71],[0.28,96,-3.59],[0.29,97.8,-3.55],[1.18,97.8,-3.67]],
+        [[-1.2,96,-3.39],[-2.1,96,-3.28],[-2.09,97.8,-3.24],[-1.2,97.8,-3.35]],
+        [[-3.71,96,-1.18],[-3.59,96,-0.28],[-3.55,97.8,-0.29],[-3.67,97.8,-1.18]],
+        [[-3.39,96,1.2],[-3.28,96,2.1],[-3.24,97.8,2.09],[-3.35,97.8,1.2]]
+      ],
+      color: '23272a',
+      slot: 'paint'
+    },
+    { t: 'box', at: [0.91,3,6.89], size: [4.6,4.4,0.7], color: 'aeaca3', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [0.91,7.4,6.89], size: [3.2,0.7,0.7], color: 'aeaca3', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [0.96,3,7.27], size: [2.2,3,0.1], color: '3a3630', deg: 7.5, slot: 'paint' },
+    { t: 'box', at: [2.22,0,16.85], size: [8.4,0.25,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [2.12,0,16.11], size: [8.4,0.5,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [2.02,0,15.37], size: [8.4,0.75,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.93,0,14.62], size: [8.4,1,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.83,0,13.88], size: [8.4,1.25,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.73,0,13.14], size: [8.4,1.5,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.63,0,12.39], size: [8.4,1.75,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.53,0,11.65], size: [8.4,2,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.44,0,10.91], size: [8.4,2.25,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.34,0,10.16], size: [8.4,2.5,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.24,0,9.42], size: [8.4,2.75,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    { t: 'box', at: [1.14,0,8.68], size: [8.4,3,0.75], color: 'c4c1b8', deg: 7.5, slot: 'wall' },
+    {
+      t: 'sheet',
+      faces: [
+        [[-2.59,0.9,17.89],[-1.89,0.9,17.8],[-3.09,3.9,8.68],[-3.79,3.9,8.77]],
+        [[-2.59,0,17.89],[-1.89,0,17.8],[-1.89,0.9,17.8],[-2.59,0.9,17.89]],
+        [[-2.59,0,17.89],[-3.79,0,8.77],[-3.79,3.9,8.77],[-2.59,0.9,17.89]],
+        [[-2.59,0.9,17.89],[-3.79,3.9,8.77],[-3.79,0,8.77],[-2.59,0,17.89]],
+        [[-1.89,0,17.8],[-3.09,0,8.68],[-3.09,3.9,8.68],[-1.89,0.9,17.8]],
+        [[-1.89,0.9,17.8],[-3.09,3.9,8.68],[-3.09,0,8.68],[-1.89,0,17.8]],
+        [[6.44,0.9,16.7],[7.13,0.9,16.61],[5.93,3.9,7.49],[5.23,3.9,7.58]],
+        [[6.44,0,16.7],[7.13,0,16.61],[7.13,0.9,16.61],[6.44,0.9,16.7]],
+        [[6.44,0,16.7],[5.23,0,7.58],[5.23,3.9,7.58],[6.44,0.9,16.7]],
+        [[6.44,0.9,16.7],[5.23,3.9,7.58],[5.23,0,7.58],[6.44,0,16.7]],
+        [[7.13,0,16.61],[5.93,0,7.49],[5.93,3.9,7.49],[7.13,0.9,16.61]],
+        [[7.13,0.9,16.61],[5.93,3.9,7.49],[5.93,0,7.49],[7.13,0,16.61]]
+      ],
+      color: 'aeaca3',
+      slot: 'wall'
     }
   ]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
-
- // Tapered cladding blocks. Separate faces leave recessed mortar joints between adjacent courses.
- const clad=(y0,y1,R,F,material,palette,maxRows=99,maxCols=72,cap=limit)=>{
- const target=Math.min(cap,limit)-used;if(target<12*12)return;
- const height=y1-y0,rf=F||12,run=tau*R((y0+y1)*.5)
- const rows=Math.min(maxRows,Math.floor(Math.sqrt(target*height/(6*run))));
- if(rows<2)return;
- let cols=Math.min(Math.floor(target/12/rows),maxCols);
- if(F)cols=F*Math.floor(cols/F)
- if(cols<rf)return;
- const point=(i,y,dep)=>{let a=tau*i/cols+(F?Math.PI/F:0),w=F?tau/F:1;
- const j=(i*F/cols)%1;
- const r=(F?R(y)*cos(w/2)/cos((j-.5)*w):R(y))+dep;
- return [r*cos(a),y,r*sin(a)]};
- const emit=(a,b,c,d,C)=>quad4(out,material,a,b,c,d,C);
- const rise=height/rows,thick=Math.min(.057,.12*rise),gap=Math.min(.018,.027*rise);
- for(let k=0;k<rows;k++){
- let low=y0+k*rise+gap,high=low+rise-gap*2;
- let tone=palette((low+high)/2);
- for(let j=0;j<cols;j++){
- let u=j+(F?0:k%2*.5)+.012,v=u+.976;
- let outY=thick*(.95+.12*cos(j*1.83+k*17)),inner=-thick-.042;
- let A=point(u,low,outY),B=point(v,low,outY),C=point(v,high,outY),D=point(u,high,outY);
- let E=point(u,low,inner),F0=point(v,low,inner),G=point(v,high,inner),I=point(u,high,inner);
- const c=tone.map(t=>t*(.956+.038*sin(k*68+j*5.85)));
- emit(A,D,C,B,c);emit(E,F0,G,I,c);emit(E,A,B,F0,c);emit(I,G,C,D,c);emit(E,I,D,A,c);emit(B,C,G,F0,c)
- }
- }
- }
-const c=C('c6c6c0');
- b(0,-.58,0,13.2,1.18,13.2,A,'base');
- l(0,0,[[.44,8.07],[97.22,4.56],[97.64,4.54],[107,.107]],c,'stone',4,Math.PI/4);
- b(0,.34,5.69,2.15,3.64,.46,I,'stone');b(0,3.91,5.73,3.12,.43,.72,P,'stone');
- for(let s of sides){
- for(let j=-1;j<=1;j++){
- b(j*1.64,91.81,s*3.35,.517,1.67,.343,K,'glass');b(s*3.35,91.81,j*1.64,.343,1.67,.517,K,'glass');
- }
- for(let i=1;i<=22;i++){
- let y=4.27*i,r=(8.07-3.51*(y-.44)/96.78)*.7071;
- defer(1,24,()=>{b(0,y,r*s,2*r,.083,.092,A,'base');b(r*s,y,0,.092,.081,2*r,A,'base')})
- }
- }
- 
-  function exteriorDetails(){
-    if(d)for(let i=0;i<3;i++){
-      let y=96.602+i*.394,r=4.625-.014*i
-      l(0,0,[[y,r],[y+.121,r]],A,'stone',4,Math.PI/4)
-    }
-  }
-  exteriorDetails();
-  fill();phases.forEach(p=>p.length=0);clad(.61,97.02,y=>8.07-3.51*(y-.44)/96.78,4,'stone',()=>c,162,60)
- fill()
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

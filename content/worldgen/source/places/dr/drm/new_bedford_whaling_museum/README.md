@@ -1,11 +1,7 @@
 # New Bedford Whaling Museum
 
-New Bedford Whaling Museum — 3-level study with bones, lanterns.
+The New Bedford Whaling Museum: a block of red brick buildings with tall white sashes, a glazed stone-framed entrance with a blue name canopy and an orange giant squid, and a doorway under a white whale.
 
-Qualla new-bedford-whaling-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/drm/new_bedford_whaling_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=new_bedford_whaling_museum`.
-
-## Exterior revision
-
-Traditional reddish brick wall with tall pale sash frames and a semicircular fanlight meets a contrasting gray entry bay with two tiers of glazing. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/drm/new_bedford_whaling_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=new_bedford_whaling_museum`.

@@ -1,7 +1,7 @@
 # Illinois State Museum
 
-Illinois State Museum in Springfield, United States. Concrete box projects above a low glazed plinth. Small punched windows to the side.
+The Illinois State Museum: a tall pale stone box with small square windows that juts over a dark glazed ground floor with a thin canopy, and blank stone wings topped by ribbon windows behind it.
 
-Qualla illinois-state-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dp/dp0/illinois_state_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=illinois_state_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dp/dp0/illinois_state_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=illinois_state_museum`.

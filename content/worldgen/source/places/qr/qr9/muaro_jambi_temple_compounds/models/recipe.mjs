@@ -1,157 +1,193 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Muaro Jambi Temple Compounds: Candi Tinggi at Muaro Jambi: a red brick temple base in stepped terraces with deep horizontal mouldings, a straight stair between flanking blocks on the east side, low side wings, a brick stupa stump and foundation walls around the court.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "muaro_jambi_temple_compounds",
-  "title": "Muaro Jambi Temple Compounds",
-  "anchor": [
-    103.6341667,
-    -1.4769444
-  ],
-  "heading": 68,
-  "footprint": [
-    34,
-    46
-  ],
-  "description": "Muaro Jambi Temple Compounds — representative Sumatran sanctuary platform with receding undecorated brick terraces and entrance steps.",
-  "estimates": [
-    "One illustrative red-brick sanctuary at the story point within the 7.5 km site. Terrace setbacks, height and stair profile are estimates. Point-based placement. Plan size and heading are estimates unless described above."
-  ],
-  "sources": [
+  id: 'muaro_jambi_temple_compounds',
+  title: 'Muaro Jambi Temple Compounds',
+  anchor: [103.668979,-1.4769713],
+  heading: -1.1868238913561442,
+  description: 'Candi Tinggi at Muaro Jambi: a red brick temple base in stepped terraces with deep horizontal mouldings, a straight stair between flanking blocks on the east side, low side wings, a brick stupa stump and foundation walls around the court.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -30.9,
+    z: -29.7,
+    step: 6,
+    nx: 12,
+    h: [0.9,0.9,1,1.2,1.3,1.4,1.4,1.4,1.2,0.9,0.7,0.4,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.1,0.8,0.6,0.3,0.1,0.4,0.5,0.6,0.7,0.8,0.9,1,0.9,0.7,0.5,0.1,-0.4,-0.1,0.2,0.3,0.5,0.6,0.7,0.7,0.7,0.6,0.3,0,-0.8,-0.5,-0.1,0,0.1,0.3,0.4,0.5,0.5,0.5,0.2,-0.1,-1.1,-0.8,-0.4,-0.3,-0.2,0,0.1,0.2,0.3,0.4,0.1,-0.2,-1,-0.8,-0.6,-0.6,-0.5,-0.3,-0.2,-0.1,0,0,-0.1,-0.4,-0.9,-0.6,-0.6,-0.6,-0.6,-0.6,-0.5,-0.4,-0.3,-0.3,-0.4,-0.5,-0.8,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.5,-0.5,-0.6,-0.5,-0.5,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.1,-0.2,-0.3,-0.5,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6]
+  }
+};
+
+const design = {
+  front: 0,
+  deg: -158,
+  tone: { wall: 'a8724a', trim: 'b8885a', roof: '7e5a40', base: '7e5a40', glass: '2a2018', door: '3a2a1a' },
+  mat: { wall: 'brick', roof: 'stone_drywall', trim: 'brick', base: 'brick' },
+  masses: [
     {
-      "url": "https://qualla.com/a/muaro-jambi-temple-compounds-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Stretching 7.5 kilometers along Sumatra's Batang Hari River, the Muaro Jambi temple complex may be the original seat of the Srivijaya empire, with 80 unexcavated mounds still hiding beneath the jungle canopy."
+      of: { rect: [-0.375,0.927,17,14,-158] },
+      y: 0,
+      h: 3.4,
+      floors: 1,
+      color: 'a8724a',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', color: '7e5a40' }
+    },
+    {
+      of: { rect: [-0.599,1.483,11,10,-158] },
+      y: 3.4,
+      h: 2.2,
+      floors: 1,
+      color: 'b8885a',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', color: '7e5a40' }
+    },
+    {
+      of: { rect: [-0.824,2.04,6.4,6.2,-158] },
+      y: 5.6,
+      h: 1.5,
+      floors: 1,
+      color: 'a8724a',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', color: '7e5a40' }
+    },
+    {
+      of: { rect: [9.635,6.05,5.4,10.4,-158] },
+      y: 0.02,
+      h: 2.4,
+      floors: 1,
+      color: 'a8724a',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', color: '7e5a40' }
+    },
+    {
+      of: { rect: [-11.134,-2.341,5.4,10.4,-158] },
+      y: 0.04,
+      h: 2.4,
+      floors: 1,
+      color: 'a8724a',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', color: '7e5a40' }
     }
   ],
-  "wikidata": "Q2725535"
+  parts: [
+    { t: 'box', at: [-0.375,0,0.927], size: [17.7,0.3,14.7], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [-0.375,0.3,0.927], size: [17.35,0.25,14.35], color: 'a8724a', deg: -158 },
+    { t: 'box', at: [-0.375,2.8,0.927], size: [17.45,0.2,14.45], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [-0.375,3,0.927], size: [17.8,0.47,14.8], color: 'b8885a', deg: -158 },
+    { t: 'box', at: [-0.599,3.4,1.483], size: [11.7,0.3,10.7], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [-0.599,3.6999999999999997,1.483], size: [11.35,0.25,10.35], color: 'a8724a', deg: -158 },
+    { t: 'box', at: [-0.599,5,1.483], size: [11.45,0.2,10.45], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [-0.599,5.199999999999999,1.483], size: [11.8,0.47,10.8], color: 'b8885a', deg: -158 },
+    { t: 'box', at: [-0.824,5.6,2.04], size: [7.1000000000000005,0.3,6.9], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [-0.824,5.8999999999999995,2.04], size: [6.75,0.25,6.55], color: 'a8724a', deg: -158 },
+    { t: 'box', at: [-0.824,6.5,2.04], size: [6.8500000000000005,0.2,6.65], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [-0.824,6.699999999999999,2.04], size: [7.2,0.47,7], color: 'b8885a', deg: -158 },
+    { t: 'box', at: [9.635,0,6.05], size: [6.1000000000000005,0.3,11.1], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [9.635,0.3,6.05], size: [5.75,0.25,10.75], color: 'a8724a', deg: -158 },
+    { t: 'box', at: [9.635,1.7999999999999998,6.05], size: [5.8500000000000005,0.2,10.85], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [9.635,2,6.05], size: [6.2,0.47,11.200000000000001], color: 'b8885a', deg: -158 },
+    { t: 'box', at: [-11.134,0,-2.341], size: [6.1000000000000005,0.3,11.1], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [-11.134,0.3,-2.341], size: [5.75,0.25,10.75], color: 'a8724a', deg: -158 },
+    {
+      t: 'box',
+      at: [-11.134,1.7999999999999998,-2.341],
+      size: [5.8500000000000005,0.2,10.85],
+      color: '7e5a40',
+      deg: -158
+    },
+    { t: 'box', at: [-11.134,2,-2.341], size: [6.2,0.47,11.200000000000001], color: 'b8885a', deg: -158 },
+    { t: 'box', at: [4.271,0,-10.57], size: [2.8,0.4,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [4.064,0,-10.06], size: [2.8,0.8,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [3.858,0,-9.55], size: [2.8,1.2000000000000002,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [3.652,0,-9.04], size: [2.8,1.6,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [3.446,0,-8.53], size: [2.8,2,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [3.24,0,-8.02], size: [2.8,2.4000000000000004,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [3.034,0,-7.51], size: [2.8,2.8000000000000003,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [2.828,0,-7], size: [2.8,3.2,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [2.622,0,-6.49], size: [2.8,3.6,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [2.416,0,-5.98], size: [2.8,4,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [2.21,0,-5.47], size: [2.8,4.4,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [2.004,0,-4.96], size: [2.8,4.800000000000001,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [1.798,0,-4.45], size: [2.8,5.2,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [1.592,0,-3.941], size: [2.8,5.6000000000000005,0.6], color: '7e5a40', deg: -158 },
+    { t: 'box', at: [5.54,0,-7.037], size: [2,2.6,3.4], color: 'b8885a', deg: -158 },
+    { near: 1, t: 'box', at: [5.54,0,-7.037], size: [2.7,0.3,4.1], color: '7e5a40', deg: -158 },
+    { near: 1, t: 'box', at: [5.54,0.3,-7.037], size: [2.35,0.25,3.75], color: 'a8724a', deg: -158 },
+    { near: 1, t: 'box', at: [5.54,2,-7.037], size: [2.45,0.2,3.85], color: '7e5a40', deg: -158 },
+    { near: 1, t: 'box', at: [5.54,2.2,-7.037], size: [2.8,0.47,4.2], color: 'b8885a', deg: -158 },
+    { t: 'box', at: [4.341,3.4,-4.07], size: [2,1.6,3.2], color: 'b8885a', deg: -158 },
+    { near: 1, t: 'box', at: [4.341,3.4,-4.07], size: [2.7,0.3,3.9000000000000004], color: '7e5a40', deg: -158 },
+    {
+      near: 1,
+      t: 'box',
+      at: [4.341,3.6999999999999997,-4.07],
+      size: [2.35,0.25,3.5500000000000003],
+      color: 'a8724a',
+      deg: -158
+    },
+    { near: 1, t: 'box', at: [4.341,4.4,-4.07], size: [2.45,0.2,3.6500000000000004], color: '7e5a40', deg: -158 },
+    { near: 1, t: 'box', at: [4.341,4.6,-4.07], size: [2.8,0.47,4], color: 'b8885a', deg: -158 },
+    { t: 'box', at: [0.904,0,-8.91], size: [2,2.6,3.4], color: 'b8885a', deg: -158 },
+    { near: 1, t: 'box', at: [0.904,0,-8.91], size: [2.7,0.3,4.1], color: '7e5a40', deg: -158 },
+    { near: 1, t: 'box', at: [0.904,0.3,-8.91], size: [2.35,0.25,3.75], color: 'a8724a', deg: -158 },
+    { near: 1, t: 'box', at: [0.904,2,-8.91], size: [2.45,0.2,3.85], color: '7e5a40', deg: -158 },
+    { near: 1, t: 'box', at: [0.904,2.2,-8.91], size: [2.8,0.47,4.2], color: 'b8885a', deg: -158 },
+    { t: 'box', at: [-0.295,3.4,-5.943], size: [2,1.6,3.2], color: 'b8885a', deg: -158 },
+    { near: 1, t: 'box', at: [-0.295,3.4,-5.943], size: [2.7,0.3,3.9000000000000004], color: '7e5a40', deg: -158 },
+    {
+      near: 1,
+      t: 'box',
+      at: [-0.295,3.6999999999999997,-5.943],
+      size: [2.35,0.25,3.5500000000000003],
+      color: 'a8724a',
+      deg: -158
+    },
+    { near: 1, t: 'box', at: [-0.295,4.4,-5.943], size: [2.45,0.2,3.6500000000000004], color: '7e5a40', deg: -158 },
+    { near: 1, t: 'box', at: [-0.295,4.6,-5.943], size: [2.8,0.47,4], color: 'b8885a', deg: -158 },
+    { t: 'wall', path: [[0.909,5.76],[-4.655,3.512]], h: 1.4, thick: 0.9, ragged: 0.45, step: 1.2, color: 'a8724a' },
+    { t: 'wall', path: [[0.909,5.76],[2.931,0.753]], h: 1.1, thick: 0.9, ragged: 0.45, step: 1.2, color: 'a8724a' },
+    { t: 'wall', path: [[-4.655,3.512],[-2.632,-1.495]], h: 1, thick: 0.9, ragged: 0.45, step: 1.2, color: 'a8724a' },
+    {
+      t: 'turned',
+      at: [19.134,-1.976],
+      layers: [[0,2],[0.7,2],[0.8,1.7],[1.7,1.65],[1.9,1.9],[2.2,1.45],[2.9,1.2],[3,0.8],[3.8,0.75],[3.9,0.2]],
+      color: 'a8724a',
+      n: 8
+    },
+    { t: 'box', at: [-10.625,0,-15.078], size: [7,0.7,6], color: 'a8724a', deg: -158 },
+    { t: 'box', at: [-10.625,0.7,-15.078], size: [4.6,0.5,3.8], color: 'b8885a', deg: -158 },
+    { t: 'wall', path: [[16.081,21.597],[-26.57,4.365]], h: 0.8, thick: 0.8, color: '7e5a40' },
+    { t: 'wall', path: [[16.081,21.597],[28.068,-8.073]], h: 0.8, thick: 0.8, color: '7e5a40' },
+    { t: 'wall', path: [[-26.57,4.365],[-14.582,-25.305]], h: 0.8, thick: 0.8, color: '7e5a40' },
+    { t: 'wall', path: [[28.068,-8.073],[11.379,-14.816]], h: 0.8, thick: 0.8, color: '7e5a40' },
+    { t: 'wall', path: [[2.107,-18.562],[-14.582,-25.305]], h: 0.8, thick: 0.8, color: '7e5a40' }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "brick",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "slate",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('995a37'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=17, b=23;
-for(let i=0;i<5;i++){let y=i*1.07;box('wall',0,-3,16-2*i,18-2*i,y,y+1.08,tile);if(d)box('trim',0,-3,16.13-2*i,18.13-2*i,y+.12,y+.38,wood)}
-for(let i=0;i<14;i++)box('wall',0,22-i*1.14,3.48,.62,0,.38+i*.38,tile);
-for(let s of [-1,1])for(let j=0;j<8;j++)box('wall',4.1*s,21.4-1.9*j,.68,.98,0,1.42+.67*j,tile);
-
-
-if(d)for(let x of [-16,16]){
-    box('foundation',x,-1.121,.492,19,.09,.592,tile);
-    for(let j=-6;j<=6;j++)box('trim',x,2.843*j,1.022,.47,.11,.876,rgb('773e2c'));
-  }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

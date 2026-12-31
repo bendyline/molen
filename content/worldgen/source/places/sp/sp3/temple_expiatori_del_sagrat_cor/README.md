@@ -1,11 +1,7 @@
 # Temple Expiatori del Sagrat Cor
 
-Temple Expiatori del Sagrat Cor — four pointed corner towers framing a central bronze figure above the broad platform of the crypt.
+Expiatory church of the Sacred Heart on Tibidabo above Barcelona by Enric Sagnier, 1902 to 1961: a massive brown stone crypt with round towers and one great arched portal with a mosaic, and on its roof a pale neo-Gothic church with four corner spires and a higher middle tower that carries a bronze Christ with open arms.
 
-Qualla temple-expiatori-del-sagrat-cor-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sp/sp3/temple_expiatori_del_sagrat_cor/models/generate.mjs`, then import and rebuild runtime levels with `--ids=temple_expiatori_del_sagrat_cor`.
-
-## Exterior revision
-
-The pale centre spire is ringed by lower pinnacles. Dense vertical divisions separate narrow, dark pointed openings. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sp/sp3/temple_expiatori_del_sagrat_cor/models/generate.mjs`, then import and rebuild runtime levels with `--ids=temple_expiatori_del_sagrat_cor`.

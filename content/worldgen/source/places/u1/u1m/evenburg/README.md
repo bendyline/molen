@@ -1,11 +1,7 @@
 # Evenburg
 
-Evenburg — neo-Gothic mansion with a square castellated entrance tower and high corner pinnacles.
+The Evenburg in Leer: a cream neo-Gothic moated castle with two stepped gable bays set with pinnacles, a central clock tower under a steep slate pavilion roof, and slim octagonal corner turrets with spires.
 
-Qualla evenburg-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1m/evenburg/models/generate.mjs`, then import and rebuild runtime levels with `--ids=evenburg`.
-
-## Exterior revision
-
-Cream symmetrical wings with pale mullions and tall narrow pointed openings flanking a raised central entrance. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1m/evenburg/models/generate.mjs`, then import and rebuild runtime levels with `--ids=evenburg`.

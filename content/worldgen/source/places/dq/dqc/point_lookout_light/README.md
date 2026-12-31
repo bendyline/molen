@@ -1,11 +1,7 @@
 # Point Lookout Light
 
-Lantern cupola above the two-storey keeper house.
+Point Lookout Light in Maryland: a white two-storey keeper’s house on a raised basement with a red hipped roof, a red-roofed front porch with white railing and stairs, a red brick chimney and a red lantern on top of the roof.
 
-Qualla point-lookout-light-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dq/dqc/point_lookout_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=point_lookout_light`.
-
-## Exterior revision
-
-Dark gallery over a broad hipped reddish roof on the light keeper house. The lamp sits just above the ridge. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dq/dqc/point_lookout_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=point_lookout_light`.

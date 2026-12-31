@@ -1,7 +1,7 @@
 # Natural History Museum, Berlin
 
-Natural History Museum, Berlin in Mitte, Germany. Grey museum facade, rusticated lower level with giant arches and regularly paired upper lights.
+The Museum fuer Naturkunde on Invalidenstrasse in Berlin: a long sandstone building of three storeys of round arched windows, with a taller central front with columns on the upper storey, an attic balustrade and an arched entrance porch between two statues.
 
-Qualla natural-history-museum-berlin-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/natural_history_museum_berlin/models/generate.mjs`, then import and rebuild runtime levels with `--ids=natural_history_museum_berlin`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/natural_history_museum_berlin/models/generate.mjs`, then import and rebuild runtime levels with `--ids=natural_history_museum_berlin`.

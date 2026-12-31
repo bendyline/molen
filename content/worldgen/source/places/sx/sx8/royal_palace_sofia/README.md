@@ -1,11 +1,7 @@
 # Royal Palace (Sofia)
 
-Royal Palace (Sofia) — yellow palace with a stepped plan, dark pavilion roofs, high windows and a ceremonial front balcony.
+The former palace of the Bulgarian kings, now the National Art Gallery and the Ethnographic Museum: a long pale yellow building with slate mansard roofs, a taller west pavilion and a central entrance under a square dome.
 
-Qualla royal-palace-sofia-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sx8/royal_palace_sofia/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_palace_sofia`.
-
-## Exterior revision
-
-Pale ochre palace with white horizontal moldings, tall end pavilions, tight rows of windows and a dark broken roof. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sx8/royal_palace_sofia/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_palace_sofia`.

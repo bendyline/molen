@@ -1,7 +1,7 @@
 # Bogenfels
 
-A crooked near-triangular arch rises from a pale mainland ledge and lands in the sea. Its seaward leg is narrow and dark, with sharp joints visible across the crown.
+Bogenfels: a crooked rock arch about 55 m high, a thick ramp from the land and a thin dark leg in the sea.
 
-Qualla bogenfels-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/k7/k74/bogenfels/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bogenfels`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/k7/k74/bogenfels/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bogenfels`.

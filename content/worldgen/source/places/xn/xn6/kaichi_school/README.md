@@ -1,11 +1,7 @@
 # Kaichi School
 
-Kaichi School — 2-level study with cupola, portico.
+Two-storey school of 1876 that blends Western and Japanese forms: white plaster walls with painted grey corner stones, a tiled hip roof, an octagonal turret and a porch with a carved, wave-shaped gable.
 
-Qualla kaichi-school-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/kaichi_school/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kaichi_school`.
-
-## Exterior revision
-
-The symmetric school has white walls, dark window grids, a projecting center balcony and an upper lantern beneath a dark green cap. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/kaichi_school/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kaichi_school`.

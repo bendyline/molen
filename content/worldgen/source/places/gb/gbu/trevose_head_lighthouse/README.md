@@ -1,11 +1,7 @@
 # Trevose Head Lighthouse
 
-Tall Cornish white tower, dark lantern and attached keeper range within a curved outer wall.
+Trevose Head Lighthouse in Cornwall: a white round tower with a white-railed gallery and a white octagonal lantern with dark panes, above curved ranges of white keepers’ buildings with slate roofs, a gabled porch and green doors.
 
-Qualla trevose-head-lighthouse-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gb/gbu/trevose_head_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=trevose_head_lighthouse`.
-
-## Exterior revision
-
-White lantern with slim pale rail above a white shaft and dark vertical windows. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gb/gbu/trevose_head_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=trevose_head_lighthouse`.

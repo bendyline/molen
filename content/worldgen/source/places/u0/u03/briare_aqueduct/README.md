@@ -1,11 +1,7 @@
 # Briare aqueduct
 
-Loire crossing of the Briare canal, with a narrow water trough, raised side paths and paired lamps.
+Briare aqueduct: the canal carried over the Loire in a long dark green steel trough with a walk and green railing on each side, on rounded pale stone piers, with lamp posts and two tall ornamented columns at each entrance. The model draws no water, so the trough shows its dark floor; column details and lamp spacing are estimates.
 
-Qualla briare-aqueduct-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u0/u03/briare_aqueduct/models/generate.mjs`, then import and rebuild runtime levels with `--ids=briare_aqueduct`.
-
-## Exterior revision
-
-Dark water trough with two narrow light-colored towpaths and thin green rails. Pale masonry piers with sloping ends stand proud of the sides. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u0/u03/briare_aqueduct/models/generate.mjs`, then import and rebuild runtime levels with `--ids=briare_aqueduct`.

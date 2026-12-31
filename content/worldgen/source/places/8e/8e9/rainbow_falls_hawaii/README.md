@@ -1,11 +1,7 @@
 # Rainbow Falls
 
-Hilo’s Rainbow Falls. Wide 24 m sheet over a basalt lip and emerald pool below.
+Rainbow Falls: the Wailuku River drops 24 m over an undercut lava ledge into a round pool ringed by trees.
 
-Qualla rainbow-falls-hawaii-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/8e/8e9/rainbow_falls_hawaii/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rainbow_falls_hawaii`.
-
-## Exterior revision
-
-Dense green canopy surrounds a round dark pool. A short white fall drops over a deeply shaded rock face cut below a broad level lip. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/8e/8e9/rainbow_falls_hawaii/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rainbow_falls_hawaii`.

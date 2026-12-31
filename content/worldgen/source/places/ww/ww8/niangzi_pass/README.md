@@ -1,11 +1,7 @@
 # Niangzi Pass
 
-Niangzi Pass. Gatehouse and temple on the higher eastern bank of the river in a Taihang ravine.
+The south gate of Niangzi Pass in the Taihang mountains, a brick gate block with an arched way and a two-storey timber tower, and the start of the fortress wall that climbs the slope beside it.
 
-Qualla niangzi-pass-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww8/niangzi_pass/models/generate.mjs`, then import and rebuild runtime levels with `--ids=niangzi_pass`.
-
-## Exterior revision
-
-The pass bends between deep green slopes and a broken light brown corridor. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww8/niangzi_pass/models/generate.mjs`, then import and rebuild runtime levels with `--ids=niangzi_pass`.

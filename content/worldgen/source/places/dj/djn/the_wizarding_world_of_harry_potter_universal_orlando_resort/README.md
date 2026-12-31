@@ -1,11 +1,7 @@
 # The Wizarding World of Harry Potter (Universal Orlando Resort)
 
-The Wizarding World of Harry Potter (Universal Orlando Resort) — Five pointed snow-covered shop roofs are broken by dark narrow dormers and groups of very tall brick flues.
+Hogsmeade village in Universal Islands of Adventure, Orlando. Crooked dark-stone shops with very steep snow-covered roofs, small dormers and clusters of tall chimneys line a narrow street, entered past a snow-capped arch.
 
-Qualla the-wizarding-world-of-harry-potter-universal-orlando-resort-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/the_wizarding_world_of_harry_potter_universal_orlando_resort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_wizarding_world_of_harry_potter_universal_orlando_resort`.
-
-## Exterior revision
-
-Five pointed snow-covered shop roofs are broken by dark narrow dormers and groups of very tall brick flues. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/the_wizarding_world_of_harry_potter_universal_orlando_resort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_wizarding_world_of_harry_potter_universal_orlando_resort`.

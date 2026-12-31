@@ -1,7 +1,7 @@
 # Taitung Miramar Resort
 
-Taitung Miramar Resort in Fushan Village, Taiwan. Long, segmented resort facade with projecting balconies along the shore. Depicts existing exterior shell only.
+A long cream resort block along the Shanyuan shore, with red tiled mansard roofs and arched dormers, rows of balconies, an arcade at the foot, square pyramid-roofed towers and a round entrance pavilion on the road side.
 
-Qualla taitung-miramar-resort-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsn/taitung_miramar_resort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=taitung_miramar_resort`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsn/taitung_miramar_resort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=taitung_miramar_resort`.

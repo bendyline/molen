@@ -1,11 +1,7 @@
 # Menominee Opera House
 
-Menominee Opera House — 3-level study with arch, cornice, stage house.
+Menominee's opera house of 1902 in cream-yellow brick: a great round arch with a sunburst fanlight in the middle, rows of round-headed windows, pilasters and a patterned slate mansard with dormers.
 
-Qualla menominee-opera-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f0/f01/menominee_opera_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=menominee_opera_house`.
-
-## Exterior revision
-
-Warm masonry with a deep central arch, smaller paired arches and a dark mansard interrupted by dormers. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f0/f01/menominee_opera_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=menominee_opera_house`.

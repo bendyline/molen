@@ -1,7 +1,7 @@
 # Rimsky-Korsakov Apartment and Museum
 
-Rimsky-Korsakov Apartment and Museum in Vladimirsky Municipal Okrug, Russia. Stone-banded street entrance and plaque on wall of apartment block.
+The Rimsky-Korsakov apartment museum on Zagorodny Prospect in St Petersburg: an ochre apartment block of five storeys with a rusticated ground floor of arched windows, hooded windows above and a low red-brown metal roof.
 
-Qualla rimsky-korsakov-apartment-and-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ud/udt/rimsky_korsakov_apartment_and_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rimsky_korsakov_apartment_and_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ud/udt/rimsky_korsakov_apartment_and_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rimsky_korsakov_apartment_and_museum`.

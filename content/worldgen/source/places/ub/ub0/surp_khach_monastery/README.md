@@ -1,11 +1,7 @@
 # Surp Khach Monastery
 
-Surp Khach Monastery — Armenian church with a conical drum over the nave and low porch.
+The church of the Armenian monastery of Surb Khach in eastern Crimea: rough grey stone walls under red tile roofs, a pale many-sided drum with blind arches and a steep tiled cone with a dark cross, the gavit hall at the west and a small square tower beside it.
 
-Qualla surp-khach-monastery-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ub/ub0/surp_khach_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=surp_khach_monastery`.
-
-## Exterior revision
-
-Red tile roofs over grey rubble walls meet a light many-sided drum with narrow recesses, a tiled cone and a dark cross. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ub/ub0/surp_khach_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=surp_khach_monastery`.

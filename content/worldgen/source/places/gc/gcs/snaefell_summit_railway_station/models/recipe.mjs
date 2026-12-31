@@ -24,6 +24,11 @@ export const site={
       "facts": "Plan centre and envelope. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
     },
     {
+      "url": "https://www.openstreetmap.org/way/136189815",
+      "license": "© OpenStreetMap contributors, ODbL 1.0",
+      "facts": "Terminal spur and turnout from Molen's Protomaps z15 tile 15977/10480. Rail section and spacing match the rendered railway and are estimates."
+    },
+    {
       "url": "https://commons.wikimedia.org/wiki/File:Tram_at_the_summit_station_of_the_Snaefell_Mountain_Railway_-_geograph.org.uk_-_725453.jpg",
       "license": "CC BY-SA 2.0",
       "creator": "M J Richardson",
@@ -327,19 +332,21 @@ export function build(out, d) {
       f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
     }
   };
-  for (let i = 0; i < 1; i++) {
-    let z = 11 - i * 6.21;
-    for (let s of sides) b(0, 0.197, z + s * 0.73, 52, 0.16, 0.09, S, "steel");
-    b(0, -0.29, z, 52, 0.37, 3.7, I, "base");
-    for (let j = 0; j < 52 / 0.72; j++) defer(4, 12, () => b(-26 + 0.72 * j, 0.073, z, 0.23, 0.13, 2.56, oak));
-    if (i % 2 === 0) continue;
-    b(0, 0, z + 3.08, 52, 0.77, 3.68, A, "base");
-    b(0, 5.56, z + 3.08, 41.6, 0.3, 6.12, I, "roof");
-    for (let j = -5; j <= 5; j++) {
-      let x = j * 3.952;
-      defer(1, 12, () => b(x, 0.72, z + 3.08, 0.41, 4.96, 0.33, S));
-      for (let s of sides) defer(2, 12, () => f(x, 4, z + 3.08, x, 5.55, z + 3.08 + s * 2.64, 0.17, 0.21, A));
-    }
+  // OSM light rail, Protomaps z15 tile 15977/10480. The two approaches
+  // converge into this terminal spur. Align the rails to the live centerline
+  // and house Molen's close-range rail inserts within the same steel.
+  const endX = -21.7068, endZ = 13.5027, switchX = 25.9629, switchZ = 10.7821;
+  const length = Math.hypot(switchX - endX, switchZ - endZ);
+  const dx = (switchX - endX) / length, dz = (switchZ - endZ) / length;
+  const point = (u, v, y) => [endX + u * dx - v * dz, y, endZ + u * dz + v * dx];
+  for (const side of sides) {
+    const offset = side * 0.7535;
+    beam(out, "steel", point(0, offset, 0.466), point(length, offset, 0.466), 0.14, 0.216, S);
+  }
+  beam(out, "base", point(-0.16, 0, 0.017), point(length + 0.12, 0, 0.017), 3.7, 0.614, I);
+  for (let j = 0; j < 66; j++) {
+    const u = (j + 0.5) * length / 66;
+    defer(4, 12, () => beam(out, "wall", point(u, -1.28, 0.344), point(u, 1.28, 0.344), 0.23, 0.06, oak));
   }
   hall(0, -2, 31, 11, 4.05, 1, A, S, 2.91, "stone");
   hall(8, 5, 14, 6, 3.26, 1, P, I, 1.69);

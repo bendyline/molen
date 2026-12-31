@@ -1,11 +1,7 @@
 # Middle Stoa
 
-Low remains of the long colonnade with twin rows of column drums.
+Remains of the Middle Stoa in the Athenian Agora: a long line of evenly spaced gray column drums beside the path, foundations of orange-red conglomerate with more drums on them, a few taller stumps between, tumbled red blocks at the west end.
 
-Qualla middle-stoa-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/middle_stoa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=middle_stoa`.
-
-## Exterior revision
-
-Low irregular buff stone blocks and short broken cylindrical drums are scattered across shallow foundation courses. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/middle_stoa/models/generate.mjs`, then import and rebuild runtime levels with `--ids=middle_stoa`.

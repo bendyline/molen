@@ -1,11 +1,7 @@
 # Morelos Dam
 
-Morelos' low angled diversion crest across the Colorado, repeated bays and pale end abutments.
+Morelos: a low, straight concrete diversion dam across the Colorado with a road deck over a long row of gates and pale blocks at both ends. Line and 11.3 m height are from the map; the sixteen bays, gate, pier and abutment sizes and colors are estimated, as no photograph shows the dam.
 
-Qualla morelos-dam-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9m/9my/morelos_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=morelos_dam`.
-
-## Exterior revision
-
-Short straight pale crest across a sharply bending dark river with rectilinear irrigated fields beyond. Existing dam axis and structural dimensions retained. Facing colours, joints, parapet and operating rail details are approximate. The view establishes only the visible surface. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9m/9my/morelos_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=morelos_dam`.

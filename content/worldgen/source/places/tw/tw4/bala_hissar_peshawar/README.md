@@ -1,7 +1,7 @@
 # Bala Hissar, Peshawar
 
-Bala Hissar, Peshawar. Long red-brown embankment with deep battered bastions. A single rampart sector, excluding the interior military campus.
+Bala Hissar, the brick fortress above the old city of Peshawar: a lower battlemented wall with round corner bastions follows the mapped outline, and a much higher battered inner wall with its own round towers carries the buildings of the garrison.
 
-Qualla bala-hissar-peshawar-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tw/tw4/bala_hissar_peshawar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bala_hissar_peshawar`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tw/tw4/bala_hissar_peshawar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bala_hissar_peshawar`.

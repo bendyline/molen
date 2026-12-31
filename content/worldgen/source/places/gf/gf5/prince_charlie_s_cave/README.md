@@ -1,7 +1,7 @@
 # Prince Charlie's Cave
 
-At Borrodale the refuge is a human-sized fissure between dark broken angular rocks. The lower lip is only a low step. Exposed portal and lip only.
+Prince Charlie's Cave at Borrodale: a fissure of a person's height between dark broken angular rocks.
 
-Qualla prince-charlie-s-cave-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gf5/prince_charlie_s_cave/models/generate.mjs`, then import and rebuild runtime levels with `--ids=prince_charlie_s_cave`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gf5/prince_charlie_s_cave/models/generate.mjs`, then import and rebuild runtime levels with `--ids=prince_charlie_s_cave`.

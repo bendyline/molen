@@ -1,7 +1,7 @@
 # Nishiyama Onsen Keiunkan
 
-The river-facing inn has warm peach walls and broad dark horizontal galleries. The left wing steps down around a tall, slatted sign enclosure, with brown screens and a glazed top gallery. Stepped shallow metal roofs cap the road-side range.
+Keiunkan at Nishiyama Onsen, the hot spring inn said to date from 705: a long tan-walled inn on the river bank with dark galleries and shallow eaves on every storey, brown screens, stepped low roofs and a tall red-brown sign tower before it.
 
-Qualla nishiyama-onsen-keiunkan-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/nishiyama_onsen_keiunkan/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nishiyama_onsen_keiunkan`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/nishiyama_onsen_keiunkan/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nishiyama_onsen_keiunkan`.

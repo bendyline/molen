@@ -1,11 +1,7 @@
 # Arthur Kill Vertical Lift Bridge
 
-A single rail line with a 558-foot lifting truss between two 215-foot steel towers.
+Arthur Kill Vertical Lift Bridge, span lowered: a 170 m blue-grey truss with a curved upper chord between two 65 m braced towers with sheave houses.
 
-Qualla arthur-kill-vertical-lift-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/arthur_kill_vertical_lift_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=arthur_kill_vertical_lift_bridge`.
-
-## Exterior revision
-
-Blue-gray cross-braced lift towers have broad light sheave houses above open framing. High curved upper chord above the single track. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/arthur_kill_vertical_lift_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=arthur_kill_vertical_lift_bridge`.

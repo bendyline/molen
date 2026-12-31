@@ -1,11 +1,7 @@
 # Nakore Mosque
 
-Nakore Mosque — earth-plastered flat-roof mosque with tapering piers and projecting timber toron.
+Small whitewashed mud mosque in the Sahel style: a nearly square room ringed by pointed buttresses with projecting poles, and one plain brown mud tower at the back. A low mud wall encloses the yard.
 
-Qualla nakore-mosque-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ec/ecy/nakore_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nakore_mosque`.
-
-## Exterior revision
-
-A group of closely spaced tapering mud piers carries projecting dark wooden poles. A pale weathered finish breaks up the sandy ochre. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ec/ecy/nakore_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nakore_mosque`.

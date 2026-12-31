@@ -1,11 +1,7 @@
 # Fort Clinch
 
-Fort Clinch — Five brick bastions guarding the sound, barracks and paired powder magazines around an open parade.
+Fort Clinch at the mouth of the St. Marys River: a five-sided brick fort with projecting bastions and grass ramparts round a parade ground, with the long two-storey barracks on its south side.
 
-Qualla fort-clinch-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djq/fort_clinch/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_clinch`.
-
-## Exterior revision
-
-A long red brick barracks has two aligned rows of nine narrow white-trimmed openings, an almost central door, a grey pitched roof and multiple square chimneys. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djq/fort_clinch/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_clinch`.

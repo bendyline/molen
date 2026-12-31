@@ -1,11 +1,7 @@
 # Monumental Clock of Pachuca
 
-Pachuca’s monumental clock on a pale sculpted tower with an open balcony stage and a copper-colored cupola.
+Pale stone clock tower in four stages with corner columns, open arches, niches with white statues, four clock faces and a green copper lantern.
 
-Qualla monumental-clock-of-pachuca-wp. Named physical feature
+Outline and wall positions follow the mapped building and 3 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9g/9g9/monumental_clock_of_pachuca/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monumental_clock_of_pachuca`.
-
-## Exterior revision
-
-Pale tiered stone clock tower above the town. Projecting horizontal moldings and narrow uprights immediately below the blue-green roof. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9g/9g9/monumental_clock_of_pachuca/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monumental_clock_of_pachuca`.

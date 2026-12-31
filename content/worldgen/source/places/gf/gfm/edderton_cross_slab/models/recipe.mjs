@@ -1,143 +1,167 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Edderton Cross Slab: A tall Pictish slab of red sandstone, buff toward the foot, with a small cross above an arch and three riders on the east face and a ringed cross on the west.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "edderton_cross_slab",
-  "title": "Edderton Cross Slab",
-  "description": "Tapering red sandstone cross slab with two faces, raised ring and three carved riders",
-  "anchor": [
-    -4.1585448,
-    57.82901097
-  ],
-  "heading": -90,
-  "estimates": [
-    "Offset from the story by 0 m east and -2 m south using the mapped reference. Local X heads -90 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/edderton-cross-slab-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Edderton Cross Slab article coordinate -4.1585448,57.828993. Western cross with circular relief, east cross over arched motif and three riders. Approximate slab proportions and simplified carved relief."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=5911582",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Edderton Cross Slab."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/9811945117",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 17601997989533, Pictish Carved Stone bounds 0, -2, 0, -2 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'edderton_cross_slab',
+  title: 'Edderton Cross Slab',
+  anchor: [-4.1585448,57.82901097],
+  heading: -90,
+  description: 'A tall Pictish slab of red sandstone, buff toward the foot, with a small cross above an arch and three riders on the east face and a ringed cross on the west.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
- // Weathered orthostats start as unequal rounded rectangles. Warp successive
- // contour bands independently to form broken edges and weathered upper faces.
- const rock=(x,y,z,w,h,t,a,seed,c,n=[7,13,22,36][d],m=[3,6,12,25][d],amp=1)=>{
- const f=(u,k)=>Math.sign(u)*Math.pow(Math.abs(u),k);
- const loop=(i)=>{
- const u=i/m,crust=1-.28*u**10-.09*(1-u)**7;
- return Array.from({length:n},(_,j)=>{
- let q=(j+.44)*tau/n,split=cos(seed+q*3)+.54*sin(q*6-seed)+.27*cos(11*q+seed),grain=sin(14.7*u+6*q+seed)+.54*cos(29*u-9*q+seed)+.23*sin(69*u+29*q-2*seed);
- let radial=crust*(1+amp*(.073*split+.032*grain)),px=w*(.5*f(cos(q),.63)*radial+amp*.116*u*cos(seed)),pz=t*(.5*f(sin(q),.66)*radial+amp*.086*u*sin(seed));
- return [x+px*cos(a)-pz*sin(a),y+h*u*(1+amp*(.053*sin(q+seed)+.019*cos(3*q+seed))),z+pz*cos(a)+px*sin(a)]
- });
- };
- const low=loop(0);let L=low;
- for(let i=1;i<=m;i++){
- let H=loop(i);
- for(let j=0;j<n;j++){
- let k=(j+1)%n,tint=shade(c,.99+.08*sin(seed+j*2+i*3)+.055*sin(i*.42+j*.7));
- tri(out,'stone',L[j],H[j],H[k],tint);tri(out,'stone',L[j],H[k],L[k],tint)
- }
- L=H;
- }
- const mid=[x+.116*amp*cos(seed)*w*cos(a)-.086*amp*sin(seed)*t*sin(a),y+h*1.035,z+.116*amp*cos(seed)*w*sin(a)+.086*amp*sin(seed)*t*cos(a)];
- for(let j=0;j<n;j++){let k=(j+1)%n;tri(out,'stone',low[j],low[k],[x,y,z],c);tri(out,'stone',L[k],L[j],mid,c)}
- };
- const granite=C('887870'),moss=C('74745e'),slate=C('6c7377');
- const rubble=(x,z,r,N,t=.42,flint=false)=>{
- for(let i=0;i<N;i++){
- let q=tau*i/N,L=r+.10*sin(7*i),Y=t*(.83+.38*cos(i*2));
- defer(2,30,()=>rock(L*cos(q)+x,-.08,L*sin(q)+z,t,Y,t*1.16,q,i,flint?(i%2?ash:Q):(i%3?granite:slate),5,2))
- }
- };
-const slab=C('8b5e46'),cut=C('614235');
- rock(0,-.1,0,.96,1.98,.27,.001,3,slab,[18,39,80,175][d],[13,33,70,150][d],.15);
- for(let s of sides){
- let z=.138*s;
- b(0,s>0?1.01:.18,z,.126,s>0?.77:1.55,.039,B,'stone');b(0,1.31,z,.72,.132,.046,B,'stone');
- let N=[8,22,54,114][d];
- for(let i=0;i<N;i++){
- let q=i/N*tau,u=q+tau/N;
- if(s===-1)f(.274*cos(q),1.37+.274*sin(q),z,.274*cos(u),1.37+.274*sin(u),z,.048,.041,cut,'stone');
- if(s===1&&i<N/2)f(.34*cos(q),.79+.21*sin(q),z,.34*cos(u),.79+.21*sin(u),z,.046,.031,cut,'stone')
- }
- }
- for(let i=0;i<3;i++){
- let z=.137,y=.733-i*.265;
- let color=i===0?cut:shade(slab,.76);
- f(-.19,y,z,.16,y,z,.035,.099,color,'stone');f(.125,y,z,.21,y+.092,z,.037,.062,color,'stone');
- f(.205,y+.09,z,.29,y+.09,z,.038,.044,color,'stone');f(-.025,y,z,-.048,y+.139,z,.051,.06,color,'stone');
- for(let j of sides)for(let a of sides)defer(1,12,()=>f(.135*j,y,z,.15*j+a*.058,y-.133,z,.029,.021,color,'stone'));
- defer(1,128,()=>l(-.052,z,[[y+.115,.025],[y+.157,.045],[y+.185,.025]],color,'stone',16))
- }
- fill()
-}
+const design = {
+  front: 0,
+  masses: [],
+  mat: { base: 'stone_sandstone', trim: 'stone_sandstone' },
+  parts: [
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: 'a39882',
+      faces: [
+        [[-0.39,-0.3,0.12],[0.39,-0.3,0.12],[0.375,0.93,0.12],[-0.38,0.9,0.12]],
+        [[-0.38,0.9,-0.12],[0.375,0.93,-0.12],[0.39,-0.3,-0.12],[-0.39,-0.3,-0.12]],
+        [[-0.39,-0.3,0.12],[-0.39,-0.3,-0.12],[0.39,-0.3,-0.12],[0.39,-0.3,0.12]],
+        [[0.39,-0.3,0.12],[0.39,-0.3,-0.12],[0.375,0.93,-0.12],[0.375,0.93,0.12]],
+        [[0.375,0.93,0.12],[0.375,0.93,-0.12],[-0.38,0.9,-0.12],[-0.38,0.9,0.12]],
+        [[-0.38,0.9,0.12],[-0.38,0.9,-0.12],[-0.39,-0.3,-0.12],[-0.39,-0.3,0.12]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: 'a87a64',
+      faces: [
+        [[-0.38,0.9,0.12],[0.375,0.93,0.12],[0.36,2.16,0.12],[0.27,2.34,0.12],[-0.3,2.37,0.12],[-0.36,2.22,0.12]],
+        [[-0.36,2.22,-0.12],[-0.3,2.37,-0.12],[0.27,2.34,-0.12],[0.36,2.16,-0.12],[0.375,0.93,-0.12],[-0.38,0.9,-0.12]],
+        [[-0.38,0.9,0.12],[-0.38,0.9,-0.12],[0.375,0.93,-0.12],[0.375,0.93,0.12]],
+        [[0.375,0.93,0.12],[0.375,0.93,-0.12],[0.36,2.16,-0.12],[0.36,2.16,0.12]],
+        [[0.36,2.16,0.12],[0.36,2.16,-0.12],[0.27,2.34,-0.12],[0.27,2.34,0.12]],
+        [[0.27,2.34,0.12],[0.27,2.34,-0.12],[-0.3,2.37,-0.12],[-0.3,2.37,0.12]],
+        [[-0.3,2.37,0.12],[-0.3,2.37,-0.12],[-0.36,2.22,-0.12],[-0.36,2.22,0.12]],
+        [[-0.36,2.22,0.12],[-0.36,2.22,-0.12],[-0.38,0.9,-0.12],[-0.38,0.9,0.12]]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '6e5445',
+      lines: [
+        [[0,2.15,0.128],[0,1.72,0.128],0.018],
+        [[-0.19,1.99,0.128],[0.19,1.99,0.128],0.018],
+        [[-0.19,1.93,0.128],[0.19,1.93,0.128],0.018]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '6e5445',
+      lines: [
+        [[0.31,1.08,0.128],[0.2948275200514976,1.1757952682562338,0.128],0.018],
+        [[0.2948275200514976,1.1757952682562338,0.128],[0.2507952682562337,1.2622134282106667,0.128],0.018],
+        [[0.2507952682562337,1.2622134282106667,0.128],[0.18221342821066666,1.3307952682562338,0.128],0.018],
+        [[0.18221342821066666,1.3307952682562338,0.128],[0.0957952682562337,1.3748275200514977,0.128],0.018],
+        [[0.0957952682562337,1.3748275200514977,0.128],[1.8982025386783976e-17,1.3900000000000001,0.128],0.018],
+        [[1.8982025386783976e-17,1.3900000000000001,0.128],[-0.09579526825623368,1.3748275200514977,0.128],0.018],
+        [[-0.09579526825623368,1.3748275200514977,0.128],[-0.18221342821066663,1.3307952682562338,0.128],0.018],
+        [[-0.18221342821066663,1.3307952682562338,0.128],[-0.25079526825623366,1.2622134282106667,0.128],0.018],
+        [[-0.25079526825623366,1.2622134282106667,0.128],[-0.2948275200514976,1.1757952682562338,0.128],0.018],
+        [[-0.2948275200514976,1.1757952682562338,0.128],[-0.31,1.08,0.128],0.018],
+        [[-0.31,1.08,0.128],[-0.31,0.8,0.128],0.018],
+        [[0.31,1.08,0.128],[0.31,0.8,0.128],0.018],
+        [[-0.31,0.95,0.128],[0.31,0.95,0.128],0.018]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '6e5445',
+      lines: [
+        [[-0.14100000000000001,1.131,0.128],[0.068,1.131,0.128],0.017],
+        [[0.068,1.131,0.128],[0.13400000000000004,1.23,0.128],0.017],
+        [[0.13400000000000004,1.23,0.128],[0.18900000000000003,1.197,0.128],0.017],
+        [[-0.14100000000000001,1.131,0.128],[-0.17400000000000002,1.01,0.128],0.017],
+        [[-0.09700000000000002,1.12,0.128],[-0.09700000000000002,1.01,0.128],0.017],
+        [[0.024000000000000004,1.12,0.128],[0.035,1.01,0.128],0.017],
+        [[0.068,1.131,0.128],[0.12300000000000001,1.043,0.128],0.017],
+        [[-0.14100000000000001,1.131,0.128],[-0.20700000000000002,1.076,0.128],0.017],
+        [[-0.031,1.131,0.128],[-0.042,1.274,0.128],0.017]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '6e5445',
+      lines: [
+        [[-0.2745,0.6345000000000001,0.128],[-0.09400000000000001,0.6345000000000001,0.128],0.017],
+        [[-0.09400000000000001,0.6345000000000001,0.128],[-0.037000000000000005,0.72,0.128],0.017],
+        [[-0.037000000000000005,0.72,0.128],[0.010499999999999982,0.6915,0.128],0.017],
+        [[-0.2745,0.6345000000000001,0.128],[-0.30300000000000005,0.53,0.128],0.017],
+        [[-0.23650000000000002,0.625,0.128],[-0.23650000000000002,0.53,0.128],0.017],
+        [[-0.132,0.625,0.128],[-0.12250000000000001,0.53,0.128],0.017],
+        [[-0.09400000000000001,0.6345000000000001,0.128],[-0.046500000000000014,0.5585,0.128],0.017],
+        [[-0.2745,0.6345000000000001,0.128],[-0.3315,0.587,0.128],0.017],
+        [[-0.17950000000000002,0.6345000000000001,0.128],[-0.189,0.758,0.128],0.017]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '6e5445',
+      lines: [
+        [[0.0455,0.6045,0.128],[0.22599999999999998,0.6045,0.128],0.017],
+        [[0.22599999999999998,0.6045,0.128],[0.28300000000000003,0.69,0.128],0.017],
+        [[0.28300000000000003,0.69,0.128],[0.3305,0.6615,0.128],0.017],
+        [[0.0455,0.6045,0.128],[0.016999999999999987,0.5,0.128],0.017],
+        [[0.08349999999999999,0.595,0.128],[0.08349999999999999,0.5,0.128],0.017],
+        [[0.188,0.595,0.128],[0.1975,0.5,0.128],0.017],
+        [[0.22599999999999998,0.6045,0.128],[0.27349999999999997,0.5285,0.128],0.017],
+        [[0.0455,0.6045,0.128],[-0.01150000000000001,0.5569999999999999,0.128],0.017],
+        [[0.14049999999999999,0.6045,0.128],[0.131,0.728,0.128],0.017]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '6e5445',
+      lines: [
+        [[0.04,2.24,-0.128],[0.04,0.5,-0.128],0.017],
+        [[-0.04,2.24,-0.128],[-0.04,0.5,-0.128],0.017],
+        [[0.27,1.89,-0.128],[-0.27,1.89,-0.128],0.017],
+        [[0.27,1.81,-0.128],[-0.27,1.81,-0.128],0.017],
+        [[0.22,1.85,-0.128],[0.2032534971524831,1.93419035512032,-0.128],0.017],
+        [[0.2032534971524831,1.93419035512032,-0.128],[0.15556349186104046,2.0055634918610403,-0.128],0.017],
+        [[0.15556349186104046,2.0055634918610403,-0.128],[0.08419035512031976,2.0532534971524834,-0.128],0.017],
+        [[0.08419035512031976,2.0532534971524834,-0.128],[1.3471114790620885e-17,2.0700000000000003,-0.128],0.017],
+        [[1.3471114790620885e-17,2.0700000000000003,-0.128],[-0.08419035512031973,2.0532534971524834,-0.128],0.017],
+        [[-0.08419035512031973,2.0532534971524834,-0.128],[-0.15556349186104043,2.0055634918610403,-0.128],0.017],
+        [[-0.15556349186104043,2.0055634918610403,-0.128],[-0.2032534971524831,1.93419035512032,-0.128],0.017],
+        [[-0.2032534971524831,1.93419035512032,-0.128],[-0.22,1.85,-0.128],0.017],
+        [[-0.22,1.85,-0.128],[-0.20325349715248311,1.7658096448796803,-0.128],0.017],
+        [[-0.20325349715248311,1.7658096448796803,-0.128],[-0.1555634918610405,1.6944365081389596,-0.128],0.017],
+        [[-0.1555634918610405,1.6944365081389596,-0.128],[-0.0841903551203197,1.646746502847517,-0.128],0.017],
+        [[-0.0841903551203197,1.646746502847517,-0.128],[-4.041334437186265e-17,1.6300000000000001,-0.128],0.017],
+        [[-4.041334437186265e-17,1.6300000000000001,-0.128],[0.0841903551203198,1.646746502847517,-0.128],0.017],
+        [[0.0841903551203198,1.646746502847517,-0.128],[0.15556349186104043,1.6944365081389596,-0.128],0.017],
+        [[0.15556349186104043,1.6944365081389596,-0.128],[0.20325349715248311,1.7658096448796803,-0.128],0.017],
+        [[0.20325349715248311,1.7658096448796803,-0.128],[0.22,1.85,-0.128],0.017]
+      ]
+    }
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

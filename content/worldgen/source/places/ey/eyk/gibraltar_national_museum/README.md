@@ -1,7 +1,7 @@
 # Gibraltar National Museum
 
-Gibraltar National Museum in La Línea de la Concepción, Spain. White plaster wings with small dark windows, shutters and terracotta roofs.
+The Gibraltar National Museum in the old Bomb House on Bomb House Lane: a two-storey pale pink rendered building with green shutters, a stone doorway with a green door under a fanlight, a second arched door and a tall chimney.
 
-Qualla gibraltar-national-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyk/gibraltar_national_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gibraltar_national_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyk/gibraltar_national_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gibraltar_national_museum`.

@@ -1,11 +1,7 @@
 # Dorchester Academy
 
-Dorchester Academy — 2-level study with gable.
+Dorchester Academy's boys' dormitory near Midway, Georgia: a long two-storey red brick Georgian Revival block with white windows, a hipped grey roof, brick chimneys and a central white portico of tall columns under a pediment.
 
-Qualla dorchester-academy-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/dorchester_academy/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dorchester_academy`.
-
-## Exterior revision
-
-Brick two-storey school block, central white pediment over a portico and dark hipped roof. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/dorchester_academy/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dorchester_academy`.

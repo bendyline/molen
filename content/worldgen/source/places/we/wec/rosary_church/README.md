@@ -1,7 +1,7 @@
 # Rosary Church
 
-Rosary Church. Cream and pink Gothic front between matching slender towers, pointed central arch and round clerestory light.
+Rosary Church in Tsim Sha Tsui: a small cream Gothic church with rose-red trim, a gabled front with a pointed door, a statue niche and a cross, two slim octagonal turrets with red spires, and a walled forecourt with gate piers.
 
-Qualla rosary-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/rosary_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rosary_church`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/rosary_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rosary_church`.

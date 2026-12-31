@@ -1,7 +1,7 @@
 # Cartoixa d'Escaladei
 
-Cartoixa d'Escaladei. Partial stone walls with terracotta fragments and open courts under the cliffs.
+The ruined charterhouse of Escaladei below the Montsant cliffs: broken stone walls of the church and the monks' ranges on their mapped outline, and one rebuilt plastered cloister walk with round arches on square piers.
 
-Qualla cartoixa-d-escaladei-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sp/sp2/cartoixa_d_escaladei/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cartoixa_d_escaladei`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sp/sp2/cartoixa_d_escaladei/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cartoixa_d_escaladei`.

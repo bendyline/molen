@@ -1,11 +1,7 @@
 # Flintstone House
 
-Flintstone House — Orange clustered rounded shells include a tall front volume with a large circular dark opening, beside a lower band of smaller windows.
+House of 1976 above Interstate 280, made by spraying concrete over inflated balloons: two tall orange domes with round windows and a chimney pipe, low bulging rooms between and beside them, and dinosaurs and mushrooms in the garden.
 
-Qualla flintstone-house-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/flintstone_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=flintstone_house`.
-
-## Exterior revision
-
-Orange clustered rounded shells include a tall front volume with a large circular dark opening, beside a lower band of smaller windows. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/flintstone_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=flintstone_house`.

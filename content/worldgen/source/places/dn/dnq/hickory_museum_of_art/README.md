@@ -1,11 +1,7 @@
 # Hickory Museum of Art
 
-Hickory Museum of Art — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The Hickory Museum of Art in the former Claremont High School: a three-storey dark red brick school with stone bands, large white sash windows and projecting end pavilions with three tall round arches on stone columns.
 
-Qualla hickory-museum-of-art-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnq/hickory_museum_of_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hickory_museum_of_art`.
-
-## Exterior revision
-
-A bright roofed range near a grid of streets corresponds to the former school complex. Keep the projecting bays and red brick construction described for the campus. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnq/hickory_museum_of_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hickory_museum_of_art`.

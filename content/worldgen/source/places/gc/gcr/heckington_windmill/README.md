@@ -1,11 +1,7 @@
 # Heckington Windmill
 
-Six storey tarred tower, white cap and eight distinct shutter sails above the timber stage.
+Heckington Windmill: a black tarred tower mill with eight white sails, a white ogee cap with a fantail and a white railed stage, beside low red brick mill buildings.
 
-Qualla heckington-windmill-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcr/heckington_windmill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=heckington_windmill`.
-
-## Exterior revision
-
-View from the hub shows eight distinct pale lattice arms, shutter panels and dark central fastenings. Tower dimensions and existing foundation position retained. Frame spacing, shutter pitch, rotor phase and concealed returns are estimated. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcr/heckington_windmill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=heckington_windmill`.

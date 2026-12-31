@@ -1,11 +1,7 @@
 # Nordkirchen Castle
 
-Nordkirchen Castle — brick central corps de logis with slate hipped wings and four projecting pavilions.
+A moated baroque palace in Westphalia of the early eighteenth century, often called the Westphalian Versailles. Brick ranges with pale stone trim step back symmetrically round a deep forecourt to a central block with a stone gabled front.
 
-Qualla nordkirchen-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building and 7 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1j/nordkirchen_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nordkirchen_castle`.
-
-## Exterior revision
-
-Long brick palace ranges are capped by dark roofs interrupted by dormers and stacks. A tall, pale pediment projects from the center above the main doorway. Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1j/nordkirchen_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nordkirchen_castle`.

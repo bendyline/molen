@@ -1,11 +1,7 @@
 # Eltham Palace
 
-Eltham Palace — Historical hall has a steep plain dark roof and a sequence of tall narrow Gothic openings between stone buttresses beside lower red brick wings.
+Eltham Palace: the medieval great hall of 1479 with its tall dark roof joined to the 1930s Courtauld house, whose two brick and stone wings meet at three square towers with flared roofs.
 
-Qualla eltham-palace-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/eltham_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=eltham_palace`.
-
-## Exterior revision
-
-Historical hall has a steep plain dark roof and a sequence of tall narrow Gothic openings between stone buttresses beside lower red brick wings. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/eltham_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=eltham_palace`.

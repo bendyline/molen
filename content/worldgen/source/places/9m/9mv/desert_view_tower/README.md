@@ -1,11 +1,7 @@
 # Desert View Tower
 
-Low stone gallery wrapped around a five-level desert lookout capped by a projecting glazed lantern.
+The Desert View Tower above In-Ko-Pah Gorge: a two-stage round tower of rough field stone with diamond windows, timbers sticking out of its sides and an open wooden lookout, rising from a low round house on a rubble base.
 
-Qualla desert-view-tower-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mv/desert_view_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=desert_view_tower`.
-
-## Exterior revision
-
-Rough uneven stone cylinder with projecting dark timbers over a wider low entry level and small windows. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mv/desert_view_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=desert_view_tower`.

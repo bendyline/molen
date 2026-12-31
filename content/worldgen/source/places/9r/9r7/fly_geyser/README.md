@@ -1,11 +1,7 @@
 # Fly Geyser
 
-Fly Geyser. Vivid mineral cones above an apron of thin, terraced hot pools.
+Fly Geyser in the Black Rock Desert: rust-red mineral cones with green algae streaks on low yellow-green terraces, with hot water shooting from the tips.
 
-Qualla fly-geyser-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9r/9r7/fly_geyser/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fly_geyser`.
-
-## Exterior revision
-
-Rust-red mineral cones of unequal height rise from a low wet apron. Pale deposits streak the sides below the steaming vents. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9r/9r7/fly_geyser/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fly_geyser`.

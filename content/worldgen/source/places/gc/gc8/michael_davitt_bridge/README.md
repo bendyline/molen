@@ -1,7 +1,7 @@
 # Michael Davitt Bridge
 
-Shallow white arch with vertical drops and a narrow vehicular deck.
+Michael Davitt Bridge (the present swing bridge): a cage of white steel tubes arching over the road on Achill Sound, with stone causeway ends.
 
-Qualla michael-davitt-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc8/michael_davitt_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=michael_davitt_bridge`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc8/michael_davitt_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=michael_davitt_bridge`.

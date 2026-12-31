@@ -1,11 +1,7 @@
 # Bunker Hill
 
-Bunker Hill Monument. Granite obelisk on Breed’s Hill and the adjoining lodge.
+The Bunker Hill Monument in Charlestown, a 67 m granite obelisk on the top of Breed's Hill, with the small temple-fronted granite lodge at its foot and the bronze of Colonel Prescott before it.
 
-Qualla bunker-hill-wk. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building and 3 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/drt/bunker_hill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bunker_hill`.
-
-## Exterior revision
-
-Small area of open green within a dense pattern of streets extending to the water. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. A 42 by 42 classification of the 2016 mosaic adjusts broad land tones. It cannot locate individual structures or confirm subsequent changes. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/drt/bunker_hill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bunker_hill`.

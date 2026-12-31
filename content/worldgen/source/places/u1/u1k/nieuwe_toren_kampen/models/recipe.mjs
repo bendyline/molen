@@ -1,338 +1,478 @@
-export const site={
-  "id": "nieuwe_toren_kampen",
-  "title": "Nieuwe Toren, Kampen",
-  "anchor": [
-    5.916389,
-    52.559167
-  ],
-  "heading": 0,
-  "description": "Brick shaft and painted clock stage surmounted by an open octagonal carillon and gold finial.",
-  "sources": [
-    {
-      "url": "https://qualla.com/a/nieuwe-toren-kampen-wp",
-      "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location 5.916389, 52.559167."
-    },
-    {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1391148737",
-      "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Nieuwe Toren, Kampen identification and published description. All undocumented dimensions are estimates."
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Kampen_-_nieuwe_toren_-2021.JPG",
-      "license": "CC BY-SA 3.0",
-      "creator": "Pa3ems",
-      "facts": "Brick shaft and painted clock stage surmounted by an open octagonal carillon and gold finial. Approximate exterior interpretation, including inferred details."
-    }
-  ],
-  "estimates": [
-    "Use the story point as an approximate anchor. Local X runs 0° clockwise from east. Unrecorded orientation is approximate.",
-    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
-  ],
-  "orientationPolicy": "approximate-visualization"
-};
-import { abox, lathe, rgb, quad4, tri, fan } from "../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs";
-export const surfaces = {
-  stone: { slot: "wall", graph: "stone_ashlar", roughness: 0.92, metallic: 0 },
-  base: { slot: "foundation", graph: "concrete_plain", roughness: 0.92, metallic: 0 },
-  steel: { slot: "trim", graph: "metal_painted", roughness: 0.57, metallic: 0.25 },
-  glass: { slot: "window", graph: "window_grid", roughness: 0.28, metallic: 0.21 },
-  roof: { slot: "roof", graph: "metal_painted", roughness: 0.66, metallic: 0.21 },
-  wall: { slot: "wall", graph: "concrete_plain", roughness: 0.91, metallic: 0 }
-};
-function beam(out, slot, A, B, w, h, c) {
-  const [dx, dy, dz] = B.map((v, i) => v - A[i]), length = Math.hypot(dx, dy, dz), t = Math.atan2(dz, dx);
-  const a = [-Math.sin(t), 0, Math.cos(t)], b = [dy * Math.cos(t) / length, -Math.hypot(dx, dz) / length, dy * Math.sin(t) / length];
-  const loop = (p) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t2]) => p.map((v, i) => v + 0.5 * (s * w * a[i] + t2 * h * b[i])));
-  const L = loop(A), R = loop(B);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    quad4(out, slot, L[i], L[j], R[j], R[i], c);
-  }
-  quad4(out, slot, ...L.reverse(), c);
-  quad4(out, slot, ...R, c);
-}
-function roof(out, x, y, z, w, l, rise, c, inset = 0, ridgeX = true) {
-  const a = (w + 0.57) / 2, b = (l + 0.57) / 2;
-  const ring = (x1, z1, h) => [[-x1, -z1], [-x1, z1], [x1, z1], [x1, -z1]].map(([u, v]) => [x + u, y + h, z + v]);
-  const B = ring(a, b, 0), A = ring(a, b, 0.17), T = ring(ridgeX ? a - inset : 0.078, ridgeX ? 0.078 : b - inset, rise);
-  for (let j = 0; j < 4; j++) {
-    const k = (j + 1) % 4;
-    quad4(out, "roof", B[j], B[k], A[k], A[j], c);
-    quad4(out, "roof", A[j], A[k], T[k], T[j], c);
-  }
-  quad4(out, "roof", ...B.reverse(), c);
-  quad4(out, "roof", ...T, c);
-}
-export function build(out, d) {
-  const b = (x, y, z, w, h, t, c, s = "wall") => abox(out, s, [x - w / 2, y, z - t / 2], [x + w / 2, y + h, z + t / 2], c);
-  const f = (x, y, z, u, v, w, a, h, c, s = "steel") => beam(out, s, [x, y, z], [u, v, w], a, h, c);
-  const l = (x, z, rows, c, s = "stone", n2 = [8, 12, 20, 32][d], rot = 0) => lathe(out, s, [x, z], rows.map(([y, r, q = r]) => [y, r, q]), n2, c, { capBottom: true, rotation: rot });
-  const C = rgb, W = C("e8e5d9"), K = C("272d32"), G = C("405c68"), A = C("a7a295"), S = C("797e7e"), I = C("575851"), R = C("bb3e2a"), Y = C("dca845"), T = C("956646"), B = C("875243"), U = C("697656"), P = C("c5b399"), Q = C("ccbaa1");
-  const sides = [-1, 1], tau = Math.PI * 2, cos = Math.cos, sin = Math.sin;
-  let used = 0;
-  const writer = out;
-  const count = (name) => (slot, ref, pts, ...args) => {
-    used += pts.length - 2;
-    writer[name](slot, ref, pts, ...args);
-  };
-  out = { addQuad: count("addQuad"), addTriangle: count("addTriangle"), addConvexPolygon: count("addConvexPolygon") };
-  const limit = [990, 3970, 15950, 63800][d], room = (n2) => limit - used >= n2;
-  const phases = Array.from({ length: 8 }, () => []), defer = (p, n2, f2) => phases[p].push([n2, f2]);
-  const fill = () => {
-    for (let list of phases) for (let [cost, put] of list) if (room(cost)) put();
-  };
-  const shade = (color, a) => color.map((v) => a * v);
-  const blue = C("46697e"), ash = C("a99886"), oak = C("78513a"), dusk = C("364248"), cream = C("e3cb9e"), russet = C("a34e32"), mint = C("78a794");
-  const hall = (x, z, w, t, e, levels = 2, c = B, top = I, rise = Math.min(2.9, 0.25 * Math.min(w, t)), opt = "") => {
-    const metal = opt.includes("metal"), hip = opt.includes("hip"), plain = opt.includes("plain"), gable = !hip && rise > 0;
-    const off = rise ? 0.28 : 0.12, axis = w >= t, W0 = axis ? w : t, T0 = axis ? t : w;
-    const slot = opt.includes("stone") ? "stone" : metal ? "steel" : "wall", edge = c === W ? A : c === B ? P : c === K ? S : W;
-    b(x, -0.28, z, w, e + 0.28, t, c, slot);
-    if (!rise) b(x, e - 0.029, z, w + 0.3, 0.32, t + 0.3, top, "roof");
-    else roof(out, x, e - 0.068, z, w, t, rise, top, hip ? Math.min(W0 * 0.41, T0 * 0.42) : 0, axis);
-    const wide = axis ? x : z;
-    const slope = (u, y, v, u1, y1, v1, a, h, c2, slot2 = "roof") => axis ? f(x + u, y, z + v, x + u1, y1, z + v1, a, h, c2, slot2) : f(x + v, y, z + u, x + v1, y1, z + u1, a, h, c2, slot2);
-    defer(0, 24, () => {
-      b(x, -0.26, z, w + 0.264, 0.73, t + 0.264, S, "base");
-      b(x, e - 0.24, z, w + 0.21, 0.21, t + 0.21, edge, "steel");
-    });
-    const cw = levels > 0 ? Math.min(4.2, e / levels) : 2.9;
-    for (let side = 0; side < 2; side++) {
-      let dir = side === 0, width = dir ? w : t, dep = dir ? t : w;
-      let bays = plain ? 0 : Math.max(1, Math.min(32, Math.round(width / (metal ? 6.78 : 3.34)))), story = e / Math.max(1, levels);
-      const dx = width / bays;
-      for (let sign of sides) {
-        const face = (u, y, q, a, h, v, c2, slot2 = "steel") => dir ? b(x + u, y, z + sign * (dep / 2 + q), a, h, v, c2, slot2) : b(x + sign * (dep / 2 + q), y, z + u, v, h, a, c2, slot2);
-        const brace = (u, y, v, u1, y1, v1, a, h, c2, m = "steel") => dir ? f(x + u, y, z + sign * (dep / 2 + v), x + u1, y1, z + sign * (dep / 2 + v1), a, h, c2, m) : f(x + sign * (dep / 2 + v), y, z + u, x + sign * (dep / 2 + v1), y1, z + u1, a, h, c2, m);
-        if (!plain) for (let i = 0; i < bays; i++) {
-          let u = -width / 2 + (i + 0.5) * dx, win = dx * (metal ? 0.736 : opt.includes("glass") ? 0.899 : 0.526), h = Math.min(story * 0.64, metal ? 4.7 : 2.81), door = dir && i === Math.floor(bays / 2) && sign === 1;
-          for (let j = 0; j < levels; j++) {
-            let y = j * story + Math.min(2, (story - h) * 0.51), entrance = door && j === 0;
-            if (entrance) {
-              let D = Math.min(story * 0.84, 5.1), dw = dx * (metal ? 0.86 : 0.67);
-              defer(0, 24, () => {
-                face(u, 0.033, 0.053, dw, D, 0.26, metal ? S : oak);
-                face(u, D, 0.141, dw + 0.41, 0.22, 0.61, edge);
-              });
-              defer(1, 48, () => {
-                for (let s of sides) face(u + s * (dw * 0.5 + 0.113), 0.12, 0.037, 0.19, D, 0.37, edge);
-                face(u, 0.027, 0.45, dw + 0.79, 0.21, 1.13, A);
-                face(u, 0.076, 0.19, 0.087, D - 0.12, 0.094, K);
-              });
-              if (d > 1) defer(5, 144, () => {
-                for (let k = 0; k < 10; k++) face(u + (k - 4.5) * dw * 0.094, 0.249, 0.195, dw * 0.083, D - 0.36, 0.048, metal ? S : T);
-                for (let s of sides) face(u + 0.24 * s, 1.04, 0.249, 0.067, 0.37, 0.089, Y);
-              });
-              continue;
-            }
-            if (!d) {
-              if (i === 0) defer(1, 12, () => face(0, y, 0.021, width * 0.928, h, 0.157, G, "glass"));
-              continue;
-            }
-            defer(1, 12, () => face(u, y, 0.039, win, h, 0.194, G, "glass"));
-            if (d > 1) {
-              defer(2, 24, () => {
-                face(u, y - 0.145, 0.06, win + 0.31, 0.145, 0.352, edge);
-                face(u, y + h, 0.053, win + 0.25, 0.171, 0.347, edge);
-              });
-              defer(3, 48, () => {
-                for (let k of sides) face(u + (win * 0.5 + 0.068) * k, y, 0.048, 0.129, h, 0.304, edge);
-                face(u, y, 0.147, 0.064, h, 0.068, edge);
-                face(u, y + h * 0.54, 0.146, win, 0.064, 0.068, edge);
-              });
-            }
-            if (d === 3) {
-              defer(5, 60, () => {
-                for (let k of sides) {
-                  face(u + k * win * 0.24, y, 0.147, 0.032, h, 0.052, edge);
-                  face(u, y + h * (0.506 + k * 0.245), 0.145, win, 0.031, 0.053, edge);
-                }
-                face(u, y - 0.21, 0.039, win + 0.14, 0.081, 0.29, edge);
-              });
-              if (opt.includes("arch")) defer(5, 96, () => {
-                for (let k = 0; k < 8; k++) {
-                  let theta = tau * k / 16, g = tau * (k + 1) / 16;
-                  brace(u + win * 0.53 * cos(theta), y + h + 0.38 * sin(theta), 0.165, u + win * 0.53 * cos(g), y + h + 0.38 * sin(g), 0.165, 0.138, 0.18, edge);
-                }
-              });
-            }
-          }
-          if (d && i > 0) defer(3, 12, () => face(u - dx * 0.5, 0.25, 0.042, metal ? 0.24 : 0.196, e - 0.41, 0.27, shade(c, 0.828)));
-        }
-        if (d) for (let s of sides) defer(2, 24, () => {
-          face(s * (width / 2 - 0.23), 0.27, 0.078, 0.38, e - 0.37, 0.213, edge);
-          face(s * (width / 2 - 0.57), 0.19, 0.179, 0.113, e - 0.34, 0.125, I);
-        });
-        if (d >= 2) for (let i = 1; i < levels; i++) defer(3, 12, () => face(0, i * story, 0.026, width - 0.18, 0.141, 0.23, shade(edge, 0.92)));
-        if (d === 3) {
-          let nx = Math.ceil(width / (metal ? 0.62 : 1.12)), ny = Math.ceil(e / (metal ? 1.02 : 0.46));
-          for (let j = 0; j < ny; j++) defer(7, 12 * nx, () => {
-            for (let k = 0; k < nx; k++) face((k + 0.5) * width / nx - width / 2, j * e / ny + 0.02, 0.02, width / nx - 0.024, e / ny - 0.037, 0.062, shade(c, 0.92 + 0.071 * sin(k * 30 + j * 13)), slot);
-          });
-        }
-      }
-    }
-    if (d >= 1) {
-      for (let s of sides) {
-        defer(2, 12, () => slope(-W0 * 0.5 - off, e + 0.018, s * (T0 * 0.5 + off), W0 * 0.5 + off, e + 0.018, s * (T0 * 0.5 + off), 0.12, 0.13, S, "steel"));
-        if (rise) {
-          let cols = Math.ceil(W0 / (d === 1 ? 1.64 : d === 2 ? 0.88 : 0.43));
-          for (let i = 0; i < cols; i++) {
-            let u = (i + 0.5) * W0 / cols - W0 / 2, end = hip ? Math.min(1, (W0 * 0.5 + 0.24 - Math.abs(u)) / Math.min(W0 * 0.41, T0 * 0.42)) : 1;
-            defer(4, 12, () => slope(u, e + 0.115, s * (T0 * 0.5 + 0.275), u, e + 0.113 + (rise - 0.17) * end, s * ((T0 * 0.5 + 0.275) * (1 - end) + 0.074 * end), 0.063, 0.081, shade(top, 0.82)));
-          }
-          if (d === 3 && rise > 0.26) {
-            let rows = Math.ceil(T0 / (metal ? 1.91 : 0.75));
-            for (let i = 1; i < rows; i++) {
-              let u = i / rows, v = (T0 * 0.5 + 0.29) * (1 - u) + 0.078 * u, y = e + 0.119 + (rise - 0.17) * u, r = W0 * 0.5 + 0.27 - (hip ? Math.min(W0 * 0.41, T0 * 0.42) * u : 0);
-              defer(4, 12, () => slope(-r, y, v * s, r, y, v * s, 0.054, 0.061, shade(top, 1.12)));
-            }
-          }
-        } else {
-          defer(2, 12, () => slope(-W0 * 0.5, e + 0.31, T0 * 0.49 * s, W0 * 0.5, e + 0.31, T0 * 0.49 * s, 0.28, 0.266, edge));
-          if (d > 1) for (let k = 0; k < Math.min(W0 / 2, 44); k++) defer(4, 12, () => slope(k * 2 - W0 * 0.5, e + 0.306, 0, k * 2 - W0 * 0.5, e + 0.306, s * T0 * 0.48, 0.041, 0.049, shade(top, 0.86)));
-        }
-      }
-    }
-  };
-  const stack = (x, z, h, r, c = B, a = 0.65) => {
-    let n2 = [8, 14, 24, 40][d];
-    l(x, z, [[-0.49, r], [h - 0.4, r * a], [h, r * a * 1.08]], c, "wall", n2);
-    defer(0, 4 * n2, () => l(x, z, [[h - 0.155, r * a * 1.036], [h + 0.019, r * a * 0.97]], K, "steel", n2));
-    if (d) {
-      for (let i = 0; i < 5; i++) {
-        let t = (i + 1) / 5.25, r0 = r * (1 + (a - 1) * t) + 0.065;
-        defer(2, 4 * n2, () => l(x, z, [[h * t, r0], [h * t + 0.11, r0]], I, "steel", n2));
-      }
-      defer(1, 12, () => b(x, -0.36, z, r * 2.28, h * 0.13, r * 2.28, S, "base"));
-      if (d === 3) for (let j = 1; j < h / 0.48; j++) {
-        let y = j * 0.48, r0 = r * (1 + (a - 1) * y / h) + 0.026;
-        defer(6, 68, () => l(x, z, [[y, r0], [y + 0.033, r0]], shade(c, 0.78), "wall", 17));
-      }
-    }
-  };
-  const kiln = (x, z, h, w, c = I) => {
-    const r = w * 0.694;
-    l(x, z, [[h - 0.34, r], [h + w * 0.35, r * 0.24], [h + w * 0.45, r * 0.25]], c, "roof", 4, Math.PI / 4);
-    l(x, z, [[h + w * 0.43, r * 0.33], [h + w * 0.49, r * 0.33], [h + w * 0.62, 0.063]], c, "roof", 4, Math.PI / 4);
-    if (d) for (let s of sides) {
-      defer(1, 24, () => {
-        b(x + 0.13 * w * s, h + w * 0.32, z, 0.16, w * 0.154, w * 0.31, W);
-        b(x, h + w * 0.32, z + 0.13 * w * s, w * 0.31, w * 0.154, 0.16, W);
-      });
-      if (d > 1) for (let i = 1; i <= 6; i++) {
-        let u = i / 7, y = h + w * 0.35 * u - 0.34 + 0.34 * u, q = w * (0.49 - 0.37 * u);
-        defer(4, 24, () => {
-          b(x + q * s, y, z, 0.17, 0.12, q * 2, A);
-          b(x, y, z + q * s, q * 2, 0.12, 0.17, A);
-        });
-      }
-    }
-  };
-  const battlements = (x, z, w, t, y, c) => {
-    for (let s of sides) {
-      b(x, y - 0.26, z + s * (t * 0.5 - 0.15), w, 0.81, 0.57, c, "stone");
-      b(x + s * (w * 0.5 - 0.16), y - 0.25, z, 0.57, 0.815, t, c, "stone");
-      for (let i = 0; i <= w / 1.71; i++) defer(0, 12, () => b(x - w * 0.5 + 0.35 + i * 1.64, y + 0.51, z + s * (t * 0.5 - 0.15), 0.89, 0.72, 0.63, c, "stone"));
-      for (let i = 1; i < t / 1.61 - 0.3; i++) defer(0, 12, () => b(x + s * (w * 0.5 - 0.15), y + 0.51, z - t * 0.5 + i * 1.61, 0.63, 0.72, 0.87, c, "stone"));
-    }
-  };
-  const turret = (x, z, r, foot, y, c, cap = 0, slate = I) => {
-    let n2 = [8, 14, 24, 36][d];
-    l(x, z, [[foot - 0.21, r * 0.78], [foot + 0.93, r], [y - 0.48, r], [y - 0.32, r * 1.11], [y, r * 1.12]], c, "stone", n2);
-    if (cap) l(x, z, [[y - 0.054, r * 1.19], [y + 0.18, r * 1.22], [y + cap, 0.098]], slate, "roof", n2);
-    else for (let i = 0; i < 8; i++) {
-      let a = i * tau / 8;
-      defer(0, 12, () => b(x + r * 0.976 * cos(a), y - 0.08, z + r * 0.976 * sin(a), r * 0.46, r * 0.39, r * 0.45, c, "stone"));
-    }
-    for (let s of sides) for (let j = 1; j < (y - foot - 0.5) / 3; j++) {
-      defer(1, 24, () => {
-        b(x, y - j * 3, z + s * r, 0.42, 1.19, 0.38, K, "glass");
-        b(x + s * r, y - j * 3, z, 0.32, 1.21, 0.44, K, "glass");
-      });
-    }
-    if (d) for (let j = 0; j <= 3; j++) defer(2, 4 * n2, () => l(x, z, [[y - 0.49 - j * 0.177, r * 1.055], [y - 0.41 - j * 0.177, r * 1.058]], shade(c, 0.78), "stone", n2));
-    if (d >= 2) {
-      let M = Math.max(12, Math.round(r * tau / 0.48)), J = Math.ceil((y - foot) / 0.31);
-      for (let j = 1; j < J; j++) defer(6, M * 12, () => {
-        for (let i = 0; i < M; i++) {
-          let a = (i + j % 2 * 0.5) * tau / M, b0 = a + 0.967 * tau / M, Y2 = foot + (y - foot) * (j + 0.5) / J;
-          f(x + r * cos(a), Y2, z + r * sin(a), x + r * cos(b0), Y2, z + r * sin(b0), 0.115, (y - foot) / J - 0.018, shade(c, 0.86 + 0.139 * cos(i * 58 + j * 11)), "stone");
-        }
-      });
-    }
-  };
-  const clad = (y0, y1, R2, F, material, palette, maxRows = 99, maxCols = 72, cap = limit) => {
-    const target = Math.min(cap, limit) - used;
-    if (target < 12 * 12) return;
-    const height = y1 - y0, rf = F || 12, run = tau * R2((y0 + y1) * 0.5);
-    const rows = Math.min(maxRows, Math.floor(Math.sqrt(target * height / (6 * run))));
-    if (rows < 2) return;
-    let cols = Math.min(Math.floor(target / 12 / rows), maxCols);
-    if (F) cols = F * Math.floor(cols / F);
-    if (cols < rf) return;
-    const point = (i, y, dep) => {
-      let a = tau * i / cols + (F ? Math.PI / F : 0), w = F ? tau / F : 1;
-      const j = i * F / cols % 1;
-      const r = (F ? R2(y) * cos(w / 2) / cos((j - 0.5) * w) : R2(y)) + dep;
-      return [r * cos(a), y, r * sin(a)];
-    };
-    const emit = (a, b2, c, d2, C2) => quad4(out, material, a, b2, c, d2, C2);
-    const rise = height / rows, thick = Math.min(0.057, 0.12 * rise), gap = Math.min(0.018, 0.027 * rise);
-    for (let k = 0; k < rows; k++) {
-      let low = y0 + k * rise + gap, high = low + rise - gap * 2;
-      let tone = palette((low + high) / 2);
-      for (let j = 0; j < cols; j++) {
-        let u = j + (F ? 0 : k % 2 * 0.5) + 0.012, v = u + 0.976;
-        let outY = thick * (0.95 + 0.12 * cos(j * 1.83 + k * 17)), inner = -thick - 0.042;
-        let A2 = point(u, low, outY), B2 = point(v, low, outY), C2 = point(v, high, outY), D = point(u, high, outY);
-        let E = point(u, low, inner), F0 = point(v, low, inner), G2 = point(v, high, inner), I2 = point(u, high, inner);
-        const c = tone.map((t) => t * (0.956 + 0.038 * sin(k * 68 + j * 5.85)));
-        emit(A2, D, C2, B2, c);
-        emit(E, F0, G2, I2, c);
-        emit(E, A2, B2, F0, c);
-        emit(I2, G2, C2, D, c);
-        emit(E, I2, D, A2, c);
-        emit(B2, C2, G2, F0, c);
-      }
-    }
-  };
-  const n = [10, 18, 36, 64][d];
-  const course = (x, z, h, r, q, c, facets = n, y = -0.36) => l(x, z, [[y, r], [h, q]], c, "stone", facets, Math.PI / facets);
-  const shaft = (h, r, q, c, N = n) => {
-    course(0, 0, h, r, q, c, N);
-    fill();
-    clad(0.05, h - 0.018, (y) => r + (q - r) * (y + 0.36) / (h + 0.36), N === n ? 0 : N, "stone", () => c, 185, 130);
-  };
-  const dial = (x, y, z, r) => {
-    let count2 = [8, 18, 36, 60][d];
-    for (let k = 0; k < count2; k++) {
-      let a = tau * k / count2, t = tau * (k + 1) / count2;
-      f(x + r * cos(a), y + r * sin(a), z, x + r * cos(t), y + r * sin(t), z, 0.3, r * 0.17, Y);
-      if (d) f(x + 0.94 * r * cos(a), y + 0.94 * r * sin(a), z, x, y, z, 0.21, r * 0.96 * tau / count2, K);
-    }
-    for (let a of [0.53, 2.19]) f(x, y, z + 0.2, x + r * 0.81 * cos(a), y + r * 0.81 * sin(a), z + 0.2, 0.11, r * 0.086, W);
-    if (d) for (let i = 0; i < 12; i++) {
-      let a = tau * i / 12;
-      f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
-    }
-  };
-  hall(0, 0, 10, 10, 33, 6, B, I, 0, "stone arch");
-  b(0, 32.9, 0, 11, 7.6, 11, cream);
-  dial(0, 36.2, 5.72, 2.62);
-  for (let j = 0; j < 8; j++) {
-    let a = tau * j / 8;
-    course(5 * cos(a), 5 * sin(a), 51, 0.55, 0.44, W, 8, 40);
-    if (d) for (let i = 0; i < 4; i++) course(3 * cos(a), 3 * sin(a), 44 + i * 1.42, 0.66, 0.19, Y, 8, 43 + i * 1.42);
-  }
-  l(0, 0, [[50.7, 6.23], [51.6, 6.4], [54, 3.27], [58, 2.2], [61, 0.55]], I, "roof", 8);
-  course(0, 0, 65, 0.51, 0.18, Y, 6, 60);
-  fill();
-}
+// Nieuwe Toren, Kampen: The Nieuwe Toren of Kampen, a city tower of the seventeenth century by Philips Vingboons: a square brown brick shaft with pale quoins and pairs of tall round-headed windows, a white and gold clock stage behind a balustrade, and an open eight-sided bell lantern with a white dome and a gilded crown. Torenstraat runs through the arch at its foot. Heights are read from the photographs.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const site = {
+  id: 'nieuwe_toren_kampen',
+  title: 'Nieuwe Toren, Kampen',
+  anchor: [5.9161538,52.5590785],
+  heading: 0.446624,
+  description: 'The Nieuwe Toren of Kampen, a city tower of the seventeenth century by Philips Vingboons: a square brown brick shaft with pale quoins and pairs of tall round-headed windows, a white and gold clock stage behind a balustrade, and an open eight-sided bell lantern with a white dome and a gilded crown. Torenstraat runs through the arch at its foot. Heights are read from the photographs.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  ground: false,
+  tone: {
+    wall: '8d7560',
+    wall2: 'e9e4d4',
+    trim: 'e2d8bd',
+    roof: '6b5a50',
+    roof2: 'e6e9e8',
+    base: '7a6a5b',
+    glass: '3a3632',
+    door: '43372d',
+    gold: 'd9a53a'
+  },
+  mat: {
+    wall: 'brick',
+    wall2: 'wood_painted_lap',
+    trim: 'stone_limestone',
+    roof: 'tile_flat',
+    roof2: 'metal_painted',
+    base: 'brick'
+  },
+  masses: [
+    {
+      of: { rect: [0.45,0.1,9.2,9.5,0] },
+      y: 9.4,
+      h: 23.6,
+      floors: 2,
+      face: {
+        bay: 3.9,
+        n: 2,
+        w: 1.95,
+        h: 0.7,
+        sillAt: 0.13,
+        head: 'round',
+        lights: [2,5],
+        surround: 'arch',
+        trim: 'e2d8bd',
+        frame: 'efe8d6'
+      },
+      base: false,
+      quoins: 'ddd2b6',
+      courses: true,
+      courseColor: 'ddd2b6',
+      cornice: 'classical',
+      corniceScale: 1.1,
+      corniceColor: 'ddd2b6',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { circle: [0.45,0.1,3.75,8,22.5] },
+      y: 34.4,
+      h: 4.6,
+      floors: 1,
+      slot: 'wall2',
+      face: { bay: 9, n: 1, w: 0.8, h: 0.2, sillAt: 0.5, lights: [1,1], surround: 'flat', trim: 'd9a53a' },
+      faces: { "1": 'blank', "3": 'blank', "5": 'blank', "7": 'blank' },
+      base: false,
+      cornice: 'classical',
+      corniceScale: 0.8,
+      corniceColor: 'd9a53a',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { ring: [[-5.6,-6.3],[-5.8,-2.2],[-4.4,-1.9],[-4.2,-4.9],[4.4,-4.9],[4.8,-6.3]] },
+      h: 7.2,
+      floors: 2,
+      face: { style: 'cottage', bay: 3, w: 0.9, h: 0.4 },
+      cornice: 'none',
+      roof: { type: 'shed', down: 270, pitch: 24, over: 0.02 }
+    },
+    {
+      of: { ring: [[-4.2,4.95],[-4.2,6.7],[5.2,7.3],[5,4.95]] },
+      h: 6.6,
+      floors: 2,
+      face: { style: 'cottage', bay: 3, w: 0.9, h: 0.4 },
+      cornice: 'none',
+      roof: { type: 'shed', down: 90, pitch: 24, over: 0.02 }
+    }
+  ],
+  parts: [
+    {
+      t: 'gate',
+      at: [0.45,0.1],
+      deg: -90,
+      y: -1.4,
+      w: 9.5,
+      h: 10.8,
+      thick: 9.2,
+      arches: [{"w":3.1,"h":5.9}],
+      cornice: 'none',
+      color: '6f6156'
+    },
+    {
+      t: 'gate',
+      at: [5.35,0.1],
+      deg: -90,
+      y: -1.4,
+      w: 5.6,
+      h: 7.7,
+      thick: 0.7,
+      slot: 'trim',
+      color: 'e0d3b8',
+      arches: [{"w":3.1,"h":5.9}],
+      cornice: 'classical'
+    },
+    {
+      near: 1,
+      t: 'gate',
+      at: [-4.35,0.1],
+      deg: 90,
+      y: -1.4,
+      w: 5,
+      h: 7.2,
+      thick: 0.6,
+      slot: 'trim',
+      color: 'e0d3b8',
+      arches: [{"w":3.1,"h":5.9}],
+      cornice: 'band'
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      deg: -90,
+      slot: 'trim',
+      color: 'e0d3b8',
+      at: [[5.3,6.6,0.1,4.4,0.6,0.55],[5.3,7.2,0.1,3.4,0.5,0.5],[5.3,7.7,0.1,2,0.4,0.45]]
+    },
+    { near: 1, t: 'boxes', deg: -90, slot: 'trim', color: '2f7fc0', at: [[5.62,6.9,0.1,0.9,1.1,0.2]] },
+    {
+      near: 1,
+      t: 'boxes',
+      deg: -90,
+      slot: 'trim',
+      color: 'd9a53a',
+      at: [[5.35,7.5,-1.25,1,0.85,0.5],[5.35,7.5,1.45,1,0.85,0.5],[5.4,8.15,0.1,0.95,0.8,0.55]]
+    },
+    { t: 'balustrade', mass: 0, edges: 'all', y: 24.2, h: 1.1, color: 'ece7da' },
+    {
+      near: 1,
+      t: 'turned',
+      at: [-3.9,-4.4],
+      n: 8,
+      slot: 'trim',
+      color: 'e2d8bd',
+      layers: [[33.6,0.45],[35.3,0.45],[35.4,0.2],[35.8,0.42],[36.3,0.3],[36.7,0.05]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [4.8,-4.4],
+      n: 8,
+      slot: 'trim',
+      color: 'e2d8bd',
+      layers: [[33.6,0.45],[35.3,0.45],[35.4,0.2],[35.8,0.42],[36.3,0.3],[36.7,0.05]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [4.8,4.6],
+      n: 8,
+      slot: 'trim',
+      color: 'e2d8bd',
+      layers: [[33.6,0.45],[35.3,0.45],[35.4,0.2],[35.8,0.42],[36.3,0.3],[36.7,0.05]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [-3.9,4.6],
+      n: 8,
+      slot: 'trim',
+      color: 'e2d8bd',
+      layers: [[33.6,0.45],[35.3,0.45],[35.4,0.2],[35.8,0.42],[36.3,0.3],[36.7,0.05]]
+    },
+    {
+      t: 'turned',
+      at: [0.45,0.1],
+      n: 8,
+      deg: 22.5,
+      slot: 'wall2',
+      color: 'efe9da',
+      layers: [[33.2,4.55],[33.8,4.3],[34.5,3.8]]
+    },
+    { t: 'clock', mass: 1, edge: 0, y: 2.35, r: 1.12, color: '23262a' },
+    { t: 'clock', mass: 1, edge: 2, y: 2.35, r: 1.12, color: '23262a' },
+    { t: 'clock', mass: 1, edge: 4, y: 2.35, r: 1.12, color: '23262a' },
+    { t: 'clock', mass: 1, edge: 6, y: 2.35, r: 1.12, color: '23262a' },
+    {
+      t: 'turned',
+      at: [3.175444620908296,1.2289161254770151],
+      n: 4,
+      deg: 0,
+      slot: 'trim',
+      color: 'e9e4d6',
+      layers: [[39,0.52],[45,0.46]]
+    },
+    {
+      t: 'turned',
+      at: [1.578916125477015,2.825444620908296],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: 'e9e4d6',
+      layers: [[39,0.52],[45,0.46]]
+    },
+    {
+      t: 'turned',
+      at: [-0.6789161254770149,2.825444620908296],
+      n: 4,
+      deg: 90,
+      slot: 'trim',
+      color: 'e9e4d6',
+      layers: [[39,0.52],[45,0.46]]
+    },
+    {
+      t: 'turned',
+      at: [-2.2754446209082957,1.2289161254770153],
+      n: 4,
+      deg: 135,
+      slot: 'trim',
+      color: 'e9e4d6',
+      layers: [[39,0.52],[45,0.46]]
+    },
+    {
+      t: 'turned',
+      at: [-2.275444620908296,-1.0289161254770145],
+      n: 4,
+      deg: 180,
+      slot: 'trim',
+      color: 'e9e4d6',
+      layers: [[39,0.52],[45,0.46]]
+    },
+    {
+      t: 'turned',
+      at: [-0.6789161254770142,-2.6254446209082962],
+      n: 4,
+      deg: 225,
+      slot: 'trim',
+      color: 'e9e4d6',
+      layers: [[39,0.52],[45,0.46]]
+    },
+    {
+      t: 'turned',
+      at: [1.5789161254770154,-2.625444620908296],
+      n: 4,
+      deg: 270,
+      slot: 'trim',
+      color: 'e9e4d6',
+      layers: [[39,0.52],[45,0.46]]
+    },
+    {
+      t: 'turned',
+      at: [3.1754446209082965,-1.0289161254770143],
+      n: 4,
+      deg: 315,
+      slot: 'trim',
+      color: 'e9e4d6',
+      layers: [[39,0.52],[45,0.46]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [3.175444620908296,1.2289161254770151],
+      n: 4,
+      deg: 0,
+      slot: 'trim',
+      color: '55595a',
+      layers: [[43.3,0.5],[43.5,0.7],[43.8,0.72],[43.9,0.5]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [1.578916125477015,2.825444620908296],
+      n: 4,
+      deg: 45,
+      slot: 'trim',
+      color: '55595a',
+      layers: [[43.3,0.5],[43.5,0.7],[43.8,0.72],[43.9,0.5]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [-0.6789161254770149,2.825444620908296],
+      n: 4,
+      deg: 90,
+      slot: 'trim',
+      color: '55595a',
+      layers: [[43.3,0.5],[43.5,0.7],[43.8,0.72],[43.9,0.5]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [-2.2754446209082957,1.2289161254770153],
+      n: 4,
+      deg: 135,
+      slot: 'trim',
+      color: '55595a',
+      layers: [[43.3,0.5],[43.5,0.7],[43.8,0.72],[43.9,0.5]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [-2.275444620908296,-1.0289161254770145],
+      n: 4,
+      deg: 180,
+      slot: 'trim',
+      color: '55595a',
+      layers: [[43.3,0.5],[43.5,0.7],[43.8,0.72],[43.9,0.5]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [-0.6789161254770142,-2.6254446209082962],
+      n: 4,
+      deg: 225,
+      slot: 'trim',
+      color: '55595a',
+      layers: [[43.3,0.5],[43.5,0.7],[43.8,0.72],[43.9,0.5]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [1.5789161254770154,-2.625444620908296],
+      n: 4,
+      deg: 270,
+      slot: 'trim',
+      color: '55595a',
+      layers: [[43.3,0.5],[43.5,0.7],[43.8,0.72],[43.9,0.5]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [3.1754446209082965,-1.0289161254770143],
+      n: 4,
+      deg: 315,
+      slot: 'trim',
+      color: '55595a',
+      layers: [[43.3,0.5],[43.5,0.7],[43.8,0.72],[43.9,0.5]]
+    },
+    { near: 1, t: 'boxes', deg: 90, slot: 'trim', color: 'dcd8cc', at: [[3.25,43.75,0.1,1.6,0.8,0.4]] },
+    {
+      near: 1,
+      t: 'boxes',
+      deg: 135,
+      slot: 'trim',
+      color: 'dcd8cc',
+      at: [[2.4298989873223333,43.75,2.079898987322333,1.6,0.8,0.4]]
+    },
+    { near: 1, t: 'boxes', deg: 180, slot: 'trim', color: 'dcd8cc', at: [[0.4500000000000002,43.75,2.9,1.6,0.8,0.4]] },
+    {
+      near: 1,
+      t: 'boxes',
+      deg: 225,
+      slot: 'trim',
+      color: 'dcd8cc',
+      at: [[-1.5298989873223328,43.75,2.0798989873223332,1.6,0.8,0.4]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      deg: 270,
+      slot: 'trim',
+      color: 'dcd8cc',
+      at: [[-2.3499999999999996,43.75,0.10000000000000035,1.6,0.8,0.4]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      deg: 315,
+      slot: 'trim',
+      color: 'dcd8cc',
+      at: [[-1.5298989873223334,43.75,-1.8798989873223326,1.6,0.8,0.4]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      deg: 360,
+      slot: 'trim',
+      color: 'dcd8cc',
+      at: [[0.4499999999999995,43.75,-2.6999999999999997,1.6,0.8,0.4]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      deg: 405,
+      slot: 'trim',
+      color: 'dcd8cc',
+      at: [[2.4298989873223324,43.75,-1.8798989873223333,1.6,0.8,0.4]]
+    },
+    {
+      t: 'turned',
+      at: [0.45,0.1],
+      n: 8,
+      deg: 22.5,
+      slot: 'wall2',
+      color: '6e7475',
+      layers: [[44.4,3.2],[45.3,3.3],[45.7,4],[46.25,3.9],[46.3,0]]
+    },
+    {
+      near: 1,
+      t: 'turned',
+      at: [0.45,0.1],
+      n: 8,
+      slot: 'door',
+      color: '4a4a42',
+      layers: [[40.4,1.15],[41,0.85],[42.2,0.6],[42.6,0.1]]
+    },
+    { near: 1, t: 'balustrade', mass: 1, edges: 'all', y: 4.9, h: 0.8, color: 'ece7da' },
+    {
+      t: 'turned',
+      at: [0.45,0.1],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof2',
+      color: 'e8ebea',
+      layers: [[46.2,3.55],[47,3.1],[48.8,1.2],[50,0.95],[50.05,0]]
+    },
+    {
+      near: 1,
+      t: 'rods',
+      slot: 'trim',
+      color: 'd9a53a',
+      lines: [
+        [[1.3,50,0.1],[1.5999999999999999,51.2,0.1],0.09],
+        [[1.5999999999999999,51.2,0.1],[1,52.4,0.1],0.09],
+        [[1,52.4,0.1],[0.5700000000000001,53.4,0.1],0.09],
+        [[0.8750000000000001,50,0.8361215932167728],[1.0250000000000001,51.2,1.0959292143521044],0.09],
+        [[1.0250000000000001,51.2,1.0959292143521044],[0.7250000000000001,52.4,0.5763139720814413],0.09],
+        [[0.7250000000000001,52.4,0.5763139720814413],[0.51,53.4,0.20392304845413262],0.09],
+        [[0.02500000000000019,50,0.8361215932167728],[-0.12499999999999972,51.2,1.0959292143521044],0.09],
+        [[-0.12499999999999972,51.2,1.0959292143521044],[0.1750000000000001,52.4,0.5763139720814413],0.09],
+        [[0.1750000000000001,52.4,0.5763139720814413],[0.39,53.4,0.20392304845413264],0.09],
+        [[-0.39999999999999997,50,0.10000000000000012],[-0.7,51.2,0.10000000000000014],0.09],
+        [[-0.7,51.2,0.10000000000000014],[-0.10000000000000003,52.4,0.10000000000000007],0.09],
+        [[-0.10000000000000003,52.4,0.10000000000000007],[0.33,53.4,0.10000000000000002],0.09],
+        [[0.024999999999999634,50,-0.6361215932167728],[-0.1250000000000005,51.2,-0.8959292143521042],0.09],
+        [[-0.1250000000000005,51.2,-0.8959292143521042],[0.17499999999999977,52.4,-0.37631397208144124],0.09],
+        [[0.17499999999999977,52.4,-0.37631397208144124],[0.38999999999999996,53.4,-0.003923048454132605],0.09],
+        [[0.8750000000000001,50,-0.6361215932167729],[1.0250000000000001,51.2,-0.8959292143521044],0.09],
+        [[1.0250000000000001,51.2,-0.8959292143521044],[0.7250000000000001,52.4,-0.37631397208144124],0.09],
+        [[0.7250000000000001,52.4,-0.37631397208144124],[0.51,53.4,-0.003923048454132619],0.09]
+      ]
+    },
+    { t: 'turned', at: [0.45,0.1], n: 8, slot: 'trim', color: 'd9a53a', layers: [[53.3,0.1],[54,0.52],[54.7,0.08]] },
+    {
+      near: 1,
+      t: 'rods',
+      color: '3b3a36',
+      lines: [[[0.45,54.6,0.1],[0.45,57.8,0.1],0.07],[[0.45,56.4,-0.8],[0.45,56.4,1],0.07]]
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

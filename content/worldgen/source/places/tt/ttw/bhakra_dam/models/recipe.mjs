@@ -1,180 +1,96 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Bhakra Dam: Bhakra Dam: a very tall pale concrete gravity wall filling a green gorge, with a four-bay central spillway, dark lines running to the toe, gate towers on the crest and a powerhouse on each side below. Heights, bay widths and the powerhouses are estimated.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'bhakra_dam',
+  title: 'Bhakra Dam',
+  anchor: [76.43330175,31.4113274],
+  heading: 63,
+  description: 'Bhakra Dam: a very tall pale concrete gravity wall filling a green gorge, with a four-bay central spillway, dark lines running to the toe, gate towers on the crest and a powerhouse on each side below. Heights, bay widths and the powerhouses are estimated.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -231.6,
+    z: -77.2,
+    step: 11,
+    nx: 55,
+    h: [27.1,23.8,20,16.5,14.1,10.7,7.3,6.3,13.2,28.4,41.6,47.2,36.1,19.7,-5,-6.2,-2.7,-4.8,-8.2,-10.9,-11.3,-10.6,-9.6,-8.4,-7.2,-5.7,-4.1,-2.3,-0.4,1.8,3.9,6.2,8.7,11.3,14,2.6,-7.1,-7.1,-7.6,-8.2,-6.9,-4.4,0.1,9.1,19.1,32,46.2,63.4,77.7,90.7,97.4,103.9,108.6,112.1,115.8,27,25.6,23.3,18.8,15,10.8,6.3,2.6,1.6,8.4,20.9,24.9,18.8,5.7,-5.2,-7.6,-5.1,-3.6,-5.6,-8,-9.2,-10.3,-11,-9.9,-8.6,-7.1,-5.5,-3.7,-1.6,0.4,2.6,5,7.5,10.1,7.3,-3.2,-5.6,-5.7,-6.4,-6.6,-6.1,-3.3,1.6,11,22.2,35.4,50.8,22.9,78.5,88.6,95.9,100.2,104.1,107.9,110.5,27.2,25.3,23,19.8,16.4,12,6.5,0.2,-3,-2,0.2,4.3,4.1,-3.4,-6.9,-8.1,-5.4,-3.4,-3.8,-4.4,-4.9,-4.1,-6,-9.4,-10.4,-8.9,-7.2,-5.8,-4.2,-1.9,1,3.3,5.8,8.5,1,-5.1,-4.5,-4.4,-5.1,-5.4,-4.3,-1.3,5,13.6,26.9,40.6,7.5,21.7,79.5,86.2,92.3,95.9,99,102.3,103.2,28,25.1,22.9,20.6,17.5,13,8.2,2.6,-3.4,-8.4,-6.1,-4.1,-3.5,-4.8,-7.3,-7.1,-4.7,-2.2,-0.8,0.1,0,1,1.9,-1.5,-6.1,-9.4,-9.2,-6.9,-6.3,-5.6,-3.1,0.1,3.9,2.5,-4.2,-5.2,-4.9,-4.6,-4.5,-5.1,-3,0.7,8.3,17.9,-22.2,-8,6.3,20.5,77,83.2,87.1,90.9,93.5,94.9,95.5,28,24.5,22,20.9,18.4,13.6,8.5,4.2,0.4,-4.5,-6.9,-7.5,-5.6,-5.9,-6.3,-6.2,-4.5,-1.1,1.3,2,2.4,2.7,2.7,1.2,-0.7,-4.7,-7,-6.4,-6.7,-6.6,-6.3,-5.2,-1.8,-3.3,-6.2,-5.9,-5.7,-5.3,-5.1,-4.3,-1.9,3.5,-51.9,-37.6,-23.4,-9.1,5.1,19.4,73.3,77.4,80.9,84.3,87.2,87.4,87.3,27.5,24.5,22.8,11.9,-2.4,-16.6,-30.9,3,-0.5,-2.7,-4.6,-6.1,-6.5,-7.1,-7.2,-6.9,-5.7,-3.4,-0.3,2,2.7,2.4,2,0.9,-1,-3.2,-5.9,-7.2,-7.5,-6.8,-6.2,-6.2,-6.5,-6.8,-6.8,-6.6,-6.8,-6.3,-5.6,-2.7,-67.6,-59.6,-53,-38.8,-24.5,-10.3,4,18.2,67,69.5,72.4,76.7,79.8,80.4,79.9,29.5,26.1,24.9,13,-1.2,-15.5,-29.7,-44,-58.2,-72.5,-86.7,-101,-115.2,-128.5,-133.9,-7.8,-6.5,-5,-2.8,0.1,1.2,1.5,1.3,0.3,-1.4,-3.8,-6.6,-7.7,-8,-7.1,-6.6,-6.3,-6.8,-7.2,-7.2,-7.1,-7.2,-6.6,-5.1,-78.9,-68.4,-60.2,-54.2,-39.9,-25.7,-11.4,2.8,17.1,58.9,61.3,64.4,68.2,71.3,73.1,73.3,33.5,30.6,28.6,14.2,-0.1,-14.3,-28.6,-42.8,-57.1,-71.3,-85.6,-99.8,-114.1,-128,-133.6,-134.8,-134.6,-133.3,-132,-130.6,-128.7,-126.4,-124,-121.5,-119.9,-119.5,-119.5,-119.3,-119.2,-116.8,-114.7,-113.4,-111.3,-109.3,-107.3,-103,-98.2,-93.5,-86.4,-79.8,-69.2,-60.8,-54.6,-41.1,-26.9,-12.6,1.7,15.9,51,53.8,56.7,60.5,64,66.2,67.3,38.8,33.5,29.9,15.4,1.1,-13.1,-27.4,-41.6,-55.9,-70.2,-84.4,-98.7,-112.9,-127.2,-133.3,-134.7,-134.7,-133.4,-132.1,-130.7,-128.9,-126.5,-124.2,-121.6,-120,-119.5,-119.5,-119.4,-119.2,-117,-114.8,-113.6,-111.5,-109.4,-107.7,-103.3,-98.5,-94.3,-86.8,-80.6,-70.1,-61.3,-55,-42.3,-28,-13.8,0.5,14.7,44,46.5,49.2,53.5,57.5,60.4,61.5,39.8,33.7,27.5,16.5,2.3,-12,-26.2,-40.5,-54.7,-69,-83.2,-97.5,-111.8,-126,-132.8,-134.7,-134.8,-133.5,-132.2,-130.8,-129.1,-126.7,-124.4,-121.8,-120.1,-119.5,-119.5,-119.4,-119.2,-117.2,-114.9,-113.7,-111.7,-109.6,-108,-103.7,-98.9,-95,-87.3,-81.5,-70.9,-61.9,-55.5,-43.4,-29.2,-14.9,-0.7,13.6,37.8,39.9,42.5,46.6,51.3,54.8,55.8,38,30.3,23.4,16.8,3.4,-10.8,-25.1,-39.3,-53.6,-67.8,-82.1,-96.3,-110.6,-124.8,-132.4,-134.6,-134.8,-133.7,-132.4,-130.9,-129.4,-126.9,-124.6,-122,-120.2,-119.4,-119.5,-119.4,-119.2,-117.4,-115.1,-113.8,-111.9,-109.7,-108.4,-104,-99.2,-95.3,-87.8,-82.3,-71.8,-62.6,-55.9,-44.6,-30.3,-16.1,-1.8,12.4,32.7,34.1,37,40.5,45.6,48.3,49.5,34.8,26.4,18.6,12,4.6,-9.7,-23.9,-38.2,-52.4,-66.7,-80.9,-95.2,-109.4,-123.7,-131.9,-134.6,-134.8,-133.8,-132.5,-131,-129.6,-127.1,-124.7,-122.3,-120.4,-119.4,-119.5,-119.4,-119.2,-117.6,-115.3,-113.9,-112.1,-109.9,-108.5,-104.4,-99.6,-95.6,-88.3,-83.2,-72.7,-63.2,-56.4,-45.7,-31.5,-17.2,-3,11.3,25.5,29.9,31.7,33.7,37.3,40.6,41.8,31.5,22.4,15.3,8.2,1.1,-8.5,-22.8,-37,-51.3,-65.5,-79.8,-94,-108.3,-122.5,-131.4,-134.5,-134.8,-133.9,-132.6,-131.1,-129.8,-127.3,-124.9,-122.5,-120.5,-119.4,-119.5,-119.4,-119.2,-117.8,-115.4,-114,-112.3,-110.1,-108.5,-104.7,-100,-96,-88.8,-84.1,-73.6,-63.8,-56.9,-46.9,-32.7,-18.4,-4.1,10.1,23.8,24.9,26.1,27.4,29.6,32.1,33.4,29.8,21.2,13.7,6.5,-0.2,-7.5,-21.6,-35.8,-50.1,-64.4,-78.6,-92.9,-107.1,-121.4,-131,-134.5,-134.8,-134,-132.7,-131.3,-130,-127.5,-125.1,-122.7,-120.6,-119.5,-119.5,-119.4,-119.2,-118,-115.6,-114.1,-112.4,-110.2,-108.5,-105.1,-100.4,-96.2,-89.4,-84.3,-74.6,-64.5,-57.4,-48.1,-33.8,-19.6,-5.3,8.9,18.2,18.8,19.8,20.9,22.7,24.7,26.4,29.4,22,15,7.7,-0.5,-8.8,-20.4,-34.7,-48.9,-63.2,-77.4,-91.7,-106,-120.2,-130.5,-134.4,-134.9,-134.1,-132.8,-131.4,-130.1,-127.7,-125.3,-122.9,-120.7,-119.5,-119.5,-119.4,-119.3,-118.3,-115.8,-114.2,-112.6,-110.4,-108.6,-105.4,-100.8,-96.5,-90,-84.6,-75.5,-65.1,-57.9,-49.2,-35,-20.7,-6.5,7.8,13.2,13.2,13.5,14.5,16,17.7,19.6,30.8,24.3,17.1,9.9,0.3,-8.8,-19.3,-33.5,-47.8,-62,-76.3,-90.5,-104.8,-119,-130,-134.3,-134.8,-134.2,-132.9,-131.5,-130.3,-127.9,-125.5,-123.1,-120.8,-119.6,-119.5,-119.5,-119.3,-118.5,-116,-114.3,-112.8,-110.6,-108.6,-105.8,-101.2,-96.8,-90.6,-84.9,-76.3,-65.8,-58.4,-50.4,-36.1,-21.9,-7.6,6.1,6.7,7.6,7.8,8.5,9.2,10.5,13.2,33.5,26.8,19,10.1,-0.1,-8.8,-18.1,-32.4,-46.6,-60.9,-75.1,-89.4,-103.6,-117.9,-129.6,-134.3,-134.8,-134.3,-133,-131.6,-130.3,-128.1,-125.7,-123.3,-121,-119.7,-119.5,-119.5,-119.3,-118.7,-116.2,-114.4,-112.9,-110.7,-108.8,-106.1,-101.7,-97.1,-91.2,-85.2,-77.1,-66.6,-58.9,-51.5,-37.3,-23,-8.8,-2.8,-1.2,-0.2,1.7,2.9,4.3,5.7,7.5,35.7,28.2,19.9,8.7,-1.4,-10.6,-17.8,-31.2,-45.5,-59.7,-74,-88.2,-102.5,-116.7,-129.1,-134.2,-134.8,-134.4,-133.1,-131.7,-130.4,-128.3,-125.9,-123.5,-121.1,-119.7,-119.5,-119.5,-119.3,-118.9,-116.4,-114.5,-113.1,-110.9,-108.9,-106.5,-102.1,-97.4,-91.9,-85.5,-77.9,-67.4,-59.5,-52.7,-38.5,-24.2,-15.9,-14,-10.6,-7.5,-4.2,-1.1,1,2.6,4.8,36.1,26.8,17,5.2,-5.7,-14.6,-21,-30,-44.3,-58.6,-72.8,-87.1,-101.3,-115.6,-128.6,-134,-134.8,-134.5,-133.2,-131.8,-130.5,-128.5,-126.1,-123.7,-121.3,-119.8,-119.5,-119.5,-119.3,-119.1,-116.6,-114.6,-113.2,-111.1,-109.1,-106.8,-102.6,-97.7,-92.6,-85.9,-78.7,-68.2,-60,-53.9,-39.6,-29,-28,-24.2,-19.4,-14.3,-9.5,-3.9,-0.3,1.5,3.2,31.4,22.9,10.2,-1.8,-12.4,-21.3,-28.5,-30.7,-43.1,-57.4,-71.6,-85.9,-100.2,-114.4,-128.2,-133.7,-134.8,-134.6,-133.3,-132,-130.6,-128.7,-126.3,-123.9,-121.4,-119.9,-119.5,-119.5,-119.3,-119.2,-116.8,-114.7,-113.4,-111.3,-109.2,-107.2,-102.9,-98.1,-93.3,-86.3,-79.5,-69,-60.6,-54.5,-40.8,-39.1,-39.8,-33.4,-26.6,-19.7,-13.4,-7.3,-2.3,0.8,2.7,23.6,12.2,0,-10.4,-21.1,-29.2,-35.6,-38.6,-42,-56.2,-70.5,-84.7,-99,-113.2,-127.5,-133.4,-134.7,-134.7,-133.4,-132.1,-130.7,-128.9,-126.5,-124.1,-121.6,-120,-119.5,-119.5,-119.3,-119.2,-116.9,-114.8,-113.5,-111.5,-109.4,-107.6,-103.2,-98.4,-94.1,-86.7,-80.4,-69.8,-61.2,-54.9,-44.3,-48.4,-47.6,-41,-31.4,-23.1,-15.1,-8.5,-2.9,0.7,2.9,13.3,0.2,-10.8,-19.2,-27.3,-36.6,-43.4,-48.1,-51.4,-55.1,-69.3,-83.6,-97.8,-112.1,-126.3,-132.9,-134.7,-134.8,-133.5,-132.2,-130.8,-129.1,-126.7,-124.3,-121.8,-120.1,-119.5,-119.5,-119.4,-119.2,-117.2,-114.9,-113.6,-111.7,-109.5,-107.9,-103.6,-98.8,-94.8,-87.2,-81.2,-70.7,-61.8,-55.3,-50.4,-54.3,-50.3,-44.2,-33.9,-23.3,-14.6,-7.9,-2.2,1.5,3.6,1.2,-12.9,-20.5,-26.7,-30.4,-38.3,-47.8,-59.8,-65.7,-68.7,-73.5,-83.7,-96.7,-110.9,-125.2,-132.5,-134.7,-134.8,-133.6,-132.3,-130.9,-129.3,-126.9,-124.5,-122,-120.2,-119.5,-119.5,-119.4,-119.2,-117.4,-115,-113.7,-111.8,-109.7,-108.3,-103.9,-99.1,-95.2,-87.6,-82.1,-71.6,-62.4,-55.8,-53.6,-53.5,-51.5,-42.5,-32.1,-21.1,-12.4,-5.5,-1.4,2.4,4.5]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "bhakra_dam",
-  "title": "Bhakra Dam",
-  "description": "Bhakra’s tall concrete gravity wall beneath a narrow roadway, with sloping spillway bays.",
-  "anchor": [
-    76.43330175,
-    31.4113274
-  ],
-  "heading": 63,
-  "estimates": [
-    "Offset from the story by -3 m east and -55 m south using the mapped reference. Local X heads 63 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  masses: [
     {
-      "url": "https://qualla.com/a/bhakra-dam-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Bhakra Dam article coordinate 76.43333333,31.41083333. gravity dam in Bhakra, Bilaspur district, Himachal Pradesh, India"
+      h: 24,
+      floors: 3,
+      color: 'cbc7ba',
+      face: { style: 'modern', bay: 7, w: 3.4 },
+      roof: { type: 'flat', parapet: 1 },
+      of: { ring: [[-102.7,118.3],[-34.2,127],[-38.3,158.8],[-106.8,150.1]] }
     },
     {
-      "url": "https://en.wikipedia.org/?curid=2131938",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Bhakra Dam."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/120587569",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184492676401, dam bounds -120, -344, 95, 119 m in local east and south offsets from story."
+      h: 24,
+      floors: 3,
+      color: 'cbc7ba',
+      face: { style: 'modern', bay: 7, w: 3.4 },
+      roof: { type: 'flat', parapet: 1 },
+      of: { ring: [[99.2,126],[168.2,123.4],[169.4,155.4],[100.5,157.9]] }
     }
   ],
-  "camera": [
-    0.47,
-    0.42
-  ]
+  parts: [
+    {
+      t: 'dam',
+      type: 'gravity',
+      path: [[-210,-28.4],[-4.5,-2.3],[184.3,-9.3],[287.6,-68.9]],
+      down: [-24.4,268.2],
+      y: 26,
+      h: 200,
+      walk: 10,
+      batter: 0.72,
+      color: 'b2ac9d',
+      block: 17,
+      parapet: { h: 1.3, t: 0.5 },
+      spill: [
+        {
+          at: 250,
+          w: 96,
+          bays: 4,
+          rise: 0.25,
+          gate: 14,
+          pier: 7,
+          color: '8d877a',
+          pierColor: 'bcb6a7',
+          gates: true,
+          gateColor: '4d504e',
+          wall: 6,
+          nose: 3,
+          bridge: true
+        }
+      ],
+      houses: [
+        { at: 178, w: 16, d: 11, h: 9 },
+        { at: 224, w: 5, d: 12, h: 12 },
+        { at: 250, w: 5, d: 12, h: 12 },
+        { at: 276, w: 5, d: 12, h: 12 },
+        { at: 322, w: 16, d: 11, h: 9 }
+      ]
+    }
+  ],
+  bury: 2.5
 };
-const form={"length":518,"height":226,"width":9.1,"curve":0,"toe":0.55,"gates":4,"bay":15,"color":"afa99d"};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[998,3980,15950,63950][d],room=n=>limit-used>=n;
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- const {length:L,height:H,width:w,curve:q,toe:T0,gates:m,bay,color}=form;
- const toe=w/2+T0*H,front=x=>q*(2*x/L)**2,point=x=>[x,0,front(x)];
- const n=q?[12,21,38,55][d]:2,p=Array.from({length:n+1},(_,i)=>point(L*(i/n-.5)));
- sweep(out,p,[[toe,-H],[-w*.62,-H],[-w/2,-.22],[w/2,-.22]],'base',[I,A,S,C(color)]);
- ribbon(out,p,'base',w,0,-.3,.11,S);
- for(let s of sides)ribbon(out,p,'stone',.45,w*s*.485,-.1,.84,P);
- if(m){
- const h=Math.min(H*.23,12);
- for(let i=0;i<m;i++){
- let x=(i-(m-1)*.5)*bay,z=front(x)+w*.51;
- b(x,-h,z+T0*h*.68,bay*.9,h+.2,T0*h+.91,G,'steel');
- b(x,.1,z-1,bay*.96,1,1.32,Y,'steel');
- if(d)for(let j=1;j<6;j++)b(x,-h*j/6,z+T0*h*1.17+.49,bay*.91,.25,.29,A,'steel')
- }
- for(let i=0;i<=m;i++){
- let x=(i-m*.5)*bay,z=front(x)+w*.47;
- b(x,-h-1,z+T0*h*.5,1.6,h+4,T0*h*1.6+2.66,P);
- f(x,-h,z+T0*h*1.15,x,-H+.7,z+H*T0*1.06,1.86,H*.07,A,'base');
- }
- }
- if(d){
- const k=d===1?20:d===2?46:112;
- for(let i=0;i<k;i++){
- let x=L*((i+.5)/k-.5),z=front(x);
- for(let s of sides)b(x,.62,z+s*w*.47,.16,.58,.16,K,'steel');
- if(Math.abs(x)>m*bay*.54)f(x,-.55,z+w*.507,x,-H,z+toe,.23,.22,I,'base');
- }
- for(let s of sides)ribbon(out,p,'steel',.13,s*w*.47,1.16,1.29,K)
- }
-for(let s of sides){b(s*103,-H,toe,91,44,44,A);b(s*103,-H+43,toe,94,2,46,P);if(d)for(let i=0;i<7;i++)b(s*(69+i*11.17),-H+6,toe+22,5,31,.81,G,'glass')}
- // Crest edging, gate operating frames and the rhythm of the concrete lifts.
- const railTone=C('76746c'),qPoint=(x,y,z)=>{const a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,front(x)+cos(a)*z]};
- const lower=-.22,pitch=T0;
- const lay=(cost,phase,build)=>{if(room(cost))build()};
- const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
- if(d){
-  for(let side of sides)lay(8*p.length,0,()=>ribbon(out,p,'steel',.163,side*w*.482,.863,.942,railTone));
-  const gateLeft=-m*bay*.5;
-  for(let k=0;k<m;k++){
-   const center=gateLeft+(k+.5)*bay;
-   for(const s of sides)lay(36,1,()=>{
-    const z=w*.47,top=2.43;
-    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
-    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
-    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
-   })
-  }
-  for(let i=0;i<numPosts;i++){
-   const x=L*((i+.5)/numPosts-.5);
-   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
-  }
-  // Vary neighbouring cast panels or bands of exposed fill.
-  const courses=Math.min([0,3,7,27][d],Math.ceil(H/1.16)),bays=Math.min([0,19,58,168][d],Math.ceil(L/3.42));
-  const material=C('afa99d');
-  for(let j=0;j<courses&&room(12);j++)for(let i=0;i<bays&&room(12);i++){
-   const u=L*((i+.5)/bays-.5);
-   if(m&&Math.abs(u)<(m*bay+L/bays)*.52)continue;
-   const v=(j+.5)/courses,dx=L*.499/bays,y=lower-(H+lower)*v,z=w*.5+pitch*H*v;
-   const factor=.945+.063*sin(j*63+i*22);
-   const thick=Math.min(1.02,(H+lower)*.941/courses);
-   const near=qPoint(u-dx,y,z),far=qPoint(u+dx,y,z)
-   if(Math.hypot(near[0]-far[0],near[2]-far[2])>.16)beam(out,'base',near,far,.31,thick,material.map(x=>x*factor))
-  }
- }
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

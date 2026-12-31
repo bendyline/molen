@@ -1,7 +1,7 @@
 # Blockhouse No. 1
 
-Blockhouse No. 1. Small masonry blockhouse. No roof above rough masonry.
+Blockhouse No. 1 in Central Park: a roofless square of rough, mixed reddish-brown and grey stone from the War of 1812, standing on a rock outcrop with a tall white flagpole rising from inside it.
 
-Qualla blockhouse-no-1-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr7/blockhouse_no_1/models/generate.mjs`, then import and rebuild runtime levels with `--ids=blockhouse_no_1`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr7/blockhouse_no_1/models/generate.mjs`, then import and rebuild runtime levels with `--ids=blockhouse_no_1`.

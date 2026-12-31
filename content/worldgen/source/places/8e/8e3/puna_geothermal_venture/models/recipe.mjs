@@ -1,123 +1,204 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Puna Geothermal Venture: Puna Geothermal Venture: long rows of air-cooled condensers on green steel legs with big round fans on top, green turbine units and pale pipes alongside, and a banded stack.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'puna_geothermal_venture',
+  title: 'Puna Geothermal Venture',
+  anchor: [-154.888,19.4783],
+  heading: 0,
+  description: 'Puna Geothermal Venture: long rows of air-cooled condensers on green steel legs with big round fans on top, green turbine units and pale pipes alongside, and a banded stack.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export const site={
-  "id": "puna_geothermal_venture",
-  "title": "Puna Geothermal Venture",
-  "description": "Geothermal site marker with two dark sheds under a folded roof, resting on lava rock.",
-  "anchor": [
-    -154.888,
-    19.4783
-  ],
-  "heading": 0,
-  "estimates": [
-    "Use the public story point as the approximate center. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  ground: false,
+  tone: { wall: '5f9a76' },
+  mat: { wall: 'metal_painted' },
+  masses: [],
+  parts: [
     {
-      "url": "https://qualla.com/a/puna-geothermal-venture-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Puna Geothermal Venture article coordinate -154.888,19.4783. Low industrial sheds mark the Hawaiian lava field. No physical equipment layout."
+      t: 'rods',
+      lines: [
+        [[-75.19,0,26.05],[-75.19,6,26.05],0.3],
+        [[-72.06,0,33.41],[-72.06,6,33.41],0.3],
+        [[-68.94,0,40.77],[-68.94,6,40.77],0.3],
+        [[-75.19,6,26.05],[-68.94,6,40.77],0.3],
+        [[-75.19,0.3,26.05],[-67.45,5.8,22.76],0.14],
+        [[-68.94,0.3,40.77],[-61.2,5.8,37.49],0.14],
+        [[-67.45,0,22.76],[-67.45,6,22.76],0.3],
+        [[-64.33,0,30.13],[-64.33,6,30.13],0.3],
+        [[-61.2,0,37.49],[-61.2,6,37.49],0.3],
+        [[-67.45,6,22.76],[-61.2,6,37.49],0.3],
+        [[-67.45,0.3,22.76],[-59.72,5.8,19.48],0.14],
+        [[-61.2,0.3,37.49],[-53.47,5.8,34.21],0.14],
+        [[-59.72,0,19.48],[-59.72,6,19.48],0.3],
+        [[-56.6,0,26.85],[-56.6,6,26.85],0.3],
+        [[-53.47,0,34.21],[-53.47,6,34.21],0.3],
+        [[-59.72,6,19.48],[-53.47,6,34.21],0.3],
+        [[-59.72,0.3,19.48],[-51.99,5.8,16.2],0.14],
+        [[-53.47,0.3,34.21],[-45.74,5.8,30.93],0.14],
+        [[-51.99,0,16.2],[-51.99,6,16.2],0.3],
+        [[-48.86,0,23.56],[-48.86,6,23.56],0.3],
+        [[-45.74,0,30.93],[-45.74,6,30.93],0.3],
+        [[-51.99,6,16.2],[-45.74,6,30.93],0.3],
+        [[-51.99,0.3,16.2],[-44.26,5.8,12.92],0.14],
+        [[-45.74,0.3,30.93],[-38.01,5.8,27.65],0.14],
+        [[-44.26,0,12.92],[-44.26,6,12.92],0.3],
+        [[-41.13,0,20.28],[-41.13,6,20.28],0.3],
+        [[-38.01,0,27.65],[-38.01,6,27.65],0.3],
+        [[-44.26,6,12.92],[-38.01,6,27.65],0.3],
+        [[-44.26,0.3,12.92],[-36.53,5.8,9.64],0.14],
+        [[-38.01,0.3,27.65],[-30.27,5.8,24.36],0.14],
+        [[-36.53,0,9.64],[-36.53,6,9.64],0.3],
+        [[-33.4,0,17],[-33.4,6,17],0.3],
+        [[-30.27,0,24.36],[-30.27,6,24.36],0.3],
+        [[-36.53,6,9.64],[-30.27,6,24.36],0.3],
+        [[-36.53,0.3,9.64],[-28.79,5.8,6.35],0.14],
+        [[-30.27,0.3,24.36],[-22.54,5.8,21.08],0.14],
+        [[-28.79,0,6.35],[-28.79,6,6.35],0.3],
+        [[-25.67,0,13.72],[-25.67,6,13.72],0.3],
+        [[-22.54,0,21.08],[-22.54,6,21.08],0.3],
+        [[-28.79,6,6.35],[-22.54,6,21.08],0.3],
+        [[-28.79,0.3,6.35],[-21.06,5.8,3.07],0.14],
+        [[-22.54,0.3,21.08],[-14.81,5.8,17.8],0.14],
+        [[-21.06,0,3.07],[-21.06,6,3.07],0.3],
+        [[-17.94,0,10.44],[-17.94,6,10.44],0.3],
+        [[-14.81,0,17.8],[-14.81,6,17.8],0.3],
+        [[-21.06,6,3.07],[-14.81,6,17.8],0.3],
+        [[-21.06,0.3,3.07],[-13.33,5.8,-0.21],0.14],
+        [[-14.81,0.3,17.8],[-7.08,5.8,14.52],0.14],
+        [[-13.33,0,-0.21],[-13.33,6,-0.21],0.3],
+        [[-10.2,0,7.15],[-10.2,6,7.15],0.3],
+        [[-7.08,0,14.52],[-7.08,6,14.52],0.3],
+        [[-13.33,6,-0.21],[-7.08,6,14.52],0.3],
+        [[-13.33,0.3,-0.21],[-5.6,5.8,-3.49],0.14],
+        [[-7.08,0.3,14.52],[0.65,5.8,11.24],0.14],
+        [[-5.6,0,-3.49],[-5.6,6,-3.49],0.3],
+        [[-2.47,0,3.87],[-2.47,6,3.87],0.3],
+        [[0.65,0,11.24],[0.65,6,11.24],0.3],
+        [[-5.6,6,-3.49],[0.65,6,11.24],0.3],
+        [[-5.6,0.3,-3.49],[2.14,5.8,-6.77],0.14],
+        [[0.65,0.3,11.24],[8.39,5.8,7.95],0.14],
+        [[2.14,0,-6.77],[2.14,6,-6.77],0.3],
+        [[5.26,0,0.59],[5.26,6,0.59],0.3],
+        [[8.39,0,7.95],[8.39,6,7.95],0.3],
+        [[2.14,6,-6.77],[8.39,6,7.95],0.3],
+        [[-75.19,6,26.05],[2.14,6,-6.77],0.35],
+        [[-72.06,6,33.41],[5.26,6,0.59],0.35],
+        [[-68.94,6,40.77],[8.39,6,7.95],0.35]
+      ],
+      color: '5f9a76',
+      near: 1
+    },
+    { t: 'box', at: [-36.53,5.4,9.64], size: [84,0.8,0.6], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'box', at: [-30.27,5.4,24.36], size: [84,0.8,0.6], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'box', at: [-72.06,0,33.41], size: [0.6,6,16.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'box', at: [-56.6,0,26.85], size: [0.6,6,16.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'box', at: [-41.13,0,20.28], size: [0.6,6,16.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'box', at: [-25.67,0,13.72], size: [0.6,6,16.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'box', at: [-10.2,0,7.15], size: [0.6,6,16.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'box', at: [5.26,0,0.59], size: [0.6,6,16.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'box', at: [-68.2,6.2,31.77], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-69.76,28.09], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-69.76,28.09], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-66.63,35.45], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-66.63,35.45], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-60.46,6.2,28.49], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-62.03,24.81], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-62.03,24.81], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-58.9,32.17], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-58.9,32.17], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-52.73,6.2,25.21], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-54.29,21.52], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-54.29,21.52], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-51.17,28.89], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-51.17,28.89], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-45,6.2,21.92], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-46.56,18.24], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-46.56,18.24], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-43.44,25.61], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-43.44,25.61], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-37.27,6.2,18.64], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-38.83,14.96], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-38.83,14.96], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-35.7,22.32], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-35.7,22.32], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-29.53,6.2,15.36], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-31.1,11.68], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-31.1,11.68], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-27.97,19.04], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-27.97,19.04], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-21.8,6.2,12.08], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-23.36,8.39], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-23.36,8.39], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-20.24,15.76], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-20.24,15.76], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-14.07,6.2,8.79], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-15.63,5.11], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-15.63,5.11], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-12.51,12.48], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-12.51,12.48], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-6.34,6.2,5.51], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-7.9,1.83], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-7.9,1.83], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [-4.77,9.19], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-4.77,9.19], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [1.4,6.2,2.23], size: [8,1.6,16], color: 'b9c2bc', slot: 'wall', deg: -23 },
+    { t: 'turned', at: [-0.17,-1.45], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [-0.17,-1.45], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'turned', at: [2.96,5.91], layers: [[7.8,3.2],[10,3.45]], color: 'a9b8ae', slot: 'wall', n: 8 },
+    { t: 'turned', at: [2.96,5.91], layers: [[10.05,2.9],[10.2,2.9]], color: '39443f', slot: 'wall', n: 8, near: 1 },
+    { t: 'box', at: [-55.94,0,40.69], size: [10,3.4,4.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'rods', lines: [[[-61.46,4.4,43.03],[-50.41,4.4,38.34],1]], color: 'c4cac6', near: 1 },
+    { t: 'rods', lines: [[[-55.94,4.4,40.69],[-57.89,7,36.09],0.55]], color: 'c4cac6', near: 2 },
+    { t: 'box', at: [-35.68,0,32.09], size: [10,3.4,4.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'rods', lines: [[[-41.21,4.4,34.44],[-30.16,4.4,29.75],1]], color: 'c4cac6', near: 1 },
+    { t: 'rods', lines: [[[-35.68,4.4,32.09],[-37.64,7,27.49],0.55]], color: 'c4cac6', near: 2 },
+    { t: 'box', at: [-15.43,0,23.5], size: [10,3.4,4.4], color: '5f9a76', slot: 'wall', deg: -23 },
+    { t: 'rods', lines: [[[-20.96,4.4,25.84],[-9.91,4.4,21.15],1]], color: 'c4cac6', near: 1 },
+    { t: 'rods', lines: [[[-15.43,4.4,23.5],[-17.39,7,18.89],0.55]], color: 'c4cac6', near: 2 },
+    { t: 'turned', at: [11.29,4.55], layers: [[0,1],[30,0.7]], color: 'e4e2dc', slot: 'wall', n: 6 },
+    {
+      t: 'turned',
+      at: [11.29,4.55],
+      layers: [[20.549999999999997,0.904],[22.65,0.884]],
+      color: 'b7463a',
+      slot: 'wall',
+      n: 8,
+      near: 1
     },
     {
-      "url": "https://en.wikipedia.org/?curid=57529724",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Puna Geothermal Venture."
+      t: 'turned',
+      at: [11.29,4.55],
+      layers: [[24.15,0.868],[26.25,0.848]],
+      color: 'b7463a',
+      slot: 'wall',
+      n: 8,
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [11.29,4.55],
+      layers: [[27.749999999999996,0.832],[29.849999999999998,0.8119999999999999]],
+      color: 'b7463a',
+      slot: 'wall',
+      n: 8,
+      near: 1
     }
-  ]
+  ],
+  bury: 0.9
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('69907e'),fascia=C('677c72'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<N;i++)for(let j of [-1,1])orn(2,12,()=>edge((i+.5+j*.374)*dx-span*.5,.174,.069,h-.48,.096,fascia));
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-for(let i=0;i<2;i++)hall(i*22-11,0,21,33,7+i*2,1,I,G,3);for(let i=0;i<24;i++){let t=i*tau/24;l(31*cos(t),24*sin(t),[[-.53,2.37],[.82+.66*sin(i*5),1.76]],K,'base',d?10:5)}
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

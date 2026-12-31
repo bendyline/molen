@@ -1,159 +1,113 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Xiaotang Mountain Han Shrine: The Han dynasty stone shrine on Xiaotang Mountain stands inside a modern protective hall with red columns and a grey tile roof; a small white gatehouse with a red door and stone balustrades closes the court at the head of a flight of steps. The old stone shrine itself is not visible from outside.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "xiaotang_mountain_han_shrine",
-  "title": "Xiaotang Mountain Han Shrine",
-  "anchor": [
-    116.601779,
-    36.398335
-  ],
-  "heading": 0,
-  "footprint": [
-    5,
-    3
-  ],
-  "description": "Xiaotang Mountain Han Shrine — small gabled stone offering chamber with side walls and central support.",
-  "estimates": [
-    "Small generic stone chamber at the Qualla point. The park label is north-west of this location and confirms only the wider area. Point-based placement. Plan size and heading are estimates unless described above."
-  ],
-  "sources": [
+  id: 'xiaotang_mountain_han_shrine',
+  title: 'Xiaotang Mountain Han Shrine',
+  anchor: [116.6014665,36.3987842],
+  heading: 0,
+  description: 'The Han dynasty stone shrine on Xiaotang Mountain stands inside a modern protective hall with red columns and a grey tile roof; a small white gatehouse with a red door and stone balustrades closes the court at the head of a flight of steps. The old stone shrine itself is not visible from outside.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -14.7,
+    z: -17.7,
+    step: 6,
+    nx: 6,
+    h: [-3.2,-2,-0.8,0.3,1.1,1.9,-2.9,-1.7,-0.5,0.6,1.4,2.2,-2.8,-1.7,-0.5,0.6,1.4,2.2,-2.8,-1.7,-0.5,0.6,1.4,2.2,-2.7,-1.8,-0.7,0.4,1.1,1.8,-2.7,-1.9,-1,0,0.5,1.1,-2.8,-2,-1.2,-0.5,-0.1,0.4,-3,-2.4,-1.8,-1.3,-0.8,-0.4]
+  }
+};
+
+const design = {
+  front: 0,
+  eastern: 'cn',
+  tone: {
+    wall: 'd9d4c6',
+    wall2: '93453a',
+    trim: '93453a',
+    roof: '6c6e6c',
+    base: 'a39d90',
+    glass: '3a2a24',
+    door: '7c382e',
+    gold: 'c8a550'
+  },
+  mat: { wall: 'plaster_lime', wall2: 'wood_painted_lap', roof: 'tile_ceramic', base: 'stone_granite' },
+  masses: [
     {
-      "url": "https://qualla.com/a/xiaotang-mountain-han-shrine-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "The only Han dynasty funerary shrine still standing in its original form sits on a hillside 500 meters from the Yellow River, its stone walls carved with scenes of legends, battles, and a disturbing tale of filial devotion."
+      of: { rect: [0,-7,14.6,8.4,0] },
+      h: 4.4,
+      floors: 1,
+      face: 'blank',
+      base: { h: 0.6, out: 0.5, color: 'a39d90' },
+      cornice: 'none',
+      roof: { type: 'irimoya', pitch: 27, over: 1.3, gablet: 0.45, gableColor: '93453a' }
     },
     {
-      "url": "https://www.openstreetmap.org/way/1028861019",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Site control, projected east/south limits -28, -50, -28, -50 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
+      of: { rect: [0,8.5,9,3.8,0] },
+      y: 0.02,
+      h: 3.6,
+      floors: 1,
+      face: 'blank',
+      base: { h: 0.5, out: 0.2, color: 'a39d90' },
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 27, dir: 0, over: 0.9, gableColor: 'd9d4c6' }
     }
   ],
-  "wikidata": "Q8044297"
+  parts: [
+    { t: 'box', at: [-7.05,0.6,-2.6], size: [0.34,3.8,0.34], color: '93453a' },
+    { t: 'box', at: [-4.5,0.6,-2.6], size: [0.34,3.8,0.34], color: '93453a' },
+    { t: 'box', at: [-1.75,0.6,-2.6], size: [0.34,3.8,0.34], color: '93453a' },
+    { t: 'box', at: [1.75,0.6,-2.6], size: [0.34,3.8,0.34], color: '93453a' },
+    { t: 'box', at: [4.5,0.6,-2.6], size: [0.34,3.8,0.34], color: '93453a' },
+    { t: 'box', at: [7.05,0.6,-2.6], size: [0.34,3.8,0.34], color: '93453a' },
+    { t: 'box', at: [0,4,-2.66], size: [14.6,0.45,0.2], color: '93453a' },
+    { t: 'box', at: [0,0.6,-2.78], size: [8.6,3.2,0.08], color: '7c382e' },
+    { t: 'door', mass: 0, edge: 0, x: 6.5, w: 1.45, h: 2.9, color: '8a3a30' },
+    { t: 'door', mass: 0, edge: 0, x: 8.1, w: 1.45, h: 2.9, color: '8a3a30' },
+    { t: 'window', mass: 0, edge: 0, x: 4.199999999999999, y: 1.4, w: 2.1, h: 1.8, frame: '93453a', lights: [6,2] },
+    { t: 'window', mass: 0, edge: 0, x: 10.4, y: 1.4, w: 2.1, h: 1.8, frame: '93453a', lights: [6,2] },
+    { t: 'box', at: [0,4.05,-2.45], size: [3.2,0.75,0.14], color: '22201e', near: 1 },
+    { t: 'box', at: [0,4.2,-2.36], size: [2.4,0.4,0.06], color: 'c8a550', near: 2 },
+    { t: 'box', at: [-4.6,0,-11.95], size: [2.6,2.1,0.35], color: 'a39d90' },
+    { t: 'box', at: [-2.2,0,-11.95], size: [0.8,1.6,0.35], color: 'a39d90' },
+    { t: 'box', at: [-0.9,0,-11.95], size: [0.8,1.7,0.35], color: 'a39d90' },
+    { t: 'box', at: [0.4,0,-11.95], size: [0.8,1.7,0.35], color: 'a39d90' },
+    { t: 'box', at: [1.7,0,-11.95], size: [0.8,1.6,0.35], color: 'a39d90' },
+    { t: 'box', at: [3.3,0,-11.95], size: [1.8,1.7,0.35], color: 'a39d90' },
+    { t: 'box', at: [5.6,0,-11.95], size: [1.1,2.4,0.35], color: 'a39d90' },
+    { t: 'door', mass: 1, edge: 0, w: 1.9, h: 2.7, color: '8a3a30' },
+    { t: 'window', mass: 1, edge: 0, x: 1.5, y: 1.3, w: 1.5, h: 1.3, frame: '93453a', lights: [6,1] },
+    { t: 'window', mass: 1, edge: 0, x: 7.5, y: 1.3, w: 1.5, h: 1.3, frame: '93453a', lights: [6,1] },
+    { t: 'box', at: [-4.4,0.5,10.45], size: [0.24,3.05,0.2], color: '93453a' },
+    { t: 'box', at: [-1.35,0.5,10.45], size: [0.24,3.05,0.2], color: '93453a' },
+    { t: 'box', at: [1.35,0.5,10.45], size: [0.24,3.05,0.2], color: '93453a' },
+    { t: 'box', at: [4.4,0.5,10.45], size: [0.24,3.05,0.2], color: '93453a' },
+    { t: 'box', at: [0,2.85,10.52], size: [2.7,0.62,0.12], color: '22201e', near: 1 },
+    { t: 'box', at: [0,2.98,10.6], size: [2,0.32,0.05], color: 'c8a550', near: 2 },
+    { t: 'wall', path: [[-4.6,10],[-10.5,10]], h: 1.3, thick: 0.3, color: 'a39d90' },
+    { t: 'box', at: [-4.75,0,10], size: [0.5,2.1,0.5], color: 'a39d90' },
+    { t: 'wall', path: [[-10.5,10],[-10.5,-13.5]], h: 2, thick: 0.45, color: 'b2aa9a' },
+    { t: 'wall', path: [[4.6,10],[10.5,10]], h: 1.3, thick: 0.3, color: 'a39d90' },
+    { t: 'box', at: [4.75,0,10], size: [0.5,2.1,0.5], color: 'a39d90' },
+    { t: 'wall', path: [[10.5,10],[10.5,-13.5]], h: 2, thick: 0.45, color: 'b2aa9a' },
+    { t: 'wall', path: [[-10.5,-13.5],[10.5,-13.5]], h: 2.2, thick: 0.45, color: 'b2aa9a' },
+    { t: 'steps', at: [0,12.4], deg: 0, w: 3.6, h: 1.2, n: 7, out: 1, color: 'a39d90' }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('a79476'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=2.5, b=1.5;
-box('wall',0,-1.12,w,.25,0,2.3,stone);for(let j=-1;j<=1;j++)box('wall',j*2.26,0,.21,1.22,0,2.41,stone);hip(out,'roof',0,0,2.39,.97,2.79,1.66,2.7,.051,stone);if(d)for(let s of [-1,1]){let F=walls(0,-1.12,w,.25)[0][0];band('trim',F,s*1.09,.87,.41,1.97,light,.071);for(let j=0;j<6;j++)band('trim',F,s*1.09,.71,.57+j*.24,.64+j*.24,stone,.102)}
-
-box('trim',0,0,2.779,.122,3.267,3.478,stone);
-     if(d)for(let j=-11;j<=11;j++)for(let s of [-1,1])box('trim',j*.238,1.529*s,.067,.319,2.223,2.487,light);
-     for(let i=-1;i<=1;i++)box('trim',2.246*i,1.198,.27,.139,2.067,2.283,stone);
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

@@ -1,11 +1,7 @@
 # Kallanai Dam
 
-Low curved Kaveri diversion structure with a rough stone apron.
+Kallanai: a long, low, curving barrage of wide segmental arches between grey-white piers, with a green-banded road on top and small white pavilions. Heights and bay spacing are estimated from the photographs.
 
-Qualla kallanai-dam-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tc/tcb/kallanai_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kallanai_dam`.
-
-## Exterior revision
-
-Many low dark arch openings under pale piers with a thin blue crest rail. Existing dam axis and structural dimensions retained. Facing colours, joints, parapet and operating rail details are approximate. The view establishes only the visible surface. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tc/tcb/kallanai_dam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kallanai_dam`.

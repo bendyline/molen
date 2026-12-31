@@ -1,11 +1,7 @@
 # Hannibal Bridge
 
-Kansas City Hannibal rail crossing, interpreted on the present successor alignment with swing pier and trusses.
+Second Hannibal Bridge: rusty through trusses, the long camelback swing span on its centre pier, the span under the high girder left from the old upper road deck, a red plate girder at the end and round piers. The line is the recorded one; which bank has the upper girder, and all span lengths, are judged from the 2025 photographs.
 
-Qualla hannibal-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/hannibal_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hannibal_bridge`.
-
-## Exterior revision
-
-The modern replacement has polygonal top chords over an open rail deck. Round piers narrow above the water and dark end posts frame the track. Present-day successor only. Truss depth, round piers and span divisions are estimated from the photograph and existing mapped deck. Historical bridge excluded. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/hannibal_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hannibal_bridge`.

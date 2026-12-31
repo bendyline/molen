@@ -1,11 +1,7 @@
 # Independence Temple
 
-Independence Temple — nautilus sanctuary with a twisting stainless steel spire rising to 300 feet.
+Independence Temple, the headquarters church of the Community of Christ: a spiral after the shell of a nautilus. Its stone wall winds inward and upward round a steel spire, every turn with a band of glass under a sloping roof of stainless steel; a low wing lies on the south side.
 
-Qualla independence-temple-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/independence_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=independence_temple`.
-
-## Exterior revision
-
-Silver-blue reflective panels wind around the spire. The lower edge of each broad spiral band reads as a dark seam. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. The replacement boundary follows openstreetmap.org/way/341907718 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/independence_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=independence_temple`.

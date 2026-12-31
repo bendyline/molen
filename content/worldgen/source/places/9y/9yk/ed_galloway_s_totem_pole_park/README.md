@@ -1,11 +1,7 @@
 # Ed Galloway's Totem Pole Park
 
-Colorful tapering concrete pole on a turtle-like base, with original abstract bands and raised medallions.
+Ed Galloway's totem pole near Foyil, built from 1937 to 1948 of concrete over scrap steel: 27 m high on the back of a turtle, with painted birds, men and great faces in relief from top to bottom.
 
-Qualla ed-galloway-s-totem-pole-park-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yk/ed_galloway_s_totem_pole_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ed_galloway_s_totem_pole_park`.
-
-## Exterior revision
-
-Tapered painted pole, broad red and pale fields, alternating carved reliefs and a very slim upright terminal. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yk/ed_galloway_s_totem_pole_park/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ed_galloway_s_totem_pole_park`.

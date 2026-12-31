@@ -1,11 +1,7 @@
 # Quang Trung Museum
 
-Quang Trung Museum — Red tiled pavilion in the background with projecting upswept eave corners and a dark shaded central hall behind the sculpture.
+Museum of the Tay Son uprising in Binh Dinh: low halls with red tiled roofs, red columns and white upturned ridges round a taller middle hall, with the bronze statue of Emperor Quang Trung on a black block in front.
 
-Qualla quang-trung-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w6/w6m/quang_trung_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=quang_trung_museum`.
-
-## Exterior revision
-
-Red tiled pavilion in the background with projecting upswept eave corners and a dark shaded central hall behind the sculpture. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w6/w6m/quang_trung_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=quang_trung_museum`.

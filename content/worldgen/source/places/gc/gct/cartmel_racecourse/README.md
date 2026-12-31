@@ -1,11 +1,7 @@
 # Cartmel Racecourse
 
-Cartmel Racecourse — Distant racecourse grandstand with pale tiered galleries and a smaller glazed box at the center.
+The pale blue-grey grandstand of a small country course, with a slate roof, terraces and a square glazed judges’ tower.
 
-Qualla cartmel-racecourse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gct/cartmel_racecourse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cartmel_racecourse`.
-
-## Exterior revision
-
-Distant racecourse grandstand with pale tiered galleries and a smaller glazed box at the center. Upper profile visible beyond white course rails. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gct/cartmel_racecourse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cartmel_racecourse`.

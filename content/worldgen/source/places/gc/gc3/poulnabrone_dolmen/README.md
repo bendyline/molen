@@ -1,11 +1,7 @@
 # Poulnabrone Dolmen
 
-Burren portal tomb with a large sloping table supported on uneven limestone uprights inside a low cairn.
+Poulnabrone, a portal tomb of the fourth millennium BC on the limestone of the Burren: a thin, tilted capstone about 4 m long on two portal stones 1.8 m high and the side slabs of the chamber.
 
-Qualla poulnabrone-dolmen-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc3/poulnabrone_dolmen/models/generate.mjs`, then import and rebuild runtime levels with `--ids=poulnabrone_dolmen`.
-
-## Exterior revision
-
-Dark vertical supporting slabs beneath a broad, irregular, pale grey capstone that tapers toward the raised end. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc3/poulnabrone_dolmen/models/generate.mjs`, then import and rebuild runtime levels with `--ids=poulnabrone_dolmen`.

@@ -1,11 +1,7 @@
 # Deception Pass Bridge
 
-SR 20’s twin green truss bridges across Canoe and Deception passes. The northern steel arch and southern anchored cantilevers meet at the curving roadway on Pass Island.
+Two green steel bridges high above the tidal channels, joined by the road across Pass Island: an arch over Canoe Pass in the north and a longer cantilever over Deception Pass in the south, deep over the concrete piers and slender at midspan.
 
-Qualla deception-pass-bridge-wp. 10 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/deception_pass_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=deception_pass_bridge`.
-
-## Exterior revision
-
-Green steel trusswork crosses jagged ledges of weathered brown-grey rock. The irregular island edge steps back below the olive summit. Dimensions, weathering and obscured faces are estimated from the reference. Retain existing mapped alignment and anchor. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/deception_pass_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=deception_pass_bridge`.

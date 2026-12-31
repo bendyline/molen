@@ -1,180 +1,66 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Norris Dam: Norris Dam: a straight concrete gravity dam with three broad spillway bays and a plain powerhouse at its foot.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'norris_dam',
+  title: 'Norris Dam',
+  anchor: [-84.09181204,36.22458887],
+  heading: -26,
+  description: 'Norris Dam: a straight concrete gravity dam with three broad spillway bays and a plain powerhouse at its foot.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -221.1,
+    z: -10,
+    step: 9,
+    nx: 58,
+    h: [16,10.7,6.7,4.2,3.7,3.5,3.2,3.3,3.1,3.1,3.3,3.7,3.6,3.4,3.4,3.6,3.5,3.4,3.5,3.6,3.6,3.7,4.1,4.4,4.4,4.5,4.8,5.1,5,5,5.2,5.5,5.2,5.1,5.2,5.5,5.3,5.3,5.3,5.5,5.4,5.7,6.1,6.2,6.3,6.7,8.1,9.7,12.1,14.5,16.8,18.9,20.8,22.1,22.9,23.1,23.1,23.4,15.8,9.3,3.8,0.7,-0.7,-0.9,-0.9,-1.6,-1.8,-1.5,-1.3,-1.3,-1.1,-0.7,-0.8,-1,-0.9,-0.4,-0.4,-0.5,-0.5,-0.1,0.1,0.3,0.4,0.8,0.7,0.9,1.1,1.7,1.3,1.4,1.5,1.9,1.4,1.4,1.7,1.8,1.4,1.4,1.8,2.4,2.7,3.3,3.9,5,6.4,8.8,11.2,13.6,16,18.5,20.9,22.3,23.2,23.3,23.4,23.6,15.6,5.6,-6.1,-17.8,-29.5,-37,-41,-43.1,-44.8,-45.8,-46.4,-46.3,-46.3,-46.3,-46.3,-46.3,-46.3,-46.2,-45.9,-45.4,-44.9,-44.4,-43.8,-43.2,-42.7,-42.1,-41.6,-41,-40.3,-39.5,-38.5,-36.8,-34.6,-32.3,-29.7,-27.5,-25.6,-24.1,-22.7,-20.5,-17.9,-14.8,-11.6,-8.6,-5.6,-2.9,-0.2,2.4,5.2,8.3,10.8,13,15.5,18.4,20.9,22.5,22.3,23.6,15.1,5.5,-6.2,-17.9,-29.6,-37,-41.1,-43.1,-44.8,-45.8,-46.4,-46.3,-46.3,-46.3,-46.3,-46.3,-46.3,-46.2,-45.9,-45.4,-44.9,-44.4,-43.8,-43.2,-42.7,-42.1,-41.6,-41,-40.3,-39.5,-38.5,-36.8,-34.6,-32.2,-29.7,-27.5,-25.6,-24.1,-22.7,-20.4,-17.9,-14.8,-11.6,-8.5,-5.6,-2.8,-0.2,2.4,5.3,8.3,10.9,13,15.5,18.4,20.9,22.6,22.3,23.4,14.6,5.3,-6.4,-18.1,-29.8,-37.1,-41.1,-43.1,-44.8,-45.8,-46.4,-46.3,-46.3,-46.3,-46.3,-46.3,-46.3,-46.2,-45.9,-45.3,-44.9,-44.4,-43.8,-43.2,-42.7,-42.1,-41.6,-41,-40.3,-39.5,-38.4,-36.7,-34.6,-32.2,-29.7,-27.5,-25.6,-24.1,-22.7,-20.4,-17.9,-14.7,-11.6,-8.5,-5.6,-2.8,-0.1,2.4,5.3,8.3,10.9,13,15.5,18.5,21,22.3,22.2,23.1,14.2,4.5,-6.5,-18.2,-29.9,-37.1,-41.1,-43.2,-44.8,-45.8,-46.4,-46.3,-46.3,-46.3,-46.3,-46.3,-46.3,-46.2,-45.9,-45.3,-44.9,-44.4,-43.8,-43.2,-42.7,-42.1,-41.6,-41,-40.3,-39.5,-38.4,-36.7,-34.6,-32.2,-29.6,-27.5,-25.6,-24.1,-22.7,-20.4,-17.8,-14.7,-11.5,-8.5,-5.5,-2.8,-0.1,2.5,5.4,8.4,10.9,13.1,15.6,18.5,20.4,21.5,22.2,22.8,13.8,3.7,-7,-18.3,-30,-37.2,-41.1,-43.2,-44.8,-45.9,-46.4,-46.3,-46.3,-46.3,-46.3,-46.3,-46.3,-46.2,-45.9,-45.3,-44.9,-44.4,-43.8,-43.3,-43,-42.1,-41.6,-41,-40.3,-39.5,-38.4,-36.7,-34.5,-32.1,-29.6,-27.4,-25.5,-24,-22.6,-20.3,-17.8,-14.7,-11.5,-8.4,-5.5,-2.7,-0.1,2.5,5.4,8.4,10.9,13.1,15.6,18,19.6,20.8,21.8,22.6,12.7,2.9,-7.7,-19,-30.2,-37.2,-41.2,-43.2,-44.9,-47.2,-47.5,-46.5,-46.3,-46.8,-47.3,-46.8,-46.6,-47,-47,-46.4,-46.6,-47,-46.8,-46.1,-46.3,-45.4,-43,-41,-40.3,-39.5,-38.4,-36.7,-34.5,-32.1,-29.6,-27.4,-25.5,-24,-22.6,-20.3,-17.7,-14.6,-11.4,-8.4,-5.5,-2.7,0,2.5,5.4,8.5,11,13.1,15.4,17.4,19,20.4,21.6,22.5,11.6,1.8,-8.8,-19.3,-30.3,-37.3,-41.2,-43.2,-45.5,-46.6,-47,-47.1,-46.9,-46.6,-47,-47.4,-47.5,-47,-47,-47.2,-47.3,-47,-47.1,-47.1,-46.7,-45.5,-43.5,-41,-40.3,-39.5,-38.4,-36.6,-34.5,-32.1,-29.5,-27.4,-25.5,-24,-22.6,-20.3,-17.7,-14.6,-11.4,-8.4,-5.4,-2.7,0,2.6,5.5,8.5,10.9,13,15.1,16.9,18.6,20.1,21.5,22.4,10,0.1,-9.8,-19.4,-30.5,-37.4,-41.2,-43.2,-45.2,-46,-46.4,-46.4,-46.4,-46.3,-46.3,-46.3,-46.5,-46.4,-46.1,-46.2,-46.4,-46.6,-46.6,-46.6,-46.4,-45.7,-43.4,-41,-40.3,-39.5,-38.4,-36.6,-34.5,-32,-29.5,-27.4,-25.5,-24,-22.6,-20.2,-17.7,-14.5,-11.4,-8.3,-5.4,-2.6,0,2.6,5.5,8.5,10.6,12.7,14.7,16.6,18.2,19.8,21.3,22.4,8.4,-1.8,-11.5,-20.5,-30.6,-37.4,-41.2,-43.3,-44.9,-45.9,-46.4,-46.3,-46.3,-46.3,-46.3,-46.3,-46.3,-46.2,-46.1,-45.8,-45.7,-46,-46.2,-46.3,-46.3,-45.5,-43.3,-41,-40.3,-39.4,-38.4,-36.6,-34.4,-32,-29.5,-27.3,-25.4,-24,-22.5,-20.2,-17.6,-14.5,-11.3,-8.3,-5.4,-2.6,0.1,2.6,5.5,8.6,10.4,12.4,14.3,16.2,17.9,19.6,21,22.3,7.6,-2.9,-12.6,-21.8,-30.8,-37.5,-41.3,-43.3,-44.9,-46.1,-46.4,-46.3,-46.3,-46.3,-46.3,-46.3,-46.3,-46.2,-46.3,-46.3,-46.1,-46,-46.1,-46.3,-46.3,-45.3,-43.7,-41,-40.3,-39.4,-38.3,-36.6,-34.4,-32,-29.4,-27.3,-25.4,-23.9,-22.5,-20.2,-17.6,-14.5,-11.3,-8.2,-5.3,-2.6,0.1,2.7,5.6,8.6,10.3,12.2,14.1,15.9,17.6,19.3,20.8,22]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "norris_dam",
-  "title": "Norris Dam",
-  "description": "Straight Clinch River gravity wall with an inset spillway and a rectangular powerhouse at the toe.",
-  "anchor": [
-    -84.09181204,
-    36.22458887
-  ],
-  "heading": -26,
-  "estimates": [
-    "Offset from the story by -38 m east and -47 m south using the mapped reference. Local X heads -26 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  masses: [
     {
-      "url": "https://qualla.com/a/norris-dam-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Norris Dam article coordinate -84.091388888889,36.224166666667. dam located on the Clinch River in Anderson County and Campbell County, Tennessee, United States"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=1070392",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Norris Dam."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/479376448",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184851465280, dam bounds -269, -162, 198, 142 m in local east and south offsets from story."
+      h: 20,
+      floors: 1,
+      face: { style: 'modern', bay: 9, w: 6, h: 3, sillAt: 0.55 },
+      roof: { type: 'flat', parapet: 0.8 },
+      tone: 'b3aea0',
+      of: {
+        ring: [[29.5,45.6],[-37.3,45.3],[-37.4,52.9],[-52.3,52.8],[-53.2,64.6],[-53.2,70.2],[-47.6,70.1],[-47.5,72.7],[-47.3,79.5],[-44.4,81],[-39.8,83.4],[-12.3,83.8],[15.9,84.2],[21.5,84.3],[21.6,76.6],[23.8,76.6],[24.1,58.6],[29.2,58.7]]
+      }
     }
   ],
-  "camera": [
-    0.47,
-    0.42
-  ]
+  parts: [
+    {
+      t: 'dam',
+      type: 'gravity',
+      path: [[284.1,6.1],[199.5,1.6],[110.9,0.7],[0.4,-0.9],[-111.4,0.2],[-216.9,-0.1]],
+      down: [-70.6,99.1],
+      h: 81,
+      y: 12,
+      walk: 7,
+      batter: 0.7,
+      color: 'b3aea0',
+      spill: [{"at":352,"w":101,"bays":3,"gate":5,"pier":3,"color":"aba698","wall":5}],
+      houses: [{"at":296,"w":10,"d":8,"h":6},{"at":408,"w":10,"d":8,"h":6}]
+    }
+  ],
+  bury: 0.9
 };
-const form={"length":567,"height":80.8,"width":11,"curve":0,"toe":0.79,"gates":3,"bay":19,"color":"b1aaa0"};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[998,3980,15950,63950][d],room=n=>limit-used>=n;
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- const {length:L,height:H,width:w,curve:q,toe:T0,gates:m,bay,color}=form;
- const toe=w/2+T0*H,front=x=>q*(2*x/L)**2,point=x=>[x,0,front(x)];
- const n=q?[12,21,38,55][d]:2,p=Array.from({length:n+1},(_,i)=>point(L*(i/n-.5)));
- sweep(out,p,[[toe,-H],[-w*.62,-H],[-w/2,-.22],[w/2,-.22]],'base',[I,A,S,C(color)]);
- ribbon(out,p,'base',w,0,-.3,.11,S);
- for(let s of sides)ribbon(out,p,'stone',.45,w*s*.485,-.1,.84,P);
- if(m){
- const h=Math.min(H*.23,12);
- for(let i=0;i<m;i++){
- let x=(i-(m-1)*.5)*bay,z=front(x)+w*.51;
- b(x,-h,z+T0*h*.68,bay*.9,h+.2,T0*h+.91,G,'steel');
- b(x,.1,z-1,bay*.96,1,1.32,Y,'steel');
- if(d)for(let j=1;j<6;j++)b(x,-h*j/6,z+T0*h*1.17+.49,bay*.91,.25,.29,A,'steel')
- }
- for(let i=0;i<=m;i++){
- let x=(i-m*.5)*bay,z=front(x)+w*.47;
- b(x,-h-1,z+T0*h*.5,1.6,h+4,T0*h*1.6+2.66,P);
- f(x,-h,z+T0*h*1.15,x,-H+.7,z+H*T0*1.06,1.86,H*.07,A,'base');
- }
- }
- if(d){
- const k=d===1?20:d===2?46:112;
- for(let i=0;i<k;i++){
- let x=L*((i+.5)/k-.5),z=front(x);
- for(let s of sides)b(x,.62,z+s*w*.47,.16,.58,.16,K,'steel');
- if(Math.abs(x)>m*bay*.54)f(x,-.55,z+w*.507,x,-H,z+toe,.23,.22,I,'base');
- }
- for(let s of sides)ribbon(out,p,'steel',.13,s*w*.47,1.16,1.29,K)
- }
-b(79,-H,68,86,24,31,P);b(79,23.7-H,68,88,.63,33,S);if(d)for(let i=0;i<17;i++)b(i*4.85+40,-H+5,83.5,3,15,.37,G,'glass')
- // Crest edging, gate operating frames and the rhythm of the concrete lifts.
- const railTone=C('868384'),qPoint=(x,y,z)=>{const a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,front(x)+cos(a)*z]};
- const lower=-.22,pitch=T0;
- const lay=(cost,phase,build)=>{if(room(cost))build()};
- const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
- if(d){
-  for(let side of sides)lay(8*p.length,0,()=>ribbon(out,p,'steel',.163,side*w*.482,.863,.942,railTone));
-  const gateLeft=-m*bay*.5;
-  for(let k=0;k<m;k++){
-   const center=gateLeft+(k+.5)*bay;
-   for(const s of sides)lay(36,1,()=>{
-    const z=w*.47,top=2.43;
-    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
-    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
-    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
-   })
-  }
-  for(let i=0;i<numPosts;i++){
-   const x=L*((i+.5)/numPosts-.5);
-   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
-  }
-  // Vary neighbouring cast panels or bands of exposed fill.
-  const courses=Math.min([0,3,7,27][d],Math.ceil(H/1.16)),bays=Math.min([0,19,58,168][d],Math.ceil(L/3.42));
-  const material=C('b1aaa0');
-  for(let j=0;j<courses&&room(12);j++)for(let i=0;i<bays&&room(12);i++){
-   const u=L*((i+.5)/bays-.5);
-   if(m&&Math.abs(u)<(m*bay+L/bays)*.52)continue;
-   const v=(j+.5)/courses,dx=L*.499/bays,y=lower-(H+lower)*v,z=w*.5+pitch*H*v;
-   const factor=.945+.063*sin(j*63+i*22);
-   const thick=Math.min(1.02,(H+lower)*.941/courses);
-   const near=qPoint(u-dx,y,z),far=qPoint(u+dx,y,z)
-   if(Math.hypot(near[0]-far[0],near[2]-far[2])>.16)beam(out,'base',near,far,.31,thick,material.map(x=>x*factor))
-  }
- }
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

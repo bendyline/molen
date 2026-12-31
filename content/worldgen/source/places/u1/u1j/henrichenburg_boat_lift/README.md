@@ -1,7 +1,7 @@
 # Henrichenburg Boat Lift
 
-Henrichenburg old lift with iron side frames, upper walkway, dark trough and twin masonry towers.
+The old Henrichenburg ship lift of 1899: a long trough carried between two walls of green riveted steel lattice, with walkways and drive shafts on top and four sandstone towers crowned by spheres and spikes at the ends.
 
-Qualla henrichenburg-boat-lift-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1j/henrichenburg_boat_lift/models/generate.mjs`, then import and rebuild runtime levels with `--ids=henrichenburg_boat_lift`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1j/henrichenburg_boat_lift/models/generate.mjs`, then import and rebuild runtime levels with `--ids=henrichenburg_boat_lift`.

@@ -1,11 +1,7 @@
 # Reting Monastery
 
-Reting Monastery — white Tibetan prayer hall with red upper terrace, golden roof and layered cornice.
+Reting Monastery north of Lhasa: a Tibetan assembly hall with battered red walls, a dark brush-wood frieze, black door curtains with white endless knots under a white awning, and gilded ornaments on the flat roof.
 
-Qualla reting-monastery-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wj/wj3/reting_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=reting_monastery`.
-
-## Exterior revision
-
-A dark entrance interrupted by white geometric details sits in a broad red wall. A light awning projects below the lintel. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wj/wj3/reting_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=reting_monastery`.

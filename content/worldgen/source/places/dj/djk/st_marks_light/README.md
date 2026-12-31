@@ -1,7 +1,7 @@
 # St. Marks Light
 
-White brick taper and keeper wing below a dark cap.
+St. Marks Light on Apalachee Bay, Florida: a tall tapering white brick tower with a small black lantern, joined to the white two-storey keepers’ house with a red metal roof and a long raised veranda with white railings.
 
-Qualla st-marks-light-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djk/st_marks_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_marks_light`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djk/st_marks_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_marks_light`.

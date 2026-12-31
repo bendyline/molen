@@ -1,11 +1,7 @@
 # SAP Center
 
-SAP Center — Aerial view shows a long dark diagonal rooftop light cutting through the broad white arena roof and a dark perimeter wall.
+The SAP Center in San Jose: a broad arena with ribbed grey-brown metal walls, a low white roof, and a tall glass entrance hall in a white braced steel frame under a glass pyramid roof.
 
-Qualla sap-center-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/sap_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sap_center`.
-
-## Exterior revision
-
-Aerial view shows a long dark diagonal rooftop light cutting through the broad white arena roof and a dark perimeter wall. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/sap_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sap_center`.

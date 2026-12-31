@@ -1,11 +1,7 @@
 # Kyffhäuser Monument
 
-Red sandstone monument with crown, stepped east terraces and paired imperial figures
+The Kyffhäuser Monument of 1896, 81 m high: a tapering tower of rough red sandstone under a stone imperial crown, a bronze horseman riding out of its front high above the court, and Barbarossa waking in a round-arched niche below, all on broad round terraces.
 
-Qualla kyffhauser-monument-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1p/kyffhauser_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kyffhauser_monument`.
-
-## Exterior revision
-
-Stepped warm red tower with projecting cornices below a decorated crown, flanking pinnacles and a deep central bronze recess. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1p/kyffhauser_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kyffhauser_monument`.

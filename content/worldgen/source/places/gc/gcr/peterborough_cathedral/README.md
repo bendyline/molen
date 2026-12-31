@@ -1,11 +1,7 @@
 # Peterborough Cathedral
 
-Peterborough Cathedral — Norman crossing and long aisles behind a tripartite west screen of giant arches with slender spirelets.
+Peterborough Cathedral: a long Norman church of pale limestone behind its west front of three giant pointed arches, each under a gable, flanked by two turrets with tall spires, with a low square crossing tower, broad transepts and a flat-roofed eastern chapel.
 
-Qualla peterborough-cathedral-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcr/peterborough_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=peterborough_cathedral`.
-
-## Exterior revision
-
-Narrow pale corner pinnacles and a row of tall projecting stone piers run along the long lower roof towards a square crossing. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcr/peterborough_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=peterborough_cathedral`.

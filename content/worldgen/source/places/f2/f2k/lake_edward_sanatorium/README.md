@@ -1,11 +1,7 @@
 # Lake Edward Sanatorium
 
-Lake Edward Sanatorium — Historical monochrome elevation of the sanatorium has projecting gables, repeated veranda supports and groups of tall chimney stacks.
+The surviving Couillard annex of the Lake Edward sanatorium: a long pale concrete and brick block of four storeys with closely spaced windows and a flat roof.
 
-Qualla lake-edward-sanatorium-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f2/f2k/lake_edward_sanatorium/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lake_edward_sanatorium`.
-
-## Exterior revision
-
-Historical monochrome elevation of the sanatorium has projecting gables, repeated veranda supports and groups of tall chimney stacks. Colors are inferred. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f2/f2k/lake_edward_sanatorium/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lake_edward_sanatorium`.

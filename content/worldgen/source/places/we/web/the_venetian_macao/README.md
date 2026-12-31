@@ -1,11 +1,7 @@
 # The Venetian Macao
 
-The Venetian Macao — Curving high hotel slab has a fine rhythm of vertical light piers and dark glazing, with a separate-looking red tower beside arched lower galleries.
+The Venetian Macao, a casino resort of 2007 on the Cotai Strip. A cream-colored hotel tower bends in a crescent above a wide podium; along the lagoon stand copies of Venetian palaces, and the red-brick bell tower and the Rialto bridge stand at the road. The Four Seasons towers next door are not part of it.
 
-Qualla the-venetian-macao-wp. Named physical feature
+Outline and wall positions follow the mapped building and 1 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/web/the_venetian_macao/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_venetian_macao`.
-
-## Exterior revision
-
-Curving high hotel slab has a fine rhythm of vertical light piers and dark glazing, with a separate-looking red tower beside arched lower galleries. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/web/the_venetian_macao/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_venetian_macao`.

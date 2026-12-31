@@ -1,11 +1,7 @@
 # Booloominbah
 
-Booloominbah — Warm sandstone bay fronts have pale and black timbered gables, red pitched roofs and tall chimney stacks.
+Booloominbah at the University of New England, Armidale: a large 1880s house of warm brick with steep red tiled roofs, black and white gable ends, tall chimney stacks, a square brick tower and deep verandas with dark red iron roofs.
 
-Qualla booloominbah-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/r6/r6e/booloominbah/models/generate.mjs`, then import and rebuild runtime levels with `--ids=booloominbah`.
-
-## Exterior revision
-
-Warm sandstone bay fronts have pale and black timbered gables, red pitched roofs and tall chimney stacks. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/366649435 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/r6/r6e/booloominbah/models/generate.mjs`, then import and rebuild runtime levels with `--ids=booloominbah`.

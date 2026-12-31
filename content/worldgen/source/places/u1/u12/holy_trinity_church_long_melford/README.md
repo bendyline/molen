@@ -1,7 +1,7 @@
 # Holy Trinity Church, Long Melford
 
-Holy Trinity Church, Long Melford. Extended traceried aisles and square tower crowned by slender pinnacles.
+Long late Gothic church in flint and pale stone with a continuous row of clerestory windows, battlemented aisles, a tall pinnacled west tower and a lady chapel with three gables at the east end.
 
-Qualla holy-trinity-church-long-melford-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/holy_trinity_church_long_melford/models/generate.mjs`, then import and rebuild runtime levels with `--ids=holy_trinity_church_long_melford`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/holy_trinity_church_long_melford/models/generate.mjs`, then import and rebuild runtime levels with `--ids=holy_trinity_church_long_melford`.

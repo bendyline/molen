@@ -8,25 +8,95 @@
   ],
   "heading": 1.0304423903774522,
   "orientation": "fixed",
-  "datum": "terrain",
-  "elevation": -1.3765,
+  "datum": "sea-level",
+  "elevation": 1036.38,
   "bounds": [
-    26.01959172796645,
-    -15.76156184077526,
-    26.02266025574505,
-    -15.758090191482516
+    26.01593690052937,
+    -15.770985464497217,
+    26.022595274289436,
+    -15.75738501741944
   ],
   "minLevel": 12,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/way/474137082",
-  "note": "The gated concrete crest of Itezhi-Tezhi Dam between two broad shoulders of rockfill, with pale chutes and ochre lifting beams. Place the origin at the D769 crest bridge midpoint. Its northeast approach fixes the axis at 59° north of east. Model the central gate section and nearby embankment shoulders. The far ends of the roughly 1.8 km dam follow the terrain outside the model. Live terrain fit (Qualla world 2026-10). Use the 1035 m crest and grade the D769 shoulder. https://www.miga.org/sites/default/files/archive/Documents/Itezhi-Tezhi_ESIA.pdf#page=33",
-  "terrainReference": {
-    "anchor": [
-      26.02119466,
-      -15.75978017
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        -47.51,
+        9.96
+      ],
+      [
+        -30.8,
+        7.33
+      ],
+      [
+        -29.06,
+        19.21
+      ],
+      [
+        -45.77,
+        21.84
+      ]
     ],
-    "modelHeight": 0,
-    "basis": "Fit local zero at the mapped anchor to the terrain."
-  }
+    "outlines": [
+      [
+        [
+          -47.51,
+          9.96
+        ],
+        [
+          -30.8,
+          7.33
+        ],
+        [
+          -29.06,
+          19.21
+        ],
+        [
+          -45.77,
+          21.84
+        ]
+      ],
+      [
+        [
+          46.73,
+          26.71
+        ],
+        [
+          40.67,
+          26.88
+        ],
+        [
+          40.4,
+          19.53
+        ],
+        [
+          46.73,
+          19.19
+        ]
+      ],
+      [
+        [
+          64.5,
+          29.86
+        ],
+        [
+          65.41,
+          35.93
+        ],
+        [
+          61.82,
+          36.37
+        ],
+        [
+          60.8,
+          30.8
+        ]
+      ]
+    ],
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
+  },
+  "source": "https://www.openstreetmap.org/way/474137082",
+  "note": "Itezhi-Tezhi: a high rockfill embankment curving far to the south and a shorter shoulder to the north, with a three-bay concrete gate section, pale chute and ochre lifting frames between them. Line, three radial gates and about 65 m height are recorded; slopes, gate and frame sizes are estimated. The powerhouse is only mapped as a large site and is not modelled. Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
 }

@@ -1,7 +1,7 @@
 # Zhinan Temple
 
-Zhinan Temple. Dense climbing temple ranges with broad red eaves and stacked roofs over projecting colonnades. Single main block within wooded context.
+Zhinan Temple above Muzha in Taipei: ranges of halls on terraces up the hillside, with red columns and white balustrades under yellow glazed tile roofs, the main hall rising highest behind.
 
-Qualla zhinan-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/zhinan_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=zhinan_temple`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/zhinan_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=zhinan_temple`.

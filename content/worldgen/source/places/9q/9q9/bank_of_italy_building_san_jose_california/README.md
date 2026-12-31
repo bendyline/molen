@@ -1,7 +1,7 @@
 # Bank of Italy Building (San Jose)
 
-Bank of Italy Building (San Jose) in San Jose, United States. Renaissance revival tower with pale vertical piers and raised pyramidal lantern.
+The Bank of Italy Building in San Jose: a tan brick tower of thirteen storeys with a cream terracotta crown and bracketed cornice, topped by a slim lantern tower with a green cap and spire.
 
-Qualla bank-of-italy-building-san-jose-california-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/bank_of_italy_building_san_jose_california/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bank_of_italy_building_san_jose_california`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/bank_of_italy_building_san_jose_california/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bank_of_italy_building_san_jose_california`.

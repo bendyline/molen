@@ -1,11 +1,7 @@
 # Basilica of Sainte-Thérèse, Lisieux
 
-Basilica of Sainte-Thérèse, Lisieux — Lisieux basilica with elevated drum, wide transepts, monumental western arcade and corner turrets.
+The Basilica of Sainte-Thérèse in Lisieux (1929 to 1954), one of the largest churches of France: a high front with one great arch between two slim turrets, a broad stone dome with a tall lantern over the crossing and low arcades that end in pavilions with pointed roofs.
 
-Qualla basilica-of-sainte-therese-lisieux-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u0/u08/basilica_of_sainte_therese_lisieux/models/generate.mjs`, then import and rebuild runtime levels with `--ids=basilica_of_sainte_therese_lisieux`.
-
-## Exterior revision
-
-The pale arcade has a high, deeply recessed central arch and smaller round openings along the side beneath pointed corner turrets. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u0/u08/basilica_of_sainte_therese_lisieux/models/generate.mjs`, then import and rebuild runtime levels with `--ids=basilica_of_sainte_therese_lisieux`.

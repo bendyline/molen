@@ -1,7 +1,7 @@
 # Point of Ayr Lighthouse
 
-White battered brick tower with black lantern and red crown on the sand.
+Point of Ayr Lighthouse at Talacre: a weathered white tower standing on the beach on a round concrete plinth with a dark foot, with a red-railed gallery, a large glazed lantern with a red dome, and a rubble groyne toward the dunes.
 
-Qualla point-of-ayr-lighthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcm/point_of_ayr_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=point_of_ayr_lighthouse`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcm/point_of_ayr_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=point_of_ayr_lighthouse`.

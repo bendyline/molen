@@ -1,11 +1,7 @@
 # Edderton Cross Slab
 
-Tapering red sandstone cross slab with two faces, raised ring and three carved riders
+A tall Pictish slab of red sandstone, buff toward the foot, with a small cross above an arch and three riders on the east face and a ringed cross on the west.
 
-Qualla edderton-cross-slab-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfm/edderton_cross_slab/models/generate.mjs`, then import and rebuild runtime levels with `--ids=edderton_cross_slab`.
-
-## Exterior revision
-
-Historical diagram shows a rounded ring centered on the cross, a broad low rectangular arm and shallow carved details on both faces. Stone tones inferred. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfm/edderton_cross_slab/models/generate.mjs`, then import and rebuild runtime levels with `--ids=edderton_cross_slab`.

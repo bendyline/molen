@@ -1,320 +1,206 @@
-// Mount Zwegabin. Authored local relief in metres, +X east, +Z south.
-import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Mount Zwegabin: The summit pagoda of Mount Zwegabin above Hpa-An: a white terrace with a tiered white and gold stupa, small corner stupas and an open prayer hall, at the end of the pilgrims' stair.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
 export const site = {
-  "id": "mount_zwegabin",
-  "title": "Mount Zwegabin",
-  "anchor": [
-    97.66841,
-    16.82426
-  ],
-  "heading": 0,
-  "elevation": 581,
-  "groundCutout": {
-    "outline": [
-      [
-        -1134.21,
-        -1399.35
-      ],
-      [
-        1134.21,
-        -1399.35
-      ],
-      [
-        1134.21,
-        1399.35
-      ],
-      [
-        -1134.21,
-        1399.35
-      ]
-    ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+  id: 'mount_zwegabin',
+  title: 'Mount Zwegabin',
+  anchor: [97.6687572,16.8240462],
+  heading: 0,
+  description: 'The summit pagoda of Mount Zwegabin above Hpa-An: a white terrace with a tiered white and gold stupa, small corner stupas and an open prayer hall, at the end of the pilgrims\' stair.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -12.9,
+    z: -22.5,
+    step: 6,
+    nx: 6,
+    h: [-6.5,-5.7,-4.8,-4,-3.1,-2.2,-3.3,-3.1,-2.9,-2.7,-2.3,-2,-0.1,-0.5,-1,-1.4,-1.6,-1.8,2.4,1.5,0.5,-0.4,-1.1,-1.7,1.5,0.7,0,-0.7,-1.3,-1.8,0.5,0,-0.5,-1,-1.5,-1.9,-1.2,-1.3,-1.4,-1.5,-1.7,-2]
+  }
+};
+
+const design = {
+  front: 0,
+  bury: 3,
+  tone: {
+    wall: 'efeae0',
+    wall2: 'a8382c',
+    trim: 'e3c77c',
+    roof: 'a5442f',
+    roof2: 'd9a93c',
+    base: 'dcd6c8',
+    glass: '5a4a3a',
+    gold: 'dba93c',
+    door: '9a3a2a'
   },
-  "description": "Steep-sided Kayin limestone ridge culminating at the 722 m pilgrimage summit and pagoda.",
-  "estimates": [
-    "The pagoda is an estimated gilded silhouette at the sampled high point. The sharp limestone crest is corrected to the story elevation."
-  ],
-  "terrain": "Replace the 2310 × 2850 m core patch with absolute elevations and merge over the outer skirt. Keep the local source elevations on all four boundaries.",
-  "sources": [
+  mat: {
+    wall: 'plaster_lime',
+    wall2: 'wood_painted_lap',
+    trim: 'plaster_lime',
+    roof: 'metal_corrugated',
+    roof2: 'metal_painted',
+    base: 'plaster_lime'
+  },
+  masses: [
     {
-      "url": "https://qualla.com/mount-zwegabin/",
-      "license": "CC BY-SA 4.0",
-      "facts": "Mount Zwegabin location and landscape context. Steep-sided Kayin limestone ridge culminating at the 722 m pilgrimage summit and pagoda.",
-      "date": "2026-12-27"
+      of: { circle: [0,0,9.4,8,22.5] },
+      h: 1.5,
+      floors: 1,
+      slot: 'base',
+      face: 'blank',
+      base: false,
+      cornice: 'simple',
+      roof: { type: 'flat', color: 'd9d2c3' }
     },
     {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12636/7414.png",
-      "license": "Mapzen Terrain Tiles, modified. 3DEP, SRTM and GMTED2010 courtesy of the US Geological Survey, public domain. ETOPO1 courtesy of NOAA. European terrain produced using Copernicus data and information funded by the EU, EU-DEM. Canadian terrain under the Open Government Licence – Canada. Australian terrain © Commonwealth of Australia (Geoscience Australia) 2017. ArcticDEM created from DigitalGlobe imagery with NSF awards 1043681, 1559691 and 1542736. (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
-      "facts": "Elevation controls. Nearest Terrarium pixels rounded to metres on a 73 by 73 lattice over 2310 by 2850 m centred at the model anchor, north up.",
-      "date": "2026-12-27"
+      of: { circle: [0,0,6.2,8,22.5] },
+      y: 1.5,
+      h: 1.3,
+      floors: 1,
+      face: 'blank',
+      cornice: 'simple',
+      cornerColor: 'e3c77c',
+      roof: { type: 'flat', color: 'efeae0' }
     },
     {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12637/7414.png",
-      "license": "Mapzen Terrain Tiles, modified. 3DEP, SRTM and GMTED2010 courtesy of the US Geological Survey, public domain. ETOPO1 courtesy of NOAA. European terrain produced using Copernicus data and information funded by the EU, EU-DEM. Canadian terrain under the Open Government Licence – Canada. Australian terrain © Commonwealth of Australia (Geoscience Australia) 2017. ArcticDEM created from DigitalGlobe imagery with NSF awards 1043681, 1559691 and 1542736. (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
-      "facts": "Elevation controls. Nearest Terrarium pixels rounded to metres on a 73 by 73 lattice over 2310 by 2850 m centred at the model anchor, north up.",
-      "date": "2026-12-27"
+      of: { rect: [-1,-14.2,11,6.4,0] },
+      h: 3.4,
+      floors: 1,
+      skip: [0],
+      face: { style: 'cottage', bay: 3.4 },
+      cornice: 'none',
+      roof: { type: 'flared', rise: 1.5, top: 1.1, over: 1, lift: 0.4 }
     },
     {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12636/7415.png",
-      "license": "Mapzen Terrain Tiles, modified. 3DEP, SRTM and GMTED2010 courtesy of the US Geological Survey, public domain. ETOPO1 courtesy of NOAA. European terrain produced using Copernicus data and information funded by the EU, EU-DEM. Canadian terrain under the Open Government Licence – Canada. Australian terrain © Commonwealth of Australia (Geoscience Australia) 2017. ArcticDEM created from DigitalGlobe imagery with NSF awards 1043681, 1559691 and 1542736. (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
-      "facts": "Elevation controls. Nearest Terrarium pixels rounded to metres on a 73 by 73 lattice over 2310 by 2850 m centred at the model anchor, north up.",
-      "date": "2026-12-27"
-    },
-    {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/12637/7415.png",
-      "license": "Mapzen Terrain Tiles, modified. 3DEP, SRTM and GMTED2010 courtesy of the US Geological Survey, public domain. ETOPO1 courtesy of NOAA. European terrain produced using Copernicus data and information funded by the EU, EU-DEM. Canadian terrain under the Open Government Licence – Canada. Australian terrain © Commonwealth of Australia (Geoscience Australia) 2017. ArcticDEM created from DigitalGlobe imagery with NSF awards 1043681, 1559691 and 1542736. (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
-      "facts": "Elevation controls. Nearest Terrarium pixels rounded to metres on a 73 by 73 lattice over 2310 by 2850 m centred at the model anchor, north up.",
-      "date": "2026-12-27"
+      of: { rect: [-1,-14.2,6.6,3.6,0] },
+      y: 4.5,
+      h: 1,
+      near: 1,
+      floors: 1,
+      face: 'blank',
+      roof: { type: 'irimoya', rise: 1.9, over: 0.9, lift: 0.5, gableColor: 'd9a93c' }
     }
+  ],
+  parts: [
+    {
+      t: 'turned',
+      at: [0,0],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[2.8,4.9],[3.5,4.8],[3.55,4.3],[4.2,4.2],[4.25,3.8],[4.9,3.7],[5,3.45],[5.6,3.3],[6.6,2.85],[7.8,2.35]]
+    },
+    {
+      t: 'turned',
+      at: [0,0],
+      slot: 'roof2',
+      color: 'dba93c',
+      layers: [[7.75,2.42],[8.05,2.42],[8.1,2.15],[8.9,1.75],[9.1,1.85],[9.3,1.5],[10.2,1.15],[10.4,1.22],[11.4,0.78],[12.6,0.6],[13.2,0.68],[14.4,0.26],[16.2,0.1]]
+    },
+    { t: 'finial', at: [0,16.1,0], h: 1.3, kind: 'spire' },
+    {
+      t: 'turned',
+      near: 1,
+      at: [6.929096493834651,2.8701257427381734],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[1.5,0.72],[2,0.7],[2.05,0.52],[2.5,0.48],[3.1,0.3],[3.5,0.16],[4.5,0.03]]
+    },
+    {
+      t: 'turned',
+      near: 1,
+      at: [2.870125742738174,6.929096493834651],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[1.5,0.72],[2,0.7],[2.05,0.52],[2.5,0.48],[3.1,0.3],[3.5,0.16],[4.5,0.03]]
+    },
+    {
+      t: 'turned',
+      near: 1,
+      at: [-2.870125742738173,6.929096493834651],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[1.5,0.72],[2,0.7],[2.05,0.52],[2.5,0.48],[3.1,0.3],[3.5,0.16],[4.5,0.03]]
+    },
+    {
+      t: 'turned',
+      near: 1,
+      at: [-6.929096493834651,2.8701257427381743],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[1.5,0.72],[2,0.7],[2.05,0.52],[2.5,0.48],[3.1,0.3],[3.5,0.16],[4.5,0.03]]
+    },
+    {
+      t: 'turned',
+      near: 1,
+      at: [-6.929096493834652,-2.8701257427381726],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[1.5,0.72],[2,0.7],[2.05,0.52],[2.5,0.48],[3.1,0.3],[3.5,0.16],[4.5,0.03]]
+    },
+    {
+      t: 'turned',
+      near: 1,
+      at: [-2.8701257427381774,-6.929096493834649],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[1.5,0.72],[2,0.7],[2.05,0.52],[2.5,0.48],[3.1,0.3],[3.5,0.16],[4.5,0.03]]
+    },
+    {
+      t: 'turned',
+      near: 1,
+      at: [2.8701257427381752,-6.92909649383465],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[1.5,0.72],[2,0.7],[2.05,0.52],[2.5,0.48],[3.1,0.3],[3.5,0.16],[4.5,0.03]]
+    },
+    {
+      t: 'turned',
+      near: 1,
+      at: [6.929096493834649,-2.870125742738178],
+      slot: 'wall',
+      color: 'f1ece2',
+      layers: [[1.5,0.72],[2,0.7],[2.05,0.52],[2.5,0.48],[3.1,0.3],[3.5,0.16],[4.5,0.03]]
+    },
+    { t: 'steps', mass: 0, edge: 0, n: 7, w: 3, h: 1.5, out: 2.4, color: 'dcd6c8' },
+    { t: 'column', mass: 2, at: [-6,-11.1], y: 0, h: 3.4, r: 0.16, order: 'square', slot: 'wall2', color: 'a8382c' },
+    { t: 'column', mass: 2, at: [-2.65,-11.1], y: 0, h: 3.4, r: 0.16, order: 'square', slot: 'wall2', color: 'a8382c' },
+    {
+      t: 'column',
+      mass: 2,
+      at: [0.7000000000000002,-11.1],
+      y: 0,
+      h: 3.4,
+      r: 0.16,
+      order: 'square',
+      slot: 'wall2',
+      color: 'a8382c'
+    },
+    {
+      t: 'column',
+      mass: 2,
+      at: [4.050000000000001,-11.1],
+      y: 0,
+      h: 3.4,
+      r: 0.16,
+      order: 'square',
+      slot: 'wall2',
+      color: 'a8382c'
+    },
+    { t: 'statue', at: [-1,-15.6], h: 1.9, pedestal: [1.6,0.9], stone: 'f1ece2', base: 'dcd6c8', color: 'e2b33f' }
   ]
 };
-export const surfaces = {
-  "rock": {
-    "slot": "wall",
-    "graph": "stone_sandstone_raw",
-    "roughness": 0.96,
-    "metallic": 0
-  },
-  "shrine": {
-    "slot": "roof",
-    "graph": "concrete_plain",
-    "roughness": 0.96,
-    "metallic": 0
-  }
-};
 
-const width = 2310, depth = 2850;
-const samples = [
-  '18 19 23 29 55 73 97 116 152 181 208 226 241 244 231 226 221 215 182 162 131 109 95 91 85 73 61 56 48 42 39 39 35 33 28 25 21 19 17 17 17 17 18 15 17 17 15 13 11 15 18 17 15 12 11 11 9 13 13 11 12 14 14 14 12 13 13 14 13 11 11 11 11',
-  '17 18 23 32 53 72 94 120 156 181 209 226 249 263 255 252 250 237 217 205 175 139 119 112 89 75 65 60 50 44 42 38 33 32 32 28 22 18 19 19 15 13 13 15 16 15 14 13 12 13 16 17 16 12 12 12 10 11 10 9 14 18 16 12 10 11 11 13 14 13 11 13 13',
-  '16 18 22 30 49 70 94 116 153 179 216 237 250 280 268 286 286 271 249 239 211 190 168 138 98 79 70 65 52 47 43 38 36 35 33 31 23 19 20 20 16 13 15 17 17 16 15 13 12 13 14 16 17 15 15 15 13 11 9 11 15 18 16 12 10 11 12 14 15 12 10 11 12',
-  '13 17 26 34 52 69 98 126 156 184 213 231 243 257 293 296 300 288 265 248 236 232 209 183 124 103 83 69 56 47 41 39 37 35 31 27 24 23 21 20 20 22 22 20 18 17 14 14 15 15 14 15 15 15 15 15 15 13 13 15 17 15 11 8 10 15 17 15 14 12 10 10 12',
-  '16 20 29 40 53 67 87 120 153 177 206 226 249 259 295 304 317 308 301 291 268 246 207 193 168 125 105 87 60 49 46 41 36 35 29 25 24 25 25 22 22 22 21 19 16 15 15 16 16 18 18 16 16 16 16 15 15 15 16 16 15 12 10 10 13 15 16 14 13 12 11 12 13',
-  '20 25 35 46 59 69 87 110 140 158 187 220 249 265 305 325 338 345 338 326 288 260 228 205 188 170 124 116 83 63 53 48 38 33 30 27 25 24 26 26 20 16 18 17 15 13 15 15 16 18 18 16 16 17 17 16 15 18 18 16 15 13 12 13 13 13 14 14 13 12 14 16 16',
-  '26 32 41 48 58 66 92 109 130 149 187 214 231 263 301 338 364 374 380 367 327 293 265 247 226 198 160 139 117 95 70 55 42 36 35 33 31 31 30 28 21 14 13 15 14 11 12 16 17 17 16 13 14 14 15 14 14 16 16 17 17 17 15 15 15 14 15 15 13 12 14 16 16',
-  '28 28 40 49 56 66 86 103 136 148 184 211 240 260 314 359 380 389 396 387 332 312 279 270 245 225 185 165 144 124 102 86 64 53 48 40 40 38 32 27 19 15 14 13 11 11 12 15 16 15 13 12 12 13 15 14 14 14 12 11 14 16 16 17 17 16 14 15 15 14 14 16 16',
-  '25 24 36 47 54 64 79 94 130 147 180 203 246 262 299 341 382 399 405 402 366 341 317 283 290 268 230 204 155 137 126 113 93 78 51 44 38 36 29 23 20 19 18 14 14 17 15 15 16 16 15 13 13 16 15 14 13 12 11 13 15 15 16 17 17 15 14 16 16 15 15 15 14',
-  '26 28 38 42 51 58 77 87 117 139 175 199 245 268 280 305 383 410 417 426 422 417 391 386 374 364 322 285 249 189 159 153 127 102 77 71 57 43 29 25 23 23 23 18 16 16 18 20 20 20 16 15 15 18 19 15 13 12 12 14 16 14 14 13 12 12 13 15 14 14 14 12 12',
-  '36 29 33 35 44 60 67 80 107 134 169 209 237 256 273 294 361 398 413 432 466 477 482 483 482 463 428 404 343 256 182 172 162 148 131 127 101 59 33 28 25 25 25 22 22 23 23 24 23 18 15 16 16 17 18 16 16 13 11 13 14 14 13 10 9 10 12 12 12 14 14 13 14',
-  '40 31 29 29 36 47 61 77 101 128 169 200 229 243 260 287 342 379 410 438 475 502 524 531 538 516 465 437 389 336 244 215 193 182 175 170 148 105 65 52 36 29 32 32 30 29 27 25 22 16 15 16 15 14 14 15 17 15 13 14 14 14 13 11 10 12 14 13 12 14 15 15 14',
-  '36 34 32 28 29 34 52 77 102 115 149 187 209 220 243 270 336 365 392 438 469 487 512 520 533 536 501 481 430 357 276 244 216 202 184 174 153 133 98 72 56 47 40 33 33 34 31 27 25 23 22 22 20 14 13 16 18 16 17 18 15 14 16 14 12 13 15 15 15 14 14 13 12',
-  '51 40 28 23 24 25 53 77 96 110 136 159 196 203 233 260 296 334 383 424 457 476 504 515 532 538 506 494 430 381 331 299 268 225 209 199 178 151 122 101 75 62 46 40 37 37 35 31 28 23 20 20 19 17 17 20 19 18 19 19 17 16 17 15 15 14 15 14 12 13 11 10 8',
-  '65 47 28 20 22 29 42 63 89 107 112 132 191 210 234 261 295 329 376 411 435 453 477 497 526 539 527 525 506 462 420 383 340 317 275 243 201 168 127 106 91 78 56 46 42 41 39 34 30 24 22 21 21 24 24 21 20 20 19 19 20 19 18 15 12 12 13 13 11 12 11 9 9',
-  '60 58 34 29 26 30 38 50 81 96 111 133 163 192 229 247 285 315 344 370 414 428 448 469 504 529 555 564 570 574 545 501 427 383 358 305 238 199 141 110 102 88 59 44 44 42 39 37 34 33 32 27 27 29 30 28 26 23 21 16 15 17 17 14 13 12 13 13 15 14 13 13 15',
-  '123 81 69 40 31 32 35 48 66 80 100 111 154 171 210 238 265 276 302 325 350 369 411 434 483 522 550 567 582 578 591 534 463 420 351 298 236 199 147 123 102 85 64 53 48 41 41 36 37 37 35 31 29 30 29 29 27 24 22 20 18 18 18 19 16 13 16 19 19 20 21 19 20',
-  '124 106 66 51 34 30 32 37 53 67 77 98 134 156 178 207 244 254 241 269 293 325 373 429 487 533 547 568 579 583 590 535 461 412 348 299 240 205 161 130 108 91 70 62 61 56 47 42 40 38 35 32 32 29 27 28 28 26 26 27 26 23 25 26 23 21 21 22 24 25 25 24 24',
-  '110 81 50 38 32 27 27 33 45 55 72 87 114 133 162 176 199 210 223 227 268 279 310 356 461 495 552 579 593 603 590 556 500 460 403 361 308 276 233 202 159 138 94 75 62 57 50 44 42 38 34 35 35 31 29 29 29 31 32 31 29 28 28 28 27 25 25 26 28 27 27 30 28',
-  '88 67 38 36 31 26 26 31 36 46 66 80 101 121 141 155 178 188 204 217 248 262 296 350 418 466 524 567 610 612 603 595 556 540 496 460 417 383 340 305 252 221 122 90 75 58 47 44 43 39 35 35 34 31 29 29 29 31 31 29 30 30 30 30 27 27 28 30 30 28 28 28 28',
-  '63 48 38 36 33 29 28 29 31 40 62 71 88 107 129 135 157 181 197 211 240 247 280 325 379 423 504 547 595 619 611 604 595 578 547 528 484 449 405 369 312 255 216 163 94 73 63 50 44 40 36 31 29 29 29 29 28 29 30 29 29 31 32 29 28 29 30 31 31 30 28 27 28',
-  '76 61 47 38 32 29 28 28 30 36 48 63 76 89 110 119 154 177 186 206 220 237 263 277 320 356 430 486 543 571 605 618 618 616 584 549 522 487 452 420 365 322 268 216 187 140 94 73 52 48 43 31 31 32 28 29 31 30 30 29 30 32 32 27 27 30 33 33 32 30 29 28 27',
-  '102 91 68 45 32 28 26 26 31 35 43 54 62 74 100 110 141 165 189 203 216 224 245 252 266 296 372 424 490 534 593 608 611 619 595 556 510 487 451 426 383 348 308 270 237 202 160 98 119 94 65 62 47 35 34 34 34 32 31 31 32 34 34 32 32 31 32 35 34 31 30 29 26',
-  '113 113 84 50 31 28 25 25 28 34 40 50 58 67 88 100 119 146 175 189 208 219 233 244 261 290 349 389 449 497 562 584 605 598 579 556 515 502 467 431 386 359 325 297 274 232 209 177 169 162 142 129 119 92 40 35 34 33 34 34 34 34 34 35 35 31 31 32 34 31 31 29 28',
-  '112 109 84 61 38 30 27 26 27 31 38 45 53 60 72 85 108 132 158 176 200 206 211 233 266 294 329 351 399 449 516 541 563 573 568 554 530 506 494 475 423 379 348 321 302 272 246 221 206 188 175 174 172 138 92 92 48 39 39 35 33 33 33 32 32 32 33 33 32 32 33 32 30',
-  '104 99 79 65 38 28 27 25 27 30 35 40 47 56 69 85 109 117 151 170 184 190 203 229 269 298 324 340 382 431 494 521 545 569 563 554 547 534 504 486 452 420 373 361 329 296 269 242 231 208 190 191 187 176 149 129 81 63 43 40 35 34 33 32 31 33 34 34 33 32 33 31 30',
-  '94 92 77 52 30 24 23 21 25 28 31 34 39 49 67 80 105 113 125 146 164 175 199 230 274 305 332 350 390 433 488 516 548 573 572 569 569 546 518 492 467 450 419 400 378 325 293 254 249 225 207 200 193 180 156 115 102 69 50 45 40 34 34 32 31 32 35 35 33 31 31 30 30',
-  '95 86 44 28 24 20 21 18 20 24 25 25 31 37 57 68 80 90 107 121 147 167 194 232 279 313 341 360 397 434 479 509 546 577 589 596 569 556 529 511 488 474 453 428 414 378 335 289 264 249 237 209 191 172 160 136 113 82 63 55 44 38 35 32 32 34 37 37 35 33 31 31 31',
-  '83 73 39 28 24 19 17 18 21 24 25 24 25 32 51 60 67 78 88 117 148 170 197 234 282 317 352 377 416 449 491 519 552 579 590 590 567 555 529 509 504 497 470 442 413 386 365 313 280 262 254 214 194 173 157 145 121 95 83 65 50 41 35 32 32 35 36 35 33 33 32 29 30',
-  '71 54 34 29 28 22 17 19 20 23 27 26 25 30 46 55 62 70 75 105 139 163 204 241 287 320 363 395 435 463 502 526 557 582 588 578 554 543 539 530 519 515 487 467 437 408 394 340 295 275 262 221 206 187 178 162 147 120 107 85 66 52 40 35 33 34 35 33 33 32 29 29 31',
-  '51 37 34 33 30 27 25 23 19 21 23 26 30 32 39 46 59 64 64 86 113 130 176 212 280 327 368 399 444 474 517 541 567 588 585 570 561 556 537 535 529 521 513 474 451 419 398 362 311 288 281 245 225 219 206 190 173 147 125 103 84 63 49 40 40 44 44 39 37 32 31 30 31',
-  '41 36 34 33 34 32 26 23 21 24 23 26 30 33 37 40 46 52 56 58 76 95 136 182 271 325 365 396 443 484 528 550 575 590 590 572 559 558 540 534 533 527 510 487 449 424 410 370 334 314 301 276 264 252 235 218 190 158 124 103 91 66 51 44 45 51 57 59 62 50 37 30 31',
-  '48 36 33 33 31 30 26 22 23 24 23 24 30 33 37 37 38 44 48 51 57 75 112 150 241 287 333 361 414 468 517 542 584 609 599 583 571 564 551 540 531 526 517 499 465 423 410 385 356 329 319 309 300 272 250 238 194 165 122 103 91 67 55 51 53 71 85 90 87 65 42 32 31',
-  '60 45 35 32 32 33 30 26 23 26 26 26 29 32 33 33 35 38 42 47 56 58 79 101 156 196 237 280 352 418 469 519 560 574 605 600 596 585 568 555 541 535 529 517 506 484 447 420 394 361 348 342 329 288 263 242 217 148 117 104 89 67 57 51 52 67 89 91 84 71 51 35 30',
-  '80 62 46 42 34 33 28 25 24 27 32 31 27 27 29 29 31 31 34 42 48 51 65 80 93 124 195 236 297 370 439 463 527 553 578 602 602 599 582 568 558 550 539 529 520 511 496 451 424 403 374 346 333 302 269 234 202 150 120 106 94 78 70 58 48 53 83 90 84 69 54 40 38',
-  '124 95 79 64 37 33 26 22 24 27 29 26 24 24 27 28 30 31 37 43 44 52 61 59 80 102 150 184 248 358 416 432 468 501 552 575 597 602 601 590 572 565 552 540 535 524 517 484 440 427 409 373 336 287 265 211 183 158 129 112 106 92 82 68 58 66 81 84 81 69 58 49 46',
-  '145 126 121 88 38 36 29 25 25 25 24 24 24 25 26 27 31 33 43 47 48 52 58 58 67 81 121 163 207 231 375 390 412 438 499 535 581 610 616 618 596 578 568 561 547 542 526 498 462 419 407 380 334 280 228 192 178 149 128 122 115 99 92 77 72 95 101 94 90 90 84 72 64',
-  '173 158 172 171 86 40 38 32 26 23 21 23 24 27 27 28 28 30 40 45 49 54 58 63 69 78 104 134 178 195 191 272 353 397 431 495 554 622 619 618 601 587 590 583 574 546 531 494 486 440 386 355 327 273 208 193 178 142 131 128 122 115 111 98 103 114 110 109 113 120 123 117 116',
-  '199 203 180 155 115 69 31 25 23 21 21 23 25 27 31 30 28 33 41 46 46 48 61 64 62 75 104 123 154 172 193 229 296 346 399 469 527 581 618 622 608 597 589 588 577 540 525 494 489 432 381 350 323 275 216 201 184 153 140 133 133 141 142 135 134 130 123 125 131 147 152 148 149',
-  '213 212 187 149 98 60 24 19 18 19 20 22 25 26 29 29 30 33 38 40 44 51 67 67 65 79 111 123 133 153 181 203 237 290 367 431 511 577 607 608 607 598 579 579 560 524 507 479 469 421 380 343 318 271 241 203 191 163 151 146 151 160 165 157 150 146 147 149 156 173 181 181 180',
-  '222 213 178 130 67 40 26 22 20 19 21 23 23 24 28 29 31 33 33 37 47 55 60 63 67 74 101 119 134 139 165 185 197 219 316 413 468 525 582 607 583 580 578 566 546 514 494 467 446 421 384 339 316 271 243 208 192 173 167 168 177 183 183 176 161 167 171 183 191 202 218 222 227',
-  '212 190 130 74 38 34 26 22 21 22 22 22 22 23 27 28 30 33 34 37 46 51 54 61 74 83 89 91 110 127 125 153 184 198 287 379 418 466 509 532 554 567 571 557 539 510 489 450 427 401 371 344 324 273 232 201 189 176 173 178 186 195 198 192 181 184 187 194 206 223 229 225 225',
-  '165 105 67 48 32 30 23 21 21 21 21 20 20 22 25 26 28 32 36 39 45 52 59 64 77 80 78 82 94 106 112 139 168 188 245 291 372 396 429 458 506 533 556 562 539 512 487 445 422 396 373 336 323 282 236 203 187 181 180 187 196 205 207 202 195 198 202 208 214 225 221 213 213',
-  '57 44 35 30 25 25 24 22 21 20 18 18 19 21 24 24 27 31 37 39 45 53 60 65 74 81 83 89 98 101 106 119 125 157 189 212 250 271 312 361 406 467 523 535 530 507 485 459 436 399 375 343 330 305 272 217 211 201 199 207 214 225 226 215 198 192 197 203 204 207 203 201 201',
-  '31 31 28 26 24 24 21 19 20 20 19 18 19 19 22 25 27 30 33 35 41 49 55 65 76 79 80 88 91 89 96 109 123 133 161 170 200 229 300 324 367 436 491 515 517 505 493 460 435 397 376 353 338 335 289 244 229 225 221 220 231 241 239 219 197 190 185 188 191 192 192 193 192',
-  '29 23 24 23 20 19 18 16 18 19 19 18 17 19 23 27 28 28 33 35 41 45 54 64 74 73 78 81 82 83 85 99 120 128 150 165 197 222 260 298 352 407 457 496 515 500 484 452 421 389 362 354 350 336 308 278 257 251 245 242 249 255 251 231 211 193 184 182 181 185 191 191 190',
-  '23 16 19 21 18 15 16 16 16 19 18 17 15 16 22 24 26 28 30 33 37 39 44 54 61 66 70 70 71 77 81 86 102 111 120 148 174 216 253 276 335 372 439 473 496 486 477 444 418 389 376 361 373 375 340 301 290 278 268 258 254 254 253 243 223 196 188 186 183 183 186 189 195',
-  '18 15 17 21 20 17 16 16 15 17 18 18 16 17 19 22 25 26 30 34 36 37 41 48 55 58 62 64 67 68 66 70 88 97 112 127 161 180 229 274 310 352 411 453 467 472 456 438 422 400 388 390 406 391 378 341 307 294 282 266 258 253 248 235 220 202 197 193 187 186 184 192 206',
-  '18 17 19 20 20 17 15 14 14 16 19 19 19 18 20 22 25 25 29 34 36 36 38 41 47 50 56 62 64 62 60 63 69 80 102 114 134 159 186 233 282 318 379 417 458 461 453 446 417 390 386 392 396 395 387 375 362 305 287 274 264 254 246 235 224 211 209 197 193 190 190 197 212',
-  '17 19 23 22 19 18 15 14 13 16 18 18 19 19 18 18 22 24 27 30 32 33 32 35 40 45 53 58 61 59 58 59 62 68 81 99 125 146 160 150 225 305 345 397 418 456 453 432 425 397 378 370 371 377 383 375 360 324 305 288 274 261 251 238 229 224 222 210 200 196 200 210 221',
-  '19 19 20 19 18 18 17 15 14 15 17 17 18 18 17 16 17 21 28 29 29 26 29 34 36 39 43 49 55 56 54 55 59 61 69 87 105 123 145 167 203 249 314 369 426 458 452 441 426 398 379 364 359 359 368 376 369 345 331 301 284 272 262 247 236 234 233 217 206 205 210 220 234',
-  '24 20 18 18 18 17 17 16 16 16 16 15 14 17 17 17 17 22 27 31 29 28 30 33 35 36 40 46 49 49 49 52 55 54 60 70 90 111 132 152 199 227 255 318 368 430 433 432 424 406 387 359 349 349 359 384 378 369 347 310 293 281 274 261 251 245 240 223 213 216 223 235 244',
-  '39 29 21 20 22 21 16 16 15 15 14 13 13 15 17 17 19 21 20 24 30 29 29 31 33 30 33 36 40 39 43 47 51 52 56 62 80 100 122 133 162 168 195 242 295 338 389 423 418 389 372 345 336 328 335 362 381 379 367 344 328 303 292 283 279 264 251 237 232 239 245 251 260',
-  '62 49 35 29 23 20 14 16 17 14 13 13 13 13 15 17 19 20 21 27 27 26 25 26 29 29 29 31 36 36 37 41 48 50 53 57 72 92 111 116 113 119 108 201 246 299 353 386 376 370 356 332 321 311 319 348 386 380 369 358 345 319 299 285 283 267 250 243 251 266 274 275 280',
-  '87 75 58 45 26 19 15 14 15 12 13 13 14 13 14 15 17 19 22 25 24 23 23 23 27 30 30 31 34 35 38 39 44 47 51 55 64 77 91 100 103 105 101 178 203 262 295 340 355 353 347 334 320 310 306 318 323 370 373 368 350 328 304 282 276 261 251 253 266 293 305 312 317',
-  '87 79 71 55 24 16 14 14 14 13 13 14 15 16 16 16 17 20 21 21 20 20 22 22 24 28 32 31 34 35 34 36 39 41 45 51 61 65 75 84 91 104 110 101 184 241 272 306 329 325 327 323 314 295 294 299 309 359 411 402 389 332 298 276 267 258 259 269 277 302 328 339 349',
-  '88 79 66 48 24 18 14 15 15 15 14 16 16 16 16 15 16 18 21 21 21 20 22 23 23 25 28 30 31 30 32 33 35 38 42 44 50 57 65 75 86 94 100 113 157 215 268 295 294 295 297 295 293 289 290 300 307 335 379 386 389 368 325 280 267 263 265 272 285 317 338 360 369',
-  '96 84 57 39 23 16 14 15 15 14 16 17 18 17 16 15 16 19 19 20 21 21 20 19 22 24 26 27 29 30 31 31 31 34 38 41 47 53 55 57 72 87 95 121 137 202 258 271 272 266 264 269 274 273 278 297 312 331 358 379 379 371 346 306 287 282 286 292 304 328 346 377 388',
-  '76 62 47 35 18 13 14 14 13 14 16 16 18 18 18 17 17 17 17 18 18 18 18 19 21 24 26 25 25 27 27 24 26 31 36 39 46 48 46 46 54 67 84 111 130 203 249 258 253 243 246 248 251 257 267 285 304 327 340 358 358 350 343 327 311 305 310 316 324 340 359 379 382',
-  '47 38 30 23 15 13 13 12 13 15 15 15 15 15 17 18 17 17 17 17 19 18 18 19 20 22 25 25 23 23 23 23 25 31 36 37 41 41 38 39 46 55 74 99 117 156 219 234 231 228 231 237 240 248 262 280 297 317 336 347 349 350 351 345 332 320 322 331 339 351 363 375 375',
-  '29 26 18 12 11 13 13 13 16 16 16 16 13 12 13 15 14 15 17 17 19 18 18 18 20 22 23 24 23 22 22 22 24 29 33 34 37 38 36 36 44 51 68 77 100 140 173 218 217 220 225 233 237 246 263 295 308 329 347 359 364 368 368 362 344 329 332 337 348 359 364 374 377',
-  '15 14 13 12 11 12 15 15 15 16 15 14 12 12 11 11 11 14 15 16 17 17 17 18 19 18 19 19 21 21 21 21 22 24 30 28 30 30 28 31 37 45 55 77 94 128 161 212 211 215 219 225 233 259 294 330 356 380 391 399 412 404 396 387 369 347 337 334 345 358 359 374 391',
-  '15 13 13 12 11 14 16 16 12 11 10 9 10 13 13 12 11 13 15 15 16 17 18 17 17 18 20 20 19 20 22 21 22 24 25 26 29 28 26 27 35 39 42 46 58 62 171 203 201 209 214 222 231 270 303 326 346 375 380 411 423 420 411 389 369 348 341 338 339 345 362 388 403',
-  '14 12 12 14 14 16 17 15 11 11 12 11 11 11 11 10 12 15 14 14 15 16 17 17 16 19 20 20 18 18 19 20 20 22 23 26 29 28 26 26 28 28 30 39 42 86 126 170 181 196 204 210 214 235 269 313 350 372 387 404 418 420 409 392 370 347 339 332 330 338 360 391 406',
-  '10 10 13 13 13 13 15 12 14 16 25 26 25 21 14 12 15 15 14 14 15 15 15 14 16 17 19 18 15 15 18 18 18 20 21 20 21 22 22 20 20 21 26 40 49 72 93 136 151 167 176 186 198 215 233 279 307 339 366 397 409 412 404 387 371 347 334 322 318 321 329 354 376',
-  '9 9 10 10 11 11 11 11 17 24 33 38 41 36 23 20 17 16 15 15 16 14 13 13 13 16 16 15 14 15 18 19 18 19 20 19 19 20 19 17 19 23 26 34 42 58 76 111 124 134 143 160 181 197 209 233 254 290 324 373 392 412 414 402 382 354 338 322 312 313 320 338 351',
-  '9 10 11 13 14 13 7 10 19 27 41 54 60 47 31 23 19 17 17 17 17 15 14 14 15 14 13 13 14 16 20 21 20 20 20 20 20 18 18 17 18 21 25 29 36 44 54 70 85 110 124 145 156 166 178 191 230 286 311 341 364 400 412 402 390 364 346 326 313 309 314 322 332',
-  '9 11 14 16 20 20 11 11 21 36 54 69 72 61 39 28 23 21 20 21 19 17 15 17 17 16 15 14 15 15 18 19 20 20 20 20 20 18 17 16 15 18 22 24 27 30 34 42 53 70 82 104 115 135 141 139 146 181 218 250 301 360 377 388 382 354 339 324 318 312 310 312 318',
-  '8 13 22 20 18 19 21 24 42 56 69 78 73 62 42 32 26 23 22 23 21 19 19 20 20 19 18 15 13 13 15 18 19 21 21 20 19 18 18 17 16 18 22 22 24 26 29 31 36 41 49 72 99 116 116 114 123 154 194 242 285 329 350 365 359 344 334 325 320 316 313 308 310',
-  '5 12 22 17 12 20 38 47 58 82 93 91 83 72 53 42 34 29 24 21 19 20 19 19 20 21 19 17 15 14 15 17 20 21 21 19 18 18 18 18 18 20 22 24 23 25 27 29 29 30 38 52 67 81 82 89 98 111 150 239 287 330 362 369 357 343 333 320 317 319 317 315 319',
-  '4 11 16 16 21 34 59 78 103 125 123 119 123 108 81 64 47 37 27 23 21 20 19 19 20 21 19 17 15 15 16 18 20 19 18 15 16 17 18 18 18 19 20 21 20 22 26 28 26 28 33 41 47 49 55 63 69 90 120 149 197 218 237 276 338 364 342 334 324 314 313 319 322',
-  '4 13 27 33 39 57 93 110 125 135 135 145 151 142 101 78 62 48 36 31 24 21 22 22 21 21 19 17 16 16 17 18 19 19 17 15 18 18 18 19 18 19 20 20 20 22 25 27 25 25 29 35 36 40 46 53 65 75 85 111 135 153 190 242 315 332 351 352 340 320 313 316 321',
-  '1 12 34 43 47 64 96 108 116 120 125 132 144 141 140 129 67 48 44 40 28 27 24 23 22 21 20 18 17 16 17 17 17 17 17 18 20 18 20 23 21 20 19 20 20 20 21 24 24 23 27 27 25 30 36 45 48 54 67 78 107 129 151 208 248 262 345 359 349 333 324 320 326',
-].map(row => row.split(' ').map(Number));
-
-const clamp = x => Math.min(1, Math.max(0, x));
-function height(x,z) {
-  const n = samples.length-1;
-  const u = clamp(.5+x/width)*n, v = clamp(.5+z/depth)*n;
-  const i = Math.min(n-1,Math.floor(u)), j = Math.min(n-1,Math.floor(v));
-  const lerp = row => row[i] + (row[i+1]-row[i])*(u-i);
-  return lerp(samples[j])*(1-v+j) + lerp(samples[j+1])*(v-j);
-}
-
-// Blend continuous colours in world space. Two rotated, differently sized
-// value-noise lattices soften the effects of height and local exposure.
-function grain(x,z) {
-  const hash=(a,b)=>{
-    let h=Math.imul(a,0x9e3779b1)^Math.imul(b,0x85ebca77);
-    h=Math.imul(h^(h>>>16),0x7feb352d);
-    h=Math.imul(h^(h>>>15),0x846ca68b);
-    return ((h^(h>>>16))>>>0)/2147483648-1;
-  };
-  const i=Math.floor(x), j=Math.floor(z);
-  const smooth=t=>t*t*(3-2*t);
-  const u=smooth(x-i), v=smooth(z-j);
-  const row=k=>hash(i,k)*(1-u)+hash(i+1,k)*u;
-  return row(j)*(1-v)+row(j+1)*v;
-}
-function cover(x,z,scale) {
-  const u=x/scale,v=z/scale;
-  return .7*grain(.84*u+.54*v+31,.84*v-.54*u-9)
-    +.3*grain(1.65*u-2.07*v-14,2.07*u+1.65*v+23);
-}
-function mix(a,b,t) {
-  const from=typeof a==='string'?rgb(a):a, to=typeof b==='string'?rgb(b):b;
-  return from.map((v,i)=>v+(to[i]-v)*clamp(t));
-}
-
-// The cap and skirt meet the same boundary vertices as the relief.
-function relief(out,d,base,ground,surface) {
-  const n = [16,36,72,144][d];
-  const face = (a,b,c) => {
-    const x=(a[0]+b[0]+c[0])/3, y=(a[1]+b[1]+c[1])/3+site.elevation, z=(a[2]+b[2]+c[2])/3;
-    // Triangle sizes vary at breaklines. Normalize by the projected area of this face.
-    const dx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]);
-    const dz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
-    const slope=Math.hypot(dx,dz)/Math.abs((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]));
-    const [slot,color]=surface(x,y,z,slope);
-    const baseColor=typeof color==='string'?rgb(color):color;
-    const tone=mix('526638','9c9081',clamp((slope-.18)*1.7));
-    const weight=/water|river|lake|foam|sea|surf|building|beacon/i.test(slot)?0:0.235*clamp((.84-Math.max(...baseColor))/.36);
-    tri(out,slot,a,b,c,mix(baseColor,tone,weight));
-  };
-  const rows = Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>{
-    const x=width*(i/n-.5), z=depth*(j/n-.5);
-    return [x,ground(x,z,height(x,z))-site.elevation,z];
-  }));
-  // Compare both possible diagonals with a fresh center sample of the source
-  // elevation field. Add a center vertex only where neither diagonal resolves the shape.
-  // Boundary samples are unchanged, so the terrain skirt shares all of its edge vertices.
-  const cells=[], limit=[84,348,2188,10176][d];
-  const tolerance=Math.max(.015,Math.min(width,depth)/n*.009);
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-    const a=rows[j][i],b=rows[j+1][i],c=rows[j+1][i+1],e=rows[j][i+1];
-    const x=(a[0]+c[0])*.5,z=(a[2]+c[2])*.5;
-    const y=ground(x,z,height(x,z))-site.elevation;
-    const ac=Math.abs(y-(a[1]+c[1])*.5), be=Math.abs(y-(b[1]+e[1])*.5);
-    cells.push({a,b,c,e,x,y,z,ac,be,error:Math.min(ac,be)});
-  }
-  cells.sort((a,b)=>b.error-a.error);
-  for(const [j,{a,b,c,e,x,y,z,ac,be,error}] of cells.entries()){
-    if(j<limit && error>tolerance){
-      const m=[x,y,z];face(a,b,m);face(b,c,m);face(c,e,m);face(e,a,m);
-    }else if(ac<be){face(a,b,c);face(c,e,a);}
-    else{face(a,b,e);face(b,c,e);}
-  }
-  const floor=base-site.elevation, center=[width*.0173,floor,depth*.0237], bed=Object.keys(surfaces)[0];
-  const edge=(a,b)=>{
-    const u=[a[0],floor,a[2]],v=[b[0],floor,b[2]],col=rgb(bedColor);
-    tri(out,bed,a,b,v,col);tri(out,bed,a,v,u,col);tri(out,bed,u,v,center,col);
-  };
-  for(let i=0;i<n;i++){
-    edge(rows[0][i],rows[0][i+1]);edge(rows[i][n],rows[i+1][n]);
-    edge(rows[n][i+1],rows[n][i]);edge(rows[i+1][0],rows[i][0]);
-  }
-}
-
-const fade=(x,z)=>clamp(Math.min(.5-Math.abs(x)/width,.5-Math.abs(z)/depth)*14);
-const bell=(x,z,sx,sz)=>Math.exp(-Math.pow(x/sx,2)-Math.pow(z/sz,2));
-
-const bedColor='615853';
-
-// Sealed profiles. Rings run clockwise on the plan, from floor to cap.
-function solid(out,slot,rings,pigment) {
-  const a=rings[0], b=rings[rings.length-1];
-  const middle=r=>[0,1,2].map(i=>r.reduce((s,p)=>s+p[i],0)/r.length);
-  const lo=middle(a),hi=middle(b),n=a.length;
-  const color=(i,j)=>typeof pigment==='function'?pigment(i,j):rgb(pigment);
-  for(let i=0;i<n;i++){
-    const k=(i+1)%n;
-    tri(out,slot,lo,a[i],a[k],color(i,-1));
-    tri(out,slot,hi,b[k],b[i],color(i,rings.length-1));
-    for(let j=0;j<rings.length-1;j++){
-      const u=rings[j],v=rings[j+1],tone=color(i,j);
-      tri(out,slot,u[i],v[i],v[k],tone);
-      tri(out,slot,u[i],v[k],u[k],tone);
-    }
-  }
-}
-
-// Profile tuples are [height, half width, half depth, local x, local z].
-function block(out,slot,x,z,angle,profile,col){
-  const c=Math.cos(angle),s=Math.sin(angle);
-  const rings=profile.map(([y,w,h,l=0,t=0])=>[[-w,-h],[w,-h],[w,h],[-w,h]].map(([a,b])=>[x+c*(a+l)-s*(b+t),y,z+s*(a+l)+c*(b+t)]));
-  solid(out,slot,rings,col);
-}
-
-function pillar(out,slot,x,z,n,profile,col,rot=0) {
-  solid(out,slot,profile.map(([y,rx,rz=rx,dx=0,dz=0])=>Array.from({length:n},(_,k)=>{
-    const a=Math.PI*2*k/n+rot;
-    return [x+dx+rx*Math.cos(a),y,z+dz+rz*Math.sin(a)];
-  })),col);
-}
-
-function ground(x,z,h) {
-  const f=fade(x,z);
-  const furrows=cover(x+width*4.433,z,width*.034)+.42*cover(z,x,width*.011);
-  let y=h+f*furrows*8.09;
-  const u=x-(32.08),v=z-(39.58),r=Math.hypot(u,v);
-  const core=bell(u,v,300,300);
-  y+=(100)*core;
-  y=Math.min(y,722-.05*r*core);
-
-  
-  return y;
-}
-
-export function build(out,d){
-  relief(out,d,-22,ground,(x,y,z,slope)=>{
-    const broad=cover(x,z,width*.101),fine=cover(z,x,width*.026);
-    const band=.49+.42*broad+.35*fine+.21*((y-1)/621-.5);
-    const index=clamp(.52+.32*broad+.25*fine+.36*cover(x,z,width*.055));
-    const grass=mix('214027','6b904e',band);
-    const cliff=mix('615853','d5c6a9',index);
-    const bare=clamp((slope-0.42)*3.6+.29*fine+.22*broad + clamp(.5+(y-682)/87.0));
-    let col=mix(grass,cliff,bare);
-    
-    
-    return ['rock',col];
-  });
-  const h=722-site.elevation;
-  block(out,'shrine',32,40,.25,[[h-64,19,14],[h+.7,19,14]],'c7b491');
-  pillar(out,'shrine',32,40,[8,12,20,24][d],[[h,9],[h+3,8],[h+4,6],[h+9,4.5],[h+11,5],[h+18,1.5],[h+22,.24]],'e5b84e');
-  if(d)for(let k=-1;k<=1;k+=2)pillar(out,'shrine',32+12*k,40+3*k,8,[[h+.6,2],[h+4,2],[h+9,.2]],'ebc258');
-}
-
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

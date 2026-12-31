@@ -456,7 +456,7 @@ function draw(sink,level){
   for(let i=0;i<=n;i++)strip(F,u+width*(i/n-.5),y,i%5?.042:.083,ht-.08,depth-.035,depth+.035,black,'joinery')
  }
  {
-   const m=[7,13,24,42][level],n=[8,14,25,40][level],length=(w-d)/2
+   const n=[6,14,25,40][level],length=(w-d)/2
    const profile=(a,add=0)=>{
     const r=max(.14,(d*.5+.25+add)*cos(a)),y=H-.15+(53+add)*sin(a)
     return Array.from({length:2*n+2},(_,k)=>{
@@ -467,20 +467,73 @@ function draw(sink,level){
    const skin=(a,b,color,slot='cap')=>{
     for(let i=0;i<a.length;i++){let j=(i+1)%a.length;quad4(out,slot,a[i],a[j],b[j],b[i],color)}
    }
-   stage(.11,()=>{
-     for(let j=0;j<m;j++)skin(profile(j*PI/2/m),profile((j+1)*PI/2/m),shade(roof,j%2?.955:1))
-     fan(out,'cap',profile(PI/2),roof)
-     const a=profile(0);fan(out,'cap',a.reverse(),shade(roof,.58))
-   })
-   for(let i=1;i<9;i++)stage(.75,()=>{
-     let t=i*PI/18
-     skin(profile(t-.006,.58),profile(t+.006,.58),shade(silver,.75),'stone')
-   })
-   const span=level===1?22:60
-   if(level)for(let k=1;k<span;k++)stage(4.2,()=>{
-     const x=length*(k*2/span-1),V=(j,s)=>[x+.175*s,H-.11+53.28*sin(PI*j/(2*m)),(d*.5+.6)*cos(PI*j/(2*m))]
-     for(let j=0;j<m*2;j++)quad4(out,'stone',V(j,-1),V(j,1),V(j+1,1),V(j+1,-1),shade(silver,.84))
-   })
+   if(level<3){
+    // Cut the eight horizontal trim bands and folded transverse ribs into
+    // the vault skin. Adjacent panels share the folds, including at both
+    // rounded ends. This avoids hanging trim sheets and reserves space for
+    // intact wall, door and foundation components at the smaller budgets.
+    stage(.11,()=>{
+     const count=[0,9,59][level],stations=[];
+     for(let i=1;i<=count;i++){
+      const x=length*(1-2*i/(count+1));
+      stations.push([x+.175,0],[x,1],[x-.175,0]);
+     }
+     const trace=(t)=>{
+      const ring=profile(t);
+      const seam=(s)=>stations.map(([x,h])=>[
+       s*x,ring[0][1]+h*.32*sin(t),-s*(ring[0][2]+h*.35*cos(t))
+      ]);
+      return [...ring.slice(0,n+1),...seam(1),...ring.slice(n+1),...seam(-1)];
+     };
+     const finish=(ring,underside)=>{
+      const stride=n+1+stations.length,color=underside?shade(roof,.58):roof;
+      for(let offset of [0,stride]){
+       const half=ring.slice(offset,offset+n+1);
+       fan(out,'cap',underside?half.reverse():half,color);
+      }
+      const left=ring.slice(n,stride+1);
+      const right=[...ring.slice(stride+n),ring[0]].reverse();
+      for(let i=0;i<left.length-1;i++){
+       const panel=[left[i],left[i+1],right[i+1],right[i]];
+       quad4(out,'cap',...(underside?panel.reverse():panel),color);
+      }
+     };
+     let previous=trace(0);
+     finish(previous,true);
+     const connect=(t,band,j)=>{
+      const next=trace(t),stride=n+1+stations.length;
+      for(let i=0;i<previous.length;i++){
+       const k=(i+1)%previous.length,index=i%stride-n-1;
+       const fold=index>=0&&index%3<2;
+       const color=band?shade(silver,.75):fold?shade(silver,.84):shade(roof,j%2?.955:1);
+       quad4(out,band||fold?'stone':'cap',previous[i],previous[k],next[k],next[i],color);
+      }
+      previous=next;
+     };
+     for(let j=1;j<9;j++){
+      connect(j*PI/18-.006,false,j-1);
+      connect(j*PI/18+.006,true,j);
+     }
+     connect(PI/2,false,8);
+     finish(previous,false);
+    });
+   }else{
+    const m=42;
+    stage(.11,()=>{
+      for(let j=0;j<m;j++)skin(profile(j*PI/2/m),profile((j+1)*PI/2/m),shade(roof,j%2?.955:1))
+      fan(out,'cap',profile(PI/2),roof)
+      const a=profile(0);fan(out,'cap',a.reverse(),shade(roof,.58))
+    })
+    for(let i=1;i<9;i++)stage(.75,()=>{
+      let t=i*PI/18
+      skin(profile(t-.006,.58),profile(t+.006,.58),shade(silver,.75),'stone')
+    })
+    const span=60
+    for(let k=1;k<span;k++)stage(4.2,()=>{
+      const x=length*(k*2/span-1),V=(j,s)=>[x+.175*s,H-.11+53.28*sin(PI*j/(2*m)),(d*.5+.6)*cos(PI*j/(2*m))]
+      for(let j=0;j<m*2;j++)quad4(out,'stone',V(j,-1),V(j,1),V(j+1,1),V(j+1,-1),shade(silver,.84))
+    })
+   }
  }
 
 
@@ -560,7 +613,7 @@ function draw(sink,level){
   let n=main&&bayCount?bayCount:clamp(round(W/(plain?6.51:modern?3.9:has('j')?3.02:3.58)),1,101)
   const bay=W/n,ribbon=has('w'),cw=min(bay*(plain?.24:ribbon?.966:modern?.802:has('a')?.565:.45),plain?1.7:ribbon?7.5:modern?4.6:2.48),ch=wallFrame*(plain?.32:modern?.649:has('a')?.645:.546)
   const eave=roofType==='f'?.21:.13
-  stage(2.92+offset,()=>strip(F,W/2,H-.29,W+.065,.295+eave,-.08,.19,stone))
+  if(level>0||W>65)stage(2.92+offset,()=>strip(F,W/2,H-.29,W+.065,.295+eave,-.08,.19,stone))
   stage(5.64+offset,()=>strip(F,W/2,-1.7,W+.04,2.23,-.09,.107,plinth,'sill'))
   if(level>0){
    stage(8.76+offset,()=>strip(F,W/2,H-.44,W+.039,.101,-.063,.129,shade(stone,.83)))

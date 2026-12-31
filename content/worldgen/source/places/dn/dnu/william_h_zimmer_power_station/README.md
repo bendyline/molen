@@ -1,11 +1,7 @@
 # William H. Zimmer Power Station
 
-Historical coal plant interpretation with a tall stack, broad hall and hyperbolic cooling tower.
+The William H. Zimmer power station on the Ohio River at Moscow: a large natural-draught cooling tower, a tall stack, a high boiler house over long lower halls, coal silos and sloping conveyor bridges. It closed in 2022.
 
-Qualla william-h-zimmer-power-station-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnu/william_h_zimmer_power_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=william_h_zimmer_power_station`.
-
-## Exterior revision
-
-Light grey halls beside the tapered cooling tower and stack. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnu/william_h_zimmer_power_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=william_h_zimmer_power_station`.

@@ -1,11 +1,7 @@
 # Soho Foundry
 
-Long brick canal works with clerestory roofs and a taller arched-window assembly range.
+Soho Foundry in Smethwick, the Boulton and Watt works later used by Avery: the brick front on Foundry Lane with a tall stone portico of plain columns under a tiled roof, the carriage arch lettered Soho Foundry behind it and ranges of large-paned windows.
 
-Qualla soho-foundry-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/soho_foundry/models/generate.mjs`, then import and rebuild runtime levels with `--ids=soho_foundry`.
-
-## Exterior revision
-
-Red brick factory wall punctuated by small openings along the canal. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/soho_foundry/models/generate.mjs`, then import and rebuild runtime levels with `--ids=soho_foundry`.

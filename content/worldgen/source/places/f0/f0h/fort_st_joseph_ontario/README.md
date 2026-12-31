@@ -1,11 +1,7 @@
 # Fort St. Joseph (Ontario)
 
-Fort St. Joseph (Ontario) — low excavated walls and isolated chimney foundations on St Joseph Island.
+The ruins of Fort St. Joseph on St. Joseph Island: rectangles of low flat fieldstone foundations in grass, squared heaps of masonry from old hearths, one standing stone chimney and a flagpole with the Union Flag.
 
-Qualla fort-st-joseph-ontario-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f0/f0h/fort_st_joseph_ontario/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_st_joseph_ontario`.
-
-## Exterior revision
-
-Very low exposed foundations form rectangular outlines. Larger rough squared stone blocks and two isolated taller buttress-like stumps project above the grassy enclosure. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f0/f0h/fort_st_joseph_ontario/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_st_joseph_ontario`.

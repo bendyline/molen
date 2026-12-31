@@ -1,11 +1,7 @@
 # Saruhashi Bridge
 
-Wooden bridge on stepped cantilever brackets with small protective gables.
+Saruhashi: the timber bridge carried on four tiers of cantilever beams from each cliff, every tier end under its own little dark roof, with a gently arched deck and pale wooden railings. Tier spacing and sizes are estimated from photographs; the smoothed terrain fills the gorge and hides the lower tiers.
 
-Qualla saruhashi-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/saruhashi_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=saruhashi_bridge`.
-
-## Exterior revision
-
-Pale unpainted rails above much darker projecting timber brackets. Several little black roof strips cover the projecting courses. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/saruhashi_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=saruhashi_bridge`.

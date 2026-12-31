@@ -1,11 +1,7 @@
 # Old State Capitol State Historic Site
 
-Old State Capitol State Historic Site — Warm stone, pale classical columns, low dark gables and a light columned drum supporting a distinct red dome.
+The former Illinois state house in Springfield: a brown sandstone Greek Revival building with four-column Doric porticoes, a white columned drum and a dark red dome.
 
-Qualla old-state-capitol-state-historic-site-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dp/dp0/old_state_capitol_state_historic_site/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_state_capitol_state_historic_site`.
-
-## Exterior revision
-
-Warm stone, pale classical columns, low dark gables and a light columned drum supporting a distinct red dome. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dp/dp0/old_state_capitol_state_historic_site/models/generate.mjs`, then import and rebuild runtime levels with `--ids=old_state_capitol_state_historic_site`.

@@ -1,11 +1,7 @@
 # Tada Shrine
 
-Tada Shrine — timber main sanctuary with a projecting veranda and broad forest-green eaves.
+Tada Shrine in Kawanishi: a dark timber hall on a railed veranda under a deep, curving reddish-brown bark roof whose porch reaches out over the stair, with white lanterns and a stone fence in front.
 
-Qualla tada-shrine-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/tada_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tada_shrine`.
-
-## Exterior revision
-
-Light wooden rails frame the steps and platform below dark stacked beams and narrow, parallel rafter ends. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/tada_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tada_shrine`.

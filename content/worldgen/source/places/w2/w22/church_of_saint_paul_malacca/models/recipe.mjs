@@ -1,207 +1,338 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Church of Saint Paul, Malacca: Roofless hilltop church above Malacca, begun in 1521: long bare walls with rows of open windows, a stepped west gable, and a white square tower in diminishing stages before the west door.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "church_of_saint_paul_malacca",
-  "title": "Church of Saint Paul, Malacca",
-  "anchor": [
-    102.249,
-    2.19278
-  ],
-  "heading": 133,
-  "footprint": [
-    16,
-    38
-  ],
-  "description": "Church of Saint Paul, Malacca — roofless laterite church with stepped gable, broken returns and tall recesses.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Point-based placement. Plan size and heading are estimates unless described above."
-  ],
-  "sources": [
+  id: 'church_of_saint_paul_malacca',
+  title: 'Church of Saint Paul, Malacca',
+  anchor: [102.2496218,2.1926493],
+  heading: 0.007081,
+  description: 'Roofless hilltop church above Malacca, begun in 1521: long bare walls with rows of open windows, a stepped west gable, and a white square tower in diminishing stages before the west door.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -37.3,
+    z: -12.5,
+    step: 6,
+    nx: 11,
+    h: [-0.8,-0.2,0.4,0.9,1.2,1.5,2,2.6,3.2,3.4,2.8,-1.7,-1.1,-0.5,-0.1,0.3,0.6,1,1.5,2,2.2,1.4,-2.7,-2,-1.4,-1,-0.7,-0.4,0,0.4,0.8,0.9,0,-3.4,-2.8,-2.2,-1.8,-1.6,-1.3,-1,-0.7,-0.4,-0.5,-1.4,-3.8,-3.3,-2.8,-2.5,-2.3,-2.2,-2,-1.9,-1.8,-2,-2.8,-4.3,-3.8,-3.4,-3.2,-3.1,-3,-3,-3.1,-3.3,-3.6,-4.3]
+  }
+};
+
+const design = {
+  front: 5,
+  tone: { wall: 'a2947f', wall2: 'e4ded1', roof: '9a9082', trim: 'bfae95', base: '948571', glass: '2f2d2a', door: '4a3a2c' },
+  mat: { wall: 'stone_drywall', wall2: 'plaster_lime', roof: 'gravel', trim: 'stone_sandstone', base: 'stone_ashlar' },
+  masses: [
+    { of: { ring: [[-17,0.9],[6.5,0.8],[6.5,8.6],[16.9,8.6],[16.8,-8.4],[-16.9,-8.3]] }, h: 7.6, hidden: true },
     {
-      "url": "https://qualla.com/a/church-of-saint-paul-malacca-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "The oldest European building east of India stands roofless on a Malaccan hilltop, its walls holding five centuries of Portuguese, Dutch, and British ambition."
-    }
+      of: { rect: [-8.5,-7.82,16.9,1.08,0] },
+      grow: -0.045,
+      h: 2.4,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', color: 'a2947f', slot: 'wall' }
+    },
+    {
+      of: { rect: [8.35,-7.84,16.9,1.08,0] },
+      grow: -0.087,
+      h: 2.4,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', color: 'a2947f', slot: 'wall' }
+    },
+    {
+      of: { rect: [-5.2,0.32,23.4,1.08,0] },
+      grow: -0.129,
+      h: 2.4,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', color: 'a2947f', slot: 'wall' }
+    },
+    {
+      of: { rect: [16.3,0.1,1.08,15,0] },
+      grow: -0.17099999999999999,
+      h: 2.4,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', color: 'a2947f', slot: 'wall' }
+    },
+    {
+      of: { rect: [11.7,8.05,10.4,1.08,0] },
+      grow: -0.21299999999999997,
+      h: 2.4,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', color: 'a2947f', slot: 'wall' }
+    },
+    {
+      of: { rect: [7.05,4.4,1.08,6.4,0] },
+      grow: -0.255,
+      h: 2.4,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', color: 'a2947f', slot: 'wall' }
+    },
+    { of: { rect: [-16.4,-3.7,1.08,9.2,0] }, grow: -0.3, h: 7.6, hidden: true }
   ],
-  "wikidata": "Q7591055"
+  parts: [
+    {
+      t: 'arcade',
+      mass: 1,
+      edge: 0,
+      y: 2.38,
+      h: 5.2,
+      thick: 0.53,
+      n: 4,
+      w: 1.5,
+      open: 3.4000000000000004,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 1,
+      edge: 2,
+      y: 2.38,
+      h: 5.2,
+      thick: 0.53,
+      n: 4,
+      w: 1.5,
+      open: 3.4000000000000004,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 2,
+      edge: 0,
+      y: 2.38,
+      h: 5.2,
+      thick: 0.53,
+      n: 4,
+      w: 1.5,
+      open: 3.4000000000000004,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 2,
+      edge: 2,
+      y: 2.38,
+      h: 5.2,
+      thick: 0.53,
+      n: 4,
+      w: 1.5,
+      open: 3.4000000000000004,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 3,
+      edge: 0,
+      y: 2.38,
+      h: 5.2,
+      thick: 0.53,
+      n: 5,
+      w: 1.5,
+      open: 3.4000000000000004,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 3,
+      edge: 2,
+      y: 2.38,
+      h: 5.2,
+      thick: 0.53,
+      n: 5,
+      w: 1.5,
+      open: 3.4000000000000004,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 4,
+      edge: 1,
+      y: 2.38,
+      h: 5,
+      thick: 0.53,
+      n: 2,
+      w: 1.5,
+      open: 3.2,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 4,
+      edge: 3,
+      y: 2.38,
+      h: 5,
+      thick: 0.53,
+      n: 2,
+      w: 1.5,
+      open: 3.2,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 5,
+      edge: 0,
+      y: 2.38,
+      h: 4.4,
+      thick: 0.53,
+      n: 2,
+      w: 1.5,
+      open: 2.6000000000000005,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 5,
+      edge: 2,
+      y: 2.38,
+      h: 4.4,
+      thick: 0.53,
+      n: 2,
+      w: 1.5,
+      open: 2.6000000000000005,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 6,
+      edge: 1,
+      y: 2.38,
+      h: 4.4,
+      thick: 0.53,
+      n: 1,
+      w: 1.5,
+      open: 2.6000000000000005,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 6,
+      edge: 3,
+      y: 2.38,
+      h: 4.4,
+      thick: 0.53,
+      n: 1,
+      w: 1.5,
+      open: 2.6000000000000005,
+      head: 'segment',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 7,
+      edge: 1,
+      h: 7.58,
+      thick: 0.53,
+      n: 1,
+      w: 2.8,
+      open: 4.6,
+      head: 'round',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'arcade',
+      mass: 7,
+      edge: 3,
+      h: 7.58,
+      thick: 0.53,
+      n: 1,
+      w: 2.8,
+      open: 4.6,
+      head: 'round',
+      roof: 0,
+      trim: 'a2947f'
+    },
+    {
+      t: 'front',
+      mass: 0,
+      edge: 5,
+      h: 3.6,
+      y: 7.55,
+      thick: 0.9,
+      shape: [[0,1],[0.12,1],[0.3,0.8],[0.62,0.44],[0.9,0.12],[1,0.1],[1,0]],
+      color: 'a2947f',
+      trim: 'bfae95',
+      holes: [{"y":1,"w":1.1,"h":1.5,"head":"round"}]
+    },
+    { t: 'gate', at: [11.6,0.55], w: 8.6, h: 7, thick: 0.5, arches: [{"w":4.2,"h":5.8}], cornice: 'none', deg: 0 },
+    { t: 'gate', at: [11.6,0.02], w: 8.6, h: 7, thick: 0.5, arches: [{"w":4.2,"h":5.8}], cornice: 'none', deg: 180 },
+    {
+      t: 'tower',
+      at: [-23.3,-3.15],
+      w: 4.75,
+      d: 5,
+      h: 13.2,
+      stages: [5.6,3.8,3.2],
+      shrink: 0.86,
+      slot: 'wall2',
+      trim: 'd8d1c2',
+      faces: { "0": null, "1": null },
+      belfry: { n: 1, w: 1.5, h: 0.62, head: 'round', surround: 'none' },
+      top: 'flat',
+      parapet: 0.5,
+      deg: 0
+    },
+    {
+      t: 'gate',
+      at: [-26,-3.15],
+      w: 4.2,
+      h: 5.1,
+      thick: 0.5,
+      deg: 90,
+      slot: 'wall2',
+      trim: 'd8d1c2',
+      arches: [{"w":2.2,"h":4.2}]
+    },
+    { t: 'statue', at: [-32.5,-5.6], h: 2.5, pedestal: [1.3,2.4], color: 'e6e3da', stone: 'd8d3c6', deg: 90 }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_sandstone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.129-offset*.61);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=8,b=19,c=rgb('c0b7a6');
-  function section(x,z,X,Z,t,H,scar=0,portal=false){
-    const L=Math.hypot(X-x,Z-z),F=facade([(X+x)/2,(Z+z)/2],[(X-x)/L,(Z-z)/L]);
-    let k=scar?Math.min(9,Math.max(2,Math.ceil(L/4))):1;
-    for(let j=0;j<k;j++){
-      let u=L*((j+.5)/k-.5),h=H*(1-scar*(.46+.46*Math.sin(j*2.8+x*.41+Z*.15)));
-      band('wall',F,u,L/(2*k),0,h,c,t,-t);
-      if(d&&scar)band('trim',F,u+.02,L*.44/k,h-.08,h+.16+Math.abs(Math.sin(j))*.21,c,t*.89,-t*.86);
-      if(d>1&&scar)for(let v of [-1,1])band('trim',F,u+v*.22*L/k,L*.14/k,h+.11,h+.37+(j%3)*.11,stone,t*.62,-t*.64);
-    }
-    if(!scar&&d){
-      band('trim',F,0,L/2,H-.36,H+.08,c,t+.14,-t-.14);
-      if(portal)arch(F,0,.16,Math.min(2.26,L*.18),H*.78,shade,'door',t+.16);
-      const count=Math.ceil(L/5);
-      for(let j=0;j<count;j++){
-        const u=(j*2+1-count)*L/(2*count);
-        if(portal&&Math.abs(u)<3)continue;
-        band('door',F,u,.23,H*.47,H*.71,shade,t+.08,t-.11);
-        if(d>1)band('trim',F,u,.38,H*.44,H*.47,light,t+.13,t-.1);
-      }
-    }
-  }
-  function ring(points,t,h,scar=.54,start=0){
-    for(let j=start;j<points.length;j++)section(...points[j],...points[(j+1)%points.length],t,h*(1+.063*Math.sin(j*4.6)),scar);
-  }
-  function round(X,Z,r,n=12,phase=0){
-    return Array.from({length:n},(_,j)=>[X+r*Math.sin(j*2*Math.PI/n+phase),Z+r*Math.cos(j*2*Math.PI/n+phase)]);
-  }
-  function keep(x,z,X,Z,H,sc=.17){
-    ring([[x-X,z+Z],[x+X,z+Z],[x+X,z-Z],[x-X,z-Z]],.78,H,sc,1);
-    section(x-X-.15,z+Z,x+X+.15,z+Z,.89,H,0,true);
-  }
-  function range(x,z,X,Z,h,p,rc=tile){
-    box('wall',x,z,X,Z,0,h,c);
-    hip(out,'roof',x,z,h+.03,p,X+.28,Z+.28,Math.max(.14,X-Z*.78),Math.max(.12,Z-X*.78),rc);
-    if(d)for(let [F,u] of walls(x,z,X,Z)){
-      const nBay=Math.max(1,Math.ceil(u/2.4));
-      for(let j=0;j<nBay;j++)windowBay(F,u*(2*j+1-nBay)/nBay,h*.19,Math.min(.72,u*.48/nBay),h*.56,false);
-    }
-  }
-  function rubble(x,z,X,Z,h){
-    if(!d)return;
-    for(let j=0;j<(d===3?26:12);j++){
-      const xx=x+X*Math.sin(j*2.614),zz=z+Z*Math.cos(j*1.57+.8);
-      hip(out,'foundation',xx,zz,.21,h*(.23+.66*Math.abs(Math.sin(j*.317))),.47+j%4*.24,.68+j%3*.28,.28,.34,stone,.21);
-    }
-  }
-  ring([[-7,18],[7,18],[7,-18],[-7,-18]],.6,6.2,.27,1);section(-7,18,7,18,.77,7.6,0,true);for(let j=0;j<5;j++)box('wall',0,18,6-j*1.04,.72,7.52+j,8.58+j,c);if(d)for(let s of [-1,1])for(let j=-2;j<=2;j++)arch(walls(0,0,7.6,18)[s===1?2:3][0],6*j,1.6,.88,3.54,shade,'door');
-
-for(let i=0;i<3;i++){
-      let w=3.17-.392*i;
-      box('wall',0,19,w,1.357,6.249+2.41*i,8.713+2.41*i,ivory);
-      box('trim',0,19,w+.233,1.556,8.437+2.41*i,8.911+2.41*i,c);
-    }
-    const F=facade([0,20.423],[1,0]);
-    for(let j of [-1,1])box('wall',j*2.748,19,.51,1.42,.014,7.053,ivory);
-    arch(F,0,.057,2.343,7.586,c,'trim',.248);
-    arch(F,0,.077,2.032,7.273,shade,'door',.331);
-    band('window',F,0,.692,9.354,10.182,shade,.273);
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

@@ -9,33 +9,12 @@ export const site = {
   ],
   "heading": 0,
   "elevation": 0,
-  "groundCutout": {
-    "outline": [
-      [
-        -785.6,
-        -1276.6
-      ],
-      [
-        785.6,
-        -1276.6
-      ],
-      [
-        785.6,
-        1276.6
-      ],
-      [
-        -785.6,
-        1276.6
-      ]
-    ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
-  },
   "description": "A central stretch of Møn’s east-facing white chalk cliffs. The wooded upland falls to a deeply fluted scarp, a narrow band of shingle and the Baltic.",
   "estimates": [
     "The 2.6 km section is centred near the story position. The first seaward 22 m DEM crossing sets the cliff foot. Inland samples constrain a sharpened crest capped at 128 m.",
     "The chalk fissures, dark internal seams, beach width and woodland boundary are estimated. Nearshore positive DEM artefacts are removed beyond the inferred beach."
   ],
-  "terrain": "Replace the 1600 × 2600 m core patch with absolute elevations and merge over the outer skirt. Preserve host seawater at zero datum over the submerged shelf.",
+  "terrain": "Expose the chalk over an inset shore grade. Use the living wooded terrain inland and return to the DEM at both ends. Preserve host seawater at zero datum over the submerged shelf.",
   "sources": [
     {
       "url": "https://qualla.com/m-ns-klint/",
@@ -210,7 +189,9 @@ function relief(out,d,base,ground,surface) {
     const baseColor=typeof color==='string'?rgb(color):color;
     const tone=mix('466238','c9c3b0',clamp((slope-.18)*1.7));
     const weight=/water|river|lake|foam|sea|surf|building|beacon/i.test(slot)?0:0.235*clamp((.84-Math.max(...baseColor))/.36);
-    tri(out,slot,a,b,c,mix(baseColor,mix(tone,sampleTone(x,z,tone),.66),weight*1.43));
+    const pigment=mix(baseColor,mix(tone,sampleTone(x,z,tone),.66),weight*1.43);
+    const weathering=clamp((Math.abs(z)-1025+22*cover(x,z,53))/195);
+    tri(out,slot,a,b,c,mix(pigment,'a6998f',weathering));
   };
   const rows = Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>{
     const [x,y,z]=ground(i,j,n);
@@ -275,15 +256,22 @@ function bluff(i,j,n){
     x=toe+26+(width/2-toe-26)*(v-13)/5;
     y=-1.1-2.4*clamp((v-13)*1.46)+.16*cover(x,z,144);
   }
-  return [x,y,z];
+  // Reduce the relief towards both DEM boundaries. Let the wooded cap
+  // and the ends slip under the continuous terrain instead of exposing
+  // a vertical cut across the beach and the flint beds.
+  const u=clamp((Math.abs(z)-1050)/240),end=u*u*(3-2*u);
+  const natural=Math.min(height(x,z),Math.max(-2,3+(toe-x)*.67));
+  y+=(natural-y)*end;
+  y-=end*11;
+  return [x,Math.max(-6.5,y),z];
 }
 export function build(out,d){
   relief(out,d,-8,bluff,(x,y,z,slope,k,n)=>{
     const v=k*18/n,patch=cover(x,z,134);
-    if(v<6)return ['beech',mix('315731','859646',.48+patch*.67)];
+    if(v<6&&slope<.27)return ['beech',mix('315731','859646',.48+patch*.67)];
     if(v<12) {
       const layer=y+4*patch+z*.004;
-      if(Math.abs(layer-31)<1.5||Math.abs(layer-68)<1.9)return ['flint','969284'];
+      if(Math.abs(layer-31)<1.5||Math.abs(layer-68)<1.9)return ['flint','c3b9ac'];
       const face=mix('d0c8b4','faf6e4',.68+.45*cover(y,z,57));
       return ['chalk',mix('b3a48e',face,clamp((y-6)/13))];
     }

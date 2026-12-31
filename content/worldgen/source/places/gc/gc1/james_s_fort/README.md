@@ -1,11 +1,7 @@
 # James's Fort
 
-James's Fort — five pointed earthwork bastions surrounding a four-sided blockhouse.
+James's Fort, Kinsale: the ruined inner citadel on the headland, a low bastioned wall of grey slate round a square two-storey blockhouse, with the broken gable of a second building; the grass ramparts around it are the terrain.
 
-Qualla james-s-fort-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc1/james_s_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=james_s_fort`.
-
-## Exterior revision
-
-Broad flat-topped projecting square masonry in front of a lower curtain. A rugged sloping stone foot merges into the grass. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc1/james_s_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=james_s_fort`.

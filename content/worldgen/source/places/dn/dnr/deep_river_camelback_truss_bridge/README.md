@@ -1,11 +1,7 @@
 # Deep River Camelback Truss Bridge
 
-Deep River's rust-red camelback, narrow planked deck, portal struts and open approach spans.
+Camelback truss bridge over the Deep River: one light grey riveted through truss with a polygonal top chord and thin crossed ties, a narrow planked deck with guardrails, short approach spans on concrete piers and two brown stone posts at the south end. Truss span (52 m), heights and approach supports are estimates.
 
-Qualla deep-river-camelback-truss-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnr/deep_river_camelback_truss_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=deep_river_camelback_truss_bridge`.
-
-## Exterior revision
-
-Slender gray steel posts and thin crossed ties form an open camelback profile, with a short flat crown over sloping ends and a dark deck edge. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnr/deep_river_camelback_truss_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=deep_river_camelback_truss_bridge`.

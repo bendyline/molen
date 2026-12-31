@@ -1,11 +1,7 @@
 # Masson Mill
 
-Repeated arched windows on a long red mill, high chimney and stepped stair tower.
+Arkwright’s Masson Mill on the Derwent: a red brick mill of five storeys with Venetian windows in the middle bay and a white cupola, a stair tower with a red tank house, later tall red blocks and glazed sheds, and a tall chimney.
 
-Qualla masson-mill-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/masson_mill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=masson_mill`.
-
-## Exterior revision
-
-Red brick elevation closely divided into many tiers of small light openings. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcq/masson_mill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=masson_mill`.

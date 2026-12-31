@@ -1,11 +1,7 @@
 # Charnley–Norwood House
 
-Low ochre one-storey range with a sheltered porch, slim white columns and dark windows.
+The Charnley–Norwood House in Ocean Springs, Louis Sullivan’s 1890 cottage: one low storey of ochre boards under a broad shingled hip roof with little dormers, a deep porch with a white railing and wide steps, and an octagonal bay.
 
-Qualla charnley-norwood-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/dj2/charnley_norwood_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=charnley_norwood_house`.
-
-## Exterior revision
-
-Low ochre one-storey range with a sheltered porch, slim white columns and dark windows. Plan and replacement outline follow the cited OSM building from the local Protomaps z15 snapshot (sequence 123645, 2026-10-21, object revision unavailable). Roof ridges are inferred from distance to the nearest eave. Heights, entrance side, rear openings and small trim are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/dj2/charnley_norwood_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=charnley_norwood_house`.

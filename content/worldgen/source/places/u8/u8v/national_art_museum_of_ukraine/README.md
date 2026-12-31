@@ -1,11 +1,7 @@
 # National Art Museum of Ukraine
 
-National Art Museum of Ukraine — 2-level study with portico, pediment.
+Museum of 1899 in the form of a Greek temple front of dark weathered cement: six heavy Doric columns with a sculpted pediment above a wide flight of steps, two lions on high pedestals, and long wings with pilasters under a plain attic.
 
-Qualla national-art-museum-of-ukraine-wp. 35 Wikidata sitelinks
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u8/u8v/national_art_museum_of_ukraine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_art_museum_of_ukraine`.
-
-## Exterior revision
-
-Grey front with a projecting pediment, deep portico and moulded top ledge. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u8/u8v/national_art_museum_of_ukraine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_art_museum_of_ukraine`.

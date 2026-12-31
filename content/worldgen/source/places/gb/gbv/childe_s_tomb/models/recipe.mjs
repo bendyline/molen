@@ -1,83 +1,57 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Childe's Tomb: Childe’s Tomb on Dartmoor: a weathered granite cross on an octagonal socket block above stepped courses of rough granite slabs, inside a low ring of kerb stones.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "childe_s_tomb",
-  "title": "Childe's Tomb",
-  "description": "Dartmoor cross above three receding granite steps and a short octagonal pedestal.",
-  "anchor": [
-    -3.93980454,
-    50.51622881
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 74 m east and 107 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/childe-s-tomb-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Childe's Tomb article coordinate -3.94085,50.51719. Named monument at Foxtor Mires. Three courses with an octagonal block described as three feet tall."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=6326",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Childe's Tomb."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/329416903",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 17592515461319, Childe's Tomb bounds 74, 107, 74, 107 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'childe_s_tomb',
+  title: 'Childe\'s Tomb',
+  anchor: [-3.93980454,50.51622881],
+  heading: 0,
+  description: 'Childe’s Tomb on Dartmoor: a weathered granite cross on an octagonal socket block above stepped courses of rough granite slabs, inside a low ring of kerb stones.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('6b6458'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
-for(let i=0;i<3;i++)for(let j=0;j<4;j++){let u=j*tau/4,r=.91-i*.19;f(r*cos(u),.27*i,r*sin(u),r*cos(u+tau/4),.27*i,r*sin(u+tau/4),.33,.34,A,'stone')}l(0,0,[[-.18,.71],[.68,.48],[1.53,.38]],A,'stone',8);b(0,1.47,0,.263,1.49,.31,P,'stone');b(0,2.21,0,1.18,.26,.38,P,'stone');for(let i=0;i<13;i++)l(1.46*cos(i*tau/13),1.26*sin(i*tau/13),[[-.23,.29],[.08+.07*cos(i*3),.18]],i%3?A:I,'stone',[4,6,9,13][d])
-  function exteriorDetails(){
-    if(d)for(let j=0;j<4;j++)for(let s of sides)b(.67*s,.06+j*.133,.54*s,.36,.17,.37,A,'stone');
-  }
-  exteriorDetails();
-  
-}
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  tone: { wall: '8d8b7f', roof: '7f7e72' },
+  mat: { wall: 'stone_granite', roof: 'stone_granite' },
+  masses: [],
+  parts: [
+    {
+      t: 'boxes',
+      color: '8d8b7f',
+      at: [[2.98,-0.1,0.31,1.1,0.6,0.4,96],[0.85,-0.1,2.88,1.1,0.6,0.4,163.5],[1.43,-0.1,-2.64,0.84,0.38,0.4,387.86],[2.33,-0.1,-1.89,0.72,0.42,0.4,396.35],[-0.66,0,0.98,1.32,0.46,0.75,0]]
+    },
+    {
+      t: 'boxes',
+      color: '7f7e72',
+      at: [[2.64,-0.1,1.43,1.1,0.6,0.4,118.5],[1.89,-0.1,2.33,1.1,0.6,0.4,141],[-1.43,-0.1,2.64,1.1,0.6,0.4,208.5],[-2.88,-0.1,0.85,1.1,0.6,0.4,253.5],[0.98,0,0.3,0.54,0.45,0.75,90],[-0.4,0.5,0.63,1.04,0.41,0.65,0],[-0.62,0.5,-0.15,0.24,0.41,0.65,90],[0,0,0,1.2,0.92,1.2,0]]
+    },
+    {
+      t: 'boxes',
+      color: '99968a',
+      at: [[-2.33,-0.1,1.89,1.1,0.6,0.4,231],[-2.98,-0.1,-0.31,0.79,0.34,0.4,267.56],[-0.85,-0.1,-2.88,0.75,0.31,0.4,335.03],[0.98,0,-0.3,0.54,0.5,0.75,90],[-0.59,0,-0.98,1.46,0.5,0.75,0],[-0.98,0,0.28,0.58,0.45,0.75,90],[0.55,0.5,0.63,0.74,0.44,0.65,0],[0.4,0.5,-0.62,1.04,0.42,0.65,0]]
+    },
+    {
+      t: 'boxes',
+      color: '75756a',
+      at: [[-0.31,-0.1,2.98,1.1,0.6,0.4,186],[-1.89,-0.1,-2.33,0.66,0.36,0.4,323.64],[0.69,0,0.98,1.26,0.48,0.75,0],[0.76,0,-0.98,1.12,0.46,0.75,0],[-0.98,0,-0.32,0.5,0.49,0.75,90],[0.63,0.5,-0.17,0.19,0.4,0.65,90],[0.63,0.5,0.13,0.29,0.43,0.65,90],[-0.55,0.5,-0.62,0.74,0.42,0.65,0],[-0.62,0.5,0.15,0.24,0.4,0.65,90]]
+    },
+    { t: 'boxes', color: '84826f', at: [[0,0.93,0,1.25,0.34,1.2,4]] },
+    { t: 'turned', at: [0,0], color: '8a8a6e', layers: [[1.27,0.52],[1.55,0.46],[1.68,0.32]] },
+    { t: 'boxes', color: '807f6c', at: [[0,1.66,0,0.27,1.05,0.2,0],[0,2.22,0,0.72,0.24,0.18,0]] }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

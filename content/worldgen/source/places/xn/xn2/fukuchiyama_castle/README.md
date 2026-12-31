@@ -1,11 +1,7 @@
 # Fukuchiyama Castle
 
-Fukuchiyama Castle — reconstructed keep with white walls, three dark roofs and an offset entrance wing.
+Keep of the castle Akechi Mitsuhide founded in 1579, rebuilt in 1986 after old drawings: dark boarded storeys with a white band under each eave stand on a high base of rough field stones, two white gables face the yard, and a small lookout storey sits on top. A lower second keep is joined to it.
 
-Qualla fukuchiyama-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn2/fukuchiyama_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fukuchiyama_castle`.
-
-## Exterior revision
-
-Dark red-brown boarded lower walls under white triangular gables crossed by dark timber. Strong pale projecting courses outline the grey tiled roofs. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn2/fukuchiyama_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fukuchiyama_castle`.

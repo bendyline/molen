@@ -1,7 +1,7 @@
 # de Saisset Museum
 
-de Saisset Museum in Santa Clara, United States. Low pale stucco museum, red tiles above tall recessed central glazing.
+Santa Clara University's de Saisset Museum: long low cream stucco wings with flat parapets, and a central pavilion with a red tile hip roof, a tall window over the doors, blue banners and broad front steps.
 
-Qualla de-saisset-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/de_saisset_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=de_saisset_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/de_saisset_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=de_saisset_museum`.

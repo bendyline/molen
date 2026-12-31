@@ -1,7 +1,7 @@
 # Aghada Power Station
 
-Light stepped turbine halls and a tall narrow flue on the Cork Harbour shore.
+Aghada Power Station on Cork Harbour: a tall slender chimney with red and white bands at its head, a high grey boiler house, a long cream turbine hall toward the water, a second tall cream block with its steel stack and white storage tanks.
 
-Qualla aghada-power-station-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc4/aghada_power_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=aghada_power_station`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc4/aghada_power_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=aghada_power_station`.

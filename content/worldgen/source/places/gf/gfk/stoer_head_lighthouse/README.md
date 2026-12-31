@@ -1,11 +1,7 @@
 # Stoer Head Lighthouse
 
-Low white light with ochre accents, linked to a long white one-storey range.
+Stoer Head Lighthouse in Assynt: a short white round tower with an ochre gallery drum and tall black domed lantern, a tall flat-roofed white keepers’ block with ochre coping and a slate porch roof, inside high white walls on the headland.
 
-Qualla stoer-head-lighthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfk/stoer_head_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=stoer_head_lighthouse`.
-
-## Exterior revision
-
-Short white tower with ochre cornice, dark lamp frame and cupola. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfk/stoer_head_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=stoer_head_lighthouse`.

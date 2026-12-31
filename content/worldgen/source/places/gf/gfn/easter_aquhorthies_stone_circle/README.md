@@ -1,11 +1,7 @@
 # Easter Aquhorthies Stone Circle
 
-Inverurie ring, granite recumbent and low encircling field wall
+A recumbent stone circle of pale and pinkish granite: a long flat-topped block between two 2.5 m pointed pillars on the south-south-west, nine further uprights and a low dry-stone wall round them.
 
-Qualla easter-aquhorthies-stone-circle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfn/easter_aquhorthies_stone_circle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=easter_aquhorthies_stone_circle`.
-
-## Exterior revision
-
-Light grey upright stones, with one warm pink slab, project well above a very low rough grass-colored edge. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfn/easter_aquhorthies_stone_circle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=easter_aquhorthies_stone_circle`.

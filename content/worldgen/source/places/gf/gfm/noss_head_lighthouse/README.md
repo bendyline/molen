@@ -1,7 +1,7 @@
 # Noss Head Lighthouse
 
-Ochre trim and black dome beside white quarters.
+Noss Head Lighthouse near Wick: a white tapering tower with an ochre-banded corbelled gallery and a tall black lantern, a half round store at its foot, and flat-roofed white keepers’ buildings with ochre plinths and chimneys.
 
-Qualla noss-head-lighthouse-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfm/noss_head_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=noss_head_lighthouse`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfm/noss_head_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=noss_head_lighthouse`.

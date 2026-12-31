@@ -1,11 +1,7 @@
 # Missouri School of Journalism
 
-Missouri School of Journalism — The photographed passage is a shallow broad arch through warm stone, with outward-projecting light plinths either side.
+The arch tower of the Missouri School of Journalism: limestone fronts between brick corners with quoins, a frieze of framed brick panels, a balustrade with four tapering pinnacles, and below it the vaulted passage with two Chinese stone lions; the brick hall beside it has a stone portal with oak doors.
 
-Qualla missouri-school-of-journalism-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yy/missouri_school_of_journalism/models/generate.mjs`, then import and rebuild runtime levels with `--ids=missouri_school_of_journalism`.
-
-## Exterior revision
-
-The photographed passage is a shallow broad arch through warm stone, with outward-projecting light plinths either side. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yy/missouri_school_of_journalism/models/generate.mjs`, then import and rebuild runtime levels with `--ids=missouri_school_of_journalism`.

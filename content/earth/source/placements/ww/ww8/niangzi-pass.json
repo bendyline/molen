@@ -3,66 +3,52 @@
   "title": "Niangzi Pass",
   "asset": "molen.worldgen.structure.niangzi_pass",
   "anchor": [
-    113.877958,
-    37.967039
+    113.8775638,
+    37.9670129
   ],
-  "heading": 0,
+  "heading": 0.236259,
   "orientation": "fixed",
-  "datum": "sea-level",
-  "elevation": 399,
+  "datum": "terrain",
+  "elevation": 0,
   "bounds": [
-    113.86992479787548,
-    37.960660990657566,
-    113.88599120212453,
-    37.973417009342434
+    113.87723993585682,
+    37.96695067070852,
+    113.87795240943956,
+    37.96721700538605
   ],
   "minLevel": 10,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/#map=15/37.967039/113.877958",
-  "note": "Niangzi Pass. Gatehouse and temple on the higher eastern bank of the river in a Taihang ravine. Gatehouse profile and the short defensive wall adjoining the mapped plan are illustrative. Water width is varied by distance.",
-  "groundCutout": {
+  "replaceFootprint": true,
+  "buildingCutout": {
     "outline": [
       [
-        -692.31,
-        -697.22
+        -8.4,
+        5.49
       ],
       [
-        692.31,
-        -697.22
+        -8.38,
+        -5.47
       ],
       [
-        692.31,
-        697.22
+        8.41,
+        -5.5
       ],
       [
-        -692.31,
-        697.22
+        8.37,
+        5.47
       ]
     ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
   },
-  "waterCutout": {
-    "outlines": [
-      [
-        [
-          -692.31,
-          -697.22
-        ],
-        [
-          692.31,
-          -697.22
-        ],
-        [
-          692.31,
-          697.22
-        ],
-        [
-          -692.31,
-          697.22
-        ]
-      ]
+  "source": "https://www.openstreetmap.org/way/545075297",
+  "note": "The south gate of Niangzi Pass in the Taihang mountains, a brick gate block with an arched way and a two-storey timber tower, and the start of the fortress wall that climbs the slope beside it. Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "terrainReference": {
+    "anchor": [
+      113.8775638,
+      37.9670129
     ],
-    "basis": "Use the authored water inside the relief where it meets the measured banks."
+    "modelHeight": 0,
+    "basis": "Fit local zero at the mapped building to the terrain."
   }
 }

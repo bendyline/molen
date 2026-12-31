@@ -1,11 +1,7 @@
 # A Bridge Between Ten Nations
 
-ASEAN headquarters with a five-storey podium and a glazed 41 m skybridge suspended between two mission towers.
+The secretariat of ASEAN: the older stepped building with white bands and dark ribbon windows in the west, and two taller towers joined by a glazed bridge above a common base in the east.
 
-Qualla asean-headquarters-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/qq/qqg/asean_headquarters_jakarta/models/generate.mjs`, then import and rebuild runtime levels with `--ids=asean_headquarters_jakarta`.
-
-## Exterior revision
-
-Dark horizontal glazing interrupts a pale stepped frontage with flagpoles. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/qq/qqg/asean_headquarters_jakarta/models/generate.mjs`, then import and rebuild runtime levels with `--ids=asean_headquarters_jakarta`.

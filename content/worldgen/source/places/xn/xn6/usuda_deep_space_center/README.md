@@ -1,7 +1,7 @@
 # Usuda Deep Space Center
 
-64 m white parabolic antenna over the inclined triangulated mount at Usuda.
+The 64 m dish of Usuda Deep Space Center: a white paraboloid tipped to the sky with its receiver on four lattice legs, carried high on a white braced steel mount round a grey equipment tower.
 
-Qualla usuda-deep-space-center-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/usuda_deep_space_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=usuda_deep_space_center`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/usuda_deep_space_center/models/generate.mjs`, then import and rebuild runtime levels with `--ids=usuda_deep_space_center`.

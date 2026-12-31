@@ -1,11 +1,7 @@
 # Fort Toulouse and Fort Jackson
 
-Fort Toulouse and Fort Jackson — representative reconstructed timber stockade and roofed quarters at the confluence.
+The rebuilt French Fort Toulouse at the meeting of the Coosa and Tallapoosa: a low square stockade with an angled bastion at each corner and long white plastered buildings with dark posts, shutters and tall plank roofs.
 
-Qualla fort-toulouse-and-fort-jackson-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djf/fort_toulouse_and_fort_jackson/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_toulouse_and_fort_jackson`.
-
-## Exterior revision
-
-Light plaster panels divided by dark vertical timber posts. Weathered pale plank roofs have a change of pitch partway down and a large rectangular chimney. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djf/fort_toulouse_and_fort_jackson/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_toulouse_and_fort_jackson`.

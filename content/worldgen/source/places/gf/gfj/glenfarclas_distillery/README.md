@@ -1,7 +1,7 @@
 # Glenfarclas Distillery
 
-Glenfarclas stone still house with a large glazed gable and adjacent red door.
+Glenfarclas Distillery visitor centre: white-rendered gabled ranges with dark red roof edges and a tall glazed gable, a small pagoda kiln roof, and the great copper pot still on its brick base in the forecourt.
 
-Qualla glenfarclas-distillery-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/glenfarclas_distillery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=glenfarclas_distillery`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/glenfarclas_distillery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=glenfarclas_distillery`.

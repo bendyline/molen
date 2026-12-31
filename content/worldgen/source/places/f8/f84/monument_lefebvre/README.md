@@ -1,7 +1,7 @@
 # Monument Lefebvre
 
-Monument Lefebvre. Memramcook sandstone memorial with carved doorway, tall arched upper windows, dark roof and a slightly raised center bay.
+The Monument Lefebvre at Memramcook: a brown sandstone hall of tall windows under a steep dark roof, its east front with a central stepped gable and corner bays with pointed caps.
 
-Qualla monument-lefebvre-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f8/f84/monument_lefebvre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monument_lefebvre`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f8/f84/monument_lefebvre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=monument_lefebvre`.

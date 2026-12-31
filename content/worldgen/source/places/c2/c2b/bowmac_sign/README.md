@@ -1,11 +1,7 @@
 # BowMac sign
 
-High open lattice roadside sign with a neon-edged arrow.
+A tall neon street sign of the 1950s, made for the Bowell McLean car dealership in Vancouver. A narrower Toys "R" Us panel was hung over its two faces, and the old BOWMAC letters still show behind it.
 
-Qualla bowmac-sign-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c2b/bowmac_sign/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bowmac_sign`.
-
-## Exterior revision
-
-The street sign is a tall narrow vertical light box on a dark foot, framed in silver, with a stack of multicolored raised characters above a curved red base. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c2b/bowmac_sign/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bowmac_sign`.

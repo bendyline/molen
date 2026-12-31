@@ -1,11 +1,7 @@
 # Chinsegut Hill Manor House
 
-Chinsegut Hill Manor House — Two stacked open galleries on slender white square posts around a pale house.
+The Chinsegut Hill manor house of 1847: a white frame house with two levels of galleries on slender white posts over green pier bases, white railings, a green gable roof with tall pale chimneys, grouped windows in the end gables and a white rear wing.
 
-Qualla chinsegut-hill-manor-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djj/chinsegut_hill_manor_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chinsegut_hill_manor_house`.
-
-## Exterior revision
-
-Two stacked open galleries on slender white square posts around a pale house. A green pitched roof shows a small glazed gable. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djj/chinsegut_hill_manor_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chinsegut_hill_manor_house`.

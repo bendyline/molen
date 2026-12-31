@@ -1,11 +1,7 @@
 # Gilcrease Museum
 
-Gilcrease Museum — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The new Gilcrease Museum in Tulsa: stone terraces on the wooded slope with a long glazed west side, and on top of them a wide pavilion of blue-green glass.
 
-Qualla gilcrease-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y7/gilcrease_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gilcrease_museum`.
-
-## Exterior revision
-
-The pale roof in a wooded setting predates the replacement museum. Retain the traced museum site as provisional, with a stone and glazed envelope guided by the replacement design. Current footprint unconfirmed. The 2016 Sentinel mosaic supplies setting only. Use the mapped perimeter and preserve the surrounding ground. Vertical scale, finishes, openings and fine details estimated. The traced site predates the new structure and its extent remains provisional. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9y7/gilcrease_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gilcrease_museum`.

@@ -1,11 +1,7 @@
 # Fort San Pedro (Iloilo)
 
-A low, fragmented limestone outline of Iloilo’s waterfront Fort San Pedro, with four angular bastion remnants, an uneven seawall, a small pavilion and a blue devotional figure.
+The site of Fort San Pedro in Iloilo as it is today: a blue welcome arch with pergola slats and a round-crowned name board by the street, planters with yellow flowers, open thatched restaurant halls on the mapped outline and a few low courses for the ruins that the map names. The four-bastion fort of the old plan no longer stands. Position of the arch and shape of the halls are estimates; advertising on the beams is left out.
 
-Qualla fort-san-pedro-iloilo-wp. 11 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w9/w9z/fort_san_pedro_iloilo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_san_pedro_iloilo`.
-
-## Exterior revision
-
-The waterfront monument is nearly white with outstretched arms on a broad rectangular light stone pedestal, with a narrower stepped plate beneath the figure. Proportions and material colors are estimated. The credited view guides the visible features. Existing site pin and bearing retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w9/w9z/fort_san_pedro_iloilo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_san_pedro_iloilo`.

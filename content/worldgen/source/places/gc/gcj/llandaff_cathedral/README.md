@@ -1,11 +1,7 @@
 # Llandaff Cathedral
 
-Llandaff Cathedral — Llandaff’s asymmetric west front with one slender needle and one battlemented tower.
+Llandaff Cathedral: a long buff-grey stone church without transepts under a steep slate roof, its west gable with three tall lancets over a round-arched door between two unequal towers, the crenellated and pinnacled Jasper tower to the north and the Prichard tower with its tall stone spire to the south.
 
-Qualla llandaff-cathedral-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcj/llandaff_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=llandaff_cathedral`.
-
-## Exterior revision
-
-Three slender pointed lights over the round doorway sit between a broad crenellated tower and a narrower tower with a dark spire. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcj/llandaff_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=llandaff_cathedral`.

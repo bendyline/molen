@@ -1,11 +1,7 @@
 # Fair Oaks Bridge
 
-Fair Oaks through bridge with paired steel Pratt trusses, common center pier and overhead ties.
+Fair Oaks Bridge: two rusty red through trusses with bent upper chords, overhead ties, a black footway fence and one pale pier in the American River. Span lengths (72 m) and truss heights are estimated from the photographs.
 
-Qualla fair-oaks-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/fair_oaks_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fair_oaks_bridge`.
-
-## Exterior revision
-
-Twin rusty red through-trusses flank a stout pale central pier. The upper chords bend down toward the ends and the vertical rods are especially slender. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/fair_oaks_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fair_oaks_bridge`.

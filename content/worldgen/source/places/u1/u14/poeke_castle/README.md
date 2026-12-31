@@ -1,11 +1,7 @@
 # Poeke Castle
 
-Poeke Castle — rose-coloured chateau with steep slate roofs and projecting corner bays.
+Moated pale pink chateau with three storeys of close windows, a slate mansard with dormers, a pedimented middle bay and four slim turrets with onion finials.
 
-Qualla poeke-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u14/poeke_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=poeke_castle`.
-
-## Exterior revision
-
-Pink-tan stone with cream architraves around closely spaced tall windows. A pediment rises between two runs of dormers, flanked by narrow turret spires with finials. Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u14/poeke_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=poeke_castle`.

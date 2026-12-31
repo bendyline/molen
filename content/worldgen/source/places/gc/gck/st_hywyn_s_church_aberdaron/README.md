@@ -1,7 +1,7 @@
 # St Hywyn's Church, Aberdaron
 
-St Hywyn's Church, Aberdaron. Near-shore twin nave and paired gable ridges inferred from story and mapped rectangle. Satellite only resolves shore.
+St Hywyn's Church at Aberdaron, above the beach: two equal low naves side by side with their own slate gables, rubble walls, a round-arched Norman doorway with stepped orders in the north gable and a sturdy bellcote above it.
 
-Qualla st-hywyn-s-church-aberdaron-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gck/st_hywyn_s_church_aberdaron/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_hywyn_s_church_aberdaron`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gck/st_hywyn_s_church_aberdaron/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_hywyn_s_church_aberdaron`.

@@ -1,11 +1,7 @@
 # TWA Corporate Headquarters Building
 
-TWA Corporate Headquarters Building — Three bands of red panels below a regular strip of dark glazing, with slender pale mullions and a tall finned rocket at the roof edge.
+The 1956 TWA office building in Kansas City’s Crossroads: three long glazed storeys banded in white and red panels, with a white-and-red Moonliner rocket standing on the roof at one corner.
 
-Qualla twa-corporate-headquarters-building-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/twa_corporate_headquarters_building/models/generate.mjs`, then import and rebuild runtime levels with `--ids=twa_corporate_headquarters_building`.
-
-## Exterior revision
-
-Three bands of red panels below a regular strip of dark glazing, with slender pale mullions and a tall finned rocket at the roof edge. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/twa_corporate_headquarters_building/models/generate.mjs`, then import and rebuild runtime levels with `--ids=twa_corporate_headquarters_building`.

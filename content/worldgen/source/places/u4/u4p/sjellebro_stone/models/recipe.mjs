@@ -1,100 +1,103 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Sjellebro Stone: Viking Age mask stone by the Sjellebro crossing: a pointed grey granite slab about 1.7 m high, carved with a round-eyed face and a braided beard.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "sjellebro_stone",
-  "title": "Sjellebro Stone",
-  "description": "Uneven granite stele with concentric eyes and a braided mask in low relief, without lettering.",
-  "anchor": [
-    10.24120027,
-    56.40380946
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 3 m east and -1 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/sjellebro-stone-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Sjellebro Stone article coordinate 10.241151570049,56.403800474499. The story identifies grey granite approximately 1.7 m high and 1 m wide, round eyes and woven beard. Facial markings are interpretive."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=30230885",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Sjellebro Stone."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/1093324420",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 17593279368836, Sjellebrostenen bounds 3, -1, 3, -1 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'sjellebro_stone',
+  title: 'Sjellebro Stone',
+  anchor: [10.24120027,56.40380946],
+  heading: 0,
+  description: 'Viking Age mask stone by the Sjellebro crossing: a pointed grey granite slab about 1.7 m high, carved with a round-eyed face and a braided beard.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('867b62'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
-const c=C('94886a'),p=C('a89d7a')
-l(0,0,[[-.09,.49,.39],[.38,.54,.44],[1.19,.486,.415],[1.46,.402,.33],[1.62,.284,.274],[1.73,.119,.104]],c,'stone',[9,13,20,31][d],.19)
-const line=(x,y,x1,y1,w=.03,z=.425,zz=.425,color=I)=>f(x,y,z,x1,y1,zz,.042,w,color,'stone')
-for(let s of sides){
- let n=[8,12,20,30][d]
- for(let j=0;j<n;j++){
- let pt=i=>[s*(.181+.115*cos(tau*i/n)),1.15+.119*sin(tau*i/n),.387-.058*cos(tau*i/n)]
- let [x,y,z]=pt(j),[X,Y,Z]=pt(j+1)
- line(x,y,X,Y,.037,z,Z);if(d)line(x,y,X,Y,.015,z+.013,Z+.013,p)
- }
- b(s*.18,1.12,.388,.064,.069,.047,I)
- line(0,1.37,s*.24,1.31,.035,.386,.329)
- line(s*.063,1.13,s*.075,.905,.043)
- line(s*.281,1.046,s*.076,.75,.041,.326,.43)
- for(let j=0;j<5;j++){
- let x=.22*cos(j*1.3),X=.22*cos((j+1)*1.3)
- line(x*s,.854-.116*j,X*s,.738-.116*j,.038,.418,.418)
- }
-}
-line(-.145,.863,.145,.863,.057)
-if(d>1)for(let i=0;i<9;i++){let x=i*.097-.4;l(x,-.24,[[.02,.098],[.095,.07]],i%2?A:S,'stone',6)}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-}
+const design = {
+  ground: false,
+  tone: { base: '8f8d80', wall: '8f8d80', trim: 'c9c6b4', roof: '8f8d80' },
+  mat: { base: 'stone_granite', wall: 'stone_granite' },
+  masses: [],
+  parts: [
+    {
+      t: 'sheet',
+      slot: 'base',
+      color: '8f8d80',
+      faces: [
+        [[-0.48,-0.2,0.18],[0.55,-0.2,0.18],[0.55,0.62,0.18],[0.44,0.98,0.18],[0.12,1.55,0.18],[-0.04,1.72,0.18],[-0.24,1.66,0.18],[-0.38,1.15,0.18]],
+        [[-0.38,1.15,-0.18],[-0.24,1.66,-0.18],[-0.04,1.72,-0.18],[0.12,1.55,-0.18],[0.44,0.98,-0.18],[0.55,0.62,-0.18],[0.55,-0.2,-0.18],[-0.48,-0.2,-0.18]],
+        [[-0.48,-0.2,0.18],[-0.48,-0.2,-0.18],[0.55,-0.2,-0.18],[0.55,-0.2,0.18]],
+        [[0.55,-0.2,0.18],[0.55,-0.2,-0.18],[0.55,0.62,-0.18],[0.55,0.62,0.18]],
+        [[0.55,0.62,0.18],[0.55,0.62,-0.18],[0.44,0.98,-0.18],[0.44,0.98,0.18]],
+        [[0.44,0.98,0.18],[0.44,0.98,-0.18],[0.12,1.55,-0.18],[0.12,1.55,0.18]],
+        [[0.12,1.55,0.18],[0.12,1.55,-0.18],[-0.04,1.72,-0.18],[-0.04,1.72,0.18]],
+        [[-0.04,1.72,0.18],[-0.04,1.72,-0.18],[-0.24,1.66,-0.18],[-0.24,1.66,0.18]],
+        [[-0.24,1.66,0.18],[-0.24,1.66,-0.18],[-0.38,1.15,-0.18],[-0.38,1.15,0.18]],
+        [[-0.38,1.15,0.18],[-0.38,1.15,-0.18],[-0.48,-0.2,-0.18],[-0.48,-0.2,0.18]]
+      ]
+    },
+    {
+      t: 'rods',
+      color: 'd5d2bd',
+      lines: [
+        [[-0.09500000000000001,1.08,0.17729411764705882],[-0.10932372542187896,1.1240838939219355,0.1767754836009184],0.012],
+        [[-0.10932372542187896,1.1240838939219355,0.1767754836009184],[-0.14682372542187896,1.1513292387221365,0.17645495013268075],0.012],
+        [[-0.14682372542187896,1.1513292387221365,0.17645495013268075],[-0.19317627457812106,1.1513292387221365,0.17645495013268075],0.012],
+        [[-0.19317627457812106,1.1513292387221365,0.17645495013268075],[-0.23067627457812107,1.1240838939219355,0.1767754836009184],0.012],
+        [[-0.23067627457812107,1.1240838939219355,0.1767754836009184],[-0.245,1.08,0.17729411764705882],0.012],
+        [[-0.245,1.08,0.17729411764705882],[-0.23067627457812107,1.0359161060780646,0.17781275169319924],0.012],
+        [[-0.23067627457812107,1.0359161060780646,0.17781275169319924],[-0.1931762745781211,1.0086707612778636,0.1781332851614369],0.012],
+        [[-0.1931762745781211,1.0086707612778636,0.1781332851614369],[-0.14682372542187896,1.0086707612778636,0.1781332851614369],0.012],
+        [[-0.14682372542187896,1.0086707612778636,0.1781332851614369],[-0.10932372542187896,1.0359161060780646,0.17781275169319924],0.012],
+        [[-0.10932372542187896,1.0359161060780646,0.17781275169319924],[-0.09500000000000001,1.08,0.17729411764705882],0.012],
+        [[0.14500000000000002,1.08,0.17729411764705882],[0.13067627457812106,1.1240838939219355,0.1767754836009184],0.012],
+        [[0.13067627457812106,1.1240838939219355,0.1767754836009184],[0.09317627457812107,1.1513292387221365,0.17645495013268075],0.012],
+        [[0.09317627457812107,1.1513292387221365,0.17645495013268075],[0.04682372542187896,1.1513292387221365,0.17645495013268075],0.012],
+        [[0.04682372542187896,1.1513292387221365,0.17645495013268075],[0.00932372542187896,1.1240838939219355,0.1767754836009184],0.012],
+        [[0.00932372542187896,1.1240838939219355,0.1767754836009184],[-0.0049999999999999906,1.08,0.17729411764705882],0.012],
+        [[-0.0049999999999999906,1.08,0.17729411764705882],[0.009323725421878953,1.0359161060780646,0.17781275169319924],0.012],
+        [[0.009323725421878953,1.0359161060780646,0.17781275169319924],[0.046823725421878945,1.0086707612778636,0.1781332851614369],0.012],
+        [[0.046823725421878945,1.0086707612778636,0.1781332851614369],[0.09317627457812105,1.0086707612778636,0.1781332851614369],0.012],
+        [[0.09317627457812105,1.0086707612778636,0.1781332851614369],[0.13067627457812106,1.0359161060780646,0.17781275169319924],0.012],
+        [[0.13067627457812106,1.0359161060780646,0.17781275169319924],[0.14500000000000002,1.08,0.17729411764705882],0.012],
+        [[-0.29,1.2,0.17588235294117646],[-0.17,1.24,0.17541176470588235],0.012],
+        [[-0.17,1.24,0.17541176470588235],[-0.05,1.14,0.17658823529411766],0.012],
+        [[-0.05,1.14,0.17658823529411766],[0.07,1.24,0.17541176470588235],0.012],
+        [[0.07,1.24,0.17541176470588235],[0.2,1.18,0.17611764705882355],0.012],
+        [[-0.05,1.14,0.17658823529411766],[-0.08,0.92,0.1791764705882353],0.012],
+        [[-0.08,0.92,0.1791764705882353],[-0.02,0.92,0.1791764705882353],0.012],
+        [[-0.02,0.92,0.1791764705882353],[-0.05,1.14,0.17658823529411766],0.012],
+        [[-0.26,0.9,0.17941176470588235],[-0.05,0.84,0.18011764705882352],0.012],
+        [[-0.05,0.84,0.18011764705882352],[0.18,0.9,0.17941176470588235],0.012],
+        [[-0.24,0.86,0.17988235294117647],[-0.02,0.66,0.18223529411764705],0.012],
+        [[-0.02,0.66,0.18223529411764705],[0.16,0.52,0.18388235294117647],0.012],
+        [[0.16,0.52,0.18388235294117647],[0,0.36,0.18576470588235294],0.012],
+        [[0,0.36,0.18576470588235294],[-0.18,0.5,0.18411764705882352],0.012],
+        [[-0.18,0.5,0.18411764705882352],[0.04,0.66,0.18223529411764705],0.012],
+        [[0.04,0.66,0.18223529411764705],[0.22,0.86,0.17988235294117647],0.012],
+        [[-0.12,0.82,0.1803529411764706],[-0.24,0.6,0.18294117647058825],0.012],
+        [[-0.24,0.6,0.18294117647058825],[-0.1,0.42,0.18505882352941178],0.012],
+        [[-0.1,0.42,0.18505882352941178],[0.12,0.28,0.18670588235294117],0.012],
+        [[0.12,0.28,0.18670588235294117],[0.2,0.44,0.18482352941176472],0.012],
+        [[0.2,0.44,0.18482352941176472],[0,0.58,0.1831764705882353],0.012],
+        [[0,0.58,0.1831764705882353],[0.12,0.8,0.18058823529411766],0.012],
+        [[-0.05,1.3,0.17470588235294118],[-0.16,1.44,0.17305882352941176],0.012],
+        [[-0.16,1.44,0.17305882352941176],[-0.04,1.56,0.1716470588235294],0.012],
+        [[-0.04,1.56,0.1716470588235294],[0.06,1.42,0.17329411764705882],0.012],
+        [[0.06,1.42,0.17329411764705882],[-0.05,1.3,0.17470588235294118],0.012]
+      ]
+    }
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

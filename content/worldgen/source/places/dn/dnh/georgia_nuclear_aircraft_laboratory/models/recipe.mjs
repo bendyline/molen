@@ -1,118 +1,123 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Georgia Nuclear Aircraft Laboratory: Windowless concrete block house in the Dawson Forest in Georgia, the largest remains of a nuclear aircraft engine test site of the 1950s and 1960s. Thick stained walls stand behind a wire fence, with every opening sealed.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'georgia_nuclear_aircraft_laboratory',
+  title: 'Georgia Nuclear Aircraft Laboratory',
+  anchor: [-84.14400602,34.35113156],
+  heading: 0,
+  description: 'Windowless concrete block house in the Dawson Forest in Georgia, the largest remains of a nuclear aircraft engine test site of the 1950s and 1960s. Thick stained walls stand behind a wire fence, with every opening sealed.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [{"ring":[[7.69,14.05],[15.58,5.18],[-7.1,-15.03],[-14.99,-5.91]]}],
+  parts: [],
+  ground: {
+    x: -27,
+    z: -27.8,
+    step: 6,
+    nx: 11,
+    h: [-1.2,-1.1,-1.1,-1,-1,-1,-1,-1,-1,-1.1,-1.1,-1,-0.9,-0.9,-0.8,-0.8,-0.8,-0.8,-0.8,-0.8,-0.8,-0.9,-0.9,-0.8,-0.7,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.7,-0.6,-0.5,-0.4,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.5,-0.4,-0.3,-0.2,-0.1,-0.1,-0.1,-0.1,-0.1,-0.1,-0.1,-0.3,-0.2,-0.1,0,0.1,0.1,0.1,0.1,0.1,0.1,0.1,-0.1,0,0.1,0.2,0.3,0.3,0.4,0.4,0.4,0.4,0.4,0.2,0.3,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.6,0.7,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.7,0.8,1,1.1,1.1,1.1,1.1,1.1,1.1,1,1]
+  }
+};
 
-export const site={
-  "id": "georgia_nuclear_aircraft_laboratory",
-  "title": "Georgia Nuclear Aircraft Laboratory",
-  "description": "Concrete ruin marker amid a cluster of stylized forest trees.",
-  "anchor": [
-    -84.14400602,
-    34.35113156
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 2 m east and 7 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  bury: 2,
+  tone: { wall: 'a3a096', roof: '8a897f', trim: '8f8c82', base: '8b887e', door: '5f625e', metal: '9ba0a0' },
+  mat: { wall: 'concrete_plain', roof: 'gravel', trim: 'concrete_plain', base: 'concrete_plain', door: 'metal_painted' },
+  masses: [
     {
-      "url": "https://qualla.com/a/georgia-nuclear-aircraft-laboratory-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Georgia Nuclear Aircraft Laboratory article coordinate -84.14402777777778,34.351194444444445. The article describes abandoned concrete remains in forest. Public heritage marker only."
+      of: 'plan',
+      h: 6.6,
+      floors: 1,
+      face: 'blank',
+      base: { h: 0.5, out: 0.12 },
+      cornice: 'none',
+      pilasters: { bay: 6, w: 0.6, d: 0.16, caps: false },
+      roof: { type: 'flat', parapet: 0.35 }
     },
     {
-      "url": "https://en.wikipedia.org/?curid=13120583",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Georgia Nuclear Aircraft Laboratory."
+      of: { rect: [-4.1,-4.4,13.4,10.2,41.7] },
+      h: 9.2,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.3 }
     },
     {
-      "url": "https://www.openstreetmap.org/way/199028386",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184571117218, Georgia Nuclear Aircraft Laboratory Block House bounds 2, 7, 2, 7 m in local east and south offsets from story."
+      of: { rect: [4.4,0.9,4,3.4,41.7] },
+      h: 8,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    }
+  ],
+  parts: [
+    { t: 'relief', mass: 0, edge: 3, x: 6, w: 2.8, y: 0.1, h: 3.1, d: 0.1, slot: 'trim', color: 'b1ada1' },
+    { t: 'relief', mass: 0, edge: 3, x: 14, w: 1.3, y: 0.1, h: 2.3, d: 0.1, slot: 'door', color: '5f625e' },
+    { t: 'relief', mass: 0, edge: 3, x: 23, w: 2.8, y: 0.1, h: 3.1, d: 0.1, slot: 'trim', color: 'b1ada1' },
+    { t: 'relief', mass: 0, edge: 1, x: 8, w: 1.3, y: 0.1, h: 2.3, d: 0.1, slot: 'door', color: '5f625e' },
+    { t: 'relief', mass: 0, edge: 1, x: 20, w: 2.8, y: 0.1, h: 3.1, d: 0.1, slot: 'trim', color: 'b1ada1' },
+    { t: 'bands', mass: 0, ys: [3.3], h: 0.12, out: 0.03, color: '8f8c82' },
+    { t: 'bands', mass: 1, ys: [7.6], h: 0.12, out: 0.03, color: '8f8c82' },
+    {
+      t: 'rods',
+      color: '9ba0a0',
+      lines: [
+        [[-23,2.2,-6.2],[-7.2,2.2,-23.8],0.05],
+        [[-7.2,2.2,-23.8],[23.7,2.2,3.4],0.05],
+        [[23.7,2.2,3.4],[8,2.2,21],0.05],
+        [[8,2.2,21],[-23,2.2,-6.2],0.05]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: '9ba0a0',
+      faces: [
+        [[-19.87,-0.5,-9.68],[-19.87,2.22,-9.68],[-19.81,2.22,-9.76],[-19.81,-0.5,-9.76]],
+        [[-16.71,-0.5,-13.2],[-16.71,2.22,-13.2],[-16.65,2.22,-13.28],[-16.65,-0.5,-13.28]],
+        [[-13.55,-0.5,-16.72],[-13.55,2.22,-16.72],[-13.49,2.22,-16.8],[-13.49,-0.5,-16.8]],
+        [[-10.39,-0.5,-20.24],[-10.39,2.22,-20.24],[-10.33,2.22,-20.32],[-10.33,-0.5,-20.32]],
+        [[-7.23,-0.5,-23.76],[-7.23,2.22,-23.76],[-7.17,2.22,-23.84],[-7.17,-0.5,-23.84]],
+        [[-3.22,-0.5,-20.29],[-3.22,2.22,-20.29],[-3.14,2.22,-20.23],[-3.14,-0.5,-20.23]],
+        [[0.48,-0.5,-17.03],[0.48,2.22,-17.03],[0.56,2.22,-16.97],[0.56,-0.5,-16.97]],
+        [[4.5,-0.5,-13.49],[4.5,2.22,-13.49],[4.58,2.22,-13.43],[4.58,-0.5,-13.43]],
+        [[8.21,-0.5,-10.23],[8.21,2.22,-10.23],[8.29,2.22,-10.17],[8.29,-0.5,-10.17]],
+        [[12.23,-0.5,-6.69],[12.23,2.22,-6.69],[12.31,2.22,-6.63],[12.31,-0.5,-6.63]],
+        [[15.93,-0.5,-3.43],[15.93,2.22,-3.43],[16.01,2.22,-3.37],[16.01,-0.5,-3.37]],
+        [[19.95,-0.5,0.11],[19.95,2.22,0.11],[20.03,2.22,0.17],[20.03,-0.5,0.17]],
+        [[23.66,-0.5,3.37],[23.66,2.22,3.37],[23.74,2.22,3.43],[23.74,-0.5,3.43]],
+        [[20.59,-0.5,6.88],[20.59,2.22,6.88],[20.53,2.22,6.96],[20.53,-0.5,6.96]],
+        [[17.45,-0.5,10.4],[17.45,2.22,10.4],[17.39,2.22,10.48],[17.39,-0.5,10.48]],
+        [[14.31,-0.5,13.92],[14.31,2.22,13.92],[14.25,2.22,14],[14.25,-0.5,14]],
+        [[11.17,-0.5,17.44],[11.17,2.22,17.44],[11.11,2.22,17.52],[11.11,-0.5,17.52]],
+        [[8.03,-0.5,20.96],[8.03,2.22,20.96],[7.97,2.22,21.04],[7.97,-0.5,21.04]],
+        [[4.01,-0.5,17.49],[4.01,2.22,17.49],[3.93,2.22,17.43],[3.93,-0.5,17.43]],
+        [[0.29,-0.5,14.23],[0.29,2.22,14.23],[0.21,2.22,14.17],[0.21,-0.5,14.17]],
+        [[-3.74,-0.5,10.69],[-3.74,2.22,10.69],[-3.82,2.22,10.63],[-3.82,-0.5,10.63]],
+        [[-7.46,-0.5,7.43],[-7.46,2.22,7.43],[-7.54,2.22,7.37],[-7.54,-0.5,7.37]],
+        [[-11.49,-0.5,3.89],[-11.49,2.22,3.89],[-11.57,2.22,3.83],[-11.57,-0.5,3.83]],
+        [[-15.21,-0.5,0.63],[-15.21,2.22,0.63],[-15.29,2.22,0.57],[-15.29,-0.5,0.57]],
+        [[-19.24,-0.5,-2.91],[-19.24,2.22,-2.91],[-19.32,2.22,-2.97],[-19.32,-0.5,-2.97]],
+        [[-22.96,-0.5,-6.17],[-22.96,2.22,-6.17],[-23.04,2.22,-6.23],[-23.04,-0.5,-6.23]]
+      ]
     }
   ]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- b(x,y-.24,z,w,h+.24,t,c);
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-b(0,-.24,0,17,1.3,8.36,S);b(-3,.8,-3,10,3.43,1.25,C("89877e"));b(7,.82,-.3,1.21,2.92,6,A);for(let i=0;i<11;i++){let t=i*.32+3.03,x=11*cos(t),z=10*sin(t);b(x,-.12,z,.45,4,.46,T);l(x,z,[[1,1.61],[4+i%3,2.164],[6+i%3,2.23],[8+i%4,.561]],U,'wall',[5,8,10,13][d])}if(d>1)for(let j=-5;j<5;j++)b(j*1.4,1,3,.78,.21+.21*sin(j*.5)+.06,.86,I)
-  function exteriorDetails(){
-    {
-      for(let i=-5;i<=5;i++)b(i*1.812,-.26,4.614,.087,2.369,.085,S,'steel')
-      b(0,2.044,4.611,18.17,.081,.082,A,'steel')
-      for(let j=0;j<(d?21:10);j++){
-        let i=d?j:2*j,x=-8.76+.874*i,z=3.879+.492*sin(i*19)
-        l(x,z,[[-.064,.396],[.896,.889],[1.619+.563*cos(i),.41]],i%2?U:C('576436'),'wall',d?7:5,i)
-      }
-      if(d>1)for(let j=0;j<95;j++)for(let s of sides){
-        let x=-8.54+.179*j
-        f(x,.06,4.612+.012*s,x+.572*s,2.103,4.612+.012*s,.012,.012,I)
-      }
-    }
-  }
-  exteriorDetails();
-  
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

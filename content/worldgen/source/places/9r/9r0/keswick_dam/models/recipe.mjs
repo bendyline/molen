@@ -1,267 +1,88 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Keswick Dam: Keswick: a compact concrete dam with four chutes below a tall flat-topped gate hoist frame, and a large blocky powerhouse filling its west half with equipment on the roof. Heights are estimated from photographs.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'keswick_dam',
+  title: 'Keswick Dam',
+  anchor: [-122.44583333,40.61215106],
+  heading: 0,
+  description: 'Keswick: a compact concrete dam with four chutes below a tall flat-topped gate hoist frame, and a large blocky powerhouse filling its west half with equipment on the roof. Heights are estimated from photographs.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -138,
+    z: -11.6,
+    step: 6,
+    nx: 50,
+    h: [14.2,13.3,12.7,12.1,11.6,11,10.7,10.7,10.7,11,11.3,11.5,11.7,11.8,11.8,11.8,11.7,11.5,11.4,11.2,11,10.9,10.9,10.9,10.9,10.8,10.8,10.7,10.5,10.3,10.1,9.8,9.6,9.5,9.4,9.2,9.1,9.1,9.5,10,10.4,10.8,11.2,11.7,12.2,12.9,13.6,14.3,15.1,15.9,12.9,12.2,11.8,11.4,10.5,9.5,9.1,8.7,8.5,8.3,8.1,7.7,7.3,7,6.8,6.5,6.4,6.2,6,5.8,5.6,5.4,5.3,5.2,5.2,5.1,4.9,4.8,4.6,4.4,4.1,3.9,3.6,3.7,3.7,4.1,4.7,5.5,7,8.4,9.3,10.2,10.8,11.1,11.5,12,12.6,13.2,13.7,14.3,11.5,11.2,11,10.7,9.4,8.1,7.4,6.8,6.3,5.6,4.9,4,2.9,2.2,1.7,1.3,1.1,0.8,0.6,0.4,0.1,0,-0.2,-0.4,-0.5,-0.7,-0.9,-1,-1.3,-1.5,-1.8,-2.1,-2.4,-2.2,-2,-1,0.3,1.9,4.4,6.9,8.3,9.5,10.3,10.5,10.7,11.2,11.7,12,12.3,12.7,10.9,10.4,4.9,2.5,0.7,-1.1,-2.9,-4.7,-7,-10.6,-14.2,-16.8,-19.3,-20.8,-21.2,-21.5,-21.7,-22,-22,-21.9,-21.8,-21.6,-21.5,-21.5,-21.5,-21.6,-21.8,-22.1,-22,-21.8,-21.5,-21,-20.5,-20.1,-19.8,-18.1,-15.9,-13,-8.1,-3.2,0.7,4.6,7.3,8.6,10,10.8,11.3,11.6,11.9,12.2,10.6,9.9,4.9,2.5,0.7,-1.1,-2.9,-4.7,-7,-10.6,-14.2,-16.8,-19.3,-20.8,-21.2,-21.5,-21.7,-22,-22,-21.9,-21.8,-21.6,-21.5,-21.5,-21.5,-21.6,-21.8,-22.1,-22,-21.8,-21.5,-21,-20.5,-20.1,-19.8,-18.1,-15.9,-13,-8.1,-3.2,0.7,4.6,7.3,8.6,10,10.7,11.3,11.7,12,12.3,10.3,9.3,5,2.5,0.7,-1.1,-2.9,-4.7,-7,-10.6,-14.2,-16.8,-19.3,-20.8,-21.2,-21.5,-21.7,-22,-22,-21.9,-21.8,-21.6,-21.5,-21.5,-21.5,-21.6,-21.8,-22.1,-22,-21.8,-21.5,-21.1,-20.9,-20.2,-19.8,-18.1,-15.9,-13,-8.1,-3.3,0.7,4.5,7.3,8.6,10,10.7,11.4,11.8,12.1,12.5,9.8,8.5,5,2.5,0.7,-1.1,-2.9,-4.7,-7,-10.6,-14.2,-16.8,-19.3,-20.8,-21.2,-21.5,-21.7,-22,-22,-21.9,-21.8,-21.6,-21.5,-21.5,-21.5,-21.6,-21.8,-22.1,-22,-21.8,-21.5,-21,-20.7,-20.2,-19.8,-18.1,-15.9,-13,-8.1,-3.3,0.7,4.5,7.3,8.6,10,10.7,11.5,12,12.5,12.9,9.4,7.7,5,2.5,0.7,-1.1,-2.9,-4.7,-7,-10.6,-14.2,-16.8,-19.3,-20.8,-21.2,-21.5,-21.7,-22,-22,-21.9,-21.8,-21.6,-21.5,-21.5,-21.5,-21.6,-21.8,-22.1,-22,-21.8,-21.5,-21,-20.6,-20.1,-19.8,-18.1,-15.9,-13,-8.1,-3.3,0.7,4.5,7.3,8.6,10,10.8,11.6,12.2,12.8,13.4,9.1,7.2,4.6,2.1,0.4,-1.3,-3.2,-5.2,-7.6,-11.1,-14.6,-17,-19.1,-20.5,-20.7,-21,-21.2,-21.5,-21.5,-21.4,-21.3,-21.1,-21,-20.9,-20.8,-20.8,-21,-21.2,-21.1,-21,-20.7,-20.1,-19.7,-19.4,-19.1,-17.7,-15.9,-13.4,-8.7,-4.1,0,3.9,6.9,8.5,10.1,10.9,11.8,12.5,13.2,13.9,8.8,6.8,4.1,1.5,-0.1,-1.6,-3.7,-5.9,-8.5,-11.8,-15.2,-17.2,-18.9,-20,-20.2,-20.3,-20.6,-20.8,-20.9,-20.8,-20.7,-20.5,-20.3,-20.1,-19.9,-19.8,-20,-20.1,-20,-19.9,-19.6,-19.1,-18.6,-18.4,-18.2,-17.2,-15.8,-13.6,-9.3,-4.9,-0.8,3.3,6.4,8.3,10.2,11.1,12,12.9,13.6,14.4,8.7,6.6,3.8,1.1,-0.4,-1.9,-4,-6.5,-9.2,-12.4,-15.7,-17.4,-18.9,-19.8,-19.9,-20.1,-20.3,-20.6,-20.7,-20.6,-20.5,-20.2,-20,-19.7,-19.4,-19.2,-19.3,-19.4,-19.3,-19.2,-18.9,-18.5,-18.1,-17.9,-17.8,-17,-15.9,-13.9,-9.8,-5.6,-1.4,2.8,6.1,8.2,10.3,11.3,12.3,13.2,14,14.8,8.8,6.7,3.8,1.1,-0.5,-2,-4.3,-7,-9.7,-12.9,-16,-17.7,-19.1,-20,-20.2,-20.5,-20.7,-20.9,-21,-21,-20.9,-20.6,-20.2,-19.8,-19.4,-19.2,-19.3,-19.3,-19.2,-19.1,-18.9,-18.6,-18.3,-18.3,-18.2,-17.4,-16.2,-14.2,-10.1,-6,-1.7,2.6,6,8.2,10.5,11.5,12.6,13.5,14.2,15,8.8,6.7,3.8,1.1,-0.6,-2.2,-4.6,-7.4,-10.3,-13.3,-16.3,-17.9,-19.3,-20.2,-20.5,-20.9,-21,-21.2,-21.3,-21.4,-21.4,-20.9,-20.5,-20,-19.5,-19.2,-19.2,-19.2,-19.1,-19.1,-18.9,-18.7,-18.6,-18.6,-18.6,-17.7,-16.5,-14.6,-10.5,-6.3,-2,2.3,5.8,8.2,10.6,11.7,12.9,13.8,14.5,15.3]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "keswick_dam",
-  "title": "Keswick Dam",
-  "description": "The concrete Keswick crossing with a low generating block contiguous with its west end.",
-  "anchor": [
-    -122.44583333,
-    40.61215106
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 0 m east and -23 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  masses: [
     {
-      "url": "https://qualla.com/a/keswick-dam-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Keswick Dam article coordinate -122.44583333333334,40.61194444444445. The dam is 48 m high, with a published main section of 182 m. Extended to meet the mapped abutments. The hall is included west of the gates."
+      h: 31,
+      floors: 4,
+      face: { style: 'modern', bay: 8, w: 3, h: 0.7 },
+      roof: { type: 'flat', parapet: 1, color: '86847c' },
+      color: 'b1a994',
+      of: { ring: [[-9.2,52.7],[-83.7,53],[-93.3,53.1],[-93.4,46.5],[-93.4,39.5],[-93.5,4.7],[-93.5,4.4],[-9.3,4.1]] }
     },
     {
-      "url": "https://en.wikipedia.org/?curid=33577077",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Keswick Dam."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/938908288",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35185310997120, building bounds -94, -19, -9, 30 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/91673928",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184463762760, dam bounds -132, -27, 147, 64 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://en.wikipedia.org/wiki/Keswick_Dam",
-      "license": "Wikimedia contributors CC BY-SA. Facts only.",
-      "facts": "Main dam 182 m long and 48 m high."
+      of: { ring: [[-80,14],[-24,14],[-24,30],[-80,30]] },
+      y: 30,
+      h: 5,
+      color: '8d9090',
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', parapet: 0.6, color: '6d7072' },
+      near: 1
     }
   ],
-  "camera": [
-    0.47,
-    0.42
-  ]
+  parts: [
+    {
+      t: 'dam',
+      type: 'gravity',
+      path: [[-134,2],[146,1]],
+      down: [0,200],
+      y: 13,
+      h: 42,
+      walk: 10,
+      batter: 0.6,
+      color: 'a29c8b',
+      road: 'aaa596',
+      spill: [
+        {
+          at: 170,
+          w: 74,
+          bays: 4,
+          gate: 11,
+          pier: 4.5,
+          color: 'b0ab9d',
+          pierColor: 'aaa391',
+          gateColor: '33383a',
+          rise: 0.6,
+          flow: 'c2cac7',
+          hoist: { h: 13, d: 7, beam: 6, color: 'aba493' }
+        }
+      ]
+    }
+  ],
+  bury: 2.5
 };
-const form={"L":252,"H":48,"w":10.4,"q":0,"toe":0.74,"paint":"9f9b90","m":6,"bay":13,"start":1,"kind":"gravity"};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
-
- const {L,H,w,q,toe,paint,m,bay,start,kind}=form;
- const earth=kind==='earth',rock=kind==='rock',crest=C(paint),curve=x=>q*(x*2/L)**2;
- const pt=(x,y=0,z=0)=>{let a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,curve(x)+cos(a)*z]};
- const stride=q?[9,21,46,83][d]:2;
- const path=Array.from({length:stride+1},(_,i)=>pt((i/stride-.5)*L));
- const upstream=earth?w*.49+H*1.17:w*.55+H*.073;
- let section=[[w*.5+H*toe,-H],[-upstream,-H],[-w/2,-.26],[w/2,-.26]];
- sweep(out,path,section,'base',[I,earth?P:S,A,crest]);
- ribbon(out,path,'base',w,0,-.35,.08,rock?P:S);
- for(let s of sides){
- ribbon(out,path,'stone',.42,w*.477*s,-.19,.71,Q);
- if(d)ribbon(out,path,'steel',.12,w*.477*s,1.07,1.18,I)
- if(d>1)ribbon(out,path,'steel',.092,w*.477*s,.88,.973,I)
- }
- const gates=(u,v)=>{
- const a=pt(u,0,w/2),h=Math.min(H*.27,12),angle=Math.atan(8*q*u/L/L);
- const high=-h,offset=h*toe;
- if(v){let p=pt(u,-h,w*.42+offset*.62);
- b(...p,1.55,h+2.65,3.11+offset*1.39,P,'stone')
- defer(0,12,()=>beam(out,'base',pt(u,-.18,w*.5),pt(u,-H,w*.5+H*toe),1.53,1.38,A))
- }else{
- beam(out,'steel',pt(u-bay*.433,high*.51,w*.5+offset*.44),pt(u+bay*.433,high*.51,w*.5+offset*.44),1.16+offset*.4,h+.49,blue);
- defer(0,12,()=>beam(out,'steel',pt(u-bay*.48,1.38,w*.5),pt(u+bay*.48,1.38,w*.5),1.6,.88,Y))
- for(let i=1;i<=7;i++){
- let y=-h*i/8;
- defer(1,12,()=>beam(out,'steel',pt(u-bay*.433,y,w*.5+offset*.64+.63),pt(u+bay*.433,y,w*.5+offset*.64+.63),.23,.177,S))
- }
- for(let s of sides)for(let j=1;j<5;j++)defer(3,12,()=>beam(out,'steel',pt(u+s*j*bay*.079,-h,w*.5+offset*.64+.73),pt(u+s*j*bay*.079,0,w*.5+offset*.64+.73),.143,.173,I))
- }
- };
- if(m)for(let i=0;i<=m;i++){let u=start+bay*i;gates(u,true);if(i<m)gates(u+bay/2,false)}
- let M=Math.min(Math.ceil(L/2.65),[7,33,107,301][d]);
- for(let i=0;i<M;i++){
- const x=L*((i+.5)/M-.5);
- for(let s of sides){
- defer(1,12,()=>b(...pt(x,.59,s*w*.477),.148,.6,.156,I,'steel'));
- if(i%8===0)defer(2,24,()=>{b(...pt(x,.51,s*w*.477),.139,3.11,.143,K,'steel');b(...pt(x,3.52,s*w*.477),.44,.41,.46,cream,'glass')})
- }
- }
- if(earth){
- for(let j=1;j<7;j++){
- let y=-H*j/7;
- defer(0,8*stride+4,()=>ribbon(out,path,'base',Math.min(H*.171,6),w/2-y*toe,y-.7,y+.49,j%2?T:U))
- }
- }
- 
- if(d>=1){
- let M=Math.min(330,Math.ceil(L/1.82));
- for(let j=0;j<M;j++){
- let x=L*((j+.5)/M-.5);
- for(let s of sides){
- defer(3,12,()=>beam(out,'stone',pt(x-L*.486/M,.74,w*.477*s),pt(x+L*.486/M,.74,w*.477*s),.537,.182,shade(Q,.95+.061*sin(j*71))))
- if(d>=2){
- defer(4,12,()=>b(...pt(x,.687,s*w*.477),.069,.476,.071,I,'steel'))
- for(let k of sides)defer(5,12,()=>b(...pt(x+.54*k,.697,s*w*.477),.053,.41,.057,S,'steel'))
- }
- }
- }
- }
- if(d>1&&m){
- let h=Math.min(12,H*.27),z=w*.5+h*toe*.64+.821;
- for(let j=0;j<m;j++){
- let x=start+(j+.5)*bay;
- for(let i=0;i<=8;i++){
- let u=x+bay*(i-4)*.079;
- for(let k=1;k<8;k++)defer(4,12,()=>b(...pt(u,-h*k/8,z),.091,.094,.115,A,'steel'))
- for(let k=0;k<8;k++)defer(5,12,()=>beam(out,'steel',pt(u-.061,-h*(k+.5)/8,z),pt(u+.064,-h*(k+.5)/8,z),.068,.14,S))
- }
- for(let i=0;i<24;i++)defer(5,12,()=>b(...pt(x+(i-11.5)*bay/26,1.84,w*.5),bay/28,.11,1.21,shade(Y,.88+.087*sin(i*43)),'steel'))
- }
- }
-
- if(rock||H>7){
- let m0=Math.min(280,Math.max(12,Math.round(L/(rock?2.18:9.51))));
- for(let i=0;i<m0;i++){
- let x=(i/m0-.5)*L;
- if(m&&x>start-1.2&&x<start+m*bay+1.2)continue;
- let width=Math.max(.22,L/m0*.047);
- defer(earth?3:1,12,()=>beam(out,'base',pt(x,-.19,w*.5+.015),pt(x,-H,w*.5+H*toe+.033),width,.244,shade(crest,.8)))
- if(!earth)defer(2,12,()=>beam(out,'base',pt(x,-.22,-w*.5-.032),pt(x,-H,-upstream-.034),.211,.188,I))
- }
- }
- if(d>=2){
- let count=Math.min(301,Math.max(24,Math.ceil(L/(earth?5.46:2.82)))),rows=Math.min(61,Math.ceil(H/(rock?.52:1.97)));
- for(let j=0;j<rows;j++)for(let i=0;i<count;i++){
- let x0=L*(i/count-.5),x1=x0+L/count*.994;
- if(m&&x0>start-bay*.16&&x0<start+m*bay+bay*.22)continue;
- let y=-.26-(H-.26)*(j+.5)/rows,z=w*.5+(-y-.26)*H/(H-.26)*toe;
- let lift=earth?.21+.27*sin(j*16+i*61):.09;
- defer(6,12,()=>beam(out,'base',pt(x0,y,z+lift),pt(x1,y,z+lift),.27,(H-.26)/rows*.978,shade(crest,.919+(earth?.173:.083)*sin(j*26+i*61))))
- }
- }
- const office=(x,z,wid,dep,hgt,c=P,top=I)=>{
- let y=-H+.12;
- b(x,y,z,wid,hgt,dep,c);roof(out,x,y+hgt-.12,z,wid,dep,hgt*.12,top);
- let count=Math.min(36,Math.max(5,Math.round(wid/5)));
- for(let i=0;i<count;i++){
- let u=x+wid*((i+.5)/count-.5);
- for(let s of sides){
- defer(0,12,()=>b(u,y+hgt*.24,z+s*dep*.5,wid/count*.647,hgt*.54,.39,G,'glass'))
- defer(2,24,()=>{b(u,y+hgt*.24,z+s*(dep*.5+.19),.156,hgt*.54,.12,Q);b(u,y+hgt*.49,z+s*(dep*.5+.19),wid/count*.675,.18,.17,Q)})
- }
- }
- };
-
-office(-51,38,85,46,38,A,S);b(-51,-15,59,82,1.01,3.66,S,'base')
-
- // Crest edging, gate operating frames and the rhythm of the concrete lifts.
- const railTone=C('675e53'),qPoint=pt;
- const lower=-.26,pitch=toe;
- const lay=(cost,phase,build)=>defer(phase,cost,build);
- const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
- if(d){
-  for(let side of sides)lay(8*path.length,0,()=>ribbon(out,path,'steel',.163,side*w*.482,.863,.942,railTone));
-  const gateLeft=start;
-  for(let k=0;k<m;k++){
-   const center=gateLeft+(k+.5)*bay;
-   for(const s of sides)lay(36,1,()=>{
-    const z=w*.47,top=2.43;
-    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
-    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
-    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
-   })
-  }
-  for(let i=0;i<numPosts;i++){
-   const x=L*((i+.5)/numPosts-.5);
-   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
-  }
-  if(d>1)for(let i=1;i<numPosts;i++)lay(12,2,()=>{
-    const x=L*(i/numPosts-.5)
-    beam(out,'steel',qPoint(x,.114,-.455*w),qPoint(x,.114,.455*w),.098,.086,railTone)
-  })
- }
- fill()
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

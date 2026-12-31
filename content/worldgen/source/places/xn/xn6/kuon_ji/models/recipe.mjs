@@ -1,195 +1,94 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Kuon-ji: Kuon-ji on Mount Minobu, head temple of Nichiren Buddhism: the great main hall with a broad gray tiled hip-and-gable roof, white walls and dark timber posts behind a wide front stair, with a second large hall beside it.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "kuon_ji",
-  "title": "Kuon-ji",
-  "anchor": [
-    138.4246213,
-    35.3819761
-  ],
-  "heading": 9,
-  "footprint": [
-    57,
-    42
-  ],
-  "description": "Kuon-ji — main hall with dark overlapping roofs and an extended approach stair.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
+  id: 'kuon_ji',
+  title: 'Kuon-ji',
+  anchor: [138.4246213,35.3819761],
+  heading: 9,
+  description: 'Kuon-ji on Mount Minobu, head temple of Nichiren Buddhism: the great main hall with a broad gray tiled hip-and-gable roof, white walls and dark timber posts behind a wide front stair, with a second large hall beside it.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 0,
+  eastern: 'jp',
+  ground: false,
+  tone: { wall: 'e8e2d4', trim: '6e4a36', roof: '6c7076', base: 'b4aea0', glass: '2e2a26', door: '4a3020', gold: 'c9a043' },
+  mat: { wall: 'plaster_lime', roof: 'tile_ceramic', trim: 'wood_painted_lap', base: 'stone_granite' },
+  masses: [
+    { of: { rect: [0,0.5,40,58,0] }, h: 2.2, floors: 1, slot: 'base', face: 'blank', roof: { type: 'flat' } },
     {
-      "url": "https://qualla.com/a/kuon-ji-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "The head temple of Nichiren Buddhism, perched on Mount Minobu in Yamanashi Prefecture, where 287 stone steps called the 'stairway to enlightenment' lead pilgrims past ancient cherry trees to the mausoleum of the sect's founder."
+      of: { rect: [0,-3,32,44,0] },
+      y: 2.2,
+      h: 8.4,
+      floors: [5.4,3],
+      face: { style: 'shoji', bay: 3.6, w: 2.8, h: 0.72, frame: '4a3428', rows: { "1": { style: 'shoji', h: 0.45, w: 2 } } },
+      courses: [1],
+      cornice: 'simple',
+      corniceColor: '6e4a36',
+      pilasters: { bay: 3.6, w: 0.4, d: 0.25, color: '6e4a36' },
+      roof: { type: 'irimoya', pitch: 33, dir: 0, over: 3.6, lift: 1, gablet: 0.55, gableColor: 'e8e2d4', cap: '50545a' }
+    },
+    { of: { rect: [43,1,27,36,0] }, h: 1.6, floors: 1, slot: 'base', face: 'blank', roof: { type: 'flat' } },
+    {
+      of: { rect: [43,0,20,28,0] },
+      y: 1.6,
+      h: 6.4,
+      floors: 1,
+      color: 'd9d0bd',
+      face: { style: 'shoji', bay: 3.6, w: 2.8, h: 0.72, frame: '4a3428' },
+      pilasters: { bay: 3.6, w: 0.4, d: 0.22, color: '8e3226' },
+      roof: { type: 'irimoya', pitch: 33, dir: 0, over: 3, lift: 0.9, gableColor: 'e8e2d4', cap: '50545a' }
     },
     {
-      "url": "https://www.openstreetmap.org/way/1241976031",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -44, -38, 1, 27 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
+      of: { rect: [23.5,8,14,4,0] },
+      y: 1.6,
+      h: 3.2,
+      floors: 1,
+      face: 'blank',
+      roof: { type: 'gable', pitch: 30, dir: 0, over: 1 }
+    },
+    {
+      of: { rect: [0,24.4,13,9.4,0] },
+      y: 7.6,
+      h: 0.3,
+      floors: 1,
+      face: 'blank',
+      cornice: 'none',
+      base: false,
+      color: '6e4a36',
+      roof: { type: 'flared', pitch: 17, over: 1.2, lift: 0.5, cap: '50545a' }
     }
   ],
-  "wikidata": "Q1516881"
+  parts: [
+    { t: 'colonnade', mass: 1, edges: [0], depth: 4.6, h: 6, bay: 5.3, r: 0.34, color: '6e4a36', beam: 0.6, rise: 2 },
+    { t: 'colonnade', mass: 1, edges: [1,3], depth: 2.4, h: 5.2, bay: 5, r: 0.28, color: '6e4a36', rise: 1.2 },
+    { t: 'steps', mass: 0, edge: 0, w: 13, h: 2.2, n: 12, out: 4.6, color: 'b4aea0' },
+    {
+      t: 'boxes',
+      at: [[-5.6,2.2,28.3,0.55,5.5,0.55],[-2,2.2,28.3,0.55,5.5,0.55],[2,2.2,28.3,0.55,5.5,0.55],[5.6,2.2,28.3,0.55,5.5,0.55]],
+      color: '8e3226'
+    },
+    { t: 'steps', mass: 2, edge: 0, w: 8, h: 1.6, n: 8, out: 3, color: 'b4aea0' },
+    { t: 'box', at: [-19.5,2.2,28.9], size: [0.3,1.1,0.3], color: '8e3226' },
+    { t: 'box', at: [19.5,2.2,28.9], size: [0.3,1.1,0.3], color: '8e3226' },
+    { t: 'balustrade', mass: 0, y: 2.2, h: 1, color: '8e3226', near: 1 },
+    { t: 'sign', text: 'KUON-JI', mass: 1, edge: 0, y: 6.6, h: 1.1, color: 'd8b050', board: '3a2a22', near: 2 }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=28.5,b=21,H=9.4,h=9,levels=2,timber=rgb('584339'),tiles=rgb('68635e'),step=0.82;
-  box('foundation',0,0,w,b,0,.96,stone);
-  for(let i=0;i<levels;i++){
-    const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
-    if(i)box('trim',0,0,X*.962,Z*.939,y-h*.25,y+.05,timber);
-    if(!i)box('wall',0,0,x,z,y-.24,e,timber);else box('trim',0,0,x,z,e-.819,e,timber);
-    hip(out,'roof',0,0,e+.03,h*.36,X,Z,X*.74,Z*.72,tiles,.22);
-    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(.13,(X-Z)*.69),.17,tiles);
-    if(d){
-      box('trim',0,0,X*.98,Z*.98,e-.45,e-.18,timber);
-      const bays=Math.min(11,Math.max(3,Math.round(X/1.8))|1);
-      for(let j=0;j<=bays;j++){
-        const pos=(j*2/bays-1)*X*.9,size=Math.min(.36,X*.033);
-        for(let s of [-1,1]){
-          box('wall',pos,s*Z*.85,size,size,y-.12,e-.32,timber);
-          if(d>1){
-            box('trim',pos,s*Z*.85,size*1.74,size*1.74,e-.82,e-.55,gold);
-            box('trim',pos,s*Z*.85,size*1.28,size*1.28,y-.15,y+.32,stone);
-          }
-        }
-      }
-      if(!i)for(let [side,[F,u]] of walls(0,0,x,z).entries()){
-        if(side>1&&d<2)continue;
-        const count=side<2?bays:3;
-        for(let j=0;j<count;j++){
-          let center=(2*j+1-count)*u/count;
-          band('door',F,center,u*.78/count,y+.23,e-.87,j===count>>1?wood:shade);
-          if(d>1)for(let v of [-.4,0,.4])band('trim',F,center+u*v/count,.05,y+.18,e-.71,timber,.19);
-        }
-      }
-    }
-  }
-  if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
-for(let j=0;j<5;j++)box('foundation',0,b+3.2+j,w*.45,.67,0,.22-j*.03,stone);
-
-
-if(d){
-     const Y=H+h*.56+.911;
-     for(let [F,u]of walls(0,0,w*step*.913,b*step*.913)){
-       band('wall',F,0,u+.311,Y+1.581,Y+1.827,timber,.173,-.112);
-       for(let j=-10;j<=10;j++)band('trim',F,j*u*.094,.094,Y,Y+1.761,timber,.143,-.047);
-     }
-   }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

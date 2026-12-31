@@ -1,7 +1,7 @@
 # Fresno City Hall
 
-Fresno City Hall in Fresno, United States. Glazed atrium under strongly angled pale upper volumes across a broad civic frontage.
+Arthur Erickson city hall: a long curved glass front under two sweeping silver metal roof wings that rise to sharp peaks, with a concrete ramp bridging the forecourt fountain.
 
-Qualla fresno-city-hall-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qd/fresno_city_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fresno_city_hall`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qd/fresno_city_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fresno_city_hall`.

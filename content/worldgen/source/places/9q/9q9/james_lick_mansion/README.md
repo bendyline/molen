@@ -1,7 +1,7 @@
 # James Lick Mansion
 
-James Lick Mansion in Milpitas, United States. White classical house with entrance colonnade and raised central pediment.
+White Italianate mansion of two storeys with a columned veranda carrying a balustrade, a pedimented entrance bay with arched windows and a green door, and a bracketed low roof.
 
-Qualla james-lick-mansion-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/james_lick_mansion/models/generate.mjs`, then import and rebuild runtime levels with `--ids=james_lick_mansion`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/james_lick_mansion/models/generate.mjs`, then import and rebuild runtime levels with `--ids=james_lick_mansion`.

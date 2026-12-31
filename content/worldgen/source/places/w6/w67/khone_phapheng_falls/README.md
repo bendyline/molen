@@ -1,11 +1,7 @@
 # Khone Phapheng Falls
 
-A main reach of the Mekong’s broad Khone Phapheng cataracts and rocky islets.
+Khone Phapheng: the Mekong breaks over brown rocks along a wide front.
 
-Qualla khone-phapheng-falls-wp. 39 Wikidata sitelinks
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w6/w67/khone_phapheng_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=khone_phapheng_falls`.
-
-## Exterior revision
-
-Olive banks and pale brown stone edges around the foamy water channels. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w6/w67/khone_phapheng_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=khone_phapheng_falls`.

@@ -1,11 +1,7 @@
 # Fort James Jackson
 
-Fort James Jackson — low brick battery with angled curtain and checked rows of river-facing cannon.
+Old Fort Jackson on the Savannah: a battered red brick battery with a flared, weathered foot and guns that fire over its stone coping, a long landward wall with a row of loopholes and an arched gate reached over a plank bridge, a flagpole, a gun and broken rock on the lawn by the river.
 
-Qualla fort-james-jackson-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/fort_james_jackson/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_james_jackson`.
-
-## Exterior revision
-
-Reddish masonry with regularly spaced rectangular slots and a projecting stone arch around the entrance. An elevated bridge crosses in front. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/fort_james_jackson/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_james_jackson`.

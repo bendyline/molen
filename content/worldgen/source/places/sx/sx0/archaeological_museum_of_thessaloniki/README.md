@@ -1,11 +1,7 @@
 # Archaeological Museum of Thessaloniki
 
-Archaeological Museum of Thessaloniki — Bright, closely spaced urban blocks surround the archaeological museum.
+The Archaeological Museum of Thessaloniki by Patroklos Karantinos (1962): low white blocks round two courts under flat roofs with a thin projecting slab, and an entrance porch on slim steel columns over a marble paved forecourt.
 
-Qualla archaeological-museum-of-thessaloniki-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sx0/archaeological_museum_of_thessaloniki/models/generate.mjs`, then import and rebuild runtime levels with `--ids=archaeological_museum_of_thessaloniki`.
-
-## Exterior revision
-
-Bright, closely spaced urban blocks surround the archaeological museum. Retain its two rectangular courts and the alternating side wings around the open ground. The 2016 Sentinel mosaic supplies setting only. Use the mapped perimeter and preserve the surrounding ground. Vertical scale, finishes, openings and fine details estimated.  See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sx0/archaeological_museum_of_thessaloniki/models/generate.mjs`, then import and rebuild runtime levels with `--ids=archaeological_museum_of_thessaloniki`.

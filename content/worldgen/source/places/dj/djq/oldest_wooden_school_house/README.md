@@ -1,7 +1,7 @@
 # Oldest Wooden School House
 
-Oldest Wooden School House in St. Augustine, United States. Weathered board facade below dark roof, central dormer and single chimney.
+The Oldest Wooden School House on St. George Street, St. Augustine: a tiny cabin of weathered horizontal cedar boards with a steep shingled roof, one middle dormer, a chimney at one end, shuttered windows either side of a plank door, a chain over the roof and an old anchor at the corner.
 
-Qualla oldest-wooden-school-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djq/oldest_wooden_school_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=oldest_wooden_school_house`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djq/oldest_wooden_school_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=oldest_wooden_school_house`.

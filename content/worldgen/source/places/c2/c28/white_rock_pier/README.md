@@ -1,11 +1,7 @@
 # White Rock Pier
 
-The 470 m timber pier with cross-braced bent supports, lamps and an outer landing.
+White Rock Pier: a very long low timber pier on braced piles with wooden railings, lamp posts, arched WHITE ROCK B.C. CANADA signs at the shore end and white curved canopies and a mast at the pier head.
 
-Qualla white-rock-pier-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/white_rock_pier/models/generate.mjs`, then import and rebuild runtime levels with `--ids=white_rock_pier`.
-
-## Exterior revision
-
-Pier head with curved canopies and a high mast, over dark pilings and close-set supports. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/white_rock_pier/models/generate.mjs`, then import and rebuild runtime levels with `--ids=white_rock_pier`.

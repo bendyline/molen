@@ -1,11 +1,7 @@
 # Museum of Life and Science
 
-Museum of Life and Science — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+Main building of the science museum in Durham: a broad low hall with rounded bays toward West Murray Avenue, a glazed entrance between them, and a tall Mercury-Redstone rocket in front, where the map has one.
 
-Qualla museum-of-life-and-science-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnr/museum_of_life_and_science/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_life_and_science`.
-
-## Exterior revision
-
-Small roof patches are interspersed with dense vegetation. Keep this mapped building separate from the rest of the science campus and omit the speculative rocket placement. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnr/museum_of_life_and_science/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_life_and_science`.

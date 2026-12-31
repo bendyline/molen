@@ -1,11 +1,7 @@
 # Science North
 
-Science North — Blue-green full-height glazing with pale upright ribs across a large faceted portion.
+Science North in Sudbury: faceted snowflake-shaped halls on the rock above Ramsey Lake, with tall blue-green glass walls, pale stepped hexagonal roofs and a small crowning lantern.
 
-Qualla science-north-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f0/f0q/science_north/models/generate.mjs`, then import and rebuild runtime levels with `--ids=science_north`.
-
-## Exterior revision
-
-Blue-green full-height glazing with pale upright ribs across a large faceted portion. Lower volumes are hidden by trees. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f0/f0q/science_north/models/generate.mjs`, then import and rebuild runtime levels with `--ids=science_north`.

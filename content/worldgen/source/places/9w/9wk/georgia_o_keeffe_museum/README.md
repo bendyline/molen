@@ -1,11 +1,7 @@
 # Georgia O'Keeffe Museum
 
-Georgia O'Keeffe Museum — Low flat adobe walls with inset openings below carefully stepped parapets.
+The Georgia O’Keeffe Museum in Santa Fe: low, soft-edged adobe walls with flat stepped parapets round a brick entrance court, a few deep wood-framed windows, a timber doorway and a banner.
 
-Qualla georgia-o-keeffe-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9w/9wk/georgia_o_keeffe_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=georgia_o_keeffe_museum`.
-
-## Exterior revision
-
-Low flat adobe walls with inset openings below carefully stepped parapets. Projecting central doorway rests in a deep squared recess. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9w/9wk/georgia_o_keeffe_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=georgia_o_keeffe_museum`.

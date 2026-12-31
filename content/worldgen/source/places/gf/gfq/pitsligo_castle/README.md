@@ -1,11 +1,7 @@
 # Pitsligo Castle
 
-Pitsligo Castle — roofless northeast drum tower, hall walls and rectangular outer court.
+Pitsligo Castle: grey rubble ruins behind a walled forecourt, entered through an archway crowned by a tall triangular gable, with a long roofless front range pierced by an arched passage and a massive keep with a grassed top at one corner.
 
-Qualla pitsligo-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfq/pitsligo_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pitsligo_castle`.
-
-## Exterior revision
-
-Pale rough stone tower with narrow dark openings. A low grass-covered wall with a pair of open dark passages lies in front of a higher broken wing. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfq/pitsligo_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pitsligo_castle`.

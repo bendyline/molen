@@ -1,11 +1,7 @@
 # Western Spirit
 
-Western Spirit — 2-level study with cornice.
+Western Spirit, Scottsdale’s Museum of the West: a broad copper screen with long horizontal seams held high over an open forecourt, a recessed glass entrance with steps beneath it, rusted steel and sandy walls behind and a bronze of the painter Maynard Dixon at the door.
 
-Qualla western-spirit-scottsdale-s-museum-of-the-west-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9t/9tb/western_spirit_scottsdale_s_museum_of_the_west/models/generate.mjs`, then import and rebuild runtime levels with `--ids=western_spirit_scottsdale_s_museum_of_the_west`.
-
-## Exterior revision
-
-A wide copper-toned screen with long horizontal seams projects over an open forecourt and a recessed glazed entrance. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9t/9tb/western_spirit_scottsdale_s_museum_of_the_west/models/generate.mjs`, then import and rebuild runtime levels with `--ids=western_spirit_scottsdale_s_museum_of_the_west`.

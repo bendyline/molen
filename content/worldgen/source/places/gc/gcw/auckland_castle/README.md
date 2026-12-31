@@ -1,11 +1,7 @@
 # Auckland Castle
 
-Auckland Castle — bishops’ residence with a large chapel, crenellated roofs and asymmetric court.
+The palace of the bishops of Durham at Bishop Auckland: dark sandstone ranges with battlements and tall pointed windows round a gravel forecourt, the buttressed chapel of St Peter with its pinnacles at the north end, and the long low Scotland Wing toward the town. Built on the mapped outline.
 
-Qualla auckland-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/auckland_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=auckland_castle`.
-
-## Exterior revision
-
-A very tall traceried arch beneath a crenellated parapet with multiple projecting narrow stone piers and finials, facing a lower arched courtyard gate. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/auckland_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=auckland_castle`.

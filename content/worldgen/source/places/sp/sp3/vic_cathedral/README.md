@@ -1,11 +1,7 @@
 # Vic Cathedral
 
-Vic Cathedral — stone basilica with a square six-stage Romanesque belfry beside its north wall.
+Vic Cathedral: a neoclassical sandstone front with three red doors, a columned central porch with a statue niche and a round window under a shaped gable, a tall slim Romanesque bell tower, an eight-sided tiled crossing roof and a rounded apse.
 
-Qualla vic-cathedral-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sp/sp3/vic_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=vic_cathedral`.
-
-## Exterior revision
-
-A pale square brick tower has a stack of paired and triple dark openings below a short projecting roof. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sp/sp3/vic_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=vic_cathedral`.

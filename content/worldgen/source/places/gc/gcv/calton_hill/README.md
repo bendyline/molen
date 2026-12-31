@@ -1,11 +1,7 @@
 # Calton Hill
 
-Calton Hill. Twelve columns of the National Monument, Nelson’s tower and an observatory dome.
+The monuments on Calton Hill in Edinburgh: the unfinished National Monument with its twelve Doric columns, the domed City Observatory and the green City Dome in one yard, Playfair's monument, and the round temple for Dugald Stewart. The Nelson Monument beside them has its own model.
 
-Qualla calton-hill-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcv/calton_hill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=calton_hill`.
-
-## Exterior revision
-
-Grass and exposed brown rock fall away beside the tower, with trees on lower ground. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. Where the original recipe seats structures by interpolating the mesh, those samples use the revised triangles at the active level. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcv/calton_hill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=calton_hill`.

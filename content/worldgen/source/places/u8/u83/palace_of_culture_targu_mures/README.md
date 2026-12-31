@@ -1,7 +1,7 @@
 # Palace of Culture (Târgu Mureș)
 
-Palace of Culture (Târgu Mureș). White upper galleries with patterned aprons above large lower arches. Dark multicolour tile roof reduced to primary tone.
+Palace of Culture in Targu Mures: an Art Nouveau hall with red stone lower floors and great arches, white upper floors with a gilded mosaic band, corner pavilions and a patterned tiled roof.
 
-Qualla palace-of-culture-targu-mures-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u8/u83/palace_of_culture_targu_mures/models/generate.mjs`, then import and rebuild runtime levels with `--ids=palace_of_culture_targu_mures`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u8/u83/palace_of_culture_targu_mures/models/generate.mjs`, then import and rebuild runtime levels with `--ids=palace_of_culture_targu_mures`.

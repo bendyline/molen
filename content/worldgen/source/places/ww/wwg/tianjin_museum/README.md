@@ -1,7 +1,7 @@
 # Tianjin Museum
 
-Tianjin Museum in Tianjin, China. Massive pale gold museum block above a recessed glass entrance.
+The Tianjin Museum: a huge pale gold stone block with sharp slanting cuts, held above a recessed glass ground floor, with a deep bronze-red portal at the entrance and a long glazed band.
 
-Qualla tianjin-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwg/tianjin_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tianjin_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwg/tianjin_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tianjin_museum`.

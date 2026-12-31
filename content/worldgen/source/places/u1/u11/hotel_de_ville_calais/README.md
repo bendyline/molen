@@ -1,7 +1,7 @@
 # Hôtel de Ville, Calais
 
-Hôtel de Ville, Calais in Calais, France. Long steep red roof, dormers and square illuminated belfry with tall spire.
+Flemish Renaissance town hall finished in 1925: a red brick hall with stone gables under a steep dark roof, and a 75 m belfry with a pale clock stage, corner turrets and a black tiered spire.
 
-Qualla hotel-de-ville-calais-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u11/hotel_de_ville_calais/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hotel_de_ville_calais`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u11/hotel_de_ville_calais/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hotel_de_ville_calais`.

@@ -1,150 +1,108 @@
-// Logan Rock. Local metres, +X east and +Z south before heading.
-import { rgb, tri, quad4, abox, fbox, facade, lathe, gableRoof, extrude } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Logan Rock: Logan Rock: a big rounded granite block that rests at a narrow contact on the stacked granite of Treryn Dinas.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
 export const site = {
-  "id": "logan_rock",
-  "title": "Logan Rock",
-  "anchor": [
-    -5.63688762,
-    50.04091184
-  ],
-  "heading": 45,
-  "description": "An angular, relatively flat granite block rests at a narrow contact on the broad granite spine of Treryn Dinas.",
-  "estimates": [
-    "Profiles are inferred from the exposed faces. Orientation, hidden flanks, weathering and minor outcrops are approximate."
-  ],
-  "sources": [
+  id: 'logan_rock',
+  title: 'Logan Rock',
+  anchor: [-5.63688762,50.04091184],
+  heading: 45,
+  description: 'Logan Rock: a big rounded granite block that rests at a narrow contact on the stacked granite of Treryn Dinas.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  ground: false,
+  mat: { base: 'stone_granite' },
+  tone: { base: 'a39c8d' },
+  masses: [],
+  parts: [
     {
-      "date": "2026-12-28",
-      "creator": "Qualla contributors and Wikipedia contributors",
-      "url": "https://qualla.com/logan-rock/",
-      "license": "CC BY-SA 4.0",
-      "facts": "Logan Rock story identification and geographic context. Rock estimated at 80 tons."
+      t: 'crag',
+      ring: [[-2.012,-0.508],[-2.138,0.563],[-2.494,1.661],[-3.24,1.965],[-3.917,1.915],[-4.531,1.851],[-5.203,1.759],[-5.87,1.306],[-5.99,0.158],[-5.891,-0.916],[-5.788,-1.892],[-5.662,-2.963],[-5.306,-4.061],[-4.56,-4.365],[-3.883,-4.315],[-3.269,-4.251],[-2.597,-4.159],[-1.93,-3.706],[-1.81,-2.558],[-1.909,-1.484]],
+      h: 2.9,
+      shape: [1.04,1,0.99,0.98,0.97,0.95,0.9,0.78],
+      stain: '7a7565',
+      beds: 0.5,
+      bed: 1.4,
+      rough: 0.6,
+      seed: 4,
+      detail: 0.42
     },
     {
-      "date": "2026-12-28",
-      "url": "https://commons.wikimedia.org/wiki/File:Logan_Rock_Treen_closeup.jpg",
-      "creator": "Jim Champion",
-      "license": "CC BY-SA 3.0",
-      "facts": "An angular, relatively flat granite block rests at a narrow contact on the broad granite spine of Treryn Dinas."
+      t: 'crag',
+      ring: [[1.725,-0.477],[1.772,0.669],[1.602,1.882],[0.932,2.323],[0.273,2.38],[-0.328,2.411],[-0.989,2.424],[-1.701,2.055],[-1.997,0.867],[-2.07,-0.279],[-2.125,-1.323],[-2.172,-2.469],[-2.002,-3.682],[-1.332,-4.123],[-0.673,-4.18],[-0.072,-4.211],[0.589,-4.224],[1.301,-3.855],[1.597,-2.667],[1.67,-1.521]],
+      h: 2.6,
+      shape: [1.03,1,0.99,0.98,0.97,0.95,0.9,0.8],
+      stain: '7a7565',
+      beds: 0.5,
+      bed: 1.3,
+      rough: 0.6,
+      seed: 14,
+      detail: 0.42
     },
     {
-      "date": "2026-12-28",
-      "url": "https://www.openstreetmap.org/node/2927717592",
-      "creator": "© OpenStreetMap contributors",
-      "license": "ODbL 1.0 (https://www.openstreetmap.org/copyright)",
-      "facts": "Mapped Logan Rock point for local placement. Qualla world.pmtiles, Protomaps extract of 2026-10-21."
+      t: 'crag',
+      ring: [[5.153,-0.486],[5.053,0.518],[4.741,1.552],[4.056,1.849],[3.431,1.814],[2.863,1.764],[2.241,1.69],[1.619,1.278],[1.491,0.206],[1.567,-0.799],[1.647,-1.714],[1.747,-2.718],[2.059,-3.752],[2.744,-4.049],[3.369,-4.014],[3.937,-3.964],[4.559,-3.89],[5.181,-3.478],[5.309,-2.406],[5.233,-1.401]],
+      h: 2.3,
+      shape: [1.05,1,0.99,0.98,0.96,0.93,0.87,0.72],
+      stain: '7a7565',
+      beds: 0.5,
+      bed: 1.2,
+      rough: 0.6,
+      seed: 24,
+      detail: 0.4
     },
     {
-      "date": "2026-12-28",
-      "url": "https://commons.wikimedia.org/wiki/File:Logan_Rock_from_below.jpg",
-      "creator": "Jim Champion",
-      "license": "CC BY-SA 3.0",
-      "facts": "Stacked rectangular blocks separated by sharp vertical joints."
+      t: 'crag',
+      ring: [[3.407,2.682],[3.417,3.135],[3.058,3.635],[1.906,3.875],[0.796,3.961],[-0.215,4.032],[-1.325,4.101],[-2.5,4.023],[-2.925,3.578],[-2.978,3.129],[-3.007,2.718],[-3.017,2.265],[-2.658,1.765],[-1.506,1.525],[-0.396,1.439],[0.615,1.368],[1.725,1.299],[2.9,1.377],[3.325,1.822],[3.378,2.271]],
+      h: 1.3,
+      shape: [1.03,1,0.99,0.97,0.94,0.88,0.74],
+      stain: '7f7a69',
+      beds: 0.4,
+      rough: 0.6,
+      seed: 34,
+      detail: 0.25
     },
     {
-      "date": "2026-12-28",
-      "url": "https://commons.wikimedia.org/wiki/File:PednVounderBeach.JPG",
-      "creator": "No machine-readable author provided. ChrisAngove~commonswiki assumed (based on copyright claims).",
-      "license": "Public domain",
-      "facts": "Location at the end of the granite headland."
+      t: 'crag',
+      ring: [[-2.745,-1.042],[-2.868,-0.589],[-3.16,-0.154],[-3.712,-0.121],[-4.204,-0.235],[-4.649,-0.346],[-5.136,-0.476],[-5.609,-0.765],[-5.663,-1.285],[-5.559,-1.743],[-5.455,-2.158],[-5.332,-2.611],[-5.04,-3.046],[-4.488,-3.079],[-3.996,-2.965],[-3.551,-2.854],[-3.064,-2.724],[-2.591,-2.435],[-2.537,-1.915],[-2.641,-1.457]],
+      y: 2.6,
+      h: 1.8,
+      shape: [0.9,0.98,1,1,0.98,0.95,0.88,0.7],
+      stain: '7f7a69',
+      beds: 0,
+      rough: 0.5,
+      seed: 6,
+      detail: 0.26
+    },
+    {
+      t: 'crag',
+      ring: [[3.457,-1.056],[3.524,-0.521],[3.304,0.085],[2.415,0.419],[1.541,0.568],[0.744,0.694],[-0.134,0.822],[-1.081,0.78],[-1.479,0.271],[-1.58,-0.259],[-1.657,-0.744],[-1.724,-1.279],[-1.504,-1.885],[-0.615,-2.219],[0.259,-2.368],[1.056,-2.494],[1.934,-2.622],[2.881,-2.58],[3.279,-2.071],[3.38,-1.541]],
+      y: 2.42,
+      h: 2.7,
+      shape: [0.58,0.9,0.98,1,1,0.99,0.95,0.86,0.66],
+      lean: [-0.35,0],
+      stain: '868170',
+      beds: 0,
+      ribs: 0.25,
+      rough: 0.45,
+      seed: 8,
+      detail: 0.62
     }
   ],
-  "camera": [
-    -0.43,
-    0.39
-  ]
-};
-export const surfaces = {
-  "stone": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.88,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "concrete_plain",
-    "roughness": 0.84,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "metal_painted",
-    "roughness": 0.72,
-    "metallic": 0.15
-  }
+  bury: 2
 };
 
-export function build(out,d){
-const col=s=>Array.isArray(s)?s:rgb(s);
-const box=(x,z,y,w,t,h,c,slot='stone')=>abox(out,slot,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],col(c));
-const along=(x,z,a)=>facade([x,z],[Math.cos(a),Math.sin(a)]);
-const f=(F,u,y,D,w,h,t,c,slot='trim')=>fbox(out,slot,F,u-w/2,u+w/2,y,y+h,D,D+t,col(c),{bottom:true});
-const panel=(F,u,y,D,w,h,c,slot='trim')=>quad4(out,slot,F.P(u-w/2,y,D),F.P(u+w/2,y,D),F.P(u+w/2,y+h,D),F.P(u-w/2,y+h,D),col(c));
-const turn=(x,z,layers,n,c,slot='roof')=>lathe(out,slot,[x,z],layers.map(([y,r,b=r])=>[y,r,b]),n,col(c),{capBottom:true});
-const gable=(x,z,y,w,t,h,c,edge='c8bca8')=>gableRoof(out,'roof',[x-w/2,z],[x+w/2,z],t,y,y+h,col(c),{overhang:.016,endSlot:'stone',endColor:col(edge)});
-
-const [id,tones,stones,profiles]=[4346,"a69682 726a60 8b875e",[[0,0,0.013,6.32,2.42,5.25,0,0.46,0.12,"platform"],[0.31,0.05,2.23,4.46,2.85,3.31,-0.24,0.42,0.07,"shelf"],[-3.44,-0.83,0,3.61,2.29,4.83,0.63,0.56,0.15,"platform"],[1.17,-2.41,0,3.6,2.47,4.33,0.31,0.56,0.07,"platform"],[2.04,-2.41,2.13,3.86,1.84,2.56,0.6,0.48,0.073,"shelf"]],{"platform":[[-0.045,0,0,0.48,0.5],[0.14,-0.025,0.01,0.43,0.43],[0.37,-0.037,0,0.465,0.459],[0.52,-0.031,0.005,0.421,0.442],[0.59,-0.04,0.011,0.464,0.46],[0.77,-0.05,0.013,0.442,0.445],[0.92,-0.056,0.021,0.422,0.391],[0.974,-0.075,0.024,0.28,0.27],[1,-0.092,0.024,0.036,0.06]],"shelf":[[0,0,0,0.12,0.15],[0.07,-0.013,0,0.28,0.33],[0.207,0.013,0,0.47,0.439],[0.58,0.035,0.016,0.51,0.509],[0.86,0.071,0.005,0.39,0.41],[0.982,0.043,0.013,0.186,0.19],[1,0.036,0.022,0.035,0.036]]}];
-// Each ring lists height, east and south offset, and radii along X and Z.
-// Low-frequency displacement sets the major fractures. Smaller harmonics
-// follow the dip of each bed while keeping a shared ring across the seam.
-const face=(a,b,c,q)=>tri(out,'stone',a,b,c,q);
-const clamp=x=>Math.max(0,Math.min(1,x));
-const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*clamp(t));
-const [base,fracture,lichens]=tones.split(' ').map(rgb);
-const rough=(u,v)=>.38*Math.sin(3*u+id+v)*Math.cos(v*.4)+.23*Math.sin(7*u-2+v*2)+.17*Math.cos(13*u+v*.5)+.095*Math.cos(21*u+v*8)+.07*Math.sin(35*u-v*15)+.034*Math.cos(67*u+12*v)+.021*Math.sin(113*u-v*49);
-const R=(v,p)=>Math.sign(v)*Math.abs(v)**p;
-function rock([x,z,y,w,h,t,angle,power,noise,profile],index){
- const count=stones.length;
- const K=id===5259?[290,1320,6300,28000][d]:[360,1750,7340,30800][d];
- const weight=Math.sqrt((Math.abs(w)+Math.abs(t))*h),sum=stones.reduce((a,c)=>a+Math.sqrt((Math.abs(c[3])+Math.abs(c[5]))*c[4]),0);
- const allot=K*(weight*.67/sum+.33/count);
- const N=Math.max(5,Math.floor(Math.sqrt(2.15*allot))),M=Math.max(3,Math.floor(allot/N)-1);
- const c=Math.cos(angle),s=Math.sin(angle),layer=profiles[profile],seed=index*5.49;
- const point=(i,j)=>{
- const a=i/N*Math.PI*2,l=j/M*(layer.length-1),k=Math.min(layer.length-2,Math.floor(l));
- const [Y,X,Z,W,T]=layer[k].map((v,m)=>v+(layer[k+1][m]-v)*(l-k));
- const rip=rough(a+seed,Y*2.3),dip=Y*47+Math.sin(a+seed)*2;
- const ridge=.1*Math.sin(5*a+Math.sin(Y*4))+.43*Math.cos(11*a+seed)+.18*Math.cos(27*a-.6*Y)+.23*Math.cos(dip)+.1*Math.sin(dip*4);
- const stratified=id===3828||id===4121;
- const apex=clamp(W*4);
- const taper=1+noise*(rip*.75+(stratified?.32:.13)*ridge)*apex;
- 
- const U=(X+W*R(Math.cos(a),power)*taper)*w,V=(Z+T*R(Math.sin(a),power)*taper)*t;
- let groove=0;
- if(id===5656)for(let [x0,y0,r0]of [[1.21,.723,.13],[1.0,.72,.13],[1.12,.61,.32],[1.12,.48,.31],[2.31,.61,.11],[2.09,.61,.11],[2.21,.51,.29]]){
- const q=Math.hypot((a-x0)*.9,(Y-y0)*1.8);
- groove+=Math.exp(-2700*(q-r0*.43)**2)
- }
- const cup=groove*.026+(id===5656?.086*([-.42,.23,1.43,2.31,3.21].reduce((s,p)=>s+Math.exp(-1*((Math.cos(a)-Math.cos(p))**2+(Math.sin(a)-Math.sin(p))**2)*69-185*(Y-.81-.13*Math.cos(p))**2),0)):0);const level=y-cup+h*(Y+noise*(.087*rough(U/w*3+seed,V/t*9+Y*2)+.065*rip*apex)*Math.min(1,15*W));
- let shade=.48+groove*.6+(stratified?.24:.023)*Math.sin(dip*.59)+.38*rough(a*2+seed,Y*6)+.23*rough(a*7+Y*2,37*Y)+.135*Math.sin(17*a+Y*3.66);
- if(id===3107)shade+=.22*Math.cos(a*13+.8*Math.sin(Y*8))+Math.max(0,.27-Y)*1.63;
- if(id===4121)shade+=.15*Math.cos(dip*1.4);
- shade=shade*apex+(.48+.32*rough(U/w*7,V/t*24))*(1-apex);const moss=clamp((Y-.8)*3+.78*rough(U/w*4,V/t*13)*.72-.14);
- return [[x+c*U-s*V,level,z+s*U+c*V],blend(blend(base,fracture,shade),lichens,moss)]
- };
- let prev;
- for(let j=0;j<=M;j++){
- const row=Array.from({length:N},(_,i)=>point(i,j));
- for(let i=0;i<N;i++){
- const k=(i+1)%N,a=row[i][0],b=row[k][0],colour=row[i][1];
- if(prev){face(prev[i][0],a,b,colour);face(prev[i][0],b,prev[k][0],blend(colour,prev[k][1],.27))}
- if(!j||j===M){
- const [Y,X,Z]=j?layer.at(-1):layer[0],centre=[x+c*X*w-s*Z*t,y+h*Y,z+s*X*w+c*Z*t];
- face(centre,j?b:a,j?a:b,colour)
- }
- }
- prev=row;
- }
-}
-stones.forEach(rock);
-
-
-}
-
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

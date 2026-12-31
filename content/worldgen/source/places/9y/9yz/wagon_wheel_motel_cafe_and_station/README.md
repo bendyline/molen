@@ -1,11 +1,7 @@
 # Wagon Wheel Motel, Café and Station
 
-Wagon Wheel Motel, Café and Station — The pale metal motel sign stands high on slender posts next to a spoked wagon wheel.
+The Route 66 station and cafe of the Wagon Wheel Motel: a low cottage of mottled brown Ozark sandstone with steep grey gables and white trim, red pumps and the tall neon sign hung with a wagon wheel.
 
-Qualla wagon-wheel-motel-cafe-and-station-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/wagon_wheel_motel_cafe_and_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wagon_wheel_motel_cafe_and_station`.
-
-## Exterior revision
-
-The pale metal motel sign stands high on slender posts next to a spoked wagon wheel. Behind is a dark gable with light trim. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/wagon_wheel_motel_cafe_and_station/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wagon_wheel_motel_cafe_and_station`.

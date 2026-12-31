@@ -1,7 +1,7 @@
 # PLA Tank Museum
 
-PLA Tank Museum in Donghuayuan, China. Low block with horizontal window strips behind displayed tanks.
+The PLA Tank Museum: a long pale grey two-storey hall with large gridded windows and a red-columned entrance porch, with a main battle tank on a stone plinth in front.
 
-Qualla pla-tank-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/pla_tank_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pla_tank_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/pla_tank_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pla_tank_museum`.

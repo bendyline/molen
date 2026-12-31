@@ -1,290 +1,125 @@
-// Musical Instrument Museum (Phoenix) — 2-level study with glass, terrace.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "musical_instrument_museum_phoenix", "title": "Musical Instrument Museum (Phoenix)", "anchor": [-111.97837242, 33.66761011], "heading": -88.091, "description": "Musical Instrument Museum (Phoenix) — 2-level study with glass, terrace.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 11 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/musical-instrument-museum-phoenix-wp", "license": "Qualla story overlay, textual facts", "facts": "A retired Target CEO's visit to Brussels sparked the world's largest musical instrument museum, where 15,000 instruments from nearly 200 countries let visitors hear humanity's universal language." }, { "url": "https://www.openstreetmap.org/relation/19980442", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 177 × 108 metres." }], "footprint": [177.368, 107.64] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = {"rank":930,"rings":[[[-56.202,-53.82],[-26.185,-53.82],[-25.886,-44.825],[0.1,-45.691],[0.2,-42.693],[4.231,-41.827],[4.664,-28.834],[10.661,-29.034],[8.762,-25.969],[3.198,-12.776],[3.698,2.215],[1.699,2.282],[1.899,8.279],[20.955,9.645],[41.843,5.947],[40.577,-2.016],[47.574,-2.249],[47.707,1.749],[50.705,1.649],[49.339,-39.328],[71.327,-40.061],[71.427,-37.063],[77.424,-37.263],[77.124,-46.258],[87.118,-46.591],[88.684,-29.634],[84.686,-29.5],[85.086,-17.507],[81.088,-17.374],[81.155,-15.375],[77.257,-12.243],[82.421,-7.413],[79.522,-4.314],[80.155,14.675],[87.152,14.442],[88.118,43.426],[53.137,44.592],[53.27,48.59],[31.283,49.323],[31.249,48.323],[27.252,48.456],[27.285,49.456],[3.298,50.255],[3.365,52.254],[-43.609,53.82],[-45.208,5.847],[-49.206,5.98],[-49.406,-0.017],[-57.368,1.249],[-63.298,3.448],[-64.697,-38.529],[-88.684,-37.729],[-88.084,-49.756]],[[68.762,3.048],[58.967,9.378],[52.071,12.61],[52.471,24.603],[69.461,24.037]]],"faces":[45,55,56,53,54,55,45,46,47,48,49,50,50,51,52,50,52,0,50,0,1,50,1,2,50,2,3,50,3,4,50,4,5,50,5,6,6,7,8,6,8,9,9,10,11,14,15,16,14,16,17,14,17,18,18,19,20,18,20,21,18,21,22,22,23,24,22,24,25,22,25,26,22,26,27,22,27,28,22,28,29,22,29,30,30,31,32,30,32,33,33,34,35,33,35,36,36,37,38,36,38,39,36,39,40,40,41,42,42,43,44,42,44,45,42,45,56,42,56,57,47,48,50,47,50,6,47,6,9,47,9,11,47,11,12,18,22,30,36,40,42,36,42,57,45,47,12,45,12,13,33,36,57,33,57,53,55,45,13,55,13,14,55,14,18,55,18,30,30,33,53,30,53,55],"w":177.368,"d":107.64,"h":11,"floors":2,"pitch":0,"bays":3.56,"features":["glass","terrace"],"palette":["c6ad86","716352","a18b69","343941","e0d1b2"]};
-function build(out, level) {
-  const sink=out;
-  let triangles=0;
-  const canFit=n=>triangles+n<=[1000,4000,16000,64000][level];
-  out={addQuad(...args){triangles+=2;sink.addQuad(...args)},addTriangle(...args){triangles++;sink.addTriangle(...args)}};
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  if (hasPitch) hip(0, h - 0.12, 1e-3, w + 0.68, pitch, d + 0.68, roof, has("gable") ? 0.98 : 0.64, 0.21);
-  const panes=[], links = [];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  const fill = linked ? 0.68 : has("few") ? 0.3 : 0.54, occupied = has("glass") ? 0.81 : linked ? 0.57 : 0.51;
-  const frontWidth = front?.length ?? w;
-  let budget = S(0, 132, 264, 528);
-  if (L && !has("court")) for (const side of links) {
-    const { length } = side;
-    if (length < 1.65 || budget < floors * S(1, 1, 2, 4)) continue;
-    const price = S(1, 1, 2, 4);
-    const count = Math.max(1, Math.min(Math.floor(budget / floors / price), Math.round(length / bays)));
-    const spacing = length / count;
-    const rows = Math.min(floors, Math.max(1, Math.floor(budget / (count * price))));
-    for (let i = 0; i < count; i++) {
-      let center = spacing * (i + 0.5), width = Math.min(spacing * fill, linked ? 8 : 2.25);
-      for (let j = 0; j < rows; j++) {
-        const y = (j + 0.5) * h / rows - unit * occupied * 0.5, ph = unit * occupied;
-        panel(side, center, y, width, ph, 0.1, -0.025, glass);
-        if (L >= 2) panel(side, center, y - 0.112, width * 1.09, 0.149, 0.18, -0.019, trim);
-        if (L >= 3) {
-          panel(side, center, y + ph - 0.018, width * 1.056, 0.148, 0.17, -0.02, trim);
-          panel(side, center, y, 0.084, ph, 0.106, 0.015, accent);
-        }
-        panes.push({side,center,y,width,ph}); budget -= price;
-      }
-    }
-  }
-  if (front) {
-    const W = front.length, mid = W * 0.5, s = Math.min(W * 0.64, unit * 1.36);
-    panel(front, mid, 0, s, 0.84 * unit, 0.25, -0.037, accent);
-    panel(front, mid, 0.035, 0.81 * s, 0.76 * unit, 0.18, 0.135, glass);
-    if (L) for (let j = 0; j < 4; j++) panel(front, mid, 0, s + 1.3, 0.34 - 0.073 * j, 0.51 + j * 0.31, 0.176, trim);
-    if (has("canopy") || has("glass") || has("hotel")) {
-      const u = Math.min(W * 0.78, unit * 3.24);
-      panel(front, mid, 0.83 * unit, u, 0.28, unit * 0.86, -0.08, trim);
-      for (let k of [-0.42, 0.42]) panel(front, mid + k * u, 0.01, 0.32, unit * 0.88, 0.36, unit * 0.72, accent);
-    }
-    if (has("portico") || has("veranda")) {
-      const ht = has("portico") ? h * 0.94 : unit * 0.97, width = W * (has("veranda") ? 0.94 : 0.61);
-      const depth = Math.min(width * 0.34, ht * 0.44);
-      const cols = has("six") ? 6 : has("veranda") ? 8 : 4;
-      panel(front, mid, ht, width + 1, 0.53, depth + 0.55, -0.12, trim);
-      for (let k = 0; k < cols; k++) {
-        const u = mid + width * (k / (cols - 1) - 0.5);
-        panel(front, u, 0, Math.min(0.68, width / cols * 0.31), ht, 0.53, depth - 0.45, trim);
-        if (L) panel(front, u, ht - 0.59, 0.76, 0.55, 0.75, depth - 0.56, accent);
-      }
-    }
-  }
-  const top = h + Math.max(pitch, eave);
-  if (has("cornice") || has("terrace")) {
-    for (let side of links.slice(0, S(3, 12, 28, 58))) {
-      panel(side, side.length * 0.5, h - 0.34, side.length + 0.44, 0.43, 0.55, -0.07, trim);
-      if (has("terrace")) panel(side, side.length * 0.5, h * 0.55, side.length, 0.24, 2.7, -0.04, accent);
-      else if (L) for (let j = 1; j < floors; j++) panel(side, side.length * 0.5, j * unit - 0.11, side.length, 0.21, 0.22, -0.03, trim);
-    }
-  }
-  const treatment="cornice";
-  // Preserve the photographed roof profile and facade rhythm before small trim.
-  if(treatment==="manor"){
-    const u=Math.min(w*.18,d*.8);
-    box(0,h-.15,0,u,4,d*.95,body);
-    hip(0,h+3.73,0,u+.53,4,d+.39,roof,.22);
-    if(L)for(const s of [-1,1])for(let j of [-1,0,1])box(j*u*.31,h+1,s*d*.475,.92,1.79,.19,glass);
-    if(L>1)for(const s of [-1,1])for(let i of [-4,-3,-2,2,3,4]){
-      const x=w*i*.101;
-      box(x,h-.17,s*d*.378,1.61,1.82,1.64,trim);
-      box(x,h+.08,s*(d*.378+.82),1.13,1.31,.097,glass);
-      hip(x,h+1.54,s*d*.378,1.88,.97,1.9,roof,.93);
-    }
-  }
-  if(treatment==="chimney"){
-    const count=w>30?2:1;
-    for(let i=0;i<count;i++){
-      const x=(i===0?.33:-.33)*w;
-      box(x,h-.42,0,1.4,pitch+1.93,1.81,"938777");
-      box(x,h+pitch+1.43,0,1.65,.29,2.07,"aaa094");
-    }
-  }
-  if(front&&treatment==="barn"){
-    panel(front,frontWidth/2,h-.4,frontWidth*.48,2.44,.44,-.09,body);
-    panel(front,frontWidth/2,.02,frontWidth*.47,h-.27,.19,.31,"252427");
-  }
-  if(front&&treatment==="step"){
-    const side=links.find(t=>t.dz>.94)||front;
-    for(let i=0;i<4&&canFit(24);i++){
-      const W=side.length*(.92-i*.19),Y=h-.18+i*1.94;
-      panel(side,side.length*.5,Y,W,1.96,.62,-.17,body);
-      panel(side,side.length*.5,Y+1.86,W+.29,.23,.76,-.24,trim);
-    }
-  }
-  if(treatment==="porch"&&layout.rank===194){
-    const radius=Math.min(4.68,w*.18);
-    for(let k=0;k<3;k++){
-      const Y=k*h*.5;
-      profile(0,d*.46,[[Y-.07,radius],[Y+.21,radius]],trim,S(10,16,30,48));
-      if(k<2&&L)for(let j=0;j<=6;j++){
-        const t=j*Math.PI/6;
-        profile(radius*.91*cos(t),d*.46+radius*.91*sin(t),[[Y+.14,.131],[Y+h*.5,.131]],trim,S(4,5,8,12));
-      }
-      if(k===1&&L>1)for(let j=0;j<60;j++){
-        const t=j*Math.PI/60,p=a=>[radius*.938*cos(a),Y+1.02,d*.46+radius*.938*sin(a)];
-        beam(p(t),p(t+Math.PI/60),.049,trim);
-        const [x,y,z]=p(t);box(x,Y+.17,z,.066,.84,.066,trim);
-      }
-    }
-  }
-  if(!L)return;
-  for(const side of links){
-    if(!canFit(48))break;
-    panel(side,side.length/2,h-.28,side.length+.06,.16,.22,-.06,trim);
-    if(L>1){
-      panel(side,side.length/2,h-.11,side.length+.15,.116,.34,-.043,accent);
-      panel(side,side.length/2,.05,side.length+.05,.32,.16,-.05,accent);
-      panel(side,side.length/2,.36,side.length+.08,.086,.208,-.066,trim);
-    }
-  }
-  if(L>=2&&pitch>1){
-    // Folded seams on the two main roof planes meet the upper and lower breaks.
-    const N=Math.min(104,Math.round(w/.73)),wt=has("gable")?.98:.64;
-    for(let j=0;j<=N&&canFit(24);j++)for(const s of [-1,1]){
-      const x=(j/N-.5)*(w+.68);
-      beam([x,h+.11,.001+s*(d+.68)*.5],[x*wt,h+pitch-.092,.001+s*(d+.68)*.09],.031,roof);
-    }
-  }
-  if(L>=2)for(const side of links){
-    if(treatment==="balcony"||treatment==="step"||treatment==="cornice")
-      for(let i=1;i<floors&&canFit(12);i++)panel(side,side.length/2,i*unit-.13,side.length+.12,.235,treatment==="balcony"?.98:.24,-.074,trim);
-    if(treatment==="vertical"||treatment==="curtain"){
-      const n=Math.max(2,Math.round(side.length/bays));
-      for(let j=0;j<=n&&canFit(12);j++)panel(side,j*side.length/n,.13,.186,h-.32,.378,-.038,trim);
-    }
-  }
-  // Complete sets of frames take precedence over second-order ornament.
-  if(L>=2)for(const {side,center,y,width,ph} of panes){
-    if(!canFit(36))break;
-    for(const s of [-1,1])panel(side,center+s*width*.5,y-.015,.092,ph+.029,.171,-.027,trim);
-    panel(side,center,y+.7*ph,width,.054,.096,.038,accent);
-  }
-  if(L<3)return;
-  for(const {side,center,y,width,ph} of panes){
-    if(!canFit(72))break;
-    if(treatment==="arcade"||treatment==="step"){
-      const U=Math.min(width*.49,ph*.43);
-      if(canFit(216))for(let i=0;i<9;i++){
-        const t=(i+.5)*Math.PI/9,dx=U*cos(t),dy=U*sin(t);
-        panel(side,center+dx,y+ph-U+dy,.12+U*.31*sin(t),.14+U*.28*Math.abs(cos(t)),.196,-.022,trim);
-      }
-    }else{
-      for(const s of [-1,1]){
-        panel(side,center+s*width*.246,y,.032,ph,.066,.052,accent);
-        panel(side,center+s*width*.5,y,.124,.137,.206,-.023,trim);
-      }
-    }
-    panel(side,center,y+.341*ph,width,.042,.064,.071,accent);
-    panel(side,center,y-.123,width*1.11,.044,.264,-.034,trim);
-  }
-  if(treatment==="cottage"||treatment==="barn"||treatment==="porch"){
-    for(const side of links)for(let j=0;j<Math.floor(h/.214)&&canFit(12);j++)
-      panel(side,side.length/2,j*.214+.018,side.length,.186,.044,-.023,body);
-  }
-  if(treatment==="cornice"||treatment==="pediment"||treatment==="arcade"){
-    for(const side of links){
-      const n=Math.floor(side.length/.44);
-      if(!canFit(n*12))break;
-      for(let j=0;j<n;j++)panel(side,side.length*(j+.5)/n,h-.441,.193,.197,.217,-.016,trim);
-    }
-  }
+// Musical Instrument Museum (Phoenix): The Musical Instrument Museum in north Phoenix: broad, mostly windowless blocks faced in bands of tan sandstone, a taller theatre block, a dark entrance wall with glass doors and the letters MIM, and a low sandstone sign wall with the museum’s name.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-}
-export {
-  build,
-  site,
-  surfaces
+export const site = {
+  id: 'musical_instrument_museum_phoenix',
+  title: 'Musical Instrument Museum (Phoenix)',
+  anchor: [-111.97837242,33.66761011],
+  heading: -88.091,
+  description: 'The Musical Instrument Museum in north Phoenix: broad, mostly windowless blocks faced in bands of tan sandstone, a taller theatre block, a dark entrance wall with glass doors and the letters MIM, and a low sandstone sign wall with the museum’s name.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[-87.63,-50.01],[-88.73,-38.04],[-65.13,-38.82],[-63.73,3.15],[-57.81,1.72],[-48.9,0.42],[-48.73,5.64],[-45.25,5.52],[-43.38,54.2],[3.31,52.39],[3.24,50.4],[26.83,49.61],[26.79,48.37],[30.76,48.24],[30.81,49.48],[53.65,48.72],[53.52,44.74],[88.03,43.35],[87.08,14.79],[80.62,15],[79.98,-4.37],[82.62,-7.2],[77.72,-12.5],[81.36,-15.11],[81.27,-17.84],[85.25,-17.97],[84.87,-29.39],[88.35,-29.51],[87.52,-46.89],[77.58,-46.56],[77.89,-37.37],[71.67,-37.16],[71.57,-40.15],[49.22,-39.4],[50.86,2.07],[47.38,2.18],[47.25,-1.78],[41.04,-1.58],[41.53,5.61],[33.38,7.62],[21.03,9.77],[9.82,9.16],[2.32,7.92],[2.13,2.45],[3.62,2.4],[3.29,-7.53],[3.63,-12.52],[4.7,-17.53],[6.54,-22.06],[8.41,-25.6],[11.03,-28.92],[4.58,-28.71],[4.13,-42.12],[0.64,-42.25],[0.52,-45.98],[-25.8,-44.86],[-26.1,-53.79],[-55.93,-53.8]],
+      holes: [[[68.29,2.98],[63.94,6.6],[59.31,9.5],[51.71,12.73],[52.11,24.66],[69.23,23.84]]]
+    }
+  ],
+  parts: []
+};
+
+const design = {
+  ground: false,
+  front: 39,
+  tone: { wall: 'c79f78', wall2: '77746c', trim: 'd8bc98', roof: 'a49a8c', base: 'a88a6c', glass: '2c3a42', door: '303438' },
+  mat: { wall: 'stone_sandstone', wall2: 'metal_painted', roof: 'membrane' },
+  masses: [
+    {
+      of: 'plan',
+      h: 10.5,
+      floors: 2,
+      face: 'blank',
+      faces: {
+        "8": { style: 'modern', bay: 5, w: 1.1, h: 0.7 },
+        "17": { style: 'modern', bay: 4, w: 1.2, h: 0.6 },
+        "57": { style: 'modern', bay: 6, w: 1, h: 0.7 }
+      },
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.8 }
+    },
+    {
+      of: { rect: [-66,-18,34,36,0] },
+      y: 0.02,
+      h: 15.5,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.8 }
+    },
+    {
+      of: { rect: [-22,25,36,40,0] },
+      y: 0.02,
+      h: 13.5,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6 }
+    },
+    {
+      of: { rect: [65,-8,22,40,0] },
+      y: 0.02,
+      h: 13,
+      floors: 1,
+      face: 'blank',
+      base: false,
+      color: 'bd946e',
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.6 }
+    },
+    {
+      of: { rect: [20,15.5,36,10,0] },
+      y: 0.02,
+      h: 12,
+      floors: 1,
+      face: 'blank',
+      slot: 'wall2',
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.4 }
+    }
+  ],
+  parts: [
+    { t: 'bands', mass: 1, ys: [2.6,6.4,11], h: 0.7, out: 0.05, color: 'd8b892' },
+    { t: 'bands', mass: 1, ys: [4.6,8.8], h: 0.4, out: 0.04, color: 'b48c68' },
+    { t: 'bands', mass: 2, ys: [2.6,6.4,11], h: 0.7, out: 0.05, color: 'd8b892' },
+    { t: 'bands', mass: 2, ys: [4.6,8.8], h: 0.4, out: 0.04, color: 'b48c68' },
+    { t: 'bands', mass: 3, ys: [2.6,6.4,11], h: 0.7, out: 0.05, color: 'd8b892' },
+    { t: 'bands', mass: 3, ys: [4.6,8.8], h: 0.4, out: 0.04, color: 'b48c68' },
+    { t: 'bands', mass: 0, ys: [2.6,6.4], h: 0.7, out: 0.05, color: 'd8b892' },
+    { t: 'bands', mass: 0, ys: [4.6,8.8], h: 0.4, out: 0.04, color: 'b48c68' },
+    { t: 'box', at: [18,3.4,8.4], size: [12,6.8,1.2], slot: 'glass' },
+    { t: 'box', at: [18,7,7.6], size: [14,0.5,3.4], color: '4c4c4a' },
+    { t: 'sign', at: [18,7.6], deg: 180, text: 'MIM', h: 2.4, y: 8, color: 'e6e2d8' },
+    { t: 'sign', at: [-70,-36.3], deg: 180, text: 'MIM', h: 3.6, y: 10, color: '3b3835' },
+    { t: 'box', at: [30,1.1,-52], size: [22,2.2,0.9], color: 'c4a37e' },
+    {
+      t: 'sign',
+      at: [30,-52.6],
+      deg: 180,
+      text: 'MUSICAL INSTRUMENT MUSEUM 4725',
+      h: 0.9,
+      y: 0.8,
+      w: 21,
+      color: '3b3228'
+    },
+    { t: 'sign', at: [34,-51.3], deg: 180, text: 'MIM', h: 4.4, y: 1.4, color: '6a625a' }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

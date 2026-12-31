@@ -1,11 +1,7 @@
 # Auckland Harbour Bridge
 
-Auckland's central steel arch-truss, cantilever spans and deep longitudinal outer lane girders.
+Auckland Harbour Bridge: a grey steel arch truss that humps over its main navigation span, deck trusses on the approaches, hollow box girders for the outer lanes added along both sides and tapering concrete piers. The deck profile was raised to about 43 m above the water at midspan; arch place, heights and approach pier spacing are estimates.
 
-Qualla auckland-harbour-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/rc/rck/auckland_harbour_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=auckland_harbour_bridge`.
-
-## Exterior revision
-
-Underside view shows pale crossbeams and large diagonals across the width, a narrow maintenance walk and finer transverse lattice below the roadway. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/rc/rck/auckland_harbour_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=auckland_harbour_bridge`.

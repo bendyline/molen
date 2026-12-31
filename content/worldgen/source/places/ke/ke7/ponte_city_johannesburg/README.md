@@ -1,11 +1,7 @@
 # Ponte City
 
-Ponte City's open cylindrical apartment tower above a curved parking podium in Johannesburg, with a continuous advertising band at the crown.
+Ponte City in Johannesburg: a 173 m hollow concrete cylinder of flats with dark window bands, a great lit advertising crown and a curved parking podium.
 
-Qualla ponte-city-wp. 8 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ke/ke7/ponte_city_johannesburg/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ponte_city_johannesburg`.
-
-## Exterior revision
-
-Cool grey tower with narrow dark ribbons and frequent vertical subdivisions under a blue advertising band in the credited exterior view. Historical photograph used for proportions. Kept the existing red advertising band to represent later branding. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ke/ke7/ponte_city_johannesburg/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ponte_city_johannesburg`.

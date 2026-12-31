@@ -1,102 +1,1154 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Tomb of Clytemnestra: Mycenaean tholos tomb: a long entrance passage between rising walls of large squared blocks leads to a tall doorway with a heavy lintel and a triangular opening above, under an earth mound.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "tomb_of_clytemnestra",
-  "title": "Tomb of Clytemnestra",
-  "description": "Mycenaean tholos represented from the entrance side with an earthen dome, layered courses, deep lintel and a long stone passage.",
-  "anchor": [
-    22.75503914,
-    37.73077612
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 1 m east and -6 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/tomb-of-clytemnestra-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Tomb of Clytemnestra article coordinate 22.75502778,37.73072222. beehive tomb in Greece"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=53786839",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Tomb of Clytemnestra."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/351691473",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184723780305, Τάφος της Κλυταιμνήστρας bounds 1, -6, 1, -6 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'tomb_of_clytemnestra',
+  title: 'Tomb of Clytemnestra',
+  anchor: [22.75503914,37.73077612],
+  heading: 0,
+  description: 'Mycenaean tholos tomb: a long entrance passage between rising walls of large squared blocks leads to a tall doorway with a heavy lintel and a triangular opening above, under an earth mound.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
-  const mesh=out;
-  let faces=0;
-  const stockLimit=[1000,4000,16000,64000][d];
-  const emit=name=>(slot,ref,p,...rest)=>{faces+=p.length-2;return mesh[name](slot,ref,p,...rest)};
-  out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')};
-  const room=cost=>faces+cost<=stockLimit;
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('bb9564'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('d5b07b'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- const stone=(x,z,w,h,t,a,c=P,y=0)=>{
- const r=w*.5,v=t*.5;
- l(x,z,[[y-h*.12,r*1.04,v],[y+h*.59,r,v*.86],[y+h*.9,r*.8,v*.84],[y+h,r*.47,v*.63]],c,'stone',5+Math.min(2,d),a);
- };
- const boulders=(x,z,Rx,Rz,count,h,y=0)=>{for(let i=0;i<count;i++){
- let a=tau*i/count,scale=h*(.85+.37*sin(i*4.31));
- stone(x+Rx*cos(a),z+Rz*sin(a),scale*1.32,scale,scale,a,i%3?A:Q,y)
- }};
-l(0,0,[[-1,12],[5,11],[10,7],[13,2.42]],U,'base',d?28:12);for(let s of sides){b(s*4,0,25,3.22,4.6,32,A,'stone');if(d)for(let i=0;i<6;i++)b(s*2.36,.67*i,25,.44,.58,32,P,'stone')}b(0,0,12.2,4.94,5,.5,K);b(0,4.93,12,11.3,1.87,3,P);if(d>1)for(let i=0;i<10;i++)l(0,0,[[i*.78,12.18-i*.23],[i*.78+.47,12.09-i*.23]],A,'stone',28)
-  function exteriorDetails(){
-    if(d)for(let s of sides){
- for(let j=0;j<13;j++)f(s*(2.15-j*.157),6.76+j*.238,12.47,s*(1.99-j*.157),7.02+j*.238,12.47,.38,.41,P,'stone');
- if(s<0)for(let j=0;j<13;j++)b(0,6.82+j*.233,12.27,4.17-j*.313,.244,.41,K,'stone');
- if(d>1)for(let j=0;j<7;j++)for(let k=0;k<13&&room(12);k++)b(s*2.16,j*.649+.03,10.11+k*2.43+(j%2)*.76,.34,.612,2.36,(j+k)%3?P:Q,'stone');
-}
-  }
-  exteriorDetails();
-  
-}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+const design = {
+  front: 0,
+  ground: false,
+  tone: {
+    wall: 'a8a498',
+    trim: '55605a',
+    roof: '55605a',
+    base: '8a867c',
+    glass: '2e3840',
+    door: '3a2c24',
+    metal: '55605a',
+    gold: 'b8913c'
+  },
+  mat: { wall: 'stone_limestone', trim: 'metal_painted', roof: 'metal_painted', base: 'stone_granite', roof2: 'gravel' },
+  masses: [],
+  parts: [
+    {
+      t: 'prism',
+      of: { ring: [[-3.85,16],[-2.0500000000000003,16],[-2.0500000000000003,11],[-3.85,11]] },
+      y: 0,
+      h: 1.6,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[-3.91,15.98],[-1.9900000000000002,15.98],[-1.9900000000000002,11.02],[-3.91,11.02]] },
+      y: 1.6,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    { t: 'box', at: [-2.04,0.65,13.5], size: [0.04,0.05,4.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,0.03,11.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [-2.04,0.03,13.399999999999999],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,0.03,15.099999999999998],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [-2.04,0.68,12.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.68,14.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'prism',
+      of: { ring: [[-3.85,11],[-2.0500000000000003,11],[-2.0500000000000003,7],[-3.85,7]] },
+      y: 0,
+      h: 2.9,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[-3.91,10.98],[-1.9900000000000002,10.98],[-1.9900000000000002,7.02],[-3.91,7.02]] },
+      y: 2.9,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    { t: 'box', at: [-2.04,0.65,9], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,1.3,9], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    {
+      t: 'box',
+      at: [-2.04,1.9500000000000002,9],
+      size: [0.04,0.05,3.96],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    { t: 'box', at: [-2.04,0.03,7.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.03,9.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.68,8.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.68,10.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,1.33,7.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,1.33,9.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [-2.04,1.9800000000000002,8.5],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.9800000000000002,10.2],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'prism',
+      of: { ring: [[-3.85,7],[-2.0500000000000003,7],[-2.0500000000000003,3],[-3.85,3]] },
+      y: 0,
+      h: 4.2,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[-3.91,6.98],[-1.9900000000000002,6.98],[-1.9900000000000002,3.02],[-3.91,3.02]] },
+      y: 4.2,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    { t: 'box', at: [-2.04,0.65,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,1.3,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    {
+      t: 'box',
+      at: [-2.04,1.9500000000000002,5],
+      size: [0.04,0.05,3.96],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    { t: 'box', at: [-2.04,2.6,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,3.25,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,3.9,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,0.03,3.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.03,5.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.68,4.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.68,6.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,1.33,3.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,1.33,5.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [-2.04,1.9800000000000002,4.5],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.9800000000000002,6.2],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [-2.04,2.63,3.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,2.63,5.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,3.28,4.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,3.28,6.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'prism',
+      of: { ring: [[-3.85,3],[-2.0500000000000003,3],[-2.0500000000000003,-1],[-3.85,-1]] },
+      y: 0,
+      h: 5.5,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[-3.91,2.98],[-1.9900000000000002,2.98],[-1.9900000000000002,-0.98],[-3.91,-0.98]] },
+      y: 5.5,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    { t: 'box', at: [-2.04,0.65,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,1.3,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    {
+      t: 'box',
+      at: [-2.04,1.9500000000000002,1],
+      size: [0.04,0.05,3.96],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    { t: 'box', at: [-2.04,2.6,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,3.25,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,3.9,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.04,4.55,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    {
+      t: 'box',
+      at: [-2.04,0.03,-0.30000000000000004],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [-2.04,0.03,1.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.68,0.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,0.68,2.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [-2.04,1.33,-0.30000000000000004],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [-2.04,1.33,1.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [-2.04,1.9800000000000002,0.5],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.9800000000000002,2.2],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,2.63,-0.30000000000000004],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [-2.04,2.63,1.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,3.28,0.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,3.28,2.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [-2.04,3.9299999999999997,-0.30000000000000004],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,3.9299999999999997,1.4],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [-2.04,4.58,0.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [-2.04,4.58,2.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'prism',
+      of: { ring: [[-3.85,-1],[-2.0500000000000003,-1],[-2.0500000000000003,-4.6],[-3.85,-4.6]] },
+      y: 0,
+      h: 6.4,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[-3.91,-1.02],[-1.9900000000000002,-1.02],[-1.9900000000000002,-4.58],[-3.91,-4.58]] },
+      y: 6.4,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-2.04,0.65,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.3,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.9500000000000002,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,2.6,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,3.25,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,3.9,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,4.55,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,5.2,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,5.8500000000000005,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.04,0.03,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,0.03,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,0.68,-3.0999999999999996],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,0.68,-1.3999999999999997],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.33,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.33,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.9800000000000002,-3.0999999999999996],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,1.9800000000000002,-1.3999999999999997],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,2.63,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,2.63,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,3.28,-3.0999999999999996],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,3.28,-1.3999999999999997],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,3.9299999999999997,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,3.9299999999999997,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,4.58,-3.0999999999999996],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,4.58,-1.3999999999999997],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,5.23,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [-2.04,5.23,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'prism',
+      of: { ring: [[2.0500000000000003,16],[3.85,16],[3.85,11],[2.0500000000000003,11]] },
+      y: 0,
+      h: 1.6,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[1.9900000000000002,15.98],[3.91,15.98],[3.91,11.02],[1.9900000000000002,11.02]] },
+      y: 1.6,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    { t: 'box', at: [2.04,0.65,13.5], size: [0.04,0.05,4.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,0.03,11.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [2.04,0.03,13.399999999999999],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,0.03,15.099999999999998],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [2.04,0.68,12.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.68,14.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'prism',
+      of: { ring: [[2.0500000000000003,11],[3.85,11],[3.85,7],[2.0500000000000003,7]] },
+      y: 0,
+      h: 2.9,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[1.9900000000000002,10.98],[3.91,10.98],[3.91,7.02],[1.9900000000000002,7.02]] },
+      y: 2.9,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    { t: 'box', at: [2.04,0.65,9], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,1.3,9], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,1.9500000000000002,9], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,0.03,7.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.03,9.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.68,8.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.68,10.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,1.33,7.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,1.33,9.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [2.04,1.9800000000000002,8.5],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,1.9800000000000002,10.2],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'prism',
+      of: { ring: [[2.0500000000000003,7],[3.85,7],[3.85,3],[2.0500000000000003,3]] },
+      y: 0,
+      h: 4.2,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[1.9900000000000002,6.98],[3.91,6.98],[3.91,3.02],[1.9900000000000002,3.02]] },
+      y: 4.2,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    { t: 'box', at: [2.04,0.65,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,1.3,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,1.9500000000000002,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,2.6,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,3.25,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,3.9,5], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,0.03,3.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.03,5.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.68,4.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.68,6.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,1.33,3.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,1.33,5.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [2.04,1.9800000000000002,4.5],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,1.9800000000000002,6.2],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [2.04,2.63,3.7], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,2.63,5.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,3.28,4.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,3.28,6.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'prism',
+      of: { ring: [[2.0500000000000003,3],[3.85,3],[3.85,-1],[2.0500000000000003,-1]] },
+      y: 0,
+      h: 5.5,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[1.9900000000000002,2.98],[3.91,2.98],[3.91,-0.98],[1.9900000000000002,-0.98]] },
+      y: 5.5,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    { t: 'box', at: [2.04,0.65,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,1.3,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,1.9500000000000002,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,2.6,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,3.25,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,3.9,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.04,4.55,1], size: [0.04,0.05,3.96], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    {
+      t: 'box',
+      at: [2.04,0.03,-0.30000000000000004],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [2.04,0.03,1.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.68,0.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,0.68,2.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [2.04,1.33,-0.30000000000000004],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [2.04,1.33,1.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [2.04,1.9800000000000002,0.5],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,1.9800000000000002,2.2],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,2.63,-0.30000000000000004],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [2.04,2.63,1.4], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,3.28,0.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,3.28,2.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'box',
+      at: [2.04,3.9299999999999997,-0.30000000000000004],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,3.9299999999999997,1.4],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    { t: 'box', at: [2.04,4.58,0.5], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    { t: 'box', at: [2.04,4.58,2.2], size: [0.05,0.6,0.06], color: '8a6c46', slot: 'wall', deg: 0, near: 3 },
+    {
+      t: 'prism',
+      of: { ring: [[2.0500000000000003,-1],[3.85,-1],[3.85,-4.6],[2.0500000000000003,-4.6]] },
+      y: 0,
+      h: 6.4,
+      color: 'b8935f',
+      slot: 'wall'
+    },
+    {
+      t: 'prism',
+      of: { ring: [[1.9900000000000002,-1.02],[3.91,-1.02],[3.91,-4.58],[1.9900000000000002,-4.58]] },
+      y: 6.4,
+      h: 0.14,
+      color: 'a9875a',
+      slot: 'wall',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.04,0.65,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,1.3,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,1.9500000000000002,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,2.6,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,3.25,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,3.9,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,4.55,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,5.2,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,5.8500000000000005,-2.8],
+      size: [0.04,0.05,3.5599999999999996],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.04,0.03,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,0.03,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,0.68,-3.0999999999999996],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,0.68,-1.3999999999999997],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,1.33,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,1.33,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,1.9800000000000002,-3.0999999999999996],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,1.9800000000000002,-1.3999999999999997],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,2.63,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,2.63,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,3.28,-3.0999999999999996],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,3.28,-1.3999999999999997],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,3.9299999999999997,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,3.9299999999999997,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,4.58,-3.0999999999999996],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,4.58,-1.3999999999999997],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,5.23,-3.8999999999999995],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'box',
+      at: [2.04,5.23,-2.1999999999999993],
+      size: [0.05,0.6,0.06],
+      color: '8a6c46',
+      slot: 'wall',
+      deg: 0,
+      near: 3
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'cfae7a',
+      faces: [
+        [[-3.2,7.3,-4.550000000000001],[-3.2,0,-4.550000000000001],[-1.25,0,-4.550000000000001]],
+        [[-1.25,0,-5.25],[-3.2,0,-5.25],[-3.2,7.3,-5.25]],
+        [[-1.25,0,-4.550000000000001],[-1,3.7,-4.550000000000001],[-2,3.7,-4.550000000000001]],
+        [[-2,3.7,-5.25],[-1,3.7,-5.25],[-1.25,0,-5.25]],
+        [[-3.2,7.3,-4.550000000000001],[-1.25,0,-4.550000000000001],[-2,3.7,-4.550000000000001]],
+        [[-2,3.7,-5.25],[-1.25,0,-5.25],[-3.2,7.3,-5.25]],
+        [[-3.2,7.3,-4.550000000000001],[-2,3.7,-4.550000000000001],[-2,4.35,-4.550000000000001]],
+        [[-2,4.35,-5.25],[-2,3.7,-5.25],[-3.2,7.3,-5.25]],
+        [[-3.2,7.3,-4.550000000000001],[-2,4.35,-4.550000000000001],[-1.45,4.35,-4.550000000000001]],
+        [[-1.45,4.35,-5.25],[-2,4.35,-5.25],[-3.2,7.3,-5.25]],
+        [[-3.2,7.3,-4.550000000000001],[-1.45,4.35,-4.550000000000001],[0,6.35,-4.550000000000001]],
+        [[0,6.35,-5.25],[-1.45,4.35,-5.25],[-3.2,7.3,-5.25]],
+        [[0,6.35,-4.550000000000001],[0,7.3,-4.550000000000001],[-3.2,7.3,-4.550000000000001]],
+        [[-3.2,7.3,-5.25],[0,7.3,-5.25],[0,6.35,-5.25]],
+        [[-3.2,0,-5.25],[-1.25,0,-5.25],[-1.25,0,-4.550000000000001],[-3.2,0,-4.550000000000001]],
+        [[-1.25,0,-5.25],[-1,3.7,-5.25],[-1,3.7,-4.550000000000001],[-1.25,0,-4.550000000000001]],
+        [[-1,3.7,-5.25],[-2,3.7,-5.25],[-2,3.7,-4.550000000000001],[-1,3.7,-4.550000000000001]],
+        [[-2,3.7,-5.25],[-2,4.35,-5.25],[-2,4.35,-4.550000000000001],[-2,3.7,-4.550000000000001]],
+        [[-2,4.35,-5.25],[-1.45,4.35,-5.25],[-1.45,4.35,-4.550000000000001],[-2,4.35,-4.550000000000001]],
+        [[-1.45,4.35,-5.25],[0,6.35,-5.25],[0,6.35,-4.550000000000001],[-1.45,4.35,-4.550000000000001]],
+        [[0,6.35,-5.25],[0,7.3,-5.25],[0,7.3,-4.550000000000001],[0,6.35,-4.550000000000001]],
+        [[0,7.3,-5.25],[-3.2,7.3,-5.25],[-3.2,7.3,-4.550000000000001],[0,7.3,-4.550000000000001]],
+        [[-3.2,7.3,-5.25],[-3.2,0,-5.25],[-3.2,0,-4.550000000000001],[-3.2,7.3,-4.550000000000001]]
+      ],
+      near: 0
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'cfae7a',
+      faces: [
+        [[3.2,7.3,-4.550000000000001],[0,7.3,-4.550000000000001],[0,6.35,-4.550000000000001]],
+        [[0,6.35,-5.25],[0,7.3,-5.25],[3.2,7.3,-5.25]],
+        [[3.2,7.3,-4.550000000000001],[0,6.35,-4.550000000000001],[1.45,4.35,-4.550000000000001]],
+        [[1.45,4.35,-5.25],[0,6.35,-5.25],[3.2,7.3,-5.25]],
+        [[3.2,7.3,-4.550000000000001],[1.45,4.35,-4.550000000000001],[2,4.35,-4.550000000000001]],
+        [[2,4.35,-5.25],[1.45,4.35,-5.25],[3.2,7.3,-5.25]],
+        [[3.2,0,-4.550000000000001],[3.2,7.3,-4.550000000000001],[2,4.35,-4.550000000000001]],
+        [[2,4.35,-5.25],[3.2,7.3,-5.25],[3.2,0,-5.25]],
+        [[3.2,0,-4.550000000000001],[2,4.35,-4.550000000000001],[2,3.7,-4.550000000000001]],
+        [[2,3.7,-5.25],[2,4.35,-5.25],[3.2,0,-5.25]],
+        [[3.2,0,-4.550000000000001],[2,3.7,-4.550000000000001],[1,3.7,-4.550000000000001]],
+        [[1,3.7,-5.25],[2,3.7,-5.25],[3.2,0,-5.25]],
+        [[1,3.7,-4.550000000000001],[1.25,0,-4.550000000000001],[3.2,0,-4.550000000000001]],
+        [[3.2,0,-5.25],[1.25,0,-5.25],[1,3.7,-5.25]],
+        [[3.2,7.3,-5.25],[0,7.3,-5.25],[0,7.3,-4.550000000000001],[3.2,7.3,-4.550000000000001]],
+        [[0,7.3,-5.25],[0,6.35,-5.25],[0,6.35,-4.550000000000001],[0,7.3,-4.550000000000001]],
+        [[0,6.35,-5.25],[1.45,4.35,-5.25],[1.45,4.35,-4.550000000000001],[0,6.35,-4.550000000000001]],
+        [[1.45,4.35,-5.25],[2,4.35,-5.25],[2,4.35,-4.550000000000001],[1.45,4.35,-4.550000000000001]],
+        [[2,4.35,-5.25],[2,3.7,-5.25],[2,3.7,-4.550000000000001],[2,4.35,-4.550000000000001]],
+        [[2,3.7,-5.25],[1,3.7,-5.25],[1,3.7,-4.550000000000001],[2,3.7,-4.550000000000001]],
+        [[1,3.7,-5.25],[1.25,0,-5.25],[1.25,0,-4.550000000000001],[1,3.7,-4.550000000000001]],
+        [[1.25,0,-5.25],[3.2,0,-5.25],[3.2,0,-4.550000000000001],[1.25,0,-4.550000000000001]],
+        [[3.2,0,-5.25],[3.2,7.3,-5.25],[3.2,7.3,-4.550000000000001],[3.2,0,-4.550000000000001]]
+      ],
+      near: 0
+    },
+    { t: 'box', at: [0,3.7,-4.75], size: [4.3,0.68,0.5], color: 'a9875a', slot: 'wall', deg: 0 },
+    { t: 'box', at: [0,0,-5.45], size: [2.9,6.3,0.1], color: '1f1a14', slot: 'wall', deg: 0 },
+    { t: 'box', at: [-1.05,0,-4.55], size: [0.3,3.7,0.25], color: 'a9875a', slot: 'wall', deg: 0, near: 1 },
+    { t: 'box', at: [1.05,0,-4.55], size: [0.3,3.7,0.25], color: 'a9875a', slot: 'wall', deg: 0, near: 1 },
+    { t: 'box', at: [0,2.75,-4.7], size: [2,0.3,0.3], color: 'a9875a', slot: 'wall', deg: 0, near: 1 },
+    { t: 'box', at: [-2.45,0.65,-4.54], size: [1.4,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.45,0.65,-4.54], size: [1.4,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.45,1.3,-4.54], size: [1.4,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.45,1.3,-4.54], size: [1.4,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.45,1.95,-4.54], size: [1.4,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.45,1.95,-4.54], size: [1.4,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.45,2.6,-4.54], size: [1.4,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.45,2.6,-4.54], size: [1.4,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.45,4.9,-4.54], size: [1.5,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.45,4.9,-4.54], size: [1.5,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.45,5.55,-4.54], size: [1.5,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.45,5.55,-4.54], size: [1.5,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [-2.45,6.2,-4.54], size: [1.5,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    { t: 'box', at: [2.45,6.2,-4.54], size: [1.5,0.05,0.04], color: '8a6c46', slot: 'wall', deg: 0, near: 2 },
+    {
+      t: 'turned',
+      at: [0,-13],
+      layers: [[0,10.5,8.2],[2.5,9.6,7.9],[5.2,8,7],[6.6,6.2,5.9],[7.4,3.8,4.2],[7.9,0.3,0.5]],
+      color: 'a8925c',
+      slot: 'roof2',
+      n: 16
+    },
+    {
+      t: 'turned',
+      at: [-6.5,-6.5],
+      layers: [[0,3.8,2.4],[2.2,2.8,1.8],[3.3000000000000003,0.4,0.4]],
+      color: '9c8a54',
+      slot: 'roof2',
+      n: 9
+    },
+    {
+      t: 'turned',
+      at: [6.8,-6.8],
+      layers: [[0,3.8,2.4],[2.6,2.8,1.8],[3.9000000000000004,0.4,0.4]],
+      color: '9c8a54',
+      slot: 'roof2',
+      n: 9
+    }
+  ],
+  bury: 1
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

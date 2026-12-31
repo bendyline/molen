@@ -1,7 +1,7 @@
 # Church of Saint John the Theologian, Kythnos
 
-Church of Saint John the Theologian, Kythnos. Plain whitewashed side, stepped parapet, square door and a little single-arched bellcote. No repeated nave windows.
+The church of Saint John the Theologian in Chora, Kythnos: a plain whitewashed church with a stepped parapet, a wooden door, a small arched bellcote and a low bench along the wall.
 
-Qualla church-of-saint-john-the-theologian-kythnos-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/sw9/church_of_saint_john_the_theologian_kythnos/models/generate.mjs`, then import and rebuild runtime levels with `--ids=church_of_saint_john_the_theologian_kythnos`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/sw9/church_of_saint_john_the_theologian_kythnos/models/generate.mjs`, then import and rebuild runtime levels with `--ids=church_of_saint_john_the_theologian_kythnos`.

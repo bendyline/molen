@@ -1,11 +1,7 @@
 # Curtea de Arges Cathedral
 
-Curtea de Arges Cathedral — pale cathedral with a raised base, carved belts and paired spiral front cupolas.
+Curtea de Argeș Cathedral: a small, richly carved church of pale limestone from 1517 on a raised platform, a rectangular west part and a trefoil east part under one heavy cornice, with four towers: two slim ones in front whose ribs and windows wind round them, an octagonal one behind and a taller one over the nave.
 
-Qualla curtea-de-arges-cathedral-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u8/u81/curtea_de_arges_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=curtea_de_arges_cathedral`.
-
-## Exterior revision
-
-The buff upper wall carries a register of pale carved round arches. Narrow tall window recesses divide the gilt-capped drums. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u8/u81/curtea_de_arges_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=curtea_de_arges_cathedral`.

@@ -1,11 +1,7 @@
 # Tower of Aliartos
 
-Frankish rubble tower with irregular broken crown, pale spolia quoins and raised doorway on its south wall.
+The medieval tower of Aliartos: a square tan rubble tower on a rock, its top broken, with one corner standing higher than the rest.
 
-Qualla tower-of-aliartos-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/tower_of_aliartos/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tower_of_aliartos`.
-
-## Exterior revision
-
-Rough tan rubble, broken wall tops and a taller narrow corner beside a lower wall with a small dark opening. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/tower_of_aliartos/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tower_of_aliartos`.

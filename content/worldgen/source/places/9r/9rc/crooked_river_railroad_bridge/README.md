@@ -1,11 +1,7 @@
 # Crooked River Railroad Bridge
 
-A deep steel two-hinge arch with railway deck and braced vertical supports over Crooked River.
+Crooked River Railroad Bridge: a near-black two-hinged steel arch of latticed ribs with braced spandrel posts and end towers under one level track. The arch span (104 m), rise and depth are measured against the photographs.
 
-Qualla crooked-river-railroad-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9r/9rc/crooked_river_railroad_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=crooked_river_railroad_bridge`.
-
-## Exterior revision
-
-Dark steel arc across the steep canyon. Tall supporting legs with open diagonal web panels at each end rise to a long level railway. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9r/9rc/crooked_river_railroad_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=crooked_river_railroad_bridge`.

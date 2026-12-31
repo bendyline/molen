@@ -3,66 +3,52 @@
   "title": "Los Pingüinos Natural Monument",
   "asset": "molen.worldgen.structure.los_pinguinos_natural_monument",
   "anchor": [
-    -70.5781,
-    -52.9194
+    -70.5756448,
+    -52.9190238
   ],
-  "heading": 0,
+  "heading": 0.62494,
   "orientation": "fixed",
-  "datum": "sea-level",
+  "datum": "terrain",
   "elevation": 0,
   "bounds": [
-    -70.6035771199334,
-    -52.93399755659361,
-    -70.55262288006661,
-    -52.904802443406396
+    -70.57577518280469,
+    -52.91909510018766,
+    -70.57551447258825,
+    -52.918952439976636
   ],
   "minLevel": 10,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/#map=15/-52.9194/-70.5781",
-  "note": "Magdalena Island, a low treeless island with a 1902 lighthouse beside the penguin colony. Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
-  "groundCutout": {
+  "replaceFootprint": true,
+  "source": "https://www.openstreetmap.org/way/886772820",
+  "note": "The lighthouse of Magdalena Island in the Strait of Magellan, built in 1902: a round white tower with a red band and lantern that rises from the old keepers house, now the visitor center above the penguin colony. Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "buildingCutout": {
     "outline": [
       [
-        -1679.22,
-        -1595.75
+        7.8,
+        4.2
       ],
       [
-        1679.22,
-        -1595.75
+        7.84,
+        -4.11
       ],
       [
-        1679.22,
-        1595.75
+        -7.91,
+        -4.05
       ],
       [
-        -1679.22,
-        1595.75
+        -7.84,
+        4.11
       ]
     ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+    "minimumCoverage": 0.57,
+    "basis": "Replace the mapped building the model stands on, by its own outline."
   },
-  "waterCutout": {
-    "outlines": [
-      [
-        [
-          -1679.22,
-          -1595.75
-        ],
-        [
-          1679.22,
-          -1595.75
-        ],
-        [
-          1679.22,
-          1595.75
-        ],
-        [
-          -1679.22,
-          1595.75
-        ]
-      ]
+  "terrainReference": {
+    "anchor": [
+      -70.5756448,
+      -52.9190238
     ],
-    "basis": "Use the authored water inside the relief where it meets the measured banks."
+    "modelHeight": 0,
+    "basis": "Fit local zero at the model’s own spot to the terrain."
   }
 }

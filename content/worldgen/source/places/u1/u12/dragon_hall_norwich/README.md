@@ -1,7 +1,7 @@
 # Dragon Hall, Norwich
 
-Dragon Hall, Norwich in Norwich, United Kingdom. Earth-red lower floor, timber framed upper gallery and steep tiled roof.
+Dragon Hall on King Street in Norwich, a medieval merchant hall of the 15th century: a long pantiled roof, a jettied timber-framed upper storey with close studs, a rendered ground floor and a tall flint gable at the west end; now the National Centre for Writing.
 
-Qualla dragon-hall-norwich-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/dragon_hall_norwich/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dragon_hall_norwich`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/dragon_hall_norwich/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dragon_hall_norwich`.

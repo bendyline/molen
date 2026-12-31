@@ -1,11 +1,7 @@
 # Mandarin Oriental, Bangkok
 
-Mandarin Oriental, Bangkok — The Authors’ Wing has tall round-headed white surrounds and a white cornice below rows of windows in the taller backdrop.
+Riverside hotel in Bangkok: the white Authors' Wing of 1887 with its scrolled gable and green roofs in the garden, the ten-storey Garden Wing behind it and the long River Wing with white balcony bands to the north.
 
-Qualla mandarin-oriental-bangkok-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w4/w4r/mandarin_oriental_bangkok/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mandarin_oriental_bangkok`.
-
-## Exterior revision
-
-The Authors’ Wing has tall round-headed white surrounds and a white cornice below rows of windows in the taller backdrop. The remaining elevations are inferred. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w4/w4r/mandarin_oriental_bangkok/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mandarin_oriental_bangkok`.

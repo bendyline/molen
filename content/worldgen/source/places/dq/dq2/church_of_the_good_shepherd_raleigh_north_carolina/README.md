@@ -1,7 +1,7 @@
 # Church of the Good Shepherd
 
-Church of the Good Shepherd. Grey granite cruciform church, dark red roofs, bright limestone edge courses, short narrow round lights and a circular gable window. The former timber chapel is excluded.
+Cruciform grey granite church with steep dark red roofs, pale stone bands, round gable windows, a square flat-topped tower and an arched porch.
 
-Qualla church-of-the-good-shepherd-raleigh-north-carolina-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dq/dq2/church_of_the_good_shepherd_raleigh_north_carolina/models/generate.mjs`, then import and rebuild runtime levels with `--ids=church_of_the_good_shepherd_raleigh_north_carolina`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dq/dq2/church_of_the_good_shepherd_raleigh_north_carolina/models/generate.mjs`, then import and rebuild runtime levels with `--ids=church_of_the_good_shepherd_raleigh_north_carolina`.

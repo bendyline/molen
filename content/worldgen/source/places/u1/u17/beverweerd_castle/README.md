@@ -1,7 +1,7 @@
 # Beverweerd Castle
 
-Beverweerd Castle. White manor with pyramidal turret caps and pitched grey roof.
+Kasteel Beverweerd: a cream neo-Gothic house with two battlemented square towers carrying dark slate spires, a crenellated roofline and a long balcony on the front.
 
-Qualla beverweerd-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/beverweerd_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=beverweerd_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/beverweerd_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=beverweerd_castle`.

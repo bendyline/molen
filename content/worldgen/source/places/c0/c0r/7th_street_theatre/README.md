@@ -1,11 +1,7 @@
 # 7th Street Theatre
 
-7th Street Theatre — 2-level study with sign, arch.
+Theatre of 1928 in Hoquiam: a salmon stucco street front with a gabled centre, three tall blind arches over a long balcony and tiled corner roofs, wrapped on the corner by a low row of glazed shops.
 
-Qualla 7th-street-theatre-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c0/c0r/7th_street_theatre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=7th_street_theatre`.
-
-## Exterior revision
-
-Pale salmon corner facade with a narrow gabled central section, tall recessed panels and broad glazed street-facing bays. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c0/c0r/7th_street_theatre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=7th_street_theatre`.

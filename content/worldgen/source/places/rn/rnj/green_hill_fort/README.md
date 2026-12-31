@@ -1,11 +1,7 @@
 # Green Hill Fort
 
-Green Hill Fort — three historic cannon behind low protective abutments, above the museum galleries.
+Three weathered concrete gun pits on a hilltop, each with angled walls with recesses, a round stepped platform and an old rusty gun with its shield.
 
-Qualla green-hill-fort-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/rn/rnj/green_hill_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=green_hill_fort`.
-
-## Exterior revision
-
-View along the open entry to a round emplacement with a stepped circular gun base, a shallow flight of stairs and weathered pale concrete walls with inset rectangular recesses. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/rn/rnj/green_hill_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=green_hill_fort`.

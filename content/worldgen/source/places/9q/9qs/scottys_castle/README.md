@@ -1,11 +1,7 @@
 # Scotty's Castle
 
-Scotty's Castle — Spanish Revival desert villa with red-tile villa ranges, arcades and a high square bell tower.
+Scotty’s Castle (Death Valley Ranch), 1920s: the main house and the annex, two parallel blocks of tan stucco with red tile roofs round a narrow patio, joined by an arched passage; a front gable with round vents, a square belvedere tower at the west end and the eight-sided stair tower with a band of patterned tile, small tiled buttress roofs, a dark metal lantern and the weathervane with a prospector and his mule. The open photographs show only that tower and details; outline is mapped, the rest of the fronts, the storeys and all heights are inferred from the type and general knowledge. Chimes tower, cookhouse and stables are separate buildings.
 
-Qualla scottys-castle-wk. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qs/scottys_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=scottys_castle`.
-
-## Exterior revision
-
-A small metal roof lantern bearing a narrow weathervane stands above the dark projecting, corbelled tower cornice. Red cap tiles show along the foreground eaves. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qs/scottys_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=scottys_castle`.

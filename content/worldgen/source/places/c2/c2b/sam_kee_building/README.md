@@ -1,7 +1,7 @@
 # Sam Kee Building
 
-Sam Kee Building in Vancouver, Canada. Extremely narrow Chinatown shopfront with dark projecting upper bays. Depth based on the six-foot lot described in the story.
+Extremely shallow two-storey Chinatown commercial building of 1913: dark shopfronts below, four red upper bays projecting over the Pender Street sidewalk, a small arched pediment at the middle.
 
-Qualla sam-kee-building-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c2b/sam_kee_building/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sam_kee_building`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c2b/sam_kee_building/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sam_kee_building`.

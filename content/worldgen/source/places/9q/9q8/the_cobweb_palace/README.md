@@ -1,7 +1,7 @@
 # The Cobweb Palace
 
-The Cobweb Palace — Historical waterfront saloon interpretation with timber frontage, projecting signboard and two carved entry poles.
+Abe Warner’s Cobweb Palace on the North Beach waterfront: a long weathered two-storey plank building with a flat roof and bracketed cornice, a row of sash windows upstairs, a wide open doorway, paned shop windows and plank doors below, on a boardwalk, with a board fence beside it.
 
-Qualla the-cobweb-palace-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/the_cobweb_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_cobweb_palace`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q8/the_cobweb_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_cobweb_palace`.

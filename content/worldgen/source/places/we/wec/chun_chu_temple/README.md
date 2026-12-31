@@ -1,7 +1,7 @@
 # Chun Chu Temple
 
-Chun Chu Temple. Yellow stucco entrance and red trim at the foot of a narrow street. Siting of small shrine estimated among larger buildings.
+A small bright yellow temple house with green window frames and red name boards, reached by a brick stair through a red gateway.
 
-Qualla chun-chu-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/chun_chu_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chun_chu_temple`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/chun_chu_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chun_chu_temple`.

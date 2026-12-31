@@ -1,11 +1,7 @@
 # Colchester Castle
 
-Colchester Castle — Broad pale Norman keep with projecting square blocks, a semicircular eastern apse and red brick banding.
+The Norman keep of Colchester: a broad low block of mottled stone and brick with a rounded chapel projection, a domed stair turret, low tile roofs and an arched entrance reached by a bridge.
 
-Qualla colchester-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/colchester_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=colchester_castle`.
-
-## Exterior revision
-
-Pale recessed timber entry beyond flanking square stone piers with pyramidal caps. The castle’s corner mass is solid and sparsely pierced. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. The replacement boundary follows openstreetmap.org/way/28621900 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/colchester_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=colchester_castle`.

@@ -1,7 +1,7 @@
 # Big Chief Restaurant
 
-Big Chief Restaurant in Wildwood, United States. White stucco and round arches, red tile above a curved projecting bay and red balcony rails.
+The Big Chief roadhouse: white stucco with round arches below, a deck with red wooden rails and a name board, and an upper room under a red tile hip roof with a curved gable and arched door.
 
-Qualla big-chief-restaurant-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/big_chief_restaurant/models/generate.mjs`, then import and rebuild runtime levels with `--ids=big_chief_restaurant`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/big_chief_restaurant/models/generate.mjs`, then import and rebuild runtime levels with `--ids=big_chief_restaurant`.

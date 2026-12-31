@@ -1,11 +1,7 @@
 # Mufti-Jami Mosque
 
-Mufti-Jami Mosque — square Ottoman core with a north portal, broad lead dome and northwest minaret.
+The Mufti-Jami mosque in Feodosia: a square hall of brown rubble stone with a low silvery dome on an octagonal drum, a porch of five arches on white columns under a green metal roof and one minaret with a gallery and green conical cap.
 
-Qualla mufti-jami-mosque-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ub/ub1/mufti_jami_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mufti_jami_mosque`.
-
-## Exterior revision
-
-Pale columns support a row of round arches. A muted green cornice runs below the pale wall and low silvery dome. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ub/ub1/mufti_jami_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mufti_jami_mosque`.

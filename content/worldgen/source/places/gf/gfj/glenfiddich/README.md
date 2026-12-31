@@ -1,11 +1,7 @@
 # Glenfiddich
 
-Pale stone distillery courtyard with two dark malting pagodas and a separate high stack.
+Glenfiddich Distillery in Dufftown: a steep slate kiln with a red louvred pagoda at the corner toward the pond, a two-storey rubble range with white windows beside it, a dark metal-clad gable over a blank stone wall, halls with light metal roofs and the double warehouse whose long side over the water is white.
 
-Qualla glenfiddich-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/glenfiddich/models/generate.mjs`, then import and rebuild runtime levels with `--ids=glenfiddich`.
-
-## Exterior revision
-
-White ancillary ranges with dark pagoda chimney caps. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/glenfiddich/models/generate.mjs`, then import and rebuild runtime levels with `--ids=glenfiddich`.

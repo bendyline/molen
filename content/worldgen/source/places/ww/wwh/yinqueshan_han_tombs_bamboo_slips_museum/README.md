@@ -1,11 +1,7 @@
 # Yinqueshan Han Tombs Bamboo Slips Museum
 
-Yinqueshan Han Tombs Bamboo Slips Museum — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The museum of the Han tombs and bamboo slips at Yinqueshan, Linyi: a great hall in the Han manner with brown slatted walls under one broad gray roof with upturned ridge ends, paired gate towers with golden brackets, and the gate hall with red posts, a dark name board and two stone lions.
 
-Qualla yinqueshan-han-tombs-bamboo-slips-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwh/yinqueshan_han_tombs_bamboo_slips_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yinqueshan_han_tombs_bamboo_slips_museum`.
-
-## Exterior revision
-
-Haze partly obscures the roofs between parallel streets. Follow only the mapped main volume, leaving out the unsupported rooftop pavilions. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwh/yinqueshan_han_tombs_bamboo_slips_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yinqueshan_han_tombs_bamboo_slips_museum`.

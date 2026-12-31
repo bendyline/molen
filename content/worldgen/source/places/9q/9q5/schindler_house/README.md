@@ -1,7 +1,7 @@
 # Schindler House
 
-Schindler House in West Hollywood, United States. Low slatted timber and concrete walls sheltering recessed glass.
+The Schindler House of 1922 in West Hollywood: a low flat house of tilted concrete wall slabs with narrow slits between them, redwood frames with sliding glass toward the gardens, a band of clerestory windows, and open timber sleeping baskets on the roof.
 
-Qualla schindler-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q5/schindler_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=schindler_house`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q5/schindler_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=schindler_house`.

@@ -1,11 +1,7 @@
 # Multnomah Falls
 
-Multnomah Falls. Main 165 m plunge, Benson Bridge and smaller lower plunge above the Columbia Gorge.
+Multnomah Falls: a thin white fall down a dark layered basalt cliff in the Columbia Gorge, a short second drop below it, and the arched Benson footbridge between the two. Upper fall and bridge stand where they are mapped; the lower drop follows the step in the published terrain, about 20 m from its mapped point.
 
-Qualla multnomah-falls-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c21/multnomah_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=multnomah_falls`.
-
-## Exterior revision
-
-A thin bright vertical stream passes over a tall grey-brown rock wall with darker wet streaks. Green foliage surrounds the recessed upper drop. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c21/multnomah_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=multnomah_falls`.

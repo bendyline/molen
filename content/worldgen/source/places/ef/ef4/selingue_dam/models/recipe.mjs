@@ -1,195 +1,97 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Sélingué Dam: Sélingué: a gated concrete middle with the powerhouse against it, between very long low earth banks, the eastern one bending away to the north-east. Line, powerhouse outline and 23 m height are mapped; the four bays, slopes and colors are estimated.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'selingue_dam',
+  title: 'Sélingué Dam',
+  anchor: [-8.2306709,11.63817904],
+  heading: 169,
+  description: 'Sélingué: a gated concrete middle with the powerhouse against it, between very long low earth banks, the eastern one bending away to the north-east. Line, powerhouse outline and 23 m height are mapped; the four bays, slopes and colors are estimated.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -1778.9,
+    z: -82.8,
+    step: 42,
+    nx: 57,
+    h: [-2.7,-3,-3.3,-3.6,-3.9,-4.2,-4.4,-4.7,-5,-5.5,-5.8,-6,-6.1,-6.3,-6.4,-6.5,-6.7,-6.7,-6.8,-6.8,-6.9,-7,-7,-6.9,-6.8,-6.8,-6.8,-6.7,-6.6,-6.5,-6.3,-6.2,-4,-5.4,-5.6,-5.3,-5.2,-4.9,-4.7,-4.4,-4.1,-3.8,-3.5,-3.2,-2.9,-2.5,-2.2,-1.9,-1.5,-1.1,-0.7,-0.3,0.1,0.4,0.9,1.3,-0.3,-2.8,-3.1,-3.5,-3.7,-4,-4.3,-4.6,-4.8,-5.2,-5.8,-6,-6.1,-6.4,-6.5,-6.6,-6.8,-6.9,-7,-7.1,-7.1,-7.1,-7.2,-7.1,-7.1,-7.1,-7.1,-7,-7,-6.8,-6.7,-6.5,2.7,0.6,0.5,3.9,1,1.7,-0.6,1.2,-0.5,-2.8,-4.1,-3.7,-3.5,-3.1,-2.7,-2.4,-2,-1.6,-1.3,-1,-0.6,-0.1,0.3,0.7,1.2,0.6,-2.8,-3.2,-3.5,-3.9,-4.2,-4.4,-4.7,-5,-5.2,-5.9,-6.1,-6.4,-6.6,-6.7,-6.8,-7,-7.1,-7.2,-7.3,-7.3,-7.4,-7.4,-7.5,-7.4,-7.3,-7.3,-7.2,-7.1,-7.1,-0.9,2.5,1.1,-7.6,-7.6,-7,-4.8,-3.2,-8.2,-9.2,-8.6,-6.4,-9.2,-9,-10.8,-0.8,-2.4,-0.4,0.7,-0.7,-1.7,1.2,1.6,0.2,0.1,0.5,0.5,0.5,-2.9,-3.3,-3.6,-3.9,-4.3,-4.6,-4.9,-5.1,-5.5,-6.1,-6.3,-6.5,-6.7,-6.9,-7,-7.2,-7.3,-7.4,-7.5,-7.6,-7.6,-7.6,-7.7,-7.6,-7.6,-7,-7.5,-0.2,-0.6,-1,-7.8,-7.6,-7.6,-7.6,-7.6,-6,-5.7,-8.3,-9.1,-8.6,-6.1,-10.2,-8.8,-10.8,-11,-10.3,-10.5,-8.5,-8.3,-7.9,-7.7,-5.5,-4.6,-4.6,-1.1,-0.6,-0.4,-3,-3.3,-3.7,-4.1,-4.4,-4.7,-5,-5.3,-5.7,-6.3,-6.5,-6.7,-6.9,-7.1,-7.2,-7.4,-7.5,-7.6,-7.7,-7.7,-7.8,-7.9,-7.8,-7.9,-7.9,0.1,4.6,-0.9,-11.6,-10.5,-8.8,-7.6,-7.5,-7.6,-7.6,-6.7,-5,-9.8,-11.3,-5.3,-5,-4.8,-11.8,-12.7,-11.9,-10.6,-10.2,-8.5,-8.3,-8.2,-7.7,-5.5,-4.6,-4.4,-1,-0.6,0.5,-3.1,-3.5,-3.9,-4.2,-4.5,-4.9,-5.2,-5.4,-6.1,-6.4,-6.7,-6.9,-7.1,-7.3,-7.4,-7.6,-7.7,-7.8,-8,-8.1,-8.1,-8.1,-8.1,-5.5,1.6,0,-11.1,-11.5,-11.6,-11.4,-10.7,-8.1,-7.6,-7.6,-7.6,-6.2,-5.9,-11.5,-7,-5.5,-5.3,-5,-11.5,-15.5,-13.5,-12.3,-9.8,-8.5,-8.5,-7.5,-5.5,-3.1,-3.6,-3.7,-1.4,0.2,0.9,-3.3,-3.6,-3.9,-4.3,-4.6,-4.9,-5.3,-5.6,-6.4,-6.6,-6.9,-7.1,-7.3,-7.5,-7.7,-7.8,-8,-8.1,-8.2,-8.2,-8.3,-8.3,1.2,-0.2,-9.4,-10.5,-11.1,-11.3,-11,-11.6,-10.9,-8.7,-7.6,-7.6,-6.3,-5.6,-8.2,-12.3,-12.3,-5.8,-5.5,-5.2,-8.9,-14.6,-12.9,-10.8,-9.7,-8.6,-9.4,-7.1,-3.9,-3.6,-3.7,-4,-0.8,1.4,0.6,-3.3,-3.7,-4.1,-4.5,-4.8,-5.2,-5.5,-5.8,-6.6,-6.8,-7,-7.3,-7.5,-7.7,-7.9,-8.1,-8.2,-8.3,-8.4,-8.4,1.4,-2.7,-11.3,-11.6,-10.4,-9.7,-10.8,-11.1,-11.6,-11.4,-10.4,-9.4,-7.6,-8.2,-8.5,-7.3,-9,-12.3,-8.4,-6.1,-5.8,-5.4,-5.2,-16.3,-16.2,-11.3,-9.8,-10.8,-8.8,-6.6,-3.6,-3.6,-4.5,-3.9,-1.1,0.5,0.5,-3.4,-3.9,-4.2,-4.6,-4.9,-5.3,-5.6,-5.9,-6.8,-7,-7.3,-7.5,-7.7,-7.9,-8.1,-8.2,-8.4,-8.5,-7.5,8.8,-11.3,-10.6,-10.5,-11.6,-11.1,-9.4,-10.5,-11.5,-11.5,-9.6,-11,-11.1,-8.8,-7.5,-7.3,-7.2,-8.8,-11.4,-6.6,-6.3,-6,-5.7,-5.4,-15.3,-15.9,-11,-12.1,-12.7,-8.9,-8,-5.1,-4.5,-7.1,-8.6,-4.4,-0.7,1.1,-3.6,-3.9,-4.3,-4.8,-5.1,-5.4,-5.8,-6.2,-6.9,-7.2,-7.4,-7.7,-7.9,-8.1,-8.3,-5.4,-6.5,1.2,-0.6,-13.4,-12.1,-10,-9.8,-11.4,-11.6,-10.8,-11.7,-13.7,-12.1,-10.1,-12.3,-13.2,-10.9,-10.2,-8.1,-4.6,-6.9,-11.9,-6.9,-6.6,-6.2,-6,-5.6,-9.7,-13.4,-13.3,-12.9,-11.2,-8,-8.5,-6.6,-6.5,-6.6,-7,-5.7,-3.5,-0.6,-3.7,-4.1,-4.5,-4.8,-5.3,-5.7,-5.9,-6.6,-7.1,-7.4,-7.6,-7.9,-8.2,-8.3,-6,-1.7,-1.3,-8.6,-11.1,-12.9,-12.9,-11.3,-9.7,-10.5,-11.4,-11,-12.6,-13.1,-12.7,-12.3,-11.8,-12.7,-12.6,-12.6,-9,-8.1,-11,-13.7,-7.1,-6.9,-6.5,-6.2,-6,-13.3,-12.9,-15,-14,-10,-7.6,-6.5,-7.2,-6.2,-5,-2,-5,-5.5,-1.2,-3.8,-4.2,-4.6,-5.1,-5.4,-5.7,-6.1,-7,-7.3,-7.6,-7.9,-8.1,-8.3,-6.2,0.1,-11.9,-8.5,-8.5,-10.1,-12.9,-13.6,-11.6,-10.7,-10.7,-10.1,-11.1,-10.5,-10,-11.5,-12.6,-11.6,-12.6,-12.5,-10.1,-9,-8.5,-12.6,-14.5,-8.1,-7.1,-6.8,-6.5,-6.1,-12.7,-13.3,-13.6,-11.8,-9.8,-6.3,-5.6,-5.6,-4.6,-4.7,-3.6,-5.4,-4.7,-0.9,-4,-4.3,-4.8,-5.1,-5.6,-5.9,-6.3,-7.2,-7.4,-7.7,-8.1,-8.3,-3.3,-12.3,-10.7,-12.4,-10.8,-7.5,-8.7,-11.6,-10.5,-11.2,-11.6,-11.4,-11.9,-11.6,-10.6,-9.6,-9.9,-11.4,-11.6,-12,-10.9,-10.1,-9.6,-10.1,-12,-13.4,-8.7,-7.4,-7.1,-6.8,-6.5,-13.1,-12.6,-11.3,-10.5,-9.2,-7.7,-8.9,-7.5,-6.3,-5.9,-5.5,-5,-3.6,-3.1,-4,-4.5,-4.9,-5.3,-5.7,-6,-6.4,-7.3,-7.6,-3.7,2.2,-2.7,-14.1,-14.2,-10.8,-11.5,-11.9,-10.2,-10.7,-11.3,-9.9,-8.7,-11.2,-11.6,-12.6,-12,-11.6,-10.8,-9.4,-10.9,-10.5,-10.9,-12.6,-10.3,-9,-8.6,-11.5,-13.6,-8,-7.6,-7.3,-7.1,-7.5,-14.6,-12.6,-11.2,-12.6,-11.2,-9.4,-9.6,-7.9,-7.6,-8.7,-7.4,-5.5,-4.4,-3.6,-4.2,-4.6,-5.1,-5.4,-5.9,-6.2,-6.7,-7.3,-1.9,-0.8,-9.6,-10.8,-13.2,-14.6,-12.2,-12.2,-13.6,-13,-10.5,-9.8,-8.5,-8.8,-11.3,-12.6,-12.6,-12.9,-11.6,-11.1,-11.2,-13.4,-11.5,-9.6,-11.7,-10.2,-9,-8.6,-10.8,-12.6,-8.2,-8,-7.6,-7.3,-11.3,-15.9,-12.8,-13.4,-14.5,-10.6,-9.6,-8.5,-7.6,-7.9,-9.7,-7,-6.4,-6.8,-3.7,-4.3,-4.8,-5.2,-5.6,-6,-6.1,6.2,-0.4,-7.6,-8.7,-10.5,-9.9,-12.5,-13.9,-14.1,-13.1,-13.6,-11.7,-10.5,-10.3,-9.6,-10.2,-11.6,-12.5,-11.9,-12.6,-11.6,-11.3,-11.9,-12.8,-11.8,-9.6,-11.5,-10.5,-9.6,-9.1,-12,-13.6,-8.5,-8.2,-7.8,-7.6,-15,-19.1,-15,-15.5,-14.1,-9.8,-11.3,-11,-9.7,-8.5,-7.7,-6.1,-6.9,-6,-4.8,-4.5,-4.9,-5.4,-0.7,-0.9,-1.1,-10.6,-9.5,-8,-8.6,-9.4,-9.6,-11.9,-12.6,-11.6,-12.5,-13.6,-12.7,-10.9,-11.5,-12.3,-11,-11.6,-11.6,-10.5,-11.6,-12.9,-12.5,-12.8,-12.6,-11.7,-10.5,-11.9,-11.7,-10.4,-7.7,-8.8,-11.2,-8.8,-8.5,-8.1,-7.9,-16.1,-18,-17.1,-15.4,-13.4,-10.8,-12.3,-12.8,-11.6,-8.4,-6.5,-6.5,-6,-4.7,-5.6,-4.6,-1.5,0.7,1.1,-10.5,-9.6,-9.9,-10.5,-8.8,-7.7,-9,-10,-11.3,-12.6,-12.2,-12.4,-12.7,-11.9,-10.5,-12.2,-13.6,-12.4,-11.4,-10.6,-10.5,-10.9,-13.1,-13.6,-13.5,-13.6,-12.3,-10.3,-10.6,-10.5,-10.6,-9.6,-10.2,-12.3,-9,-8.7,-8.4,-8.1,-15.5,-16.4,-16.6,-14.5,-13.6,-13.2,-12.6,-11.7,-9.2,-7,-6.2,-5.6,-2.4,-3,-4,1.5,3.3,0.3,-9.6,-10.4,-10,-9.6,-11.6,-10.6,-9.6,-10.5,-11.5,-11.7,-12.3,-10.7,-11.1,-11.6,-11.6,-11.6,-11.4,-13.3,-12.6,-10.5,-10.5,-10.1,-10.5,-11.9,-13.1,-13.6,-13.3,-11.8,-9.6,-10.4,-10.8,-11.9,-9.8,-13,-14.3,-9.3,-9,-8.7,-8.5,-15.4,-15.2,-15,-13.7,-12.7,-14.6,-13.4,-11.8,-9.1,-7.6,-4.9,-4.1,-1.1,-2.4,-3.6,1.4,1.5,-7.3,-8.5,-10.4,-10.5,-10.5,-10.5,-10.6,-10.5,-10.5,-10.5,-12.2,-11.8,-10.5,-10.5,-10.5,-10.5,-12.1,-12.5,-12.5,-11.6,-11.6,-11.6,-10.5,-10.6,-10.9,-11.6,-12.6,-12.6,-11.7,-10,-10.2,-12.4,-13.5,-10.5,-14.2,-11.9,-9.6,-9.2,-8.9,-9.4,-13.3,-13.6,-14.6,-14.7,-14.1,-12.1,-13,-12.6,-10.9,-8.4,-5.1,-3.9,-2.5,-3.2,-4.6,1.3,-0.8,-6.9,-8.8,-11.6,-10.5,-9.1,-8.5,-9.7,-10.9,-11.6,-11.6,-11.6,-11.6,-10.8,-10.5,-10.5,-11.6,-11.6,-12.5,-12,-11.3,-11.6,-11.6,-10.5,-11.7,-12.5,-12.6,-12.6,-12.6,-12.6,-10.7,-10.5,-10.7,-11.8,-11.4,-14.5,-10,-9.7,-9.5,-9.2,-8.9,-16.7,-16,-15.8,-19.1,-17.8,-12.9,-11.4,-10.9,-12.5,-10.1,-7.4,-5.5,-3.7,-4.5,-4.6,3.4,-2.1,-8,-8.9,-10.7,-10.2,-9.6,-9.2,-9.6,-9.9,-11.6,-11.4,-10.5,-12.1,-12.2,-10.5,-10.1,-12.4,-12,-10.4,-10.6,-9.6,-12.1,-12.5,-10.5,-10.8,-11.6,-11.6,-11.5,-11.5,-12.6,-11.3,-10.5,-10.5,-11.4,-11,-12.9,-10.2,-10,-9.7,-9.5,-11.1,-17.8,-15.5,-15,-18.6,-21.8,-14.4,-9.6,-10.5,-12.6,-11.7,-7.7,-4.8,-4.9,-5.6,-5.8]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "selingue_dam",
-  "title": "Sélingué Dam",
-  "description": "Central spillway section and long earthen wings at Sélingué. The far eastern turn and remote ends are omitted.",
-  "anchor": [
-    -8.2306709,
-    11.63817904
-  ],
-  "heading": 169,
-  "estimates": [
-    "Offset from the story by -134 m east and 20 m south using the mapped reference. Local X heads 169 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  masses: [
     {
-      "url": "https://qualla.com/a/selingue-dam-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Sélingué Dam article coordinate -8.2294419,11.6383587. 23 m high and 2.6 km in total. The model follows the straighter central reach of the mapped bent dam."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=1840572",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Sélingué Dam."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/506146311",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184878235143, dam bounds -687, -34, 93, 113 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/506146311",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184878235143, dam bounds 56, -366, 725, 6 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/506146311",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184878235143, dam bounds 614, -899, 1291, -328 m in local east and south offsets from story."
+      h: 15,
+      floors: 2,
+      face: { style: 'modern', bay: 6, w: 2.4 },
+      roof: { type: 'flat', parapet: 0.8, color: '807c72' },
+      color: 'b2ad9f',
+      of: { ring: [[-146.4,0.8],[-192.5,-2.3],[-216.3,-3.9],[-215.4,-16.8],[-145.5,-12.2]] }
     }
   ],
-  "camera": [
-    0.47,
-    0.42
-  ]
+  parts: [
+    {
+      t: 'dam',
+      type: 'gravity',
+      path: [[48.6,1.3],[-268.6,-17.6]],
+      down: [-106.3,284.9],
+      y: 7,
+      h: 23,
+      walk: 10,
+      batter: 0.75,
+      color: 'a5a092',
+      road: '8f8b80',
+      parapet: { h: 1, t: 0.4 },
+      spill: [
+        { at: 103.9, w: 72, bays: 4, gate: 8, pier: 3, color: '9b968a', pierColor: 'aca79a', gateColor: '4c5050', rise: 0.5 }
+      ]
+    },
+    {
+      t: 'dam',
+      type: 'embankment',
+      path: [[555.5,24.5],[319.4,23.4],[48.6,1.3]],
+      down: [188.2,342.2],
+      y: 7,
+      h: 23,
+      walk: 10,
+      batter: 2.4,
+      up: 2.4,
+      parapet: false,
+      color: '8f7458',
+      upColor: '827b70',
+      road: 'a98868'
+    },
+    {
+      t: 'dam',
+      type: 'embankment',
+      path: [[-268.6,-17.6],[-349.2,-11.8],[-460.9,2.1],[-526.4,25],[-603.7,66],[-1745,701.9]],
+      down: [-329.9,649],
+      y: 7,
+      h: 23,
+      walk: 10,
+      batter: 2.4,
+      up: 2.4,
+      parapet: false,
+      color: '8f7458',
+      upColor: '827b70',
+      road: 'a98868'
+    }
+  ],
+  bury: 2.5
 };
-const form={"length":1030,"height":23,"width":8,"curve":0,"toe":2.05,"gates":5,"bay":13,"color":"9f8462"};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[998,3980,15950,63950][d],room=n=>limit-used>=n;
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- const {length:L,height:H,width:w,curve:q,toe:T0,gates:m,bay,color}=form;
- const toe=w/2+T0*H,front=x=>q*(2*x/L)**2,point=x=>[x,0,front(x)];
- const n=q?[12,21,38,55][d]:2,p=Array.from({length:n+1},(_,i)=>point(L*(i/n-.5)));
- sweep(out,p,[[toe,-H],[-(T0>1.4?w*.62+H*.96:w*.62),-H],[-w/2,-.22],[w/2,-.22]],'base',[I,A,S,C(color)]);
- ribbon(out,p,'base',w,0,-.3,.11,S);
- for(let s of sides)ribbon(out,p,'stone',.45,w*s*.485,-.1,.84,P);
- if(m){
- const h=Math.min(H*.23,12);
- for(let i=0;i<m;i++){
- let x=(i-(m-1)*.5)*bay,z=front(x)+w*.51;
- b(x,-h,z+T0*h*.68,bay*.9,h+.2,T0*h+.91,G,'steel');
- b(x,.1,z-1,bay*.96,1,1.32,Y,'steel');
- if(d)for(let j=1;j<6;j++)b(x,-h*j/6,z+T0*h*1.17+.49,bay*.91,.25,.29,A,'steel')
- }
- for(let i=0;i<=m;i++){
- let x=(i-m*.5)*bay,z=front(x)+w*.47;
- b(x,-h-1,z+T0*h*.5,1.6,h+4,T0*h*1.6+2.66,P);
- f(x,-h,z+T0*h*1.15,x,-H+.7,z+H*T0*1.06,1.86,H*.07,A,'base');
- }
- }
- if(d){
- const k=d===1?20:d===2?46:112;
- for(let i=0;i<k;i++){
- let x=L*((i+.5)/k-.5),z=front(x);
- for(let s of sides)b(x,.62,z+s*w*.47,.16,.58,.16,K,'steel');
- if(T0<1.4&&Math.abs(x)>m*bay*.54)f(x,-.55,z+w*.507,x,-H,z+toe,.23,.22,I,'base');
- }
- for(let s of sides)ribbon(out,p,'steel',.13,s*w*.47,1.16,1.29,K)
- }
-
-const office=(x,wid,dep,hgt,shade)=>{
-b(x,-H,toe+3,wid,hgt,dep,P);roof(out,x,-H+hgt-.16,toe+3,wid,dep,hgt*.18,shade);
-if(d)for(let i=0;i<14;i++){let u=x+wid*((i+.5)/14-.5);b(u,-H+hgt*.3,toe+3+dep*.5,wid/23,hgt*.53,.31,G,'glass')}
-};
-office(91,80,24,14,U);b(-42,.08,1,14,5,7.4,W)
- // Crest edging, gate operating frames and the rhythm of the concrete lifts.
- const railTone=C('776043'),qPoint=(x,y,z)=>{const a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,front(x)+cos(a)*z]};
- const lower=-.22,pitch=T0;
- const lay=(cost,phase,build)=>{if(room(cost))build()};
- const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
- if(d){
-  for(let side of sides)lay(8*p.length,0,()=>ribbon(out,p,'steel',.163,side*w*.482,.863,.942,railTone));
-  const gateLeft=-m*bay*.5;
-  for(let k=0;k<m;k++){
-   const center=gateLeft+(k+.5)*bay;
-   for(const s of sides)lay(36,1,()=>{
-    const z=w*.47,top=2.43;
-    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
-    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
-    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
-   })
-  }
-  for(let i=0;i<numPosts;i++){
-   const x=L*((i+.5)/numPosts-.5);
-   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
-  }
-  // Vary neighbouring cast panels or bands of exposed fill.
-  const courses=Math.min([0,3,7,27][d],Math.ceil(H/1.16)),bays=Math.min([0,19,58,168][d],Math.ceil(L/3.42));
-  const material=C('9f8462');
-  for(let j=0;j<courses&&room(12);j++)for(let i=0;i<bays&&room(12);i++){
-   const u=L*((i+.5)/bays-.5);
-   if(m&&Math.abs(u)<(m*bay+L/bays)*.52)continue;
-   const v=(j+.5)/courses,dx=L*.499/bays,y=lower-(H+lower)*v,z=w*.5+pitch*H*v;
-   const factor=.945+.14*sin(j*63+i*22);
-   const thick=Math.min(1.02,(H+lower)*.941/courses);
-   const near=qPoint(u-dx,y,z),far=qPoint(u+dx,y,z)
-   if(Math.hypot(near[0]-far[0],near[2]-far[2])>.16)beam(out,'base',near,far,.31,thick,material.map(x=>x*factor))
-  }
- }
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

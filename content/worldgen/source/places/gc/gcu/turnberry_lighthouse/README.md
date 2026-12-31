@@ -1,11 +1,7 @@
 # Turnberry Lighthouse
 
-White tower with contrasting lantern, ochre trim and keeper range.
+Turnberry Lighthouse on the Ayrshire coast beside the castle remains: a tall white round tower with an ochre gallery and black domed lantern, joined to flat-roofed white keepers’ rooms with ochre copings and chimneys and a slate-roofed lean-to.
 
-Qualla turnberry-lighthouse-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcu/turnberry_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=turnberry_lighthouse`.
-
-## Exterior revision
-
-Tall white shaft with warm ochre lantern curb, dark dome and black lantern bars. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcu/turnberry_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=turnberry_lighthouse`.

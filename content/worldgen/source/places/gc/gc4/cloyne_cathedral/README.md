@@ -1,7 +1,7 @@
 # Cloyne Cathedral
 
-Cloyne Cathedral. Rough gray gable-ended church with intersecting pitched roofs and narrow lights.
+St Colman's Cathedral, Cloyne: a low medieval cathedral of rough grey limestone with steep slate roofs crossing each other, gabled transepts and choir with stepped lancet windows, lean-to aisles and a small cross on the gable.
 
-Qualla cloyne-cathedral-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc4/cloyne_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cloyne_cathedral`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc4/cloyne_cathedral/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cloyne_cathedral`.

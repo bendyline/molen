@@ -1,7 +1,7 @@
 # Pine Islet Light
 
-Restored white kerosene light with red cap and twin balconies at Mackay.
+Pine Islet Light, re-erected at Mackay Marina: a squat white conical tower with round portholes and a gabled door, two white railed galleries, a tall glazed lantern and a red dome with a ball.
 
-Qualla pine-islet-light-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/rk/rk4/pine_islet_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pine_islet_light`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/rk/rk4/pine_islet_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pine_islet_light`.

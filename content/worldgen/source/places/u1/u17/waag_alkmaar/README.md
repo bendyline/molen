@@ -1,11 +1,7 @@
 # Waag (Alkmaar)
 
-Waag (Alkmaar) — Distinctive red and pale stone bands, a high stepped gabled end and slender dark bell tower with a smaller cap.
+The weigh house of Alkmaar: a brick chapel whose east end became a Renaissance front of 1582 in banded stone with a scrolled gable, and a brick tower with a white octagon and an open lantern above it.
 
-Qualla waag-alkmaar-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/waag_alkmaar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=waag_alkmaar`.
-
-## Exterior revision
-
-Distinctive red and pale stone bands, a high stepped gabled end and slender dark bell tower with a smaller cap. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/waag_alkmaar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=waag_alkmaar`.

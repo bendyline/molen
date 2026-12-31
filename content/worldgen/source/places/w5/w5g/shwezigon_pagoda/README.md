@@ -1,11 +1,7 @@
 # Shwezigon Pagoda
 
-Shwezigon Pagoda — gold bell stupa raised on concentric terraces with a ribbed finial and corner spires.
+A gilded stupa near Bagan on three high square terraces, with stairs in the middle of each side, small stupas at the corners, and a bell-shaped dome under a ringed spire. White plinths with gilded ornaments stand round its foot, and a small shrine faces each side.
 
-Qualla shwezigon-pagoda-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w5/w5g/shwezigon_pagoda/models/generate.mjs`, then import and rebuild runtime levels with `--ids=shwezigon_pagoda`.
-
-## Exterior revision
-
-Closely stepped gilded ledges run above rows of smaller white plinths. Gilded miniature spires rise at the perimeter. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w5/w5g/shwezigon_pagoda/models/generate.mjs`, then import and rebuild runtime levels with `--ids=shwezigon_pagoda`.

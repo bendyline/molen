@@ -1,11 +1,7 @@
 # Beida Mosque
 
-Beida Mosque — timber prayer pavilion with layered eaves and masonry base.
+Beida Mosque in Qinyang, Henan: a walled mosque laid out like a Chinese temple, with a gate under a steeply upswept turquoise glazed roof, a passage hall, side halls round the court, and at the west end three joined prayer halls with blue-green roofs, the last one of brick with three pointed roofs.
 
-Qualla beida-mosque-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww0/beida_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=beida_mosque`.
-
-## Exterior revision
-
-Turquoise tile courses sweep up sharply above red posts. A dark rectangular plaque sits below an elaborate painted fascia. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/ww0/beida_mosque/models/generate.mjs`, then import and rebuild runtime levels with `--ids=beida_mosque`.

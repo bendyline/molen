@@ -1,11 +1,7 @@
 # Fort Marlborough
 
-Fort Marlborough — star fort with four arrowhead bastions and tile-roofed ranges along the sides.
+The fort of the East India Company at Bengkulu: thick white walls with four pointed bastions round a square parade, a triangular outwork before the gate, and a way over a bridge from one to the other. The walls follow the mapped star; the parade inside, which the map leaves out, and the ranges round it are set by eye.
 
-Qualla fort-marlborough-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/qr/qr2/fort_marlborough/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_marlborough`.
-
-## Exterior revision
-
-Aerial image shows broad green banks on all sides of a square central parade with narrow light roofed ranges just inside and at the ends of the rampart. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/qr/qr2/fort_marlborough/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_marlborough`.

@@ -1,7 +1,7 @@
 # Adam Mickiewicz Museum, Istanbul
 
-Adam Mickiewicz Museum, Istanbul in Istanbul, Turkey. Pink courtyard elevation with a projecting bay above stone arches.
+The house where Mickiewicz died: a three-storey yellow rendered Istanbul house with an arched doorway, arched and iron-barred ground windows, a projecting bay on brackets upstairs and white memorial plaques.
 
-Qualla adam-mickiewicz-museum-istanbul-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/adam_mickiewicz_museum_istanbul/models/generate.mjs`, then import and rebuild runtime levels with `--ids=adam_mickiewicz_museum_istanbul`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/adam_mickiewicz_museum_istanbul/models/generate.mjs`, then import and rebuild runtime levels with `--ids=adam_mickiewicz_museum_istanbul`.

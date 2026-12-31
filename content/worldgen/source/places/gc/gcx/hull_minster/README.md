@@ -1,11 +1,7 @@
 # Hull Minster
 
-Hull Minster — red brick transepts and a high pale crossing tower over buttressed aisle walls.
+Hull Minster (Holy Trinity): a broad medieval church with a pale stone nave and west front of three great traceried windows, red brick transepts and chancel aisles, and a square pinnacled crossing tower.
 
-Qualla hull-minster-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcx/hull_minster/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hull_minster`.
-
-## Exterior revision
-
-Three large pointed glazed fields with fine pale vertical bars step down from a tall centre arch. Slender pinnacles mark the divisions. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcx/hull_minster/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hull_minster`.

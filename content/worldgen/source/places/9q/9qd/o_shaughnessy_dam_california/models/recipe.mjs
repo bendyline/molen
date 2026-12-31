@@ -1,268 +1,148 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// O'Shaughnessy Dam (California): O'Shaughnessy: a high curved grey concrete dam in a granite gorge, a pale balustrade along its crest road, a small outlet house on the face, and beside its east end a side spillway with three long drum gates between square piers. Sizes of the outlet house and spillway parts are estimated.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'o_shaughnessy_dam_california',
+  title: 'O\'Shaughnessy Dam (California)',
+  anchor: [-119.78788906,37.94767966],
+  heading: 57.7,
+  description: 'O\'Shaughnessy: a high curved grey concrete dam in a granite gorge, a pale balustrade along its crest road, a small outlet house on the face, and beside its east end a side spillway with three long drum gates between square piers. Sizes of the outlet house and spillway parts are estimated.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -122.2,
+    z: -40.9,
+    step: 6,
+    nx: 44,
+    h: [21.1,20.8,20.7,20.7,20.8,20.9,20.9,20.6,20.5,20.5,20.6,20.6,20.6,20.7,20.6,20.5,20.5,20.6,20.6,20.5,20.4,20.4,20.5,20.6,20.6,20.7,20.7,20.7,20.8,20.8,20.8,20.8,20.9,20.9,20.8,20.7,20.6,21,21.6,23.4,26.1,28.8,32.1,36.4,22,21.2,20.7,20.6,20.7,20.7,20.7,20.3,20.1,20.4,20.7,20.6,20.6,20.6,20.6,20.6,20.4,20.4,20.7,20.7,20.5,20.1,20.2,20.3,20.4,20.6,20.7,20.6,20.6,20.6,20.8,20.8,20.9,20.8,20.7,20.6,20.7,20.9,21.4,23.1,25.4,28.2,32.2,36.4,22.6,21.8,21.1,20.6,20.5,20.5,20.5,20.2,20,20.6,21,21.1,21,20.7,20.9,21.2,21.1,20.7,21,21.3,21.2,20.9,20.2,20,20.2,20.4,20.5,20.3,20.3,20.4,20.5,20.7,20.8,20.7,20.7,20.6,20.6,20.7,21.6,23.3,25.3,28.1,32,36.2,23.4,22.2,21.3,20.7,20.3,20.5,20.5,20.4,20.7,21.2,21.7,21.9,21.9,21.6,21.4,22.1,22.2,20.4,20.3,21.7,22.3,22.1,21.6,20.7,20.1,20.3,20.7,20.7,20.3,20.1,20.3,20.4,20.6,20.7,20.6,20.5,20.5,20.6,21.7,23.3,25.3,28.4,31.9,36.2,25,22.9,21.2,20.4,20.4,20.8,20.9,21,21.3,21.8,21.9,22.5,23,21.5,20.5,21.1,20.9,18.5,17.6,18.1,20.5,23.7,22.8,21.8,21.1,20.8,21.3,21.5,21.1,20.6,20.1,20.4,20.6,20.7,20.7,20.5,20.4,20.9,21.8,23.1,25.4,28.3,31.6,36.5,26.1,23.6,21.6,20.3,21,21.5,21.6,21.4,21.7,21.8,20.9,21,21.2,19.7,17.8,16.7,14.1,13.3,13.1,12.5,13.9,17.5,21.9,22.8,21.6,20.6,21,22.3,22,21.5,21,20.6,20.8,20.9,20.9,20.7,20.5,20.7,21.5,23,25.3,27.9,31.6,36.4,26.6,23.7,21.5,21.1,21.5,22.4,21.7,21.1,21.2,19.7,18.8,18.4,15.1,12.9,12.4,8.9,5.6,4,4,4.5,5.3,9.4,13.8,18.3,20.8,19.3,19,19.7,21.2,22.4,21.4,20.9,20.8,21.1,21.2,21.1,20.8,20.7,20.9,22.7,24.9,27.5,31.5,35.9,27.2,23.8,21.6,21.4,21.6,21.6,20.9,20.2,18.4,15.9,14.5,12,7.2,4.2,-50.4,-51.9,-51.6,-50.5,-50,-51.4,-52.7,-53.5,-50.8,-46.6,-42.6,-37.8,-33.4,-29.3,17.3,19,20.8,20.6,20.4,20.6,21,21.3,20.9,20.7,21.4,22.5,24.2,27.5,31.5,35.6,27.3,23.8,22.3,21.4,21.2,20.3,19.6,18.6,14.3,10.8,8.6,-39.2,-44.5,-48.2,-50.4,-51.9,-51.6,-50.5,-50,-51.4,-52.7,-53.5,-50.8,-46.5,-42.5,-37.7,-33.3,-29.2,-24,-19.2,-14.7,18.2,19.8,19.8,20.1,20.5,20.6,20.8,21.5,22.5,24.4,27.5,31.2,35.9,27,24.1,22.4,21.2,20.2,19,18.2,15.2,-23.6,-31.4,-34.8,-39.3,-44.6,-48.2,-50.5,-52,-51.6,-50.4,-50,-51.4,-52.7,-53.5,-50.7,-46.4,-42.5,-37.6,-33.3,-29.1,-23.9,-19.1,-14.6,-10.7,-6.4,-1.7,19.3,19.7,19.9,20.8,21.4,22.2,24.9,27.9,31.2,35.9,27,24.4,21.9,20.5,19.3,18.2,-8.1,-15.9,-23.7,-31.4,-34.9,-39.4,-44.7,-48.2,-50.5,-52,-51.5,-50.4,-50,-51.5,-52.7,-53.5,-50.7,-46.4,-42.4,-37.6,-33.2,-29.1,-23.9,-19,-14.6,-10.6,-6.3,-1.6,3.8,9.5,19.9,20.9,21.6,23,25.1,28,31.6,36,27.3,24.6,22.1,20,18.5,-0.4,-8.2,-16,-23.8,-31.5,-34.9,-39.4,-44.7,-48.3,-50.5,-52,-51.5,-50.4,-50,-51.5,-52.7,-53.5,-50.6,-46.3,-42.4,-37.5,-33.2,-29,-23.8,-19,-14.6,-10.6,-6.3,-1.6,3.8,9.5,15.3,19.7,22.5,24.4,26.2,28.2,31.7,35.8,27.5,24.7,22.2,15.1,7.3,-0.5,-8.3,-16.1,-23.9,-31.5,-35,-39.5,-44.8,-48.3,-50.5,-52,-51.5,-50.4,-50,-51.5,-52.7,-53.5,-50.6,-46.3,-42.4,-37.5,-33.2,-29,-23.8,-19,-14.5,-10.5,-6.2,-1.5,3.9,9.6,15.4,19.7,23.8,25.7,27.6,29.7,32.1,35.1,27.3,24.5,22.1,15,7.2,-0.6,-8.4,-16.2,-24,-31.5,-35,-39.5,-44.8,-48.3,-50.5,-52,-51.5,-50.4,-50,-51.5,-52.8,-53.5,-50.5,-46.2,-42.3,-37.4,-33,-28.8,-23.7,-18.8,-14.4,-10.5,-6.1,-1.4,4,9.7,15.4,19.8,24,27,28.9,30.9,33.2,36.5,26.9,23.9,21.3,14.9,7.1,-0.7,-8.5,-16.3,-24.1,-31.6,-35.1,-39.6,-45,-48.4,-50.6,-52,-51.5,-50.3,-50,-51.6,-52.8,-53.5,-50.4,-46.2,-42.2,-37.3,-33,-28.8,-23.6,-18.8,-14.4,-10.4,-6.1,-1.3,4.1,9.8,15.5,19.8,24,27.8,29.8,31.8,34.1,37.3,26.5,22.9,20,14.7,6.9,-0.9,-8.7,-16.5,-24.3,-31.6,-35.2,-39.7,-45,-48.4,-50.6,-52,-51.5,-50.3,-50,-51.6,-52.8,-53.5,-50.4,-46.1,-42.1,-37.2,-32.9,-28.7,-23.5,-18.7,-14.3,-10.4,-6,-1.2,4.1,9.9,15.6,19.9,24.1,27.8,30.4,32.3,34.6,37.2,26,21.7,17.9,12.7,6.8,-1,-8.8,-16.6,-24.4,-31.6,-35.2,-39.8,-45.1,-48.5,-50.6,-52.1,-51.5,-50.3,-50,-51.6,-52.8,-53.5,-50.3,-46,-42,-37.2,-32.9,-28.6,-23.5,-18.6,-14.3,-10.3,-5.9,-1.2,4.2,10,15.6,20,24.2,27.9,30.7,32.6,34.7,37.1,24.5,19.7,13.3,7.6,3.1,-1.1,-8.9,-16.7,-24.5,-31.7,-35.3,-39.8,-45.2,-48.5,-50.7,-52.1,-51.5,-50.3,-50,-51.6,-52.8,-53.5,-50.2,-46,-42,-37.1,-32.8,-28.5,-23.4,-18.6,-14.3,-10.3,-5.9,-1.2,4.2,10,15.6,20,24.2,27.9,30.7,32.6,34.5,36.9,23,15.1,7.3,0.9,-3.9,-7.9,-11.5,-16.8,-24.6,-31.7,-35.3,-39.9,-45.3,-48.5,-50.7,-52.1,-51.5,-50.3,-50,-51.6,-52.8,-53.5,-50.2,-46,-42,-37.1,-32.8,-28.5,-23.4,-18.6,-14.2,-10.2,-5.8,-1,4.4,10.1,15.8,20.1,24.3,28,30.8,33.2,34.7,36.8,22.5,11.8,0.5,-7.1,-11.1,-15.2,-19,-21.1,-24.7,-31.7,-35.3,-39.9,-45.3,-48.5,-50.7,-52.1,-51.4,-50.3,-50,-51.7,-52.8,-53.4,-50.1,-45.9,-41.8,-37,-32.7,-28.4,-23.3,-18.5,-14.1,-10.1,-5.8,-1,4.5,10.2,15.8,20.1,24.3,28,30.8,33.7,35.9,38.1,20.4,9.9,-1.1,-10.7,-18.4,-22.4,-23.9,-25.6,-28.6,-31.8,-35.5,-40.1,-45.4,-48.6,-50.7,-52.1,-51.4,-50.3,-50.7,-51.7,-52.9,-53.3,-50,-45.8,-41.8,-36.9,-32.6,-28.3,-23.2,-18.4,-14.1,-10.1,-5.7,-0.9,4.5,10.3,15.9,20.2,24.4,28,30.9,33.7,37.3,39.4,18.6,8.5,-1.7,-10.7,-19.4,-26.3,-27.6,-28.7,-30.7,-33.5,-37.6,-40.2,-45.5,-48.6,-50.8,-52.1,-51.4,-50.3,-50.2,-51.7,-52.9,-53.3,-50,-45.8,-41.7,-36.9,-32.6,-28.2,-23.1,-18.3,-14,-10,-5.6,-0.8,4.6,10.4,16,20.3,24.4,28.1,30.9,33.8,38.4,40.7,17,7.1,-1.8,-10.7,-19.6,-24.1,-27.7,-30.5,-31.3,-33.4,-37,-42.3,-46.8,-49.1,-50.8,-52.1,-51.4,-50.3,-50,-51.7,-52.9,-53.3,-49.9,-45.7,-41.6,-36.8,-32.5,-28.2,-23,-18.3,-14,-9.9,-5.6,-0.7,4.7,10.4,16,20.3,24.5,28.1,31,33.8,39.2,41.4,15.7,6.6,-2.2,-11,-17.7,-22.6,-26.6,-29,-30.5,-32,-36.2,-41.4,-46.9,-50.1,-50.8,-52.2,-51.4,-50.3,-50.1,-51.7,-52.9,-53.2,-49.9,-45.6,-41.5,-36.7,-32.5,-28.1,-23,-18.3,-14,-9.9,-5.6,-1.3,4.7,10.4,16,20.3,24.5,28.1,31,33.8,39.9,41.8]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "o_shaughnessy_dam_california",
-  "title": "O'Shaughnessy Dam (California)",
-  "description": "Hetch Hetchy's sweeping concrete wall with raised end pavilion, flared spillway piers and an open crest path.",
-  "anchor": [
-    -119.78788906,
-    37.94767966
-  ],
-  "heading": 57.7,
-  "estimates": [
-    "Offset from the story by 39 m east and -20 m south using the mapped reference. Local X heads 57.7 degrees clockwise from east. Origin height 1162 m above sea datum.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  masses: [],
+  parts: [
     {
-      "url": "https://qualla.com/a/o-shaughnessy-dam-california-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "O'Shaughnessy Dam (California) article coordinate -119.78833333333333,37.9475. The article describes 430 feet of height. The crest road defines the arc between mapped ends, around 270 m along its length."
+      t: 'dam',
+      type: 'gravity',
+      path: [[-115.8,39.2],[-87.2,18.2],[-50.7,3.4],[-14.8,-4.6],[19.3,-4.4],[56.7,3.9],[94.9,22.1],[129.2,42.6]],
+      smooth: 14,
+      down: [5.7,121.9],
+      y: 30,
+      h: 92,
+      walk: 8,
+      batter: 0.62,
+      neck: 6,
+      color: 'a8a496',
+      road: 'bab5a6',
+      block: 17,
+      parapet: { h: 1.3, t: 0.6, color: 'c6c1b1' },
+      ports: [{"at":118,"n":3,"gap":9,"w":3.6,"h":3.6,"dd":46}],
+      houses: [{"at":108,"w":9,"d":7,"out":14.5,"h":-13,"drop":21,"color":"b4ae9d","roofColor":"8e897c","windows":false}]
     },
     {
-      "url": "https://en.wikipedia.org/?curid=39545106",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for O'Shaughnessy Dam (California)."
+      t: 'dam',
+      type: 'gravity',
+      path: [[107.4,22.9],[110,-3.8],[114.2,-36.6]],
+      down: [156.9,4.5],
+      y: 26,
+      h: 12,
+      walk: 5,
+      batter: 0.9,
+      color: 'ab9f84',
+      road: 'b4ae9d',
+      parapet: false,
+      spill: [
+        {
+          at: 30,
+          w: 53,
+          bays: 3,
+          gate: 1.5,
+          pier: 4.2,
+          color: 'a3947a',
+          pierColor: 'b9ad90',
+          gates: false,
+          bridge: false,
+          chute: false,
+          flow: 'c4c6bc',
+          rise: 0.35
+        }
+      ],
+      houses: [
+        { at: 2, w: 5.5, d: 6.5, h: 5.5, color: 'bcae8e', roofColor: '9a9078', windows: false },
+        { at: 19.3, w: 5.5, d: 6.5, h: 5.5, color: 'bcae8e', roofColor: '9a9078', windows: false },
+        { at: 37, w: 5.5, d: 6.5, h: 5.5, color: 'bcae8e', roofColor: '9a9078', windows: false },
+        { at: 54.6, w: 5.5, d: 6.5, h: 5.5, color: 'bcae8e', roofColor: '9a9078', windows: false }
+      ]
     },
     {
-      "url": "https://www.openstreetmap.org/way/189656737",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184561745569, dam bounds -64, -101, 77, 112 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/10698768",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184382787600, minor_road bounds -61, -98, 248, 383 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://en.wikipedia.org/wiki/O%27Shaughnessy_Dam_(California)",
-      "license": "Wikimedia contributors CC BY-SA. Facts only.",
-      "facts": "Published crest height 1,162 m, length 270 m."
+      t: 'dam',
+      type: 'gravity',
+      path: [[107.4,22.9],[110,-3.8],[114.2,-36.6]],
+      down: [156.9,4.5],
+      y: 20,
+      h: 1,
+      walk: 1,
+      batter: 0.001,
+      parapet: false,
+      cut: false,
+      near: 1,
+      color: 'ab9f84',
+      road: 'ab9f84',
+      houses: [
+        {
+          at: 10.6,
+          out: 0.001,
+          w: 13.4,
+          d: 5,
+          h: 7.199999999999999,
+          drop: -5.5,
+          color: 'aeb1ad',
+          roofColor: 'aeb1ad',
+          windows: false
+        },
+        { at: 10.6, out: 0.001, w: 13.4, d: 3, h: 8.2, drop: -7, color: 'bfc2be', roofColor: 'c6c8c4', windows: false },
+        {
+          at: 27.9,
+          out: 0.001,
+          w: 13.4,
+          d: 5,
+          h: 7.199999999999999,
+          drop: -5.5,
+          color: 'aeb1ad',
+          roofColor: 'aeb1ad',
+          windows: false
+        },
+        { at: 27.9, out: 0.001, w: 13.4, d: 3, h: 8.2, drop: -7, color: 'bfc2be', roofColor: 'c6c8c4', windows: false },
+        {
+          at: 45.2,
+          out: 0.001,
+          w: 13.4,
+          d: 5,
+          h: 7.199999999999999,
+          drop: -5.5,
+          color: 'aeb1ad',
+          roofColor: 'aeb1ad',
+          windows: false
+        },
+        { at: 45.2, out: 0.001, w: 13.4, d: 3, h: 8.2, drop: -7, color: 'bfc2be', roofColor: 'c6c8c4', windows: false }
+      ]
     }
   ],
-  "camera": [
-    0.47,
-    0.42
-  ],
-  "elevation": 1162
+  bury: 2.5
 };
-const form={"L":246,"H":131,"w":9.72,"q":51,"toe":0.62,"paint":"b3ada1","m":3,"bay":18,"start":32,"kind":"arch"};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
-
- const {L,H,w,q,toe,paint,m,bay,start,kind}=form;
- const earth=kind==='earth',rock=kind==='rock',crest=C(paint),curve=x=>q*(x*2/L)**2;
- const pt=(x,y=0,z=0)=>{let a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,curve(x)+cos(a)*z]};
- const stride=q?[9,21,46,83][d]:2;
- const path=Array.from({length:stride+1},(_,i)=>pt((i/stride-.5)*L));
- const upstream=earth?w*.49+H*1.17:w*.55+H*.073;
- let section=[[w*.5+H*toe,-H],[-upstream,-H],[-w/2,-.26],[w/2,-.26]];
- sweep(out,path,section,'base',[I,earth?P:S,A,crest]);
- ribbon(out,path,'base',w,0,-.35,.08,rock?P:S);
- for(let s of sides){
- ribbon(out,path,'stone',.42,w*.477*s,-.19,.71,Q);
- if(d)ribbon(out,path,'steel',.12,w*.477*s,1.07,1.18,I)
- if(d>1)ribbon(out,path,'steel',.092,w*.477*s,.88,.973,I)
- }
- const gates=(u,v)=>{
- const a=pt(u,0,w/2),h=Math.min(H*.27,12),angle=Math.atan(8*q*u/L/L);
- const high=-h,offset=h*toe;
- if(v){let p=pt(u,-h,w*.42+offset*.62);
- b(...p,1.55,h+2.65,3.11+offset*1.39,P,'stone')
- defer(0,12,()=>beam(out,'base',pt(u,-.18,w*.5),pt(u,-H,w*.5+H*toe),1.53,1.38,A))
- }else{
- beam(out,'steel',pt(u-bay*.433,high*.51,w*.5+offset*.44),pt(u+bay*.433,high*.51,w*.5+offset*.44),1.16+offset*.4,h+.49,blue);
- defer(0,12,()=>beam(out,'steel',pt(u-bay*.48,1.38,w*.5),pt(u+bay*.48,1.38,w*.5),1.6,.88,Y))
- for(let i=1;i<=7;i++){
- let y=-h*i/8;
- defer(1,12,()=>beam(out,'steel',pt(u-bay*.433,y,w*.5+offset*.64+.63),pt(u+bay*.433,y,w*.5+offset*.64+.63),.23,.177,S))
- }
- for(let s of sides)for(let j=1;j<5;j++)defer(3,12,()=>beam(out,'steel',pt(u+s*j*bay*.079,-h,w*.5+offset*.64+.73),pt(u+s*j*bay*.079,0,w*.5+offset*.64+.73),.143,.173,I))
- }
- };
- if(m)for(let i=0;i<=m;i++){let u=start+bay*i;gates(u,true);if(i<m)gates(u+bay/2,false)}
- let M=Math.min(Math.ceil(L/2.65),[7,33,107,301][d]);
- for(let i=0;i<M;i++){
- const x=L*((i+.5)/M-.5);
- for(let s of sides){
- defer(1,12,()=>b(...pt(x,.59,s*w*.477),.148,.6,.156,I,'steel'));
- if(i%8===0)defer(2,24,()=>{b(...pt(x,.51,s*w*.477),.139,3.11,.143,K,'steel');b(...pt(x,3.52,s*w*.477),.44,.41,.46,cream,'glass')})
- }
- }
- if(earth){
- for(let j=1;j<7;j++){
- let y=-H*j/7;
- defer(0,8*stride+4,()=>ribbon(out,path,'base',Math.min(H*.171,6),w/2-y*toe,y-.7,y+.49,j%2?T:U))
- }
- }
- 
- if(d>=1){
- let M=Math.min(330,Math.ceil(L/1.82));
- for(let j=0;j<M;j++){
- let x=L*((j+.5)/M-.5);
- for(let s of sides){
- defer(3,12,()=>beam(out,'stone',pt(x-L*.486/M,.74,w*.477*s),pt(x+L*.486/M,.74,w*.477*s),.537,.182,shade(Q,.95+.061*sin(j*71))))
- if(d>=2){
- defer(4,12,()=>b(...pt(x,.687,s*w*.477),.069,.476,.071,I,'steel'))
- for(let k of sides)defer(5,12,()=>b(...pt(x+.54*k,.697,s*w*.477),.053,.41,.057,S,'steel'))
- }
- }
- }
- }
- if(d>1&&m){
- let h=Math.min(12,H*.27),z=w*.5+h*toe*.64+.821;
- for(let j=0;j<m;j++){
- let x=start+(j+.5)*bay;
- for(let i=0;i<=8;i++){
- let u=x+bay*(i-4)*.079;
- for(let k=1;k<8;k++)defer(4,12,()=>b(...pt(u,-h*k/8,z),.091,.094,.115,A,'steel'))
- for(let k=0;k<8;k++)defer(5,12,()=>beam(out,'steel',pt(u-.061,-h*(k+.5)/8,z),pt(u+.064,-h*(k+.5)/8,z),.068,.14,S))
- }
- for(let i=0;i<24;i++)defer(5,12,()=>b(...pt(x+(i-11.5)*bay/26,1.84,w*.5),bay/28,.11,1.21,shade(Y,.88+.087*sin(i*43)),'steel'))
- }
- }
-
- if(rock||H>7){
- let m0=Math.min(280,Math.max(12,Math.round(L/(rock?2.18:9.51))));
- for(let i=0;i<m0;i++){
- let x=(i/m0-.5)*L;
- if(m&&x>start-1.2&&x<start+m*bay+1.2)continue;
- let width=Math.max(.22,L/m0*.047);
- defer(earth?3:1,12,()=>beam(out,'base',pt(x,-.19,w*.5+.015),pt(x,-H,w*.5+H*toe+.033),width,.244,shade(crest,.8)))
- if(!earth)defer(2,12,()=>beam(out,'base',pt(x,-.22,-w*.5-.032),pt(x,-H,-upstream-.034),.211,.188,I))
- }
- }
- if(d>=2){
- let count=Math.min(301,Math.max(24,Math.ceil(L/(earth?5.46:2.82)))),rows=Math.min(61,Math.ceil(H/(rock?.52:1.97)));
- for(let j=0;j<rows;j++)for(let i=0;i<count;i++){
- let x0=L*(i/count-.5),x1=x0+L/count*.994;
- if(m&&x0>start-bay*.16&&x0<start+m*bay+bay*.22)continue;
- let y=-.26-(H-.26)*(j+.5)/rows,z=w*.5+(-y-.26)*H/(H-.26)*toe;
- let lift=earth?.21+.27*sin(j*16+i*61):.09;
- defer(6,12,()=>beam(out,'base',pt(x0,y,z+lift),pt(x1,y,z+lift),.27,(H-.26)/rows*.978,shade(crest,.919+(earth?.173:.083)*sin(j*26+i*61))))
- }
- }
- const office=(x,z,wid,dep,hgt,c=P,top=I)=>{
- let y=-H+.12;
- b(x,y,z,wid,hgt,dep,c);roof(out,x,y+hgt-.12,z,wid,dep,hgt*.12,top);
- let count=Math.min(36,Math.max(5,Math.round(wid/5)));
- for(let i=0;i<count;i++){
- let u=x+wid*((i+.5)/count-.5);
- for(let s of sides){
- defer(0,12,()=>b(u,y+hgt*.24,z+s*dep*.5,wid/count*.647,hgt*.54,.39,G,'glass'))
- defer(2,24,()=>{b(u,y+hgt*.24,z+s*(dep*.5+.19),.156,hgt*.54,.12,Q);b(u,y+hgt*.49,z+s*(dep*.5+.19),wid/count*.675,.18,.17,Q)})
- }
- }
- };
-
-b(-84,-12,21,11.72,19.45,13.04,P);roof(out,-84,7.31,21,12.12,13.56,3.67,T,5.12);for(let s of sides)b(-84+s*3,1.4,27.51,1.52,4.54,.367,G,'glass')
-
- // Crest edging, gate operating frames and the rhythm of the concrete lifts.
- const railTone=C('817361'),qPoint=pt;
- const lower=-.26,pitch=toe;
- const lay=(cost,phase,build)=>defer(phase,cost,build);
- const numPosts=Math.min([11,22,64,151][d],Math.ceil(L/3.1));
- if(d){
-  for(let side of sides)lay(8*path.length,0,()=>ribbon(out,path,'steel',.163,side*w*.482,.863,.942,railTone));
-  const gateLeft=start;
-  for(let k=0;k<m;k++){
-   const center=gateLeft+(k+.5)*bay;
-   for(const s of sides)lay(36,1,()=>{
-    const z=w*.47,top=2.43;
-    beam(out,'steel',qPoint(center+s*.433*bay,.791,z),qPoint(center+s*.433*bay,top,z),.205,.181,railTone);
-    beam(out,'steel',qPoint(center+s*.433*bay,top,z),qPoint(center,top,z),.317,.251,railTone);
-    beam(out,'steel',qPoint(center+s*.401*bay,top,z),qPoint(center+s*.061*bay,.991,z),.128,.164,railTone);
-   })
-  }
-  for(let i=0;i<numPosts;i++){
-   const x=L*((i+.5)/numPosts-.5);
-   for(let s of sides)lay(12,2,()=>b(...qPoint(x,.079,s*w*.482),.17,.947,.17,railTone,'steel'))
-  }
-  if(d>1)for(let i=1;i<numPosts;i++)lay(12,2,()=>{
-    const x=L*(i/numPosts-.5)
-    beam(out,'steel',qPoint(x,.114,-.455*w),qPoint(x,.114,.455*w),.098,.086,railTone)
-  })
- }
- fill()
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

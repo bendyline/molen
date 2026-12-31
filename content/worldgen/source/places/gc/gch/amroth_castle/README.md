@@ -1,11 +1,7 @@
 # Amroth Castle
 
-Amroth Castle — seaside castellated house with projecting central bay and rounded turrets.
+Amroth Castle: a lived-in castellated country house of grey stone, mostly two and three storeys with white sash windows and battlements everywhere, a canted bay at the seaward end and a taller block in the middle.
 
-Qualla amroth-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gch/amroth_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=amroth_castle`.
-
-## Exterior revision
-
-Light weathered masonry with crenellated parapet, small high openings and dark central doorway. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gch/amroth_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=amroth_castle`.

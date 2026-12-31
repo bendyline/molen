@@ -1,11 +1,7 @@
 # Selimiye Mosque, Üsküdar
 
-Selimiye Mosque, Üsküdar — single high central dome, twin minarets and shaded column porch.
+The Selimiye Mosque in Uskudar: a tall pale stone prayer hall with a great arched window wall on each side, a ribbed lead dome on a windowed drum between four small corner turrets, two slender one-balcony minarets and a two-storeyed arcaded entrance front with the white pavilions of the sultan.
 
-Qualla selimiye-mosque-uskudar-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/selimiye_mosque_uskudar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=selimiye_mosque_uskudar`.
-
-## Exterior revision
-
-A silver dome sits on a light drum with a closely spaced ring of dark arched lights above a strongly marked cornice. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/selimiye_mosque_uskudar/models/generate.mjs`, then import and rebuild runtime levels with `--ids=selimiye_mosque_uskudar`.

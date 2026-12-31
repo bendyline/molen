@@ -1,324 +1,117 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Pont Vell, Santa Eulària des Riu: Pont Vell, Santa Eularia des Riu: three low uneven arches and a small fourth opening, rough tan limestone, pale paved deck and low solid parapets. Arch positions are estimated from one aerial photograph.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'pont_vell_santa_eularia_des_riu',
+  title: 'Pont Vell, Santa Eulària des Riu',
+  anchor: [1.5274148,38.9827472],
+  heading: -0.49,
+  description: 'Pont Vell, Santa Eularia des Riu: three low uneven arches and a small fourth opening, rough tan limestone, pale paved deck and low solid parapets. Arch positions are estimated from one aerial photograph.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-// A sealed strip with bisected deck joints to prevent gaps at bends.
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
-  }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-
-export const site={
-  "id": "pont_vell_santa_eularia_des_riu",
-  "title": "Pont Vell, Santa Eulària des Riu",
-  "anchor": [
-    1.5274148,
-    38.9827472
-  ],
-  "heading": -0.49,
-  "description": "Three irregular low stone arches and gently rising parapets.",
-  "sources": [
+const design = {
+  cornice: 'none',
+  tone: { base: 'a69a84', wall: 'a69a84', trim: 'b6aa93' },
+  mat: { base: 'stone_limestone', wall: 'stone_limestone', trim: 'stone_limestone' },
+  masses: [],
+  parts: [
     {
-      "url": "https://qualla.com/a/pont-vell-santa-eularia-des-riu-wp",
-      "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location 1.527432, 38.982748."
+      t: 'archbridge',
+      path: [[-17.5,0,0],[0,0.315,0],[17.5,0,0]],
+      w: 3.8,
+      drop: 6,
+      spans: [[-11.5,1.7,0.85,0.9],[-1.2,4.4,1.9,0.6],[5.6,4.9,2.2,0.5],[12.2,4.2,1.9,0.6]],
+      ring: 0.35,
+      ringColor: 'b4a58a',
+      deck: 'aaa9a3',
+      parapet: { style: 'solid', h: 0.6, t: 0.4, color: 'b0a48c', cap: 'c2b7a0' }
     },
     {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1381566672",
-      "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Pont Vell, Santa Eulària des Riu identification and published description. All undocumented dimensions are estimates."
+      t: 'sheet',
+      faces: [
+        [[1.4000000000000001,-6,-1.9],[2.2,-6,-3.1],[2.2,-0.9,-3.1],[1.4000000000000001,-0.9,-1.9]],
+        [[3,-6,-1.9],[2.2,-6,-3.1],[2.2,-0.9,-3.1],[3,-0.9,-1.9]],
+        [[1.4000000000000001,-0.9,-1.9],[2.2,-0.9,-3.1],[3,-0.9,-1.9],[2.2,-0.30000000000000004,-1.9]]
+      ],
+      color: '9d917b',
+      slot: 'wall'
     },
     {
-      "url": "https://commons.wikimedia.org/wiki/File:Pont_Vell_Santa_Eul%C3%A0ria.jpg",
-      "license": "CC BY-SA 4.0",
-      "creator": "Dreizung",
-      "facts": "Three irregular low stone arches and gently rising parapets. Approximate exterior interpretation, including inferred details."
+      t: 'sheet',
+      faces: [
+        [[1.4000000000000001,-6,1.9],[2.2,-6,3.1],[2.2,-0.9,3.1],[1.4000000000000001,-0.9,1.9]],
+        [[3,-6,1.9],[2.2,-6,3.1],[2.2,-0.9,3.1],[3,-0.9,1.9]],
+        [[1.4000000000000001,-0.9,1.9],[2.2,-0.9,3.1],[3,-0.9,1.9],[2.2,-0.30000000000000004,1.9]]
+      ],
+      color: '9d917b',
+      slot: 'wall'
     },
     {
-      "url": "https://www.openstreetmap.org/way/108601410",
-      "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Crossing or immediate site control. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
+      t: 'sheet',
+      faces: [
+        [[8.1,-6,-1.9],[8.9,-6,-3.1],[8.9,-0.9,-3.1],[8.1,-0.9,-1.9]],
+        [[9.700000000000001,-6,-1.9],[8.9,-6,-3.1],[8.9,-0.9,-3.1],[9.700000000000001,-0.9,-1.9]],
+        [[8.1,-0.9,-1.9],[8.9,-0.9,-3.1],[9.700000000000001,-0.9,-1.9],[8.9,-0.30000000000000004,-1.9]]
+      ],
+      color: '9d917b',
+      slot: 'wall'
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[8.1,-6,1.9],[8.9,-6,3.1],[8.9,-0.9,3.1],[8.1,-0.9,1.9]],
+        [[9.700000000000001,-6,1.9],[8.9,-6,3.1],[8.9,-0.9,3.1],[9.700000000000001,-0.9,1.9]],
+        [[8.1,-0.9,1.9],[8.9,-0.9,3.1],[9.700000000000001,-0.9,1.9],[8.9,-0.30000000000000004,1.9]]
+      ],
+      color: '9d917b',
+      slot: 'wall'
+    },
+    {
+      t: 'boxes',
+      at: [[-16.87,0.56,-1.69,1.15,0.29,0.45,0],[-15.1,0.59,-1.69,0.83,0.16,0.49,0],[-14.27,0.61,-1.69,0.7,0.17,0.47,0],[-13.33,0.63,-1.69,1.04,0.3,0.42,0],[-11.41,0.66,-1.69,0.85,0.23,0.5,0],[-10.43,0.68,-1.69,0.95,0.12,0.38,0],[-9.43,0.7,-1.69,0.89,0.2,0.47,0],[-8.04,0.72,-1.69,0.68,0.31,0.46,0],[-6.13,0.75,-1.69,1.06,0.13,0.49,0],[-5.05,0.77,-1.69,0.92,0.31,0.42,0],[-2.01,0.83,-1.69,0.65,0.31,0.48,0],[-0.47,0.86,-1.69,0.73,0.32,0.44,0],[0.35,0.86,-1.69,0.78,0.13,0.47,0],[2.47,0.82,-1.69,0.97,0.13,0.42,0],[3.6,0.8,-1.69,1.12,0.24,0.4,0],[5.79,0.76,-1.69,1.07,0.21,0.48,0],[6.82,0.74,-1.69,0.83,0.23,0.43,0],[7.81,0.72,-1.69,0.99,0.22,0.49,0],[10.78,0.67,-1.69,1.15,0.13,0.46,0],[12.69,0.64,-1.69,0.75,0.26,0.45,0],[14.65,0.6,-1.69,1.07,0.15,0.45,0],[16.38,0.57,-1.69,0.84,0.13,0.47,0],[-17.21,0.56,1.69,0.53,0.15,0.41,0],[-14.11,0.61,1.69,0.83,0.27,0.44,0],[-13.19,0.63,1.69,0.87,0.26,0.41,0],[-12.18,0.65,1.69,0.99,0.22,0.4,0],[-11.19,0.66,1.69,0.82,0.28,0.42,0],[-10.44,0.68,1.69,0.55,0.13,0.47,0],[-9.17,0.7,1.69,0.65,0.24,0.42,0],[-8.24,0.72,1.69,1.07,0.25,0.45,0],[-7.08,0.74,1.69,1.06,0.21,0.39,0],[-6.09,0.76,1.69,0.76,0.15,0.45,0],[-3.73,0.8,1.69,0.72,0.26,0.43,0],[-2.97,0.81,1.69,0.67,0.26,0.42,0],[1.16,0.84,1.69,0.72,0.26,0.45,0],[3.34,0.8,1.69,0.69,0.27,0.4,0],[4.75,0.78,1.69,0.85,0.25,0.41,0],[7.82,0.72,1.69,0.57,0.21,0.39,0],[11.2,0.66,1.69,0.97,0.16,0.44,0],[12.03,0.65,1.69,0.55,0.25,0.41,0],[12.83,0.63,1.69,0.93,0.12,0.4,0]],
+      color: 'bdb29b',
+      near: 2
+    },
+    {
+      t: 'boxes',
+      at: [[-15.9,0.58,-1.69,0.63,0.25,0.49,0],[-12.32,0.64,-1.69,0.81,0.17,0.46,0],[-8.68,0.71,-1.69,0.5,0.29,0.48,0],[-7.19,0.74,-1.69,0.89,0.28,0.48,0],[-4.21,0.79,-1.69,0.64,0.18,0.39,0],[-3.45,0.8,-1.69,0.75,0.21,0.42,0],[-2.7,0.82,-1.69,0.63,0.18,0.46,0],[-1.26,0.84,-1.69,0.72,0.19,0.45,0],[1.36,0.84,-1.69,1.07,0.16,0.39,0],[4.72,0.78,-1.69,0.92,0.28,0.45,0],[8.86,0.71,-1.69,0.94,0.21,0.4,0],[9.77,0.69,-1.69,0.72,0.29,0.46,0],[11.85,0.65,-1.69,0.8,0.22,0.5,0],[13.58,0.62,-1.69,0.9,0.3,0.47,0],[15.58,0.58,-1.69,0.64,0.18,0.43,0],[17.4,0.55,-1.69,1.04,0.27,0.49,0],[-16.4,0.57,1.69,0.98,0.31,0.5,0],[-15.52,0.59,1.69,0.64,0.23,0.38,0],[-14.87,0.6,1.69,0.56,0.19,0.44,0],[-9.83,0.69,1.69,0.57,0.12,0.45,0],[-5.31,0.77,1.69,0.68,0.26,0.42,0],[-4.53,0.78,1.69,0.75,0.15,0.44,0],[-2.04,0.83,1.69,1.05,0.28,0.4,0],[-0.89,0.85,1.69,1.06,0.26,0.44,0],[0.23,0.86,1.69,0.99,0.31,0.4,0],[1.82,0.83,1.69,0.5,0.21,0.46,0],[2.53,0.82,1.69,0.8,0.28,0.38,0],[4,0.79,1.69,0.53,0.16,0.44,0],[5.6,0.76,1.69,0.71,0.21,0.4,0],[6.28,0.75,1.69,0.56,0.26,0.49,0],[7.05,0.74,1.69,0.85,0.23,0.39,0],[8.56,0.71,1.69,0.79,0.18,0.5,0],[9.46,0.69,1.69,0.88,0.26,0.47,0],[10.31,0.68,1.69,0.68,0.15,0.49,0],[13.87,0.62,1.69,0.99,0.13,0.48,0],[14.74,0.6,1.69,0.6,0.17,0.38,0],[15.51,0.59,1.69,0.82,0.27,0.44,0],[16.41,0.57,1.69,0.84,0.16,0.43,0],[17.25,0.55,1.69,0.71,0.2,0.39,0]],
+      color: 'aca189',
+      near: 2
+    },
+    {
+      t: 'boxes',
+      at: [[-9.47,-0.98,-1.9,0.33,0.23,0.08,0],[-10.33,-2.38,-1.9,0.32,0.23,0.08,0],[-4.33,-1.53,-1.9,0.26,0.16,0.08,0],[15.12,-2.41,-1.9,0.45,0.22,0.08,0],[1.45,-0.41,-1.9,0.42,0.16,0.08,0],[-9.8,-2.77,-1.9,0.38,0.2,0.08,0],[2.21,-1.84,-1.9,0.54,0.28,0.08,0],[-16.1,-2.06,-1.9,0.43,0.14,0.08,0],[-6.76,-1.02,-1.9,0.55,0.28,0.08,0],[-13.76,-2.24,-1.9,0.55,0.17,0.08,0],[-12.74,-2.55,-1.9,0.56,0.2,0.08,0],[-7.59,-1.43,-1.9,0.27,0.19,0.08,0],[-13.37,-2.51,-1.9,0.62,0.2,0.08,0],[16.76,-2.52,-1.9,0.45,0.26,0.08,0],[-5.24,-0.59,-1.9,0.53,0.21,0.08,0],[15.75,-2.56,-1.9,0.49,0.18,0.08,0],[-4.13,-0.38,-1.9,0.63,0.14,0.08,0],[2.57,-2.6,-1.9,0.54,0.28,0.08,0],[1.38,-0.92,-1.9,0.57,0.14,0.08,0],[-7.03,-0.21,-1.9,0.41,0.18,0.08,0],[-5.82,-2.08,-1.9,0.53,0.27,0.08,0],[14.95,-1.15,-1.9,0.59,0.28,0.08,0],[-14.78,-1.95,-1.9,0.56,0.19,0.08,0],[-9.81,-0.19,-1.9,0.48,0.18,0.08,0],[-16.88,-2.05,-1.9,0.29,0.22,0.08,0],[8.17,-1.28,-1.9,0.36,0.16,0.08,0],[1.61,-0.86,-1.9,0.36,0.27,0.08,0],[2.41,-2.37,-1.9,0.62,0.19,0.08,0],[-15.25,-2,-1.9,0.46,0.19,0.08,0],[14.7,-1.63,-1.9,0.35,0.24,0.08,0],[1.28,-2.68,-1.9,0.4,0.19,0.08,0],[-9.21,-1.91,-1.9,0.53,0.19,0.08,0],[14.75,-0.74,-1.9,0.5,0.13,0.08,0],[-6.87,-2.22,-1.9,0.26,0.19,0.08,0],[-3.76,-0.3,-1.9,0.48,0.18,0.08,0],[-6.09,-0.15,-1.9,0.6,0.14,0.08,0],[9.89,-0.92,-1.9,0.58,0.25,0.08,0],[-4.37,-0.14,-1.9,0.56,0.2,0.08,0],[-4.5,-0.8,-1.9,0.36,0.17,0.08,0],[-8.11,-1.21,-1.9,0.3,0.14,0.08,0],[-9.21,-0.19,1.9,0.28,0.24,0.08,0],[2.56,-1.12,1.9,0.3,0.23,0.08,0],[2.21,-2.83,1.9,0.64,0.23,0.08,0],[-7.84,-1.62,1.9,0.41,0.15,0.08,0],[-5.76,-1.69,1.9,0.3,0.25,0.08,0],[15.07,-2.44,1.9,0.39,0.17,0.08,0],[-13.57,-0.44,1.9,0.3,0.25,0.08,0],[-4.32,-2.96,1.9,0.64,0.23,0.08,0],[-12.49,-0.32,1.9,0.48,0.22,0.08,0],[-10.15,-2.71,1.9,0.37,0.24,0.08,0],[-12.66,-0.85,1.9,0.53,0.13,0.08,0],[-16.25,-1.57,1.9,0.46,0.17,0.08,0],[16.39,-0.43,1.9,0.54,0.21,0.08,0],[-13.76,-1.2,1.9,0.46,0.27,0.08,0],[15.75,-1.17,1.9,0.58,0.26,0.08,0],[-15.46,-1.31,1.9,0.36,0.28,0.08,0],[8.46,-0.29,1.9,0.62,0.24,0.08,0],[16.2,-0.76,1.9,0.27,0.14,0.08,0],[-13.3,-0.45,1.9,0.6,0.13,0.08,0],[-5.4,-1.79,1.9,0.52,0.24,0.08,0],[-10.01,-2.45,1.9,0.27,0.24,0.08,0],[-6.38,-2.51,1.9,0.3,0.25,0.08,0],[14.57,-1.89,1.9,0.44,0.28,0.08,0],[-4.75,-1.6,1.9,0.41,0.2,0.08,0],[1.3,-2.86,1.9,0.29,0.21,0.08,0],[-15.03,-0.33,1.9,0.34,0.27,0.08,0],[-4.4,-2.38,1.9,0.25,0.18,0.08,0],[15.47,-1.53,1.9,0.6,0.14,0.08,0],[2.89,-1.5,1.9,0.52,0.26,0.08,0]],
+      color: '8d8370',
+      near: 2
+    },
+    {
+      t: 'boxes',
+      at: [[-13.95,-0.54,-1.9,0.44,0.19,0.08,0],[0.67,0.03,-1.9,0.46,0.14,0.08,0],[9.55,-2.08,-1.9,0.61,0.25,0.08,0],[15.79,-2.32,-1.9,0.46,0.17,0.08,0],[-3.88,-1.79,-1.9,0.34,0.15,0.08,0],[-10.08,-1.41,-1.9,0.36,0.16,0.08,0],[-3.92,-0.84,-1.9,0.37,0.24,0.08,0],[-7.7,-1.36,-1.9,0.25,0.18,0.08,0],[1.74,-0.73,-1.9,0.63,0.19,0.08,0],[-3.86,-2.18,-1.9,0.56,0.26,0.08,0],[-8.7,-0.92,-1.9,0.45,0.19,0.08,0],[-5.93,-1.87,-1.9,0.55,0.22,0.08,0],[-15.45,-2.9,-1.9,0.39,0.14,0.08,0],[-10.82,-0.26,-1.9,0.32,0.18,0.08,0],[-5.19,-2.31,-1.9,0.28,0.22,0.08,0],[-8.75,-0.21,-1.9,0.5,0.27,0.08,0],[-9.58,-0.24,-1.9,0.57,0.25,0.08,0],[14.69,-1.13,-1.9,0.55,0.27,0.08,0],[2.75,-0.19,-1.9,0.34,0.27,0.08,0],[-15.58,-2.27,-1.9,0.62,0.25,0.08,0],[15.58,-2.11,-1.9,0.48,0.16,0.08,0],[-11.4,-0.17,-1.9,0.57,0.14,0.08,0],[-7.17,-1.32,-1.9,0.38,0.18,0.08,0],[9.02,-2.89,-1.9,0.58,0.17,0.08,0],[15.98,-2.84,-1.9,0.35,0.19,0.08,0],[15.87,-2.29,-1.9,0.55,0.27,0.08,0],[1.48,-0.12,-1.9,0.52,0.25,0.08,0],[-8.15,-2.07,-1.9,0.47,0.29,0.08,0],[-12.68,-0.36,-1.9,0.36,0.27,0.08,0],[9.03,-2.22,-1.9,0.25,0.17,0.08,0],[-4.72,-1.1,-1.9,0.4,0.28,0.08,0],[16.56,-0.61,-1.9,0.3,0.22,0.08,0],[-6.51,-0.8,-1.9,0.57,0.25,0.08,0],[15.54,-1.29,1.9,0.25,0.14,0.08,0],[-6.74,-2.48,1.9,0.3,0.26,0.08,0],[16.6,-1.12,1.9,0.56,0.22,0.08,0],[-3.72,-2.24,1.9,0.65,0.2,0.08,0],[-14.66,-1.52,1.9,0.54,0.16,0.08,0],[-8.59,-2.86,1.9,0.26,0.18,0.08,0],[9.81,-1.91,1.9,0.36,0.27,0.08,0],[-3.41,-0.7,1.9,0.4,0.17,0.08,0],[13.88,-0.47,1.9,0.54,0.17,0.08,0],[1.26,-2.76,1.9,0.38,0.16,0.08,0],[-7.96,-2.36,1.9,0.4,0.17,0.08,0],[-16.1,-0.54,1.9,0.33,0.22,0.08,0],[-15.5,-1.81,1.9,0.27,0.25,0.08,0],[8.32,-0.34,1.9,0.35,0.22,0.08,0],[-14.09,-2.59,1.9,0.61,0.21,0.08,0],[15.86,-2.31,1.9,0.41,0.26,0.08,0],[-9.52,-0.47,1.9,0.35,0.13,0.08,0],[1.23,0.04,1.9,0.6,0.24,0.08,0],[-15.37,-2.29,1.9,0.33,0.21,0.08,0],[-5.21,-2.84,1.9,0.27,0.18,0.08,0],[0.54,-0.19,1.9,0.31,0.13,0.08,0],[-10.18,-2.26,1.9,0.42,0.18,0.08,0],[-14.33,-2.77,1.9,0.6,0.14,0.08,0],[9.4,-1.94,1.9,0.32,0.18,0.08,0],[-16.76,-0.67,1.9,0.54,0.13,0.08,0],[7.45,-0.21,1.9,0.26,0.21,0.08,0],[1.22,0,1.9,0.52,0.14,0.08,0],[-8,-2.43,1.9,0.58,0.27,0.08,0],[8.87,-2.83,1.9,0.61,0.26,0.08,0],[-4.26,-0.86,1.9,0.48,0.19,0.08,0],[1.54,-0.76,1.9,0.3,0.14,0.08,0],[1.36,-2.04,1.9,0.28,0.27,0.08,0],[3.17,-0.29,1.9,0.61,0.17,0.08,0],[-6.44,-2.96,1.9,0.49,0.18,0.08,0],[-7.19,-2.8,1.9,0.39,0.14,0.08,0],[16.18,-2.35,1.9,0.31,0.14,0.08,0],[-12.59,-2.3,1.9,0.31,0.22,0.08,0],[2.97,-1.21,1.9,0.54,0.25,0.08,0],[16.2,-1.86,1.9,0.64,0.2,0.08,0],[-16.66,-3,1.9,0.46,0.28,0.08,0],[16.9,-0.53,1.9,0.3,0.14,0.08,0],[-4.08,-2.95,1.9,0.36,0.24,0.08,0],[-10.33,-0.71,1.9,0.49,0.17,0.08,0],[8.32,-0.56,1.9,0.45,0.27,0.08,0],[-5.55,-2.65,1.9,0.58,0.25,0.08,0],[10.12,-0.37,1.9,0.47,0.14,0.08,0],[-4.74,-2.5,1.9,0.34,0.14,0.08,0],[-16.21,-0.5,1.9,0.6,0.2,0.08,0],[-9.02,-1.71,1.9,0.56,0.23,0.08,0],[16.47,-1.81,1.9,0.63,0.17,0.08,0],[2.04,-2.81,1.9,0.39,0.2,0.08,0],[-5.13,-2.82,1.9,0.45,0.14,0.08,0]],
+      color: 'b9ac90',
+      near: 2
+    },
+    {
+      t: 'boxes',
+      at: [[-14.36,-1.95,-1.9,0.26,0.25,0.08,0],[-3.81,-0.35,-1.9,0.33,0.23,0.08,0],[-16.56,-0.33,-1.9,0.56,0.14,0.08,0],[9.29,-1.06,-1.9,0.27,0.16,0.08,0],[-9.21,-1.48,-1.9,0.46,0.26,0.08,0],[15.28,-2.07,-1.9,0.32,0.26,0.08,0],[1.51,-0.42,-1.9,0.28,0.16,0.08,0],[-7.93,-1.8,-1.9,0.29,0.29,0.08,0],[-10.14,-1.92,-1.9,0.56,0.17,0.08,0],[16,-1.7,-1.9,0.27,0.23,0.08,0],[-15.09,-2.2,-1.9,0.29,0.29,0.08,0],[2.47,-3,-1.9,0.44,0.15,0.08,0],[8.82,-2.87,-1.9,0.42,0.23,0.08,0],[-4.29,-2.66,-1.9,0.44,0.25,0.08,0],[-12.96,-1.51,-1.9,0.25,0.23,0.08,0],[-5.75,-0.13,-1.9,0.5,0.2,0.08,0],[-3.1,-0.24,-1.9,0.33,0.27,0.08,0],[-15.53,-2.96,-1.9,0.56,0.25,0.08,0],[-8.12,-1.61,-1.9,0.62,0.23,0.08,0],[-9.83,-2.33,-1.9,0.49,0.21,0.08,0],[-13.48,-2.63,-1.9,0.33,0.2,0.08,0],[-16.28,-2.18,-1.9,0.55,0.27,0.08,0],[-13.26,-0.73,-1.9,0.42,0.27,0.08,0],[2.02,-0.58,-1.9,0.53,0.19,0.08,0],[2.39,-0.85,-1.9,0.35,0.27,0.08,0],[8.52,-1.57,-1.9,0.48,0.14,0.08,0],[-9.34,-2.5,-1.9,0.55,0.19,0.08,0],[15.6,-2.77,-1.9,0.61,0.21,0.08,0],[2.28,-0.05,-1.9,0.64,0.16,0.08,0],[8.47,-2.53,-1.9,0.36,0.14,0.08,0],[16.25,-2.01,-1.9,0.26,0.21,0.08,0],[-15.7,-2.05,-1.9,0.3,0.2,0.08,0],[16.2,-0.98,-1.9,0.56,0.2,0.08,0],[-4.62,-0.28,-1.9,0.58,0.18,0.08,0],[-14.16,-1.2,-1.9,0.65,0.26,0.08,0],[-13.34,-1.26,-1.9,0.42,0.25,0.08,0],[1.39,-1.08,-1.9,0.39,0.15,0.08,0],[-13.3,-1.56,1.9,0.57,0.28,0.08,0],[-8.32,-0.22,1.9,0.39,0.28,0.08,0],[15.24,-1.09,1.9,0.39,0.14,0.08,0],[-3.88,-1.45,1.9,0.47,0.19,0.08,0],[7.6,-0.56,1.9,0.34,0.14,0.08,0],[15.73,-2.39,1.9,0.47,0.29,0.08,0],[-8.62,-1.05,1.9,0.37,0.27,0.08,0],[16.16,-1.01,1.9,0.42,0.18,0.08,0],[1.6,-1.5,1.9,0.36,0.14,0.08,0],[8.4,-2.66,1.9,0.63,0.28,0.08,0],[-5.26,-2.77,1.9,0.29,0.25,0.08,0],[15.97,-0.43,1.9,0.45,0.15,0.08,0],[-5.34,-0.71,1.9,0.48,0.15,0.08,0],[-4.95,-1.96,1.9,0.61,0.25,0.08,0],[-5.54,-2.86,1.9,0.59,0.24,0.08,0],[-3.96,-1.42,1.9,0.49,0.2,0.08,0],[16.29,-1.58,1.9,0.57,0.23,0.08,0],[2.86,-1.67,1.9,0.46,0.14,0.08,0],[9.06,-1.44,1.9,0.55,0.18,0.08,0],[15.75,-1.5,1.9,0.45,0.15,0.08,0],[9.01,-2.59,1.9,0.39,0.23,0.08,0],[-5.57,-0.42,1.9,0.43,0.27,0.08,0],[-15.13,-2.2,1.9,0.31,0.15,0.08,0],[-3.66,-2.33,1.9,0.49,0.24,0.08,0],[-3.78,-2.43,1.9,0.37,0.21,0.08,0],[-7.72,-2.56,1.9,0.32,0.29,0.08,0],[2.12,-2.43,1.9,0.63,0.23,0.08,0],[-6.78,-2.34,1.9,0.25,0.25,0.08,0],[8.38,-1.21,1.9,0.61,0.24,0.08,0]],
+      color: '9c8b72',
+      near: 2
     }
   ],
-  "estimates": [
-    "Fit the principal axis to nearby mapped bridge segments. Trim or extend the deck for the represented length of 35 m.",
-    "Approximate model envelope 35 × 3.8 m. Use the main structural rhythm in the references, evenly spaced where unresolved. Interpolate the deck between controls. Clearance, pier embedment, repeated bays and hidden surfaces are estimates."
-  ],
-  "orientationPolicy": "approximate-visualization",
-  "width": 3.8,
-  "deck": [
-    [
-      -17.5,
-      0,
-      0
-    ],
-    [
-      0,
-      0.315,
-      0
-    ],
-    [
-      17.5,
-      0,
-      0
-    ]
-  ],
-  "fitEndpoints": true,
-  "camera": [
-    0.33,
-    0.44
-  ],
-  "bridgeFeatureIds": [
-    35184480690242,
-    108601410
-  ]
+  ground: false,
+  bury: 2.5
 };
-const form={"h":8,"g":0.91,"mode":"stone","paint":"a68b70"};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
-
- const {deck:p,width:w}=site,{h,g,mode,paint}=form,ink=C(paint),half=p.at(-1)[0],L=2*half,v=w*.468;
- const at=(x,y=0,z=0)=>{
- let i=p.findIndex(pt=>pt[0]>=x-1e-7);
- if(i<0)i=p.length-1;
- let a=p[Math.max(0,i-1)],e=p[Math.max(1,i)],q=(x-a[0])/(e[0]-a[0]),t=Math.atan2(e[2]-a[2],e[0]-a[0]);
- return [x-z*sin(t),a[1]+q*(e[1]-a[1])+y,a[2]+q*(e[2]-a[2])+z*cos(t)]
- };
- const bar=(A,B,w,c=ink,s='steel',h=w)=>beam(out,s,A,B,w,h,c);
- const line=(w,z,y,height,c,s='steel')=>ribbon(out,p,s,w,z,y,y+height,c);
- const wood=mode==='wood',rail=mode==='rail',canal=mode==='water',stone=mode==='stone';
- line(w,0,-g,g,canal?G:wood?oak:stone?Q:S,'base')
- const pier=(x,dx,depth=w*.83,height=h,drop=g,stone=false)=>{
- let [u,y,z]=at(x),top=y-drop,slot=stone?'stone':'base';
- b(u,-height,z,dx,height+top+.09,depth,stone?ink:A,slot)
- let step=Math.min(1.36,dx*.31);
- defer(0,24,()=>{b(u,top-step,z,dx*1.26,step+.12,depth*1.16,stone?P:Q,slot);b(u,-height-.13,z,dx*1.34,step,depth*1.19,I,slot)})
- for(let s of sides){
- defer(2,12,()=>b(u,-height,z+s*depth*.496,dx*.66,height+top,.23,stone?P:S,slot))
- let M=Math.min(66,Math.ceil((height+top)/(stone?.51:1.38)));
- for(let j=0;j<M;j++)defer(5,12,()=>b(u,-height+(height+top)*(j+.37)/M,z+s*depth*.501,dx,.067,.21,stone?Q:shade(A,.87),slot))
- }
- };
- const fittings=()=>{
- let count=Math.max(5,Math.min([12,44,128,344][d],Math.round(L/1.55)));
- for(let s of sides){
- let z=s*(w*.5-(stone?.22:.12));
- let cost=8*(p.length-1)+4;
- if(stone)defer(0,cost,()=>line(.49,z,-.11,1.06,ink,'stone'));
- else defer(0,cost,()=>line(.164,z,.91,.135,ink));
- defer(1,cost,()=>line(.31,z,-.23,.43,ink));
- defer(2,cost,()=>line(.102,z,.49,.088,stone?P:ink));
- for(let j=0;j<count;j++){
- let x=L*((j+.5)/count-.5);
- if(stone){
- defer(2,12,()=>bar(at(x-L*.491/count,1.019,z),at(x+L*.491/count,1.019,z),.591,P,'stone',.169))
- for(let row=0;row<4;row++)defer(4,12,()=>bar(at(x-L*.493/count,.129+row*.226,z),at(x+L*.493/count,.129+row*.226,z),.524,shade(ink,.96+.093*sin(j*63+row*55)),'stone',.213))
- }else{
- defer(1,12,()=>b(...at(x,-.044,z),.123,1.05,.135,ink,'steel'))
- if(d>=2){
- defer(4,12,()=>b(...at(x,.008,z),.26,.22,.252,K,'steel'))
- for(let j=1;j<=6;j++)defer(6,12,()=>b(...at(x+(j-3.5)*L/count/7,.11,z),.055,.85,.057,ink,'steel'))
- }
- }
- if(d>0&&mode==='road'&&w>6&&j%12===5){
- let H=Math.max(4,Math.min(9,w*.46));
- defer(3,36,()=>{bar(at(x,0,z),at(x,H,z),.127,I);bar(at(x,H,z),at(x,H+.36,z-s*1.21),.113,I);b(...at(x,H+.21,z-s*1.19),.264,.23,.58,W,'steel')})
- }
- }
- }
- if(rail){
- let q=w>7?[-1.92,1.92]:[0];
- for(let z of q)for(let s of sides)defer(0,8*p.length-4,()=>line(.139,z+s*.721,.118,.183,K));
- let num=Math.min(501,Math.round(L/.686));
- for(let z of q)for(let i=0;i<num;i++)defer(3,12,()=>{let x=L*((i+.5)/num-.5);bar(at(x,.054,z-1.28),at(x,.054,z+1.28),.241,oak,'wall',.151)})
- }
- if(mode==='road'&&w>5){
- let n=Math.ceil(L/7);
- for(let i=0;i<n;i++){
- let x=L*((i+.5)/n-.5);
- defer(2,12,()=>bar(at(x-L*.238/n,.022),at(x+L*.238/n,.022),.126,W,'steel',.038))
- }
- }
- if(wood){
- let n=Math.min(712,Math.ceil(L/.22));
- for(let i=0;i<n;i++){let x=L*((i+.5)/n-.5);defer(3,12,()=>bar(at(x,.006,-v),at(x,.006,v),L*.965/n,shade(T,.87+.117*sin(i*11)),'wall',.083))}
- }
- };
-
-const supports=(N,t,style='beam')=>{
- let n=Math.min(N,[18,65,166,340][d])
- for(let i=0;i<=n;i++){
- let x=L*(i/n-.5)
- if(style==='timber'){
- for(let s of sides){
- let [u,y,z]=at(x,-g,s*w*.35)
- b(u,-h,z,t,h+y,t,T)
- if(d>1&&i<n)defer(2,12,()=>bar([u,-h*.61,z],at(x+L/n,-g,.35*w*s),.21,T))
- }
- }else{
- let [u,y,z]=at(x,-g)
- b(u,-h,z,t,h+y+.1,w*.67,A,'base')
- defer(0,12,()=>b(u,y-1.36,z,t*1.66,1.41,w*.97,S,'base'))
- for(let s of sides){
- defer(1,12,()=>bar(at(x,-g,s*w*.44),at(x,-g-3,s*w*.18),t*.77,S,'base'))
- if(d>1)for(let k=0;k<12;k++)defer(5,12,()=>b(u,-h+(h+y)*k/12,z+s*w*.335,t,.14,.14,S,'base'))
- }
- }
- }
- if(style!=='timber')for(let s of sides)defer(0,8*p.length-4,()=>line(w*.114,s*w*.28,-g-1.11,1.27,ink))
-}
-const bascule=(X,Y,moving=false)=>{
- for(let s of sides){
- let x=s*X
- pier(x,3.5,w*1.1)
- for(let t of sides){
- let [u,y,z]=at(x,0,t*(v+1.37))
- b(u,y-2,z,3.64,6.37,3.7,B)
- b(u,y+3.89,z,4,2.17,4,G,'glass')
- roof(out,u,y+5.97,z,4.41,4.35,1.66,I,2)
- defer(1,36,()=>{for(let j of [-1,0,1])b(u+j*1.58,y+4,z+2,.133,2.22,.14,P)})
- if(!moving)bar(at(x,-g,t*v),at(0,-g,t*v),.54,ink,'steel',1.22)
- }
- }
-}
-const opened=(x,height,width,legs=2)=>{
- for(let s of sides){
- let z=s*width
- for(let j of sides)bar(at(x+j*legs*.5,-.56,z),at(x+j*legs*.41,height,z),.92,ink)
- for(let j=0;j<8;j++)for(let k of sides)defer(1,12,()=>bar(at(x+k*legs*.48,j*height/8,z),at(x-k*legs*.48,(j+1)*height/8,z),.31,ink))
- }
- bar(at(x,height,-width),at(x,height,width),1.6,ink,'steel',2.35)
-}
-const lifted=(span,H,carrier=false)=>{
- for(let s of sides){
- let x=s*span/2
- pier(x,4.1,w*1.22)
- opened(x,H,v,carrier?9:5)
- for(let t of sides){
- if(carrier)bar(at(x,H,t*v),at(s*half,0,t*v),.29,I)
- for(let i=0;i<8;i++)defer(1,12,()=>{let cable=j=>at(x*(1-j/4),H-.11*H*(1-(1-j/4)**2),t*v);bar(cable(i),cable(i+1),.143,K)})
- }
- }
-}
-
-
- const arcade=(widths,rise,drop=g,depth=w,foot=h,pointed=0,heavy=.19,kind='stone')=>{
- let total=widths.reduce((a,b)=>a+b,0),start=-total/2;
- const big=widths.length>=5;
- let n=widths.length>15?[2,5,13,35][d]:big?[5,11,21,35][d]:[8,16,29,47][d];
- for(let i=0;i<widths.length;i++){
- let dl=widths[i],x0=start,dh=Array.isArray(rise)?rise[i]:rise,t=dh+drop,pr=pointed===2&&i===1?1:pointed===1?.4:0;
- const edge=(i,j=0,s=1,u=0)=>{
- let v=i/n,q=2*v-1,y=-drop-.243-dh*(1-Math.sqrt(Math.max(0,1-q*q))*(1-pr*Math.abs(q)));
- return at(x0+dl*v,y+j,s*(depth*.5+u))
- };
- const P=j=>[edge(j,0,1),edge(j,0,-1),at(x0+dl*j/n,-drop+.058,-depth*.5),at(x0+dl*j/n,-drop+.058,depth*.5)];
- for(let j=0;j<n;j++){
- let a=P(j),c=P(j+1);
- for(let u=0;u<4;u++){let k=(u+1)%4;tri(out,kind,a[u],a[k],c[k],ink);tri(out,kind,a[u],c[k],c[u],ink)}
- if(!j)quad4(out,kind,...a.reverse(),ink);
- if(j===n-1)quad4(out,kind,...c,ink);
- for(let s of sides){
- let H=Math.min(.73,dl*.037+.117);
- defer(1,12,()=>bar(edge(j,H*.36,s,.041),edge(j+1,H*.36,s,.041),.214,shade(ink,1.24),kind,H))
- defer(3,12,()=>bar(edge(j,H*.91,s,.039),edge(j+1,H*.91,s,.039),.268,Q,kind,H*.157))
- if(d>1){
- let m=kind==='base'?2:3;
- for(let k=0;k<m;k++)defer(4,12,()=>bar(edge(j+(k+.024)/m,H*.36,s,.136),edge(j+(k+.963)/m,H*.36,s,.136),.108,shade(ink,1+.223*sin(i*19+j*12+k)),kind,H*.881))
- }
- }
- }
- if(d===3){
- let cols=Math.max(5,Math.ceil(depth/.48));
- for(let j=0;j<n;j++)for(let k=0;k<cols;k++){
- let a=edge(j+.021),q=edge(j+.978),r=edge(j+.021,0,-1),s=edge(j+.978,0,-1);
- const Pt=(a,b)=>a.map((v,i)=>v+(b[i]-v)*(k+.5)/cols);
- defer(6,12,()=>bar(Pt(a,r),Pt(q,s),depth/cols*.969,shade(ink,.86+.135*sin(j*67+k*13)),kind,.071))
- }
- }
- if(d>=2){
- let M=Math.max(4,Math.ceil(dh/(d===3?.241:.44))),a=Math.ceil(dl/(d===3?.51:.91));
- for(let j=0;j<a;j++){
- let u=(j+.5)/a;
- for(let k=0;k<M;k++){
- let level=-drop-(k+.51)*dh/M,y=edge(u*n)[1]-at(x0+u*dl)[1];
- if(y+.51>level)continue;
- for(let s of sides)defer(6,12,()=>bar(at(x0+dl*(j+.016)/a,level,s*(depth*.5+.018)),at(x0+dl*(j+.984)/a,level,s*(depth*.5+.018)),.134,shade(ink,.88+.154*cos(k*21+j*71)),kind,dh*.941/M))
- }
- }
- }
- let thick=dl*heavy;
- pier(x0,thick,depth*1.039,foot,drop,kind==='stone')
- if(i>0)for(let s of sides){
- let [x,y,z]=at(x0,0,s*depth*.486);
- let low=-foot,high=Math.max(low+.411,y-drop-dh*.58);
- defer(1,28,()=>l(x,z,[[low-.125,thick*.62,thick*.78],[high,thick*.571,thick*.68],[high+.65,thick*.421,thick*.44]],shade(ink,.87),kind,5))
- }
- if(i===widths.length-1)pier(x0+dl,thick,depth*1.039,foot,drop,kind==='stone')
- start+=dl;
- }
- };
-arcade([11.666666666666666,11.666666666666666,11.666666666666666],3.7,g,w,h,0,.175);
-fittings();fill();
-}
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

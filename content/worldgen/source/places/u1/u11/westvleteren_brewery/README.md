@@ -1,11 +1,7 @@
 # Westvleteren Brewery
 
-Low monastic brewery of warm brick and pale render with steep tiled gables around an open yard.
+In de Vrede, the public tasting house of the Saint Sixtus Trappist brewery: a low brick building under broad dark tile roofs with a glazed middle gable over the entrance and two gabled wings.
 
-Qualla westvleteren-brewery-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u11/westvleteren_brewery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=westvleteren_brewery`.
-
-## Exterior revision
-
-Low gables of exposed brick. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u11/westvleteren_brewery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=westvleteren_brewery`.

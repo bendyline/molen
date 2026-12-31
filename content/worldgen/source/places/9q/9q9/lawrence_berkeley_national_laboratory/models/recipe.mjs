@@ -1,123 +1,97 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Lawrence Berkeley National Laboratory: The Advanced Light Source at Lawrence Berkeley National Laboratory: a low round hall with pink walls and two rows of windows, a flat gray roof, a gray window drum and the broad brown segmented dome of the old cyclotron with a green lantern on top.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "lawrence_berkeley_national_laboratory",
-  "title": "Lawrence Berkeley National Laboratory",
-  "description": "Circular hillside research landmark with a broad pale roof, central drum, radial ribs and glazed perimeter.",
-  "anchor": [
-    -122.24857697,
-    37.87577943
-  ],
-  "heading": -13,
-  "estimates": [
-    "Offset from the story by 3 m east and 6 m south using the mapped reference. Local X heads -13 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/lawrence-berkeley-national-laboratory-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Lawrence Berkeley National Laboratory article coordinate -122.24861111111112,37.87583333333333. United States national laboratory located near Berkeley, California"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=62214",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Lawrence Berkeley National Laboratory."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/26133946",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, element revision unavailable. Packed id 35184398222778, building bounds -47, -47, 53, 60 m in local east and south offsets from story."
-    }
-  ],
-  "footprint": [
-    104,
-    105
-  ]
+export const site = {
+  id: 'lawrence_berkeley_national_laboratory',
+  title: 'Lawrence Berkeley National Laboratory',
+  anchor: [-122.24857697,37.87577943],
+  heading: -13,
+  description: 'The Advanced Light Source at Lawrence Berkeley National Laboratory: a low round hall with pink walls and two rows of windows, a flat gray roof, a gray window drum and the broad brown segmented dome of the old cyclotron with a green lantern on top.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- b(x,y-.24,z,w,h+.24,t,c);
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-const drum=[14,28,56,84][d],pink=C('ae8380')
-  l(0,0,[[-.65,51],[8.19,51],[9.13,50]],pink,'wall',drum)
-  l(0,0,[[2.81,51.36],[5.21,51.36]],G,'glass',drum)
-  l(0,0,[[8.92,51.33],[9.45,51.33],[10.79,25]],A,'roof',drum)
-  l(0,0,[[10.32,24.75],[13.84,24.75]],W,'wall',drum)
-  l(0,0,[[10.91,24.96],[13.03,24.96]],G,'glass',drum)
-  l(0,0,[[13.73,25.03],[15.45,24.42],[19.68,19.54],[23.4,12.56],[24.49,7.11]],C('92756c'),'roof',drum)
-  l(0,0,[[24.29,7.11],[25.16,7.11],[25.4,5.32]],W,'wall',drum)
-  l(0,0,[[25.26,4.82],[26.85,4.6],[27.81,.23]],C('83a394'),'roof',drum)
-  for(let i=0;i<drum;i++){
-    let x=cos(i*tau/drum),z=sin(i*tau/drum)
-    if(d){
-      b(51*x,0,51*z,.98,8.91,.98,W)
-      b(25*x,10.6,25*z,.67,2.7,.67,W)
-      for(let [r,y,R,H]of [[25,13.89,24.48,15.49],[24.48,15.49,19.59,19.72],[19.59,19.72,12.61,23.45],[12.61,23.45,7.13,24.51]])f(x*r,y,z*r,x*R,H,z*R,.135,.173,C('b89d8d'))
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
+    {
+      ring: [[1.43,-45.05],[-11.13,-44.08],[-24.03,-39.56],[-35.38,-32.27],[-43.67,-22.56],[-47.52,-14.27],[-45.2,22.8],[-37.99,23.01],[-24.45,44.04],[-23.56,43.27],[-18.38,51.24],[2.97,49.89],[2.96,52.06],[34.88,49.99],[34.6,47.03],[32.04,44.5],[40.5,35.08],[46.46,22.92],[49.35,9.31],[48.44,-3.48],[44.14,-16.32],[37.93,-28.16],[29.27,-38.86],[17.15,-48.2],[2.07,-54.09]]
     }
-  }
-  hall(-9,49,31,14,8,2,pink)
-}
+  ],
+  parts: []
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+const design = {
+  front: 17,
+  ground: false,
+  tone: { wall: 'a98a8c', trim: 'b9bab2', roof: '9a9c98', base: '8c8480', glass: '2c4648', door: '34464a' },
+  mat: { wall: 'stucco', roof: 'membrane' },
+  masses: [
+    {
+      of: 'plan',
+      h: 10,
+      floors: 2,
+      face: { style: 'modern', bay: 3, w: 2.2, h: 1.6, sillAt: 0.35, lights: [3,1] },
+      faces: { "11": { style: 'curtain', bay: 2.4 }, "12": { style: 'curtain', bay: 2.4 } },
+      base: { h: 0.8, out: 0.1 },
+      cornice: 'band',
+      corniceColor: 'b9bab2',
+      roof: { type: 'flat', parapet: 0.6 }
+    },
+    {
+      of: { circle: [1,-1,25.5,24,0] },
+      y: 10,
+      h: 1.2,
+      color: 'b9bab2',
+      face: 'blank',
+      roof: { type: 'flat', parapet: 0.2 }
+    },
+    {
+      of: { circle: [1,-1,23.5,24,0] },
+      y: 11.2,
+      h: 5.2,
+      color: 'c6c8c0',
+      floors: 1,
+      face: { style: 'modern', bay: 3.05, w: 2.2, h: 2.2, sillAt: 0.28, lights: [3,1] },
+      cornice: 'band',
+      corniceColor: 'b9bab2',
+      roof: { type: 'dome', rise: 10.5, ribs: '7c5f54', color: '98786a' }
+    },
+    {
+      of: { circle: [46.5,15,3.4,12,0] },
+      h: 13.4,
+      y: 0.02,
+      floors: 4,
+      color: '93aa98',
+      face: { style: 'curtain', bay: 1.6 },
+      cornice: 'band',
+      corniceColor: 'b9bab2',
+      roof: { type: 'flat', parapet: 0.5 }
+    }
+  ],
+  parts: [
+    { t: 'turned', at: [1,-1], color: '8aa6a4', layers: [[25.6,7.2],[27.4,7.2],[27.6,6.6]] },
+    { t: 'turned', at: [1,-1], color: '93aa98', layers: [[27.6,5.4],[28.6,5.4],[28.8,5.9],[30.2,0.3]] },
+    { t: 'box', at: [-30,10.55,-24], size: [14,3,5], color: '93aa98' },
+    { t: 'box', at: [33,10.55,24], size: [6,3,6], color: '93aa98' },
+    { t: 'box', at: [-33,10.55,20], size: [5,3,5], color: '93aa98' },
+    { t: 'turned', at: [-30,2], color: 'c8c8c0', layers: [[10,0.9],[10.9,0.9],[11.2,0.2]], near: 1 },
+    { t: 'turned', at: [-22,-30], color: 'c8c8c0', layers: [[10,0.9],[10.9,0.9],[11.2,0.2]], near: 1 },
+    { t: 'turned', at: [8,36], color: 'c8c8c0', layers: [[10,0.9],[10.9,0.9],[11.2,0.2]], near: 1 },
+    { t: 'turned', at: [30,-20], color: 'c8c8c0', layers: [[10,0.9],[10.9,0.9],[11.2,0.2]], near: 1 },
+    { t: 'turned', at: [-8,40], color: 'c8c8c0', layers: [[10,0.9],[10.9,0.9],[11.2,0.2]], near: 1 },
+    { t: 'turned', at: [38,4], color: 'c8c8c0', layers: [[10,0.9],[10.9,0.9],[11.2,0.2]], near: 1 },
+    { t: 'door', mass: 0, edge: 12, u: 0.5, w: 3.4, h: 3.2, lights: [3,1] }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

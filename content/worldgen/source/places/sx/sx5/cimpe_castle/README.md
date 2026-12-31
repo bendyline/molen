@@ -1,7 +1,7 @@
 # Çimpe Castle
 
-Çimpe Castle. Broken earth-covered coastal masonry. Exposed stretch only.
+The exposed stretch of Cimpe Castle on the Gallipoli shore: low broken courses of rough masonry backed by an earth bank.
 
-Qualla cimpe-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sx5/cimpe_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cimpe_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sx5/cimpe_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cimpe_castle`.

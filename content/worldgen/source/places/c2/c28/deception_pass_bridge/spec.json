@@ -10,7 +10,7 @@
     "longitude": -122.645,
     "latitude": 48.40723187
   },
-  "visualBrief": "SR 20’s twin green truss bridges across Canoe and Deception passes. The northern steel arch and southern anchored cantilevers meet at the curving roadway on Pass Island.",
+  "visualBrief": "Two green steel bridges high above the tidal channels, joined by the road across Pass Island: an arch over Canoe Pass in the north and a longer cantilever over Deception Pass in the south, deep over the concrete piers and slender at midspan.",
   "referencePages": [
     "https://qualla.com/a/deception-pass-bridge-wp",
     "https://qualla.com/a/deception-pass-bridge-wp",
@@ -29,168 +29,336 @@
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
-      "steel": {
+      "wall": {
         "slot": "wall",
         "graph": "metal_painted",
-        "roughness": 0.59,
-        "metallic": 0.25
+        "roughness": 0.86,
+        "metallic": 0.2
       },
-      "deck": {
-        "slot": "roof",
-        "graph": "concrete_plain",
-        "roughness": 0.9,
-        "metallic": 0
-      },
-      "stone": {
+      "wall2": {
         "slot": "wall",
-        "graph": "stone_ashlar",
-        "roughness": 0.95,
+        "graph": "brick",
+        "roughness": 0.86,
         "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "roof2": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.2
+      },
+      "block": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.2
       },
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.94,
+        "roughness": 0.88,
         "metallic": 0
       },
-      "rails": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.57,
-        "metallic": 0.28
+      "glass": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.32,
+        "metallic": 0.05
       },
-      "sod": {
-        "slot": "foundation",
-        "graph": "earth_rammed",
-        "roughness": 0.99,
+      "dark": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.5,
+        "metallic": 0.45
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.7,
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 2.92,
     "module": "content/worldgen/source/places/c2/c28/deception_pass_bridge/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
       "district": {
         "export": "district",
         "surfaces": {
-          "steel": {
+          "wall": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.25
+            "roughness": 0.86,
+            "metallic": 0.2
           },
-          "deck": {
-            "slot": "roof",
-            "graph": "concrete_plain",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "stone": {
+          "wall2": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.95,
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
           },
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.94,
+            "roughness": 0.88,
             "metallic": 0
           },
-          "rails": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.28
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
           },
-          "sod": {
-            "slot": "foundation",
-            "graph": "earth_rammed",
-            "roughness": 0.99,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.25
+        "errorMeters": 1.2
       },
       "street": {
         "export": "street",
         "surfaces": {
-          "steel": {
+          "wall": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.25
+            "roughness": 0.86,
+            "metallic": 0.2
           },
-          "deck": {
-            "slot": "roof",
-            "graph": "concrete_plain",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "stone": {
+          "wall2": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.95,
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
           },
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.94,
+            "roughness": 0.88,
             "metallic": 0
           },
-          "rails": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.28
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
           },
-          "sod": {
-            "slot": "foundation",
-            "graph": "earth_rammed",
-            "roughness": 0.99,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
-        "errorMeters": 0.06
+        "errorMeters": 0.39
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
-          "steel": {
+          "wall": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.25
+            "roughness": 0.86,
+            "metallic": 0.2
           },
-          "deck": {
-            "slot": "roof",
-            "graph": "concrete_plain",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "stone": {
+          "wall2": {
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.95,
+            "graph": "brick",
+            "roughness": 0.86,
             "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.2
           },
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.94,
+            "roughness": 0.88,
             "metallic": 0
           },
-          "rails": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.28
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
           },
-          "sod": {
-            "slot": "foundation",
-            "graph": "earth_rammed",
-            "roughness": 0.99,
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
             "metallic": 0
           }
         },
@@ -199,54 +367,36 @@
     }
   },
   "limitations": [
-    "Translate the origin 126 m north of the story coordinate. Keep geographic axes. Fit the highway stationing to the two mapped bridges, joined by a short curved section on the island. Endpoints from the generalized map are closer together than the historic construction lengths.",
-    "Adopt 54.86 m road surface above mean sea level throughout. Scale the 350 ft arch, 175 ft cantilevers and 200 ft suspended truss proportionally within the map lengths. Web spacing, lower chords, arch rise and piers are estimates.",
-    "Model a reduced rock shoulder under the connector only. The existing terrain provides the rest of the island and outer cliffs. The road between bridges is included geometrically without suppressing the long off-site highway by ID.",
-    "Dimensions, weathering and obscured faces are estimated from the reference. Retain existing mapped alignment and anchor."
+    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -72.5,
+      -71.59242248535156,
       -3,
-      -248.5850067138672
+      -248.08694458007812
     ],
     "max": [
-      82,
-      56.060001373291016,
-      248.53875732421875
+      39.352516174316406,
+      56.5,
+      245.5687255859375
     ]
   },
   "size": [
-    154.5,
-    59.060001373291016,
-    497.12376403808594
+    110.94493865966797,
+    59.5,
+    493.6556701660156
   ],
   "mesh": {
-    "triangles": 32720,
-    "vertices": 66036,
-    "materials": 6,
-    "bytes": 2773744,
-    "sha256": "sha256:15beef9fb3a34c831dc42119446ceccb469bed41882f2e37bfea36e8f99186ef"
+    "triangles": 21764,
+    "vertices": 43528,
+    "materials": 2,
+    "bytes": 1830148,
+    "sha256": "sha256:f4bbc289709f502448463ad31f96ac05dd4a51b964c6d84b81229b4c9c04ab22"
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "roof",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
@@ -256,68 +406,63 @@
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.earth_rammed",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "qaCameras": [
     {
       "name": "overview",
       "position": [
-        559.9480776323298,
-        200.52331809997557,
-        136.31180561848396
+        506.07,
+        112.37,
+        138.66
       ],
       "lookAt": [
-        4.75,
-        26.530000686645508,
-        -0.02312469482421875
+        -16.12,
+        26.75,
+        -1.26
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        479.8592395852502,
-        150.810941696167,
-        392.73816438598834
+        335.86,
+        112.37,
+        409.08
       ],
       "lookAt": [
-        4.75,
-        26.530000686645508,
-        -0.02312469482421875
+        -16.12,
+        26.75,
+        -1.26
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        148.9097856407746,
-        732.4457456207275,
-        -1.3499617157846617
+        381.46,
+        472.56,
+        -56.56
       ],
       "lookAt": [
-        4.75,
-        26.530000686645508,
-        -0.02312469482421875
+        -16.12,
+        26.75,
+        -1.26
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": 0,
-    "scale": 2,
+    "scale": 4,
     "focus": {
       "center": [
-        4.75,
-        26.530000686645508,
-        -0.02312469482421875
+        -16.119954732770175,
+        26.75,
+        -1.2591119382779397
       ]
     },
-    "cameraYaw": 0.8800000000000001
+    "cameraYaw": 1.1089969389957473
   },
   "geographicProposal": {
     "reviewSurface": "water"

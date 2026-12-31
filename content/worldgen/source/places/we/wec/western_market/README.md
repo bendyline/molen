@@ -1,7 +1,7 @@
 # Western Market
 
-Western Market in Hong Kong, China. Red brick market with broad arched doorway, white upper tracery and gabled bays.
+Edwardian market hall of 1906 in Sheung Wan: dark red brick with a wide granite entrance arch, a white three-arched loggia above it, and corner towers with banded piers and curved gables.
 
-Qualla western-market-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/western_market/models/generate.mjs`, then import and rebuild runtime levels with `--ids=western_market`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/western_market/models/generate.mjs`, then import and rebuild runtime levels with `--ids=western_market`.

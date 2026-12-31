@@ -1,11 +1,7 @@
 # National Shrine of Our Lady of the Snows
 
-National Shrine of Our Lady of the Snows — representative shrine bell garden with four bells in open supports beside a reflecting pool.
+The main shrine and amphitheater of Our Lady of the Snows near Belleville, Illinois: a low concrete shell over the altar, carried up into a tall four-legged arch with a spire, in front of curved rows of blue-green benches on the slope.
 
-Qualla national-shrine-of-our-lady-of-the-snows-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/national_shrine_of_our_lady_of_the_snows/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_shrine_of_our_lady_of_the_snows`.
-
-## Exterior revision
-
-The satellite view shows garden clearings between wooded tracts. Qualla identifies the reflecting pool beside four large cast bells, which informs the bell profiles and coping. The aerial image is context only. Geometry follows the existing site account and approximate local dimensions. The source does not resolve individual forms or material colors. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/national_shrine_of_our_lady_of_the_snows/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_shrine_of_our_lady_of_the_snows`.

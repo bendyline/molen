@@ -1,7 +1,7 @@
 # Dharma Drum Mountain
 
-Quiet earth-red facade and long tile eaves lifted over an open ceremonial entrance, slim supports and lower side wings.
+The main halls of Dharma Drum Mountain, the Chan Buddhist monastery and education park: long earth-brown buildings of several storeys under broad, low-pitched dark tiled roofs, with an open columned gateway and wings pierced by square openings.
 
-Qualla dharma-drum-mountain-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/dharma_drum_mountain/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dharma_drum_mountain`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/dharma_drum_mountain/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dharma_drum_mountain`.

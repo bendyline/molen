@@ -1,7 +1,7 @@
 # The Old Library, Trinity College Dublin
 
-The Old Library, Trinity College Dublin in Dublin, Ireland. Dark grey masonry library with long arcaded lower facade and hipped slate roof.
+Long gray granite library with three rows of windows, a parapet balustrade, end pavilions and a tall slate roof over the vaulted Long Room.
 
-Qualla the-old-library-trinity-college-dublin-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc7/the_old_library_trinity_college_dublin/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_old_library_trinity_college_dublin`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gc7/the_old_library_trinity_college_dublin/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_old_library_trinity_college_dublin`.

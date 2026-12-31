@@ -1,11 +1,7 @@
 # Stavrovouni Monastery
 
-Stavrovouni Monastery — compact mountaintop ranges around a narrow cloister with a tiled dome.
+Stavrovouni Monastery on its crag in Cyprus: a fortress-like stone block whose long outer side is crowned by a row of small gables, with a courtyard behind pale round arches and timber balconies, and a small domed church with a bell gable.
 
-Qualla stavrovouni-monastery-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swp/stavrovouni_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=stavrovouni_monastery`.
-
-## Exterior revision
-
-Five pale round arches line the lower storey under smaller dark rectangular windows. Warm grey stone has a light band at the spring line. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swp/stavrovouni_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=stavrovouni_monastery`.

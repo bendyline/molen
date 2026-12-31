@@ -1,11 +1,7 @@
 # Brill Building
 
-Brill Building — 11-level study with canopy, cornice.
+The 1931 Brill Building on Broadway at 49th Street: an eleven-storey pale gray stone block with a close grid of windows, a gilded Art Deco doorway with a bust above, lit signs on the lower floors and a small stepped crest.
 
-Qualla brill-building-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/brill_building/models/generate.mjs`, then import and rebuild runtime levels with `--ids=brill_building`.
-
-## Exterior revision
-
-Tall pale stone corner building with a close regular window grid, a stepped cornice and dark projecting signs over the lowest stories. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dr/dr5/brill_building/models/generate.mjs`, then import and rebuild runtime levels with `--ids=brill_building`.

@@ -1,11 +1,7 @@
 # Tomb of Minamoto no Yoritomo
 
-Five-ringed stone stupa with a square base, orb, pitched cap, crescent and jewel enclosed by a tamagaki fence.
+The grave of Minamoto no Yoritomo: a small mossy stone pagoda of stacked roofs inside a square stone fence with an open gate, up a few steps under the trees.
 
-Qualla tomb-of-minamoto-no-yoritomo-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/tomb_of_minamoto_no_yoritomo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tomb_of_minamoto_no_yoritomo`.
-
-## Exterior revision
-
-Entrance to the grey stone rail enclosure is open, flanked by substantial gate posts and closely spaced secondary bars below paired horizontal rails. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/tomb_of_minamoto_no_yoritomo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tomb_of_minamoto_no_yoritomo`.

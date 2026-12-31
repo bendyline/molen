@@ -1,7 +1,7 @@
 # Fukiware Falls
 
-Fukiware Falls. The river turns southwest around a narrow central break. An abruptly incised stone slot takes a broad sheet of falling water over smooth, warm-grey rock.
+Fukiware Falls: the river pours from both sides into a narrow cleft in its bed.
 
-Qualla fukiware-falls-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xnd/fukiware_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fukiware_falls`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xnd/fukiware_falls/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fukiware_falls`.

@@ -1,11 +1,7 @@
 # Christ at El Picacho
 
-Resurrected Christ raising both hands above broad concrete pedestal
+Cristo del Picacho above Tegucigalpa: a tall pale standing figure in a long pleated robe, arms lowered and open to the city, bearded head, on a tapering stone pedestal at the top of the hill.
 
-Qualla christ-at-el-picacho-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/d4/d49/christ_at_el_picacho/models/generate.mjs`, then import and rebuild runtime levels with `--ids=christ_at_el_picacho`.
-
-## Exterior revision
-
-Bright ochre under floodlight, a thick hanging robe with long vertical creases and a bright band near the sleeve. The photograph gives limited color information. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/d4/d49/christ_at_el_picacho/models/generate.mjs`, then import and rebuild runtime levels with `--ids=christ_at_el_picacho`.

@@ -1,7 +1,7 @@
 # Barnwell Priory
 
-Barnwell Priory. Rough stone cellar with few dark openings and low pitched roof.
+The Cellarer's Chequer, the one building left of the priory: a small square block of rough pale stone with brick patched buttresses, blocked arched windows, a great round arched door and a hipped tile roof.
 
-Qualla barnwell-priory-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/barnwell_priory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=barnwell_priory`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/barnwell_priory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=barnwell_priory`.

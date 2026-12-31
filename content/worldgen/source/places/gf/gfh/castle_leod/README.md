@@ -1,11 +1,7 @@
 # Castle Leod
 
-Steep-roofed sandstone tower with high conical bartizans, deep return and connected lower wings.
+Tower house of the Mackenzies near Strathpeffer, built about 1600: two joined blocks of pinkish rubble with a corbelled, battlemented parapet and round corner turrets, and lower later wings behind.
 
-Qualla castle-leod-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfh/castle_leod/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_leod`.
-
-## Exterior revision
-
-Light reddish stone and small irregular openings behind climbing greenery. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfh/castle_leod/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_leod`.

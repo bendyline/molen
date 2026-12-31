@@ -1,11 +1,7 @@
 # Fort King George
 
-Fort King George — timber blockhouse with broad raised upper storey, steep shingle roof and palisade.
+Fort King George at Darien: the rebuilt 1721 cypress blockhouse of weathered grey timber, a square boarded ground storey with a wider upper stage jettied out over it, rows of small gun slits and a tall shingled gable roof, inside palisades.
 
-Qualla fort-king-george-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/fort_king_george/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_king_george`.
-
-## Exterior revision
-
-Weathered timber blockhouse has an overhanging boarded upper stage with a large triangular gable, an open entry below and narrow horizontal apertures. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/fort_king_george/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_king_george`.

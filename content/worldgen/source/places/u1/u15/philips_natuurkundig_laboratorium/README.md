@@ -1,7 +1,7 @@
 # Philips Natuurkundig Laboratorium
 
-Brick laboratory with raised middle bay, entrance colonnade and low pale wings.
+The former Philips Physics Laboratory, now NatLab: flat-roofed yellow-brown brick wings in a comb plan, with a taller windowless front block with narrow slits, a brick chimney and a glazed ground floor with a terrace canopy on Kastanjelaan.
 
-Qualla philips-natuurkundig-laboratorium-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/philips_natuurkundig_laboratorium/models/generate.mjs`, then import and rebuild runtime levels with `--ids=philips_natuurkundig_laboratorium`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/philips_natuurkundig_laboratorium/models/generate.mjs`, then import and rebuild runtime levels with `--ids=philips_natuurkundig_laboratorium`.

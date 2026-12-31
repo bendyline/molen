@@ -11,16 +11,16 @@
   "datum": "terrain",
   "elevation": 0,
   "bounds": [
-    -3.438042381044632,
-    56.42348009812802,
-    -3.4371643334034543,
-    56.423692027286776
+    -3.4376888984336076,
+    56.42352541286228,
+    -3.4374913760412373,
+    56.42364687531952
   ],
   "minLevel": 14,
-  "status": "historical",
-  "replaceFootprint": false,
+  "status": "preview",
+  "replaceFootprint": true,
   "source": "https://www.openstreetmap.org/way/229344447",
-  "note": "Scone Abbey. Historic reconstruction drawing shows a pitched nave with lateral aisles and square crossing tower near the later chapel. Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.",
+  "note": "The small Gothic chapel on the Moot Hill beside Scone Palace, near the site of the abbey where Scottish kings were made. The abbey itself was burned in 1559 and nothing of it stands above the ground. Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
   "terrainReference": {
     "anchor": [
       -3.43760053,
@@ -29,11 +29,26 @@
     "modelHeight": 0,
     "basis": "Fit local zero at the mapped anchor to the terrain."
   },
-  "appearance": {
-    "kind": "historical",
-    "currentWorldEligible": false,
-    "representedDate": "1500-10-01",
-    "validFrom": "1500-09-01",
-    "validUntil": "1500-11-30"
+  "buildingCutout": {
+    "outline": [
+      [
+        3.54,
+        -6.8
+      ],
+      [
+        -6.99,
+        -2.29
+      ],
+      [
+        -3.54,
+        5.52
+      ],
+      [
+        7,
+        1.01
+      ]
+    ],
+    "minimumCoverage": 0.57,
+    "basis": "Replace the mapped building the model stands on, by its own outline."
   }
 }

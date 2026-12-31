@@ -1,11 +1,7 @@
 # Shifen Waterfall
 
-Shifen. A broad twenty-metre curtain across a forty-metre-wide lip in the Keelung River.
+Shifen Waterfall: a 40 m wide curtain over a curved ledge into a deep green pool.
 
-Qualla shifen-waterfall-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/shifen_waterfall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=shifen_waterfall`.
-
-## Exterior revision
-
-A broad low lip separates the fall into adjoining white curtains above a deep green pool, with thick trees extending to the rim. Adaptive triangulation follows the existing open elevation field and authored controls. Extra samples refine changes in slope without increasing the resolution of the underlying DEM. Photo-based tones are estimates for exposed surfaces. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/shifen_waterfall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=shifen_waterfall`.

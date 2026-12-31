@@ -1,569 +1,457 @@
-export const site={
-  "id": "queen_califia_s_magical_circle",
-  "title": "Queen Califia's Magical Circle",
-  "anchor": [
-    -117.0628499,
-    33.0801976
-  ],
-  "heading": 0,
-  "description": "Queen Califia’s Magical Circle. Undulating mosaic snake enclosure, high central bird and figure and a ring of bright totem forms. Ornament abstracted.",
-  "sources": [
-    {
-      "url": "https://qualla.com/a/queen-califia-s-magical-circle-wp",
-      "date": "2026-12-28", "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location -117.063, 33.08."
-    },
-    {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1346311479",
-      "date": "2026-12-28", "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Queen Califia's Magical Circle identification and published description. All undocumented dimensions are estimates."
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Queen_Califia%27s_Magical_Circle.jpg",
-      "date": "2026-12-28", "license": "CC BY 2.0",
-      "creator": "Joe Crawford from San Diego, California, USA",
-      "facts": "Queen Califia’s Magical Circle. Undulating mosaic snake enclosure, high central bird and figure and a ring of bright totem forms. Ornament abstracted. Approximate exterior interpretation, including inferred details."
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Queen_Califia%27s_Magical_Circle_(5886259797).jpg",
-      "date": "2026-12-28", "license": "CC BY 2.0",
-      "creator": "Laurie Avocado",
-      "facts": "Queen Califia’s Magical Circle. Undulating mosaic snake enclosure, high central bird and figure and a ring of bright totem forms. Ornament abstracted. Approximate exterior interpretation, including inferred details."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/545756851",
-      "date": "2026-12-28", "license": "© OpenStreetMap contributors, ODbL 1.0",
-      "facts": "Point of interest or mapped plan. Protomaps snapshot 2026-10-21 sequence 123645, element revision unavailable in vector tile."
-    }
-  ],
-  "estimates": [
-    "Use the mapped Queen Califia's Magic Circle location as the approximate centre.",
-    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
-  ],
-  "orientationPolicy": "approximate-visualization"
-};
-import { abox, lathe, rgb, quad4, tri, fan } from "../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs";
-export const surfaces = {
-  stone: { slot: "wall", graph: "stone_ashlar", roughness: 0.92, metallic: 0 },
-  base: { slot: "foundation", graph: "concrete_plain", roughness: 0.92, metallic: 0 },
-  steel: { slot: "trim", graph: "metal_painted", roughness: 0.57, metallic: 0.25 },
-  glass: { slot: "window", graph: "window_grid", roughness: 0.28, metallic: 0.21 },
-  roof: { slot: "roof", graph: "metal_painted", roughness: 0.66, metallic: 0.21 },
-  wall: { slot: "wall", graph: "concrete_plain", roughness: 0.91, metallic: 0 }
-};
-function beam(out, slot, A, B, w, h, c) {
-  const [dx, dy, dz] = B.map((v, i) => v - A[i]), length = Math.hypot(dx, dy, dz), t = Math.atan2(dz, dx);
-  const a = [-Math.sin(t), 0, Math.cos(t)], b = [dy * Math.cos(t) / length, -Math.hypot(dx, dz) / length, dy * Math.sin(t) / length];
-  const loop = (p) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t2]) => p.map((v, i) => v + 0.5 * (s * w * a[i] + t2 * h * b[i])));
-  const L = loop(A), R = loop(B);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    quad4(out, slot, L[i], L[j], R[j], R[i], c);
-  }
-  quad4(out, slot, ...L.reverse(), c);
-  quad4(out, slot, ...R, c);
-}
-function roof(out, x, y, z, w, l, rise, c, inset = 0, ridgeX = true) {
-  const a = (w + 0.57) / 2, b = (l + 0.57) / 2;
-  const ring = (x1, z1, h) => [[-x1, -z1], [-x1, z1], [x1, z1], [x1, -z1]].map(([u, v]) => [x + u, y + h, z + v]);
-  const B = ring(a, b, 0), A = ring(a, b, 0.17), T = ring(ridgeX ? a - inset : 0.078, ridgeX ? 0.078 : b - inset, rise);
-  for (let j = 0; j < 4; j++) {
-    const k = (j + 1) % 4;
-    quad4(out, "roof", B[j], B[k], A[k], A[j], c);
-    quad4(out, "roof", A[j], A[k], T[k], T[j], c);
-  }
-  quad4(out, "roof", ...B.reverse(), c);
-  quad4(out, "roof", ...T, c);
-}
-export function build(out, d) {
-  const b = (x, y, z, w, h, t, c, s = "wall") => abox(out, s, [x - w / 2, y, z - t / 2], [x + w / 2, y + h, z + t / 2], c);
-  const f = (x, y, z, u, v2, w, a, h, c, s = "steel") => beam(out, s, [x, y, z], [u, v2, w], a, h, c);
-  const l = (x, z, rows, c, s = "stone", n2 = [8, 12, 20, 32][d], rot = 0) => lathe(out, s, [x, z], rows.map(([y, r, q = r]) => [y, r, q]), n2, c, { capBottom: true, rotation: rot });
-  const C = rgb, W = C("e8e5d9"), K = C("272d32"), G = C("405c68"), A = C("a7a295"), S = C("797e7e"), I = C("575851"), R = C("bb3e2a"), Y = C("dca845"), T = C("956646"), B = C("875243"), U = C("697656"), P = C("c5b399"), Q = C("ccbaa1");
-  const sides = [-1, 1], tau = Math.PI * 2, cos = Math.cos, sin = Math.sin;
-  let used = 0;
-  const writer = out;
-  const count = (name) => (slot, ref, pts, ...args) => {
-    used += pts.length - 2;
-    writer[name](slot, ref, pts, ...args);
-  };
-  out = { addQuad: count("addQuad"), addTriangle: count("addTriangle"), addConvexPolygon: count("addConvexPolygon") };
-  const limit = [990, 3970, 15950, 63800][d], room = (n2) => limit - used >= n2;
-  const phases = Array.from({ length: 8 }, () => []), defer = (p, n2, f2) => phases[p].push([n2, f2]);
-  const fill = () => {
-    for (let list of phases) for (let [cost, put] of list) if (room(cost)) put();
-  };
-  const shade = (color, a) => color.map((v2) => a * v2);
-  const blue = C("46697e"), ash = C("a99886"), oak = C("78513a"), dusk = C("364248"), cream = C("e3cb9e"), russet = C("a34e32"), mint = C("78a794");
-  const hall = (x, z, w, t, e, levels = 2, c = B, top = I, rise = Math.min(2.9, 0.25 * Math.min(w, t)), opt = "") => {
-    const metal = opt.includes("metal"), hip = opt.includes("hip"), plain = opt.includes("plain"), gable = !hip && rise > 0;
-    const off = rise ? 0.28 : 0.12, axis = w >= t, W0 = axis ? w : t, T0 = axis ? t : w;
-    const slot = opt.includes("stone") ? "stone" : metal ? "steel" : "wall", edge = shade(c, 1.25);
-    b(x, -0.28, z, w, e + 0.28, t, c, slot);
-    if (!rise) b(x, e - 0.029, z, w + 0.3, 0.32, t + 0.3, top, "roof");
-    else roof(out, x, e - 0.068, z, w, t, rise, top, hip ? Math.min(W0 * 0.41, T0 * 0.42) : 0, axis);
-    const wide = axis ? x : z;
-    const slope = (u, y, v2, u1, y1, v1, a, h, c2, slot2 = "roof") => axis ? f(x + u, y, z + v2, x + u1, y1, z + v1, a, h, c2, slot2) : f(x + v2, y, z + u, x + v1, y1, z + u1, a, h, c2, slot2);
-    defer(0, 24, () => {
-      b(x, -0.26, z, w + 0.264, 0.73, t + 0.264, S, "base");
-      b(x, e - 0.24, z, w + 0.21, 0.21, t + 0.21, edge, "steel");
-    });
-    const cw = levels > 0 ? Math.min(4.2, e / levels) : 2.9;
-    for (let side = 0; side < 2; side++) {
-      let dir = side === 0, width = dir ? w : t, dep = dir ? t : w;
-      let bays = plain ? 0 : Math.max(1, Math.min(32, Math.round(width / (metal ? 6.78 : 3.34)))), story = e / Math.max(1, levels);
-      const dx = width / bays;
-      for (let sign of sides) {
-        const face = (u, y, q, a, h, v2, c2, slot2 = "steel") => dir ? b(x + u, y, z + sign * (dep / 2 + q), a, h, v2, c2, slot2) : b(x + sign * (dep / 2 + q), y, z + u, v2, h, a, c2, slot2);
-        const brace = (u, y, v2, u1, y1, v1, a, h, c2, m2 = "steel") => dir ? f(x + u, y, z + sign * (dep / 2 + v2), x + u1, y1, z + sign * (dep / 2 + v1), a, h, c2, m2) : f(x + sign * (dep / 2 + v2), y, z + u, x + sign * (dep / 2 + v1), y1, z + u1, a, h, c2, m2);
-        if (!plain) for (let i = 0; i < bays; i++) {
-          let u = -width / 2 + (i + 0.5) * dx, win = dx * (metal ? 0.736 : opt.includes("glass") ? 0.899 : 0.526), h = Math.min(story * 0.64, metal ? 4.7 : 2.81), door = dir && i === Math.floor(bays / 2) && sign === 1;
-          for (let j = 0; j < levels; j++) {
-            let y = j * story + Math.min(2, (story - h) * 0.51), entrance = door && j === 0;
-            if (entrance) {
-              let D = Math.min(story * 0.84, 5.1), dw = dx * (metal ? 0.86 : 0.67);
-              defer(0, 24, () => {
-                face(u, 0.033, 0.053, dw, D, 0.26, metal ? S : oak);
-                face(u, D, 0.141, dw + 0.41, 0.22, 0.61, edge);
-              });
-              defer(1, 48, () => {
-                for (let s of sides) face(u + s * (dw * 0.5 + 0.113), 0.12, 0.037, 0.19, D, 0.37, edge);
-                face(u, 0.027, 0.45, dw + 0.79, 0.21, 1.13, A);
-                face(u, 0.076, 0.19, 0.087, D - 0.12, 0.094, K);
-              });
-              if (d > 1) defer(5, 144, () => {
-                for (let k = 0; k < 10; k++) face(u + (k - 4.5) * dw * 0.094, 0.249, 0.195, dw * 0.083, D - 0.36, 0.048, metal ? S : T);
-                for (let s of sides) face(u + 0.24 * s, 1.04, 0.249, 0.067, 0.37, 0.089, Y);
-              });
-              continue;
-            }
-            if (!d) {
-              if (i === 0) defer(1, 12, () => face(0, y, 0.021, width * 0.928, h, 0.157, G, "glass"));
-              continue;
-            }
-            defer(1, 12, () => face(u, y, 0.039, win, h, 0.194, G, "glass"));
-            if (d > 1) {
-              defer(2, 24, () => {
-                face(u, y - 0.145, 0.06, win + 0.31, 0.145, 0.352, edge);
-                face(u, y + h, 0.053, win + 0.25, 0.171, 0.347, edge);
-              });
-              defer(3, 48, () => {
-                for (let k of sides) face(u + (win * 0.5 + 0.068) * k, y, 0.048, 0.129, h, 0.304, edge);
-                face(u, y, 0.147, 0.064, h, 0.068, edge);
-                face(u, y + h * 0.54, 0.146, win, 0.064, 0.068, edge);
-              });
-            }
-            if (d === 3) {
-              defer(5, 60, () => {
-                for (let k of sides) {
-                  face(u + k * win * 0.24, y, 0.147, 0.032, h, 0.052, edge);
-                  face(u, y + h * (0.506 + k * 0.245), 0.145, win, 0.031, 0.053, edge);
-                }
-                face(u, y - 0.21, 0.039, win + 0.14, 0.081, 0.29, edge);
-              });
-              if (opt.includes("arch")) defer(5, 96, () => {
-                for (let k = 0; k < 8; k++) {
-                  let theta = tau * k / 16, g = tau * (k + 1) / 16;
-                  brace(u + win * 0.53 * cos(theta), y + h + 0.38 * sin(theta), 0.165, u + win * 0.53 * cos(g), y + h + 0.38 * sin(g), 0.165, 0.138, 0.18, edge);
-                }
-              });
-            }
-          }
-          if (d && i > 0) defer(3, 12, () => face(u - dx * 0.5, 0.25, 0.042, metal ? 0.24 : 0.196, e - 0.41, 0.27, shade(c, 0.828)));
-        }
-        if (d) for (let s of sides) defer(2, 24, () => {
-          face(s * (width / 2 - 0.23), 0.27, 0.078, 0.38, e - 0.37, 0.213, edge);
-          face(s * (width / 2 - 0.57), 0.19, 0.179, 0.113, e - 0.34, 0.125, I);
-        });
-        if (d >= 2) for (let i = 1; i < levels; i++) defer(3, 12, () => face(0, i * story, 0.026, width - 0.18, 0.141, 0.23, shade(edge, 0.92)));
-        if (d === 3) {
-          let nx = Math.ceil(width / (metal ? 0.62 : 1.12)), ny = Math.ceil(e / (metal ? 1.02 : 0.46));
-          for (let j = 0; j < ny; j++) defer(7, 12 * nx, () => {
-            for (let k = 0; k < nx; k++) face((k + 0.5) * width / nx - width / 2, j * e / ny + 0.02, 0.02, width / nx - 0.024, e / ny - 0.037, 0.062, shade(c, 0.92 + 0.071 * sin(k * 30 + j * 13)), slot);
-          });
-        }
-      }
-    }
-    if (d >= 1) {
-      for (let s of sides) {
-        defer(2, 12, () => slope(-W0 * 0.5 - off, e + 0.018, s * (T0 * 0.5 + off), W0 * 0.5 + off, e + 0.018, s * (T0 * 0.5 + off), 0.12, 0.13, S, "steel"));
-        if (rise) {
-          let cols = Math.ceil(W0 / (d === 1 ? 1.64 : d === 2 ? 0.88 : 0.43));
-          for (let i = 0; i < cols; i++) {
-            let u = (i + 0.5) * W0 / cols - W0 / 2, end = hip ? Math.min(1, (W0 * 0.5 + 0.24 - Math.abs(u)) / Math.min(W0 * 0.41, T0 * 0.42)) : 1;
-            defer(4, 12, () => slope(u, e + 0.115, s * (T0 * 0.5 + 0.275), u, e + 0.113 + (rise - 0.17) * end, s * ((T0 * 0.5 + 0.275) * (1 - end) + 0.074 * end), 0.063, 0.081, shade(top, 0.82)));
-          }
-          if (d === 3 && rise > 0.26) {
-            let rows = Math.ceil(T0 / (metal ? 1.91 : 0.75));
-            for (let i = 1; i < rows; i++) {
-              let u = i / rows, v2 = (T0 * 0.5 + 0.29) * (1 - u) + 0.078 * u, y = e + 0.119 + (rise - 0.17) * u, r = W0 * 0.5 + 0.27 - (hip ? Math.min(W0 * 0.41, T0 * 0.42) * u : 0);
-              defer(4, 12, () => slope(-r, y, v2 * s, r, y, v2 * s, 0.054, 0.061, shade(top, 1.12)));
-            }
-          }
-        } else {
-          defer(2, 12, () => slope(-W0 * 0.5, e + 0.31, T0 * 0.49 * s, W0 * 0.5, e + 0.31, T0 * 0.49 * s, 0.28, 0.266, edge));
-          if (d > 1) for (let k = 0; k < Math.min(W0 / 2, 44); k++) defer(4, 12, () => slope(k * 2 - W0 * 0.5, e + 0.306, 0, k * 2 - W0 * 0.5, e + 0.306, s * T0 * 0.48, 0.041, 0.049, shade(top, 0.86)));
-        }
-      }
-    }
-  };
-  const stack = (x, z, h, r, c = B, a = 0.65) => {
-    let n2 = [8, 14, 24, 40][d];
-    l(x, z, [[-0.49, r], [h - 0.4, r * a], [h, r * a * 1.08]], c, "wall", n2);
-    defer(0, 4 * n2, () => l(x, z, [[h - 0.155, r * a * 1.036], [h + 0.019, r * a * 0.97]], K, "steel", n2));
-    if (d) {
-      for (let i = 0; i < 5; i++) {
-        let t = (i + 1) / 5.25, r0 = r * (1 + (a - 1) * t) + 0.065;
-        defer(2, 4 * n2, () => l(x, z, [[h * t, r0], [h * t + 0.11, r0]], I, "steel", n2));
-      }
-      defer(1, 12, () => b(x, -0.36, z, r * 2.28, h * 0.13, r * 2.28, S, "base"));
-      if (d === 3) for (let j = 1; j < h / 0.48; j++) {
-        let y = j * 0.48, r0 = r * (1 + (a - 1) * y / h) + 0.026;
-        defer(6, 68, () => l(x, z, [[y, r0], [y + 0.033, r0]], shade(c, 0.78), "wall", 17));
-      }
-    }
-  };
-  const kiln = (x, z, h, w, c = I) => {
-    const r = w * 0.694;
-    l(x, z, [[h - 0.34, r], [h + w * 0.35, r * 0.24], [h + w * 0.45, r * 0.25]], c, "roof", 4, Math.PI / 4);
-    l(x, z, [[h + w * 0.43, r * 0.33], [h + w * 0.49, r * 0.33], [h + w * 0.62, 0.063]], c, "roof", 4, Math.PI / 4);
-    if (d) for (let s of sides) {
-      defer(1, 24, () => {
-        b(x + 0.13 * w * s, h + w * 0.32, z, 0.16, w * 0.154, w * 0.31, W);
-        b(x, h + w * 0.32, z + 0.13 * w * s, w * 0.31, w * 0.154, 0.16, W);
-      });
-      if (d > 1) for (let i = 1; i <= 6; i++) {
-        let u = i / 7, y = h + w * 0.35 * u - 0.34 + 0.34 * u, q = w * (0.49 - 0.37 * u);
-        defer(4, 24, () => {
-          b(x + q * s, y, z, 0.17, 0.12, q * 2, A);
-          b(x, y, z + q * s, q * 2, 0.12, 0.17, A);
-        });
-      }
-    }
-  };
-  const battlements = (x, z, w, t, y, c) => {
-    for (let s of sides) {
-      b(x, y - 0.26, z + s * (t * 0.5 - 0.15), w, 0.81, 0.57, c, "stone");
-      b(x + s * (w * 0.5 - 0.16), y - 0.25, z, 0.57, 0.815, t, c, "stone");
-      for (let i = 0; i <= w / 1.71; i++) defer(0, 12, () => b(x - w * 0.5 + 0.35 + i * 1.64, y + 0.51, z + s * (t * 0.5 - 0.15), 0.89, 0.72, 0.63, c, "stone"));
-      for (let i = 1; i < t / 1.61 - 0.3; i++) defer(0, 12, () => b(x + s * (w * 0.5 - 0.15), y + 0.51, z - t * 0.5 + i * 1.61, 0.63, 0.72, 0.87, c, "stone"));
-    }
-  };
-  const turret = (x, z, r, foot, y, c, cap = 0, slate = I) => {
-    let n2 = [8, 14, 24, 36][d];
-    l(x, z, [[foot - 0.21, r * 0.78], [foot + 0.93, r], [y - 0.48, r], [y - 0.32, r * 1.11], [y, r * 1.12]], c, "stone", n2);
-    if (cap) l(x, z, [[y - 0.054, r * 1.19], [y + 0.18, r * 1.22], [y + cap, 0.098]], slate, "roof", n2);
-    else for (let i = 0; i < 8; i++) {
-      let a = i * tau / 8;
-      defer(0, 12, () => b(x + r * 0.976 * cos(a), y - 0.08, z + r * 0.976 * sin(a), r * 0.46, r * 0.39, r * 0.45, c, "stone"));
-    }
-    for (let s of sides) for (let j = 1; j < (y - foot - 0.5) / 3; j++) {
-      defer(1, 24, () => {
-        b(x, y - j * 3, z + s * r, 0.42, 1.19, 0.38, K, "glass");
-        b(x + s * r, y - j * 3, z, 0.32, 1.21, 0.44, K, "glass");
-      });
-    }
-    if (d) for (let j = 0; j <= 3; j++) defer(2, 4 * n2, () => l(x, z, [[y - 0.49 - j * 0.177, r * 1.055], [y - 0.41 - j * 0.177, r * 1.058]], shade(c, 0.78), "stone", n2));
-    if (d >= 2) {
-      let M = Math.max(12, Math.round(r * tau / 0.48)), J = Math.ceil((y - foot) / 0.31);
-      for (let j = 1; j < J; j++) defer(6, M * 12, () => {
-        for (let i = 0; i < M; i++) {
-          let a = (i + j % 2 * 0.5) * tau / M, b0 = a + 0.967 * tau / M, Y2 = foot + (y - foot) * (j + 0.5) / J;
-          f(x + r * cos(a), Y2, z + r * sin(a), x + r * cos(b0), Y2, z + r * sin(b0), 0.115, (y - foot) / J - 0.018, shade(c, 0.86 + 0.139 * cos(i * 58 + j * 11)), "stone");
-        }
-      });
-    }
-  };
-  const clad = (y0, y1, R2, F, material, palette, maxRows = 99, maxCols = 72, cap = limit) => {
-    const target = Math.min(cap, limit) - used;
-    if (target < 12 * 12) return;
-    const height = y1 - y0, rf = F || 12, run = tau * R2((y0 + y1) * 0.5);
-    const rows = Math.min(maxRows, Math.floor(Math.sqrt(target * height / (6 * run))));
-    if (rows < 2) return;
-    let cols = Math.min(Math.floor(target / 12 / rows), maxCols);
-    if (F) cols = F * Math.floor(cols / F);
-    if (cols < rf) return;
-    const point = (i, y, dep) => {
-      let a = tau * i / cols + (F ? Math.PI / F : 0), w = F ? tau / F : 1;
-      const j = i * F / cols % 1;
-      const r = (F ? R2(y) * cos(w / 2) / cos((j - 0.5) * w) : R2(y)) + dep;
-      return [r * cos(a), y, r * sin(a)];
-    };
-    const emit = (a, b2, c, d2, C2) => quad4(out, material, a, b2, c, d2, C2);
-    const rise = height / rows, thick = Math.min(0.057, 0.12 * rise), gap = Math.min(0.018, 0.027 * rise);
-    for (let k = 0; k < rows; k++) {
-      let low = y0 + k * rise + gap, high = low + rise - gap * 2;
-      let tone = palette((low + high) / 2);
-      for (let j = 0; j < cols; j++) {
-        let u = j + (F ? 0 : k % 2 * 0.5) + 0.012, v2 = u + 0.976;
-        let outY = thick * (0.95 + 0.12 * cos(j * 1.83 + k * 17)), inner = -thick - 0.042;
-        let A2 = point(u, low, outY), B2 = point(v2, low, outY), C2 = point(v2, high, outY), D = point(u, high, outY);
-        let E = point(u, low, inner), F0 = point(v2, low, inner), G2 = point(v2, high, inner), I2 = point(u, high, inner);
-        const c = tone.map((t) => t * (0.956 + 0.038 * sin(k * 68 + j * 5.85)));
-        emit(A2, D, C2, B2, c);
-        emit(E, F0, G2, I2, c);
-        emit(E, A2, B2, F0, c);
-        emit(I2, G2, C2, D, c);
-        emit(E, I2, D, A2, c);
-        emit(B2, C2, G2, F0, c);
-      }
-    }
-  };
-  const n = [10, 18, 36, 64][d];
-  const course = (x, z, h, r, q, c, facets = n, y = -0.36) => l(x, z, [[y, r], [h, q]], c, "stone", facets, Math.PI / facets);
-  const shaft = (h, r, q, c, N = n) => {
-    course(0, 0, h, r, q, c, N);
-    fill();
-    clad(0.05, h - 0.018, (y) => r + (q - r) * (y + 0.36) / (h + 0.36), N === n ? 0 : N, "stone", () => c, 185, 130);
-  };
-  const dial = (x, y, z, r) => {
-    let count2 = [8, 18, 36, 60][d];
-    for (let k = 0; k < count2; k++) {
-      let a = tau * k / count2, t = tau * (k + 1) / count2;
-      f(x + r * cos(a), y + r * sin(a), z, x + r * cos(t), y + r * sin(t), z, 0.3, r * 0.17, Y);
-      if (d) f(x + 0.94 * r * cos(a), y + 0.94 * r * sin(a), z, x, y, z, 0.21, r * 0.96 * tau / count2, K);
-    }
-    for (let a of [0.53, 2.19]) f(x, y, z + 0.2, x + r * 0.81 * cos(a), y + r * 0.81 * sin(a), z + 0.2, 0.11, r * 0.086, W);
-    if (d) for (let i = 0; i < 12; i++) {
-      let a = tau * i / 12;
-      f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
-    }
-  };
-  const mkR = [6, 12, 24, 45][d];
-  function worn(x, z, y, rx, rz, H, c, t = 0, rough = 0.11, tip = 0.37) {
-    const m2 = [5, 9, 19, 38][d], q = [4, 7, 16, 38][d];
-    let last;
-    for (let i = 0; i <= q; i++) {
-      let u = i / q, s = 1.02 - 0.21 * u - (0.8 - tip) * Math.max(0, (u - 0.71) / 0.29) ** 1.6;
-      let row = Array.from({ length: m2 }, (_, j) => {
-        let a = j * tau / m2, f2 = s * (1 + rough * (0.41 * sin(5 * a + z) + 0.56 * sin(3 * a + x) + 0.44 * sin(2 * a + 3.45 * u) + 0.12 * sin(a * 13 + x * 55 + u * 17)));
-        let X = rx * f2 * cos(a) + rx * 0.097 * sin(3 * u + x), Z = rz * f2 * sin(a) + rz * 0.064 * sin(x + u * 4);
-        return [x + X * cos(t) - Z * sin(t), y + H * (u + 0.036 * cos(a * 2 + z + 0.8) * u + 0.027 * sin(a + x) * u), z + X * sin(t) + Z * cos(t)];
-      });
-      for (let j = 0; j < m2; j++) {
-        let k = (j + 1) % m2, tone = shade(c, 0.91 + 0.077 * sin(x + i * 32 + j * 519) + 0.08 * u);
-        if (i) {
-          tri(out, "stone", last[j], row[j], row[k], tone);
-          tri(out, "stone", last[j], row[k], last[k], tone);
-        }
-        if (i === q) tri(out, "stone", row[k], row[j], [x, y + H * 1.034, z], tone);
-        if (!i) tri(out, "stone", row[j], row[k], [x, y, z], tone);
-      }
-      last = row;
-    }
-  }
-  function arch(x, y, z, r, h, c, w = 0.13) {
-    let m2 = [5, 11, 21, 38][d], q = (j) => [x + r * cos(j * Math.PI / m2), y + h * sin(j * Math.PI / m2), z];
-    for (let j = 0; j < m2; j++) defer(1, 12, () => f(...q(j), ...q(j + 1), w, w * 1.21, shade(c, 1 + 0.08 * sin(j))));
-  }
-  function rib(x, y, z, r, thick, c, m2 = n) {
-    let q = (j) => [x + r * cos(j * tau / m2), y, z + r * sin(j * tau / m2)];
-    for (let j = 0; j < m2; j++) defer(1, 12, () => f(...q(j), ...q(j + 1), thick, thick, c));
-  }
-  function trace(x, z, pts, w, c, slot = "steel") {
-    for (let i = 1; i < pts.length; i++) f(x + pts[i - 1][0], pts[i - 1][1], z, x + pts[i][0], pts[i][1], z, w, w, c, slot);
-  }
-  function plate(x, y, z, w, h, c, ink = gilt) {
-    b(x, y, z, w, h, 0.05, c, "steel");
-    for (let k = 0; k < 14; k++) for (let i = 0; i < (k % 4 === 0 ? 6 : 8); i++) defer(3, 12, () => b(x + w * (i - 3.5) * 0.11, y + h * (0.084 + 0.064 * k), z + 0.027, w * (0.097 + 0.015 * sin(i * 8 + k)), 0.016 * h, 0.018, ink));
-  }
-  function bronze(x, y, z, h, c = oxide, style = "", pose = {}, lite = false) {
-    person(x, y, z, h, c, style, pose, lite);
-    let h0 = y + h * (style.includes("seat") ? 0.761 : 0.931);
-    for (let k of sides) {
-      defer(1, 164, () => {
-        ball(x + k * 0.057 * h, h0 - 0.019 * h, z, h * 0.011, 0.027 * h, 0.014 * h, c, 6);
-        ball(x + k * 0.024 * h, h0, z + 0.062 * h, h * 0.013, h * 6e-3, h * 0.012, I, 6);
-      });
-      for (let j = 0; j < 16; j++) defer(3, 72, () => {
-        let a = (j + 0.5) * tau / 32;
-        let p = (v2, r) => [x + k * r * h * cos(a), h0 + v2 * h, z + 0.93 * r * h * sin(a) - 0.01 * h, h * 6e-3];
-        tube([p(0.073, 0.024), p(0.046, 0.064), p(9e-3, 0.07), p(3e-3, 0.068)], shade(c, 0.93 + 0.109 * sin(j)), 8);
-      });
-    }
-    defer(0, 12, () => b(x, h0 - 0.053 * h, z + 0.064 * h, 0.053 * h, 6e-3 * h, 7e-3 * h, shade(c, 0.44)));
-  }
-  const pat = C("46635b"), oxide = C("705349"), dark = C("374040"), gilt = C("d8a345"), iron = C("474649"), clay = C("ae7e62");
-  const footing = (x, z, w, t, H, c = A) => {
-    b(x, -0.22, z, w, 0.34 + H * 0.062, t, c, "stone");
-    b(x, H * 0.047, z, w * 0.89, H * 0.129, t * 0.89, shade(c, 0.89), "stone");
-    b(x, 0.142 * H, z, w * 0.735, H * 0.807, t * 0.735, c, "stone");
-    b(x, 0.87 * H, z, w * 0.84, H * 0.098, t * 0.84, shade(c, 0.93), "stone");
-    b(x, 0.945 * H, z, w * 0.92, H * 0.055, t * 0.92, c, "stone");
-    for (let s of sides) {
-      defer(0, 12, () => b(x, H * 0.341, z + s * t * 0.369, w * 0.49, H * 0.352, t * 0.032, shade(c, 0.62), "steel"));
-      for (let t1 of sides) defer(2, 12, () => b(x + s * w * 0.353, H * 0.17, z + t1 * t * 0.353, w * 0.067, H * 0.715, t * 0.067, shade(c, 1.16)));
-      for (let j = 1; j <= 10; j++) defer(5, 12, () => b(x, H * (0.353 + j * 0.03), z + s * t * 0.386, w * (j % 3 ? 0.34 : 0.21), 0.012 * H, t * 6e-3, shade(c, 1.092)));
-    }
-  };
-  const tube = (path, c, m2 = [4, 8, 14, 24][d], slot = "steel") => {
-    let norm = (a) => {
-      let r = Math.hypot(...a) || 1;
-      return a.map((x) => x / r);
-    };
-    let cross = (a, b2) => [a[1] * b2[2] - a[2] * b2[1], a[2] * b2[0] - a[0] * b2[2], a[0] * b2[1] - a[1] * b2[0]];
-    let prev, front;
-    for (let i = 0; i < path.length; i++) {
-      let p = path[i], q = path[Math.min(path.length - 1, i + 1)], r = path[Math.max(i - 1, 0)], v2 = norm([q[0] - r[0], q[1] - r[1], q[2] - r[2]]);
-      let a = norm(cross(v2, front || (Math.abs(v2[2]) > 0.92 ? [0, 1, 0] : [0, 0, 1]))), u = norm(cross(a, v2));
-      front = u;
-      let row = Array.from({ length: m2 }, (_, j) => [0, 1, 2].map((k) => p[k] + p[3] * cos(tau * j / m2) * a[k] + (p[4] || p[3]) * sin(tau * j / m2) * u[k]));
-      if (prev) for (let j = 0; j < m2; j++) {
-        let k = (j + 1) % m2;
-        tri(out, slot, prev[j], row[j], row[k], c);
-        tri(out, slot, prev[j], row[k], prev[k], c);
-      }
-      if (!i || i === path.length - 1) for (let j = 1; j < m2 - 1; j++) tri(out, slot, ...i ? [row[0], row[j + 1], row[j]] : [row[0], row[j], row[j + 1]], c);
-      prev = row;
-    }
-  };
-  const ball = (x, y, z, w, h, t, c, m2 = [5, 9, 17, 32][d]) => {
-    let v2 = Math.max(3, Math.ceil(m2 * 0.61));
-    l(x, z, Array.from({ length: v2 + 1 }, (_, i) => {
-      let a = (i / v2 - 0.5) * 3.04;
-      return [y + h * sin(a), w * cos(a), t * cos(a)];
-    }), c, "stone", m2);
-  };
-  const person = (x, y, z, h, c = pat, style = "", pose = {}, lite = false) => {
-    let k = style.includes("cloak"), sit = style.includes("seat"), step = style.includes("step"), dress = style.includes("dress"), coat = dress || k;
-    let m2 = lite ? [3, 5, 8, 12][d] : [4, 7, 14, 25][d], height = (t) => y + h * (t - (sit && t > 0.44 ? 0.17 : 0));
-    let put = (p, tone = c) => tube(p.map(([u, v2, w, r, q = r]) => [x + h * u, y + h * v2, z + h * w, r * h, q * h]), tone, m2);
-    let torso = [[0.458, 0.081, 0.069], [0.52, 0.108, 0.077], [0.609, 0.088, 0.061], [0.706, 0.135, 0.088], [0.773, 0.141, 0.07], [0.8, 0.062, 0.045]];
-    if (k || dress) torso = [[dress ? 0.014 : 0.16, 0.171, 0.121], [0.39, 0.139, 0.102], [0.59, 0.11, 0.087], [0.75, 0.156, 0.087], [0.81, 0.058, 0.055]];
-    let body = torso.filter((_, i) => d || i !== 2).map(([Y2, r, q]) => [height(Y2), h * r, h * q]);
-    l(x, z, body, c, "steel", m2 + 1);
-    let top = height(0.93);
-    l(x, z, [[height(0.78), h * 0.049, h * 0.041], [height(0.841), h * 0.04, h * 0.035], [height(0.873), h * 0.053, h * 0.061], [top, h * 0.064, h * 0.072], [height(0.985), h * 0.047, h * 0.057], [height(1), h * 0.017, h * 0.027]], shade(c, 1.06), "steel", m2 + 1);
-    defer(0, m2 * 10, () => l(x, z - 8e-3 * h, [[top, h * 0.069, h * 0.071], [top + 0.056 * h, h * 0.061, h * 0.066], [top + 0.083 * h, h * 0.014, h * 0.027]], shade(c, 0.81), "steel", m2));
-    defer(0, 12, () => b(x, top - 0.039 * h, z + 0.065 * h, 0.022 * h, 0.04 * h, 0.019 * h, shade(c, 1.1)));
-    for (let s of sides) {
-      let off = s * 0.076, dx = s * (step ? 0.14 : 0.071), dz = s * (step ? 0.157 : 0.023);
-      let elbow = pose[s]?.[0] || [s * 0.17, 0.57, 0.038], hand = pose[s]?.[1] || (sit ? [s * 0.123, 0.5, 0.183] : [s * 0.121, 0.466, 0.091]);
-      if (pose[s]?.[2]) {
-        dx = pose[s][2][0];
-        dz = pose[s][2][1];
-      }
-      if (!coat) {
-        let a = sit ? [off, 0.28, 0.222] : [dx, 0.26, 0.023 + dz * 0.5], foot = sit ? [off, 0.045, 0.24] : [dx, 0.043, dz];
-        put([[off, sit ? 0.33 : 0.51, 0, 0.061], [...a, 0.043], [...foot, 0.028]]);
-        defer(0, 12, () => b(x + foot[0] * h, y, z + (foot[2] + 0.031) * h, 0.063 * h, 0.052 * h, 0.129 * h, c));
-      }
-      let arm = [[s * 0.113, 0.75 - (sit ? 0.17 : 0), 0, k ? 0.064 : 0.042], [...elbow, k ? 0.043 : 0.032], [...hand, 0.022]];
-      if (d > 1 && !lite) {
-        let [a1, a2, a3] = arm, mid = (u, v2, w) => u.map((a, j) => j === 3 ? w : (a + v2[j]) / 2);
-        arm = [a1, mid(a1, a2, 0.041), a2, mid(a2, a3, 0.033), a3];
-      }
-      put(arm);
-      defer(0, Math.ceil(m2 * 0.62) * m2 * 2 + 4 * m2, () => ball(x + h * hand[0], y + h * hand[1], z + h * hand[2], h * 0.026, h * 0.038, h * 0.027, c, m2));
-      defer(2, 12, () => b(x + s * h * 0.029, top, z + 0.065 * h, h * 0.025, h * 9e-3, h * 9e-3, shade(c, 0.49)));
-      for (let j = 0; j < 4; j++) defer(3, 12, () => b(x + h * (hand[0] + s * 4e-3 * j), y + h * (hand[1] - 0.023), z + h * (hand[2] + 7e-3 * j), 6e-3 * h, 0.039 * h, 6e-3 * h, c));
-      if (coat) for (let j = 0; j < 12; j++) defer(2, 12, () => {
-        let a = (j + 0.5) * tau / 24;
-        f(x + s * 0.105 * h * sin(a), height(0.611), z + 0.084 * h * cos(a), x + s * 0.172 * h * sin(a), height(torso[0][0]), z + 0.12 * h * cos(a), h * 0.011, h * 0.018, shade(c, 1.09));
-      });
-    }
-  };
-  const basin = (x, z, R2, H, c = A, N = n) => {
-    l(x, z, [[-0.26, R2], [0.21 * H, R2], [0.26 * H, 0.91 * R2], [0.87 * H, 0.971 * R2], [H, R2]], c, "stone", N);
-    l(x, z, [[0.93 * H, R2 * 0.872], [H + 0.034, R2 * 0.879]], C("628d8c"), "glass", N);
-    for (let i = 0; i < N; i++) defer(1, 12, () => {
-      let pt = (k) => [x + 0.943 * R2 * cos(tau * k / N), H + 0.085, z + 0.943 * R2 * sin(tau * k / N)];
-      f(...pt(i), ...pt(i + 1), 0.115 * R2, 0.18, shade(c, 0.91 + 0.07 * sin(i)));
-    });
-  };
-  const vault = (x, z, w, t, h, c = P, top = S, m2 = 8, pillars = false) => {
-    let k = [5, 10, 26, 50][d];
-    if (pillars) {
-      for (let i = 0; i < m2; i++) {
-        let a = tau * i / m2, X = x + 0.429 * w * cos(a), Z = z + 0.429 * t * sin(a);
-        course(X, Z, h, 0.047 * w, 0.036 * w, c, d ? 8 : 4);
-        defer(1, 24, () => {
-          b(X, h * 0.804, Z, 0.135 * w, 0.077 * h, 0.116 * w, c);
-          b(X, 0.17, Z, 0.122 * w, 0.123 * h, 0.122 * w, c);
-        });
-        let path = (j) => [x + 0.429 * w * ((1 - j / 9) * cos(a) + j / 9 * cos(a + tau / m2)), h * (0.68 + 0.216 * sin(j / 18 * tau)), z + 0.429 * t * ((1 - j / 9) * sin(a) + j / 9 * sin(a + tau / m2))];
-        for (let j = 0; j < 9; j++) defer(0, 12, () => f(...path(j), ...path(j + 1), w * 0.068, h * 0.118, c));
-      }
-    } else {
-      l(x, z, [[-0.45, w * 0.5, t * 0.5], [h, w * 0.5, t * 0.5]], c, "wall", m2, Math.PI / m2);
-      for (let j = 0; j < m2; j++) {
-        let a = tau * j / m2, X = x + 0.495 * w * cos(Math.PI / m2) * cos(a), Z = z + 0.495 * t * cos(Math.PI / m2) * sin(a);
-        let q = 0.183 * w;
-        f(X + sin(a) * q * 0.5, 0.49 * h, Z - cos(a) * q * 0.5, X - sin(a) * q * 0.5, 0.49 * h, Z + cos(a) * q * 0.5, 0.37, 0.386 * h, G);
-        for (let p of sides) defer(1, 12, () => b(X + p * sin(a) * q * 0.55, 0.28 * h, Z - p * cos(a) * q * 0.55, 0.25, 0.403 * h, 0.27, W));
-        for (let i = 0; i < 9; i++) defer(2, 12, () => {
-          let u = i / 8 - 0.5;
-          b(X + sin(a) * q * u + 0.21 * cos(a), 0.29 * h, Z - cos(a) * q * u + 0.21 * sin(a), 0.068, h * 0.397, 0.07, I);
-        });
-      }
-    }
-    l(x, z, [[h * 0.926, 0.526 * w, 0.526 * t], [h, 0.55 * w, 0.55 * t], [h + 0.19, 0.496 * w, 0.496 * t]], c, "roof", m2);
-    let R2 = 0.413 * w;
-    l(x, z, Array.from({ length: k + 1 }, (_, j) => [h + 0.14 + 0.858 * R2 * sin(1.496 * j / k), R2 * cos(1.496 * j / k), 0.413 * t * cos(1.496 * j / k)]), top, "roof", d ? n : 9);
-    b(x, h + 0.81 * R2, z, 0.15, 1.6, 0.15, Y);
-    for (let j = 0; j < 16; j++) for (let i = 0; i < k; i++) defer(3, 12, () => {
-      let p = (u) => [x + R2 * cos(1.496 * u / k) * cos(j * tau / 16), h + 0.17 + 0.858 * R2 * sin(1.496 * u / k), z + 0.413 * t * cos(1.496 * u / k) * sin(j * tau / 16)];
-      f(...p(i), ...p(i + 1), 0.104, 0.117, shade(top, 1.24));
-    });
-  };
-  let m = [23, 64, 171, 340][d], v = (i) => {
-    let a = tau * i / m, r = 17.97 + 0.84 * sin(a * 7);
-    return [r * cos(a), r * sin(a), 1.8 + 0.65 * sin(a * 11)];
-  };
-  for (let j = 1; j < m - 1; j++) {
-    let [x, z, h] = v(j), [u, q] = v(j + 1);
-    f(x, h * 0.46, z, u, h * 0.46, q, 0.56, h + 0.37, Math.floor(32 * j / m) % 4 ? W : K);
-    defer(0, 12, () => f(x, h, z, u, h, q, 0.72, 0.46, [Y, R, mint, blue][Math.floor(j * 8 / m) % 4]));
-    for (let i = 0; i < 7; i++) defer(3, 12, () => f(x, h * i / 7, z, (u + x) / 2, h * i / 7, (q + z) / 2, 0.61, 0.207, Math.floor(32 * j / m) % 4 ? W : K));
-  }
-  let pal = [mint, R, gilt, blue, K, W];
-  for (let j = 0; j < 8; j++) {
-    let a = tau * j / 8, x = 10 * cos(a), z = 10 * sin(a), h = 4.378 + 1.38 * sin(a * 3), c = pal[j % 4];
-    if (!d) course(x, z, h, 0.803, 0.686, c, 5);
-    else {
-      let m2 = [0, 4, 12, 27][d];
-      l(x, z, Array.from({ length: m2 }, (_, i) => {
-        let u = i / (m2 - 1);
-        return [h * u - 0.174, 0.666 + 0.117 * sin(3 * u + j) + 0.153 * cos(14 * u - j)];
-      }), c, "stone", m2);
-      defer(0, [0, 62, 198, 371][d], () => ball(x, h - 0.138, z, 0.954, 0.643, 1.08, K, [4, 5, 10, 14][d]));
-      for (let k of sides) {
-        defer(1, 72, () => ball(x + k * 0.477, h - 0.091, z + 0.807, 0.24, 0.223, 0.241, W, 5));
-        defer(1, 48, () => ball(x + k * 0.465, h - 0.098, z + 0.982, 0.147, 0.119, 0.138, dark, 4));
-      }
-      for (let j1 = 0; j1 < 13; j1++) defer(3, 68, () => {
-        let y = (j1 + 0.23) * h / 13, r = 0.714 + 0.117 * sin(3 * y / h + j) + 0.153 * cos(14 * y / h - j);
-        l(x, z, [[y, r], [y + 0.141, r + 0.024]], pal[(j + j1) % 6], "stone", 17);
-      });
-    }
-  }
-  for (let i = 0; i < 5; i++) {
-    let a = i * tau / 5, X = 1.591 * cos(a), Z = 1.591 * sin(a);
-    l(X, Z, [[-0.33, 0.541], [2.741, 0.749], [3.306, 0.751]], pal[i], "stone", d > 1 ? mkR : 4);
-  }
-  l(0, 0, [[2.682, 1.868], [3.363, 2.36], [4.059, 1.363]], mint, "stone", d > 1 ? mkR : 6);
-  for (let s of sides) f(0, 3.264, 0, 3.705 * s, 3.813, 0, 1.712, 0.797, Y);
-  if (d) {
-    ball(0, 3.783, 2.105, 0.899, 0.726, 1.047, K, d > 1 ? mkR : 6);
-    f(0, 3.838, 2.907, 0, 3.481, 3.768, 0.679, 0.384, Y);
-    for (let s of sides) {
-      defer(1, 214, () => ball(s * 0.739, 3.835, 2.495, 0.21, 0.215, 0.196, W, 10));
-      for (let i = 0; i < 9; i++) defer(2, 12, () => f(s * (1.137 + 0.279 * i), 3.551 + i * 0.043, 0.574, s * (0.893 + 0.341 * i), 3.469 + 0.061 * i, -1.76, 0.368, 0.515, pal[i % 6]));
-    }
-    bronze(0, 4.019, 0, 2.784, gilt, "dress", { "-1": [[-0.219, 0.897, 0], [-0.19, 1.115, 0.13]], "1": [[0.296, 0.713, 0.01], [0.241, 0.57, 0.119]] }, d === 1);
-    ball(-0.554, 7.178, 0.353, 0.412, 0.206, 0.175, R, d > 1 ? mkR : 5);
-    for (let i of sides) f(-0.571, 7.123, 0.345, -0.614, 7.457, 0.347 + i * 0.464, 0.226, 0.091, gilt);
-  } else course(0, 0, 7.363, 0.816, 0.216, gilt, 7, 3.96);
-  for (let i = 0; i < 8; i++) {
-    let p = i % 2 === 0;
-    defer(0, 12, () => b(14.773 - i * 0.276, -0.17, (i - 4) * 1.48, p ? 3.149 : 0.43, 1.364, p ? 0.464 : 2.713, p ? W : K));
-  }
-  for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) defer(0, 12, () => b(12.287 + j * 0.844, -0.131, (i - 2.5) * 0.908, 0.833, 0.162, 0.895, (j + i) % 2 ? W : K));
-  fill();
-}
+// Queen Califia's Magical Circle: Niki de Saint Phalle’s sculpture court in Escondido: a wavy mosaic wall with a serpent body and great serpent heads, a black and white mosaic entrance, bright totem poles, and in the middle the golden queen standing on a many-colored bird.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const site = {
+  id: 'queen_califia_s_magical_circle',
+  title: 'Queen Califia\'s Magical Circle',
+  anchor: [-117.0628499,33.0801976],
+  heading: 0,
+  description: 'Niki de Saint Phalle’s sculpture court in Escondido: a wavy mosaic wall with a serpent body and great serpent heads, a black and white mosaic entrance, bright totem poles, and in the middle the golden queen standing on a many-colored bird.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  ground: false,
+  tone: { wall: 'b9b2a6', roof: '3f7d4a' },
+  mat: { wall: 'plaster_lime', roof: 'tile_glazed' },
+  masses: [],
+  parts: [
+    {
+      t: 'wall',
+      path: [[-5.3,16.32],[-9.81,13.5],[-14.12,10.26],[-15.61,5.07],[-17.72,0],[-15.38,-5],[-14.5,-10.53],[-9.41,-12.95],[-5.58,-17.17],[0,-15.91],[5.59,-17.21],[9.35,-12.87],[14.61,-10.62],[15.21,-4.94],[17.94,0],[15.36,4.99],[14.35,10.43],[9.63,13.26],[5.4,16.62]],
+      thick: 0.8,
+      h: 1.5,
+      color: 'b9b2a6'
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [0,0],
+      y: 1.35,
+      h: 1.2,
+      tall: 1.2,
+      color: '3f7d4a',
+      detail: 0.5,
+      shapes: [
+        {
+          limb: [[-5.3,0.45,16.32,0.5],[-7.23,0.6234404733750947,14.19,0.5],[-9.81,0.5427902469278636,13.5,0.5],[-12.75,0.32620209134688466,12.75,0.5],[-14.12,0.29097816197037246,10.26,0.5]]
+        }
+      ]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [0,0],
+      y: 1.35,
+      h: 1.2,
+      tall: 1.2,
+      color: 'b0392e',
+      detail: 0.5,
+      shapes: [
+        {
+          limb: [[-14.12,0.29097816197037246,10.26,0.5],[-14.28,0.4887215978558068,7.28,0.5],[-15.61,0.6297378021674289,5.07,0.5],[-17.66,0.5074377052228833,2.8,0.5],[-17.72,0.30099123556458235,0,0.5],[-16.02,0.31284295489457425,-2.54,0.5]]
+        }
+      ]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [0,0],
+      y: 1.35,
+      h: 1.2,
+      tall: 1.2,
+      color: 'd9b23a',
+      detail: 0.5,
+      shapes: [
+        {
+          limb: [[-16.02,0.30099123556458235,-2.54,0.5],[-15.38,0.31284295489457425,-5,0.5],[-15.74,0.5256300666287954,-8.02,0.5],[-14.5,0.6276189535694304,-10.53,0.5],[-11.64,0.4693956574138996,-11.64,0.5]]
+        }
+      ]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [0,0],
+      y: 1.35,
+      h: 1.2,
+      tall: 1.2,
+      color: '2f62a8',
+      detail: 0.5,
+      shapes: [
+        {
+          limb: [[-11.64,0.4693956574138996,-11.64,0.5],[-9.41,0.28275767770781346,-12.95,0.5],[-7.9,0.3411300919668689,-15.5,0.5],[-5.58,0.5589971765495282,-17.17,0.5],[-2.62,0.6171831421339032,-16.55,0.5],[0,0.43044541282366566,-15.91,0.5]]
+        }
+      ]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [0,0],
+      y: 1.35,
+      h: 1.2,
+      tall: 1.2,
+      color: 'c77a8a',
+      detail: 0.5,
+      shapes: [
+        {
+          limb: [[0,0.6171831421339032,-15.91,0.5],[2.67,0.43044541282366566,-16.88,0.5],[5.59,0.27235519953828313,-17.21,0.5],[7.75,0.3745150351068184,-15.2,0.5],[9.35,0.5872605210863285,-12.87,0.5]]
+        }
+      ]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [0,0],
+      y: 1.35,
+      h: 1.2,
+      tall: 1.2,
+      color: '3f7d4a',
+      detail: 0.5,
+      shapes: [
+        {
+          limb: [[9.35,0.5872605210863285,-12.87,0.5],[11.87,0.5989190221071682,-11.87,0.5],[14.61,0.39241080686084434,-10.62,0.5],[15.47,0.27027089448051345,-7.88,0.5],[15.21,0.41143454274674085,-4.94,0.5],[16.29,0.6090966762382495,-2.58,0.5]]
+        }
+      ]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [0,0],
+      y: 1.35,
+      h: 1.2,
+      tall: 1.2,
+      color: 'b0392e',
+      detail: 0.5,
+      shapes: [
+        {
+          limb: [[16.29,0.41143454274674085,-2.58,0.5],[17.94,0.6090966762382495,0,0.5],[17.43,0.5736818063168531,2.76,0.5],[15.36,0.3570728003856132,4.99,0.5],[14.47,0.27660235959472307,7.37,0.5]]
+        }
+      ]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [0,0],
+      y: 1.35,
+      h: 1.2,
+      tall: 1.2,
+      color: 'd9b23a',
+      detail: 0.5,
+      shapes: [
+        {
+          limb: [[14.47,0.27660235959472307,7.37,0.5],[14.35,0.4501598682250292,10.43,0.5],[12.63,0.6234831695311358,12.63,0.5],[9.63,0.5426532210462898,13.26,0.5],[7.28,0.3260860866652193,14.3,0.5],[5.4,0.29105312561902463,16.62,0.5]]
+        }
+      ]
+    },
+    {
+      t: 'rods',
+      near: 1,
+      color: '3f7d4a',
+      lines: [
+        [[-5.3,1.6,16.32],[-7.23,1.6,14.19],0.34],
+        [[-7.23,1.6,14.19],[-9.81,1.6,13.5],0.34],
+        [[-9.81,1.6,13.5],[-12.75,1.6,12.75],0.34],
+        [[-12.75,1.6,12.75],[-14.12,1.6,10.26],0.34],
+        [[-14.12,1.6,10.26],[-14.28,1.6,7.28],0.34],
+        [[-14.28,1.6,7.28],[-15.61,1.6,5.07],0.34],
+        [[-15.61,1.6,5.07],[-17.66,1.6,2.8],0.34],
+        [[-17.66,1.6,2.8],[-17.72,1.6,0],0.34],
+        [[-17.72,1.6,0],[-16.02,1.6,-2.54],0.34],
+        [[-16.02,1.6,-2.54],[-15.38,1.6,-5],0.34],
+        [[-15.38,1.6,-5],[-15.74,1.6,-8.02],0.34],
+        [[-15.74,1.6,-8.02],[-14.5,1.6,-10.53],0.34],
+        [[-14.5,1.6,-10.53],[-11.64,1.6,-11.64],0.34],
+        [[-11.64,1.6,-11.64],[-9.41,1.6,-12.95],0.34],
+        [[-9.41,1.6,-12.95],[-7.9,1.6,-15.5],0.34],
+        [[-7.9,1.6,-15.5],[-5.58,1.6,-17.17],0.34],
+        [[-5.58,1.6,-17.17],[-2.62,1.6,-16.55],0.34],
+        [[-2.62,1.6,-16.55],[0,1.6,-15.91],0.34],
+        [[0,1.6,-15.91],[2.67,1.6,-16.88],0.34],
+        [[2.67,1.6,-16.88],[5.59,1.6,-17.21],0.34],
+        [[5.59,1.6,-17.21],[7.75,1.6,-15.2],0.34],
+        [[7.75,1.6,-15.2],[9.35,1.6,-12.87],0.34],
+        [[9.35,1.6,-12.87],[11.87,1.6,-11.87],0.34],
+        [[11.87,1.6,-11.87],[14.61,1.6,-10.62],0.34],
+        [[14.61,1.6,-10.62],[15.47,1.6,-7.88],0.34],
+        [[15.47,1.6,-7.88],[15.21,1.6,-4.94],0.34],
+        [[15.21,1.6,-4.94],[16.29,1.6,-2.58],0.34],
+        [[16.29,1.6,-2.58],[17.94,1.6,0],0.34],
+        [[17.94,1.6,0],[17.43,1.6,2.76],0.34],
+        [[17.43,1.6,2.76],[15.36,1.6,4.99],0.34],
+        [[15.36,1.6,4.99],[14.47,1.6,7.37],0.34],
+        [[14.47,1.6,7.37],[14.35,1.6,10.43],0.34],
+        [[14.35,1.6,10.43],[12.63,1.6,12.63],0.34],
+        [[12.63,1.6,12.63],[9.63,1.6,13.26],0.34],
+        [[9.63,1.6,13.26],[7.28,1.6,14.3],0.34],
+        [[7.28,1.6,14.3],[5.4,1.6,16.62],0.34]
+      ]
+    },
+    {
+      t: 'sculpt',
+      at: [-5.3,16.32],
+      y: 1.1,
+      h: 3,
+      color: 'b0392e',
+      deg: 0,
+      detail: 0.5,
+      shapes: [
+        { limb: [[0,0,-0.4,0.75],[0,1.5,0.1,0.65]] },
+        { ball: [0,2.1,0.45], r: [0.85,0.55,1.15] },
+        { ball: [0,1.55,0.7], r: [0.65,0.3,0.95], k: 0.05, color: 'b0392e' },
+        { box: [0,1.82,1.4], size: [1.1,0.2,0.9], color: 'b0392e', round: 0.05 },
+        { ball: [0.5,2.55,0.6], r: 0.24, color: 'e6e3da', mirror: true }
+      ]
+    },
+    {
+      t: 'sculpt',
+      at: [5.4,16.62],
+      y: 1.1,
+      h: 3,
+      color: '3f7d4a',
+      deg: 0,
+      detail: 0.5,
+      shapes: [
+        { limb: [[0,0,-0.4,0.75],[0,1.5,0.1,0.65]] },
+        { ball: [0,2.1,0.45], r: [0.85,0.55,1.15] },
+        { ball: [0,1.55,0.7], r: [0.65,0.3,0.95], k: 0.05, color: '3f7d4a' },
+        { box: [0,1.82,1.4], size: [1.1,0.2,0.9], color: 'b0392e', round: 0.05 },
+        { ball: [0.5,2.55,0.6], r: 0.24, color: 'e6e3da', mirror: true }
+      ]
+    },
+    {
+      t: 'boxes',
+      color: 'e6e3da',
+      at: [[-4.2,0,13,3.4,2.1,0.45,90],[4.2,0,13,3.4,2.1,0.45,90],[-1.9,0,14.2,2.8,2.1,0.45,0],[2.6,0,11.6,2.8,2.1,0.45,0]]
+    },
+    {
+      t: 'boxes',
+      near: 1,
+      color: '232325',
+      at: [[-4.47,0.73,14.4,0.64,0.44,0.04,90],[-3.93,1.66,12.04,0.62,0.45,0.04,90],[-4.47,0.62,12.02,0.54,0.29,0.04,90],[-3.93,0.77,14.21,0.33,0.42,0.04,90],[-4.47,0.61,12.95,0.54,0.42,0.04,90],[-3.93,0.35,14.07,0.31,0.24,0.04,90],[-4.47,1.07,12.46,0.56,0.44,0.04,90],[-3.93,1.3,14.24,0.38,0.28,0.04,90],[-4.47,1.61,12.27,0.32,0.34,0.04,90],[-3.93,0.12,11.77,0.5,0.49,0.04,90],[-4.47,0.56,14.04,0.5,0.47,0.04,90],[-3.93,1.67,12.41,0.61,0.28,0.04,90],[-4.47,1.53,13.89,0.42,0.38,0.04,90],[-3.93,0.53,12.3,0.54,0.45,0.04,90],[-4.47,1.39,11.75,0.36,0.34,0.04,90],[-3.93,1.2,14.15,0.32,0.22,0.04,90],[-4.47,0.5,13.13,0.61,0.42,0.04,90],[-3.93,0.14,12,0.46,0.42,0.04,90],[3.93,0.85,13.39,0.54,0.21,0.04,90],[4.47,0.19,12.78,0.34,0.37,0.04,90],[3.93,0.32,11.77,0.51,0.27,0.04,90],[4.47,1.4,12.73,0.32,0.42,0.04,90],[3.93,0.79,11.66,0.47,0.37,0.04,90],[4.47,0.17,13.3,0.34,0.41,0.04,90],[3.93,0.9,11.89,0.27,0.21,0.04,90],[4.47,0.4,14.32,0.56,0.29,0.04,90],[3.93,0.8,13.55,0.61,0.31,0.04,90],[4.47,0.8,11.85,0.32,0.4,0.04,90],[3.93,0.93,12.33,0.5,0.36,0.04,90],[4.47,1.26,12.86,0.37,0.3,0.04,90],[3.93,0.51,12.35,0.3,0.5,0.04,90],[4.47,0.26,14.11,0.43,0.45,0.04,90],[3.93,0.13,13.23,0.4,0.42,0.04,90],[4.47,1.6,13.94,0.58,0.47,0.04,90],[3.93,0.18,13.03,0.28,0.4,0.04,90],[4.47,0.37,13.86,0.57,0.22,0.04,90],[-2.31,1.32,13.93,0.58,0.25,0.04,0],[-2.26,0.15,14.47,0.26,0.32,0.04,0],[-2.63,0.4,13.93,0.29,0.44,0.04,0],[-2.57,1.22,14.47,0.44,0.48,0.04,0],[-2.64,0.95,13.93,0.63,0.3,0.04,0],[-2.64,1.65,14.47,0.44,0.45,0.04,0],[-1.14,1.42,13.93,0.4,0.29,0.04,0],[-1.29,1.14,14.47,0.62,0.49,0.04,0],[-2.17,0.96,13.93,0.29,0.4,0.04,0],[-2.27,0.97,14.47,0.32,0.26,0.04,0],[-1.42,1.42,13.93,0.6,0.28,0.04,0],[-2.44,0.57,14.47,0.38,0.42,0.04,0],[-1.64,0.93,13.93,0.65,0.49,0.04,0],[-2.99,1.61,14.47,0.26,0.44,0.04,0],[-2.45,1.36,13.93,0.44,0.24,0.04,0],[-1.02,1.48,14.47,0.26,0.23,0.04,0],[-2.47,1.66,13.93,0.51,0.48,0.04,0],[-2.91,1.57,14.47,0.51,0.3,0.04,0],[3.32,1.65,11.33,0.41,0.43,0.04,0],[2.22,0.94,11.87,0.65,0.4,0.04,0],[2.05,0.17,11.33,0.4,0.49,0.04,0],[1.9,1.03,11.87,0.45,0.35,0.04,0],[2.16,1.23,11.33,0.44,0.37,0.04,0],[3.34,0.56,11.87,0.63,0.23,0.04,0],[1.81,0.15,11.33,0.32,0.22,0.04,0],[3.64,1.18,11.87,0.64,0.29,0.04,0],[3.37,0.53,11.33,0.26,0.21,0.04,0],[3.06,1.41,11.87,0.28,0.24,0.04,0],[3.66,1.54,11.33,0.42,0.29,0.04,0],[1.64,1.66,11.87,0.6,0.31,0.04,0],[2.21,1.4,11.33,0.56,0.43,0.04,0],[2.21,1.61,11.87,0.27,0.45,0.04,0],[3.66,0.16,11.33,0.4,0.39,0.04,0],[3.37,0.32,11.87,0.38,0.37,0.04,0],[3.6,0.84,11.33,0.6,0.29,0.04,0],[1.51,1.07,11.87,0.49,0.3,0.04,0]]
+    },
+    { t: 'box', at: [-1.8,0,-1.2], size: [1,3,1], color: '2f62a8' },
+    { t: 'box', at: [1.8,0,-1.2], size: [1,3,1], color: 'd9b23a' },
+    { t: 'box', at: [-1.8,0,1.4], size: [1,3,1], color: 'b0392e' },
+    { t: 'box', at: [1.8,0,1.4], size: [1,3,1], color: '3f7d4a' },
+    {
+      t: 'sculpt',
+      at: [0,0],
+      y: 2.7,
+      h: 3.6,
+      color: '3f7d4a',
+      detail: 0.7,
+      shapes: [
+        { ball: [0,1.1,-0.1], r: [1.7,1.15,1.9] },
+        { ball: [0,1.3,1.3], r: [0.9,0.9,0.8], color: 'e6e3da', k: 0.15 },
+        { limb: [[0,1.6,1.3,0.65],[0,2.7,1.8,0.5]], color: '3f7d4a' },
+        { ball: [0,3,1.9], r: [0.6,0.55,0.65], color: 'b0392e', k: 0.1 },
+        { limb: [[0,3,2.3,0.3],[0,2.7,2.9,0.06]], color: 'd9b23a', k: 0.02 },
+        { limb: [[1.3,1.2,0,0.55],[2.6,2.2,-0.1,0.45],[3.3,3.1,-0.2,0.15]], color: '2f62a8', mirror: true },
+        { ball: [2.2,1.5,-0.1], r: [1,0.75,0.25], turn: [0,0,35], color: 'd9b23a', mirror: true, k: 0.1 },
+        { limb: [[0,1.1,-1.6,0.6],[0,1.7,-2.8,0.15]], color: 'b0392e' }
+      ]
+    },
+    {
+      t: 'statue',
+      at: [0,-0.2],
+      y: 5.2,
+      h: 2.8,
+      pedestal: [0,0],
+      kind: 'person',
+      pose: 'stand',
+      wear: 'dress',
+      woman: true,
+      arms: ["down","raise"],
+      hair: 'bun',
+      color: 'c9a227'
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [-0.75,-0.2],
+      y: 7.9,
+      h: 0.7,
+      color: '232325',
+      shapes: [{"ball":[0,0.2,0],"r":[0.18,0.16,0.34]},{"limb":[[0.1,0.25,0,0.09],[0.6,0.55,0,0.04]],"mirror":true}]
+    },
+    { t: 'box', at: [-10,0,3], size: [0.56,4.2,0.56], color: 'd9b23a' },
+    {
+      t: 'boxes',
+      near: 1,
+      color: '232325',
+      at: [[-10,0.6,3,0.72,0.6,0.72,45],[-10,1.8,3,0.72,0.6,0.72,45],[-10,3,3,0.72,0.6,0.72,45]]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [-10,3],
+      y: 4.1000000000000005,
+      h: 1.2,
+      color: 'd9b23a',
+      detail: 0.6,
+      shapes: [
+        { ball: [0,0.35,0], r: [0.5,0.35,0.3] },
+        { limb: [[0,0.5,0,0.18],[0,1,0.1,0.22]], color: '232325' },
+        { limb: [[0.3,0.4,0,0.14],[0.95,0.6,0,0.05]], mirror: true }
+      ]
+    },
+    { t: 'box', at: [9,0,5], size: [0.56,4.8,0.56], color: '232325' },
+    {
+      t: 'boxes',
+      near: 1,
+      color: 'e6e3da',
+      at: [[9,0.69,5,0.72,0.69,0.72,45],[9,2.06,5,0.72,0.69,0.72,45],[9,3.43,5,0.72,0.69,0.72,45]]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [9,5],
+      y: 4.7,
+      h: 1.2,
+      color: 'e6e3da',
+      detail: 0.6,
+      shapes: [
+        { ball: [0,0.4,0], r: [0.36,0.45,0.3] },
+        { limb: [[0.25,0.7,0,0.12],[0.75,0.9,0,0.09],[0.75,1.25,0,0.03]], mirror: true, color: '232325' }
+      ]
+    },
+    { t: 'box', at: [-11,0,-5], size: [0.56,5.4,0.56], color: 'b0392e' },
+    {
+      t: 'boxes',
+      near: 1,
+      color: 'e6e3da',
+      at: [[-11,0.77,-5,0.72,0.77,0.72,45],[-11,2.31,-5,0.72,0.77,0.72,45],[-11,3.86,-5,0.72,0.77,0.72,45]]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [-11,-5],
+      y: 5.300000000000001,
+      h: 1.2,
+      color: 'b0392e',
+      detail: 0.6,
+      shapes: [
+        { ball: [0,0.35,0], r: [0.5,0.35,0.3] },
+        { limb: [[0,0.5,0,0.18],[0,1,0.1,0.22]], color: 'e6e3da' },
+        { limb: [[0.3,0.4,0,0.14],[0.95,0.6,0,0.05]], mirror: true }
+      ]
+    },
+    { t: 'box', at: [10,0,-6], size: [0.56,4.2,0.56], color: '2f62a8' },
+    {
+      t: 'boxes',
+      near: 1,
+      color: 'd9b23a',
+      at: [[10,0.6,-6,0.72,0.6,0.72,45],[10,1.8,-6,0.72,0.6,0.72,45],[10,3,-6,0.72,0.6,0.72,45]]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [10,-6],
+      y: 4.1000000000000005,
+      h: 1.2,
+      color: 'e6e3da',
+      detail: 0.6,
+      shapes: [
+        { ball: [0,0.4,0], r: [0.36,0.45,0.3] },
+        { limb: [[0.25,0.7,0,0.12],[0.75,0.9,0,0.09],[0.75,1.25,0,0.03]], mirror: true, color: '232325' }
+      ]
+    },
+    { t: 'box', at: [-5,0,-11], size: [0.56,4.8,0.56], color: 'e6e3da' },
+    {
+      t: 'boxes',
+      near: 1,
+      color: '232325',
+      at: [[-5,0.69,-11,0.72,0.69,0.72,45],[-5,2.06,-11,0.72,0.69,0.72,45],[-5,3.43,-11,0.72,0.69,0.72,45]]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [-5,-11],
+      y: 4.7,
+      h: 1.2,
+      color: 'e6e3da',
+      detail: 0.6,
+      shapes: [
+        { ball: [0,0.35,0], r: [0.5,0.35,0.3] },
+        { limb: [[0,0.5,0,0.18],[0,1,0.1,0.22]], color: '232325' },
+        { limb: [[0.3,0.4,0,0.14],[0.95,0.6,0,0.05]], mirror: true }
+      ]
+    },
+    { t: 'box', at: [5,0,-11.5], size: [0.56,5.4,0.56], color: '3f7d4a' },
+    {
+      t: 'boxes',
+      near: 1,
+      color: 'b0392e',
+      at: [[5,0.77,-11.5,0.72,0.77,0.72,45],[5,2.31,-11.5,0.72,0.77,0.72,45],[5,3.86,-11.5,0.72,0.77,0.72,45]]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [5,-11.5],
+      y: 5.300000000000001,
+      h: 1.2,
+      color: 'e6e3da',
+      detail: 0.6,
+      shapes: [
+        { ball: [0,0.4,0], r: [0.36,0.45,0.3] },
+        { limb: [[0.25,0.7,0,0.12],[0.75,0.9,0,0.09],[0.75,1.25,0,0.03]], mirror: true, color: '232325' }
+      ]
+    },
+    { t: 'box', at: [-8,0,9], size: [0.56,4.2,0.56], color: 'c77a8a' },
+    {
+      t: 'boxes',
+      near: 1,
+      color: '2f62a8',
+      at: [[-8,0.6,9,0.72,0.6,0.72,45],[-8,1.8,9,0.72,0.6,0.72,45],[-8,3,9,0.72,0.6,0.72,45]]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [-8,9],
+      y: 4.1000000000000005,
+      h: 1.2,
+      color: 'c77a8a',
+      detail: 0.6,
+      shapes: [
+        { ball: [0,0.35,0], r: [0.5,0.35,0.3] },
+        { limb: [[0,0.5,0,0.18],[0,1,0.1,0.22]], color: '2f62a8' },
+        { limb: [[0.3,0.4,0,0.14],[0.95,0.6,0,0.05]], mirror: true }
+      ]
+    },
+    { t: 'box', at: [12,0,0], size: [0.56,4.8,0.56], color: 'b0392e' },
+    {
+      t: 'boxes',
+      near: 1,
+      color: 'd9b23a',
+      at: [[12,0.69,0,0.72,0.69,0.72,45],[12,2.06,0,0.72,0.69,0.72,45],[12,3.43,0,0.72,0.69,0.72,45]]
+    },
+    {
+      t: 'sculpt',
+      near: 1,
+      at: [12,0],
+      y: 4.7,
+      h: 1.2,
+      color: 'e6e3da',
+      detail: 0.6,
+      shapes: [
+        { ball: [0,0.4,0], r: [0.36,0.45,0.3] },
+        { limb: [[0.25,0.7,0,0.12],[0.75,0.9,0,0.09],[0.75,1.25,0,0.03]], mirror: true, color: '232325' }
+      ]
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

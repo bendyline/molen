@@ -1,11 +1,7 @@
 # Sutter's Mill
 
-Long Gold Rush replica sawmill with exposed bent frames, deck timbers, an upper saw rig and a low water race.
+The replica of Sutter's sawmill at Coloma, where gold was found in 1848: an open two-level frame of heavy timbers under a long shingled gable roof, with long log ramps running down from the sawing deck.
 
-Qualla sutters-mill-wk. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qf/sutters_mill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sutters_mill`.
-
-## Exterior revision
-
-Open-sided timber shed on posts. A broad timber stair leads up between diagonal handrails to the working platform. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qf/sutters_mill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sutters_mill`.

@@ -1,7 +1,7 @@
 # Narusawa Ice Cave
 
-Dark timber ground floor, light plaster and diagonal bracing in the gables. The pale metal roof turns through a right angle at the main entry and has a small dormer.
+The entrance house of the Narusawa Ice Cave: a dark timber shop and ticket hall under two steep pale metal roofs meeting at a right angle, cream plaster gables crossed by dark braces, a small dormer at the valley and a railed wooden deck with the entrance sign.
 
-Qualla narusawa-ice-cave-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/narusawa_ice_cave/models/generate.mjs`, then import and rebuild runtime levels with `--ids=narusawa_ice_cave`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/narusawa_ice_cave/models/generate.mjs`, then import and rebuild runtime levels with `--ids=narusawa_ice_cave`.

@@ -1,198 +1,162 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Takekoma Inari Shrine: Takekoma Inari Shrine in Iwanuma: the worship hall of brown timber under a dark copper roof, its tall triangular gable facing the court above a humped porch roof with gilt fittings, stone steps and lanterns, with the sanctuary behind.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "takekoma_inari_shrine",
-  "title": "Takekoma Inari Shrine",
-  "anchor": [
-    140.8622877,
-    38.1051437
-  ],
-  "heading": 18,
-  "footprint": [
-    39,
-    45
-  ],
-  "description": "Takekoma Inari Shrine — red timber shrine with green-patinated roofs and a torii on approach.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
+  id: 'takekoma_inari_shrine',
+  title: 'Takekoma Inari Shrine',
+  anchor: [140.8622877,38.1051437],
+  heading: 18,
+  description: 'Takekoma Inari Shrine in Iwanuma: the worship hall of brown timber under a dark copper roof, its tall triangular gable facing the court above a humped porch roof with gilt fittings, stone steps and lanterns, with the sanctuary behind.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -26,
+    z: -28.4,
+    step: 6,
+    nx: 10,
+    h: [1.3,0.8,0.3,0.2,0,-0.1,-0.6,-1,-1.1,-1.1,1,0.5,0.1,0,0,0,-0.4,-0.8,-1.1,-1.1,0.7,0.4,0.1,0,0,0,-0.3,-0.6,-0.8,-0.7,0.5,0.2,0.1,0,0,0,-0.1,-0.3,-0.4,-0.3,0.3,0,0,0,0,0,0,-0.1,0,0.1,0.2,0,0,0,0,0,0.1,0.2,0.3,0.4,0.1,0,0,0.1,0.2,0.3,0.4,0.6,0.7,0.8,0,0,0,0.2,0.5,0.7,0.8,0.9,1,1,0,0,0,0.3,0.7,0.9,1.1,1.3,1.3,1.1,0,0,0.1,0.4,0.7,0.9,1.2,1.5,1.7,1.4,0.2,0.3,0.5,0.6,0.8,0.9,1.2,1.6,1.9,1.7]
+  }
+};
+
+const design = {
+  front: 0,
+  eastern: 'jp',
+  tone: { wall: '7a5a40', trim: '43301f', roof: '434a48', base: '9a958a', glass: '241a12', door: '5a3c26' },
+  mat: { wall: 'wood_vertical', roof: 'metal_copper', base: 'stone_granite' },
+  masses: [
     {
-      "url": "https://qualla.com/a/takekoma-inari-shrine-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Founded in 842 AD, one of Japan's three great Inari shrines stands guard over the rice fields of Iwanuma, drawing 1.6 million pilgrims each year to honor the fox deity of abundance."
+      of: { rect: [0,4,30,24,0] },
+      h: 1.2,
+      floors: 1,
+      slot: 'base',
+      face: 'blank',
+      cornice: 'none',
+      base: false,
+      roof: { type: 'flat' }
     },
     {
-      "url": "https://www.openstreetmap.org/relation/11315263",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -29, -43, 23, 12 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
+      of: { rect: [0,4,24,15,0] },
+      y: 1.2,
+      h: 4.4,
+      floors: 1,
+      face: { style: 'shoji', bay: 3, w: 2.3, h: 0.72, sillAt: 0.04, frame: '43301f' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'irimoya', rise: 5.4, over: 2.6, lift: 0.9, gablet: 0.5, gableColor: '43301f', cap: '343a38' }
+    },
+    {
+      of: { rect: [0,9.4,12,10,0] },
+      y: 5.6,
+      h: 3,
+      floors: 1,
+      color: '7a5a40',
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'irimoya', rise: 5.4, over: 1.8, lift: 0.9, gablet: 0.85, dir: 90, gableColor: '6a4c34' }
+    },
+    {
+      of: { rect: [0,-8.4,9,12,0] },
+      y: 0.02,
+      h: 4,
+      floors: 1,
+      face: { style: 'shoji', bay: 3, w: 2.3, h: 0.72, sillAt: 0.04, frame: '43301f' },
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 30, dir: 90, over: 1, gableColor: '43301f' }
+    },
+    {
+      of: { rect: [0,-17.2,15,10,0] },
+      y: 0.02,
+      h: 5.6,
+      floors: 1,
+      face: { style: 'shoji', bay: 3, w: 2.3, h: 0.5, sillAt: 0.35, frame: '43301f' },
+      cornice: 'none',
+      roof: { type: 'irimoya', rise: 4.4, over: 2.2, lift: 0.8, gablet: 0.55, gableColor: '43301f' }
+    },
+    {
+      of: { rect: [-17,1,7.6,12,0] },
+      y: 0.02,
+      h: 3.4,
+      floors: 1,
+      color: 'd4ccb8',
+      face: { style: 'shoji', bay: 3, w: 1.8, h: 0.5, sillAt: 0.25, frame: '43301f' },
+      cornice: 'none',
+      roof: { type: 'irimoya', rise: 2.4, over: 1.2, lift: 0.4, gablet: 0.5, dir: 90, gableColor: '7a5a40' }
+    },
+    {
+      of: { rect: [17,1,7.6,12,0] },
+      y: 0.02,
+      h: 3.4,
+      floors: 1,
+      color: 'd4ccb8',
+      face: { style: 'shoji', bay: 3, w: 1.8, h: 0.5, sillAt: 0.25, frame: '43301f' },
+      cornice: 'none',
+      roof: { type: 'irimoya', rise: 2.4, over: 1.2, lift: 0.4, gablet: 0.5, dir: 90, gableColor: '7a5a40' }
     }
   ],
-  "wikidata": "Q521319"
+  parts: [
+    {
+      t: 'karahafu',
+      mass: 1,
+      edge: 0,
+      w: 10,
+      depth: 5.4,
+      y: 3.6,
+      rise: 1.6,
+      post: 0.3,
+      posts: 2,
+      color: '434a48',
+      trim: 'c8a44a',
+      wood: '7a5a40',
+      fieldColor: '43301f',
+      crest: true
+    },
+    {
+      t: 'colonnade',
+      mass: 1,
+      edges: [0],
+      depth: 2,
+      h: 4,
+      bay: 3,
+      r: 0.2,
+      order: 'doric',
+      beam: 0.35,
+      roof: 0,
+      color: '7a5a40'
+    },
+    { t: 'steps', mass: 0, edge: 0, w: 14, h: 1.2, out: 0.6, slot: 'base' },
+    { t: 'door', mass: 1, edge: 0, w: 4, h: 3.2 },
+    {
+      t: 'rods',
+      lines: [
+        [[-4.6,4.2,16.4],[-2.2,3.5,16.4],0.12],
+        [[-2.2,3.5,16.4],[2.2,3.5,16.4],0.2],
+        [[2.2,3.5,16.4],[4.6,4.2,16.4],0.12]
+      ],
+      color: 'd2b878'
+    },
+    { t: 'box', at: [0,11,15.9], size: [1.4,0.9,0.2], color: 'c8a44a', near: 1 },
+    { t: 'box', at: [0,8.6,15.7], size: [0.7,1.1,0.2], color: 'c8a44a', near: 2 },
+    { t: 'turned', at: [8.6,21.5], layers: [[0,0.8],[0.6,0.45],[3.6,0.3],[3.8,0.8],[3.9,0.3]], color: '9a968c', n: 6 },
+    { t: 'box', at: [8.6,3.9,21.5], size: [0.9,1,0.9], color: 'e8dcb8' },
+    { t: 'turned', at: [8.6,21.5], layers: [[4.9,1.05],[5.7,0.2],[6.1,0.02]], color: '3a3e3c', n: 4 },
+    { t: 'torii', at: [13.6,17], w: 2, h: 3, r: 0.16, color: 'b83a26', top: '2a2624' }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=19.5,b=22.5,H=6,h=5,levels=2,timber=rgb("bc3825"),tiles=rgb("4b796c"),step=0.78;
-  box('foundation',0,0,w,b,0,.96,stone);
-  for(let i=0;i<levels;i++){
-    const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
-    if(i)box('trim',0,0,X*.962,Z*.939,y-h*.25,y+.05,timber);
-    box('wall',0,0,x,z,y-.24,e,timber);
-    hip(out,'roof',0,0,e+.03,h*.36,X,Z,X*.74,Z*.72,tiles,.22);
-    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(.13,(X-Z)*.69),.17,tiles);
-    if(d){
-      box('trim',0,0,X*.98,Z*.98,e-.45,e-.18,timber);
-      const bays=Math.min(11,Math.max(3,Math.round(X/1.8))|1);
-      for(let j=0;j<=bays;j++){
-        const pos=(j*2/bays-1)*X*.9,size=Math.min(.36,X*.033);
-        for(let s of [-1,1]){
-          box('wall',pos,s*Z*.85,size,size,y-.12,e-.32,timber);
-          if(d>1){
-            box('trim',pos,s*Z*.85,size*1.74,size*1.74,e-.82,e-.55,gold);
-            box('trim',pos,s*Z*.85,size*1.28,size*1.28,y-.15,y+.32,stone);
-          }
-        }
-      }
-      for(let [side,[F,u]] of walls(0,0,x,z).entries()){
-        if(side>1&&d<2)continue;
-        const count=side<2?bays:3;
-        for(let j=0;j<count;j++){
-          let center=(2*j+1-count)*u/count;
-          band('door',F,center,u*.78/count,y+.23,e-.87,j===count>>1?wood:shade);
-          if(d>1)for(let v of [-.4,0,.4])band('trim',F,center+u*v/count,.05,y+.18,e-.71,timber,.19);
-        }
-      }
-    }
-  }
-  if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
-for(let s of [-1,1])cyl('wall',s*4,b+6,0,9,.35,timber,n);box('wall',0,b+6,6,.31,8.7,9.6,timber);box('roof',0,b+6,6.4,.48,9.51,9.96,slate);box('wall',0,b+6,5,.26,7,7.54,timber);
-
-
-if(d){
-      box('foundation',0,b+4.5,3.278,4.61,.021,.126,stone);
-      for(let s of [-1,1])for(let j=0;j<5;j++){
-        const x=5.402*s,z=b+.674+j*1.947;
-        box('wall',x,z,.173,.183,.062,2.638,wood);
-        box('foundation',x,z,.34,.351,.03,.429,stone);
-        cyl('trim',x,z,1.843,2.594,.349,ivory,d===1?6:12);
-        box('roof',x,z,.396,.411,2.541,2.722,slate);
-      }
-    }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

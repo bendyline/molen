@@ -1,11 +1,7 @@
 # Schönhausen Palace
 
-Schönhausen Palace — pale Baroque range with an oval central projection and hipped end bays.
+Schönhausen Palace in Berlin-Pankow: a pale apricot baroque palace of three storeys under a red tiled hipped roof, with a slightly projecting three-bay centre of tall round-headed windows over arched doors and a cartouche at the eaves.
 
-Qualla schonhausen-palace-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/schonhausen_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=schonhausen_palace`.
-
-## Exterior revision
-
-Warm pale walls, repeated dark glazing, terracotta roof and a light eaves line. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/schonhausen_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=schonhausen_palace`.

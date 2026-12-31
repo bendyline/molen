@@ -1,11 +1,7 @@
 # East Azerbaijan Governance Palace
 
-East Azerbaijan Governance Palace — postwar provincial office with a long rhythmic front, taller central entry and short returns.
+The governor’s palace of East Azerbaijan in Tabriz: long cream two-storey wings with tall windows between pilasters, a tall rectangular entrance frame faced in blue patterned tile with a carved wooden door and balcony, and a slender cream tower at the right.
 
-Qualla east-azerbaijan-governance-palace-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tn/tnb/east_azerbaijan_governance_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=east_azerbaijan_governance_palace`.
-
-## Exterior revision
-
-A broad cream government facade surrounds a tall blue patterned rectangular entrance frame, dark wood doors and a narrow projecting canopy. A pale vertical tower rises at one side. Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tn/tnb/east_azerbaijan_governance_palace/models/generate.mjs`, then import and rebuild runtime levels with `--ids=east_azerbaijan_governance_palace`.

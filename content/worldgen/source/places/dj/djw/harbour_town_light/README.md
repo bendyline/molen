@@ -1,11 +1,7 @@
 # Harbour Town Light
 
-Octagonal stucco tower with broad alternating white and red bands and dark viewing gallery.
+Eight-sided harbour lighthouse at Hilton Head, about 27 m high, with broad red and white bands. A flared red gallery carries a small white watch room, a glazed lantern and a low green pyramid roof.
 
-Qualla harbour-town-light-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/harbour_town_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=harbour_town_light`.
-
-## Exterior revision
-
-Red and white horizontal divisions across flat faces, wide red gallery apron and a much smaller lamp with dark roof. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/harbour_town_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=harbour_town_light`.

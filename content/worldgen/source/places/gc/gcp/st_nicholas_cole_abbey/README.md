@@ -1,11 +1,7 @@
 # St Nicholas Cole Abbey
 
-St Nicholas Cole Abbey — Wren church with a raised corner tower, spire and arched stone bays.
+St Nicholas Cole Abbey in the City of London: a pale Portland stone Wren church with a row of tall round-headed windows under a balustraded parapet and a corner tower carrying a small octagonal lead spire shaped like an upturned trumpet, with a little railed gallery near the top.
 
-Qualla st-nicholas-cole-abbey-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/st_nicholas_cole_abbey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_nicholas_cole_abbey`.
-
-## Exterior revision
-
-A deep cornice caps the cream corner tower above a dark arch. Several progressively narrower stages support a small pointed termination. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/st_nicholas_cole_abbey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_nicholas_cole_abbey`.

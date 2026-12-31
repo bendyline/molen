@@ -1,11 +1,7 @@
 # Stones Fan Museum
 
-Stones Fan Museum — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The Stones Fan Museum in Lüchow: a long timber-framed house painted red between black beams, with a steep tiled gable, white windows, a gabled dormer and a large band poster beside the corner door.
 
-Qualla stones-fan-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1r/stones_fan_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=stones_fan_museum`.
-
-## Exterior revision
-
-The dark and reddish roofs line a narrow street. The mapped plan cuts inward twice behind the principal wing. Keep those spaces open and omit the guessed sign. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1r/stones_fan_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=stones_fan_museum`.

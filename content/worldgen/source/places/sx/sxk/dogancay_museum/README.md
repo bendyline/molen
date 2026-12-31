@@ -1,11 +1,7 @@
 # Doğançay Museum
 
-Doğançay Museum — Tall projecting faceted window bays, dark grille rails and a deep round opening at the ground level of a narrow stone street front.
+The Dogancay Museum in a narrow stone town house in Beyoglu: a canted bay of two storeys with carved bands and a pierced parapet, a round-arched door, an iron spiral stair up the front and two long dark banners with the name of the painter.
 
-Qualla dogancay-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/dogancay_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dogancay_museum`.
-
-## Exterior revision
-
-Tall projecting faceted window bays, dark grille rails and a deep round opening at the ground level of a narrow stone street front. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/dogancay_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dogancay_museum`.

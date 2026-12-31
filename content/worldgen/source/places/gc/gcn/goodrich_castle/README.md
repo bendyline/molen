@@ -1,7 +1,7 @@
 # Goodrich Castle
 
-Goodrich Castle. Large battered corner drums joined by roofless curtains around a more compact square keep.
+Ruined red sandstone castle above the River Wye: round corner towers that rise from square bases with pyramid spurs, a pale grey Norman keep inside the south wall, a chapel tower and gatehouse at the north-east corner, and a causeway to a half-round barbican. Heights are estimates from photographs.
 
-Qualla goodrich-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/goodrich_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=goodrich_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/goodrich_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=goodrich_castle`.

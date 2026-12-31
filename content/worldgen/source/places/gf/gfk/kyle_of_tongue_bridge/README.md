@@ -1,11 +1,7 @@
 # Kyle of Tongue Bridge
 
-Low eighteen-span concrete crossing on twin piers in the Kyle of Tongue causeway.
+Kyle of Tongue Bridge: a low straight concrete road deck in eighteen short spans on pairs of slender dark piles with cross ties, a pale rail, between rock-armoured causeway ends. Pile size and water depth are estimates; the terrain data rises over half of the channel here and may hide some piles.
 
-Qualla kyle-of-tongue-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfk/kyle_of_tongue_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kyle_of_tongue_bridge`.
-
-## Exterior revision
-
-Concrete deck sits on paired columns with diagonal ties. Light upper rails have a repeated rectangular pattern and gray-white deck fascia. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfk/kyle_of_tongue_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kyle_of_tongue_bridge`.

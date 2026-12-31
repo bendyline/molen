@@ -1,7 +1,7 @@
 # Hampton Terrace Hotel
 
-Hampton Terrace Hotel in North Augusta, United States. Pre-fire wooden hotel in colour postcard, long yellow wings under dark eaves, pair of towers over entry and projecting balconies.
+The Hampton Terrace Hotel above North Augusta, a long yellow timber hotel of 1903 with two belvedere towers either side of a pedimented centre; it burned down in 1916 and houses stand on the site today.
 
-Qualla hampton-terrace-hotel-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djv/hampton_terrace_hotel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hampton_terrace_hotel`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djv/hampton_terrace_hotel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hampton_terrace_hotel`.

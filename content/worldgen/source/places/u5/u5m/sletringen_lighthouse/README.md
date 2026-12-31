@@ -1,11 +1,7 @@
 # Sletringen Lighthouse
 
-Red iron tower integrated with two-storey white keeper accommodation.
+Sletringen Lighthouse off Frøya, Norway: a round tower about 45 m high, a white flared foot below a long deep red shaft with two white bands, a red gallery and lantern, beside a low white engine house with a curved roof and a horseshoe-shaped sea wall round the yard.
 
-Qualla sletringen-lighthouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u5/u5m/sletringen_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sletringen_lighthouse`.
-
-## Exterior revision
-
-White exposed lower base, long deep red shaft and two white bands toward the red lamp room. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u5/u5m/sletringen_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sletringen_lighthouse`.

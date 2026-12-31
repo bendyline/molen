@@ -1,11 +1,7 @@
 # Disney's Animal Kingdom Lodge
 
-Disney's Animal Kingdom Lodge — Poolside wings with deep stacked balconies, regularly spaced timber supports and a projecting tall central gable.
+Disney's Animal Kingdom Lodge: a horseshoe of ochre wings with timber balconies and thatch-brown roofs around a tall gabled lodge.
 
-Qualla disney-s-animal-kingdom-lodge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djj/disney_s_animal_kingdom_lodge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=disney_s_animal_kingdom_lodge`.
-
-## Exterior revision
-
-Poolside wings with deep stacked balconies, regularly spaced timber supports and a projecting tall central gable. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djj/disney_s_animal_kingdom_lodge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=disney_s_animal_kingdom_lodge`.

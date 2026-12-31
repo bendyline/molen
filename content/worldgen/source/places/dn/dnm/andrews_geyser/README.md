@@ -1,11 +1,7 @@
 # Andrews Geyser
 
-Andrews Geyser with gravity-fed central spout, high spray and falling plumes
+Andrews Geyser near Old Fort: a gravity fed jet rising some twenty five meters from a small stone mound in a low basin with a lobed rim, falling as a veil of spray to one side.
 
-Qualla andrews-geyser-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnm/andrews_geyser/models/generate.mjs`, then import and rebuild runtime levels with `--ids=andrews_geyser`.
-
-## Exterior revision
-
-Dense bright vertical stream widening into spray at the top, with a high near-vertical return curtain. Photograph includes winter ice. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnm/andrews_geyser/models/generate.mjs`, then import and rebuild runtime levels with `--ids=andrews_geyser`.

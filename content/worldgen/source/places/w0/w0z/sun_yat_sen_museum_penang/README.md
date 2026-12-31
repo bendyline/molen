@@ -1,11 +1,7 @@
 # Sun Yat-sen Museum Penang
 
-Sun Yat-sen Museum Penang — Painted shophouse with a broad screen of dark shutters at the upper story over a green-trimmed recessed front and white end piers.
+The Sun Yat-sen Museum at 120 Lebuh Armenian, George Town: a narrow two-storey Straits shophouse in a terrace, its upper floor closed by dark timber shutters under a painted tile frieze, a green-walled five-foot way below with black and gold name boards, white end piers and a clay tile roof.
 
-Qualla sun-yat-sen-museum-penang-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w0/w0z/sun_yat_sen_museum_penang/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sun_yat_sen_museum_penang`.
-
-## Exterior revision
-
-Painted shophouse with a broad screen of dark shutters at the upper story over a green-trimmed recessed front and white end piers. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/247176469 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w0/w0z/sun_yat_sen_museum_penang/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sun_yat_sen_museum_penang`.

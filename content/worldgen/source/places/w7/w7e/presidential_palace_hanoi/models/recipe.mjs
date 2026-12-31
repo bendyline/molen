@@ -1,251 +1,496 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Presidential Palace, Hanoi: The Presidential Palace in Hanoi, built in 1901-1906 by Auguste Henri Vildieu for the governor-general of French Indochina: a mustard-yellow Renaissance villa with three storeys over a basement, projecting corner pavilions under red-brown tiled roofs with spires, and a wide stair to the main floor.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "presidential_palace_hanoi",
-  "title": "Presidential Palace, Hanoi",
-  "anchor": [
-    105.834444,
-    21.0393003
-  ],
-  "heading": 280,
-  "footprint": [
-    43,
-    35
-  ],
-  "description": "Presidential Palace, Hanoi — mustard-yellow governor’s palace with projecting end pavilions, central loggia and white cornices.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
+  id: 'presidential_palace_hanoi',
+  title: 'Presidential Palace, Hanoi',
+  anchor: [105.834444,21.0393003],
+  heading: 280,
+  description: 'The Presidential Palace in Hanoi, built in 1901-1906 by Auguste Henri Vildieu for the governor-general of French Indochina: a mustard-yellow Renaissance villa with three storeys over a basement, projecting corner pavilions under red-brown tiled roofs with spires, and a wide stair to the main floor.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
     {
-      "url": "https://qualla.com/a/presidential-palace-hanoi-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "A mustard-yellow colonial palace where Ho Chi Minh famously refused to live, choosing a modest stilt house on its grounds instead."
+      ring: [[9.46,-17.12],[9.51,-12.04],[-10.28,-11.95],[-10.37,-17.3],[-20.86,-17.43],[-21.1,16.57],[-9.78,16.55],[-9.63,9.45],[9.08,9.55],[9.18,16.61],[21.1,16.76],[21.38,-16.96]]
+    }
+  ],
+  parts: []
+};
+
+const design = {
+  front: 7,
+  ground: false,
+  tone: { wall: 'dfa324', trim: 'ecb842', roof: '87473a', base: 'c48a22', glass: '5b6f6c', door: '4e625e', gold: 'e0b040' },
+  mat: { wall: 'stucco', trim: 'plaster_lime', roof: 'tile_flat', base: 'stucco' },
+  masses: [
+    { of: 'plan', h: 1, hidden: true },
+    {
+      of: { rect: [0.1,-1.2,41,21.6,0] },
+      h: 17.6,
+      floors: [2.8,5.8,5.4,4],
+      face: {
+        style: 'arched',
+        bay: 3.5,
+        w: 1.6,
+        h: 0.62,
+        lights: [2,4],
+        surround: 'arch',
+        trim: 'ecb842',
+        frame: '7d938c',
+        glass: '5b6f6c',
+        sillAt: 0.16,
+        rows: {
+          "0": { w: 1.1, h: 0.4, head: 'flat', surround: 'none', lights: [2,1] },
+          "3": { head: 'flat', w: 1, h: 0.32, surround: 'flat', lights: [2,2], sillAt: 0.3 }
+        }
+      },
+      faces: {
+        "0": {
+          style: 'arched',
+          bay: 3.5,
+          w: 1.6,
+          h: 0.62,
+          lights: [2,4],
+          surround: 'arch',
+          trim: 'ecb842',
+          frame: '7d938c',
+          glass: '5b6f6c',
+          sillAt: 0.16,
+          rows: {
+            "0": { w: 1.1, h: 0.4, head: 'flat', surround: 'none', lights: [2,1] },
+            "3": { head: 'flat', w: 1, h: 0.32, surround: 'flat', lights: [2,2], sillAt: 0.3 }
+          },
+          n: 5,
+          edge: 11.9
+        },
+        "2": {
+          style: 'arched',
+          bay: 3.5,
+          w: 1.6,
+          h: 0.62,
+          lights: [2,4],
+          surround: 'arch',
+          trim: 'ecb842',
+          frame: '7d938c',
+          glass: '5b6f6c',
+          sillAt: 0.16,
+          rows: {
+            "0": { w: 1.1, h: 0.4, head: 'flat', surround: 'none', lights: [2,1] },
+            "3": { head: 'flat', w: 1, h: 0.32, surround: 'flat', lights: [2,2], sillAt: 0.3 }
+          },
+          n: 5,
+          edge: 11.9
+        }
+      },
+      base: { h: 0.7, color: 'c48a22' },
+      courses: true,
+      courseColor: 'ecb842',
+      cornice: 'classical',
+      corniceScale: 1.2,
+      corniceColor: 'ecb842',
+      roof: { type: 'hip', pitch: 22, over: 0.7, trim: 'ecb842', crest: '6b3a30' }
     },
     {
-      "url": "https://www.openstreetmap.org/way/37629570",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -21, -8, 20, 40 m from story point. Mapped height 14 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
+      of: { rect: [-15.4,10.7,11.5,11.8,0] },
+      h: 18.7,
+      floors: [2.8,5.8,5.4,4],
+      face: {
+        style: 'arched',
+        bay: 3.8,
+        w: 1.6,
+        h: 0.62,
+        lights: [2,4],
+        surround: 'arch',
+        trim: 'ecb842',
+        frame: '7d938c',
+        glass: '5b6f6c',
+        sillAt: 0.16,
+        rows: {
+          "0": { w: 1.1, h: 0.4, head: 'flat', surround: 'none', lights: [2,1] },
+          "3": { head: 'flat', w: 1, h: 0.32, surround: 'flat', lights: [2,2], sillAt: 0.3 }
+        }
+      },
+      faces: {
+        "0": {
+          style: 'arched',
+          bay: 3.5,
+          w: 1.9,
+          h: 0.62,
+          lights: [2,4],
+          surround: 'arch',
+          trim: 'ecb842',
+          frame: '7d938c',
+          glass: '5b6f6c',
+          sillAt: 0.16,
+          rows: { "0": { w: 1.7, h: 0.6, head: 'flat', surround: 'none', lights: [2,2], sillAt: 0.1 }, "3": 'blank' },
+          n: 1
+        }
+      },
+      base: { h: 0.7, color: 'c48a22' },
+      courses: true,
+      courseColor: 'ecb842',
+      cornice: 'classical',
+      corniceScale: 1.35,
+      corniceColor: 'ecb842',
+      quoins: 'ecb842',
+      roof: { type: 'hip', pitch: 24, over: 0.9, trim: 'ecb842' }
+    },
+    {
+      of: { rect: [15.15,10.8,11.9,11.8,0] },
+      h: 18.7,
+      floors: [2.8,5.8,5.4,4],
+      face: {
+        style: 'arched',
+        bay: 3.8,
+        w: 1.6,
+        h: 0.62,
+        lights: [2,4],
+        surround: 'arch',
+        trim: 'ecb842',
+        frame: '7d938c',
+        glass: '5b6f6c',
+        sillAt: 0.16,
+        rows: {
+          "0": { w: 1.1, h: 0.4, head: 'flat', surround: 'none', lights: [2,1] },
+          "3": { head: 'flat', w: 1, h: 0.32, surround: 'flat', lights: [2,2], sillAt: 0.3 }
+        }
+      },
+      faces: {
+        "0": {
+          style: 'arched',
+          bay: 3.5,
+          w: 1.9,
+          h: 0.62,
+          lights: [2,4],
+          surround: 'arch',
+          trim: 'ecb842',
+          frame: '7d938c',
+          glass: '5b6f6c',
+          sillAt: 0.16,
+          rows: { "0": { w: 1.7, h: 0.6, head: 'flat', surround: 'none', lights: [2,2], sillAt: 0.1 }, "3": 'blank' },
+          n: 1
+        }
+      },
+      base: { h: 0.7, color: 'c48a22' },
+      courses: true,
+      courseColor: 'ecb842',
+      cornice: 'classical',
+      corniceScale: 1.35,
+      corniceColor: 'ecb842',
+      quoins: 'ecb842',
+      roof: { type: 'hip', pitch: 24, over: 0.9, trim: 'ecb842' }
+    },
+    {
+      of: { rect: [-15.6,-11.5,10.7,11.6,0] },
+      h: 18.7,
+      floors: [2.8,5.8,5.4,4],
+      face: {
+        style: 'arched',
+        bay: 3.8,
+        w: 1.6,
+        h: 0.62,
+        lights: [2,4],
+        surround: 'arch',
+        trim: 'ecb842',
+        frame: '7d938c',
+        glass: '5b6f6c',
+        sillAt: 0.16,
+        rows: {
+          "0": { w: 1.1, h: 0.4, head: 'flat', surround: 'none', lights: [2,1] },
+          "3": { head: 'flat', w: 1, h: 0.32, surround: 'flat', lights: [2,2], sillAt: 0.3 }
+        }
+      },
+      faces: {
+        "2": {
+          style: 'arched',
+          bay: 3.5,
+          w: 1.9,
+          h: 0.62,
+          lights: [2,4],
+          surround: 'arch',
+          trim: 'ecb842',
+          frame: '7d938c',
+          glass: '5b6f6c',
+          sillAt: 0.16,
+          rows: { "0": { w: 1.7, h: 0.6, head: 'flat', surround: 'none', lights: [2,2], sillAt: 0.1 }, "3": 'blank' },
+          n: 1
+        }
+      },
+      base: { h: 0.7, color: 'c48a22' },
+      courses: true,
+      courseColor: 'ecb842',
+      cornice: 'classical',
+      corniceScale: 1.35,
+      corniceColor: 'ecb842',
+      quoins: 'ecb842',
+      roof: { type: 'hip', pitch: 24, over: 0.9, trim: 'ecb842' }
+    },
+    {
+      of: { rect: [15.4,-11.3,11.9,11.6,0] },
+      h: 18.7,
+      floors: [2.8,5.8,5.4,4],
+      face: {
+        style: 'arched',
+        bay: 3.8,
+        w: 1.6,
+        h: 0.62,
+        lights: [2,4],
+        surround: 'arch',
+        trim: 'ecb842',
+        frame: '7d938c',
+        glass: '5b6f6c',
+        sillAt: 0.16,
+        rows: {
+          "0": { w: 1.1, h: 0.4, head: 'flat', surround: 'none', lights: [2,1] },
+          "3": { head: 'flat', w: 1, h: 0.32, surround: 'flat', lights: [2,2], sillAt: 0.3 }
+        }
+      },
+      faces: {
+        "2": {
+          style: 'arched',
+          bay: 3.5,
+          w: 1.9,
+          h: 0.62,
+          lights: [2,4],
+          surround: 'arch',
+          trim: 'ecb842',
+          frame: '7d938c',
+          glass: '5b6f6c',
+          sillAt: 0.16,
+          rows: { "0": { w: 1.7, h: 0.6, head: 'flat', surround: 'none', lights: [2,2], sillAt: 0.1 }, "3": 'blank' },
+          n: 1
+        }
+      },
+      base: { h: 0.7, color: 'c48a22' },
+      courses: true,
+      courseColor: 'ecb842',
+      cornice: 'classical',
+      corniceScale: 1.35,
+      corniceColor: 'ecb842',
+      quoins: 'ecb842',
+      roof: { type: 'hip', pitch: 24, over: 0.9, trim: 'ecb842' }
     }
   ],
-  "wikidata": "Q864758"
+  parts: [
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[-17.8,8.35,16.87],[-13,8.35,16.87],[-13,8.75,16.87],[-17.8,8.75,16.87]],
+        [[-17.8,13.9,16.87],[-13,13.9,16.87],[-13,14.3,16.87],[-17.8,14.3,16.87]],
+        [[-17.3,8.8,16.87],[-16.8,8.8,16.87],[-16.8,13.9,16.87],[-17.3,13.9,16.87]],
+        [[-14,8.8,16.87],[-13.5,8.8,16.87],[-13.5,13.9,16.87],[-14,13.9,16.87]],
+        [[-17.3,3.2,16.87],[-16.8,3.2,16.87],[-16.8,8.3,16.87],[-17.3,8.3,16.87]],
+        [[-14,3.2,16.87],[-13.5,3.2,16.87],[-13.5,8.3,16.87],[-14,8.3,16.87]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[-17.9,14.5,16.95],[-12.9,14.5,16.95],[-13.5,15.7,16.95],[-14.5,16.7,16.95],[-16.3,16.7,16.95],[-17.3,15.7,16.95]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'wall',
+      color: 'dfa324',
+      faces: [
+        [[-14.75,15.7,17.03],[-14.94,16.16,17.03],[-15.4,16.35,17.03],[-15.86,16.16,17.03],[-16.05,15.7,17.03],[-15.86,15.24,17.03],[-15.4,15.05,17.03],[-14.94,15.24,17.03]]
+      ]
+    },
+    {
+      near: 2,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [[[-17.8,2.7,17.05],[-13,2.7,17.05],[-13,3,17.05],[-17.8,3,17.05]]]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[12.75,8.35,16.97],[17.55,8.35,16.97],[17.55,8.75,16.97],[12.75,8.75,16.97]],
+        [[12.75,13.9,16.97],[17.55,13.9,16.97],[17.55,14.3,16.97],[12.75,14.3,16.97]],
+        [[13.25,8.8,16.97],[13.75,8.8,16.97],[13.75,13.9,16.97],[13.25,13.9,16.97]],
+        [[16.55,8.8,16.97],[17.05,8.8,16.97],[17.05,13.9,16.97],[16.55,13.9,16.97]],
+        [[13.25,3.2,16.97],[13.75,3.2,16.97],[13.75,8.3,16.97],[13.25,8.3,16.97]],
+        [[16.55,3.2,16.97],[17.05,3.2,16.97],[17.05,8.3,16.97],[16.55,8.3,16.97]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[12.65,14.5,17.05],[17.65,14.5,17.05],[17.05,15.7,17.05],[16.05,16.7,17.05],[14.25,16.7,17.05],[13.25,15.7,17.05]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'wall',
+      color: 'dfa324',
+      faces: [
+        [[15.8,15.7,17.13],[15.61,16.16,17.13],[15.15,16.35,17.13],[14.69,16.16,17.13],[14.5,15.7,17.13],[14.69,15.24,17.13],[15.15,15.05,17.13],[15.61,15.24,17.13]]
+      ]
+    },
+    {
+      near: 2,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [[[12.75,2.7,17.15],[17.55,2.7,17.15],[17.55,3,17.15],[12.75,3,17.15]]]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[-9.7,8.3,10.05],[9.1,8.3,10.05],[9.1,9.3,10.05],[-9.7,9.3,10.05]],
+        [[-9.7,13.6,10.05],[9.1,13.6,10.05],[9.1,14.6,10.05],[-9.7,14.6,10.05]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[-9.65,2.9,9.8],[-9.3,2.9,9.8],[-9.3,13.5,9.8],[-9.65,13.5,9.8]],
+        [[-9.1,2.9,9.8],[-8.75,2.9,9.8],[-8.75,13.5,9.8],[-9.1,13.5,9.8]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[-6.09,2.9,9.8],[-5.74,2.9,9.8],[-5.74,13.5,9.8],[-6.09,13.5,9.8]],
+        [[-5.54,2.9,9.8],[-5.19,2.9,9.8],[-5.19,13.5,9.8],[-5.54,13.5,9.8]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[-2.53,2.9,9.8],[-2.18,2.9,9.8],[-2.18,13.5,9.8],[-2.53,13.5,9.8]],
+        [[-1.98,2.9,9.8],[-1.63,2.9,9.8],[-1.63,13.5,9.8],[-1.98,13.5,9.8]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[1.03,2.9,9.8],[1.38,2.9,9.8],[1.38,13.5,9.8],[1.03,13.5,9.8]],
+        [[1.58,2.9,9.8],[1.93,2.9,9.8],[1.93,13.5,9.8],[1.58,13.5,9.8]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[4.59,2.9,9.8],[4.94,2.9,9.8],[4.94,13.5,9.8],[4.59,13.5,9.8]],
+        [[5.14,2.9,9.8],[5.49,2.9,9.8],[5.49,13.5,9.8],[5.14,13.5,9.8]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'trim',
+      color: 'ecb842',
+      faces: [
+        [[8.15,2.9,9.8],[8.5,2.9,9.8],[8.5,13.5,9.8],[8.15,13.5,9.8]],
+        [[8.7,2.9,9.8],[9.05,2.9,9.8],[9.05,13.5,9.8],[8.7,13.5,9.8]]
+      ]
+    },
+    {
+      t: 'boxes',
+      slot: 'base',
+      color: 'b9b4a8',
+      at: [[-0.3,0,10.15,6.6,2.8,0.87,0],[-0.3,0,11,7.35,2.49,0.87,0],[-0.3,0,11.85,8.1,2.18,0.87,0],[-0.3,0,12.7,8.85,1.87,0.87,0],[-0.3,0,13.55,9.6,1.56,0.87,0],[-0.3,0,14.4,10.35,1.25,0.87,0],[-0.3,0,15.25,11.1,0.94,0.87,0],[-0.3,0,16.1,11.85,0.63,0.87,0],[-0.3,0,16.95,12.6,0.32,0.87,0]]
+    },
+    { near: 1, t: 'box', at: [-4.2,0,10.6], size: [0.55,3.6,2.05], slot: 'wall', color: 'dfa324', deg: 10 },
+    { near: 1, t: 'box', at: [-4.98,0,12.6], size: [0.55,2.92,2.05], slot: 'wall', color: 'dfa324', deg: 10 },
+    { near: 1, t: 'box', at: [-5.76,0,14.6], size: [0.55,2.24,2.05], slot: 'wall', color: 'dfa324', deg: 10 },
+    { near: 1, t: 'box', at: [-6.54,0,16.6], size: [0.55,1.56,2.05], slot: 'wall', color: 'dfa324', deg: 10 },
+    { near: 1, t: 'box', at: [3.6,0,10.6], size: [0.55,3.6,2.05], slot: 'wall', color: 'dfa324', deg: -10 },
+    { near: 1, t: 'box', at: [4.38,0,12.6], size: [0.55,2.92,2.05], slot: 'wall', color: 'dfa324', deg: -10 },
+    { near: 1, t: 'box', at: [5.16,0,14.6], size: [0.55,2.24,2.05], slot: 'wall', color: 'dfa324', deg: -10 },
+    { near: 1, t: 'box', at: [5.94,0,16.6], size: [0.55,1.56,2.05], slot: 'wall', color: 'dfa324', deg: -10 },
+    { near: 1, t: 'box', at: [-0.3,13.6,10], size: [1.4,1.4,0.3], slot: 'trim', color: 'b5322a', deg: 0 },
+    {
+      t: 'turned',
+      at: [-15.4,10.7],
+      slot: 'trim',
+      color: 'ecb842',
+      n: 5,
+      layers: [[20.9,0.45],[21.6,0.4],[22.3,0.2],[24.6,0.06],[28.5,0.03]]
+    },
+    {
+      t: 'turned',
+      at: [15.15,10.8],
+      slot: 'trim',
+      color: 'ecb842',
+      n: 5,
+      layers: [[20.9,0.45],[21.6,0.4],[22.3,0.2],[24.6,0.06],[28.5,0.03]]
+    },
+    {
+      t: 'turned',
+      at: [-15.6,-11.5],
+      slot: 'trim',
+      color: 'ecb842',
+      n: 5,
+      layers: [[20.9,0.45],[21.6,0.4],[22.3,0.2],[24.6,0.06],[28.5,0.03]]
+    },
+    {
+      t: 'turned',
+      at: [15.4,-11.3],
+      slot: 'trim',
+      color: 'ecb842',
+      n: 5,
+      layers: [[20.9,0.45],[21.6,0.4],[22.3,0.2],[24.6,0.06],[28.5,0.03]]
+    },
+    { t: 'flag', at: [-0.3,21.4,2], h: 6.5, color: 'cf2a27' },
+    {
+      near: 1,
+      t: 'chimneys',
+      at: [[-8,-2,22.6,1.1,0.8],[8.4,-2,22.6,1.1,0.8],[-13,0.4,21.4,1.2,0.8],[13,0.4,21.4,1.2,0.8]],
+      color: 'ecb842',
+      slot: 'trim',
+      from: 18,
+      pots: 0
+    }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const ranges=[],towers=[],openings=[];
-  const sink=out;
-  let used=0;
-  const room=count=>used+count<=[1000,4000,16000,64000][d];
-  out={
-    addTriangle(...a){used++;sink.addTriangle(...a)},
-    addQuad(...a){used+=2;sink.addQuad(...a)},
-    addConvexPolygon(...a){used+=a[2].length-2;sink.addConvexPolygon(...a)}
-  };
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb("f1ba4e"),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=21.5, b=17.5, stoneColor=rgb("d9a12f"),clad=rgb("a45439");
-  function range(x,z,X,Z,H,p,bays=4,rows=2,gate=false){
-    ranges.push({x,z,X,Z,H,p,rows});
-    box('wall',x,z,X,Z,0,H,stoneColor);
-    if(p)hip(out,'roof',x,z,H+.03,p,X+.35,Z+.35,Math.max(.12,X-Z*.76),Math.max(.13,Z-X*.76),clad);
-    if(!d)return;
-    box('trim',x,z,X+.21,Z+.21,H-.57,H-.11,stoneColor);
-    for(let [idx,[F,u]] of walls(x,z,X,Z).entries()){
-      const nBay=idx<2?bays:Math.min(6,Math.max(1,Math.round(Z/2.2)));
-      if(!p)for(let j=0;j<Math.min(18,2*nBay+1);j++){
-        let step=2*u/Math.min(18,2*nBay+1);
-        band('trim',F,-u+(j+.5)*step,step*.29,H-.18,H+.94,stoneColor,.07,-.68);
-      }
-      if(gate&&idx===0)arch(F,0,.1,Math.min(X*.42,2.42),Math.min(6,H*.68),shade,'door',.38);
-      for(let row=0;row<rows;row++)for(let j=0;j<nBay;j++){
-        const pos=u*((2*j+1)/nBay-1),y=H*(row+.23)/rows,r=Math.min(.7,u*.42/nBay),h=H*.47/rows;
-        if(gate&&idx===0&&y<6&&Math.abs(pos)<3)continue;
-        openings.push({F,pos,r,y,h});
-        band('window',F,pos,r,y,y+h,glass,.13);
-        if(d>1){
-          band('trim',F,pos,r+.13,y-.17,y+.05,light,.23);
-          band('trim',F,pos,.057,y,y+h,light,.21);
-          if(d===3)band('trim',F,pos,r+.03,y+h*.54,y+h*.54+.1,light,.22);
-        }
-      }
-    }
-  }
-  function turret(x,z,r,h,p,sides=n){
-    towers.push({x,z,r,h,p,sides});
-    cyl('wall',x,z,0,h,r,stoneColor,sides);
-    if(p)cyl('roof',x,z,h-.13,h+p,r+.47,clad,sides,.11);
-    if(!d)return;
-    cyl('trim',x,z,h-.75,h-.24,r+.28,stoneColor,sides);
-    for(let j=0;j<8;j++){
-      const F=radial(x,z,r,j*Math.PI/4);
-      if(!p)band('trim',F,0,r*.18,h-.32,h+.88,stoneColor,.02,-.53);
-      if(d>1||j%2===0){
-        arch(F,0,h*.69,r*.124,h*.18,shade,'door',.12);
-        if(d>=2)band('window',F,0,r*.09,h*.32,h*.41,glass);
-      }
-    }
-  }
-  function court(R,H,p,open=false){
-    range(0,-b+R,w,R,H,p,Math.min(11,Math.round(w/2.42)),2);
-    if(!open)range(0,b-R,w,R,H-.32,p,Math.min(11,Math.round(w/2.42)),2,true);
-    for(let s of [-1,1])range(s*(w-R),open?R:0,R,b-(open?1:2)*R+.38,H-.62+s*.12,p*.93,2,2);
-  }
-  range(0,0,20,11.7,14.1,3.4,11,3);for(let s of [-1,1])range(16.1*s,0,5.1,16.3,15.21,3.11,3,3);range(0,12,6,2.85,14.34,2.84,3,3,true);for(let j=0;j<4;j++)column(j*3.71-5.56,15.2,0,14,.48,light)
-  function stack(x,z,y,h,r){
-    if(!room(12))return;
-    box('wall',x,z,r,r*.82,y,h,stoneColor);
-    if(d&&room(24)){
-      box('trim',x,z,r+.15,r*.82+.15,h-.23,h+.06,light);
-      box('trim',x,z,r+.08,r*.82+.08,h-.66,h-.54,light);
-      if(d>=2&&room(64))for(let s of [-1,1])cyl('trim',x+s*.46*r,z,h+.03,h+.62,r*.32,shade,8);
-    }
-  }
-  function gable(x,z,y,r,h){
-    if(!room(32))return;
-    hip(out,'wall',x,z,y,h,r,1.18,.09,1.07,stoneColor);
-    box('trim',x,z,r+.29,1.36,y-.44,y+.09,light);
-    if(d&&room(20))hip(out,'trim',x,z+1.15,y+.26,h-.54,r-.53,.13,.07,.12,light);
-    if(d>1&&room(20))hip(out,'wall',x,z+1.28,y+.72,h-1.65,r-1.42,.081,.08,.061,stoneColor);
-  }
-  for(let x of [-16.1,16.1]){
-    if(room(24))for(let s of [-1,1])box('trim',x+4.48*s,16.3,.51,.4,.15,15.15,light);
-    if(d&&room(110)){
-      arch(facade([x,16.3],[1,0]),0,9.2,1.24,3.4,shade,'window',.33);
-      box('trim',x,16.72,2.17,.89,8.9,9.34,light);
-    }
-  }
-  if(d)for(const {x,z,X,Z,H,rows} of ranges)for(let j=1;j<rows;j++)if(room(24)){
-    const y=H*j/rows;
-    box('trim',x,z,X+.31,Z+.31,y-.16,y+.085,light);
-    box('trim',x,z,X+.22,Z+.22,y-.32,y-.12,stoneColor);
-  }
-  if(d>=1)for(const {x,z,X,Z,H,p} of ranges)if(room(24)){
-    box('trim',x,z,X+.31,Z+.31,H-.24,H-.01,light);
-    box('foundation',x,z,X+.19,Z+.19,.03,Math.min(H*.085,.79),stoneColor);
-  }
-  if(d>1)for(let {F,pos,r,y,h} of openings)if(room(36)){
-    band('trim',F,pos,r+.18,y+h-.04,y+h+.21,light,.25);
-    for(const s of [-1,1])band('trim',F,pos+s*(r+.046),.089,y+.015,y+h+.021,light,.18);
-  }
-  if(d===3)for(let {F,pos,r,y,h} of openings)if(room(48)){
-    for(const s of [-1,1]){
-      band('trim',F,pos+s*r*.47,.027,y+.02,y+h-.03,light,.172);
-      band('trim',F,pos,r,y+h*(.53+s*.23),y+h*(.53+s*.23)+.048,light,.178);
-    }
-  }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

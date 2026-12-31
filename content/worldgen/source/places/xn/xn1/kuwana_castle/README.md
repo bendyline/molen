@@ -1,11 +1,7 @@
 # Kuwana Castle
 
-Kuwana Castle — remaining stone base and partial wall traces by the former keep.
+The Banryu turret of Kuwana Castle, rebuilt in 2003 at the river mouth where the castle guarded the crossing of the Tokaido road: two white plastered storeys over bands of dark boards, under gray tiled roofs with raised corners.
 
-Qualla kuwana-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn1/kuwana_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kuwana_castle`.
-
-## Exterior revision
-
-Large pale squared stone blocks step down to the path. Long narrow dark joints separate the irregular courses, especially at the corner. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn1/kuwana_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kuwana_castle`.

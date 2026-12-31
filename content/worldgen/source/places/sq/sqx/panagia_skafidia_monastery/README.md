@@ -1,11 +1,7 @@
 # Panagia Skafidia Monastery
 
-Panagia Skafidia Monastery — small tiled monastery katholikon with a squared outer defensive tower.
+Fortified monastery of rough buff stone near the sea: a tall polygonal corner tower with an arched top storey and tiled roof at the west end, and long tiled ranges with small windows.
 
-Qualla panagia-skafidia-monastery-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sq/sqx/panagia_skafidia_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=panagia_skafidia_monastery`.
-
-## Exterior revision
-
-Small, deeply recessed dark apertures and horizontal stone bands break up the square tower. It abuts a long buff wall. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sq/sqx/panagia_skafidia_monastery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=panagia_skafidia_monastery`.

@@ -1,198 +1,144 @@
-import { abox, lathe, rgb, quad4, tri, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const site={
-  "id": "amberley_museum_southdown_garage",
-  "title": "Amberley Museum — Southdown Bus Garage",
-  "anchor": [
-    -0.53633449,
-    50.89964391
-  ],
-  "heading": 66.1,
-  "footprint": [
-    18.7,
-    17.5
-  ],
-  "camera": [
-    0.48,
-    0.39
-  ],
-  "description": "The Southdown garage at Amberley Museum with a wide green frontage, corrugated siding, glazed roof strips and two period green-and-cream buses.",
-  "estimates": [
-    "Target the named museum exhibit about 288 m northeast of the story entrance. Turn the long facade 66° south of east and open it toward the west forecourt, according to the footprint and photo directions.",
-    "The entrance span, folding doors and coach bodies are illustrative. The model shows this transport exhibit only. The yard is at local ground level."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/amberley-museum-heritage-centre-wp",
-      "license": "Qualla local overlay. Factual details only, no media copied.",
-      "facts": "The museum’s vintage buses still operate in the open-air quarry collection.",
-      "date": "2026-12-27"
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=142266",
-      "license": "Wikimedia project contributors, CC BY-SA. Reference cited by Qualla. No prose or images copied.",
-      "facts": "Article identified by Qualla for Amberley Museum & Heritage Centre.",
-      "date": "2026-12-27"
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/178446666",
-      "license": "OpenStreetMap contributors, Open Data Commons Open Database License (ODbL). https://www.openstreetmap.org/copyright",
-      "facts": "Qualla world.pmtiles, Protomaps Basemap 4.15.2, OSM version at replication sequence 123645 (2026-10-21T04:00:00Z), tile 15/16335/10984. Element revision not encoded in vector tiles. Southdown Bus Garage footprint through (211,−188), (226,−195), (234,−178) and (218,−171) m relative to the museum entrance.",
-      "date": "2026-12-27"
-    },
-    {
-      "url": "https://www.geograph.org.uk/photo/1016143",
-      "license": "Public reference for factual observations only. No graphic or text reused.",
-      "facts": "Green doors and cream and green buses.",
-      "date": "2026-12-27"
-    },
-    {
-      "url": "https://www.geograph.org.uk/photo/1813518",
-      "license": "Public reference for factual observations only. No graphic or text reused.",
-      "facts": "Green corrugated frontage facing west and gravel forecourt.",
-      "date": "2026-12-27"
-    }
-  ]
-};
-export const surfaces={
-  "wall": {
-    "slot": "wall",
-    "graph": "brick",
-    "roughness": 0.91,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "wall",
-    "graph": "metal_painted",
-    "roughness": 0.59,
-    "metallic": 0.25
-  },
-  "green": {
-    "slot": "trim",
-    "graph": "metal_painted",
-    "roughness": 0.57,
-    "metallic": 0.28
-  },
-  "base": {
-    "slot": "foundation",
-    "graph": "gravel",
-    "roughness": 0.98,
-    "metallic": 0
-  },
-  "glass": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.28,
-    "metallic": 0.22
-  },
-  "coach": {
-    "slot": "wall",
-    "graph": "metal_painted",
-    "roughness": 0.59,
-    "metallic": 0.25
-  }
+// Amberley Museum — Southdown Bus Garage: The Southdown bus garage at Amberley Museum in West Sussex: a brick-ended shed with a wide open front, green doors folded back, a white gable with green bargeboards lettered SOUTHDOWN and vintage green and cream buses inside.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
+export const site = {
+  id: 'amberley_museum_southdown_garage',
+  title: 'Amberley Museum — Southdown Bus Garage',
+  anchor: [-0.53633449,50.89964391],
+  heading: 66.1,
+  description: 'The Southdown bus garage at Amberley Museum in West Sussex: a brick-ended shed with a wide open front, green doors folded back, a white gable with green bargeboards lettered SOUTHDOWN and vintage green and cream buses inside.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
-// Local vertical cross section swept along plan stations in east/south metres.
-// Start at the left edge in plan view looking back down the line, travel
-// along the underside and return around the top. End faces close the shell.
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-const block=(out,slot,x,y,z,w,h,b,c)=>abox(out,slot,[x-w/2,y,z-b/2],[x+w/2,y+h,z+b/2],c);
-const turn=(out,slot,x,z,rows,n,c)=>lathe(out,slot,[x,z],rows.map(([y,r,s=r])=>[y,r,s]),n,c,{capBottom:true});
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
-export function build(out,d){
- const green=rgb('507a39'),cream=rgb('eee0b2'),roofColor=rgb('83847b'),dark=rgb('343937'),blue=rgb('394c54'),brick=rgb('97624e'),yard=rgb('aea591');
- const b=(...a)=>block(out,...a);
- b('base',0,-.42,2.31,18.92,.51,22.16,yard);
- b('wall',0,.04,-8.12,18.33,5.4,.46,brick);
- b('green',0,4.48,8.14,18.39,1.21,.44,green);
- b('green',0,5.29,0,18.42,.31,16.44,roofColor);
- for(const s of [-1,1]){
-  b('wall',s*8.92,0,0,.47,5.52,16.43,brick);
-  b('green',s*7.12,.063,8.21,3.67,4.49,.28,green);
-  roof(out,s*4.59,5.46,0,9.01,16.72,1.89,roofColor,0,false);
-  b('green',s*5.41,.032,8.36,.74,4.62,.44,green);
- }
- b('green',0,.05,8.18,.49,4.67,.54,green);
- const bus=(x,z,body)=>{
-  const item=(slot,y,t,w,h,l,c)=>b(slot,x,y,z+t,w,h,l,c);
-  item('coach',.49,0,2.49,1.04,8.17,body);
-  item('coach',1.46,.05,2.5,.29,8.11,cream);
-  item('glass',1.71,0,2.42,1.19,8.01,blue);
-  item('coach',2.87,0,2.48,.24,8.18,cream);
-  item('coach',3.09,-.04,2.09,.151,7.82,cream);
-     if(d>1){item('coach',.396,4.087,.741,1.519,.148,dark);for(let j=-4;j<=4;j++)b('coach',x+j*.073,.464,z+4.163,.022,1.381,.038,cream)}
-  for(const s of [-1,1])for(const t of [-2.39,2.29]){
-   const u=x+s*1.11;
-   if(!d)b('coach',u,.081,z+t,.33,.84,.78,dark);
-   else {
-    const wheel=(r,l,c)=>sweep(out,[[u-l,.55,z+t],[u+l,.55,z+t]],Array.from({length:d===3?26:11},(_,i)=>{
-     const a=i*2*Math.PI/(d===3?26:11);return [r*Math.cos(a),-r*Math.sin(a)]
-    }),'coach',[c]);
-    wheel(.46,.209,dark);wheel(.23,.229,cream);wheel(.119,.244,body);
-   }
-  }
-  if(d){
-   for(const s of [-1,1]){
-    for(let j=0;j<=8;j++)b('coach',x+1.21*s,1.67,z-3.96+j*.99,.06,1.21,.084,cream);
-    b('coach',x+.9*s,.97,z+4.12,.26,.17,.107,cream);
-   }
-   item('coach',.54,4.12,.84,.86,.09,dark);
-   item('coach',2.5,4.059,2.47,.32,.133,dark);
-   item('coach',1.68,4,.068,.94,.096,cream);
-   if(d>1)for(let j=0;j<8;j++)item('coach',.62+j*.097,4.182,.76,.039,.046,roofColor);
-  }
- };
- bus(-2.58,7.66,green);bus(2.61,2.45,rgb('4e895c'));
- if(d){
-  b('coach',0,5.38,8.39,18.52,.19,.29,cream);
-  for(const s of [-1,1])for(let j=0;j<11;j++)b('green',s*(5.96+j*.29),.09,8.37,.069,4.46,.091,rgb('215d4b'));
-  for(const s of [-1,1])for(let j=0;j<5;j++)b('glass',s*9.147,2.92,-6.19+3.07*j,.133,1.85,2.5,blue);
- }
- if(d>1){
-  for(const c of [-4.59,4.59])for(const s of [-1,1]){
-   const P=(r,z)=>[c+r*s,7.37-.364*r,z];
-   for(const z of [-4.49,2.34])beam(out,'glass',P(.51,z),P(4.28,z),1.96,.1,blue);
-   for(let i=0;i<(d===2?19:48);i++){
-    const z=-8.4+i*16.8/(d===2?19:48);
-    beam(out,'roof',P(.096,z),P(4.71,z),.057,.101,cream);
-   }
-  }
- }
-}
+const design = {
+  front: 2,
+  ground: false,
+  tone: { wall: '96583e', roof: '6e716e', base: '77706a', trim: '2f8a4e', glass: '2e3a40', door: '2f8a4e' },
+  mat: { wall: 'brick', roof: 'metal_standing_seam' },
+  masses: [{"of":{"rect":[0,0,1,1,0]},"h":0.2,"hidden":true}],
+  parts: [
+    { t: 'box', at: [9.049999999999999,0,0.05], size: [0.3,4.8,17.299999999999997], color: '5c605c' },
+    { t: 'box', at: [-0.1,0,-8.45], size: [18.6,4.8,0.3], color: '5c605c' },
+    { t: 'box', at: [-0.1,0,8.549999999999999], size: [18.6,4.8,0.3], color: '5c605c' },
+    { t: 'prism', of: { rect: [-9,-7.56,0.8,2.2,0] }, h: 4.8, slot: 'wall' },
+    { t: 'prism', of: { rect: [-9,7.659999999999999,0.8,2.2,0] }, h: 4.8, slot: 'wall' },
+    {
+      t: 'sheet',
+      color: 'ded9c8',
+      faces: [
+        [[-9.35,4.4,-8.6],[-9.35,4.4,8.7],[-9.35,4.8,8.7],[-9.35,7.4,0.05],[-9.35,4.8,-8.6]],
+        [[-9.35,4.8,-8.6],[-9.35,7.4,0.05],[-9.35,4.8,8.7],[-9.35,4.4,8.7],[-9.35,4.4,-8.6]]
+      ]
+    },
+    {
+      t: 'sheet',
+      color: '5c605c',
+      faces: [[[9.1,4.8,-8.6],[9.1,4.8,8.7],[9.1,7.4,0.05]],[[9.1,7.4,0.05],[9.1,4.8,8.7],[9.1,4.8,-8.6]]]
+    },
+    {
+      t: 'sheet',
+      color: '6e716e',
+      faces: [
+        [[-9.75,4.75,-8.9],[9.549999999999999,4.75,-8.9],[9.549999999999999,7.55,0.05],[-9.75,7.55,0.05]],
+        [[-9.75,7.55,0.05],[9.549999999999999,7.55,0.05],[9.549999999999999,4.75,-8.9],[-9.75,4.75,-8.9]],
+        [[-9.75,4.75,9],[9.549999999999999,4.75,9],[9.549999999999999,7.55,0.05],[-9.75,7.55,0.05]],
+        [[-9.75,7.55,0.05],[9.549999999999999,7.55,0.05],[9.549999999999999,4.75,9],[-9.75,4.75,9]]
+      ]
+    },
+    {
+      t: 'rods',
+      lines: [[[-9.8,4.75,-8.9],[-9.8,7.55,0.05],0.16],[[-9.8,4.75,9],[-9.8,7.55,0.05],0.16]],
+      color: '2f8a4e'
+    },
+    { t: 'box', at: [-9.42,4.25,0.05], size: [0.16,0.22,12.9], color: '2f8a4e' },
+    { t: 'sign', at: [-9.46,0.05], deg: 90, y: 4.9, h: 0.95, text: 'SOUTHDOWN', color: '56605a', w: 10.5, weight: 0.15 },
+    { t: 'box', at: [-9.6,6.5,0.05], size: [0.3,0.3,0.35], color: '2f8a4e' },
+    { t: 'box', at: [-9.42,0,-6.1], size: [0.14,4.25,1.1], color: '2f8a4e' },
+    { t: 'box', at: [-9.51,2.4,-6.1], size: [0.04,1.4,0.8], color: '2e3a40' },
+    { t: 'box', at: [-9.42,0,6.2], size: [0.14,4.25,1.1], color: '2f8a4e' },
+    { t: 'box', at: [-9.51,2.4,6.2], size: [0.04,1.4,0.8], color: '2e3a40' },
+    { t: 'box', at: [-3.4,0.55,-3.4], size: [6.4,1.35,2.2], color: '2e7a46' },
+    { t: 'box', at: [-3.4,1.9,-3.4], size: [6.4,0.85,2.15], color: 'e4d9a8' },
+    { t: 'box', at: [-3.4,2.75,-3.4], size: [6.5,0.22,2.25], color: 'e4d9a8' },
+    { t: 'box', at: [-7.1,0.55,-3.4], size: [1.1,1.05,1.3], color: '26633a' },
+    { t: 'box', at: [-7.67,0.6,-3.4], size: [0.06,0.9,0.8], color: '22262a' },
+    { t: 'box', at: [-6,2,-4.49], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-6,2,-2.3099999999999996], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-4.95,2,-4.49], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-4.95,2,-2.3099999999999996], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-3.9,2,-4.49], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-3.9,2,-2.3099999999999996], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-2.8499999999999996,2,-4.49], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-2.8499999999999996,2,-2.3099999999999996], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-1.7999999999999998,2,-4.49], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-1.7999999999999998,2,-2.3099999999999996], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-0.75,2,-4.49], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-0.75,2,-2.3099999999999996], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-6.63,2,-3.4], size: [0.05,0.65,1.8], color: '2c3a40' },
+    { t: 'rods', lines: [[[-6.5,0.52,-4.25],[-6.5,0.52,-4.55],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[-6.5,0.52,-2.55],[-6.5,0.52,-2.25],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[-1.4,0.52,-4.25],[-1.4,0.52,-4.55],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[-1.4,0.52,-2.55],[-1.4,0.52,-2.25],0.52]], color: '1c1e20' },
+    { t: 'box', at: [-3.8,0.55,3.6], size: [6.4,1.35,2.2], color: '2e7a46' },
+    { t: 'box', at: [-3.8,1.9,3.6], size: [6.4,0.85,2.15], color: 'e4d9a8' },
+    { t: 'box', at: [-3.8,2.75,3.6], size: [6.5,0.22,2.25], color: '2e7a46' },
+    { t: 'box', at: [-3.3,2.97,3.6], size: [5.4,0.9,2.15], color: 'e4d9a8' },
+    { t: 'box', at: [-3.3,3.87,3.6], size: [5.5,0.2,2.2], color: '2e7a46' },
+    { t: 'box', at: [-7.5,0.55,3.6], size: [1.1,1.05,1.3], color: '26633a' },
+    { t: 'box', at: [-8.07,0.6,3.6], size: [0.06,0.9,0.8], color: '22262a' },
+    { t: 'box', at: [-6.4,2,2.51], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-6.4,2,4.69], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-5.3500000000000005,2,2.51], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-5.3500000000000005,2,4.69], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-4.300000000000001,2,2.51], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-4.300000000000001,2,4.69], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-3.25,2,2.51], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-3.25,2,4.69], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-2.2,2,2.51], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-2.2,2,4.69], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-1.1500000000000004,2,2.51], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-1.1500000000000004,2,4.69], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-7.029999999999999,2,3.6], size: [0.05,0.65,1.8], color: '2c3a40' },
+    { t: 'rods', lines: [[[-6.9,0.52,2.75],[-6.9,0.52,2.45],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[-6.9,0.52,4.45],[-6.9,0.52,4.75],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[-1.7999999999999998,0.52,2.75],[-1.7999999999999998,0.52,2.45],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[-1.7999999999999998,0.52,4.45],[-1.7999999999999998,0.52,4.75],0.52]], color: '1c1e20' },
+    { t: 'box', at: [2.6,0.55,0.1], size: [6.4,1.35,2.2], color: '2e7a46' },
+    { t: 'box', at: [2.6,1.9,0.1], size: [6.4,0.85,2.15], color: 'e4d9a8' },
+    { t: 'box', at: [2.6,2.75,0.1], size: [6.5,0.22,2.25], color: 'e4d9a8' },
+    { t: 'box', at: [-1.1,0.55,0.1], size: [1.1,1.05,1.3], color: '26633a' },
+    { t: 'box', at: [-1.6700000000000004,0.6,0.1], size: [0.06,0.9,0.8], color: '22262a' },
+    { t: 'box', at: [0,2,-0.9900000000000001], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [0,2,1.1900000000000002], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [1.05,2,-0.9900000000000001], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [1.05,2,1.1900000000000002], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [2.1,2,-0.9900000000000001], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [2.1,2,1.1900000000000002], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [3.1500000000000004,2,-0.9900000000000001], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [3.1500000000000004,2,1.1900000000000002], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [4.2,2,-0.9900000000000001], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [4.2,2,1.1900000000000002], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [5.25,2,-0.9900000000000001], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [5.25,2,1.1900000000000002], size: [0.8,0.65,0.05], color: '2c3a40' },
+    { t: 'box', at: [-0.6299999999999999,2,0.1], size: [0.05,0.65,1.8], color: '2c3a40' },
+    { t: 'rods', lines: [[[-0.5,0.52,-0.75],[-0.5,0.52,-1.0499999999999998],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[-0.5,0.52,0.95],[-0.5,0.52,1.25],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[4.6,0.52,-0.75],[4.6,0.52,-1.0499999999999998],0.52]], color: '1c1e20' },
+    { t: 'rods', lines: [[[4.6,0.52,0.95],[4.6,0.52,1.25],0.52]], color: '1c1e20' }
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

@@ -1,11 +1,7 @@
 # Tanzan Shrine
 
-Tanzan Shrine — Thirteen red timber storeys with stacked square eaves and a gilt finial.
+Tanzan Shrine in the hills of Sakurai, Nara: the only wooden pagoda with thirteen roofs, 17 meters high with thick bark roofs close above each other over a red core, first built in 678 and rebuilt in 1532. Beside it stand the vermilion main shrine with its galleries on posts and the smaller halls, and the long stone stair with a red torii leads up to them. Only the pagoda has a named outline; the halls follow the mapped buildings, with estimated heights.
 
-Qualla tanzan-shrine-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/tanzan_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tanzan_shrine`.
-
-## Exterior revision
-
-Thirteen closely spaced outward-swept roofs with dark tiled edges project well beyond the timber core and finish in a thin ringed spire. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. The replacement boundary follows openstreetmap.org/way/919616526 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn0/tanzan_shrine/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tanzan_shrine`.

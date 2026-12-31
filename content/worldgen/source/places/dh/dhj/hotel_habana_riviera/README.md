@@ -1,11 +1,7 @@
 # Hotel Habana Riviera
 
-A midcentury Malecón hotel with turquoise glazed wings and continuous white terraces over a broad low entertainment podium.
+The 1957 Hotel Riviera on the Havana seafront: a twenty-storey Y-shaped slab with turquoise walls, white framed windows and floor lines and a named roof box, over a low white base with a flat entrance canopy, an egg-shaped mosaic dome and a pool with a diving tower.
 
-Qualla hotel-habana-riviera-wp. 8 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dh/dhj/hotel_habana_riviera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hotel_habana_riviera`.
-
-## Exterior revision
-
-Closely stacked white balcony slab edges and vertical fins over dark blue-green glazing. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dh/dhj/hotel_habana_riviera/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hotel_habana_riviera`.

@@ -1,7 +1,7 @@
 # Yunlin Hand Puppet Museum
 
-Yunlin Hand Puppet Museum in Chiayi, Taiwan. Ochre plaster and brick wings under shallow roof, deep shadowed covered passage.
+The old Huwei district office, now a puppet museum: a two-storey yellow center over red brick wings with a stone porch.
 
-Qualla yunlin-hand-puppet-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/yunlin_hand_puppet_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yunlin_hand_puppet_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/yunlin_hand_puppet_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=yunlin_hand_puppet_museum`.

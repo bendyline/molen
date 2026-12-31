@@ -1,183 +1,148 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Boston Avenue Methodist Church: Art Deco church in pale limestone and buff terracotta: a slender finned tower ending in a dark green glass crown, a half-round sanctuary ringed by tall fins with narrow dark windows, and a flat-roofed wing beside it.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "boston_avenue_methodist_church",
-  "title": "Boston Avenue Methodist Church",
-  "anchor": [
-    -95.9843661,
-    36.1438621
-  ],
-  "heading": -2,
-  "footprint": [
-    110,
-    58
-  ],
-  "description": "Boston Avenue Methodist Church — Art Deco tower between the rounded sanctuary and the stepped classroom block.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
+  id: 'boston_avenue_methodist_church',
+  title: 'Boston Avenue Methodist Church',
+  anchor: [-95.9843661,36.1438621],
+  heading: -2,
+  description: 'Art Deco church in pale limestone and buff terracotta: a slender finned tower ending in a dark green glass crown, a half-round sanctuary ringed by tall fins with narrow dark windows, and a flat-roofed wing beside it.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [
     {
-      "url": "https://qualla.com/a/boston-avenue-methodist-church-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Tulsa's Boston Avenue Methodist Church, a 1929 Art Deco masterpiece crowned with praying hands, is still the subject of a friendly dispute between an art teacher and the star pupil who became a famous architect."
+      ring: [[-54.54,3.2],[-52.57,8.82],[-48.42,14.27],[-43.44,16.86],[-38.62,17.03],[-38.69,19.2],[-20.62,19.83],[-20.91,28.02],[-4.76,28.58],[-4.06,8.58],[5.81,8.93],[5.49,18.08],[7.18,18.14],[6.92,25.62],[20.65,26.1],[20.91,18.62],[26.94,18.83],[26.81,22.45],[25.85,22.42],[25.69,26.99],[46.42,27.48],[46.5,25.31],[48.9,25.39],[48.86,26.6],[52,26.71],[52.22,20.44],[54.15,20.51],[54.98,-17.1],[52.32,-17.19],[52.54,-23.46],[49.68,-24.28],[49.51,-19.46],[47.1,-19.55],[47.28,-24.61],[26.08,-25.59],[25.91,-20.77],[27.6,-20.71],[27.46,-16.85],[20.48,-17.1],[20.71,-23.84],[8.67,-24.5],[8.13,-15.84],[5.73,-16.17],[5.63,-13.51],[6.35,-13.49],[6.05,-4.81],[4.36,-4.87],[4.49,-8.49],[-2.98,-8.75],[-2.31,-27.79],[-19.18,-28.38],[-19.48,-19.94],[-23.57,-20.08],[-23.51,-22.01],[-33.87,-22.38],[-33.93,-20.69],[-38.03,-20.83],[-38.07,-19.62],[-42.46,-18.33],[-53.7,-7.14],[-54.81,-3.08]]
+    }
+  ],
+  parts: [],
+  ground: {
+    x: -58.9,
+    z: -32.5,
+    step: 6,
+    nx: 21,
+    h: [2.9,2.6,2.4,2.1,1.9,1.6,1.3,1,0.6,0.3,0,-0.3,-0.6,-0.8,-1,-1.2,-1.3,-1.5,-1.7,-1.9,-2.1,2.8,2.6,2.3,2.1,1.8,1.5,1.2,0.9,0.6,0.3,0,-0.3,-0.5,-0.7,-1,-1.1,-1.3,-1.5,-1.7,-1.9,-2.1,2.8,2.5,2.3,2,1.7,1.5,1.2,0.9,0.6,0.3,0.1,-0.2,-0.4,-0.7,-0.9,-1.1,-1.3,-1.5,-1.7,-1.9,-2.1,2.8,2.5,2.2,1.9,1.7,1.4,1.2,0.9,0.6,0.3,0.1,-0.2,-0.4,-0.6,-0.9,-1.1,-1.3,-1.5,-1.7,-1.9,-2.1,2.7,2.5,2.2,1.9,1.6,1.3,1.1,0.8,0.5,0.3,0.1,-0.2,-0.4,-0.7,-0.9,-1.1,-1.3,-1.5,-1.7,-1.9,-2.2,2.6,2.4,2.1,1.8,1.5,1.2,1,0.7,0.5,0.2,0,-0.2,-0.5,-0.7,-0.9,-1.1,-1.3,-1.6,-1.8,-2.1,-2.3,2.6,2.3,2,1.7,1.4,1.1,0.8,0.6,0.4,0.1,-0.1,-0.3,-0.6,-0.8,-1,-1.2,-1.4,-1.6,-1.9,-2.2,-2.4,2.4,2.2,1.9,1.6,1.3,1,0.7,0.5,0.2,0,-0.2,-0.4,-0.7,-0.9,-1.1,-1.3,-1.5,-1.7,-2,-2.3,-2.5,2.3,2,1.7,1.5,1.2,0.9,0.6,0.3,0,-0.2,-0.4,-0.6,-0.8,-0.9,-1.2,-1.4,-1.6,-1.9,-2.2,-2.4,-2.7,2.3,2,1.7,1.4,1.1,0.8,0.4,0.1,-0.2,-0.4,-0.6,-0.7,-0.9,-1.1,-1.3,-1.5,-1.7,-2,-2.3,-2.6,-2.8,2.3,2,1.7,1.4,1,0.7,0.3,0,-0.4,-0.6,-0.8,-1,-1.1,-1.3,-1.5,-1.7,-1.9,-2.2,-2.4,-2.7,-3,2.2,2,1.7,1.4,1,0.6,0.2,-0.2,-0.5,-0.8,-1,-1.2,-1.3,-1.5,-1.6,-1.9,-2.1,-2.3,-2.6,-2.8,-3.1]
+  }
+};
+
+const design = {
+  front: 7,
+  tone: {
+    wall: 'd6c49f',
+    wall2: 'c99d62',
+    trim: 'e3d5b4',
+    roof: '8b877e',
+    base: 'b4a585',
+    glass: '26313a',
+    door: '3a2a20',
+    metal: '3f5a50'
+  },
+  mat: { wall: 'stone_limestone', wall2: 'tile_ceramic', roof: 'membrane', trim: 'stone_limestone' },
+  masses: [
+    {
+      of: 'plan',
+      h: 15,
+      floors: [3.6,3.8,3.8,3.8],
+      face: { style: 'modern', bay: 3.4, w: 1.2, h: 0.6 },
+      base: { h: 0.8 },
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.9 }
     },
     {
-      "url": "https://www.openstreetmap.org/way/60965504",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -48, -25, 62, 32 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
+      of: {
+        ring: [[-18,-20],[-34,-22],[-42.5,-18.3],[-50,-11],[-54,-2],[-52.6,8.8],[-48.4,14.3],[-42,18],[-30,19.6],[-18,19.6]]
+      },
+      h: 23,
+      floors: 1,
+      face: { style: 'modern', bay: 4.6, w: 1.7, h: 0.8, lights: [2,6], surround: 'none' },
+      pilasters: { bay: 4.6, w: 1.5, d: 0.8, caps: false, under: -2.2 },
+      roof: { type: 'flat', parapet: 0.6 }
+    },
+    {
+      of: { rect: [10,0,48,30,0] },
+      h: 19,
+      floors: 1,
+      face: { style: 'modern', bay: 4.4, w: 1.4, h: 0.72, lights: [1,5], surround: 'none' },
+      pilasters: { bay: 4.4, w: 1.1, d: 0.55, caps: false, under: -1.8 },
+      roof: { type: 'flat', parapet: 0.6 }
+    },
+    {
+      of: { rect: [-11.5,-15,17,17,0] },
+      h: 30,
+      floors: 1,
+      face: { style: 'lancet', bay: 4.8, w: 1.8, h: 0.62, lights: [2,6], surround: 'none' },
+      pilasters: { bay: 4.25, w: 1.3, d: 0.8, caps: false, under: -3 },
+      roof: { type: 'flat', parapet: 0.6 },
+      y: 0.02
+    },
+    {
+      of: { rect: [-11.5,-15,12.6,12.6,0] },
+      y: 30,
+      h: 32,
+      floors: 1,
+      face: { style: 'modern', bay: 3.1, w: 1.1, h: 0.9, lights: [1,9], surround: 'none', edge: 0.9 },
+      pilasters: { bay: 3.15, w: 1.25, d: 0.75, caps: false, under: -3 },
+      base: false,
+      roof: { type: 'flat', parapet: 0.5 }
+    },
+    {
+      of: { circle: [-11.5,-15,6.2,8,22.5] },
+      y: 62,
+      h: 3.5,
+      floors: 1,
+      face: { style: 'slits', bay: 2, w: 0.8 },
+      slot: 'wall2',
+      color: '3f5a50',
+      base: false,
+      pilasters: { bay: 2.3, w: 0.6, d: 0.5, caps: false, under: -3, color: 'd6c49f' },
+      roof: { type: 'cone', rise: 11, color: '3f5a50', ribs: '6a857a' }
     }
   ],
-  "wikidata": "Q4947741"
+  parts: [
+    { t: 'fins', near: 2, mass: 3, edges: [0], n: 4, w: 0.5, d: 0.7, y: 1, h: 13, color: 'c99d62' },
+    { t: 'box', near: 1, at: [-15.8,14.5,-5.9], size: [1.2,4.2,0.7], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-11.5,14.5,-5.9], size: [1.2,4.2,0.7], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-7.2,14.5,-5.9], size: [1.2,4.2,0.7], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-7.2,14.5,-24.1], size: [1.2,4.2,0.7], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-11.5,14.5,-24.1], size: [1.2,4.2,0.7], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-15.8,14.5,-24.1], size: [1.2,4.2,0.7], color: 'c99d62', slot: 'trim' },
+    { t: 'door', mass: 3, edge: 2, w: 3.4, h: 5.5, head: 'pointed', steps: 5 },
+    { t: 'door', mass: 3, edge: 0, w: 3.4, h: 5.5, head: 'pointed', steps: 5 },
+    {
+      t: 'rods',
+      color: '3f5a50',
+      lines: [
+        [[-5.6,65,-15],[-9.9,76,-15],0.3],
+        [[-7.328069990999369,65,-10.82806999099937],[-10.368629150101524,76,-13.868629150101524],0.3],
+        [[-11.5,65,-9.1],[-11.5,76,-13.4],0.3],
+        [[-15.67193000900063,65,-10.828069990999369],[-12.631370849898476,76,-13.868629150101524],0.3],
+        [[-17.4,65,-15],[-13.1,76,-15],0.3],
+        [[-15.671930009000633,65,-19.17193000900063],[-12.631370849898476,76,-16.131370849898477],0.3],
+        [[-11.500000000000002,65,-20.9],[-11.5,76,-16.6],0.3],
+        [[-7.328069990999371,65,-19.171930009000633],[-10.368629150101524,76,-16.131370849898477],0.3],
+        [[-11.5,74,-15],[-11.5,80,-15],0.28],
+        [[-13,75,-15],[-11.75,80.5,-15],0.3],
+        [[-10,75,-15],[-11.25,80.5,-15],0.3]
+      ]
+    },
+    { t: 'box', near: 1, at: [-50,23,-11], size: [1.1,3.4,1.1], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-54,23,-2], size: [1.1,3.4,1.1], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-52.6,23,8.8], size: [1.1,3.4,1.1], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-42.5,23,-18.3], size: [1.1,3.4,1.1], color: 'c99d62', slot: 'trim' },
+    { t: 'box', near: 1, at: [-48.4,23,14.3], size: [1.1,3.4,1.1], color: 'c99d62', slot: 'trim' }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "slate",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('bdb5a8'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('36424a'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=55, b=29;
-  cyl('wall',-26,0,0,22,27,light,n*2);
-  cyl('roof',-26,0,21.95,27,27.51,slate,n*2,18.8);
-  box('wall',27,-4,25,16,0,17,stone);
-  box('wall',11,2,16,14,0,23,light);
-  for(let j=0;j<4;j++)box('wall',4,9,10-j*1.287,10-j*1.287,20+j*11,33+j*11,light);
-  for(let j=-2;j<=2;j++){
-    let h=68.58-2*Math.abs(j);
-    box('trim',4+j*2.4,14,.64,1.1,30,h,ivory);
-  }
-  if(d){
-    for(let j=0;j<22;j++){
-      let F=radial(-26,0,26.91,j*Math.PI/11);
-      band('window',F,0,1.53,5.6,20.8,glass,.31);
-      if(d>1)band('trim',F,0,.16,4,22,light,.48);
-    }
-    for(let j=0;j<3;j++)for(let i=0;i<10;i++)windowBay(walls(27,-4,25,16)[1][0],(i-4.5)*4.6,j*5+1,1.34,3.43,false);
-    for(let j=0;j<3;j++)for(let [F] of walls(4,9,10-j*1.65,10-j*1.65))for(let i=-2;i<=2;i++)band('window',F,i*2,.71,23+j*11,31.6+j*11,glass);
-  }
-
-
-if(d)for(let j=0;j<4;j++){
-      const R=10-j*1.287;
-      for(let [F]of walls(4,9,R,R)){
-        for(let s of [-1,1]){
-          band('window',F,s*3.59,1.117,21+j*11,32.893+j*11,glass,.174);
-          band('trim',F,s*5.091,.323,20.311+j*11,33.067+j*11,ivory,.392);
-          if(d>1)for(let k=-1;k<=1;k++)band('trim',F,s*3.59+k*.691,.065,21.031+j*11,33.128+j*11,light,.274);
-        }
-      }
-    }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

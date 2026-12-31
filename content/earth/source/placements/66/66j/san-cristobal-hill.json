@@ -3,43 +3,80 @@
   "title": "San Cristóbal Hill",
   "asset": "molen.worldgen.structure.san_cristobal_hill",
   "anchor": [
-    -70.63333333,
-    -33.42527778
+    -70.6331643,
+    -33.4252993
   ],
   "heading": 0,
   "orientation": "fixed",
-  "datum": "sea-level",
-  "elevation": 854,
+  "datum": "terrain",
+  "elevation": 0,
   "bounds": [
-    -70.64129817963168,
-    -33.43084730928495,
-    -70.62536848036832,
-    -33.419708250715054
+    -70.63320636126694,
+    -33.425335302842825,
+    -70.63312223873307,
+    -33.42526509377952
   ],
   "minLevel": 10,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/#map=15/-33.42527778/-70.63333333",
-  "note": "Tupahue, a wooded hill above Santiago with a 14 m summit statue on its plinth. Fine drainage, bare rock and vegetation boundaries are estimated between measured terrain controls.",
-  "groundCutout": {
+  "replaceFootprint": true,
+  "buildingCutout": {
     "outline": [
       [
-        -726.68,
-        -608.84
+        2.36,
+        -2.33
       ],
       [
-        726.68,
-        -608.84
+        3.47,
+        -0.41
       ],
       [
-        726.68,
-        608.84
+        3.47,
+        0.81
       ],
       [
-        -726.68,
-        608.84
+        2.37,
+        2.72
+      ],
+      [
+        1.46,
+        3.33
+      ],
+      [
+        -0.75,
+        3.6
+      ],
+      [
+        -2.73,
+        2.48
+      ],
+      [
+        -3.59,
+        0.2
+      ],
+      [
+        -2.74,
+        -2.04
+      ],
+      [
+        -0.8,
+        -3.44
+      ],
+      [
+        0.44,
+        -3.44
       ]
     ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
+  },
+  "source": "https://www.openstreetmap.org/#map=15/-33.42527778/-70.63333333",
+  "note": "The statue of the Immaculate Conception on the summit of San Cristobal Hill above Santiago: a white cast-iron Virgin, 14 meters tall, with open arms on a round stone pedestal that holds a small chapel. Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "terrainReference": {
+    "anchor": [
+      -70.6331643,
+      -33.4252993
+    ],
+    "modelHeight": 0,
+    "basis": "Fit local zero at the model’s own spot to the terrain."
   }
 }

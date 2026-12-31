@@ -8,25 +8,77 @@
   ],
   "heading": -1.0995574287564276,
   "orientation": "fixed",
-  "datum": "terrain",
-  "elevation": 27.975,
+  "datum": "sea-level",
+  "elevation": 490.18,
   "bounds": [
-    76.43063998757874,
-    31.408635079213788,
-    76.43459230899764,
-    31.41342344836736
+    76.4313823488911,
+    31.4092687754312,
+    76.43535091358365,
+    31.41313925097598
   ],
   "minLevel": 12,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/way/120587569",
-  "note": "Bhakra’s tall concrete gravity wall beneath a narrow roadway, with sloping spillway bays. Offset from the story by -3 m east and -55 m south using the mapped reference. Local X heads 63 degrees clockwise from east. Fit local zero to terrain at the anchor. Live terrain fit (Qualla world 2026-10). Bhakra Beas Management Board, p. 8. Dam top 518.16 m. https://bbmb.gov.in/writereaddata/images/drip/bbmb_drip_pptt_for_mojs_12072022.pdf#page=8",
-  "terrainReference": {
-    "anchor": [
-      76.43330175,
-      31.4113274
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        -89.56,
+        91.15
+      ],
+      [
+        -87.52,
+        75.9
+      ],
+      [
+        -81.94,
+        76.74
+      ],
+      [
+        -83.98,
+        91.99
+      ]
     ],
-    "modelHeight": 0,
-    "basis": "Fit local zero at the mapped anchor to the terrain."
-  }
+    "outlines": [
+      [
+        [
+          -89.56,
+          91.15
+        ],
+        [
+          -87.52,
+          75.9
+        ],
+        [
+          -81.94,
+          76.74
+        ],
+        [
+          -83.98,
+          91.99
+        ]
+      ],
+      [
+        [
+          -89.56,
+          91.15
+        ],
+        [
+          -88.94,
+          87.02
+        ],
+        [
+          -83.65,
+          89.72
+        ],
+        [
+          -83.99,
+          91.99
+        ]
+      ]
+    ],
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
+  },
+  "source": "https://www.openstreetmap.org/way/120587569",
+  "note": "Bhakra Dam: a very tall pale concrete gravity wall filling a green gorge, with a four-bay central spillway, dark lines running to the toe, gate towers on the crest and a powerhouse on each side below. Heights, bay widths and the powerhouses are estimated. Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
 }

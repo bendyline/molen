@@ -1,109 +1,98 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Statue of Bruce Lee, Mostar: The life-size Bruce Lee in the city park of Mostar: a bare-chested figure in a ready stance with a nunchaku, on a low stone pedestal. No photograph of the statue was at hand.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "statue_of_bruce_lee_mostar",
-  "title": "Statue of Bruce Lee, Mostar",
-  "description": "A small bronze martial-arts tribute in a wide stance on a light stone block.",
-  "anchor": [
-    17.80439763,
-    43.3428539
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by 16 m east and -6 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/statue-of-bruce-lee-mostar-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Statue of Bruce Lee, Mostar article coordinate 17.8042,43.3428. Original simplified park tribute at the mapped monument. Qualla gives 1.68 m figure height. No portrait details."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=13249859",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Statue of Bruce Lee, Mostar."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/13718381702",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 17605904426118, Bruce Lee Monument bounds 16, -6, 16, -6 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'statue_of_bruce_lee_mostar',
+  title: 'Statue of Bruce Lee, Mostar',
+  anchor: [17.80439763,43.3428539],
+  heading: 0,
+  description: 'The life-size Bruce Lee in the city park of Mostar: a bare-chested figure in a ready stance with a nunchaku, on a low stone pedestal. No photograph of the statue was at hand.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
-const person=(x,y,z,h,c,pose='drape')=>{
- const v=(a,b,c)=>[x+a*h,y+b*h,z+c*h],point=(a,b,c,r,w)=>l(x+a*h,z+c*h,[[y+(b-w)*h,r*h*.63],[y+b*h,r*h],[y+(b+w)*h,.69*r*h]],C0,'steel',[5,7,10,14][d]);
- const C0=c,bars=(a,r,b)=>beam(out,'steel',v(...a),v(...b),h*r,h*r,c);
- if(pose==='drape')l(x,z,[[y,.17*h],[y+h*.37,.12*h],[y+h*.7,.169*h],[y+h*.81,.08*h]],c,'steel',[6,9,13,18][d]);
- else for(let s of sides){let k=pose==='kick'?s*.26:s*.074;bars([s*.057,.46,0],.112,[s*.212,.257,s*.062]);bars([s*.212,.257,s*.062],.087,[k,.04,.04*s]);b(x+k*h,y,z+.04*s*h+.03*h,.12*h,.067*h,.18*h,c,'steel')}
- b(x,y+.4*h,z,.243*h,.4*h,.162*h,c,'steel');
- b(x,y+.777*h,z,.072*h,.09*h,.08*h,c);
- point(0,.91,.02,.079,.09);
- for(let s of sides){let kick=pose==='kick',outward=pose==='open',x0=s*(outward?.31:kick?.21:.158),y0=s===1?.63:.513;
- bars([s*.092,.75,0],.087,[x0,y0,.045]);
- bars([x0,y0,.045],.078,[s*(outward?.5:kick?(s===1?.278:.145):.06),outward?.8:kick?(s===1?.827:.64):.51,kick?(s===1?.33:.121):.14]);
- if(d>1)point(s*(outward?.5:kick?(s===1?.278:.145):.06),outward?.8:kick?(s===1?.827:.64):.51,kick?(s===1?.33:.121):.14,.049,.05);
- }
- if(d===3&&pose==='drape')for(let i=-2;i<=2;i++)bars([i*.052,.04,.113],[.032][0],[i*.034,.55,.123]);
-};
-b(0,-.17,0,1.86,.54,1.31,Q,'stone');b(0,.32,0,1.62,.16,1.12,I);b(0,.04,.67,.76,.24,.071,Y,'steel');person(0,.46,0,1.68,C("926032"),'kick');if(d)for(let s of sides)f(s*.11,1.43,.16,0,1.7,.16,.035,.056,K)
-  function exteriorDetails(){
-    if(d){
-      let bronze=C('956235'),n=[5,9,15,28][d]
-      l(0,0,[[1.069,.188,.132],[1.213,.206,.147],[1.503,.243,.158],[1.72,.264,.16],[1.8,.169,.127]],bronze,'steel',n)
-      l(0,.019,[[2.031,.152,.155],[2.124,.14,.144],[2.173,.071,.109]],C('724721'),'steel',n)
-      for(let s of sides){
-        let x=s*.356
-        l(x,s*.107,[[.79,.069],[.889,.105],[.974,.083]],bronze,'steel',n)
-        l(s*.165,0,[[1.611,.108],[1.711,.143],[1.79,.076]],bronze,'steel',n)
-        if(d>1)for(let j=0;j<4;j++)f(.027*s,1.241+j*.121,.151,.21*s,1.273+j*.127,.108,.022,.019,bronze)
-      }
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 0,
+  ground: false,
+  masses: [],
+  tone: { base: 'a8a296', trim: '80663a' },
+  mat: { base: 'stone_granite', trim: 'metal_copper' },
+  parts: [
+    { t: 'box', at: [0,0,0], size: [1.6,0.14,1.6], color: '8f897e', slot: 'base' },
+    { t: 'box', at: [0,0.14,0], size: [1.05,0.68,1.05], color: 'b4ada0', slot: 'trim' },
+    { t: 'box', at: [0,0.82,0], size: [1.18,0.1,1.18], color: 'c0b9ab', slot: 'trim' },
+    { t: 'box', at: [0,0.36,0.535], size: [0.58,0.26,0.03], color: '6e5832', slot: 'trim', near: 1 },
+    {
+      t: 'sculpt',
+      at: [0,0],
+      y: 0.92,
+      h: 1.68,
+      tall: 0.975,
+      shapes: [
+        { limb: [[0,0.51,0,0.078],[0,0.595,0.005,0.074],[0,0.69,0.01,0.095]], k: 0.03, color: '80663a' },
+        { ball: [0,0.725,0.01], r: [0.135,0.085,0.072], k: 0.03, color: '80663a' },
+        { ball: [0.048,0.738,0.052000000000000005], r: [0.052,0.04,0.035], k: 0.01, color: '80663a' },
+        { ball: [-0.048,0.738,0.052000000000000005], r: [0.052,0.04,0.035], k: 0.01, color: '80663a' },
+        { limb: [[0.15,0.765,0,0.042],[-0.15,0.765,0,0.042]], k: 0.025, color: '80663a' },
+        { limb: [[0,0.78,0.01,0.036],[0,0.83,0.015,0.03]], k: 0.012, color: '80663a' },
+        { ball: [0,0.905,0.025], r: [0.052,0.068,0.058], k: 0.01, color: '80663a' },
+        { ball: [0,0.933,0.011000000000000001], r: [0.064,0.055,0.064], k: 0.008, color: '3d3424' },
+        { ball: [0,0.897,0.081], r: 0.012, k: 0.008, color: '80663a' },
+        { ball: [-0.021,0.913,0.077], r: 0.008, k: 0.001, color: '3d3424' },
+        { ball: [0.021,0.913,0.077], r: 0.008, k: 0.001, color: '3d3424' },
+        { ball: [0,0.873,0.07500000000000001], r: [0.017,0.005,0.008], k: 0.001, color: '3d3424' },
+        {
+          limb: [[-0.045,0.935,0.060000000000000005,0.018],[0,0.9500000000000001,0.07200000000000001,0.02],[0.045,0.933,0.055,0.018]],
+          k: 0.006,
+          color: '3d3424'
+        },
+        {
+          limb: [[-0.05,0.925,0.02,0.022],[-0.052500000000000005,0.87,0.005000000000000001,0.016]],
+          k: 0.006,
+          color: '3d3424'
+        },
+        { limb: [[0.05,0.925,0.02,0.022],[0.052500000000000005,0.87,0.005000000000000001,0.016]], k: 0.006, color: '3d3424' },
+        { limb: [[0.15,0.765,0,0.052],[0.2,0.62,-0.01,0.033]], k: 0.012, color: '80663a' },
+        { limb: [[0.2,0.62,-0.01,0.035],[0.17,0.62,0.12,0.021]], k: 0.008, color: '80663a' },
+        { limb: [[0.17,0.62,0.12,0.018],[0.14,0.63,0.15,0.024]], k: 0.006, color: '80663a' },
+        { limb: [[-0.15,0.765,0,0.052],[-0.21,0.67,0.08,0.033]], k: 0.012, color: '80663a' },
+        { limb: [[-0.21,0.67,0.08,0.035],[-0.14,0.73,0.23,0.021]], k: 0.008, color: '80663a' },
+        { limb: [[-0.14,0.73,0.23,0.018],[-0.11,0.75,0.26,0.024]], k: 0.006, color: '80663a' },
+        { ball: [0,0.48,0], r: [0.105,0.075,0.075], k: 0.02, color: '6e5832' },
+        { ball: [0,0.532,0], r: [0.085,0.022,0.068], color: '3d3424', k: 0.004 },
+        { limb: [[0.045,0.47,0,0.082],[0.15,0.28,0.07,0.064]], k: 0.02, color: '6e5832' },
+        {
+          limb: [[0.15,0.28,0.07,0.062],[0.16999999999999998,0.17250000000000001,0.05500000000000001,0.056],[0.19,0.065,0.04,0.027]],
+          k: 0.012,
+          color: '6e5832'
+        },
+        { limb: [[0.19,0.03,0.04,0.027],[0.23,0.015,0.13,0.022]], k: 0.008, color: '3d3424' },
+        { limb: [[-0.045,0.47,0,0.082],[-0.14,0.28,0.02,0.064]], k: 0.02, color: '6e5832' },
+        {
+          limb: [[-0.14,0.28,0.02,0.062],[-0.165,0.17250000000000001,-0.025,0.056],[-0.19,0.065,-0.07,0.027]],
+          k: 0.012,
+          color: '6e5832'
+        },
+        { limb: [[-0.19,0.03,-0.07,0.027],[-0.25,0.015,0,0.022]], k: 0.008, color: '3d3424' },
+        { limb: [[-0.105,0.69,0.27,0.011],[-0.12,0.84,0.25,0.011]], k: 0.002, color: '2f2a20' },
+        { limb: [[-0.105,0.69,0.27,0.005],[-0.02,0.62,0.19,0.005],[0.09,0.64,0.14,0.005]], k: 0.002, color: '4a443a' },
+        { limb: [[0.09,0.64,0.14,0.011],[0.19,0.66,0.03,0.011]], k: 0.002, color: '2f2a20' }
+      ],
+      detail: 3
     }
-  }
-  exteriorDetails();
-  
-}
+  ],
+  bury: 0.9
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

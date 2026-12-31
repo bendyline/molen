@@ -1,7 +1,7 @@
 # Oratory of the Borgias
 
-Oratory of the Borgias. Very plain stone street front with a small upper light and a single broad dark door. Little open bell tower offset above the low hip.
+The Oratory of the Borgias in Canals: a small plain stone chapel with a wide dark wooden door and a little upper window, a low tiled hip roof on a corbelled eave and a small square bell turret with a tiled cap at the back.
 
-Qualla oratory-of-the-borgias-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyz/oratory_of_the_borgias/models/generate.mjs`, then import and rebuild runtime levels with `--ids=oratory_of_the_borgias`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyz/oratory_of_the_borgias/models/generate.mjs`, then import and rebuild runtime levels with `--ids=oratory_of_the_borgias`.

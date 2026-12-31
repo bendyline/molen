@@ -1,11 +1,7 @@
 # Turkish and Islamic Arts Museum
 
-Turkish and Islamic Arts Museum — Gray coursed stone walls with scattered small dark square openings under a shallow projecting eave.
+The Ibrahim Pasha Palace on Sultanahmet Square: massive walls of grey stone striped with brick, a tall end block with a red timber balcony room under its own pointed cap, and a lower arcaded range round courtyards.
 
-Qualla turkish-and-islamic-arts-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/turkish_and_islamic_arts_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=turkish_and_islamic_arts_museum`.
-
-## Exterior revision
-
-Gray coursed stone walls with scattered small dark square openings under a shallow projecting eave. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxk/turkish_and_islamic_arts_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=turkish_and_islamic_arts_museum`.

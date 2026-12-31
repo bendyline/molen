@@ -1,11 +1,7 @@
 # Pacific Northwest Naval Air Museum
 
-Pacific Northwest Naval Air Museum — 1-level study with plane, canopy.
+The Pacific Northwest Naval Air Museum on SE Pioneer Way in Oak Harbor: a plain tan metal-clad building with a low gable and a large white board with the museum name high on its end wall.
 
-Qualla pacific-northwest-naval-air-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/pacific_northwest_naval_air_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pacific_northwest_naval_air_museum`.
-
-## Exterior revision
-
-Long uninterrupted pale metal cladding with high lettering and a low parapet. Sparse openings. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/pacific_northwest_naval_air_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=pacific_northwest_naval_air_museum`.

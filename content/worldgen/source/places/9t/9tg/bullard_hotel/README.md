@@ -1,7 +1,7 @@
 # Bullard Hotel
 
-Bullard Hotel in Silver City, New Mexico. Two-storey squared corner building with few openings below upper sashes and stepped parapet.
+The Bullard Hotel in Silver City: a two-storey white painted brick block with thin dark banding, tall sash windows under dark lintels, a flat parapet and an open two-storey porch bay with a black name sign in the middle of the street front.
 
-Qualla bullard-hotel-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9t/9tg/bullard_hotel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bullard_hotel`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9t/9tg/bullard_hotel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=bullard_hotel`.

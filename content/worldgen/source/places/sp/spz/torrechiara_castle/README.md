@@ -1,11 +1,7 @@
 # Torrechiara Castle
 
-Torrechiara Castle — quadrangular brick court with four unequal rectangular towers and shallow tiled caps.
+Hill castle near Parma with four tall square towers crowned by arcaded galleries and low tiled pyramid roofs, linked by ranges round a court and ringed by a lower curtain wall.
 
-Qualla torrechiara-castle-wp. 7 top-page days
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sp/spz/torrechiara_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=torrechiara_castle`.
-
-## Exterior revision
-
-The hilltop view shows pale brown walls and four much taller square towers with shallow terracotta caps. Deep projecting galleries and openings punctuate the upper towers. A separate outer curtain descends the slope. Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sp/spz/torrechiara_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=torrechiara_castle`.

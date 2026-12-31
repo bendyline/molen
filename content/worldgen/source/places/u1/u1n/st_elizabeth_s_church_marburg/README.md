@@ -1,11 +1,7 @@
 # St. Elizabeth's Church, Marburg
 
-St. Elizabeth's Church, Marburg — Marburg hall church with two soaring western spires and three rounded eastern arms.
+St Elizabeth s Church in Marburg: an early Gothic hall church of sandstone with slate roofs, three polygonal apses and two west towers with slender spires.
 
-Qualla st-elizabeth-s-church-marburg-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1n/st_elizabeth_s_church_marburg/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_elizabeth_s_church_marburg`.
-
-## Exterior revision
-
-A night view shows massive stepped piers with deep reveals around full-height Gothic openings and narrow dark spires. Relative spacing and profile depth estimated from the view. Existing site and plan retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1n/st_elizabeth_s_church_marburg/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_elizabeth_s_church_marburg`.

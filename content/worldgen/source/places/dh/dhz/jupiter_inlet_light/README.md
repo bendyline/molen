@@ -1,11 +1,7 @@
 # Jupiter Inlet Light
 
-Red conical brick tower with a black lantern and small detached building at its foot.
+Jupiter Inlet Light in Florida: a tall tapering tower of red brick with small dark windows, a black gallery, black watch room and black lantern, with a small oil house at its foot.
 
-Qualla jupiter-inlet-light-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dh/dhz/jupiter_inlet_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jupiter_inlet_light`.
-
-## Exterior revision
-
-Weathered brick red shaft punctuated by dark windows beneath a black metal gallery and lantern. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dh/dhz/jupiter_inlet_light/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jupiter_inlet_light`.

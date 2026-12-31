@@ -1,7 +1,7 @@
 # Dalwhinnie distillery
 
-White Dalwhinnie malting blocks with paired pagoda cowls and the thin striped chimney.
+Dalwhinnie Distillery in the Highlands: whitewashed stone ranges with black-framed windows and black-edged slate gables, the tall gable with the distillery name, a small timbered porch and two pagoda kiln vents with copper brims.
 
-Qualla dalwhinnie-distillery-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfh/dalwhinnie_distillery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dalwhinnie_distillery`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfh/dalwhinnie_distillery/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dalwhinnie_distillery`.

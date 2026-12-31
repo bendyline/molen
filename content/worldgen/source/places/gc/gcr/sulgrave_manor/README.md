@@ -1,11 +1,7 @@
 # Sulgrave Manor
 
-Sulgrave Manor — Ochre limestone, a narrow projecting front gable, dark leaded windows and closely coursed pitched roof.
+Limestone Tudor manor with a gabled porch, stone slate roofs, tall chimneys, two flags and clipped yew.
 
-Qualla sulgrave-manor-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcr/sulgrave_manor/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sulgrave_manor`.
-
-## Exterior revision
-
-Ochre limestone, a narrow projecting front gable, dark leaded windows and closely coursed pitched roof. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcr/sulgrave_manor/models/generate.mjs`, then import and rebuild runtime levels with `--ids=sulgrave_manor`.

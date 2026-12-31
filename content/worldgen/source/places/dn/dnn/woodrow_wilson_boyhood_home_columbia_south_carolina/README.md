@@ -1,11 +1,7 @@
 # Woodrow Wilson Boyhood Home (Columbia, South Carolina)
 
-Woodrow Wilson Boyhood Home (Columbia, South Carolina) — 2-level study with veranda, ridge.
+A two-storey Italianate frame house with deep bracketed eaves, a central front gable with paired arched windows above a balustraded bay, and columned porches.
 
-Qualla woodrow-wilson-boyhood-home-columbia-south-carolina-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnn/woodrow_wilson_boyhood_home_columbia_south_carolina/models/generate.mjs`, then import and rebuild runtime levels with `--ids=woodrow_wilson_boyhood_home_columbia_south_carolina`.
-
-## Exterior revision
-
-Buff gable-front house with a deep pale porch and paired arched windows recessed under the central gable. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnn/woodrow_wilson_boyhood_home_columbia_south_carolina/models/generate.mjs`, then import and rebuild runtime levels with `--ids=woodrow_wilson_boyhood_home_columbia_south_carolina`.

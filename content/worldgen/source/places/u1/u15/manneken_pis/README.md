@@ -1,11 +1,7 @@
 # Manneken Pis
 
-The Brussels fountain niche, projecting stone bowl and small clothed bronze mascot in a ceremonial coat and cap.
+Manneken Pis: the small bronze boy, here in a purple coat, white lace and a broad black hat, standing on a stone pedestal in a grey niche with a shell top, behind an iron railing.
 
-Qualla manneken-pis-wp. 66 Wikidata sitelinks
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/manneken_pis/models/generate.mjs`, then import and rebuild runtime levels with `--ids=manneken_pis`.
-
-## Exterior revision
-
-Stone basin against grey scalloped masonry. Figure wears an elaborate scarlet and gold outfit in this view. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u15/manneken_pis/models/generate.mjs`, then import and rebuild runtime levels with `--ids=manneken_pis`.

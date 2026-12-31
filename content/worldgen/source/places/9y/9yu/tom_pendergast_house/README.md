@@ -1,11 +1,7 @@
 # Tom Pendergast House
 
-Tom Pendergast House — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+A French Provincial mansion on Ward Parkway: a broad two-storey cream stone front under steep slate hip roofs with dormers and tall chimneys, and a rear wing joined by a narrow link.
 
-Qualla tom-pendergast-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/tom_pendergast_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tom_pendergast_house`.
-
-## Exterior revision
-
-The residence lies in a heavily treed block. Trace the narrow link between the broad principal range and rear extension in place of the solid rectangular roof. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/tom_pendergast_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tom_pendergast_house`.

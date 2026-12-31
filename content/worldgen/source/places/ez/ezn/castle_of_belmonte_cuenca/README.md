@@ -1,11 +1,7 @@
 # Castle of Belmonte (Cuenca)
 
-Castle of Belmonte (Cuenca) — Belmonte’s six cylindrical turrets, recessed curtain walls and red-tile palace wings.
+Fifteenth-century castle on the hill of San Cristobal: a hexagon-like circuit of tan limestone walls with six round towers on corbelled, merloned crowns, a square keep, a V of roofed palace ranges and a low outer barbican wall.
 
-Qualla castle-of-belmonte-cuenca-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ez/ezn/castle_of_belmonte_cuenca/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_belmonte_cuenca`.
-
-## Exterior revision
-
-The paired round towers have heavy projecting crowns supported on individual brackets. A light carved doorway punctuates the curtain beneath small triangular battlements. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ez/ezn/castle_of_belmonte_cuenca/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_belmonte_cuenca`.

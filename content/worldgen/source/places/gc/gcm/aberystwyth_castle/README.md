@@ -1,11 +1,7 @@
 # Aberystwyth Castle
 
-Aberystwyth Castle — Concentric coastal ruin, broken curtain sections and the stubs of the twin gate towers.
+Ruined coastal castle: the tall broken gate tower with its pointed arch and stair turret, a round tower with a cross slit, and low broken curtain walls.
 
-Qualla aberystwyth-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcm/aberystwyth_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=aberystwyth_castle`.
-
-## Exterior revision
-
-A narrow round shaft adjoins a taller broken square tower. A relatively small arched passage with a projecting stone lintel sits below the larger battered plinth and a single tall slit. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcm/aberystwyth_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=aberystwyth_castle`.

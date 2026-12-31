@@ -1,11 +1,7 @@
 # Lukang Ai Gate
 
-Low stone gateway with an open passage, stepped roof coping and a pale inset inscription panel.
+An alley gate in Lukang's old town: two red brick piers, a stone lintel, a pale tablet and a brick coping that curls up at both ends.
 
-Qualla lukang-ai-gate-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsm/lukang_ai_gate/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lukang_ai_gate`.
-
-## Exterior revision
-
-Red brick piers with staggered masonry courses under a very dark straight lintel and a long white rectangular inscription inset. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsm/lukang_ai_gate/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lukang_ai_gate`.

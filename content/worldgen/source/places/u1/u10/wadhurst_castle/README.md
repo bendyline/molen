@@ -1,11 +1,7 @@
 # Wadhurst Castle
 
-Wadhurst's castellated manor, with projecting turrets, a glazed winter garden, tracery and the stepped outlook over the south terrace.
+Wadhurst Castle in Sussex: a two-storey Gothic mansion of weathered sandstone with large mullioned windows, battlemented parapets, slim octagonal turrets rising above the south front and a tall square tower behind, over a low terrace.
 
-Qualla wadhurst-castle-wp. 9 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/wadhurst_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wadhurst_castle`.
-
-## Exterior revision
-
-Warm light stone, a tall slim square crenellated shaft, deep projecting cornices and grouped projecting window bays above a much lower terrace. Anchor and site bearing retained. Proportions, dimensions, unseen elevations and precise material shades remain estimates from the credited reference. The replacement boundary follows openstreetmap.org/way/699234863 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u10/wadhurst_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wadhurst_castle`.

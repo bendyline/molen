@@ -1,11 +1,7 @@
 # Lanier Mansion
 
-Lanier Mansion — Brown facade has tall white fluted pilasters and a broad white flat-entablature parapet with short ornamental uprights.
+Greek Revival mansion of tan-red brick: three storeys under a deep white entablature with small attic windows, white corner pilasters, a white doorcase, an octagonal white cupola and a lower service wing.
 
-Qualla lanier-mansion-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/lanier_mansion/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lanier_mansion`.
-
-## Exterior revision
-
-Brown facade has tall white fluted pilasters and a broad white flat-entablature parapet with short ornamental uprights. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/lanier_mansion/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lanier_mansion`.

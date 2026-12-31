@@ -1,11 +1,7 @@
 # Gruene Hall
 
-Gruene Hall — 1-level study with veranda, sign.
+Texas dance hall of 1878: white board walls, a stepped false front lettered GRUENE Hall, plank doors and tall narrow windows under a long tin roof.
 
-Qualla gruene-hall-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9v/9v6/gruene_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gruene_hall`.
-
-## Exterior revision
-
-White horizontal boarding on a broad stepped false front. A shallow raised center breaks the roofline above a dark doorway and narrow windows. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9v/9v6/gruene_hall/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gruene_hall`.

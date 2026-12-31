@@ -1,11 +1,7 @@
 # St Mawes Castle
 
-St Mawes Castle — cloverleaf artillery fort with three rounded lobes below a four-storey drum.
+St Mawes Castle on Carrick Roads: three low round bastions set like a clover leaf round a taller round tower of grey stone, with wide gun ports, carved string courses, crenellated parapets and a small domed lantern turret on top.
 
-Qualla st-mawes-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gb/gbu/st_mawes_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_mawes_castle`.
-
-## Exterior revision
-
-The grey round outer battery rises to a central drum in steps, with pale projecting horizontal courses and a small raised white lantern at one side. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gb/gbu/st_mawes_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_mawes_castle`.

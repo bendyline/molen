@@ -1,7 +1,7 @@
 # The American Adventure (Epcot)
 
-Brick colonial pavilion, central pediment and a white cupola behind the front ridge.
+The American Adventure pavilion at Epcot in the style of a colonial mansion: a brick center with a white columned porch, a steep slate roof with dormers and a railed deck, a white clock tower with an octagonal lantern, and lower brick wings; the theater hall lies behind.
 
-Qualla the-american-adventure-epcot-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/the_american_adventure_epcot/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_american_adventure_epcot`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/the_american_adventure_epcot/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_american_adventure_epcot`.

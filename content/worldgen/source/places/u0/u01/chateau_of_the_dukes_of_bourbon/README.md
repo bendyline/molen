@@ -1,11 +1,7 @@
 # Château of the Dukes of Bourbon
 
-Château of the Dukes of Bourbon — ducal hall with steep slate gables, a projecting stair turret and square end tower.
+The ducal lodge on the castle mound at Montlucon: a long front with tall stone piers carrying an open timber gallery, a huge steep brown roof with small gabled dormers, a square clock tower with an octagonal lantern and a turreted block at the far end.
 
-Qualla chateau-of-the-dukes-of-bourbon-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u0/u01/chateau_of_the_dukes_of_bourbon/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chateau_of_the_dukes_of_bourbon`.
-
-## Exterior revision
-
-A steep grey-brown roof rises over a long timber gallery supported on masonry piers. A row of small gabled dormers and a pale square clock tower with an open lantern break the roofline. Exterior image informs masonry, silhouette and architectural detailing. Roof heights, openings, decorative profiles and obscured elevations are approximate. Existing map anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u0/u01/chateau_of_the_dukes_of_bourbon/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chateau_of_the_dukes_of_bourbon`.

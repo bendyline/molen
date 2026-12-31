@@ -1,11 +1,7 @@
 # California State Railroad Museum
 
-California State Railroad Museum — Long brick wall curves around the entry with a row of tall dark windows, contrasting light diagonal roof trusses and thick piers.
+Red brick museum beside Old Sacramento: a curved roundhouse front with a row of arched timber doors under wooden braces, and long brick galleries with dark windows.
 
-Qualla california-state-railroad-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/california_state_railroad_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=california_state_railroad_museum`.
-
-## Exterior revision
-
-Long brick wall curves around the entry with a row of tall dark windows, contrasting light diagonal roof trusses and thick piers. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/california_state_railroad_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=california_state_railroad_museum`.

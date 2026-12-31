@@ -1,11 +1,7 @@
 # Wingfield Castle
 
-Wingfield Castle — high flint south wall and gateway with projecting towers and brick merlons.
+Wingfield Castle: a dark flint south front standing in its moat, with a gatehouse between two tall octagonal battlemented towers, crenellated curtain walls to octagonal corner towers, and a tile-roofed house range behind the western side.
 
-Qualla wingfield-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/wingfield_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wingfield_castle`.
-
-## Exterior revision
-
-A pale pitched-roof range with dark openings stands between a higher tower and broken masonry partly screened by winter trees. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/wingfield_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wingfield_castle`.

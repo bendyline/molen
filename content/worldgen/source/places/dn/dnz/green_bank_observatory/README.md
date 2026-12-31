@@ -1,11 +1,7 @@
 # Green Bank Observatory
 
-Green Bank Observatory — The very pale feed support stands well above the inclined reflector, with open trusses framing the dish above its wooded clearing.
+The 43 m (140 foot) telescope of the Green Bank Observatory, finished in 1965: a white dish on a polar axle that points at the north celestial pole, carried by a tall tapered concrete pier with laboratories in its foot. It is the largest equatorially mounted telescope in the world.
 
-Qualla green-bank-observatory-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnz/green_bank_observatory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=green_bank_observatory`.
-
-## Exterior revision
-
-The very pale feed support stands well above the inclined reflector, with open trusses framing the dish above its wooded clearing. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnz/green_bank_observatory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=green_bank_observatory`.

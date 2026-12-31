@@ -1,11 +1,7 @@
 # Gethsemane Episcopal Cathedral (Fargo, North Dakota)
 
-Gethsemane Episcopal Cathedral (Fargo, North Dakota) — Cathedral campus with a steep sanctuary, low side ranges and projecting gabled entrance.
+Gethsemane Episcopal Cathedral in Fargo: a white board-sided church with grey shingle roofs, a tall central tower ending in open stepped gables, a gabled porch with red doors, sloping louvred buttresses and a wide gable wing with a large window.
 
-Qualla gethsemane-episcopal-cathedral-fargo-north-dakota-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/cb/cb7/gethsemane_episcopal_cathedral_fargo_north_dakota/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gethsemane_episcopal_cathedral_fargo_north_dakota`.
-
-## Exterior revision
-
-A high open white bell frame with diagonal braces rises above the entrance. A broad dark window fills the adjoining gable. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/cb/cb7/gethsemane_episcopal_cathedral_fargo_north_dakota/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gethsemane_episcopal_cathedral_fargo_north_dakota`.

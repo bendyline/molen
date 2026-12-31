@@ -1,123 +1,111 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Tianwan Nuclear Power Plant: A Tianwan reactor unit: the round grey concrete containment with a shallow dome, two red and white lattice-braced vent stacks beside it, and white halls with blue bands.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'tianwan_nuclear_power_plant',
+  title: 'Tianwan Nuclear Power Plant',
+  anchor: [119.45972222,34.68694444],
+  heading: 0,
+  description: 'A Tianwan reactor unit: the round grey concrete containment with a shallow dome, two red and white lattice-braced vent stacks beside it, and white halls with blue bands.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [{"ring":[[-29.1,-69.54],[-126.32,-69.54],[-144.73,-41.3],[-117.24,-23.63],[-133.44,1.42],[-91.95,27.93]]}],
+  parts: []
+};
 
-export const site={
-  "id": "tianwan_nuclear_power_plant",
-  "title": "Tianwan Nuclear Power Plant",
-  "description": "Generalized waterfront industrial landmark with pale twin domes and blue-roofed main volume.",
-  "anchor": [
-    119.45972222,
-    34.68694444
-  ],
-  "heading": 0,
-  "estimates": [
-    "Use the public story point as the approximate center. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
+const design = {
+  ground: false,
+  tone: { wall: 'e6e6e2', wall2: 'b8b4ac', trim: '3d6ea8', roof: 'a8aaac', base: '8c8a84', glass: '3c5872' },
+  mat: { wall: 'metal_painted', wall2: 'concrete_plain', roof: 'membrane', trim: 'metal_painted' },
+  masses: [
     {
-      "url": "https://qualla.com/a/tianwan-nuclear-power-plant-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Tianwan Nuclear Power Plant article coordinate 119.45972222222,34.686944444444. Approximate exterior silhouette at the public story point. No technical or campus layout details."
+      of: 'plan',
+      h: 15,
+      floors: 3,
+      slot: 'wall2',
+      face: { style: 'modern', bay: 6, w: 2, h: 0.35 },
+      roof: { type: 'flat', parapet: 1 }
     },
     {
-      "url": "https://en.wikipedia.org/?curid=12922162",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Tianwan Nuclear Power Plant."
+      of: { rect: [-100,-1,56,26,32] },
+      h: 30,
+      floors: 4,
+      face: { style: 'ribbon', h: 0.18, sillAt: 0.5 },
+      roof: { type: 'flat', parapet: 1.2 }
+    },
+    {
+      of: { rect: [-104,-50,30,24,0] },
+      h: 26,
+      floors: 4,
+      slot: 'wall2',
+      face: { style: 'modern', bay: 5, w: 1.6, h: 0.3 },
+      roof: { type: 'flat', parapet: 1 }
     }
-  ]
+  ],
+  parts: [
+    {
+      t: 'turned',
+      at: [-73,-36],
+      layers: [[15,22],[50,22],[50,23],[52.5,23],[52.5,21.6],[56,19],[59.5,13],[61.6,6],[62.2,0.4]],
+      color: 'b8b4ac',
+      near: 0,
+      n: 24
+    },
+    { t: 'turned', at: [-73,-36], layers: [[45,22.25],[47,22.25]], color: '908c84', near: 1, n: 32 },
+    { t: 'turned', at: [-46,-46], layers: [[0,2],[9.5,1.925]], color: 'e8e6e0', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-46], layers: [[9.5,1.925],[19,1.85]], color: 'b4382c', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-46], layers: [[19,1.85],[28.5,1.775]], color: 'e8e6e0', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-46], layers: [[28.5,1.775],[38,1.7]], color: 'b4382c', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-46], layers: [[38,1.7],[47.5,1.625]], color: 'e8e6e0', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-46], layers: [[47.5,1.625],[57,1.55]], color: 'b4382c', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-46], layers: [[57,1.55],[66.5,1.475]], color: 'e8e6e0', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-46], layers: [[66.5,1.475],[76,1.4]], color: 'b4382c', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-26], layers: [[0,2],[9.5,1.925]], color: 'e8e6e0', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-26], layers: [[9.5,1.925],[19,1.85]], color: 'b4382c', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-26], layers: [[19,1.85],[28.5,1.775]], color: 'e8e6e0', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-26], layers: [[28.5,1.775],[38,1.7]], color: 'b4382c', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-26], layers: [[38,1.7],[47.5,1.625]], color: 'e8e6e0', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-26], layers: [[47.5,1.625],[57,1.55]], color: 'b4382c', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-26], layers: [[57,1.55],[66.5,1.475]], color: 'e8e6e0', near: 0, n: 6 },
+    { t: 'turned', at: [-46,-26], layers: [[66.5,1.475],[76,1.4]], color: 'b4382c', near: 0, n: 6 },
+    {
+      t: 'rods',
+      lines: [
+        [[-41,15,-41],[-44.3,68,-44.3],0.35],
+        [[-51,15,-41],[-47.7,68,-44.3],0.35],
+        [[-51,15,-51],[-47.7,68,-47.7],0.35],
+        [[-41,15,-51],[-44.3,68,-47.7],0.35]
+      ],
+      color: 'b4382c',
+      near: 1
+    },
+    {
+      t: 'rods',
+      lines: [
+        [[-41,15,-21],[-44.3,68,-24.3],0.35],
+        [[-51,15,-21],[-47.7,68,-24.3],0.35],
+        [[-51,15,-31],[-47.7,68,-27.7],0.35],
+        [[-41,15,-31],[-44.3,68,-27.7],0.35]
+      ],
+      color: 'b4382c',
+      near: 1
+    },
+    { t: 'box', at: [-100,26,-1], size: [40,1.6,25.4], color: '3d6ea8', deg: 32, slot: 'trim' },
+    { t: 'box', at: [-100,0,-1], size: [56.4,3,26.4], color: '3d6ea8', deg: 32, slot: 'trim' }
+  ],
+  bury: 0.9
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('ada59a'),fascia=C('7b7b79'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:t*.27);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<N;i++)for(let j of [-1,1])orn(2,12,()=>edge((i+.5+j*.374)*dx-span*.5,.174,.069,h-.48,.096,fascia));
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(0,0,155,69,28,2,P,G);for(let s of sides)l(39*s,-11,[[-.4,21.5],[32,21.5],[39,19],[46,11],[49,1]],W,'wall');hall(22,37,84,16,13,2,S)
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

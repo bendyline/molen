@@ -1,201 +1,130 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Pura Lingsar: Temple court on Lombok: an open timber pavilion under a broad hip roof on a masonry platform, red brick walls, a split gate and a tall carved brick gate.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "pura_lingsar",
-  "title": "Pura Lingsar",
-  "anchor": [
-    116.1800284,
-    -8.575908
-  ],
-  "heading": 351,
-  "footprint": [
-    13,
-    11
-  ],
-  "description": "Pura Lingsar — timber sanctuary pavilion with layered dark roofs and a brick platform.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/pura-lingsar-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "A 300-year-old temple complex on Lombok where Hindus and Muslims pray side by side, then pelt each other with rice cakes in a joyful annual ritual meant to bring rain - a living monument to the kind of interfaith coexistence that most of the world only theorizes about."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/600471026",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -19, 4, -6, 19 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    },
-    {
-      "url": "https://www.openstreetmap.org/node/2678339540",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "place_of_worship control at east/south bounds 0, 0, 0, 0 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    }
-  ],
-  "wikidata": "Q2568388"
+  id: 'pura_lingsar',
+  title: 'Pura Lingsar',
+  anchor: [116.1800284,-8.575908],
+  heading: 351,
+  description: 'Temple court on Lombok: an open timber pavilion under a broad hip roof on a masonry platform, red brick walls, a split gate and a tall carved brick gate.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [{"ring":[[-5.92,7.11],[4.91,6.73],[4.55,-6.18],[-6.26,-5.8]]}], parts: [] };
+
+const design = {
+  front: 0,
+  ground: false,
+  tone: { wall: '9c5540', trim: 'a9a398', base: '7d766c', roof: '7a5445', glass: '2a211c', door: '5a3020', wall2: '4a382c' },
+  mat: { wall: 'brick', roof: 'thatch', base: 'stone_ashlar', trim: 'stone_granite' },
+  masses: [
+    {
+      of: 'plan',
+      h: 1.1,
+      face: 'blank',
+      base: { h: 0.35, out: 0.2 },
+      cornice: 'band',
+      roof: { type: 'flat', color: '8f877a' }
+    },
+    {
+      of: 'plan',
+      grow: 0.1,
+      y: 3.9,
+      h: 0.25,
+      face: 'blank',
+      base: false,
+      color: '4a382c',
+      cornice: 'none',
+      roof: { type: 'hip', pitch: 34, over: 1.3 }
+    }
+  ],
+  parts: [
+    { t: 'column', at: [-5.5,-5.2], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [-5.5,0], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [-5.5,6.2], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [-2,-5.2], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [-2,0], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [-2,6.2], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [1.6,-5.2], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [1.6,0], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [1.6,6.2], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [4.3,-5.2], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [4.3,0], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'column', at: [4.3,6.2], y: 1.1, h: 2.85, r: 0.14, color: '4a2e22' },
+    { t: 'steps', mass: 0, edge: 0, w: 3, out: 1.2, n: 4 },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: '9c5540',
+      at: [[-12.5,0,-2.2,1.6,0.7,2.2],[-12.5,0.7,-2.2,1.3,1.5,2],[-12.5,2.2,-2.2,1.5,0.35,2.2],[-12.5,2.5500000000000003,-2.2,1.1,1.1,1.6],[-12.5,3.6500000000000004,-2.2,1.3,0.25,1.8],[-12.5,3.9000000000000004,-2.2,0.8,0.8,1.1],[-12.5,4.7,-2.2,0.5,0.7,0.6]]
+    },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: 'a9a398',
+      at: [[-12.5,2.2,-2.2,1.62,0.24,2.32],[-12.5,3.65,-2.2,1.42,0.2,1.92]],
+      near: 1
+    },
+    { t: 'boxes', slot: 'trim', color: 'a9a398', at: [[-13.33,1,-2.2,0.12,0.9,0.9]], near: 1 },
+    { t: 'boxes', slot: 'trim', color: '6d685f', at: [[-13.9,0,-1.6,0.6,1.2,0.6]], near: 2 },
+    { t: 'boxes', slot: 'trim', color: 'd8d4cc', at: [[-13.9,0.35,-1.6,0.68,0.4,0.68]], near: 2 },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: '9c5540',
+      at: [[-12.5,0,2.2,1.6,0.7,2.2],[-12.5,0.7,2.2,1.3,1.5,2],[-12.5,2.2,2.2,1.5,0.35,2.2],[-12.5,2.5500000000000003,2.2,1.1,1.1,1.6],[-12.5,3.6500000000000004,2.2,1.3,0.25,1.8],[-12.5,3.9000000000000004,2.2,0.8,0.8,1.1],[-12.5,4.7,2.2,0.5,0.7,0.6]]
+    },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: 'a9a398',
+      at: [[-12.5,2.2,2.2,1.62,0.24,2.32],[-12.5,3.65,2.2,1.42,0.2,1.92]],
+      near: 1
+    },
+    { t: 'boxes', slot: 'trim', color: 'a9a398', at: [[-13.33,1,2.2,0.12,0.9,0.9]], near: 1 },
+    { t: 'boxes', slot: 'trim', color: '6d685f', at: [[-13.9,0,1.6,0.6,1.2,0.6]], near: 2 },
+    { t: 'boxes', slot: 'trim', color: 'd8d4cc', at: [[-13.9,0.35,1.6,0.68,0.4,0.68]], near: 2 },
+    { t: 'wall', path: [[-12.5,3.5],[-12.5,9.2],[-8,9.2]], thick: 0.45, h: 2 },
+    { t: 'wall', path: [[-12.5,-3.5],[-12.5,-11.5],[-4.4,-11.5]], thick: 0.45, h: 2 },
+    { t: 'wall', path: [[3.4,-11.5],[9,-11.5],[9,8]], thick: 0.45, h: 2 },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: '9c5540',
+      at: [[-0.5,0,-11.5,3.4,3.6,1.8],[-0.5,3.6,-11.5,4,0.35,2.2],[-0.5,3.95,-11.5,2.8,1.2,1.6],[-0.5,5.15,-11.5,3.2,0.3,1.9],[-0.5,5.45,-11.5,2,0.9,1.2],[-0.5,6.3500000000000005,-11.5,2.3,0.22,1.4],[-0.5,6.57,-11.5,1.1,0.8,0.8],[-0.5,7.37,-11.5,0.5,0.6,0.5]]
+    },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: '9c5540',
+      at: [[-3.2,0,-11.5,2,2.7,1.4],[-3.2,2.7,-11.5,2.3,0.3,1.6],[-3.2,3,-11.5,1.2,0.8,1],[-3.2,3.8,-11.5,0.6,0.5,0.6]]
+    },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: '9c5540',
+      at: [[2.2,0,-11.5,2,2.7,1.4],[2.2,2.7,-11.5,2.3,0.3,1.6],[2.2,3,-11.5,1.2,0.8,1],[2.2,3.8,-11.5,0.6,0.5,0.6]]
+    },
+    { t: 'boxes', slot: 'trim', color: '241810', at: [[-0.5,0,-10.55,1.4,2.7,0.12]] },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: 'a9a398',
+      at: [[-1.45,0,-10.52,0.35,3,0.16],[0.45,0,-10.52,0.35,3,0.16],[-0.5,2.75,-10.52,2.3,0.5,0.16]],
+      near: 1
+    }
+  ],
+  bury: 0.9
 };
 
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=6.5,b=5.5,H=3.5,h=2.61,levels=3,timber=wood,tiles=rgb("423a32"),step=0.72;
-  box('foundation',0,0,w,b,0,.96,tile);
-  for(let i=0;i<levels;i++){
-    const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
-    if(i>0)box('trim',0,0,X*.955,Z*.932,y-.54,y+.06,timber);
-    if(i)box('wall',0,0,x,z,y-.24,e,timber);
-    else{
-      box('trim',0,0,x,z,e-.516,e,timber);
-      for(let s of [-1,1])for(let t of [-1,1])box('wall',x*s,z*t,.247,.246,y-.032,e,timber);
-    }
-    hip(out,'roof',0,0,e+.03,h*.36,X,Z,X*.74,Z*.72,tiles,.22);
-    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(.13,(X-Z)*.69),.17,tiles);
-    if(d){
-      box('trim',0,0,X*.98,Z*.98,e-.45,e-.18,timber);
-      const bays=Math.min(11,Math.max(3,Math.round(X/1.8))|1);
-      for(let j=0;j<=bays;j++){
-        const pos=(j*2/bays-1)*X*.9,size=Math.min(.36,X*.033);
-        for(let s of [-1,1]){
-          box('wall',pos,s*Z*.85,size,size,y-.12,e-.32,timber);
-          if(d>1){
-            box('trim',pos,s*Z*.85,size*1.74,size*1.74,e-.82,e-.55,gold);
-            box('trim',pos,s*Z*.85,size*1.28,size*1.28,y-.15,y+.32,stone);
-          }
-        }
-      }
-      if(i)for(let [side,[F,u]] of walls(0,0,x,z).entries()){
-        if(side>1&&d<2)continue;
-        const count=side<2?bays:3;
-        for(let j=0;j<count;j++){
-          let center=(2*j+1-count)*u/count;
-          band('door',F,center,u*.78/count,y+.23,e-.87,j===count>>1?wood:shade);
-          if(d>1)for(let v of [-.4,0,.4])band('trim',F,center+u*v/count,.05,y+.18,e-.71,timber,.19);
-        }
-      }
-    }
-  }
-  if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
-
-
-
-if(d)for(let [F,u]of walls(0,0,w*.871,b*.874)){
-      for(let j=-4;j<=4;j++)band('trim',F,j*u*.224,.123,.251,1.98,stone,.238,-.22);
-      for(let y of [1.251,1.813])band('wall',F,0,u+.163,y,y+.176,wood,.208,-.185);
-    }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

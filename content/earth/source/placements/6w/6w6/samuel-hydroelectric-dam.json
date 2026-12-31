@@ -8,25 +8,77 @@
   ],
   "heading": -2.321287905152458,
   "orientation": "fixed",
-  "datum": "terrain",
-  "elevation": 4.1803,
+  "datum": "sea-level",
+  "elevation": 80.32,
   "bounds": [
-    -63.4571205852318,
-    -8.753635087123234,
-    -63.45304606032369,
-    -8.749381963386497
+    -63.456425728301404,
+    -8.753721701408715,
+    -63.453114860945284,
+    -8.745683359247513
   ],
   "minLevel": 12,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/way/498401093",
-  "note": "Samuel generating station, stepped powerhouse roofs and central dam section over the Jamari. Offset from the story by -25 m east and 2 m south using the mapped reference. Local X heads 133 degrees clockwise from east. Fit local zero to terrain at the anchor. Live terrain fit (Qualla world 2026-10). Expose the dam crest over the central channel or reservoir while retaining embedment along the lowest wall.",
-  "terrainReference": {
-    "anchor": [
-      -63.45489622,
-      -8.75168097
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        103.36,
+        15.36
+      ],
+      [
+        -55.97,
+        16.72
+      ],
+      [
+        -56.29,
+        -5.18
+      ],
+      [
+        103.04,
+        -6.54
+      ]
     ],
-    "modelHeight": 0,
-    "basis": "Fit local zero at the mapped anchor to the terrain."
-  }
+    "outlines": [
+      [
+        [
+          103.36,
+          15.36
+        ],
+        [
+          -55.97,
+          16.72
+        ],
+        [
+          -56.29,
+          -5.18
+        ],
+        [
+          103.04,
+          -6.54
+        ]
+      ],
+      [
+        [
+          167.08,
+          -13.18
+        ],
+        [
+          165.66,
+          -8.9
+        ],
+        [
+          159.75,
+          -10.3
+        ],
+        [
+          160.66,
+          -14.6
+        ]
+      ]
+    ],
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
+  },
+  "source": "https://www.openstreetmap.org/way/498401093",
+  "note": "Samuel: a concrete centre with intake wall, spillway bays and a long blue-roofed stepped powerhouse, between low earth embankments. Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
 }

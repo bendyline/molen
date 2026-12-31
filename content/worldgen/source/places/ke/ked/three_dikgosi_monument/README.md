@@ -1,11 +1,7 @@
 # Three Dikgosi Monument
 
-Three standing bronze chiefs in long coats on a stone dais with six surrounding inscription blocks.
+The Three Dikgosi Monument in Gaborone: tall bronzes of Khama III, Sebele I and Bathoen I in suits on a pale granite base with a dark sloped panel in front.
 
-Qualla three-dikgosi-monument-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ke/ked/three_dikgosi_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=three_dikgosi_monument`.
-
-## Exterior revision
-
-Three dark bronze figures in long tailored coats on a light jointed stepped platform. Thin canes extend down from the hands. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ke/ked/three_dikgosi_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=three_dikgosi_monument`.

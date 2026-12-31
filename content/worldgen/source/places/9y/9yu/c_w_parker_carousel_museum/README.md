@@ -1,11 +1,7 @@
 # C.W. Parker Carousel Museum
 
-C.W. Parker Carousel Museum — 1-level study with rotunda, sign.
+The C.W. Parker Carousel Museum on South Esplanade in Leavenworth: a long one-storey brick hall with clipped corners and a low maroon-edged gable, a dark glazed entrance on a raised concrete terrace with black railings, and the red CAROUSEL sign above the yellow museum name.
 
-Qualla c-w-parker-carousel-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/c_w_parker_carousel_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=c_w_parker_carousel_museum`.
-
-## Exterior revision
-
-Single-level brick entrance with dark glazed doors in a broad rectangular opening, a deep sign panel and a shallow roofline. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/c_w_parker_carousel_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=c_w_parker_carousel_museum`.

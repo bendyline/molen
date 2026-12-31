@@ -1,11 +1,7 @@
 # Church of Panagia Kapnikarea
 
-Church of Panagia Kapnikarea — Kapnikarea’s low Byzantine cross, northern chapel and patterned dome lanterns.
+The Church of Panagia Kapnikarea in the middle of Ermou Street in Athens: an 11th-century cross-in-square church of stone framed with brick, with an eight-sided dome on marble shafts, a second small dome over the north chapel, a west porch of four gables and a gabled south porch on two columns.
 
-Qualla church-of-panagia-kapnikarea-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/church_of_panagia_kapnikarea/models/generate.mjs`, then import and rebuild runtime levels with `--ids=church_of_panagia_kapnikarea`.
-
-## Exterior revision
-
-Narrow recessed arches repeat beneath a low tile roof. A ring of tall slit windows surrounds the ochre drum. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/church_of_panagia_kapnikarea/models/generate.mjs`, then import and rebuild runtime levels with `--ids=church_of_panagia_kapnikarea`.

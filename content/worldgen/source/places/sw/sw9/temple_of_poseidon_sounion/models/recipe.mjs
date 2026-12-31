@@ -1,984 +1,2518 @@
-// Temple of Poseidon, Sounion — Qualla 2900
-export const site={"id":"temple_of_poseidon_sounion","title":"Temple of Poseidon, Sounion","anchor":[24.02458959,37.65021407],"heading":-83,"description":"Temple of Poseidon, Sounion. Light fluted marble drums and interrupted lintels from the surviving peristyle. Fallen sections remain open.","estimates":["Mapped place label used as approximate site control. Oriented remains and extents are interpreted. Neighbouring buildings retained.","Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."],"sources":[{"url":"https://qualla.com/a/temple-of-poseidon-sounion-wp","license":"Qualla story overlay, textual facts","date":"2026-12-28","facts":"The white-marble temple on the cliffs at Cape Sounion, the last sight Athenian sailors had of home and the first when they returned, with Lord Byron's name carved into one column."},{"url":"https://commons.wikimedia.org/wiki/File:Temple_of_Poseidon_at_Cape_Sounion,_Greece.jpg","creator":"Petroskaz","license":"CC BY-SA 4.0","date":"2026-12-28","facts":"Light fluted marble drums and interrupted lintels from the surviving peristyle. Fallen sections remain open."},{"url":"https://marble.nd.edu/item/d60d4a86-e6a8-470f-9b47-cf82c9c7c41f","license":"Textual facts only","date":"2026-12-28","facts":"Six by thirteen original outer Doric grid. Surviving bays modeled selectively."},{"url":"https://www.openstreetmap.org/way/32390705","license":"ODbL 1.0 © OpenStreetMap contributors, Qualla Protomaps z15 (2026-10-21)","date":"2026-12-28","facts":"Site position from the mapped label for Temple of Poseidon."}]}
-const design={"kind":"G","form":"r","w":13.47,"d":31.12,"h":6.12,"rise":0,"levels":0,"marks":["-"],"colors":["d9cca8","595756","f5eace","633829","ab8554"],"towers":[],"rows":3,"plan":[],"holes":[],"caps":[]}
-import {outwardRing,abox,facade,wallFace,tri,quad4,fan,lathe,fbox,rgb} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs'
-export const surfaces={
- wall:{slot:'wall',graph:'stone_ashlar',roughness:.91,metallic:0},
- roof:{slot:'roof',graph:'metal_painted',roughness:.77,metallic:.1},
- trim:{slot:'trim',graph:'concrete_plain',roughness:.78,metallic:0},
- glass:{slot:'window',graph:'window_grid',roughness:.36,metallic:.19}
-}
-// Local +Z faces the principal entrance. The skyline pass reserves the silhouette.
-// Lower priority ornament is evaluated only after the structure is complete.
-export function build(output,level){
- const {kind,form,w,d,h,rise,levels,marks,colors,plan,towers,rows}=design
- const pi=Math.PI,c=Math.cos,s=Math.sin,tau=2*pi,min=Math.min,max=Math.max,abs=Math.abs
- const [base,top,edge,deep,accent]=colors.map(hex=>rgb(hex))
- const shade=(v,k)=>v.map(x=>Math.min(1,x*k))
- const dark=shade(base,.69),light=shade(base,1.15),glass=rgb('273842'),shadow=rgb('191c20'),gold=rgb('cd9c42')
- const S=(a,b,c,d)=>[a,b,c,d][level],n=S(6,10,18,32),maxFaces=S(996,3992,15990,63990),queue=Array.from({length:12},()=>[])
- const has=m=>marks.includes(m),sides=[-1,1]
- const foot=max(-1.7,min(-.44,-h*.054)),mod=min(1.35,max(.31,h*.077))
- let count=0
- const emit=type=>(slot,material,points,...props)=>{count+=points.length-2;output[type](slot,material,points,...props)}
- const out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')}
- function later(priority,cost,fn){if(level===0&&priority>1||level===1&&priority>5||level===2&&priority>9)return;queue[priority].push([cost,fn])}
- function block(x,z,w,d,y,H,C=base,m='wall'){if(w>.001&&d>.001&&H>.001)abox(out,m,[x-w/2,y,z-d/2],[x+w/2,y+H,z+d/2],C)}
- function wall(F,x,y,w,h,color=base,thick=.19,offset=-.051,m='trim'){
-  if(w>.001&&h>.001&&thick>.001)fbox(out,m,F,x-w/2,x+w/2,y,y+h,offset,offset+thick,color,{bottom:true})
- }
- function rod(F,ax,ay,bx,by,w,p,t,col=edge){
-   const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)
-   if(L<.001)return
-   const u=-dy/L*w/2,v=dx/L*w/2
-   const pts=[[ax-u,ay-v],[bx-u,by-v],[bx+u,by+v],[ax+u,ay+v]]
-   const Q=pts.map(([x,y])=>F.P(x,y,p+t)),A=pts.map(([x,y])=>F.P(x,y,p))
-   quad4(out,'trim',...Q,col);quad4(out,'trim',...A.slice().reverse(),col)
-   for(let i=0;i<4;i++){let j=(i+1)%4;quad4(out,'trim',A[i],A[j],Q[j],Q[i],col)}
- }
- function lat(x,z,rings,color=base,N=n,m='wall',rot=0){
-   lathe(out,m,[x,z],rings.map(([y,r,a=r])=>[y,r,a]),N,color,{rotation:rot,capBottom:true})
- }
- function arc(F,x,y,r,kind,v,C=edge,N=S(4,6,10,16),width=.139*mod,stretch=1){
-   const pt=i=>{const u=i/N*2-1;return [x+r*s(u*pi/2),y+r*stretch*(kind==='g'?1.44*Math.sqrt(max(0,(1-abs(s(u*pi/2))**.93))):c(u*pi/2))]}
-   for(let i=0;i<N;i++)rod(F,...pt(i),...pt(i+1),width,v,width,C)
- }
- function opening(F,x,y,W,H,style='a',trim=edge,glaze=glass,priority=3,offset=.036*mod){
-   if(W<.09||H<.1)return
-   const r=W/2,g=style==='g',isFlat=style==='f',N=isFlat?1:S(2,4,8,16)
-   const fw=min(.21*mod,W*.108,H*.084),k=g?1.44:1,stretch=min(1,H*.62/(r*k))
-   const ht=isFlat?0:r*k*stretch,Y=y+H-ht
-   const rim=(i,R)=>{
-     let u=s((i/N*2-1)*pi/2),v=isFlat?0:g?k*Math.sqrt(max(0,1-abs(u)**.93)):Math.sqrt(max(0,1-u*u))
-     return [x+u*R,Y+R*stretch*v]
-   }
-   later(priority,N+2,()=>{
-     let pts=[F.P(x-r,y,offset),F.P(x+r,y,offset)]
-     for(let i=N;i>=0;i--)pts.push(F.P(...rim(i,r),offset))
-     fan(out,'glass',pts,glaze)
-   })
-   if(level>0)later(priority+2,30+N*6,()=>{
-     for(let f of sides)wall(F,x+f*(r+fw*.5),y,fw,Y-y+.01,trim,fw+offset+.035,-.012)
-     for(let i=0;i<N;i++){
-      const [a,b]=rim(i,r),[e,f]=rim(i+1,r),[A,B]=rim(i,r+fw),[E,G]=rim(i+1,r+fw)
-      let z=fw+offset
-      const t=isFlat?fw:0
-      let P=F.P(a,b,z),Q=F.P(e,f,z),R=F.P(E,G+t,z),T=F.P(A,B+t,z)
-      quad4(out,'trim',P,Q,R,T,trim)
-      quad4(out,'trim',F.P(a,b,0),F.P(e,f,0),Q,P,shade(trim,.8))
-      quad4(out,'trim',T,R,F.P(E,G+t,0),F.P(A,B+t,0),trim)
-     }
-   })
-   if(level>1)later(priority+3,12,()=>wall(F,x,y-fw*.82,W+3*fw,fw*.91,trim,fw*2+offset+.027,-.029))
-   if(level>1&&glaze===glass&&W>.65){
-    const count=style==='g'?3:1
-    later(priority+4,12*(count+1),()=>{
-     for(let i=0;i<count;i++)wall(F,x+W*((i+1)/(count+1)-.5),y,fw*.42,Y-y+ht*(i===1?.81:.28),trim,fw*.61,offset-.01)
-     wall(F,x,y+(Y-y)*.52,W,fw*.34,shade(trim,.79),fw*.56,offset-.011)
-    })
-    if(level===3&&g)later(10,132,()=>{
-      arc(F,x,Y,r*.76,'g',offset,trim,9,fw*.33,stretch)
-      for(let side of sides)rod(F,x+side*r*.52,Y-fw,x,Y+ht*.63,fw*.39,offset,fw*.54,trim)
-    })
-   }
- }
- function rose(F,x,y,R){
-  const K=S(6,10,20,32),points=Array.from({length:K},(_,i)=>F.P(x+R*c(i*tau/K),y+R*s(i*tau/K),.061))
-  later(1,K,()=>fan(out,'glass',points,deep))
-  if(level>0)for(let i=0;i<K;i++){
-   let a=tau*i/K,b=a+tau/K
-   later(2,12,()=>rod(F,x+R*c(a),y+R*s(a),x+R*c(b),y+R*s(b),.165*R,.01,.17*R,edge))
-   if(i%2===0)later(4,12,()=>rod(F,x,y,x+R*.94*c(a),y+R*.94*s(a),R*.063,.043,.081*R,edge))
-   if(level>1)for(let f of [.27,.74])later(8,12,()=>rod(F,x+R*f*c(a),y+R*f*s(a),x+R*f*c(b),y+R*f*s(b),.045*R,.08,.099*R,edge))
-  }
- }
- function faces(x,z,W,D){
-  return [[x-W/2,z+D/2,x+W/2,z+D/2],[x+W/2,z+D/2,x+W/2,z-D/2],[x+W/2,z-D/2,x-W/2,z-D/2],[x-W/2,z-D/2,x-W/2,z+D/2]].map(([a,b,u,v])=>wallFace([a,b],[u,v]))
- }
- function pitched(x,z,W,D,Y,H,roof=top,hip=0,over=.31*mod,turn=false){
-   const A=(turn?D:W)/2+over,B=(turn?W:D)/2+over,narrow=max(.035,A*.027),taper=min(.96,hip)*B
-   const layer=(a,b,y)=>[[-a,b],[a,b],[a,-b],[-a,-b]].map(([u,v])=>turn?[x+v,y,z-u]:[x+u,y,z+v])
-   let U=layer(A,B,Y-.108*mod),V=layer(A,B,Y+.071*mod),T=layer(narrow,B-taper,Y+H)
-   for(let i=0;i<4;i++){
-     let j=(i+1)%4
-     quad4(out,'roof',U[i],U[j],V[j],V[i],shade(roof,.75))
-     quad4(out,i%2===0&&hip===0?'wall':'roof',V[i],V[j],T[j],T[i],i%2===0&&hip===0?base:roof)
-   }
-   quad4(out,'roof',...U.reverse(),shade(roof,.61));quad4(out,'roof',...T,roof)
-   later(2,12,()=>block(x,z,turn?2*B-taper*2:.22*mod,turn?.22*mod:2*B-taper*2,Y+H-.03,.12*mod,shade(roof,1.17),'roof'))
-   if(level>1){
-     const bays=Math.max(2,Math.round((B-taper)*2/(level===2?3.21:1.12)))
-     for(let side of sides){
-       const F=facade([x,z],turn?[0,-1]:[1,0])
-       for(let i=0;i<bays;i++)later(9,12,()=>rod(F,side*(A-.036),Y+.114*mod,side*narrow,Y+H+.017*mod,level===2?.09:.053,(-.5+(i+.5)/bays)*(B-taper)*2,.056,shade(roof,1.23)))
-     }
-   }
- }
+// Temple of Poseidon, Sounion: The Temple of Poseidon on Cape Sounion: a stepped marble platform with slender fluted Doric columns, nine standing in a row on the seaward side and five on the other, still carrying their beams.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
- function cross(x,z,y,r){
-  block(x,z,.18*r,.18*r,y,1.82*r,accent,'trim')
-  later(0,12,()=>block(x,z,1.15*r,.169*r,y+1.19*r,.182*r,accent,'trim'))
- }
- // Curved coverings share their spring, drum and finial at every resolution.
- function dome(x,z,Y,R,shape='d',color=top,drum=.35,H=R){
-   const onion=shape==='o',bell=shape==='b',point=shape==='s',simple=shape==='p'
-   let a=Y+R*drum,steps=S(2,4,8,16),N=S(6,10,18,36)
-   if(drum>.035){
-     if(level===0&&count>670)block(x,z,1.51*R,1.51*R,Y-.05,R*drum+.074)
-     else lat(x,z,[[Y-.045,R*.853],[a+.043,R*.853]],light,N)
-     later(2,4*N,()=>lat(x,z,[[a-R*.118,R*.876],[a-.004,R*.934]],edge,N,'trim'))
-     if(level>=1)for(let i=0;i<N;i+=2){
-       const angle=tau*(i+.5)/N,q=R*.853*c(pi/N),F=facade([x+s(angle)*q,z+c(angle)*q],[c(angle),-s(angle)])
-       opening(F,0,Y+R*drum*.135,min(1.62*R/N,R*drum*.38),R*drum*.598,'a',edge,glass,4)
-     }
-   }
-   const bands=point?[[a,1.03*R],[a+H,.037*R]]:simple?[[a,R],[a+H*.62,.52*R],[a+H,.37*R]]:Array.from({length:steps+1},(_,j)=>{
-     const q=j/steps,r=onion?.79*(1-q)+.622*s(q*pi)+.097*s(q*2*pi):bell?.859*(1-q)+.127+.151*c(q*2*pi):Math.sqrt(max(.005,1-q*q))
-     return [a+H*q,max(.049,r)*R]
-   })
-   if(level===0&&count>850)return
-   lat(x,z,bands,color,N,'roof')
-   later(1,4*N,()=>lat(x,z,[[a-.081*R,1.012*R],[a+.012*R,1.033*R]],edge,N,'trim'))
-   if(!has('bare'))later(2,32,()=>lat(x,z,[[a+H-.045*R,.056*R],[a+H+.19*R,.026*R]],accent,8,'trim'))
-   if(level>=2){
-    for(let i=0;i<N;i+=2){
-      const t=tau*i/N,F=facade([x,z],[s(t),c(t)])
-      for(let j=1;j<bands.length;j++){
-        let [y1,r1]=bands[j-1],[y2,r2]=bands[j]
-        later(8,12,()=>rod(F,r1,y1,r2,y2,min(.112*R,.23*mod),-.039*R,.064*R,shade(color,1.27)))
-      }
-    }
-   }
- }
- function crest(F,y,width,aim,spacing=1.32*mod){
-   let K=max(2,Math.round(width/spacing)),q=width/K
-   for(let j=0;j<K;j++)later(1,12,()=>wall(F,(j+.5)*q,y-.027,q*.59,aim,edge,.51*mod,-.39*mod))
- }
- function tower(x,z,b,H,shape='q',bottom=foot,stone=base,roof=top){
-   const a=['r','c','u','o','m'].includes(shape),leg=H-bottom
-   if(level===0&&count>855){if(count<974)block(x,z,b,b,bottom,leg,stone);return}
-   const N=S(6,10,18,28),fs=faces(x,z,b,b),wallH=leg*.19
-   if(a){
-    lat(x,z,[[bottom,b*.5],[H,b*.5]],stone,N)
-    for(let j=0;j<N;j+=2){
-      const yaw=(j+.5)*tau/N,Y=H-wallH*.95,R=b*.5*c(pi/N),F=facade([x+s(yaw)*R,z+c(yaw)*R],[c(yaw),-s(yaw)])
-      opening(F,0,Y,min(.17*b,b*2.25/N),wallH*.58,'a',edge,shadow,3)
-      if(level>1)for(let row=1;row<=2;row++)later(7,12,()=>wall(F,0,H-leg*(.19+row*.27),min(.44,b*.058),leg*.087,shadow,.079,-.013))
-    }
-    for(let t of [.03,.71,.958])later(t>.8?2:5,4*N,()=>lat(x,z,[[bottom+leg*t,b*.515],[bottom+leg*t+.121*mod,b*.53]],edge,N,'trim'))
-    if(shape==='r')for(let j=0;j<N;j++){
-     const yaw=(j+.5)*tau/N,R=b*.5*c(pi/N),F=facade([x+s(yaw)*R,z+c(yaw)*R],[c(yaw),-s(yaw)])
-     later(1,12,()=>wall(F,0,H-.031,b*1.83/N,min(1.15,b*.18),edge,min(.71,b*.198),-min(.49,b*.123)))
-    }
-   }else{
-    block(x,z,b,b,bottom,leg,stone)
-    for(const F of fs){
-     if(shape==='q'||shape==='k')crest(F,H,b,min(.93,b*.109))
-     const nLights=shape==='k'?3:b>4.9?2:1
-     for(let i=0;i<nLights;i++){
-      const u=b*(i+1)/(nLights+1),W=b/(nLights*2.8)
-      opening(F,u,H-wallH*.98,W,wallH*.72,kind==='g'?'g':'a',edge,shadow,2)
-      if(level>1)for(let j=0;j<5;j++)later(8,12,()=>wall(F,u,H-wallH*.95+j*wallH*.083,W*.91,.097*mod,shade(edge,.52),.066,.043*mod))
-     }
-     if(shape==='k'){
-       for(let row=0;row<rows;row++)for(let i=0;i<4;i++){
-         const y=bottom+(row+.53)*leg*.79/rows
-         opening(F,b*(i+1)/5,y,b*.089,leg*.336/rows,'a',edge,glass,5)
-       }
-     }else if(level>0){
-       for(let row=1;row<4;row++)opening(F,b*.5,H-leg*(.225+row*.19),min(.89,b*.14),leg*.085,'a',edge,shadow,4)
-     }
-     for(let side of sides){
-      later(4,12,()=>wall(F,b*(.5+.439*side),bottom-.02,b*.13,leg+.04,light,.15*b,-.037*b))
-      if(level===3)for(let i=0;i<leg/.62;i+=2)later(11,12,()=>wall(F,b*(.5+.451*side),bottom+i*.62,b*.143,min(.41,leg-i*.62),edge,.17*b,-.039*b))
-     }
-    }
-    for(let ratio of [.28,.58,.77,.967])later(ratio>.77?2:6,12,()=>block(x,z,b*1.092,b*1.092,bottom+leg*ratio,.215*mod,edge,'trim'))
-   }
-   if(shape==='h'||shape==='p')pitched(x,z,b,b,H,b*(shape==='h'?.74:.43),roof,shape==='h'?.96:.54)
-   if(shape==='s'||shape==='c'||shape==='m')dome(x,z,H,b*(a?.55:.61),'s',roof,0,b*(shape==='s'?2.49:shape==='m'?1.85:1.05))
-   if(shape==='o'||shape==='u'||shape==='b')dome(x,z,H,b*.58,shape==='u'?'d':shape,roof,.15,b*.59)
-   if(shape==='m'){
-    for(let t of [.71,.87])later(2,6*N,()=>lat(x,z,[[bottom+t*leg-.17*b,b*.59],[bottom+t*leg,b*.794],[bottom+t*leg+.149*b,b*.794]],edge,N,'trim'))
-   }
-   if(has('clock')&&shape!=='m'){
-    const F=fs[0],R=.224*b,Y=H-leg*.289
-    later(2,16,()=>fan(out,'trim',Array.from({length:16},(_,i)=>F.P(.5*b+c(i*pi/8)*R,Y+s(i*pi/8)*R,.198*mod)),edge))
-    later(3,24,()=>{rod(F,b*.5,Y,b*.5+R*.55,Y-R*.21,R*.096,.203*mod,.061,deep);rod(F,b*.5,Y,b*.5-R*.36,Y+R*.647,R*.072,.222*mod,.066,deep)})
-   }
- }
- function portico(x,z,w,y,H,num=6,ped=true){
-  const span=w/num,r=.14*span
-  for(let i=0;i<num;i++){
-    let u=x-w/2+(i+.5)*span
-    lat(u,z,[[y-.03,r*1.12],[y+H,r*.91]],edge,S(4,8,12,21))
-    later(3,24,()=>{block(u,z,r*2.86,r*2.86,y,.127*H,edge);block(u,z,r*2.89,r*2.89,y+H*.88,.122*H,edge)})
-    if(level>=2)for(let f of [.069,.114,.837,.887])later(7,48,()=>lat(u,z,[[y+f*H,r*1.23],[y+f*H+.036*H,r*1.29]],light,12,'trim'))
-  }
-  block(x,z,w,span*.98,y+H-.019,.122*H,edge)
-  if(ped)pitched(x,z,w,span*.98,y+1.12*H,H*.36,top,0,.13)
-  for(let i=0;i<5;i++)later(2,12,()=>block(x,z+.172*i,w+(.06+.092*i)*span,span+.32*i,y-.09-i*.132,.232,edge))
- }
+export const site = {
+  id: 'temple_of_poseidon_sounion',
+  title: 'Temple of Poseidon, Sounion',
+  anchor: [24.02458959,37.65021407],
+  heading: -83,
+  description: 'The Temple of Poseidon on Cape Sounion: a stepped marble platform with slender fluted Doric columns, nine standing in a row on the seaward side and five on the other, still carrying their beams.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
- // Dressing in the wall frame keeps courses and cornices aligned across bays.
- function dress(F,y,H,L=F.length){
-   later(2,24,()=>{
-    wall(F,L*.5,y,L+.08,.44*mod,dark,.31*mod,-.136*mod)
-    wall(F,L*.5,y+H-.347*mod,L+.15,.246*mod,edge,.41*mod,-.196*mod)
-   })
-   for(let ratio of [.052,.112,.841,.954])later(6,12,()=>wall(F,L*.5,y+ratio*H,L+.11,.122*mod,light,.211*mod,-.081*mod))
-   if(level===3){
-    const M=max(1,Math.round(H/(.546*mod))),N=max(1,Math.round(L/(1.31*mod)))
-    for(let j=0;j<M;j++)later(10,12,()=>wall(F,L*.5,y+j*H/M,L,.032*mod,dark,.046*mod,-.029*mod))
-    for(let i=0;i<N;i++)for(let j=0;j<M;j++)later(11,12,()=>wall(F,L*(i+.76-.5*(j%2))/N,y+j*H/M,.024*mod,H/M,shade(base,.818),.043*mod,-.031*mod))
-   }
- }
- function spike(x,z,y,w,H,tint=light){
-  later(4,24,()=>{
-    block(x,z,w,w,y-.028,H*.41,tint,'trim')
-    lat(x,z,[[y+.39*H,.77*w],[y+H,.036*w]],tint,4,'trim',pi*.25)
-  })
-  later(7,12,()=>block(x,z,w*1.24,w*1.24,y+H*.385,w*.25,edge,'trim'))
- }
- function entry(F,x,W,Y,H,style='a',robes=1){
-  opening(F,x,Y,W,H,style,edge,deep,1,.089*mod)
-  let r=W/2,f=style==='g'?1.44:1,stretch=min(1,H*.62/(r*f)),y=Y+H-(style==='f'?0:r*f*stretch)
-  for(let j=0;j<robes;j++){
-    const ww=r+.29*mod*(j+1),mat=j%2?light:edge
-    later(3,24,()=>{for(let side of sides)wall(F,x+side*ww,Y,.225*mod,y-Y+.008,mat,.33*mod,-.012)})
-    if(style!=='f')later(4,12*S(3,6,10,20),()=>arc(F,x,y,ww,style,.064*mod,mat,S(3,6,10,20),.241*mod,stretch))
-    else later(4,12,()=>wall(F,x,y,2*ww+.225*mod,.21*mod,mat,.31*mod,-.018))
-  }
-  if(level>1){
-   for(let j=0;j<11;j++)later(7,12,()=>wall(F,x+W*(j-5)/11,Y,W*.08,y-Y,shade(deep,1.12+.196*(j%2)),.049*mod,.071*mod))
-   for(let j=0;j<3;j++)later(8,12,()=>wall(F,x,Y+(y-Y)*(.17+.32*j),.94*W,.079*mod,accent,.059*mod,.098*mod))
-   for(let side of sides)later(9,12,()=>wall(F,x+side*.084*W,Y+(y-Y)*.44,.06*W,.129*H,accent,.096*mod,.139*mod))
-  }
- }
- function basilica(){
-   if(has('needle'))lat(0,-d*.159,[[h,.97],[h+40,.098]],edge,n,'trim')
-   const G=kind==='g',ornate=kind==='b',style=G?'g':has('flat')?'f':'a',L=form.includes('l'),tr=form.includes('x'),ap=form.includes('a'),roseWin=form.includes('r'),p=form.includes('p')
-   const wide=tr?w*.762:w,nav=L?wide*.561:wide
-   const end=ap?.389*nav:0,D=d-end,z=end*.5
-   const crossZ=has('middle')?0:-d*.159
-   const aisles=L?.631*h:h,hip=has('hip')?.61:0
-   block(0,z,nav,D,foot,h-foot)
-   if(rise>0)pitched(0,z,nav,D,h,rise,top,hip)
-   const ff=faces(0,z,nav,D)
-   if(L)for(let side of sides){
-      const x=side*wide*.359,u=wide*.283
-      block(x,z,u,D,foot,aisles-foot)
-      pitched(x,z,u,D,aisles,min(rise*.492,h*.241),top,.17)
-      const F=faces(x,z,u,D)
-      dress(F[0],0,aisles);dress(F[2],0,aisles)
-      opening(F[2],u*.5,aisles*.19,.327*u,aisles*.64,style)
-      if(!form.includes('t'))entry(F[0],u*.5,.287*u,.017,aisles*.423,style)
-   }
-   if(ap){
-    const R=nav*.462,X=-d/2+R,HT=h*.877
-    lat(0,X,[[foot,R],[HT,R]],base,n)
-    lat(0,X,[[HT-.057,R+.11],[HT+rise*.73,.07*R]],top,n,'roof')
-    for(let i=0;i<n/2;i++){
-      const a=(.5+i)*tau/n+pi*.5,q=R*c(pi/n),F=facade([q*s(a),X+q*c(a)],[c(a),-s(a)])
-      opening(F,0,HT*.287,min(R*3.7/n,HT*.143),HT*.552,style,edge,glass,3)
-    }
-   }
-   if(tr){
-    const td=min(d*.282,nav*1.127)
-    block(0,crossZ,w,td,foot,h-foot-.016)
-    pitched(0,crossZ,w,td,h-.021,rise*.956,top,hip,.241*mod,true)
-    const fs=faces(0,crossZ,w,td)
-    for(let i of [1,3]){
-     const F=fs[i];dress(F,0,h)
-     if(roseWin)rose(F,td*.5,h*.756,min(td*.232,h*.208))
-     for(let j=1;j<=3;j++)opening(F,td*j/4,h*.127,td*.129,roseWin?h*.336:h*.656,style,edge,glass,2)
-     for(let side of sides)if(G)spike(side*w*.486,crossZ+(-1)**i*td*.447,h-.03,.68*mod,max(3*mod,h*.227))
-    }
-   }
-   for(let i of [1,3]){
-     const F=faces(0,z,wide,D)[i],F2=ff[i],bays=levels||max(3,Math.round(D/(G?6.1:5.2))),span=D/bays
-     dress(F,0,aisles)
-     if(L)dress(F2,aisles+.13,h-aisles-.13)
-     for(let j=0;j<bays;j++){
-       const u=span*(j+.5),v=F.P(u,0)
-       if(tr&&abs(v[2]-crossZ)<min(d*.138,nav*.52))continue
-       opening(F,u,aisles*.18,min(span*.503,aisles*.42),aisles*.62,style,edge,glass,2)
-       if(L)opening(F2,u,h*.767,min(span*.389,h*.122),h*.164,style,edge,glass,3)
-       for(let k=0;k<(j===bays-1?2:1);k++){
-         const point=(j+k)*span,b=min(.139*span,.827*mod)
-         if(!has('plain')){
-          later(G?1:3,12,()=>wall(F,point,foot,b,aisles-foot+.11,light,b*1.71,-.314*b))
-          for(let q of [.01,.41,.73,.946])later(6,12,()=>wall(F,point,q*aisles,1.23*b,.241*mod,edge,b*1.82,-.28*b))
-          if(G){
-            const [x,_,z]=F.P(point,0,.46*b)
-            spike(x,z,aisles,b*.912,h*.211)
-            if(L)later(3,12,()=>{
-             const ef=facade([x,z],[i===1?-1:1,0])
-             rod(ef,0,aisles-.08,(wide-nav)/2+.57*b,h*.879,b*.812,-b*.421,b*.881,edge)
-            })
-          }
-         }
-       }
-     }
-   }
-   const F=ff[0],R=ff[2]
-   dress(F,0,h);dress(R,0,h)
-   if(roseWin)rose(F,nav*.5,h*.696,min(.243*nav,.204*h))
-   else if(!form.includes('f')){
-     for(let j=1;j<=3;j++)opening(F,nav*j/4,h*.501,nav*.129,h*(j===2?.398:.331),style,edge,glass,2)
-   }
-   entry(F,nav*.5,min(.283*nav,.293*h),.015,h*.383,style,ornate||G?3:1)
-   if(!ap)for(let j=0;j<3;j++)opening(R,nav*(j+1)/4,h*.201,.138*nav,h*(j===1?.643:.551),style)
-   if(p)portico(0,d/2+nav*.062,nav*1.064,.5,h*.69,nav>18?6:4)
-   for(let side of sides){
-     for(let t of [.076,.155])later(4,12,()=>wall(F,nav*(.5+side*(.5-t)),foot,mod*.56,h-foot,edge,.411*mod,-.013))
-     if(G||ornate)spike(nav*side*.46,d/2,h-.03,.721*mod,h*.214)
-     if(!hip&&rise>.31)later(3,12,()=>rod(F,nav*(.5+side*.51),h+.068,nav*.5,h+rise+.076,.317*mod,.19*mod,.224*mod,edge))
-   }
-   if(ornate)for(let j=0;j<9;j++)later(5,12,()=>wall(F,nav*(j+.5)/9,h-.756*mod,nav*.054,.953*mod,edge,.37*mod,-.018))
-   if(!has('bare')&&!form.includes('f')&&rise>.2&&!hip)cross(0,d*.497,h+rise-.038,min(nav*.087,h*.095))
-   if(form.includes('d')||form.includes('o')){
-    const onion=form.includes('o'),r=min(w*(tr?.248:.305),d*.282),loc=tr?crossZ:0
-    dome(0,loc,h-.037,r,onion?'o':'d',has('gold')?gold:top,.688,r*(onion?1.38:1.056))
-    if(!has('bare'))cross(0,loc,h+r*(onion?2.186:1.875),r*.187)
-    if(has('five'))for(let sx of sides)for(let sz of sides){
-      const X=sx*min(w*.354,r*1.17),Z=loc+sz*r*1.136
-      tower(X,Z,r*.62,h+r*.33,onion?'o':'u',aisles-.335,base,has('gold')?gold:top)
-    }
-   }
-   for(let [side,shape,H,B] of towers){
-    let b=B||min(wide*(side==='t'?.237:.298),d*.216,H*.352),C=side==='c',x=side==='l'?-1:side==='r'?1:0
-    let loc=C?crossZ:side==='a'?-d*.367:d/2-b*.381
-    for(let j of side==='t'?sides:[x]){
-     let X=j*(wide*.5-b*.451)
-     tower(X,loc,b,H,shape,foot,base,has('gold')&&['o','b','u'].includes(shape)?gold:has('slate')?rgb('485467'):top)
-     if(shape==='s'||G&&shape==='v'||shape==='q')for(let i of sides)for(let k of sides)spike(X+.443*b*i,loc+.443*b*k,H-.051,b*.09,.426*b)
-     if(!C&&side!=='a')entry(faces(X,loc,b,b)[0],b*.5,b*.367,.011,min(.26*H,.72*b),style,1)
-    }
-   }
- }
-
-
-
-
-
-
- // Three-dimensional arch rings with real openings in surviving ruined arcades.
- function arcade(F,x,spring,r,depth,point,priority){
-   const N=S(4,6,12,24)
-   const size=min(r*.34,.61*mod)
-   const p=(i,width,z)=>{
-    const u=i*tau/(2*N)
-    return F.P(x-c(u)*width,spring+width*(point?1.37*Math.sqrt(max(0,1-abs(c(u)))):s(u)),z)
-   }
-   for(let i=0;i<N;i++){
-     const A=p(i,r,.013),B=p(i,r+size,.013),C=p(i+1,r+size,.013),D=p(i+1,r,.013)
-     const E=p(i,r,-depth),K=p(i,r+size,-depth),G=p(i+1,r+size,-depth),J=p(i+1,r,-depth)
-     later(priority,8,()=>{
-       const stone=shade(base,1+.088*c(3*i))
-       quad4(out,'wall',D,C,B,A,stone)
-       quad4(out,'wall',E,K,G,J,stone)
-       quad4(out,'wall',C,G,K,B,light)
-       quad4(out,'wall',A,E,J,D,dark)
-     })
-     if(level>1)later(6,12,()=>{const u=i*tau/(2*N);rod(F,x-c(u)*r,spring+r*(point?1.37*Math.sqrt(max(0,1-abs(c(u)))):s(u)),x-c(u)*(r+size),spring+(r+size)*(point?1.37*Math.sqrt(max(0,1-abs(c(u)))):s(u)),.028*mod,-.033,.077,dark)})
-   }
- }
- function monastic(){
-   const single=form.includes('s'),underground=form.includes('b'),crossed=form.includes('x')
-   const W=single?2.21:w*(crossed?.552:1)
-   const K=levels||Math.round(d/5.49),span=d/K,depth=mod*.975
-   const ff=faces(0,0,W,d)
-   const partial=form.includes('p')
-   for(let j of single?[1]:[1,3]){
-    const F=ff[j]
-    const n=partial&&j===3?max(2,Math.floor(K*.513)):K
-    if(partial&&j===3)wall(F,d*.5,foot,d,.811-foot,base,depth,-depth)
-    let roof=h-.382*span
-    for(let i=0;i<=n;i++){
-      const Y=h*(.898+.118*c(i*.716+j*.148)),column=span*.394
-      wall(F,i*span,foot,column,Y-foot,base,depth,-depth)
-      later(2,12,()=>wall(F,i*span,foot,column*.693,Y*.84-foot,light,depth*1.43,-depth))
-      for(let a of [.034,.54,.755,.811,.942])later(5,12,()=>wall(F,i*span,Y*a,1.164*column,.173*mod,edge,depth*1.186,-depth*1.078))
-      if(i<n){
-       const r=.306*span,spring=max(h*.184,h-(has('round')?1.28:1.636)*r)
-       
-       arcade(F,(i+.5)*span,spring,r,depth,!has('round'),1)
-       const H0=h*(.932+.142*s(i*1.273+j*.85))
-       if(level>0){
-         for(let side of sides){
-           later(2,12,()=>wall(F,(i+.5+.278*side)*span,spring+r*.18,span*.113,h-spring-r*.149,base,depth*.994,-depth*.999))
-           later(4,12,()=>wall(F,(i+.5+.181*side)*span,spring+r*.846,span*.141,h-spring-r*.837,base,depth*.994,-depth*.999))
-         }
-         later(3,12,()=>wall(F,(i+.5)*span,h-.31,span+.021,.431+max(0,H0-h),base,depth,-depth))
-         if(i%4===0||!single&&i===n-1){
-            later(3,12,()=>wall(F,(i+.5)*span,foot,span+.01,h*(.36+.183*c(i*.231))-foot,light,depth*.991,-depth*.991))
-         }
-       }
-       for(let k=0;k<2;k++)later(4,12,()=>wall(F,(i+k)*span,spring-.087*mod,column*1.13,.157*mod,edge,depth*1.13,-depth*1.06))
-       if(form.includes('g'))later(2,12,()=>wall(F,(i+.5)*span,h-.193*mod,span+.056*mod,.447*mod,base,depth,-depth))
-      }
-      if(level>1)for(let k=0;k<Y/.444;k++){
-        const width=column-.026
-        for(let side of [1,-1])later(8,12,()=>wall(F,i*span,k*.444,width,.426,shade(base,.85+.225*c(i*7+k*1.54)),.148,side<0?-depth-.067:-.061))
-        if(level>=3)for(let side of [1,-1])later(10,12,()=>wall(F,i*span+width*((k%2)-.5)*.48,k*.444,width*.487,.411,shade(base,.957+.14*s(k*1.24)),.171,side<0?-depth-.081:-.074))
-      }
-    }
-   }
-   if(!single){
-     for(let k of [0,2]){
-       const F=ff[k],U=rise*(k===2?.669:1)
-       if(k===2&&partial)wall(F,W/2,foot,W,min(h,.924)-foot,base,depth,-depth)
-       else{
-        let Y=h*.842+U
-        for(let j of sides){
-          wall(F,W*(.5+.331*j),foot,W*.339,Y-foot,base,depth,-depth)
-          for(let i=0;i<4;i++)later(3,12,()=>wall(F,W*(.5+.33*j),Y*i/4,W*.35,.158*mod,light,depth*1.176,-depth*.976))
-        }
-        arcade(F,W*.5,max(.641,Y-.181*W),W*.167,depth,!has('round'),2)
-       }
-     }
-     if(crossed)for(let i of sides){
-       const F=faces(i*w*.36,-d*.157,w*.274,d*.271)
-       for(let j of [0,i>0?1:3,2])later(2,12,()=>wall(F[j],F[j].length*.5,foot,F[j].length,h*.278-foot,base,depth,-depth))
-     }
-   }
-   for(let [side,shape,H,B] of towers){
-     if(shape==='x'){
-       const X=side==='r'?w*.38:0,Z=side==='f'?d*.428:-d*.173
-       const fs=faces(X,Z,B,B)
-       for(let sx of sides)for(let sz of sides)block(X+B*sx*.361,Z+B*sz*.361,B*.282,B*.282,foot,H-foot)
-       for(let F of fs){
-         arcade(F,.5*B,H-.344*B,.227*B,.196*B,false,1)
-         
-         later(2,12,()=>wall(F,B*.5,.317*H,B,.241*H,base,B*.194,-B*.192))
-         later(3,12,()=>wall(F,B*.5,.832*H,B,.141*H,base,B*.217,-B*.199))
-         for(let i of [.251,.53,.72,.965])later(2,12,()=>wall(F,B*.5,H*i,B+.126,.305*mod,edge,B*.244,-B*.215))
-       }
-     }else tower(0,-d*.156,B,H,shape)
-   }
- }
-
-
-
- function mosque(){
-   const court=form.includes('c'),A=form.includes('a'),domeMain=form.includes('d'),pit=form.includes('h')
-   const span=min(w,d),v=court?span*.21:A?min(w*.188,d*.216):0
-   const D=court?d*.471:d-v,Z=-(d-D)*.5
-   const mud=form.includes('m'),mu=mod*.876
-   block(0,Z,w,D,foot,h-foot)
-   function wrap(F,H,rows,bays){
-    const L=F.length,b=L/bays
-    if(!mud)dress(F,0,H)
-    if(mud){
-      for(let i=0;i<28;i++)later(7,12,()=>wall(F,L*.5,H*i/28,L,.018,shade(base,.907),.025,-.014))
-      const N=max(3,Math.round(L/.812))
-      for(let i=0;i<N;i++)for(let j=0;j<18;j++)later(10,12,()=>wall(F,L*(i+.5)/N,H*j/18,L/N-.042,H/18-.008,shade(base,.955+.083*s(i*9+j*3.56)),.029,-.021))
-    }
-    for(let j=0;j<bays;j++){
-      if(!mud)for(let i=0;i<rows;i++){
-        const x=(j+.5)*b,Y=(i+.18)*H/rows
-        opening(F,x,Y,min(.51*b,.327*H/rows),H*.577/rows,has('flat')?'f':has('round')?'a':'g',edge,glass,2)
-        if(level>=2&&rows===2)for(let k=1;k<=4;k++)later(7,12,()=>wall(F,x+b*(k/5-.5)*.361,Y,.054*mod,H*.464/rows,shade(edge,.8),.075,.061))
-      }
-      if(mud&&!has('plain')){
-        let [x,_,z]=F.P(b*j,0,0)
-        lat(x,z,[[foot,mu*1.69],[h*.931,mu*1.17],[h*1.217,mu*.741]],base,S(4,8,12,16))
-        for(let i=0;i<6;i++)later(3,12,()=>wall(F,b*j,h*(.32+i*.147),.116,.11,deep,mu*2.81,-.171))
-      }else{
-        if(has('stone')||A)later(3,12,()=>wall(F,b*j,.029,.481*mu,H-.165*mu,light,.559*mu,-.106*mu))
-        if(level>1)for(let k=1;k<5;k++)later(7,12,()=>wall(F,(j+(k-.5)/4)*b,H-.439*mu,.181*mu,.349*mu,edge,.323*mu,.048*mu))
-      }
-    }
-   }
-   const ff=faces(0,Z,w,D),K=levels||max(3,Math.round(w/4.441))
-   for(let i=0;i<4;i++)wrap(ff[i],h,rows,i%2?max(3,Math.round(D*K/w)):K%2===0?K:K+1)
-   entry(ff[0],w*.5,min(w*.205,h*.384),.012,min(5.161,h*.69),'g',mud?0:2)
-   if(A){
-     const J=K%2===1?K:K+1,B=w/J,H=h*.611
-     block(0,Z+D*.5+v*.421,w+.2,v*.891,H,.197*mod,edge)
-     for(let i=0;i<=J;i++){
-       const X=-w*.5+i*B,z=Z+D*.5+v*.78,r=min(.405*mod,B*.078)
-       lat(X,z,[[foot,r*1.18],[H+.076,r]],edge,S(4,7,12,23))
-       later(2,24,()=>{
-        block(X,z,2.971*r,2.971*r,.021,.554*mod,light)
-        block(X,z,3.14*r,3.14*r,H-.412*mod,.471*mod,light)
-       })
-       if(i<J){
-         const F=facade([X,z+r*.569],[1,0])
-         arcade(F,B*.5,H-.568*B,B*.432,r*1.37,!has('round'),2)
-         if(domeMain&&B<v*1.28){
-          const R=min(B*.452,v*.411)
-          later(2,S(36,72,184,446),()=>lat(X+.5*B,Z+D*.5+v*.451,[[H+.14*mod,R],[H+.391*R,.916*R],[H+.704*R,.601*R],[H+.824*R,.114*R]],top,S(4,8,16,28),'roof'))
-         }
-       }
-     }
-   }
-
-
-   if(court){
-     for(let i of sides){
-      let W=min(w*.141,d*.173),z=Z+D*.5+(d-D)*.5
-      block(i*(w-W)/2,z,W,d-D,foot,h*.676-foot)
-      const F=faces(i*(w-W)/2,z,W,d-D)
-      for(let j of [1,3])wrap(F[j],h*.676,1,max(3,Math.round((d-D)/4)))
-     }
-     block(0,d*.434,w,d*.134,foot,h*.665-foot)
-     entry(faces(0,d*.434,w,d*.134)[0],w*.5,min(5.13,w*.191),.021,h*.501,'g',3)
-   }
-   if(pit)pitched(0,Z,w,D,h,rise,top,.89)
-   if(domeMain){
-     const R=min(w,D)*.429
-     dome(0,Z,h-.034,R,'d',top,.373,rise)
-     if(form.includes('s'))for(let i of sides)for(let j of sides){
-      if(level===0&&count>660)continue
-      dome(i*w*.364,Z+j*D*.351,h-.062,R*.43,'d',top,.268,rise*.41)
-     }
-     if(level>=1)for(let i=0;i<12;i++){
-       let a=tau*i/12
-       later(4,12,()=>block(R*.869*c(a),Z+R*.869*s(a),.311*mod,.29*mod,h-.023,R*.406,edge))
-     }
-   }
-   if(form.includes('u'))for(let x of [-1,0,1])for(let z of [-1,1]){
-      let R=min(w/6,D/4)*.964
-      dome(x*w*.329,Z+z*D*.247,h,R,'d',top,.11,R*.641)
-   }
-   if(mud){
-     const R=h*.421
-     lat(0,-d*.493,[[foot,R*1.24],[h,R],[h*1.85,R*.43],[h*2.19,R*.27]],base,n)
-     for(let i=0;i<9;i++)later(2,12,()=>block(0,-d*.501,R*.112,R*2.716,h*(.241+i*.218),.127,deep))
-   }
-   for(let [side,shape,H,B] of towers){
-      for(let sx of side==='t'||side==='q'?sides:[side==='l'?-1:1])
-      for(let sz of side==='q'?sides:[1]){
-        const X=sx*(w*.492-B*.133),z=sz>0?Z+D*.46:-d*.391
-        tower(side==='f'?0:X,side==='f'?0:z,B,H,shape,foot,base,has('tip')?rgb('364553'):top)
-      }
-   }
- }
-
-
-
-
-
- function classical(){
-   const gateway=form==='p',ruined=form==='r',sangri=form==='s',D=ruined?6:3
-   const stone=shade(base,.865)
-   for(let i=0;i<3;i++)block(0,0,w-.421*i,d-.421*i,foot+.172*i,-foot+.19,shade(base,.868+i*.053))
-   if(gateway){
-     for(let side of sides){
-      block(side*2.046,0,1.153,1.14,.37,7.146,base)
-      for(let X of [-1,1])later(2,12,()=>block(side*2.046,side*.541,.917,.159,.513,6.948,light,'trim'))
-      for(let k of [.061,.269,.451,.692,.814,.943])later(6,12,()=>block(side*2.046,0,1.172,1.157,.525+k*6.849,.033,shade(base,.87)))
-     }
-     block(0,0,5.681,1.226,7.507,1.02,light)
-     block(0,0,5.683,1.249,.517,.236,light)
-     for(let F of faces(0,0,5.681,1.226))for(let j=0;j<7;j++)later(7,12,()=>wall(F,F.length*.5,7.571+j*.124,F.length,.084,shade(base,1+.021*s(j)),.037,-.008))
-   }else{
-    const shaft=(x,z,R,H)=>{
-      let N=S(6,10,20,36),bands=S(1,2,5,9)
-      if(level===0&&count>883)return
-      lat(x,z,[[.474,R],[.55+H,R*.793]],base,N)
-      if(H>=h*.97){
-        later(1,12,()=>block(x,z,R*2.474,R*2.474,.546+H,R*.421,light))
-        later(2,6*N,()=>lat(x,z,[[.55+H-R*.49,R*.817],[.55+H-.05*R,R*1.142],[.55+H+.08*R,R*1.172]],edge,N))
-      }
-      for(let j=1;j<bands;j++){
-        let Y=.55+H*j/bands,r=R*(1-.207*j/bands)
-        later(4,4*N,()=>lat(x,z,[[Y-.014,r*1.012],[Y+.014,r*1.017]],stone,N))
-      }
-      for(let j=0;j<N;j++){
-        const a=tau*(j+.5)/N,F=facade([x,z],[c(a),s(a)])
-        later(6,12,()=>rod(F,R*.991,.54,R*.785,.546+H-.212*R,.042*R,-.064*R,.128*R,light))
-      }
-    }
-    if(ruined){
-      const N=13,L=d-2.42,W=w-2.32,R=.516,step=L/(N-1)
-      for(let i=0;i<N;i++)for(let side of sides){
-       const x=W*.5*side,z=L*.5-i*step,standing=side===1?i<10:i<4
-       if(standing)shaft(x,z,R,h)
-       else later(5,4*n,()=>lat(x,z,[[.497,R],[.738+.211*s(i),R]],stone,n))
-       if(i<(side===1?9:3))later(0,12,()=>block(x,z-step/2,R*2.323,step-.025,h+.731,.586,light))
-      }
-      shaft(-W*.299,L*.5,R,h)
-      block(0,0,W*.431,L*.716,.489,.469,stone)
-    }else if(sangri){
-      const K=5,B=(w-3.571)/4
-      for(let j=0;j<K;j++){
-        const X=B*(j-2),z=d*.381,H=h*[.586,.617,.453,1,1][j]
-        shaft(X,z,.366,H)
-      }
-      block(B*1.5,d*.381,B+1.575,.923,h+.686,.61,light)
-      for(let i of sides)block(i*w*.38,-d*.014,.61,d*.683,.435,i===1?h:h*.426,base)
-      block(0,-d*.349,w*.797,.664,.479,h*.389,stone)
-      for(let i of sides)block(i*1.217,-.541,.412,.572,.418,h*.92,light)
-      block(0,-.541,2.874,.574,.416+h*.915,.391,light)
-    }else{
-      const k=levels||6,m=rows||10
-      for(let i=0;i<m;i++)for(let j=0;j<k;j++){
-       if(i>0&&j>0&&i<m-1&&j<k-1)continue
-       const x=(j/(k-1)-.5)*(w-2.33),z=(i/(m-1)-.5)*(d-2.33)
-       if(level===0&&count>679)block(x,z,.797,.797,.481,h,base)
-       else shaft(x,z,.425,h)
-      }
-      block(0,0,w*.62,d*.723,.381,h,base)
-      block(0,0,w-1.114,d-1.114,h+.514,.764,edge)
-      pitched(0,0,w-1.085,d-1.082,h+1.27,rise)
-      if(has('upper')){
-        block(0,0,w*.619,d*.68,h+1.33,h*.533,base)
-        pitched(0,0,w*.628,d*.724,h*1.53+1.32,rise*.746)
-      }
-    }
-   }
-   for(let F of faces(0,0,w,d)){
-      const J=Math.ceil(F.length/1.198)
-      for(let j=0;j<J;j++)for(let k=0;k<3;k++)later(6,12,()=>wall(F,F.length*(j+.5)/J,.164*k,F.length/J-.024,.162,shade(base,.88+.098*s(j*1.657+k)),.137,-.117-.21*k))
-   }
- }
-
-
- // Swept roof courses, curved corner hips, inset stepped upper stages.
- function tileRoof(x,z,W,D,y,H,roof,returnHeight=.143,ratio=.21){
-   const K=S(2,4,7,12),J=S(1,3,5,8)
-   const P=(side,u,v)=>{
-    const i=side%2,L=i?D:W,N=i?W:D
-    const a=L*.5*(1-v*(1-ratio)),b=N*.5*(1-v*(1-ratio))
-    const A=u*a,B=b
-    const Y=y+H*(v*.47+.53*v*v+returnHeight*u**4*(1-v))
-    return [x+[A,B,-A,-B][side],Y,z+[B,-A,-B,A][side]]
-   }
-   for(let j=0;j<4;j++){
-    for(let i=0;i<K;i++)for(let l=0;l<J;l++){
-      let u=i*2/K-1,v=l/J
-      const a=P(j,u,v),b=P(j,u+2/K,v),e=P(j,u+2/K,v+1/J),f=P(j,u,v+1/J)
-      tri(out,'roof',a,b,e,roof);tri(out,'roof',e,f,a,roof)
-      if(!l){
-       const A=[a[0],a[1]-.229*mod,a[2]],B=[b[0],b[1]-.229*mod,b[2]]
-       quad4(out,'trim',A,B,b,a,edge)
-       tri(out,'roof',B,A,[x,y-.288*mod,z],shade(roof,.586))
-      }
-    }
-    let U=level<2?1:Math.max(1,Math.floor((j%2?D:W)/(level===3?.361:.98)))
-    for(let k=0;k<U;k++)for(let l=0;l<J;l++){
-      const a=P(j,k*2/U-1,l/J),b=P(j,k*2/U-1,(l+1)/J)
-      const F=facade([a[0],a[2]],[b[0]-a[0],b[2]-a[2]])
-      let R=k===0?.186*mod:.079*mod
-      later(k===0?3:8,12,()=>rod(F,0,a[1],Math.hypot(b[0]-a[0],b[2]-a[2]),b[1],R,-R*.5,R,k===0?edge:shade(roof,1.286)))
-    }
-   }
-   quad4(out,'roof',...Array.from({length:4},(_,i)=>P(i,-1,1)),roof)
- }
- function pavilion(){
-   const tiers=levels||1,J=form.includes('j'),paint=form.includes('r'),C=paint?rgb('ab3a22'):base
-   const bare=form.includes('b'),baseY=bare?.13:mod*.61
-   block(0,0,w,d,foot,baseY-foot,dark)
-   for(let j=0;j<tiers;j++){
-     const q=1-j*.822/tiers,W=w*q,D=d*q,T=j?h*.378:h,Y=baseY+(j?h+rise*.76+(j-1)*(h*.378+rise*.76):0)
-     const coverW=W*(j?.896:.716),coverD=D*(j?.896:.738)
-     block(0,0,coverW,coverD,Y-.041,T+.058,base)
-     let inside=faces(0,0,coverW,coverD)
-     for(let i=0;i<4;i++){
-       const F=inside[i],K=max(1,Math.round(F.length/(J?3.522:2.84))),B=F.length/K
-       for(let k=0;k<K;k++){
-          if(!i&&j===0&&k===Math.floor(K/2))entry(F,B*(k+.5),B*.66,Y,.86*T,'f')
-          else opening(F,B*(k+.5),Y+.231*T,B*.672,T*.543,'f',edge,glass,2)
-          for(let f=1;f<7;f++)later(8,12,()=>wall(F,B*(k+.5)+B*.089*(f-3.5),Y+.214*T,.051*mod,T*.563,C,.112,.026))
-       }
-       later(2,12,()=>wall(F,F.length*.5,Y+T*.893,F.length,.206*mod,edge,.396,-.041))
-     }
-     if(!j){
-       for(let i=0;i<4;i++){
-         const F=faces(0,0,W*.903,D*.893)[i],N=max(3,Math.round(F.length/3.318))
-         for(let k=0;k<N;k++){
-           const [X,_,Z]=F.P(F.length*k/N,Y),r=min(.331*mod,.141*F.length/N)
-           later(1,n*4,()=>lat(X,Z,[[Y-.041,r*1.143],[Y+T+.031,r]],C,n))
-           for(let b of [.01,.822,.884,.931])later(4,12,()=>block(X,Z,r*(2.481+b),r*(2.481+b),Y+b*T,.057*T,edge,'trim'))
-         }
-         later(1,12,()=>wall(F,F.length*.5,Y+T*.879,F.length,.097*T,C,.336,-.154))
-       }
-       for(let k=0;k<5;k++)later(3,12,()=>block(0,D*.48+k*.211,w*(.314+k*.024),.718,baseY-(k+1)*baseY*.221,.231*baseY,edge))
-     }
-     tileRoof(0,0,W*1.019,D*1.017,Y+T,rise,top,J?.021:.184,j===tiers-1?.131:.597)
-   }
-   for(let [side,shape,H,B] of towers)tower((side==='r'?1:-1)*w*.425,d*.42,B,H,shape)
- }
-
-
- function outline(ring,low,high,roof=top,walls=base){
-  const all=[ring,...design.holes].flat()
-  for(let i=0;i<design.caps.length;i+=3){
-    const abc=design.caps.slice(i,i+3).map(q=>all[q])
-    const [a,b,g]=abc
-    if((b[0]-a[0])*(g[1]-a[1])<(b[1]-a[1])*(g[0]-a[0]))abc.reverse()
-    tri(out,'wall',...abc.map(([x,z])=>[x,low,z]),walls)
-    tri(out,'roof',...abc.reverse().map(([x,z])=>[x,high,z]),roof)
-  }
-  const fs=[]
-  for(let shell of [outwardRing(ring),...design.holes.map(r=>outwardRing(r).reverse())])
-  for(let j=0;j<shell.length;j++){
-    let F=wallFace(shell[j],shell[(j+1)%shell.length])
+const design = {
+  front: 0,
+  ground: false,
+  tone: { wall: 'ddd3bf', trim: 'ddd3bf', base: 'c6b9a1' },
+  mat: { wall: 'stone_marble', base: 'stone_marble', trim: 'stone_marble' },
+  masses: [
     {
-      const p=F.length
-      quad4(out,'wall',F.P(0,low),F.P(p,low),F.P(p,high),F.P(0,high),walls)
+      of: { ring: [[-5.61,-17.22],[-10.2,15.26],[5.08,17.43],[9.64,-15.28]] },
+      h: 0.34,
+      slot: 'base',
+      base: false,
+      face: 'blank',
+      floors: 1,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      color: 'bfb29a'
+    },
+    {
+      of: { ring: [[-5.29,-16.55],[-9.52,14.93],[4.76,16.76],[8.99,-14.73]] },
+      h: 0.67,
+      slot: 'base',
+      base: false,
+      face: 'blank',
+      floors: 1,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      color: 'c6b9a1'
+    },
+    {
+      of: { ring: [[-4.76,-16.13],[-8.87,14.38],[4.23,16.35],[8.54,-14.44]] },
+      h: 1,
+      slot: 'base',
+      base: false,
+      face: 'blank',
+      floors: 1,
+      cornice: 'none',
+      roof: { type: 'flat' },
+      color: 'cdc1aa'
     }
-    if(F.length>.124)fs.push(F)
-  }
-  return fs
- }
- if(kind==='E')pavilion()
- else
- if(kind==='G')classical()
- else if(kind==='I'){
-   if(form.includes('s')){
-    for(let i=0;i<5;i++)block(0,0,w*(1-.115*i),d*(1-.115*i),foot+i*.081*h,.098*h-foot,base)
-    lat(0,0,[[h*.383,w*.195],[h*.517,w*.278],[h*.649,w*.212]],light,n)
-    block(0,0,w*.24,d*.24,h*.64,h*.071,edge)
-    lat(0,0,[[h*.702,w*.117],[h,w*.018]],gold,n,'trim')
-    for(let i=0;i<13;i++)later(3,4*n,()=>lat(0,0,[[h*(.74+i*.018),w*(.131-i*.0079)],[h*(.745+i*.018),w*(.119-i*.0079)]],gold,n,'trim'))
-   }else{
-    for(let i=0;i<4;i++)lat(w*(i-1.5)*.157,0,[[foot,w*.273,d*.446],[h*(.391+.121*i),w*.224,d*.382],[h*(.429+.12*i),w*.139,d*.254]],shade(base,1+.079*c(i)),n)
-    block(0,0,w*.341,d*.398,h*.291,h*.648,light)
-    for(let i=0;i<49;i++){
-     let a=i*2.393
-     later(3,6*n,()=>lat(s(a)*w*.347,c(a)*d*.399,[[foot,w*.084],[h*.201,w*.074],[h*(.271+.16*c(a*3)),w*.038]],shade(base,.903+.167*c(a*6)),n))
+  ],
+  parts: [
+    {
+      t: 'turned',
+      at: [-5.288075000000001,-8.1894],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.7440750000000005,-8.1894],[-4.8244306033812485,-8.06516685835079],[-4.816957180341266,-7.917399999999999],[-4.9486637450304585,-7.849988745030457],[-5.016075000000001,-7.718282180341265],[-5.163841858350791,-7.725755603381247],[-5.288075000000001,-7.645399999999999],[-5.412308141649211,-7.725755603381247],[-5.560075000000001,-7.718282180341264],[-5.6274862549695435,-7.849988745030457],[-5.759192819658736,-7.917399999999999],[-5.751719396618753,-8.06516685835079],[-5.8320750000000015,-8.1894],[-5.751719396618753,-8.313633141649209],[-5.759192819658735,-8.4614],[-5.6274862549695435,-8.528811254969542],[-5.560075000000001,-8.660517819658734],[-5.412308141649211,-8.653044396618752],[-5.288075000000001,-8.7334],[-5.163841858350791,-8.653044396618752],[-5.016075000000001,-8.660517819658734],[-4.9486637450304585,-8.528811254969542],[-4.816957180341267,-8.4614],[-4.8244306033812485,-8.313633141649209]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.757675000000001,-8.1894],[-4.836021713296717,-8.06827268689202],[-4.8287351258327345,-7.924199999999999],[-4.9571490264046965,-7.858474026404695],[-5.022875000000001,-7.730060125832733],[-5.166947686892021,-7.7373467132967155],[-5.288075000000001,-7.658999999999999],[-5.409202313107981,-7.7373467132967155],[-5.553275000000001,-7.730060125832733],[-5.6190009735953055,-7.858474026404695],[-5.7474148741672675,-7.924199999999999],[-5.740128286703285,-8.06827268689202],[-5.818475000000001,-8.1894],[-5.7401282867032855,-8.310527313107979],[-5.7474148741672675,-8.4546],[-5.6190009735953055,-8.520325973595304],[-5.553275000000001,-8.648739874167266],[-5.409202313107981,-8.641453286703284],[-5.288075000000001,-8.7198],[-5.166947686892022,-8.641453286703284],[-5.022875000000001,-8.648739874167266],[-4.9571490264046965,-8.520325973595304],[-4.8287351258327345,-8.4546],[-4.836021713296717,-8.310527313107979]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.771275000000001,-8.1894],[-4.847612823212185,-8.07137851543325],[-4.840513071324203,-7.930999999999999],[-4.965634307778935,-7.8669593077789335],[-5.029675000000001,-7.741838071324201],[-5.170053515433252,-7.7489378232121835],[-5.288075000000001,-7.672599999999999],[-5.40609648456675,-7.7489378232121835],[-5.546475000000001,-7.741838071324201],[-5.610515692221067,-7.8669593077789335],[-5.735636928675799,-7.930999999999999],[-5.728537176787816,-8.07137851543325],[-5.804875000000001,-8.1894],[-5.728537176787817,-8.30742148456675],[-5.735636928675799,-8.447799999999999],[-5.610515692221067,-8.511840692221066],[-5.546475000000001,-8.636961928675797],[-5.40609648456675,-8.629862176787814],[-5.288075000000001,-8.706199999999999],[-5.170053515433252,-8.629862176787814],[-5.029675000000001,-8.636961928675797],[-4.965634307778935,-8.511840692221066],[-4.840513071324203,-8.447799999999999],[-4.847612823212185,-8.30742148456675]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.784875000000001,-8.1894],[-4.859203933127654,-8.07448434397448],[-4.852291016815672,-7.937799999999999],[-4.974119589153174,-7.875444589153172],[-5.036475000000001,-7.75361601681567],[-5.173159343974482,-7.760528933127652],[-5.288075000000001,-7.6861999999999995],[-5.40299065602552,-7.760528933127652],[-5.539675000000001,-7.75361601681567],[-5.602030410846828,-7.875444589153172],[-5.72385898318433,-7.937799999999999],[-5.716946066872348,-8.07448434397448],[-5.791275000000001,-8.1894],[-5.716946066872348,-8.304315656025517],[-5.72385898318433,-8.440999999999999],[-5.602030410846828,-8.503355410846826],[-5.539675000000001,-8.625183983184328],[-5.40299065602552,-8.618271066872346],[-5.288075000000001,-8.692599999999999],[-5.173159343974482,-8.618271066872346],[-5.036475000000001,-8.625183983184328],[-4.974119589153174,-8.503355410846826],[-4.852291016815672,-8.440999999999999],[-4.859203933127654,-8.30431565602552]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.798475000000001,-8.1894],[-4.870795043043123,-8.07759017251571],[-4.864068962307139,-7.944599999999999],[-4.982604870527412,-7.88392987052741],[-5.043275000000001,-7.765393962307138],[-5.176265172515712,-7.772120043043121],[-5.288075000000001,-7.699799999999999],[-5.39988482748429,-7.772120043043121],[-5.532875000000001,-7.7653939623071375],[-5.59354512947259,-7.88392987052741],[-5.712081037692863,-7.944599999999999],[-5.705354956956879,-8.07759017251571],[-5.777675000000001,-8.1894],[-5.705354956956879,-8.301209827484287],[-5.712081037692862,-8.434199999999999],[-5.59354512947259,-8.494870129472588],[-5.5328750000000015,-8.61340603769286],[-5.39988482748429,-8.606679956956876],[-5.288075000000001,-8.678999999999998],[-5.176265172515712,-8.606679956956876],[-5.043275000000001,-8.61340603769286],[-4.982604870527412,-8.494870129472588],[-4.86406896230714,-8.434199999999999],[-4.870795043043123,-8.301209827484287]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.812075000000001,-8.1894],[-4.882386152958592,-8.08069600105694],[-4.875846907798608,-7.951399999999999],[-4.991090151901651,-7.892415151901649],[-5.0500750000000005,-7.777171907798606],[-5.179371001056942,-7.78371115295859],[-5.288075000000001,-7.713399999999999],[-5.39677899894306,-7.78371115295859],[-5.5260750000000005,-7.777171907798606],[-5.585059848098351,-7.892415151901649],[-5.700303092201394,-7.951399999999999],[-5.69376384704141,-8.08069600105694],[-5.764075000000001,-8.1894],[-5.69376384704141,-8.298103998943057],[-5.700303092201394,-8.427399999999999],[-5.585059848098351,-8.48638484809835],[-5.526075000000001,-8.601628092201391],[-5.396778998943059,-8.595088847041408],[-5.288075000000001,-8.6654],[-5.179371001056943,-8.595088847041408],[-5.0500750000000005,-8.601628092201391],[-4.991090151901651,-8.48638484809835],[-4.875846907798608,-8.427399999999999],[-4.882386152958592,-8.298103998943057]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.825675000000001,-8.1894],[-4.893977262874061,-8.08380182959817],[-4.887624853290077,-7.958199999999999],[-4.99957543327589,-7.900900433275888],[-5.056875000000001,-7.788949853290075],[-5.182476829598173,-7.795302262874059],[-5.288075000000001,-7.726999999999999],[-5.393673170401829,-7.795302262874059],[-5.519275000000001,-7.788949853290075],[-5.576574566724112,-7.900900433275888],[-5.688525146709925,-7.958199999999999],[-5.682172737125941,-8.08380182959817],[-5.750475000000001,-8.1894],[-5.682172737125941,-8.294998170401827],[-5.688525146709925,-8.420599999999999],[-5.576574566724112,-8.47789956672411],[-5.519275000000001,-8.589850146709924],[-5.393673170401829,-8.583497737125938],[-5.288075000000001,-8.6518],[-5.182476829598173,-8.583497737125938],[-5.056875000000001,-8.589850146709924],[-4.99957543327589,-8.47789956672411],[-4.887624853290077,-8.420599999999999],[-4.893977262874061,-8.294998170401827]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.839275000000001,-8.1894],[-4.90556837278953,-8.0869076581394],[-4.899402798781545,-7.964999999999999],[-5.008060714650128,-7.909385714650126],[-5.063675000000001,-7.800727798781543],[-5.185582658139403,-7.806893372789528],[-5.288075000000001,-7.740599999999999],[-5.390567341860599,-7.806893372789528],[-5.512475000000001,-7.800727798781543],[-5.568089285349874,-7.909385714650126],[-5.676747201218457,-7.964999999999999],[-5.670581627210472,-8.0869076581394],[-5.736875000000001,-8.1894],[-5.670581627210472,-8.291892341860597],[-5.676747201218457,-8.413799999999998],[-5.568089285349874,-8.469414285349872],[-5.512475000000001,-8.578072201218456],[-5.390567341860599,-8.57190662721047],[-5.288075000000001,-8.6382],[-5.185582658139403,-8.57190662721047],[-5.063675000000001,-8.578072201218456],[-5.008060714650128,-8.469414285349872],[-4.899402798781545,-8.4138],[-4.90556837278953,-8.291892341860597]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.852875000000001,-8.1894],[-4.9171594827049985,-8.09001348668063],[-4.911180744273013,-7.971799999999999],[-5.016545996024367,-7.917870996024365],[-5.070475000000001,-7.812505744273011],[-5.188688486680633,-7.818484482704997],[-5.288075000000001,-7.754199999999999],[-5.387461513319369,-7.818484482704997],[-5.505675000000001,-7.812505744273011],[-5.559604003975635,-7.917870996024365],[-5.664969255726989,-7.971799999999999],[-5.6589905172950035,-8.09001348668063],[-5.723275000000001,-8.1894],[-5.6589905172950035,-8.288786513319367],[-5.664969255726989,-8.407],[-5.559604003975635,-8.460929003975634],[-5.505675000000001,-8.566294255726987],[-5.387461513319369,-8.560315517295],[-5.288075000000001,-8.6246],[-5.1886884866806335,-8.560315517295],[-5.070475000000001,-8.566294255726987],[-5.016545996024367,-8.460929003975634],[-4.911180744273013,-8.407],[-4.9171594827049985,-8.288786513319367]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-5.288075000000001,-8.1894],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [-5.288075000000001,7.46,-8.1894],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-5.62319,-5.737169999999999],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.0791900000000005,-5.737169999999999],[-5.159545603381248,-5.612936858350789],[-5.152072180341266,-5.465169999999999],[-5.283778745030458,-5.3977587450304565],[-5.35119,-5.266052180341265],[-5.49895685835079,-5.2735256033812465],[-5.62319,-5.1931699999999985],[-5.74742314164921,-5.2735256033812465],[-5.89519,-5.266052180341264],[-5.962601254969543,-5.3977587450304565],[-6.094307819658734,-5.465169999999999],[-6.086834396618753,-5.612936858350789],[-6.16719,-5.737169999999999],[-6.086834396618753,-5.861403141649209],[-6.094307819658734,-6.009169999999999],[-5.962601254969543,-6.0765812549695415],[-5.89519,-6.208287819658733],[-5.74742314164921,-6.2008143966187514],[-5.62319,-6.2811699999999995],[-5.49895685835079,-6.2008143966187514],[-5.35119,-6.208287819658733],[-5.283778745030458,-6.0765812549695415],[-5.152072180341266,-6.009169999999999],[-5.159545603381248,-5.861403141649209]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.09279,-5.737169999999999],[-5.1711367132967165,-5.616042686892019],[-5.163850125832734,-5.471969999999999],[-5.292264026404696,-5.4062440264046945],[-5.35799,-5.2778301258327325],[-5.50206268689202,-5.285116713296715],[-5.62319,-5.206769999999999],[-5.74431731310798,-5.285116713296715],[-5.88839,-5.2778301258327325],[-5.954115973595305,-5.4062440264046945],[-6.082529874167267,-5.471969999999999],[-6.075243286703284,-5.616042686892019],[-6.15359,-5.737169999999999],[-6.075243286703284,-5.858297313107979],[-6.082529874167267,-6.002369999999999],[-5.954115973595305,-6.0680959735953035],[-5.88839,-6.1965098741672655],[-5.74431731310798,-6.189223286703283],[-5.62319,-6.267569999999999],[-5.502062686892021,-6.1892232867032835],[-5.35799,-6.1965098741672655],[-5.292264026404696,-6.0680959735953035],[-5.1638501258327345,-6.002369999999999],[-5.1711367132967165,-5.858297313107979]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.10639,-5.737169999999999],[-5.1827278232121845,-5.61914851543325],[-5.175628071324202,-5.478769999999999],[-5.3007493077789345,-5.414729307778933],[-5.36479,-5.289608071324201],[-5.505168515433251,-5.296707823212183],[-5.62319,-5.220369999999999],[-5.741211484566749,-5.296707823212183],[-5.88159,-5.289608071324201],[-5.945630692221066,-5.414729307778933],[-6.070751928675798,-5.478769999999999],[-6.063652176787816,-5.619148515433249],[-6.13999,-5.737169999999999],[-6.063652176787816,-5.855191484566748],[-6.070751928675798,-5.995569999999999],[-5.945630692221066,-6.059610692221065],[-5.88159,-6.184731928675797],[-5.741211484566749,-6.177632176787815],[-5.62319,-6.253969999999999],[-5.505168515433251,-6.177632176787815],[-5.36479,-6.184731928675797],[-5.3007493077789345,-6.059610692221065],[-5.175628071324202,-5.995569999999999],[-5.1827278232121845,-5.855191484566748]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.11999,-5.737169999999999],[-5.194318933127653,-5.62225434397448],[-5.187406016815671,-5.485569999999999],[-5.309234589153173,-5.423214589153172],[-5.37159,-5.30138601681567],[-5.508274343974481,-5.308298933127652],[-5.62319,-5.233969999999999],[-5.738105656025519,-5.308298933127652],[-5.87479,-5.30138601681567],[-5.937145410846827,-5.423214589153172],[-6.0589739831843294,-5.485569999999999],[-6.052061066872346,-5.62225434397448],[-6.126390000000001,-5.737169999999999],[-6.052061066872347,-5.852085656025518],[-6.0589739831843294,-5.988769999999999],[-5.937145410846828,-6.051125410846826],[-5.874790000000001,-6.172953983184328],[-5.738105656025519,-6.166041066872346],[-5.62319,-6.240369999999999],[-5.508274343974481,-6.166041066872346],[-5.37159,-6.172953983184328],[-5.309234589153173,-6.051125410846826],[-5.187406016815671,-5.988769999999999],[-5.194318933127653,-5.852085656025518]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.13359,-5.737169999999999],[-5.205910043043122,-5.62536017251571],[-5.1991839623071385,-5.492369999999999],[-5.317719870527411,-5.43169987052741],[-5.3783900000000004,-5.313163962307138],[-5.511380172515711,-5.319890043043121],[-5.62319,-5.247569999999999],[-5.734999827484289,-5.319890043043121],[-5.86799,-5.313163962307137],[-5.928660129472589,-5.43169987052741],[-6.047196037692862,-5.492369999999999],[-6.040469956956878,-5.62536017251571],[-6.11279,-5.737169999999999],[-6.040469956956878,-5.848979827484288],[-6.047196037692862,-5.981969999999999],[-5.928660129472589,-6.042640129472588],[-5.867990000000001,-6.16117603769286],[-5.734999827484289,-6.154449956956877],[-5.62319,-6.226769999999999],[-5.511380172515711,-6.154449956956877],[-5.3783900000000004,-6.16117603769286],[-5.317719870527411,-6.042640129472588],[-5.199183962307139,-5.98197],[-5.205910043043122,-5.848979827484288]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.14719,-5.737169999999999],[-5.217501152958591,-5.62846600105694],[-5.210961907798607,-5.499169999999999],[-5.32620515190165,-5.440185151901649],[-5.38519,-5.324941907798606],[-5.514486001056941,-5.33148115295859],[-5.62319,-5.261169999999999],[-5.731893998943059,-5.33148115295859],[-5.86119,-5.324941907798606],[-5.92017484809835,-5.440185151901649],[-6.035418092201393,-5.499169999999999],[-6.028878847041409,-5.62846600105694],[-6.09919,-5.737169999999999],[-6.028878847041409,-5.845873998943057],[-6.035418092201393,-5.975169999999999],[-5.92017484809835,-6.034154848098349],[-5.861190000000001,-6.149398092201392],[-5.731893998943058,-6.142858847041408],[-5.62319,-6.213169999999999],[-5.514486001056942,-6.142858847041408],[-5.38519,-6.149398092201392],[-5.32620515190165,-6.034154848098349],[-5.210961907798607,-5.975169999999999],[-5.217501152958591,-5.845873998943057]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.16079,-5.737169999999999],[-5.22909226287406,-5.631571829598171],[-5.222739853290076,-5.505969999999999],[-5.334690433275889,-5.448670433275888],[-5.39199,-5.336719853290075],[-5.517591829598172,-5.343072262874059],[-5.62319,-5.274769999999999],[-5.728788170401828,-5.343072262874059],[-5.85439,-5.336719853290075],[-5.911689566724111,-5.448670433275888],[-6.0236401467099245,-5.505969999999999],[-6.01728773712594,-5.631571829598171],[-6.08559,-5.737169999999999],[-6.01728773712594,-5.842768170401827],[-6.0236401467099245,-5.968369999999999],[-5.911689566724112,-6.02566956672411],[-5.85439,-6.137620146709923],[-5.728788170401828,-6.131267737125939],[-5.62319,-6.199569999999999],[-5.517591829598172,-6.131267737125939],[-5.39199,-6.137620146709923],[-5.334690433275889,-6.02566956672411],[-5.222739853290076,-5.968369999999999],[-5.22909226287406,-5.842768170401827]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.17439,-5.737169999999999],[-5.240683372789529,-5.634677658139401],[-5.234517798781544,-5.512769999999999],[-5.343175714650127,-5.457155714650126],[-5.39879,-5.348497798781543],[-5.520697658139402,-5.354663372789528],[-5.62319,-5.288369999999999],[-5.725682341860598,-5.354663372789528],[-5.84759,-5.348497798781543],[-5.903204285349873,-5.457155714650126],[-6.011862201218456,-5.512769999999999],[-6.0056966272104715,-5.634677658139401],[-6.07199,-5.737169999999999],[-6.0056966272104715,-5.839662341860597],[-6.011862201218456,-5.961569999999999],[-5.903204285349873,-6.017184285349872],[-5.84759,-6.125842201218455],[-5.725682341860598,-6.11967662721047],[-5.62319,-6.185969999999999],[-5.520697658139402,-6.11967662721047],[-5.39879,-6.125842201218455],[-5.343175714650127,-6.017184285349872],[-5.234517798781544,-5.961569999999999],[-5.240683372789529,-5.839662341860597]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.18799,-5.737169999999999],[-5.252274482704998,-5.637783486680631],[-5.246295744273012,-5.519569999999999],[-5.351660996024366,-5.465640996024365],[-5.40559,-5.360275744273011],[-5.523803486680632,-5.3662544827049965],[-5.62319,-5.301969999999999],[-5.7225765133193685,-5.3662544827049965],[-5.84079,-5.360275744273011],[-5.894719003975634,-5.465640996024365],[-6.000084255726988,-5.519569999999999],[-5.994105517295003,-5.637783486680631],[-6.05839,-5.737169999999999],[-5.994105517295003,-5.836556513319366],[-6.000084255726988,-5.954769999999999],[-5.894719003975634,-6.008699003975633],[-5.84079,-6.114064255726987],[-5.7225765133193685,-6.1080855172950015],[-5.62319,-6.172369999999999],[-5.523803486680633,-6.1080855172950015],[-5.40559,-6.114064255726987],[-5.351660996024366,-6.008699003975633],[-5.246295744273013,-5.954769999999999],[-5.252274482704998,-5.836556513319367]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-5.62319,-5.737169999999999],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [-5.62319,7.46,-5.737169999999999],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-5.958305,-3.2849399999999997],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.414305000000001,-3.2849399999999997],[-5.494660603381248,-3.16070685835079],[-5.487187180341266,-3.01294],[-5.618893745030458,-2.945528745030457],[-5.686305,-2.813822180341265],[-5.83407185835079,-2.821295603381247],[-5.958305,-2.7409399999999997],[-6.08253814164921,-2.821295603381247],[-6.230305,-2.813822180341265],[-6.297716254969543,-2.945528745030457],[-6.429422819658734,-3.01294],[-6.421949396618753,-3.16070685835079],[-6.502305,-3.2849399999999997],[-6.421949396618753,-3.4091731416492097],[-6.429422819658734,-3.55694],[-6.297716254969543,-3.6243512549695427],[-6.230305,-3.7560578196587344],[-6.08253814164921,-3.7485843966187526],[-5.958305,-3.82894],[-5.83407185835079,-3.7485843966187526],[-5.686305,-3.7560578196587344],[-5.618893745030458,-3.6243512549695427],[-5.487187180341266,-3.55694],[-5.494660603381248,-3.4091731416492097]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.427905,-3.2849399999999997],[-5.506251713296717,-3.16381268689202],[-5.498965125832734,-3.0197399999999996],[-5.627379026404696,-2.9540140264046957],[-5.693105,-2.8256001258327337],[-5.83717768689202,-2.8328867132967157],[-5.958305,-2.7545399999999995],[-6.07943231310798,-2.8328867132967157],[-6.223505,-2.8256001258327332],[-6.289230973595305,-2.9540140264046952],[-6.417644874167267,-3.0197399999999996],[-6.410358286703284,-3.1638126868920198],[-6.488705,-3.2849399999999997],[-6.410358286703284,-3.4060673131079793],[-6.417644874167267,-3.55014],[-6.289230973595305,-3.615865973595304],[-6.223505,-3.744279874167266],[-6.07943231310798,-3.736993286703284],[-5.958305,-3.81534],[-5.837177686892021,-3.736993286703284],[-5.693105,-3.744279874167266],[-5.627379026404696,-3.6158659735953043],[-5.498965125832735,-3.55014],[-5.506251713296717,-3.4060673131079793]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.441505,-3.2849399999999997],[-5.5178428232121846,-3.16691851543325],[-5.510743071324202,-3.02654],[-5.6358643077789345,-2.962499307778934],[-5.699905,-2.837378071324202],[-5.840283515433251,-2.8444778232121846],[-5.958305,-2.76814],[-6.076326484566749,-2.8444778232121846],[-6.216705,-2.837378071324202],[-6.280745692221066,-2.962499307778934],[-6.405866928675798,-3.02654],[-6.398767176787816,-3.16691851543325],[-6.475105,-3.2849399999999997],[-6.398767176787816,-3.402961484566749],[-6.405866928675798,-3.5433399999999997],[-6.280745692221066,-3.6073806922210654],[-6.216705,-3.7325019286757977],[-6.076326484566749,-3.725402176787815],[-5.958305,-3.8017399999999997],[-5.840283515433251,-3.725402176787815],[-5.699905,-3.7325019286757977],[-5.6358643077789345,-3.6073806922210654],[-5.510743071324202,-3.54334],[-5.5178428232121846,-3.4029614845667493]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.455105,-3.2849399999999997],[-5.529433933127653,-3.1700243439744806],[-5.522521016815671,-3.03334],[-5.644349589153173,-2.9709845891531725],[-5.706705,-2.84915601681567],[-5.843389343974481,-2.8560689331276534],[-5.958305,-2.7817399999999997],[-6.073220656025519,-2.8560689331276534],[-6.209905,-2.84915601681567],[-6.272260410846827,-2.9709845891531725],[-6.3940889831843295,-3.03334],[-6.387176066872346,-3.1700243439744806],[-6.461505000000001,-3.2849399999999997],[-6.387176066872347,-3.399855656025519],[-6.3940889831843295,-3.53654],[-6.272260410846828,-3.598895410846827],[-6.209905000000001,-3.720723983184329],[-6.073220656025519,-3.713811066872346],[-5.958305,-3.78814],[-5.843389343974481,-3.713811066872346],[-5.706705,-3.7207239831843295],[-5.644349589153173,-3.598895410846827],[-5.522521016815671,-3.53654],[-5.529433933127653,-3.399855656025519]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.468705,-3.2849399999999997],[-5.541025043043122,-3.1731301725157106],[-5.534298962307139,-3.0401399999999996],[-5.652834870527411,-2.979469870527411],[-5.7135050000000005,-2.8609339623071386],[-5.846495172515711,-2.8676600430431223],[-5.958305,-2.7953399999999995],[-6.070114827484289,-2.8676600430431223],[-6.203105,-2.8609339623071386],[-6.263775129472589,-2.979469870527411],[-6.382311037692862,-3.0401399999999996],[-6.375584956956878,-3.1731301725157106],[-6.447905,-3.2849399999999997],[-6.375584956956878,-3.3967498274842884],[-6.382311037692862,-3.52974],[-6.263775129472589,-3.5904101294725885],[-6.203105000000001,-3.708946037692861],[-6.070114827484289,-3.7022199569568772],[-5.958305,-3.77454],[-5.846495172515711,-3.7022199569568772],[-5.7135050000000005,-3.708946037692861],[-5.652834870527411,-3.5904101294725885],[-5.5342989623071395,-3.52974],[-5.541025043043122,-3.396749827484289]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.482305,-3.2849399999999997],[-5.552616152958591,-3.176236001056941],[-5.546076907798607,-3.0469399999999998],[-5.66132015190165,-2.98795515190165],[-5.720305,-2.8727119077986067],[-5.849601001056941,-2.879251152958591],[-5.958305,-2.8089399999999998],[-6.067008998943059,-2.879251152958591],[-6.196305,-2.8727119077986067],[-6.25528984809835,-2.98795515190165],[-6.370533092201393,-3.0469399999999998],[-6.363993847041409,-3.176236001056941],[-6.434305,-3.2849399999999997],[-6.363993847041409,-3.3936439989430585],[-6.370533092201393,-3.5229399999999997],[-6.25528984809835,-3.5819248480983497],[-6.196305000000001,-3.6971680922013928],[-6.0670089989430585,-3.6906288470414084],[-5.958305,-3.7609399999999997],[-5.849601001056942,-3.6906288470414084],[-5.720305,-3.6971680922013928],[-5.66132015190165,-3.5819248480983497],[-5.546076907798607,-3.52294],[-5.552616152958591,-3.3936439989430585]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.4959050000000005,-3.2849399999999997],[-5.56420726287406,-3.1793418295981715],[-5.557854853290076,-3.05374],[-5.669805433275889,-2.9964404332758883],[-5.727105,-2.8844898532900753],[-5.852706829598172,-2.89084226287406],[-5.958305,-2.8225399999999996],[-6.0639031704018285,-2.89084226287406],[-6.1895050000000005,-2.8844898532900753],[-6.246804566724111,-2.9964404332758883],[-6.358755146709925,-3.05374],[-6.35240273712594,-3.179341829598171],[-6.420705,-3.2849399999999997],[-6.35240273712594,-3.390538170401828],[-6.358755146709925,-3.51614],[-6.246804566724112,-3.5734395667241112],[-6.1895050000000005,-3.685390146709924],[-6.0639031704018285,-3.6790377371259395],[-5.958305,-3.74734],[-5.852706829598172,-3.6790377371259395],[-5.727105,-3.685390146709924],[-5.669805433275889,-3.5734395667241112],[-5.557854853290076,-3.51614],[-5.56420726287406,-3.390538170401828]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.509505,-3.2849399999999997],[-5.575798372789529,-3.1824476581394014],[-5.569632798781544,-3.0605399999999996],[-5.678290714650127,-3.0049257146501267],[-5.733905,-2.8962677987815435],[-5.855812658139402,-2.9024333727895284],[-5.958305,-2.8361399999999994],[-6.0607973418605985,-2.9024333727895284],[-6.182705,-2.8962677987815435],[-6.238319285349873,-3.0049257146501267],[-6.346977201218456,-3.0605399999999996],[-6.3408116272104715,-3.1824476581394014],[-6.4071050000000005,-3.2849399999999997],[-6.3408116272104715,-3.387432341860598],[-6.346977201218456,-3.50934],[-6.238319285349873,-3.564954285349873],[-6.182705,-3.673612201218456],[-6.0607973418605985,-3.667446627210471],[-5.958305,-3.73374],[-5.855812658139402,-3.667446627210471],[-5.733905,-3.673612201218456],[-5.678290714650127,-3.564954285349873],[-5.569632798781544,-3.50934],[-5.575798372789529,-3.387432341860598]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.523105,-3.2849399999999997],[-5.587389482704998,-3.185553486680632],[-5.581410744273012,-3.0673399999999997],[-5.686775996024366,-3.0134109960243656],[-5.740705,-2.908045744273012],[-5.858918486680632,-2.9140244827049973],[-5.958305,-2.8497399999999997],[-6.0576915133193685,-2.9140244827049973],[-6.175905,-2.908045744273012],[-6.229834003975634,-3.0134109960243656],[-6.335199255726988,-3.0673399999999997],[-6.329220517295003,-3.185553486680632],[-6.393505,-3.2849399999999997],[-6.329220517295003,-3.3843265133193676],[-6.335199255726988,-3.5025399999999998],[-6.229834003975634,-3.556469003975634],[-6.175905,-3.6618342557269874],[-6.0576915133193685,-3.6558555172950022],[-5.958305,-3.72014],[-5.858918486680633,-3.6558555172950022],[-5.740705,-3.6618342557269874],[-5.686775996024366,-3.556469003975634],[-5.581410744273013,-3.5025399999999998],[-5.587389482704998,-3.3843265133193676]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-5.958305,-3.2849399999999997],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [-5.958305,7.46,-3.2849399999999997],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-6.29342,-0.8327099999999982],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.749420000000001,-0.8327099999999982],[-5.829775603381248,-0.7084768583507882],[-5.822302180341266,-0.5607099999999983],[-5.954008745030458,-0.4932987450304554],[-6.02142,-0.36159218034126356],[-6.16918685835079,-0.3690656033812454],[-6.29342,-0.28870999999999813],[-6.41765314164921,-0.3690656033812454],[-6.5654200000000005,-0.3615921803412635],[-6.632831254969543,-0.49329874503045534],[-6.7645378196587345,-0.5607099999999983],[-6.757064396618753,-0.7084768583507881],[-6.83742,-0.8327099999999981],[-6.757064396618753,-0.9569431416492079],[-6.7645378196587345,-1.1047099999999983],[-6.632831254969543,-1.172121254969541],[-6.5654200000000005,-1.3038278196587327],[-6.41765314164921,-1.296354396618751],[-6.29342,-1.3767099999999983],[-6.16918685835079,-1.296354396618751],[-6.02142,-1.3038278196587327],[-5.954008745030458,-1.172121254969541],[-5.822302180341266,-1.1047099999999985],[-5.829775603381248,-0.9569431416492081]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.76302,-0.8327099999999982],[-5.841366713296717,-0.7115826868920184],[-5.834080125832734,-0.5675099999999982],[-5.962494026404696,-0.501784026404694],[-6.02822,-0.37337012583273194],[-6.17229268689202,-0.3806567132967142],[-6.29342,-0.3023099999999982],[-6.41454731310798,-0.3806567132967142],[-6.55862,-0.3733701258327319],[-6.624345973595305,-0.5017840264046939],[-6.752759874167267,-0.5675099999999982],[-6.745473286703284,-0.7115826868920183],[-6.82382,-0.8327099999999981],[-6.745473286703284,-0.9538373131079777],[-6.752759874167267,-1.0979099999999982],[-6.624345973595305,-1.1636359735953024],[-6.55862,-1.2920498741672644],[-6.41454731310798,-1.284763286703282],[-6.29342,-1.363109999999998],[-6.172292686892021,-1.2847632867032823],[-6.02822,-1.2920498741672644],[-5.962494026404696,-1.1636359735953026],[-5.834080125832735,-1.0979099999999984],[-5.841366713296717,-0.9538373131079778]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.77662,-0.8327099999999982],[-5.852957823212185,-0.7146885154332487],[-5.845858071324202,-0.5743099999999982],[-5.970979307778935,-0.5102693077789324],[-6.03502,-0.38514807132420026],[-6.175398515433251,-0.39224782321218293],[-6.29342,-0.31590999999999814],[-6.411441484566749,-0.39224782321218293],[-6.55182,-0.3851480713242002],[-6.615860692221066,-0.5102693077789324],[-6.740981928675798,-0.5743099999999982],[-6.733882176787816,-0.7146885154332485],[-6.81022,-0.8327099999999981],[-6.733882176787816,-0.9507314845667475],[-6.740981928675798,-1.0911099999999982],[-6.615860692221066,-1.155150692221064],[-6.55182,-1.280271928675796],[-6.411441484566749,-1.2731721767878135],[-6.29342,-1.3495099999999982],[-6.175398515433251,-1.2731721767878135],[-6.03502,-1.2802719286757962],[-5.970979307778935,-1.155150692221064],[-5.845858071324202,-1.0911099999999985],[-5.852957823212185,-0.9507314845667476]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.79022,-0.8327099999999982],[-5.8645489331276535,-0.7177943439744789],[-5.857636016815671,-0.5811099999999982],[-5.9794645891531735,-0.5187545891531711],[-6.04182,-0.3969260168156686],[-6.178504343974481,-0.4038389331276518],[-6.29342,-0.3295099999999981],[-6.408335656025519,-0.4038389331276518],[-6.54502,-0.3969260168156685],[-6.607375410846827,-0.5187545891531711],[-6.7292039831843296,-0.5811099999999982],[-6.722291066872346,-0.7177943439744788],[-6.796620000000001,-0.8327099999999981],[-6.722291066872347,-0.9476256560255172],[-6.7292039831843296,-1.0843099999999983],[-6.607375410846828,-1.1466654108468253],[-6.545020000000001,-1.2684939831843276],[-6.408335656025519,-1.2615810668723446],[-6.29342,-1.3359099999999984],[-6.178504343974481,-1.2615810668723446],[-6.04182,-1.2684939831843278],[-5.9794645891531735,-1.1466654108468255],[-5.857636016815671,-1.0843099999999986],[-5.8645489331276535,-0.9476256560255174]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.80382,-0.8327099999999982],[-5.876140043043122,-0.7209001725157091],[-5.869413962307139,-0.5879099999999982],[-5.9879498705274115,-0.5272398705274096],[-6.0486200000000006,-0.408703962307137],[-6.181610172515711,-0.4154300430431206],[-6.29342,-0.34310999999999814],[-6.405229827484289,-0.4154300430431206],[-6.53822,-0.40870396230713696],[-6.598890129472589,-0.5272398705274095],[-6.717426037692862,-0.5879099999999982],[-6.710699956956878,-0.720900172515709],[-6.7830200000000005,-0.8327099999999981],[-6.710699956956878,-0.944519827484287],[-6.717426037692862,-1.0775099999999982],[-6.598890129472589,-1.1381801294725866],[-6.538220000000001,-1.2567160376928592],[-6.405229827484289,-1.2499899569568758],[-6.29342,-1.322309999999998],[-6.181610172515711,-1.2499899569568758],[-6.0486200000000006,-1.2567160376928594],[-5.9879498705274115,-1.1381801294725868],[-5.8694139623071395,-1.0775099999999984],[-5.876140043043122,-0.9445198274842871]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.81742,-0.8327099999999982],[-5.887731152958591,-0.7240060010569395],[-5.881191907798607,-0.5947099999999982],[-5.99643515190165,-0.5357251519016482],[-6.05542,-0.42048190779860534],[-6.184716001056941,-0.42702115295858944],[-6.29342,-0.3567099999999981],[-6.402123998943059,-0.42702115295858944],[-6.53142,-0.4204819077986053],[-6.59040484809835,-0.5357251519016482],[-6.705648092201393,-0.5947099999999982],[-6.699108847041409,-0.7240060010569394],[-6.76942,-0.8327099999999981],[-6.699108847041409,-0.9414139989430568],[-6.705648092201393,-1.0707099999999983],[-6.59040484809835,-1.1296948480983482],[-6.531420000000001,-1.2449380922013908],[-6.4021239989430585,-1.238398847041407],[-6.29342,-1.3087099999999983],[-6.184716001056942,-1.238398847041407],[-6.05542,-1.244938092201391],[-5.99643515190165,-1.1296948480983482],[-5.881191907798607,-1.0707099999999985],[-5.887731152958591,-0.9414139989430569]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.8310200000000005,-0.8327099999999982],[-5.89932226287406,-0.7271118295981697],[-5.892969853290076,-0.6015099999999982],[-6.004920433275889,-0.5442104332758868],[-6.06222,-0.4322598532900737],[-6.187821829598172,-0.4386122628740583],[-6.29342,-0.37030999999999814],[-6.3990181704018285,-0.4386122628740583],[-6.5246200000000005,-0.43225985329007366],[-6.581919566724111,-0.5442104332758868],[-6.693870146709925,-0.6015099999999982],[-6.68751773712594,-0.7271118295981696],[-6.75582,-0.8327099999999981],[-6.68751773712594,-0.9383081704018265],[-6.693870146709925,-1.0639099999999981],[-6.581919566724112,-1.1212095667241095],[-6.5246200000000005,-1.2331601467099227],[-6.3990181704018285,-1.226807737125938],[-6.29342,-1.2951099999999982],[-6.187821829598172,-1.226807737125938],[-6.06222,-1.2331601467099227],[-6.004920433275889,-1.1212095667241098],[-5.892969853290076,-1.0639099999999984],[-5.89932226287406,-0.9383081704018266]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.84462,-0.8327099999999982],[-5.910913372789529,-0.7302176581394],[-5.904747798781544,-0.6083099999999981],[-6.013405714650127,-0.5526957146501253],[-6.06902,-0.44403779878154204],[-6.190927658139402,-0.45020337278952705],[-6.29342,-0.3839099999999981],[-6.3959123418605985,-0.45020337278952705],[-6.51782,-0.444037798781542],[-6.573434285349873,-0.5526957146501252],[-6.682092201218456,-0.6083099999999981],[-6.675926627210472,-0.7302176581393999],[-6.7422200000000005,-0.8327099999999982],[-6.675926627210472,-0.9352023418605963],[-6.682092201218456,-1.0571099999999982],[-6.573434285349873,-1.112724285349871],[-6.51782,-1.2213822012184543],[-6.3959123418605985,-1.2152166272104692],[-6.29342,-1.2815099999999982],[-6.190927658139402,-1.2152166272104694],[-6.06902,-1.2213822012184543],[-6.013405714650127,-1.1127242853498711],[-5.904747798781544,-1.0571099999999984],[-5.910913372789529,-0.9352023418605964]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-5.85822,-0.8327099999999982],[-5.922504482704998,-0.7333234866806302],[-5.916525744273012,-0.6151099999999982],[-6.021890996024366,-0.5611809960243639],[-6.07582,-0.4558157442730104],[-6.194033486680632,-0.4617944827049959],[-6.29342,-0.3975099999999981],[-6.3928065133193686,-0.4617944827049959],[-6.51102,-0.45581574427301036],[-6.564949003975634,-0.5611809960243639],[-6.670314255726988,-0.6151099999999982],[-6.664335517295003,-0.7333234866806301],[-6.72862,-0.8327099999999982],[-6.664335517295003,-0.932096513319366],[-6.670314255726988,-1.0503099999999983],[-6.564949003975634,-1.1042390039756325],[-6.51102,-1.209604255726986],[-6.3928065133193686,-1.2036255172950003],[-6.29342,-1.2679099999999983],[-6.194033486680633,-1.2036255172950006],[-6.07582,-1.209604255726986],[-6.021890996024366,-1.1042390039756325],[-5.916525744273013,-1.0503099999999983],[-5.922504482704998,-0.9320965133193662]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-6.29342,-0.8327099999999982],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [-6.29342,7.46,-0.8327099999999982],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-6.628535,1.6195199999999996],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.084535000000001,1.6195199999999996],[-6.164890603381248,1.7437531416492096],[-6.157417180341266,1.8915199999999996],[-6.289123745030458,1.9589312549695423],[-6.356535,2.0906378196587343],[-6.50430185835079,2.0831643966187525],[-6.628535,2.1635199999999997],[-6.75276814164921,2.0831643966187525],[-6.9005350000000005,2.0906378196587343],[-6.967946254969543,1.9589312549695426],[-7.0996528196587345,1.8915199999999996],[-7.092179396618753,1.7437531416492098],[-7.172535,1.6195199999999996],[-7.092179396618753,1.49528685835079],[-7.0996528196587345,1.3475199999999996],[-6.967946254969543,1.280108745030457],[-6.9005350000000005,1.148402180341265],[-6.75276814164921,1.1558756033812467],[-6.628535,1.0755199999999996],[-6.50430185835079,1.1558756033812467],[-6.356535,1.148402180341265],[-6.289123745030458,1.2801087450304567],[-6.157417180341266,1.3475199999999994],[-6.164890603381248,1.4952868583507897]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.098135,1.6195199999999996],[-6.176481713296717,1.7406473131079794],[-6.169195125832734,1.8847199999999995],[-6.297609026404696,1.950445973595304],[-6.363335,2.0788598741672657],[-6.50740768689202,2.0715732867032837],[-6.628535,2.14992],[-6.74966231310798,2.0715732867032837],[-6.893735,2.078859874167266],[-6.959460973595305,1.950445973595304],[-7.087874874167267,1.8847199999999995],[-7.080588286703284,1.7406473131079794],[-7.1589350000000005,1.6195199999999996],[-7.080588286703284,1.49839268689202],[-7.087874874167267,1.3543199999999995],[-6.959460973595305,1.2885940264046953],[-6.893735,1.1601801258327336],[-6.74966231310798,1.1674667132967156],[-6.628535,1.0891199999999996],[-6.507407686892021,1.1674667132967156],[-6.363335,1.1601801258327333],[-6.297609026404696,1.2885940264046953],[-6.169195125832735,1.3543199999999995],[-6.176481713296717,1.4983926868920199]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.111735,1.6195199999999996],[-6.188072823212185,1.7375414845667492],[-6.180973071324202,1.8779199999999996],[-6.306094307778935,1.9419606922210653],[-6.370135,2.0670819286757975],[-6.510513515433251,2.059982176787815],[-6.628535,2.1363199999999996],[-6.746556484566749,2.059982176787815],[-6.886935,2.0670819286757975],[-6.950975692221066,1.9419606922210653],[-7.076096928675798,1.8779199999999996],[-7.068997176787816,1.7375414845667492],[-7.145335,1.6195199999999996],[-7.068997176787816,1.5014985154332503],[-7.076096928675798,1.3611199999999997],[-6.950975692221066,1.297079307778934],[-6.886935,1.1719580713242017],[-6.746556484566749,1.1790578232121844],[-6.628535,1.1027199999999997],[-6.510513515433251,1.1790578232121844],[-6.370135,1.1719580713242017],[-6.306094307778935,1.2970793077789338],[-6.180973071324202,1.3611199999999994],[-6.188072823212185,1.50149851543325]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.125335,1.6195199999999996],[-6.1996639331276535,1.7344356560255187],[-6.192751016815671,1.8711199999999997],[-6.3145795891531735,1.9334754108468268],[-6.3769350000000005,2.0553039831843294],[-6.513619343974481,2.048391066872346],[-6.628535,2.1227199999999997],[-6.743450656025519,2.048391066872346],[-6.880135,2.0553039831843294],[-6.942490410846827,1.9334754108468268],[-7.06431898318433,1.8711199999999997],[-7.057406066872346,1.734435656025519],[-7.131735000000001,1.6195199999999996],[-7.057406066872347,1.5046043439744805],[-7.06431898318433,1.3679199999999996],[-6.942490410846828,1.3055645891531724],[-6.880135000000001,1.18373601681567],[-6.743450656025519,1.1906489331276533],[-6.628535,1.1163199999999995],[-6.513619343974481,1.1906489331276533],[-6.3769350000000005,1.18373601681567],[-6.3145795891531735,1.3055645891531724],[-6.192751016815671,1.3679199999999994],[-6.1996639331276535,1.5046043439744805]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.138935,1.6195199999999996],[-6.211255043043122,1.7313298274842885],[-6.204528962307139,1.8643199999999995],[-6.3230648705274115,1.9249901294725882],[-6.383735000000001,2.043526037692861],[-6.516725172515711,2.036799956956877],[-6.628535,2.10912],[-6.740344827484289,2.036799956956877],[-6.873335,2.043526037692861],[-6.934005129472589,1.9249901294725882],[-7.052541037692862,1.8643199999999995],[-7.045814956956878,1.7313298274842888],[-7.1181350000000005,1.6195199999999996],[-7.045814956956878,1.507710172515711],[-7.052541037692862,1.3747199999999995],[-6.934005129472589,1.314049870527411],[-6.873335000000001,1.1955139623071385],[-6.740344827484289,1.2022400430431222],[-6.628535,1.1299199999999996],[-6.516725172515711,1.2022400430431222],[-6.383735000000001,1.1955139623071385],[-6.3230648705274115,1.314049870527411],[-6.20452896230714,1.3747199999999995],[-6.211255043043122,1.5077101725157107]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.152535,1.6195199999999996],[-6.222846152958591,1.7282239989430583],[-6.216306907798607,1.8575199999999996],[-6.33155015190165,1.9165048480983495],[-6.390535,2.0317480922013926],[-6.519831001056941,2.0252088470414082],[-6.628535,2.0955199999999996],[-6.737238998943059,2.0252088470414082],[-6.866535,2.0317480922013926],[-6.92551984809835,1.9165048480983495],[-7.040763092201393,1.8575199999999996],[-7.034223847041409,1.7282239989430586],[-7.104535,1.6195199999999996],[-7.034223847041409,1.5108160010569411],[-7.040763092201393,1.3815199999999996],[-6.92551984809835,1.3225351519016497],[-6.866535000000001,1.2072919077986068],[-6.7372389989430586,1.213831152958591],[-6.628535,1.1435199999999996],[-6.519831001056942,1.2138311529585908],[-6.390535,1.2072919077986068],[-6.33155015190165,1.3225351519016495],[-6.216306907798607,1.3815199999999994],[-6.222846152958591,1.510816001056941]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.166135000000001,1.6195199999999996],[-6.23443726287406,1.7251181704018281],[-6.228084853290076,1.8507199999999997],[-6.340035433275889,1.908019566724111],[-6.397335,2.019970146709924],[-6.522936829598172,2.0136177371259394],[-6.628535,2.0819199999999998],[-6.734133170401829,2.0136177371259394],[-6.859735000000001,2.019970146709924],[-6.917034566724111,1.908019566724111],[-7.028985146709925,1.8507199999999997],[-7.0226327371259405,1.7251181704018281],[-7.090935,1.6195199999999996],[-7.0226327371259405,1.5139218295981713],[-7.028985146709925,1.3883199999999996],[-6.917034566724112,1.3310204332758881],[-6.859735000000001,1.2190698532900752],[-6.734133170401829,1.2254222628740599],[-6.628535,1.1571199999999995],[-6.522936829598172,1.2254222628740596],[-6.397335,1.2190698532900752],[-6.340035433275889,1.3310204332758881],[-6.228084853290076,1.3883199999999993],[-6.23443726287406,1.5139218295981711]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.179735,1.6195199999999996],[-6.246028372789529,1.722012341860598],[-6.2398627987815445,1.8439199999999996],[-6.348520714650127,1.8995342853498725],[-6.404135,2.008192201218456],[-6.526042658139402,2.002026627210471],[-6.628535,2.06832],[-6.731027341860599,2.002026627210471],[-6.852935,2.008192201218456],[-6.908549285349873,1.8995342853498725],[-7.017207201218456,1.8439199999999996],[-7.011041627210472,1.722012341860598],[-7.077335000000001,1.6195199999999996],[-7.011041627210472,1.5170276581394015],[-7.017207201218456,1.3951199999999995],[-6.908549285349873,1.3395057146501268],[-6.852935,1.2308477987815436],[-6.731027341860599,1.2370133727895285],[-6.628535,1.1707199999999995],[-6.526042658139402,1.2370133727895285],[-6.404135,1.2308477987815434],[-6.348520714650127,1.3395057146501266],[-6.2398627987815445,1.3951199999999995],[-6.246028372789529,1.5170276581394013]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.193335,1.6195199999999996],[-6.257619482704998,1.7189065133193675],[-6.251640744273012,1.8371199999999996],[-6.357005996024366,1.8910490039756338],[-6.410935,1.9964142557269873],[-6.529148486680632,1.990435517295002],[-6.628535,2.0547199999999997],[-6.727921513319369,1.990435517295002],[-6.846135,1.9964142557269875],[-6.9000640039756345,1.8910490039756338],[-7.005429255726988,1.8371199999999996],[-6.999450517295003,1.7189065133193677],[-7.063735,1.6195199999999996],[-6.999450517295003,1.5201334866806318],[-7.005429255726988,1.4019199999999996],[-6.9000640039756345,1.3479909960243655],[-6.846135,1.242625744273012],[-6.727921513319369,1.2486044827049974],[-6.628535,1.1843199999999996],[-6.529148486680633,1.2486044827049974],[-6.410935,1.242625744273012],[-6.357005996024366,1.3479909960243652],[-6.251640744273013,1.4019199999999994],[-6.257619482704998,1.5201334866806318]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-6.628535,1.6195199999999996],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [-6.628535,7.46,1.6195199999999996],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-6.96365,4.0717500000000015],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.419650000000001,4.0717500000000015],[-6.500005603381248,4.1959831416492115],[-6.492532180341266,4.343750000000002],[-6.624238745030458,4.411161254969544],[-6.69165,4.542867819658736],[-6.83941685835079,4.535394396618754],[-6.96365,4.615750000000002],[-7.08788314164921,4.535394396618754],[-7.235650000000001,4.542867819658737],[-7.303061254969543,4.411161254969544],[-7.434767819658735,4.343750000000002],[-7.427294396618753,4.1959831416492115],[-7.50765,4.0717500000000015],[-7.427294396618753,3.9475168583507916],[-7.434767819658735,3.7997500000000013],[-7.303061254969543,3.7323387450304586],[-7.235650000000001,3.600632180341267],[-7.08788314164921,3.6081056033812486],[-6.96365,3.5277500000000015],[-6.83941685835079,3.6081056033812486],[-6.69165,3.600632180341267],[-6.624238745030458,3.7323387450304586],[-6.492532180341266,3.7997500000000013],[-6.500005603381248,3.9475168583507916]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.43325,4.0717500000000015],[-6.511596713296717,4.1928773131079815],[-6.504310125832734,4.336950000000002],[-6.632724026404696,4.402675973595306],[-6.69845,4.531089874167268],[-6.84252268689202,4.523803286703285],[-6.96365,4.602150000000002],[-7.08477731310798,4.523803286703285],[-7.22885,4.531089874167268],[-7.294575973595305,4.402675973595306],[-7.422989874167267,4.336950000000002],[-7.415703286703284,4.1928773131079815],[-7.4940500000000005,4.0717500000000015],[-7.415703286703284,3.950622686892022],[-7.422989874167267,3.8065500000000014],[-7.294575973595305,3.7408240264046975],[-7.22885,3.6124101258327355],[-7.08477731310798,3.6196967132967175],[-6.96365,3.5413500000000013],[-6.842522686892021,3.6196967132967175],[-6.69845,3.6124101258327355],[-6.632724026404696,3.740824026404697],[-6.504310125832735,3.8065500000000014],[-6.511596713296717,3.950622686892022]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.44685,4.0717500000000015],[-6.523187823212185,4.189771484566751],[-6.516088071324202,4.3301500000000015],[-6.641209307778935,4.394190692221067],[-6.70525,4.5193119286757995],[-6.845628515433251,4.512212176787817],[-6.96365,4.5885500000000015],[-7.081671484566749,4.512212176787817],[-7.22205,4.5193119286757995],[-7.286090692221066,4.394190692221067],[-7.411211928675798,4.3301500000000015],[-7.404112176787816,4.1897714845667515],[-7.48045,4.0717500000000015],[-7.404112176787816,3.9537285154332524],[-7.411211928675798,3.8133500000000016],[-7.286090692221066,3.749309307778936],[-7.22205,3.6241880713242036],[-7.081671484566749,3.6312878232121863],[-6.96365,3.5549500000000016],[-6.845628515433251,3.6312878232121863],[-6.70525,3.6241880713242036],[-6.641209307778935,3.749309307778936],[-6.516088071324202,3.813350000000001],[-6.523187823212185,3.953728515433252]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.46045,4.0717500000000015],[-6.534778933127654,4.186665656025521],[-6.527866016815671,4.323350000000001],[-6.649694589153174,4.385705410846828],[-6.7120500000000005,4.507533983184331],[-6.848734343974481,4.500621066872348],[-6.96365,4.574950000000001],[-7.0785656560255195,4.500621066872348],[-7.21525,4.507533983184331],[-7.277605410846827,4.385705410846828],[-7.39943398318433,4.323350000000001],[-7.392521066872346,4.186665656025521],[-7.466850000000001,4.0717500000000015],[-7.392521066872347,3.9568343439744824],[-7.39943398318433,3.8201500000000013],[-7.277605410846828,3.7577945891531743],[-7.215250000000001,3.635966016815672],[-7.0785656560255195,3.642878933127655],[-6.96365,3.5685500000000014],[-6.848734343974481,3.642878933127655],[-6.7120500000000005,3.6359660168156718],[-6.649694589153174,3.7577945891531743],[-6.527866016815671,3.8201500000000013],[-6.534778933127654,3.9568343439744824]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.47405,4.0717500000000015],[-6.546370043043122,4.183559827484291],[-6.539643962307139,4.316550000000001],[-6.658179870527412,4.37722012947259],[-6.718850000000001,4.495756037692862],[-6.851840172515711,4.4890299569568795],[-6.96365,4.561350000000002],[-7.0754598274842895,4.4890299569568795],[-7.20845,4.495756037692863],[-7.269120129472589,4.37722012947259],[-7.387656037692862,4.316550000000001],[-7.380929956956878,4.183559827484291],[-7.453250000000001,4.0717500000000015],[-7.380929956956878,3.959940172515713],[-7.387656037692862,3.8269500000000014],[-7.269120129472589,3.7662798705274128],[-7.208450000000001,3.6477439623071404],[-7.0754598274842895,3.654470043043124],[-6.96365,3.5821500000000013],[-6.851840172515711,3.654470043043124],[-6.718850000000001,3.6477439623071404],[-6.658179870527412,3.7662798705274128],[-6.53964396230714,3.8269500000000014],[-6.546370043043122,3.9599401725157124]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.48765,4.0717500000000015],[-6.557961152958591,4.180453998943061],[-6.551421907798607,4.309750000000002],[-6.66666515190165,4.368734848098351],[-6.72565,4.4839780922013945],[-6.854946001056941,4.477438847041411],[-6.96365,4.5477500000000015],[-7.0723539989430595,4.477438847041411],[-7.20165,4.4839780922013945],[-7.26063484809835,4.368734848098351],[-7.375878092201393,4.309750000000002],[-7.369338847041409,4.180453998943061],[-7.43965,4.0717500000000015],[-7.369338847041409,3.963046001056943],[-7.375878092201393,3.8337500000000015],[-7.26063484809835,3.7747651519016516],[-7.201650000000001,3.6595219077986085],[-7.072353998943059,3.666061152958593],[-6.96365,3.5957500000000016],[-6.854946001056942,3.666061152958593],[-6.72565,3.6595219077986085],[-6.66666515190165,3.7747651519016516],[-6.551421907798607,3.833750000000001],[-6.557961152958591,3.963046001056943]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.501250000000001,4.0717500000000015],[-6.56955226287406,4.17734817040183],[-6.563199853290076,4.302950000000002],[-6.675150433275889,4.360249566724113],[-6.73245,4.472200146709926],[-6.858051829598172,4.465847737125942],[-6.96365,4.534150000000001],[-7.069248170401829,4.465847737125942],[-7.194850000000001,4.472200146709926],[-7.252149566724111,4.360249566724113],[-7.364100146709925,4.302950000000002],[-7.3577477371259405,4.17734817040183],[-7.42605,4.0717500000000015],[-7.3577477371259405,3.9661518295981733],[-7.364100146709925,3.8405500000000012],[-7.252149566724112,3.78325043327589],[-7.194850000000001,3.671299853290077],[-7.069248170401829,3.6776522628740618],[-6.96365,3.6093500000000014],[-6.858051829598172,3.6776522628740618],[-6.73245,3.671299853290077],[-6.675150433275889,3.78325043327589],[-6.563199853290076,3.8405500000000012],[-6.56955226287406,3.9661518295981733]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.51485,4.0717500000000015],[-6.581143372789529,4.1742423418606],[-6.5749777987815445,4.296150000000002],[-6.683635714650127,4.351764285349875],[-6.73925,4.460422201218457],[-6.861157658139402,4.454256627210473],[-6.96365,4.520550000000002],[-7.066142341860599,4.454256627210473],[-7.1880500000000005,4.460422201218457],[-7.243664285349873,4.351764285349875],[-7.352322201218456,4.296150000000002],[-7.346156627210472,4.1742423418606],[-7.412450000000001,4.0717500000000015],[-7.346156627210472,3.9692576581394032],[-7.352322201218456,3.8473500000000014],[-7.243664285349873,3.7917357146501285],[-7.1880500000000005,3.6830777987815453],[-7.066142341860599,3.68924337278953],[-6.96365,3.6229500000000012],[-6.861157658139402,3.68924337278953],[-6.73925,3.6830777987815453],[-6.683635714650127,3.7917357146501285],[-6.5749777987815445,3.8473500000000014],[-6.581143372789529,3.9692576581394032]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.52845,4.0717500000000015],[-6.592734482704998,4.17113651331937],[-6.586755744273012,4.2893500000000016],[-6.692120996024366,4.343279003975636],[-6.74605,4.44864425572699],[-6.864263486680632,4.442665517295004],[-6.96365,4.506950000000002],[-7.063036513319369,4.442665517295004],[-7.18125,4.44864425572699],[-7.2351790039756345,4.343279003975636],[-7.340544255726988,4.2893500000000016],[-7.334565517295003,4.17113651331937],[-7.39885,4.0717500000000015],[-7.334565517295003,3.9723634866806337],[-7.340544255726988,3.8541500000000015],[-7.2351790039756345,3.8002209960243674],[-7.18125,3.694855744273014],[-7.063036513319369,3.700834482704999],[-6.96365,3.6365500000000015],[-6.864263486680633,3.700834482704999],[-6.74605,3.694855744273014],[-6.692120996024366,3.8002209960243674],[-6.586755744273013,3.8541500000000015],[-6.592734482704998,3.9723634866806337]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-6.96365,4.0717500000000015],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [-6.96365,7.46,4.0717500000000015],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-7.298765,6.5239800000000026],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.754765000000001,6.5239800000000026],[-6.835120603381248,6.6482131416492125],[-6.827647180341266,6.795980000000003],[-6.959353745030458,6.863391254969545],[-7.026765,6.995097819658737],[-7.17453185835079,6.987624396618755],[-7.298765,7.067980000000002],[-7.42299814164921,6.987624396618755],[-7.570765000000001,6.995097819658737],[-7.638176254969543,6.863391254969545],[-7.769882819658735,6.795980000000003],[-7.762409396618753,6.6482131416492125],[-7.842765,6.5239800000000026],[-7.762409396618753,6.399746858350793],[-7.769882819658735,6.251980000000002],[-7.638176254969543,6.18456874503046],[-7.570765000000001,6.052862180341268],[-7.42299814164921,6.06033560338125],[-7.298765,5.979980000000003],[-7.17453185835079,6.06033560338125],[-7.026765,6.052862180341268],[-6.959353745030458,6.18456874503046],[-6.827647180341266,6.251980000000002],[-6.835120603381248,6.399746858350793]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.768365,6.5239800000000026],[-6.846711713296717,6.6451073131079825],[-6.839425125832734,6.789180000000003],[-6.967839026404696,6.854905973595307],[-7.033565,6.983319874167269],[-7.17763768689202,6.976033286703286],[-7.298765,7.054380000000003],[-7.41989231310798,6.976033286703286],[-7.5639650000000005,6.983319874167269],[-7.629690973595305,6.854905973595307],[-7.758104874167267,6.789180000000003],[-7.750818286703284,6.6451073131079825],[-7.829165000000001,6.5239800000000026],[-7.750818286703284,6.4028526868920235],[-7.758104874167267,6.2587800000000025],[-7.629690973595305,6.193054026404698],[-7.5639650000000005,6.064640125832736],[-7.41989231310798,6.071926713296719],[-7.298765,5.993580000000002],[-7.177637686892021,6.071926713296719],[-7.033565,6.064640125832736],[-6.967839026404696,6.193054026404698],[-6.839425125832735,6.2587800000000025],[-6.846711713296717,6.402852686892023]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.7819650000000005,6.5239800000000026],[-6.858302823212185,6.642001484566752],[-6.8512030713242025,6.7823800000000025],[-6.976324307778935,6.846420692221068],[-7.040365,6.9715419286758005],[-7.180743515433251,6.964442176787818],[-7.298765,7.0407800000000025],[-7.4167864845667495,6.964442176787818],[-7.557165,6.9715419286758005],[-7.621205692221066,6.846420692221068],[-7.746326928675798,6.7823800000000025],[-7.739227176787816,6.6420014845667525],[-7.815565,6.5239800000000026],[-7.739227176787816,6.4059585154332535],[-7.746326928675798,6.265580000000003],[-7.621205692221066,6.201539307778937],[-7.557165,6.076418071324205],[-7.4167864845667495,6.083517823212187],[-7.298765,6.007180000000003],[-7.180743515433251,6.083517823212187],[-7.040365,6.076418071324205],[-6.976324307778935,6.201539307778937],[-6.8512030713242025,6.265580000000003],[-6.858302823212185,6.4059585154332535]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.795565,6.5239800000000026],[-6.869893933127654,6.638895656025522],[-6.862981016815671,6.775580000000002],[-6.984809589153174,6.837935410846829],[-7.047165000000001,6.959763983184332],[-7.183849343974481,6.952851066872349],[-7.298765,7.027180000000003],[-7.4136806560255195,6.952851066872349],[-7.550365,6.959763983184332],[-7.612720410846827,6.837935410846829],[-7.73454898318433,6.775580000000002],[-7.727636066872346,6.638895656025522],[-7.801965000000001,6.5239800000000026],[-7.727636066872347,6.409064343974483],[-7.73454898318433,6.272380000000003],[-7.612720410846828,6.210024589153176],[-7.550365000000001,6.088196016815673],[-7.4136806560255195,6.095108933127656],[-7.298765,6.020780000000002],[-7.183849343974481,6.095108933127656],[-7.047165000000001,6.088196016815673],[-6.984809589153174,6.210024589153175],[-6.862981016815671,6.272380000000002],[-6.869893933127654,6.409064343974483]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.809165,6.5239800000000026],[-6.8814850430431225,6.635789827484292],[-6.874758962307139,6.768780000000002],[-6.993294870527412,6.829450129472591],[-7.053965000000001,6.947986037692864],[-7.186955172515711,6.9412599569568805],[-7.298765,7.013580000000003],[-7.4105748274842895,6.9412599569568805],[-7.543565,6.947986037692864],[-7.604235129472589,6.829450129472591],[-7.722771037692862,6.768780000000002],[-7.716044956956878,6.635789827484292],[-7.788365000000001,6.5239800000000026],[-7.716044956956878,6.412170172515713],[-7.722771037692862,6.279180000000003],[-7.604235129472589,6.218509870527414],[-7.543565000000001,6.099973962307142],[-7.4105748274842895,6.106700043043125],[-7.298765,6.034380000000002],[-7.186955172515711,6.106700043043125],[-7.053965000000001,6.099973962307141],[-6.993294870527412,6.218509870527414],[-6.87475896230714,6.279180000000002],[-6.8814850430431225,6.412170172515713]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.822765,6.5239800000000026],[-6.893076152958591,6.632683998943062],[-6.886536907798607,6.761980000000003],[-7.0017801519016505,6.8209648480983525],[-7.060765,6.936208092201396],[-7.190061001056941,6.929668847041412],[-7.298765,6.9999800000000025],[-7.4074689989430595,6.929668847041412],[-7.536765,6.936208092201396],[-7.59574984809835,6.8209648480983525],[-7.710993092201393,6.761980000000003],[-7.7044538470414095,6.632683998943062],[-7.774765,6.5239800000000026],[-7.7044538470414095,6.415276001056944],[-7.710993092201393,6.285980000000002],[-7.59574984809835,6.226995151901653],[-7.536765000000001,6.1117519077986096],[-7.407468998943059,6.1182911529585935],[-7.298765,6.047980000000003],[-7.190061001056942,6.1182911529585935],[-7.060765,6.1117519077986096],[-7.0017801519016505,6.226995151901653],[-6.886536907798607,6.285980000000002],[-6.893076152958591,6.415276001056944]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.836365000000001,6.5239800000000026],[-6.90466726287406,6.629578170401831],[-6.898314853290076,6.755180000000003],[-7.010265433275889,6.812479566724114],[-7.067565,6.924430146709927],[-7.193166829598172,6.918077737125943],[-7.298765,6.986380000000002],[-7.404363170401829,6.918077737125943],[-7.529965000000001,6.924430146709927],[-7.587264566724111,6.812479566724114],[-7.699215146709925,6.755180000000003],[-7.692862737125941,6.629578170401831],[-7.761165,6.5239800000000026],[-7.692862737125941,6.418381829598174],[-7.699215146709925,6.292780000000002],[-7.587264566724112,6.2354804332758915],[-7.529965000000001,6.123529853290078],[-7.404363170401829,6.129882262874062],[-7.298765,6.061580000000003],[-7.193166829598172,6.129882262874062],[-7.067565,6.123529853290078],[-7.010265433275889,6.235480433275891],[-6.898314853290076,6.292780000000002],[-6.90466726287406,6.418381829598174]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.849965,6.5239800000000026],[-6.916258372789529,6.626472341860601],[-6.910092798781545,6.748380000000003],[-7.018750714650127,6.803994285349876],[-7.074365,6.912652201218458],[-7.196272658139402,6.906486627210474],[-7.298765,6.972780000000003],[-7.401257341860599,6.906486627210474],[-7.5231650000000005,6.912652201218458],[-7.578779285349873,6.803994285349876],[-7.687437201218456,6.748380000000003],[-7.681271627210472,6.626472341860601],[-7.747565000000001,6.5239800000000026],[-7.681271627210472,6.421487658139404],[-7.687437201218456,6.299580000000002],[-7.578779285349873,6.2439657146501295],[-7.5231650000000005,6.135307798781547],[-7.401257341860599,6.141473372789531],[-7.298765,6.075180000000002],[-7.196272658139402,6.141473372789531],[-7.074365,6.135307798781547],[-7.018750714650127,6.2439657146501295],[-6.910092798781545,6.299580000000002],[-6.916258372789529,6.421487658139404]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-6.863565,6.5239800000000026],[-6.927849482704998,6.623366513319371],[-6.921870744273012,6.741580000000003],[-7.027235996024366,6.795509003975637],[-7.081165,6.900874255726991],[-7.199378486680632,6.894895517295005],[-7.298765,6.959180000000003],[-7.398151513319369,6.894895517295005],[-7.516365,6.900874255726991],[-7.570294003975635,6.795509003975637],[-7.6756592557269885,6.741580000000003],[-7.669680517295003,6.623366513319371],[-7.733965,6.5239800000000026],[-7.669680517295003,6.424593486680635],[-7.6756592557269885,6.3063800000000025],[-7.570294003975635,6.252450996024368],[-7.516365,6.1470857442730145],[-7.398151513319369,6.153064482705],[-7.298765,6.0887800000000025],[-7.199378486680633,6.153064482705],[-7.081165,6.1470857442730145],[-7.027235996024366,6.252450996024368],[-6.921870744273013,6.3063800000000025],[-6.927849482704998,6.424593486680634]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-7.298765,6.5239800000000026],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [-7.298765,7.46,6.5239800000000026],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-7.63388,8.97621],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.089880000000001,8.97621],[-7.170235603381248,9.10044314164921],[-7.162762180341266,9.24821],[-7.294468745030458,9.315621254969543],[-7.36188,9.447327819658735],[-7.5096468583507905,9.439854396618752],[-7.63388,9.52021],[-7.75811314164921,9.439854396618752],[-7.905880000000001,9.447327819658735],[-7.973291254969543,9.315621254969543],[-8.104997819658735,9.24821],[-8.097524396618754,9.10044314164921],[-8.17788,8.97621],[-8.097524396618754,8.85197685835079],[-8.104997819658735,8.70421],[-7.973291254969543,8.636798745030458],[-7.905880000000001,8.505092180341265],[-7.75811314164921,8.512565603381248],[-7.63388,8.43221],[-7.5096468583507905,8.512565603381248],[-7.36188,8.505092180341265],[-7.294468745030458,8.636798745030458],[-7.162762180341266,8.70421],[-7.170235603381248,8.85197685835079]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.10348,8.97621],[-7.181826713296717,9.09733731310798],[-7.174540125832734,9.24141],[-7.302954026404696,9.307135973595305],[-7.36868,9.435549874167267],[-7.5127526868920205,9.428263286703285],[-7.63388,9.50661],[-7.75500731310798,9.428263286703285],[-7.8990800000000005,9.435549874167267],[-7.964805973595305,9.307135973595305],[-8.093219874167266,9.24141],[-8.085933286703284,9.09733731310798],[-8.16428,8.97621],[-8.085933286703284,8.85508268689202],[-8.093219874167266,8.71101],[-7.964805973595305,8.645284026404696],[-7.8990800000000005,8.516870125832734],[-7.75500731310798,8.524156713296716],[-7.63388,8.44581],[-7.512752686892021,8.524156713296716],[-7.36868,8.516870125832734],[-7.302954026404696,8.645284026404696],[-7.174540125832735,8.71101],[-7.181826713296717,8.85508268689202]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.1170800000000005,8.97621],[-7.193417823212185,9.09423148456675],[-7.1863180713242025,9.23461],[-7.311439307778935,9.298650692221067],[-7.3754800000000005,9.423771928675798],[-7.515858515433251,9.416672176787815],[-7.63388,9.49301],[-7.7519014845667495,9.416672176787815],[-7.89228,9.423771928675798],[-7.956320692221066,9.298650692221067],[-8.0814419286758,9.23461],[-8.074342176787816,9.09423148456675],[-8.150680000000001,8.97621],[-8.074342176787816,8.85818851543325],[-8.081441928675797,8.71781],[-7.956320692221066,8.653769307778933],[-7.89228,8.528648071324202],[-7.7519014845667495,8.535747823212185],[-7.63388,8.45941],[-7.515858515433251,8.535747823212185],[-7.3754800000000005,8.528648071324202],[-7.311439307778935,8.653769307778933],[-7.1863180713242025,8.71781],[-7.193417823212185,8.85818851543325]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.13068,8.97621],[-7.205008933127654,9.09112565602552],[-7.198096016815671,9.22781],[-7.319924589153174,9.290165410846827],[-7.382280000000001,9.41199398318433],[-7.518964343974481,9.405081066872347],[-7.63388,9.47941],[-7.74879565602552,9.405081066872347],[-7.88548,9.41199398318433],[-7.947835410846827,9.290165410846827],[-8.06966398318433,9.22781],[-8.062751066872346,9.09112565602552],[-8.137080000000001,8.97621],[-8.062751066872346,8.861294343974482],[-8.06966398318433,8.72461],[-7.947835410846828,8.662254589153173],[-7.885480000000001,8.54042601681567],[-7.74879565602552,8.547338933127653],[-7.63388,8.47301],[-7.518964343974481,8.547338933127653],[-7.382280000000001,8.54042601681567],[-7.319924589153174,8.662254589153173],[-7.198096016815671,8.72461],[-7.205008933127654,8.86129434397448]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.14428,8.97621],[-7.2166000430431225,9.088019827484288],[-7.209873962307139,9.22101],[-7.328409870527412,9.281680129472589],[-7.389080000000001,9.40021603769286],[-7.522070172515711,9.393489956956877],[-7.63388,9.46581],[-7.74568982748429,9.393489956956877],[-7.87868,9.40021603769286],[-7.939350129472589,9.281680129472589],[-8.057886037692862,9.22101],[-8.051159956956878,9.088019827484288],[-8.12348,8.97621],[-8.051159956956878,8.864400172515712],[-8.057886037692862,8.73141],[-7.939350129472589,8.670739870527411],[-7.878680000000001,8.55220396230714],[-7.74568982748429,8.558930043043123],[-7.63388,8.48661],[-7.522070172515711,8.558930043043123],[-7.389080000000001,8.55220396230714],[-7.328409870527412,8.670739870527411],[-7.20987396230714,8.73141],[-7.2166000430431225,8.864400172515712]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.1578800000000005,8.97621],[-7.228191152958591,9.084913998943058],[-7.221651907798607,9.21421],[-7.3368951519016505,9.27319484809835],[-7.39588,9.388438092201392],[-7.525176001056941,9.381898847041409],[-7.63388,9.452210000000001],[-7.74258399894306,9.381898847041409],[-7.87188,9.388438092201392],[-7.93086484809835,9.27319484809835],[-8.046108092201393,9.21421],[-8.039568847041409,9.084913998943058],[-8.10988,8.97621],[-8.039568847041409,8.867506001056942],[-8.046108092201393,8.73821],[-7.93086484809835,8.67922515190165],[-7.871880000000001,8.563981907798608],[-7.742583998943059,8.570521152958591],[-7.63388,8.50021],[-7.525176001056942,8.570521152958591],[-7.39588,8.563981907798608],[-7.3368951519016505,8.67922515190165],[-7.221651907798607,8.73821],[-7.228191152958591,8.867506001056942]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.171480000000001,8.97621],[-7.23978226287406,9.081808170401828],[-7.233429853290076,9.20741],[-7.345380433275889,9.264709566724111],[-7.40268,9.376660146709925],[-7.528281829598172,9.37030773712594],[-7.63388,9.43861],[-7.739478170401829,9.37030773712594],[-7.865080000000001,9.376660146709925],[-7.9223795667241115,9.264709566724111],[-8.034330146709925,9.20741],[-8.02797773712594,9.081808170401828],[-8.09628,8.97621],[-8.02797773712594,8.870611829598172],[-8.034330146709925,8.74501],[-7.922379566724112,8.687710433275889],[-7.865080000000001,8.575759853290077],[-7.739478170401829,8.58211226287406],[-7.63388,8.51381],[-7.528281829598172,8.58211226287406],[-7.40268,8.575759853290075],[-7.345380433275889,8.687710433275889],[-7.233429853290076,8.74501],[-7.23978226287406,8.870611829598172]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.18508,8.97621],[-7.251373372789529,9.078702341860598],[-7.245207798781545,9.20061],[-7.353865714650127,9.256224285349873],[-7.40948,9.364882201218457],[-7.531387658139402,9.358716627210471],[-7.63388,9.42501],[-7.736372341860599,9.358716627210471],[-7.858280000000001,9.364882201218457],[-7.9138942853498735,9.256224285349873],[-8.022552201218456,9.20061],[-8.016386627210471,9.078702341860598],[-8.08268,8.97621],[-8.016386627210471,8.873717658139402],[-8.022552201218456,8.75181],[-7.9138942853498735,8.696195714650127],[-7.858280000000001,8.587537798781543],[-7.736372341860599,8.593703372789529],[-7.63388,8.52741],[-7.531387658139402,8.593703372789529],[-7.40948,8.587537798781543],[-7.353865714650127,8.696195714650127],[-7.245207798781545,8.751809999999999],[-7.251373372789529,8.873717658139402]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.19868,8.97621],[-7.262964482704998,9.075596513319368],[-7.256985744273012,9.19381],[-7.362350996024366,9.247739003975635],[-7.41628,9.353104255726988],[-7.534493486680632,9.347125517295002],[-7.63388,9.41141],[-7.733266513319369,9.347125517295002],[-7.8514800000000005,9.353104255726988],[-7.905409003975635,9.247739003975635],[-8.010774255726988,9.19381],[-8.004795517295003,9.075596513319368],[-8.069080000000001,8.97621],[-8.004795517295003,8.876823486680632],[-8.010774255726988,8.75861],[-7.905409003975635,8.704680996024365],[-7.8514800000000005,8.599315744273012],[-7.733266513319369,8.605294482704998],[-7.63388,8.54101],[-7.534493486680633,8.605294482704998],[-7.41628,8.599315744273012],[-7.362350996024366,8.704680996024365],[-7.256985744273013,8.75861],[-7.262964482704998,8.876823486680632]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-7.63388,8.97621],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    { t: 'box', at: [-7.63388,7.46,8.97621], size: [1.28,0.26,1.28], deg: 7.8, slot: 'wall', color: 'ddd3bf', near: 1 },
+    {
+      t: 'turned',
+      at: [-7.9689950000000005,11.428440000000002],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.424995000000001,11.428440000000002],[-7.505350603381248,11.552673141649212],[-7.497877180341266,11.700440000000002],[-7.629583745030458,11.767851254969544],[-7.696995,11.899557819658737],[-7.8447618583507905,11.892084396618754],[-7.9689950000000005,11.972440000000002],[-8.093228141649211,11.892084396618754],[-8.240995,11.899557819658737],[-8.308406254969544,11.767851254969544],[-8.440112819658735,11.700440000000002],[-8.432639396618754,11.552673141649212],[-8.512995,11.428440000000002],[-8.432639396618754,11.304206858350792],[-8.440112819658735,11.156440000000002],[-8.308406254969544,11.08902874503046],[-8.240995000000002,10.957322180341267],[-8.09322814164921,10.96479560338125],[-7.9689950000000005,10.884440000000001],[-7.8447618583507905,10.96479560338125],[-7.696995,10.957322180341267],[-7.629583745030458,11.08902874503046],[-7.497877180341266,11.156440000000002],[-7.505350603381248,11.304206858350792]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.438595,11.428440000000002],[-7.516941713296717,11.549567313107982],[-7.509655125832734,11.693640000000002],[-7.638069026404696,11.759365973595306],[-7.703795,11.887779874167268],[-7.8478676868920205,11.880493286703286],[-7.9689950000000005,11.958840000000002],[-8.09012231310798,11.880493286703286],[-8.234195,11.887779874167268],[-8.299920973595304,11.759365973595306],[-8.428334874167266,11.693640000000002],[-8.421048286703284,11.549567313107982],[-8.499395,11.428440000000002],[-8.421048286703284,11.307312686892022],[-8.428334874167266,11.163240000000002],[-8.299920973595304,11.097514026404697],[-8.234195000000001,10.969100125832735],[-8.09012231310798,10.976386713296717],[-7.9689950000000005,10.898040000000002],[-7.847867686892021,10.976386713296717],[-7.703795,10.969100125832735],[-7.638069026404696,11.097514026404697],[-7.509655125832735,11.163240000000002],[-7.516941713296717,11.307312686892022]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.452195000000001,11.428440000000002],[-7.528532823212185,11.546461484566752],[-7.521433071324203,11.686840000000002],[-7.646554307778935,11.750880692221068],[-7.7105950000000005,11.8760019286758],[-7.850973515433251,11.868902176787817],[-7.9689950000000005,11.945240000000002],[-8.08701648456675,11.868902176787817],[-8.227395,11.8760019286758],[-8.291435692221066,11.750880692221068],[-8.4165569286758,11.686840000000002],[-8.409457176787816,11.546461484566752],[-8.485795000000001,11.428440000000002],[-8.409457176787816,11.310418515433252],[-8.4165569286758,11.170040000000002],[-8.291435692221066,11.105999307778935],[-8.227395000000001,10.980878071324204],[-8.08701648456675,10.987977823212187],[-7.9689950000000005,10.911640000000002],[-7.850973515433251,10.987977823212187],[-7.7105950000000005,10.980878071324204],[-7.646554307778935,11.105999307778935],[-7.521433071324203,11.170040000000002],[-7.528532823212185,11.310418515433252]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.465795,11.428440000000002],[-7.540123933127654,11.543355656025522],[-7.533211016815671,11.680040000000002],[-7.655039589153174,11.742395410846829],[-7.717395000000001,11.864223983184331],[-7.854079343974481,11.857311066872349],[-7.9689950000000005,11.931640000000002],[-8.08391065602552,11.857311066872349],[-8.220595000000001,11.864223983184331],[-8.282950410846828,11.742395410846829],[-8.40477898318433,11.680040000000002],[-8.397866066872346,11.543355656025522],[-8.472195000000001,11.428440000000002],[-8.397866066872346,11.313524343974484],[-8.40477898318433,11.176840000000002],[-8.282950410846828,11.114484589153175],[-8.220595000000001,10.992656016815673],[-8.08391065602552,10.999568933127655],[-7.9689950000000005,10.925240000000002],[-7.854079343974481,10.999568933127655],[-7.717395000000001,10.992656016815673],[-7.655039589153174,11.114484589153175],[-7.533211016815671,11.176840000000002],[-7.540123933127654,11.313524343974482]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.479395,11.428440000000002],[-7.551715043043123,11.54024982748429],[-7.544988962307139,11.673240000000002],[-7.663524870527412,11.73391012947259],[-7.724195000000001,11.852446037692863],[-7.857185172515711,11.845719956956879],[-7.9689950000000005,11.918040000000001],[-8.08080482748429,11.845719956956879],[-8.213795000000001,11.852446037692863],[-8.274465129472588,11.73391012947259],[-8.393001037692862,11.673240000000002],[-8.386274956956878,11.54024982748429],[-8.458595,11.428440000000002],[-8.386274956956878,11.316630172515714],[-8.393001037692862,11.183640000000002],[-8.274465129472588,11.122969870527413],[-8.213795000000001,11.004433962307141],[-8.08080482748429,11.011160043043125],[-7.9689950000000005,10.938840000000003],[-7.857185172515711,11.011160043043125],[-7.724195000000001,11.004433962307141],[-7.663524870527412,11.122969870527413],[-7.54498896230714,11.183640000000002],[-7.551715043043123,11.316630172515714]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.4929950000000005,11.428440000000002],[-7.563306152958591,11.53714399894306],[-7.5567669077986075,11.666440000000001],[-7.672010151901651,11.725424848098353],[-7.730995,11.840668092201394],[-7.860291001056941,11.834128847041411],[-7.9689950000000005,11.904440000000003],[-8.07769899894306,11.834128847041411],[-8.206995000000001,11.840668092201394],[-8.26597984809835,11.725424848098353],[-8.381223092201393,11.666440000000001],[-8.374683847041409,11.53714399894306],[-8.444995,11.428440000000002],[-8.374683847041409,11.319736001056944],[-8.381223092201393,11.190440000000002],[-8.26597984809835,11.131455151901651],[-8.206995000000001,11.01621190779861],[-8.07769899894306,11.022751152958593],[-7.9689950000000005,10.952440000000001],[-7.860291001056942,11.022751152958593],[-7.730995,11.01621190779861],[-7.672010151901651,11.131455151901651],[-7.5567669077986075,11.190440000000002],[-7.563306152958591,11.319736001056944]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.506595000000001,11.428440000000002],[-7.57489726287406,11.53403817040183],[-7.568544853290076,11.659640000000001],[-7.6804954332758895,11.716939566724113],[-7.737795,11.828890146709927],[-7.863396829598172,11.822537737125941],[-7.9689950000000005,11.890840000000003],[-8.07459317040183,11.822537737125941],[-8.200195,11.828890146709927],[-8.257494566724112,11.716939566724113],[-8.369445146709925,11.659640000000001],[-8.36309273712594,11.53403817040183],[-8.431395,11.428440000000002],[-8.36309273712594,11.322841829598174],[-8.369445146709925,11.197240000000003],[-8.257494566724112,11.139940433275891],[-8.200195,11.027989853290077],[-8.07459317040183,11.034342262874063],[-7.9689950000000005,10.966040000000001],[-7.863396829598172,11.034342262874063],[-7.737795,11.027989853290077],[-7.6804954332758895,11.139940433275891],[-7.568544853290076,11.197240000000003],[-7.57489726287406,11.322841829598174]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.520195,11.428440000000002],[-7.586488372789529,11.5309323418606],[-7.580322798781545,11.652840000000001],[-7.6889807146501274,11.708454285349875],[-7.744595,11.817112201218459],[-7.866502658139402,11.810946627210473],[-7.9689950000000005,11.877240000000002],[-8.071487341860598,11.810946627210473],[-8.193395,11.817112201218459],[-8.249009285349873,11.708454285349875],[-8.357667201218456,11.652840000000001],[-8.351501627210471,11.5309323418606],[-8.417795,11.428440000000002],[-8.351501627210471,11.325947658139404],[-8.357667201218456,11.204040000000003],[-8.249009285349873,11.148425714650129],[-8.193395,11.039767798781545],[-8.071487341860598,11.04593337278953],[-7.9689950000000005,10.979640000000002],[-7.866502658139402,11.04593337278953],[-7.744595,11.039767798781545],[-7.6889807146501274,11.148425714650129],[-7.580322798781545,11.20404],[-7.586488372789529,11.325947658139404]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.5337950000000005,11.428440000000002],[-7.598079482704998,11.52782651331937],[-7.592100744273012,11.646040000000003],[-7.697465996024366,11.699969003975637],[-7.7513950000000005,11.80533425572699],[-7.869608486680632,11.799355517295004],[-7.9689950000000005,11.863640000000002],[-8.068381513319368,11.799355517295004],[-8.186595,11.80533425572699],[-8.240524003975635,11.699969003975637],[-8.345889255726988,11.646040000000003],[-8.339910517295003,11.52782651331937],[-8.404195000000001,11.428440000000002],[-8.339910517295003,11.329053486680634],[-8.345889255726988,11.210840000000001],[-8.240524003975635,11.156910996024367],[-8.186595,11.051545744273014],[-8.068381513319368,11.057524482705],[-7.9689950000000005,10.993240000000002],[-7.869608486680633,11.057524482705],[-7.7513950000000005,11.051545744273014],[-7.697465996024366,11.156910996024367],[-7.592100744273013,11.210840000000001],[-7.598079482704998,11.329053486680634]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-7.9689950000000005,11.428440000000002],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [-7.9689950000000005,7.46,11.428440000000002],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.4556325,7.72,-6.963284999999999],
+      size: [3.4750220274019785,0.84,1.02],
+      deg: 97.78168089329938,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-5.4556325,8.562,-6.963284999999999],
+      size: [3.2750220274019783,0.14,1.16],
+      deg: 97.78168089329938,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.7907475,7.72,-4.511054999999999],
+      size: [3.4750220274019776,0.84,1.02],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-5.7907475,8.562,-4.511054999999999],
+      size: [3.2750220274019775,0.14,1.16],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-6.1258625,7.72,-2.058824999999999],
+      size: [3.4750220274019803,0.84,1.02],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-6.1258625,8.562,-2.058824999999999],
+      size: [3.27502202740198,0.14,1.16],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-6.4609775,7.72,0.3934050000000007],
+      size: [3.4750220274019763,0.84,1.02],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-6.4609775,8.562,0.3934050000000007],
+      size: [3.2750220274019766,0.14,1.16],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-6.7960925,7.72,2.8456350000000006],
+      size: [3.4750220274019807,0.84,1.02],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-6.7960925,8.562,2.8456350000000006],
+      size: [3.275022027401981,0.14,1.16],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-7.1312075,7.72,5.297865000000002],
+      size: [3.47502202740198,0.84,1.02],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-7.1312075,8.562,5.297865000000002],
+      size: [3.27502202740198,0.14,1.16],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-7.4663225,7.72,7.750095000000002],
+      size: [3.475022027401976,0.84,1.02],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-7.4663225,8.562,7.750095000000002],
+      size: [3.2750220274019757,0.14,1.16],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-7.8014375000000005,7.72,10.202325000000002],
+      size: [3.4750220274019807,0.84,1.02],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-7.8014375000000005,8.562,10.202325000000002],
+      size: [3.275022027401981,0.14,1.16],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [5.89342,0.8327100000000017],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.4374199999999995,0.8327100000000017],[6.357064396618752,0.9569431416492117],[6.364537819658734,1.1047100000000016],[6.232831254969542,1.1721212549695446],[6.16542,1.3038278196587363],[6.01765314164921,1.2963543966187545],[5.89342,1.3767100000000019],[5.76918685835079,1.2963543966187545],[5.62142,1.3038278196587365],[5.554008745030457,1.1721212549695446],[5.422302180341266,1.1047100000000016],[5.429775603381247,0.9569431416492118],[5.34942,0.8327100000000018],[5.429775603381247,0.708476858350792],[5.422302180341266,0.5607100000000016],[5.554008745030457,0.49329874503045895],[5.62142,0.36159218034126717],[5.76918685835079,0.36906560338124894],[5.89342,0.2887100000000017],[6.01765314164921,0.3690656033812489],[6.16542,0.3615921803412671],[6.232831254969542,0.49329874503045884],[6.364537819658734,0.5607100000000015],[6.357064396618752,0.7084768583507918]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.42382,0.8327100000000017],[6.3454732867032835,0.9538373131079815],[6.352759874167266,1.0979100000000017],[6.224345973595304,1.163635973595306],[6.15862,1.292049874167268],[6.01454731310798,1.2847632867032857],[5.89342,1.3631100000000016],[5.77229268689202,1.2847632867032857],[5.62822,1.292049874167268],[5.562494026404695,1.163635973595306],[5.434080125832733,1.0979100000000017],[5.441366713296716,0.9538373131079816],[5.36302,0.8327100000000018],[5.441366713296716,0.7115826868920222],[5.434080125832733,0.5675100000000017],[5.562494026404695,0.5017840264046975],[5.62822,0.37337012583273554],[5.77229268689202,0.38065671329671774],[5.89342,0.30231000000000174],[6.014547313107979,0.3806567132967177],[6.15862,0.3733701258327355],[6.224345973595304,0.5017840264046973],[6.3527598741672655,0.5675100000000015],[6.3454732867032835,0.7115826868920221]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.41022,0.8327100000000017],[6.3338821767878155,0.9507314845667512],[6.340981928675798,1.0911100000000018],[6.2158606922210655,1.1551506922210675],[6.15182,1.2802719286757998],[6.011441484566749,1.273172176787817],[5.89342,1.3495100000000018],[5.775398515433251,1.273172176787817],[5.63502,1.2802719286757998],[5.570979307778934,1.1551506922210675],[5.445858071324202,1.0911100000000018],[5.452957823212184,0.9507314845667514],[5.37662,0.8327100000000018],[5.452957823212184,0.7146885154332524],[5.445858071324202,0.5743100000000017],[5.570979307778934,0.510269307778936],[5.63502,0.38514807132420387],[5.775398515433251,0.3922478232121865],[5.89342,0.3159100000000017],[6.011441484566749,0.39224782321218643],[6.15182,0.3851480713242038],[6.2158606922210655,0.510269307778936],[6.340981928675798,0.5743100000000014],[6.3338821767878155,0.7146885154332523]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.39662,0.8327100000000017],[6.322291066872347,0.947625656025521],[6.329203983184329,1.0843100000000017],[6.207375410846827,1.1466654108468288],[6.14502,1.2684939831843314],[6.008335656025519,1.2615810668723482],[5.89342,1.335910000000002],[5.778504343974481,1.2615810668723482],[5.64182,1.2684939831843314],[5.579464589153173,1.1466654108468288],[5.457636016815671,1.0843100000000017],[5.464548933127654,0.9476256560255211],[5.390219999999999,0.8327100000000018],[5.464548933127653,0.7177943439744827],[5.457636016815671,0.5811100000000016],[5.579464589153172,0.5187545891531746],[5.641819999999999,0.3969260168156722],[5.778504343974481,0.40383893312765534],[5.89342,0.32951000000000163],[6.008335656025519,0.4038389331276553],[6.14502,0.39692601681567213],[6.207375410846827,0.5187545891531745],[6.329203983184329,0.5811100000000015],[6.322291066872347,0.7177943439744825]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.38302,0.8327100000000017],[6.310699956956878,0.9445198274842908],[6.3174260376928615,1.0775100000000017],[6.198890129472589,1.1381801294725902],[6.13822,1.256716037692863],[6.005229827484289,1.2499899569568793],[5.89342,1.3223100000000017],[5.781610172515711,1.2499899569568793],[5.64862,1.256716037692863],[5.587949870527411,1.1381801294725904],[5.469413962307138,1.0775100000000017],[5.476140043043122,0.9445198274842909],[5.40382,0.8327100000000018],[5.476140043043122,0.7209001725157129],[5.469413962307138,0.5879100000000017],[5.587949870527411,0.5272398705274132],[5.648619999999999,0.4087039623071406],[5.781610172515711,0.41543004304312414],[5.89342,0.3431100000000017],[6.005229827484289,0.41543004304312414],[6.13822,0.40870396230714057],[6.198890129472589,0.5272398705274131],[6.317426037692861,0.5879100000000015],[6.310699956956878,0.7209001725157128]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.36942,0.8327100000000017],[6.299108847041409,0.9414139989430604],[6.305648092201393,1.0707100000000018],[6.19040484809835,1.1296948480983517],[6.13142,1.2449380922013946],[6.002123998943059,1.2383988470414105],[5.89342,1.3087100000000018],[5.784716001056941,1.2383988470414105],[5.65542,1.2449380922013946],[5.59643515190165,1.1296948480983517],[5.481191907798607,1.0707100000000018],[5.487731152958591,0.9414139989430605],[5.41742,0.8327100000000018],[5.487731152958591,0.7240060010569431],[5.481191907798607,0.5947100000000016],[5.59643515190165,0.5357251519016517],[5.6554199999999994,0.42048190779860894],[5.784716001056942,0.427021152958593],[5.89342,0.35671000000000164],[6.002123998943058,0.42702115295859294],[6.13142,0.4204819077986089],[6.19040484809835,0.5357251519016517],[6.305648092201393,0.5947100000000014],[6.299108847041409,0.724006001056943]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.35582,0.8327100000000017],[6.28751773712594,0.9383081704018302],[6.293870146709924,1.0639100000000017],[6.181919566724111,1.121209566724113],[6.12462,1.2331601467099262],[5.999018170401828,1.2268077371259416],[5.89342,1.2951100000000018],[5.787821829598172,1.2268077371259416],[5.66222,1.2331601467099262],[5.604920433275889,1.121209566724113],[5.4929698532900755,1.0639100000000017],[5.49932226287406,0.9383081704018303],[5.43102,0.8327100000000018],[5.49932226287406,0.7271118295981734],[5.4929698532900755,0.6015100000000017],[5.604920433275888,0.5442104332758904],[5.66222,0.4322598532900773],[5.787821829598172,0.43861226287406185],[5.89342,0.3703100000000017],[5.999018170401828,0.4386122628740618],[6.12462,0.43225985329007727],[6.181919566724111,0.5442104332758902],[6.293870146709924,0.6015100000000015],[6.28751773712594,0.7271118295981733]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.34222,0.8327100000000017],[6.275926627210471,0.9352023418605999],[6.282092201218456,1.0571100000000018],[6.173434285349873,1.1127242853498744],[6.11782,1.2213822012184579],[5.995912341860598,1.2152166272104727],[5.89342,1.2815100000000017],[5.790927658139402,1.2152166272104727],[5.66902,1.2213822012184579],[5.613405714650127,1.1127242853498747],[5.504747798781544,1.0571100000000018],[5.5109133727895285,0.9352023418606],[5.44462,0.8327100000000017],[5.5109133727895285,0.7302176581394036],[5.504747798781544,0.6083100000000017],[5.613405714650127,0.5526957146501289],[5.66902,0.44403779878154565],[5.790927658139402,0.4502033727895306],[5.89342,0.38391000000000164],[5.995912341860598,0.45020337278953054],[6.11782,0.4440377987815456],[6.173434285349873,0.5526957146501288],[6.282092201218456,0.6083100000000015],[6.275926627210471,0.7302176581394035]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.32862,0.8327100000000017],[6.264335517295002,0.9320965133193697],[6.270314255726988,1.0503100000000019],[6.164949003975634,1.104239003975636],[6.11102,1.2096042557269895],[5.992806513319368,1.2036255172950039],[5.89342,1.2679100000000019],[5.794033486680632,1.2036255172950039],[5.67582,1.2096042557269895],[5.621890996024366,1.104239003975636],[5.516525744273012,1.0503100000000019],[5.522504482704997,0.9320965133193698],[5.45822,0.8327100000000017],[5.522504482704997,0.7333234866806339],[5.516525744273012,0.6151100000000016],[5.621890996024366,0.5611809960243674],[5.67582,0.455815744273014],[5.794033486680632,0.46179448270499945],[5.89342,0.39751000000000164],[5.992806513319367,0.4617944827049994],[6.11102,0.45581574427301397],[6.164949003975634,0.5611809960243674],[6.270314255726987,0.6151100000000015],[6.264335517295002,0.7333234866806337]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [5.89342,0.8327100000000017],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [5.89342,7.46,0.8327100000000017],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [5.558305,3.2849399999999997],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.102304999999999,3.2849399999999997],[6.021949396618752,3.4091731416492097],[6.029422819658734,3.5569399999999995],[5.897716254969542,3.6243512549695427],[5.830305,3.7560578196587344],[5.68253814164921,3.7485843966187526],[5.558305,3.82894],[5.43407185835079,3.7485843966187526],[5.286305,3.7560578196587344],[5.218893745030457,3.6243512549695427],[5.087187180341266,3.5569399999999995],[5.094660603381247,3.4091731416492097],[5.014305,3.2849399999999997],[5.094660603381247,3.16070685835079],[5.087187180341266,3.0129399999999995],[5.218893745030457,2.945528745030457],[5.286305,2.813822180341265],[5.43407185835079,2.821295603381247],[5.558305,2.7409399999999997],[5.68253814164921,2.821295603381247],[5.830305,2.813822180341265],[5.897716254969542,2.945528745030457],[6.029422819658734,3.0129399999999995],[6.021949396618752,3.16070685835079]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.088705,3.2849399999999997],[6.010358286703283,3.4060673131079793],[6.017644874167266,3.55014],[5.889230973595304,3.615865973595304],[5.823505,3.744279874167266],[5.67943231310798,3.736993286703284],[5.558305,3.81534],[5.43717768689202,3.736993286703284],[5.293105,3.7442798741672663],[5.227379026404695,3.6158659735953043],[5.098965125832733,3.55014],[5.106251713296716,3.4060673131079797],[5.027905,3.2849399999999997],[5.106251713296716,3.16381268689202],[5.098965125832733,3.0197399999999996],[5.227379026404695,2.9540140264046957],[5.293105,2.8256001258327337],[5.43717768689202,2.8328867132967157],[5.558305,2.7545399999999995],[5.679432313107979,2.8328867132967157],[5.823505,2.8256001258327337],[5.889230973595304,2.9540140264046952],[6.0176448741672655,3.0197399999999996],[6.010358286703283,3.16381268689202]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.075105,3.2849399999999997],[5.9987671767878155,3.4029614845667493],[6.005866928675798,3.5433399999999997],[5.8807456922210655,3.6073806922210654],[5.816705,3.7325019286757977],[5.676326484566749,3.725402176787815],[5.558305,3.8017399999999997],[5.440283515433251,3.725402176787815],[5.299905,3.7325019286757977],[5.235864307778934,3.6073806922210654],[5.110743071324202,3.5433399999999997],[5.117842823212184,3.4029614845667493],[5.041505,3.2849399999999997],[5.117842823212184,3.1669185154332506],[5.110743071324202,3.02654],[5.235864307778934,2.962499307778934],[5.299905,2.837378071324202],[5.440283515433251,2.8444778232121846],[5.558305,2.76814],[5.676326484566749,2.8444778232121846],[5.816705,2.837378071324202],[5.8807456922210655,2.962499307778934],[6.005866928675798,3.0265399999999993],[5.9987671767878155,3.16691851543325]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.061505,3.2849399999999997],[5.987176066872347,3.399855656025519],[5.994088983184329,3.5365399999999996],[5.872260410846827,3.598895410846827],[5.809905,3.7207239831843295],[5.673220656025519,3.713811066872346],[5.558305,3.78814],[5.443389343974481,3.713811066872346],[5.306705,3.7207239831843295],[5.244349589153173,3.598895410846827],[5.1225210168156705,3.5365399999999996],[5.129433933127654,3.399855656025519],[5.055104999999999,3.2849399999999997],[5.129433933127653,3.1700243439744806],[5.1225210168156705,3.0333399999999995],[5.244349589153172,2.9709845891531725],[5.306704999999999,2.8491560168156704],[5.443389343974481,2.8560689331276534],[5.558305,2.7817399999999997],[5.673220656025519,2.8560689331276534],[5.809905,2.84915601681567],[5.872260410846827,2.9709845891531725],[5.994088983184329,3.0333399999999995],[5.987176066872347,3.1700243439744806]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.047905,3.2849399999999997],[5.975584956956878,3.396749827484289],[5.982311037692861,3.52974],[5.863775129472589,3.5904101294725885],[5.8031049999999995,3.708946037692861],[5.670114827484289,3.7022199569568772],[5.558305,3.77454],[5.446495172515711,3.7022199569568772],[5.313505,3.708946037692861],[5.252834870527411,3.5904101294725885],[5.134298962307138,3.52974],[5.141025043043122,3.396749827484289],[5.068705,3.2849399999999997],[5.141025043043122,3.173130172515711],[5.134298962307138,3.0401399999999996],[5.252834870527411,2.979469870527411],[5.313504999999999,2.8609339623071386],[5.446495172515711,2.8676600430431223],[5.558305,2.7953399999999995],[5.670114827484289,2.8676600430431223],[5.8031049999999995,2.8609339623071386],[5.863775129472589,2.979469870527411],[5.9823110376928605,3.0401399999999996],[5.975584956956878,3.1731301725157106]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.034305,3.2849399999999997],[5.963993847041409,3.3936439989430585],[5.970533092201393,3.5229399999999997],[5.85528984809835,3.5819248480983497],[5.796305,3.6971680922013928],[5.667008998943059,3.6906288470414084],[5.558305,3.7609399999999997],[5.449601001056941,3.6906288470414084],[5.320305,3.6971680922013928],[5.26132015190165,3.5819248480983497],[5.146076907798607,3.5229399999999997],[5.152616152958591,3.3936439989430585],[5.082305,3.2849399999999997],[5.152616152958591,3.176236001056941],[5.146076907798607,3.0469399999999998],[5.26132015190165,2.98795515190165],[5.320304999999999,2.8727119077986067],[5.449601001056942,2.879251152958591],[5.558305,2.8089399999999998],[5.667008998943058,2.879251152958591],[5.796305,2.8727119077986067],[5.85528984809835,2.98795515190165],[5.970533092201393,3.0469399999999993],[5.963993847041409,3.176236001056941]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.0207049999999995,3.2849399999999997],[5.95240273712594,3.390538170401828],[5.958755146709924,3.5161399999999996],[5.846804566724111,3.5734395667241112],[5.789505,3.685390146709924],[5.663903170401828,3.6790377371259395],[5.558305,3.74734],[5.4527068295981715,3.6790377371259395],[5.3271049999999995,3.685390146709924],[5.269805433275889,3.5734395667241112],[5.157854853290075,3.5161399999999996],[5.16420726287406,3.3905381704018285],[5.095905,3.2849399999999997],[5.16420726287406,3.1793418295981715],[5.157854853290075,3.0537399999999995],[5.269805433275888,2.9964404332758883],[5.3271049999999995,2.8844898532900753],[5.4527068295981715,2.89084226287406],[5.558305,2.8225399999999996],[5.663903170401828,2.89084226287406],[5.789505,2.8844898532900753],[5.846804566724111,2.9964404332758883],[5.958755146709924,3.0537399999999995],[5.95240273712594,3.1793418295981715]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.007105,3.2849399999999997],[5.940811627210471,3.387432341860598],[5.946977201218456,3.50934],[5.838319285349873,3.564954285349873],[5.782705,3.673612201218456],[5.660797341860598,3.667446627210471],[5.558305,3.73374],[5.4558126581394015,3.667446627210471],[5.333905,3.673612201218456],[5.278290714650127,3.564954285349873],[5.169632798781544,3.50934],[5.1757983727895285,3.387432341860598],[5.1095049999999995,3.2849399999999997],[5.1757983727895285,3.1824476581394014],[5.169632798781544,3.0605399999999996],[5.278290714650127,3.0049257146501267],[5.333905,2.8962677987815435],[5.4558126581394015,2.9024333727895284],[5.558305,2.8361399999999994],[5.660797341860598,2.9024333727895284],[5.782705,2.8962677987815435],[5.838319285349873,3.0049257146501267],[5.946977201218456,3.0605399999999996],[5.940811627210471,3.1824476581394014]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.993505,3.2849399999999997],[5.929220517295002,3.3843265133193676],[5.935199255726988,3.5025399999999998],[5.829834003975634,3.556469003975634],[5.775905,3.6618342557269874],[5.657691513319368,3.6558555172950022],[5.558305,3.72014],[5.4589184866806315,3.6558555172950022],[5.340705,3.6618342557269874],[5.286775996024366,3.556469003975634],[5.181410744273012,3.5025399999999998],[5.187389482704997,3.3843265133193676],[5.123105,3.2849399999999997],[5.187389482704997,3.185553486680632],[5.181410744273012,3.0673399999999997],[5.286775996024366,3.0134109960243656],[5.340705,2.908045744273012],[5.4589184866806315,2.9140244827049973],[5.558305,2.8497399999999997],[5.657691513319367,2.9140244827049973],[5.775905,2.908045744273012],[5.829834003975634,3.0134109960243656],[5.935199255726987,3.0673399999999997],[5.929220517295002,3.185553486680632]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [5.558305,3.2849399999999997],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [5.558305,7.46,3.2849399999999997],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [5.22319,5.737170000000001],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.767189999999999,5.737170000000001],[5.686834396618752,5.861403141649211],[5.694307819658734,6.009170000000001],[5.562601254969542,6.076581254969543],[5.49519,6.208287819658735],[5.34742314164921,6.200814396618753],[5.22319,6.281170000000001],[5.09895685835079,6.200814396618753],[4.9511899999999995,6.208287819658736],[4.883778745030457,6.076581254969543],[4.7520721803412656,6.009170000000001],[4.759545603381247,5.861403141649211],[4.67919,5.737170000000001],[4.759545603381247,5.612936858350791],[4.7520721803412656,5.4651700000000005],[4.883778745030457,5.397758745030458],[4.9511899999999995,5.2660521803412665],[5.09895685835079,5.273525603381248],[5.22319,5.19317],[5.34742314164921,5.273525603381248],[5.49519,5.2660521803412665],[5.562601254969542,5.397758745030458],[5.694307819658734,5.4651700000000005],[5.686834396618752,5.612936858350791]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.75359,5.737170000000001],[5.675243286703283,5.858297313107981],[5.682529874167266,6.002370000000001],[5.554115973595304,6.068095973595305],[5.48839,6.196509874167267],[5.34431731310798,6.189223286703284],[5.22319,6.267570000000001],[5.10206268689202,6.189223286703284],[4.95799,6.196509874167267],[4.892264026404695,6.068095973595305],[4.763850125832733,6.002370000000001],[4.771136713296716,5.858297313107981],[4.69279,5.737170000000001],[4.771136713296716,5.616042686892021],[4.763850125832733,5.471970000000001],[4.892264026404695,5.406244026404696],[4.95799,5.277830125832734],[5.10206268689202,5.285116713296717],[5.22319,5.206770000000001],[5.344317313107979,5.285116713296716],[5.48839,5.277830125832734],[5.554115973595304,5.406244026404696],[5.682529874167265,5.471970000000001],[5.675243286703283,5.616042686892021]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.73999,5.737170000000001],[5.663652176787815,5.85519148456675],[5.670751928675798,5.995570000000001],[5.545630692221065,6.059610692221066],[5.48159,6.184731928675799],[5.341211484566749,6.177632176787816],[5.22319,6.253970000000001],[5.105168515433251,6.177632176787816],[4.96479,6.184731928675799],[4.900749307778934,6.059610692221066],[4.775628071324202,5.995570000000001],[4.782727823212184,5.855191484566751],[4.70639,5.737170000000001],[4.782727823212184,5.619148515433252],[4.775628071324202,5.478770000000001],[4.900749307778934,5.414729307778935],[4.96479,5.289608071324203],[5.105168515433251,5.296707823212185],[5.22319,5.220370000000001],[5.341211484566749,5.296707823212185],[5.48159,5.289608071324203],[5.545630692221065,5.414729307778935],[5.670751928675798,5.478770000000001],[5.663652176787815,5.619148515433252]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.72639,5.737170000000001],[5.6520610668723466,5.85208565602552],[5.658973983184329,5.988770000000001],[5.5371454108468265,6.0511254108468275],[5.47479,6.17295398318433],[5.338105656025519,6.1660410668723475],[5.22319,6.24037],[5.108274343974481,6.1660410668723475],[4.97159,6.17295398318433],[4.909234589153173,6.0511254108468275],[4.7874060168156705,5.988770000000001],[4.794318933127654,5.85208565602552],[4.719989999999999,5.737170000000001],[4.794318933127653,5.622254343974482],[4.7874060168156705,5.485570000000001],[4.909234589153172,5.423214589153174],[4.971589999999999,5.3013860168156715],[5.108274343974481,5.308298933127654],[5.22319,5.233970000000001],[5.338105656025519,5.308298933127654],[5.47479,5.3013860168156715],[5.5371454108468265,5.423214589153174],[5.658973983184329,5.485570000000001],[5.6520610668723466,5.622254343974482]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.71279,5.737170000000001],[5.640469956956878,5.84897982748429],[5.647196037692861,5.9819700000000005],[5.528660129472589,6.0426401294725895],[5.4679899999999995,6.1611760376928615],[5.334999827484289,6.154449956956879],[5.22319,6.226770000000001],[5.111380172515711,6.154449956956879],[4.97839,6.161176037692862],[4.917719870527411,6.0426401294725895],[4.799183962307138,5.9819700000000005],[4.805910043043122,5.84897982748429],[4.7335899999999995,5.737170000000001],[4.805910043043122,5.625360172515712],[4.799183962307138,5.492370000000001],[4.917719870527411,5.431699870527412],[4.978389999999999,5.31316396230714],[5.111380172515711,5.319890043043123],[5.22319,5.2475700000000005],[5.334999827484289,5.319890043043123],[5.4679899999999995,5.31316396230714],[5.528660129472589,5.431699870527412],[5.6471960376928605,5.49237],[5.640469956956878,5.625360172515712]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.69919,5.737170000000001],[5.628878847041409,5.84587399894306],[5.635418092201393,5.975170000000001],[5.52017484809835,6.034154848098351],[5.46119,6.149398092201394],[5.331893998943059,6.14285884704141],[5.22319,6.213170000000001],[5.114486001056941,6.14285884704141],[4.98519,6.149398092201394],[4.92620515190165,6.034154848098351],[4.810961907798607,5.975170000000001],[4.817501152958591,5.84587399894306],[4.74719,5.737170000000001],[4.817501152958591,5.6284660010569425],[4.810961907798607,5.49917],[4.92620515190165,5.440185151901651],[4.985189999999999,5.324941907798608],[5.1144860010569415,5.331481152958592],[5.22319,5.261170000000001],[5.331893998943058,5.331481152958592],[5.46119,5.324941907798608],[5.52017484809835,5.440185151901651],[5.635418092201393,5.49917],[5.628878847041409,5.6284660010569425]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.6855899999999995,5.737170000000001],[5.61728773712594,5.842768170401829],[5.623640146709924,5.968370000000001],[5.511689566724111,6.025669566724112],[5.45439,6.137620146709925],[5.328788170401828,6.131267737125941],[5.22319,6.1995700000000005],[5.1175918295981715,6.131267737125941],[4.9919899999999995,6.137620146709925],[4.934690433275889,6.025669566724112],[4.822739853290075,5.968370000000001],[4.82909226287406,5.842768170401829],[4.76079,5.737170000000001],[4.82909226287406,5.6315718295981725],[4.822739853290075,5.5059700000000005],[4.934690433275888,5.44867043327589],[4.9919899999999995,5.336719853290076],[5.1175918295981715,5.343072262874061],[5.22319,5.274770000000001],[5.328788170401828,5.343072262874061],[5.45439,5.336719853290076],[5.511689566724111,5.44867043327589],[5.623640146709924,5.5059700000000005],[5.61728773712594,5.6315718295981725]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.67199,5.737170000000001],[5.605696627210471,5.839662341860599],[5.611862201218456,5.961570000000001],[5.503204285349873,6.017184285349874],[5.44759,6.125842201218457],[5.325682341860598,6.119676627210472],[5.22319,6.185970000000001],[5.1206976581394015,6.119676627210472],[4.99879,6.125842201218457],[4.943175714650127,6.017184285349874],[4.834517798781544,5.961570000000001],[4.840683372789528,5.839662341860599],[4.7743899999999995,5.737170000000001],[4.840683372789528,5.6346776581394025],[4.834517798781544,5.512770000000001],[4.943175714650127,5.457155714650128],[4.99879,5.348497798781545],[5.1206976581394015,5.354663372789529],[5.22319,5.2883700000000005],[5.325682341860598,5.354663372789529],[5.44759,5.348497798781545],[5.503204285349873,5.457155714650128],[5.611862201218456,5.512770000000001],[5.605696627210471,5.6346776581394025]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.65839,5.737170000000001],[5.594105517295002,5.836556513319369],[5.600084255726988,5.954770000000001],[5.494719003975634,6.008699003975635],[5.44079,6.114064255726989],[5.322576513319368,6.108085517295003],[5.22319,6.172370000000001],[5.1238034866806315,6.108085517295003],[5.00559,6.114064255726989],[4.951660996024366,6.008699003975635],[4.846295744273012,5.954770000000001],[4.852274482704997,5.836556513319369],[4.78799,5.737170000000001],[4.852274482704997,5.637783486680633],[4.846295744273012,5.519570000000001],[4.951660996024366,5.465640996024367],[5.00559,5.360275744273013],[5.1238034866806315,5.366254482704998],[5.22319,5.301970000000001],[5.322576513319367,5.366254482704998],[5.44079,5.360275744273013],[5.494719003975634,5.465640996024367],[5.600084255726987,5.519570000000001],[5.594105517295002,5.6377834866806324]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [5.22319,5.737170000000001],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [5.22319,7.46,5.737170000000001],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.888075,8.189400000000003],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.432074999999999,8.189400000000003],[5.351719396618752,8.313633141649213],[5.359192819658734,8.461400000000003],[5.227486254969542,8.528811254969545],[5.160075,8.660517819658738],[5.01230814164921,8.653044396618755],[4.888075,8.733400000000003],[4.76384185835079,8.653044396618755],[4.6160749999999995,8.660517819658738],[4.548663745030457,8.528811254969545],[4.4169571803412655,8.461400000000003],[4.424430603381247,8.313633141649213],[4.344075,8.189400000000003],[4.424430603381247,8.065166858350793],[4.4169571803412655,7.917400000000002],[4.548663745030457,7.84998874503046],[4.6160749999999995,7.7182821803412685],[4.76384185835079,7.72575560338125],[4.888075,7.645400000000002],[5.01230814164921,7.72575560338125],[5.160075,7.7182821803412685],[5.227486254969542,7.84998874503046],[5.359192819658734,7.917400000000002],[5.351719396618752,8.065166858350793]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.418475,8.189400000000003],[5.340128286703283,8.310527313107983],[5.347414874167266,8.454600000000003],[5.219000973595304,8.520325973595307],[5.153275,8.64873987416727],[5.00920231310798,8.641453286703287],[4.888075,8.719800000000003],[4.76694768689202,8.641453286703287],[4.622875,8.64873987416727],[4.557149026404695,8.520325973595307],[4.428735125832733,8.454600000000003],[4.436021713296716,8.310527313107983],[4.3576749999999995,8.189400000000003],[4.436021713296716,8.068272686892023],[4.428735125832733,7.924200000000003],[4.557149026404695,7.858474026404698],[4.622875,7.730060125832736],[4.76694768689202,7.737346713296719],[4.888075,7.6590000000000025],[5.009202313107979,7.737346713296718],[5.153275,7.730060125832736],[5.219000973595304,7.858474026404698],[5.347414874167265,7.924200000000003],[5.340128286703283,8.068272686892023]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.404875,8.189400000000003],[5.328537176787815,8.307421484566753],[5.335636928675798,8.447800000000003],[5.210515692221065,8.51184069222107],[5.146475,8.6369619286758],[5.006096484566749,8.629862176787817],[4.888075,8.706200000000003],[4.770053515433251,8.629862176787817],[4.629675,8.6369619286758],[4.565634307778934,8.51184069222107],[4.440513071324202,8.447800000000003],[4.447612823212184,8.307421484566753],[4.371275,8.189400000000003],[4.447612823212184,8.071378515433253],[4.440513071324202,7.931000000000003],[4.565634307778934,7.866959307778937],[4.629675,7.741838071324205],[4.770053515433251,7.748937823212187],[4.888075,7.672600000000003],[5.006096484566749,7.748937823212187],[5.146475,7.741838071324205],[5.210515692221065,7.866959307778937],[5.335636928675798,7.931000000000003],[5.328537176787815,8.071378515433253]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.391275,8.189400000000003],[5.3169460668723465,8.304315656025523],[5.323858983184329,8.441000000000003],[5.2020304108468265,8.50335541084683],[5.1396749999999995,8.625183983184332],[5.002990656025519,8.61827106687235],[4.888075,8.692600000000002],[4.773159343974481,8.61827106687235],[4.636475,8.625183983184332],[4.574119589153173,8.50335541084683],[4.45229101681567,8.441000000000003],[4.459203933127654,8.304315656025523],[4.384874999999999,8.189400000000003],[4.459203933127653,8.074484343974484],[4.45229101681567,7.937800000000003],[4.574119589153172,7.875444589153176],[4.636474999999999,7.753616016815673],[4.773159343974481,7.760528933127656],[4.888075,7.686200000000003],[5.002990656025519,7.760528933127656],[5.1396749999999995,7.753616016815673],[5.2020304108468265,7.875444589153176],[5.323858983184329,7.937800000000003],[5.3169460668723465,8.074484343974483]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.377675,8.189400000000003],[5.305354956956878,8.301209827484291],[5.312081037692861,8.434200000000002],[5.1935451294725885,8.494870129472591],[5.132874999999999,8.613406037692863],[4.999884827484289,8.60667995695688],[4.888075,8.679000000000002],[4.776265172515711,8.60667995695688],[4.643275,8.613406037692863],[4.582604870527411,8.494870129472591],[4.464068962307138,8.434200000000002],[4.470795043043122,8.301209827484291],[4.3984749999999995,8.189400000000003],[4.470795043043122,8.077590172515714],[4.464068962307138,7.944600000000003],[4.582604870527411,7.883929870527414],[4.643274999999999,7.765393962307142],[4.776265172515711,7.772120043043125],[4.888075,7.699800000000002],[4.999884827484289,7.772120043043125],[5.132874999999999,7.765393962307142],[5.1935451294725885,7.883929870527414],[5.31208103769286,7.944600000000002],[5.305354956956878,8.077590172515714]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.364075,8.189400000000003],[5.293763847041409,8.298103998943061],[5.300303092201393,8.427400000000002],[5.18505984809835,8.486384848098353],[5.126075,8.601628092201395],[4.996778998943059,8.595088847041412],[4.888075,8.665400000000004],[4.779371001056941,8.595088847041412],[4.650075,8.601628092201395],[4.59109015190165,8.486384848098353],[4.475846907798607,8.427400000000002],[4.482386152958591,8.298103998943061],[4.412075,8.189400000000003],[4.482386152958591,8.080696001056944],[4.475846907798607,7.951400000000002],[4.59109015190165,7.892415151901653],[4.650074999999999,7.77717190779861],[4.7793710010569415,7.783711152958594],[4.888075,7.713400000000003],[4.996778998943058,7.783711152958594],[5.126075,7.77717190779861],[5.18505984809835,7.892415151901653],[5.300303092201393,7.951400000000002],[5.293763847041409,8.080696001056944]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.350474999999999,8.189400000000003],[5.28217273712594,8.294998170401831],[5.288525146709924,8.420600000000002],[5.176574566724111,8.477899566724114],[5.119275,8.589850146709928],[4.993673170401828,8.583497737125942],[4.888075,8.651800000000003],[4.782476829598171,8.583497737125942],[4.656874999999999,8.589850146709928],[4.599575433275889,8.477899566724114],[4.487624853290075,8.420600000000002],[4.4939772628740595,8.294998170401831],[4.425675,8.189400000000003],[4.4939772628740595,8.083801829598174],[4.487624853290075,7.958200000000002],[4.599575433275888,7.900900433275892],[4.656874999999999,7.788949853290078],[4.782476829598171,7.7953022628740625],[4.888075,7.727000000000003],[4.993673170401828,7.7953022628740625],[5.119275,7.788949853290078],[5.176574566724111,7.900900433275892],[5.288525146709924,7.958200000000002],[5.28217273712594,8.083801829598174]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.336875,8.189400000000003],[5.270581627210471,8.291892341860601],[5.2767472012184555,8.413800000000002],[5.168089285349873,8.469414285349876],[5.112475,8.57807220121846],[4.990567341860598,8.571906627210474],[4.888075,8.638200000000003],[4.785582658139401,8.571906627210474],[4.663675,8.57807220121846],[4.608060714650127,8.469414285349876],[4.499402798781544,8.413800000000002],[4.505568372789528,8.291892341860601],[4.439274999999999,8.189400000000003],[4.505568372789528,8.086907658139404],[4.499402798781544,7.9650000000000025],[4.608060714650127,7.90938571465013],[4.663675,7.800727798781547],[4.785582658139401,7.806893372789531],[4.888075,7.740600000000002],[4.990567341860598,7.806893372789531],[5.112475,7.800727798781547],[5.168089285349873,7.90938571465013],[5.2767472012184555,7.9650000000000025],[5.270581627210471,8.086907658139404]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.323275,8.189400000000003],[5.258990517295002,8.288786513319371],[5.264969255726988,8.407000000000004],[5.159604003975634,8.460929003975638],[5.105675,8.56629425572699],[4.987461513319368,8.560315517295004],[4.888075,8.624600000000003],[4.788688486680631,8.560315517295004],[4.670475,8.56629425572699],[4.6165459960243656,8.460929003975638],[4.511180744273012,8.407000000000004],[4.517159482704997,8.288786513319371],[4.452875,8.189400000000003],[4.517159482704997,8.090013486680634],[4.511180744273012,7.971800000000003],[4.6165459960243656,7.9178709960243685],[4.670475,7.812505744273015],[4.788688486680631,7.818484482705],[4.888075,7.754200000000003],[4.987461513319367,7.818484482705],[5.105675,7.812505744273015],[5.159604003975634,7.9178709960243685],[5.264969255726987,7.971800000000003],[5.258990517295002,8.090013486680634]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [4.888075,8.189400000000003],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [4.888075,7.46,8.189400000000003],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [4.55296,10.641630000000001],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.096959999999999,10.641630000000001],[5.016604396618752,10.765863141649211],[5.024077819658734,10.913630000000001],[4.892371254969542,10.981041254969544],[4.82496,11.112747819658736],[4.67719314164921,11.105274396618753],[4.55296,11.185630000000002],[4.42872685835079,11.105274396618753],[4.280959999999999,11.112747819658736],[4.213548745030457,10.981041254969544],[4.0818421803412654,10.913630000000001],[4.089315603381247,10.765863141649211],[4.00896,10.641630000000001],[4.089315603381247,10.517396858350791],[4.0818421803412654,10.36963],[4.213548745030457,10.302218745030459],[4.280959999999999,10.170512180341266],[4.42872685835079,10.177985603381249],[4.55296,10.09763],[4.67719314164921,10.177985603381249],[4.82496,10.170512180341266],[4.892371254969542,10.302218745030459],[5.024077819658734,10.36963],[5.016604396618752,10.517396858350791]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.08336,10.641630000000001],[5.005013286703283,10.762757313107981],[5.012299874167266,10.906830000000001],[4.883885973595304,10.972555973595306],[4.81816,11.100969874167268],[4.67408731310798,11.093683286703286],[4.55296,11.172030000000001],[4.43183268689202,11.093683286703286],[4.28776,11.100969874167268],[4.222034026404695,10.972555973595306],[4.093620125832733,10.906830000000001],[4.100906713296716,10.762757313107981],[4.0225599999999995,10.641630000000001],[4.100906713296716,10.520502686892021],[4.093620125832733,10.376430000000001],[4.222034026404695,10.310704026404697],[4.28776,10.182290125832735],[4.43183268689202,10.189576713296717],[4.55296,10.11123],[4.674087313107979,10.189576713296717],[4.81816,10.182290125832735],[4.883885973595304,10.310704026404697],[5.012299874167265,10.376430000000001],[5.005013286703283,10.520502686892021]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.06976,10.641630000000001],[4.993422176787815,10.759651484566751],[5.000521928675798,10.900030000000001],[4.875400692221065,10.964070692221068],[4.81136,11.089191928675799],[4.670981484566749,11.082092176787816],[4.55296,11.158430000000001],[4.434938515433251,11.082092176787816],[4.29456,11.089191928675799],[4.230519307778934,10.964070692221068],[4.105398071324202,10.900030000000001],[4.112497823212184,10.759651484566751],[4.03616,10.641630000000001],[4.112497823212184,10.523608515433251],[4.105398071324202,10.383230000000001],[4.230519307778934,10.319189307778935],[4.29456,10.194068071324203],[4.434938515433251,10.201167823212186],[4.55296,10.124830000000001],[4.670981484566749,10.201167823212186],[4.81136,10.194068071324203],[4.875400692221065,10.319189307778935],[5.000521928675798,10.383230000000001],[4.993422176787815,10.523608515433251]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.05616,10.641630000000001],[4.9818310668723464,10.756545656025521],[4.988743983184329,10.89323],[4.866915410846826,10.955585410846828],[4.8045599999999995,11.07741398318433],[4.667875656025519,11.070501066872348],[4.55296,11.14483],[4.4380443439744806,11.070501066872348],[4.30136,11.07741398318433],[4.239004589153173,10.955585410846828],[4.11717601681567,10.89323],[4.124088933127654,10.756545656025521],[4.049759999999999,10.641630000000001],[4.124088933127653,10.526714343974483],[4.11717601681567,10.390030000000001],[4.239004589153172,10.327674589153174],[4.301359999999999,10.205846016815672],[4.4380443439744806,10.212758933127654],[4.55296,10.138430000000001],[4.667875656025519,10.212758933127654],[4.8045599999999995,10.205846016815672],[4.866915410846826,10.327674589153174],[4.988743983184329,10.390030000000001],[4.9818310668723464,10.526714343974481]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.04256,10.641630000000001],[4.970239956956878,10.75343982748429],[4.976966037692861,10.88643],[4.8584301294725885,10.94710012947259],[4.797759999999999,11.065636037692862],[4.664769827484289,11.058909956956878],[4.55296,11.13123],[4.4411501725157105,11.058909956956878],[4.30816,11.065636037692862],[4.247489870527411,10.94710012947259],[4.128953962307138,10.88643],[4.135680043043122,10.75343982748429],[4.063359999999999,10.641630000000001],[4.135680043043122,10.529820172515713],[4.128953962307138,10.396830000000001],[4.247489870527411,10.336159870527412],[4.308159999999999,10.21762396230714],[4.4411501725157105,10.224350043043124],[4.55296,10.152030000000002],[4.664769827484289,10.224350043043124],[4.797759999999999,10.21762396230714],[4.8584301294725885,10.336159870527412],[4.97696603769286,10.396830000000001],[4.970239956956878,10.529820172515713]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.02896,10.641630000000001],[4.958648847041409,10.75033399894306],[4.965188092201393,10.87963],[4.84994484809835,10.938614848098352],[4.79096,11.053858092201393],[4.661663998943059,11.04731884704141],[4.55296,11.117630000000002],[4.4442560010569405,11.04731884704141],[4.31496,11.053858092201393],[4.25597515190165,10.938614848098352],[4.140731907798607,10.87963],[4.147271152958591,10.75033399894306],[4.07696,10.641630000000001],[4.147271152958591,10.532926001056943],[4.140731907798607,10.403630000000001],[4.25597515190165,10.34464515190165],[4.314959999999999,10.229401907798609],[4.444256001056941,10.235941152958592],[4.55296,10.16563],[4.661663998943058,10.235941152958592],[4.79096,10.229401907798609],[4.84994484809835,10.34464515190165],[4.965188092201393,10.403630000000001],[4.958648847041409,10.532926001056943]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.015359999999999,10.641630000000001],[4.94705773712594,10.74722817040183],[4.953410146709924,10.87283],[4.841459566724111,10.930129566724112],[4.78416,11.042080146709926],[4.658558170401828,11.03572773712594],[4.55296,11.104030000000002],[4.447361829598171,11.03572773712594],[4.321759999999999,11.042080146709926],[4.264460433275889,10.930129566724112],[4.152509853290075,10.87283],[4.1588622628740595,10.74722817040183],[4.09056,10.641630000000001],[4.1588622628740595,10.536031829598173],[4.152509853290075,10.410430000000002],[4.264460433275888,10.35313043327589],[4.321759999999999,10.241179853290078],[4.447361829598171,10.247532262874062],[4.55296,10.17923],[4.658558170401828,10.247532262874062],[4.78416,10.241179853290076],[4.841459566724111,10.35313043327589],[4.953410146709924,10.410430000000002],[4.94705773712594,10.536031829598173]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[5.00176,10.641630000000001],[4.935466627210471,10.7441223418606],[4.9416322012184555,10.86603],[4.832974285349873,10.921644285349874],[4.77736,11.030302201218458],[4.655452341860598,11.024136627210472],[4.55296,11.090430000000001],[4.450467658139401,11.024136627210472],[4.3285599999999995,11.030302201218458],[4.272945714650127,10.921644285349874],[4.164287798781544,10.86603],[4.170453372789528,10.7441223418606],[4.104159999999999,10.641630000000001],[4.170453372789528,10.539137658139403],[4.164287798781544,10.417230000000002],[4.272945714650127,10.361615714650128],[4.3285599999999995,10.252957798781544],[4.450467658139401,10.25912337278953],[4.55296,10.19283],[4.655452341860598,10.25912337278953],[4.77736,10.252957798781544],[4.832974285349873,10.361615714650128],[4.9416322012184555,10.41723],[4.935466627210471,10.539137658139403]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[4.98816,10.641630000000001],[4.923875517295002,10.74101651331937],[4.929854255726988,10.85923],[4.824489003975634,10.913159003975636],[4.77056,11.01852425572699],[4.652346513319368,11.012545517295003],[4.55296,11.076830000000001],[4.453573486680631,11.012545517295003],[4.33536,11.01852425572699],[4.2814309960243655,10.913159003975636],[4.176065744273012,10.85923],[4.182044482704997,10.74101651331937],[4.11776,10.641630000000001],[4.182044482704997,10.542243486680633],[4.176065744273012,10.42403],[4.2814309960243655,10.370100996024366],[4.33536,10.264735744273013],[4.453573486680631,10.270714482705],[4.55296,10.206430000000001],[4.652346513319367,10.270714482705],[4.77056,10.264735744273013],[4.824489003975634,10.370100996024366],[4.929854255726987,10.42403],[4.923875517295002,10.542243486680633]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [4.55296,10.641630000000001],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    {
+      t: 'box',
+      at: [4.55296,7.46,10.641630000000001],
+      size: [1.28,0.26,1.28],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.7258625,7.72,2.0588250000000006],
+      size: [3.4750220274019763,0.84,1.02],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [5.7258625,8.562,2.0588250000000006],
+      size: [3.2750220274019766,0.14,1.16],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.3907475,7.72,4.511055000000001],
+      size: [3.47502202740198,0.84,1.02],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [5.3907475,8.562,4.511055000000001],
+      size: [3.27502202740198,0.14,1.16],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.0556325,7.72,6.963285000000002],
+      size: [3.4750220274019807,0.84,1.02],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [5.0556325,8.562,6.963285000000002],
+      size: [3.275022027401981,0.14,1.16],
+      deg: 97.7816808932994,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [4.7205175,7.72,9.415515000000003],
+      size: [3.4750220274019767,0.84,1.02],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [4.7205175,8.562,9.415515000000003],
+      size: [3.2750220274019766,0.14,1.16],
+      deg: 97.78168089329941,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-2.84666,10.13507],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[7.1,0.3612]],
+      capBottom: false,
+      near: 0
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.30266,10.13507],[-2.383015603381247,10.25930314164921],[-2.3755421803412653,10.407070000000001],[-2.507248745030457,10.474481254969543],[-2.5746599999999997,10.606187819658736],[-2.72242685835079,10.598714396618753],[-2.84666,10.679070000000001],[-2.97089314164921,10.598714396618753],[-3.1186599999999998,10.606187819658736],[-3.186071254969543,10.474481254969543],[-3.3177778196587346,10.407070000000001],[-3.310304396618753,10.25930314164921],[-3.39066,10.13507],[-3.310304396618753,10.01083685835079],[-3.3177778196587346,9.86307],[-3.186071254969543,9.795658745030458],[-3.11866,9.663952180341266],[-2.97089314164921,9.671425603381248],[-2.84666,9.59107],[-2.72242685835079,9.671425603381248],[-2.5746599999999997,9.663952180341266],[-2.5072487450304575,9.795658745030458],[-2.3755421803412653,9.86307],[-2.383015603381247,10.01083685835079]]
+      },
+      y: 1,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.3162599999999998,10.13507],[-2.394606713296716,10.25619731310798],[-2.3873201258327335,10.40027],[-2.5157340264046955,10.465995973595305],[-2.58146,10.594409874167267],[-2.7255326868920204,10.587123286703285],[-2.84666,10.665470000000001],[-2.96778731310798,10.587123286703285],[-3.11186,10.594409874167267],[-3.177585973595304,10.465995973595305],[-3.3059998741672665,10.40027],[-3.298713286703284,10.25619731310798],[-3.37706,10.13507],[-3.298713286703284,10.01394268689202],[-3.305999874167266,9.86987],[-3.1775859735953045,9.804144026404696],[-3.11186,9.675730125832734],[-2.9677873131079795,9.683016713296716],[-2.84666,9.60467],[-2.7255326868920204,9.683016713296716],[-2.58146,9.675730125832734],[-2.515734026404696,9.804144026404696],[-2.387320125832734,9.86987],[-2.394606713296716,10.01394268689202]]
+      },
+      y: 1.6777777777777776,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.32986,10.13507],[-2.406197823212185,10.25309148456675],[-2.399098071324202,10.39347],[-2.5242193077789343,10.457510692221067],[-2.58826,10.582631928675799],[-2.7286385154332504,10.575532176787815],[-2.84666,10.65187],[-2.9646814845667495,10.575532176787815],[-3.10506,10.582631928675799],[-3.1691006922210656,10.457510692221067],[-3.294221928675798,10.39347],[-3.287122176787815,10.25309148456675],[-3.36346,10.13507],[-3.287122176787815,10.01704851543325],[-3.294221928675798,9.87667],[-3.1691006922210656,9.812629307778934],[-3.1050600000000004,9.687508071324203],[-2.9646814845667495,9.694607823212186],[-2.84666,9.61827],[-2.728638515433251,9.694607823212186],[-2.58826,9.687508071324203],[-2.5242193077789343,9.812629307778934],[-2.399098071324202,9.87667],[-2.406197823212185,10.01704851543325]]
+      },
+      y: 2.355555555555555,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.34346,10.13507],[-2.4177889331276536,10.24998565602552],[-2.41087601681567,10.38667],[-2.5327045891531728,10.449025410846827],[-2.5950599999999997,10.57085398318433],[-2.731744343974481,10.563941066872347],[-2.84666,10.63827],[-2.961575656025519,10.563941066872347],[-3.09826,10.57085398318433],[-3.160615410846827,10.449025410846827],[-3.2824439831843297,10.38667],[-3.2755310668723463,10.24998565602552],[-3.34986,10.13507],[-3.2755310668723463,10.020154343974482],[-3.2824439831843297,9.88347],[-3.160615410846827,9.821114589153174],[-3.0982600000000002,9.699286016815671],[-2.961575656025519,9.706198933127654],[-2.84666,9.631870000000001],[-2.731744343974481,9.706198933127654],[-2.5950599999999997,9.699286016815671],[-2.5327045891531728,9.821114589153174],[-2.4108760168156707,9.88347],[-2.4177889331276536,10.02015434397448]]
+      },
+      y: 3.033333333333333,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.3570599999999997,10.13507],[-2.4293800430431225,10.246879827484289],[-2.422653962307139,10.37987],[-2.541189870527411,10.44054012947259],[-2.60186,10.559076037692861],[-2.734850172515711,10.552349956956878],[-2.84666,10.62467],[-2.958469827484289,10.552349956956878],[-3.0914599999999997,10.559076037692861],[-3.1521301294725887,10.44054012947259],[-3.270666037692861,10.37987],[-3.2639399569568774,10.246879827484289],[-3.3362600000000002,10.13507],[-3.2639399569568774,10.023260172515712],[-3.270666037692861,9.890270000000001],[-3.1521301294725887,9.829599870527412],[-3.09146,9.71106396230714],[-2.958469827484289,9.717790043043124],[-2.84666,9.645470000000001],[-2.7348501725157113,9.717790043043124],[-2.60186,9.71106396230714],[-2.5411898705274116,9.829599870527412],[-2.422653962307139,9.890270000000001],[-2.4293800430431225,10.023260172515712]]
+      },
+      y: 3.711111111111111,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.37066,10.13507],[-2.4409711529585914,10.243773998943059],[-2.434431907798607,10.37307],[-2.54967515190165,10.432054848098351],[-2.60866,10.547298092201393],[-2.7379560010569413,10.54075884704141],[-2.84666,10.611070000000002],[-2.9553639989430587,10.54075884704141],[-3.08466,10.547298092201393],[-3.14364484809835,10.432054848098351],[-3.258888092201393,10.37307],[-3.2523488470414086,10.243773998943059],[-3.32266,10.13507],[-3.2523488470414086,10.026366001056942],[-3.258888092201393,9.897070000000001],[-3.14364484809835,9.83808515190165],[-3.0846600000000004,9.722841907798609],[-2.9553639989430587,9.729381152958592],[-2.84666,9.65907],[-2.7379560010569413,9.729381152958592],[-2.60866,9.722841907798609],[-2.54967515190165,9.83808515190165],[-2.4344319077986074,9.897070000000001],[-2.4409711529585914,10.026366001056942]]
+      },
+      y: 4.388888888888888,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.38426,10.13507],[-2.45256226287406,10.240668170401829],[-2.4462098532900756,10.36627],[-2.5581604332758885,10.423569566724112],[-2.6154599999999997,10.535520146709926],[-2.7410618295981717,10.52916773712594],[-2.84666,10.597470000000001],[-2.9522581704018287,10.52916773712594],[-3.07786,10.535520146709926],[-3.1351595667241114,10.423569566724112],[-3.2471101467099244,10.36627],[-3.2407577371259397,10.240668170401829],[-3.30906,10.13507],[-3.2407577371259397,10.029471829598172],[-3.2471101467099244,9.903870000000001],[-3.1351595667241114,9.84657043327589],[-3.0778600000000003,9.734619853290077],[-2.9522581704018283,9.740972262874061],[-2.84666,9.67267],[-2.7410618295981717,9.740972262874061],[-2.6154599999999997,9.734619853290075],[-2.5581604332758885,9.84657043327589],[-2.4462098532900756,9.903870000000001],[-2.45256226287406,10.029471829598172]]
+      },
+      y: 5.066666666666666,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.3978599999999997,10.13507],[-2.4641533727895286,10.237562341860599],[-2.4579877987815437,10.35947],[-2.566645714650127,10.415084285349874],[-2.62226,10.523742201218457],[-2.7441676581394017,10.517576627210472],[-2.84666,10.583870000000001],[-2.9491523418605983,10.517576627210472],[-3.07106,10.523742201218457],[-3.126674285349873,10.415084285349874],[-3.235332201218456,10.35947],[-3.229166627210471,10.237562341860599],[-3.2954600000000003,10.13507],[-3.2291666272104713,10.032577658139402],[-3.235332201218456,9.910670000000001],[-3.126674285349873,9.855055714650128],[-3.07106,9.746397798781544],[-2.9491523418605983,9.75256337278953],[-2.84666,9.68627],[-2.744167658139402,9.75256337278953],[-2.62226,9.746397798781544],[-2.566645714650127,9.855055714650128],[-2.457987798781544,9.91067],[-2.4641533727895286,10.032577658139402]]
+      },
+      y: 5.744444444444444,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-2.41146,10.13507],[-2.4757444827049975,10.234456513319369],[-2.4697657442730123,10.35267],[-2.575130996024366,10.406599003975636],[-2.62906,10.511964255726989],[-2.747273486680632,10.505985517295002],[-2.84666,10.57027],[-2.946046513319368,10.505985517295002],[-3.06426,10.511964255726989],[-3.118189003975634,10.406599003975636],[-3.2235542557269876,10.35267],[-3.2175755172950025,10.234456513319369],[-3.28186,10.13507],[-3.2175755172950025,10.035683486680632],[-3.2235542557269876,9.91747],[-3.118189003975634,9.863540996024366],[-3.06426,9.758175744273013],[-2.946046513319368,9.764154482704999],[-2.84666,9.69987],[-2.747273486680632,9.764154482704999],[-2.62906,9.758175744273013],[-2.575130996024366,9.863540996024366],[-2.4697657442730123,9.91747],[-2.4757444827049975,10.035683486680632]]
+      },
+      y: 6.422222222222222,
+      h: 0.6577777777777777,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-2.84666,10.13507],
+      n: 12,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1,
+      capBottom: false,
+      layers: [[7.1,0.41],[7.22,0.47],[7.46,0.64]]
+    },
+    { t: 'box', at: [-2.84666,7.46,10.13507], size: [1.28,0.26,1.28], deg: 7.8, slot: 'wall', color: 'ddd3bf', near: 1 },
+    {
+      t: 'box',
+      at: [2.0578,1,10.8053],
+      size: [1.05,6.3999999999999995,1.05],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.0578,7.3999999999999995,10.8053],
+      size: [1.3,0.32,1.3],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.39443000000000006,7.72,10.470185],
+      size: [5.950044054803957,0.84,1.02],
+      deg: 7.78168089329939,
+      slot: 'wall',
+      color: 'ddd3bf'
+    },
+    {
+      t: 'box',
+      at: [-0.39443000000000006,8.562,10.470185],
+      size: [5.750044054803957,0.14,1.16],
+      deg: 7.78168089329939,
+      slot: 'wall',
+      color: 'cfc4ac',
+      near: 1
+    },
+    {
+      t: 'turned',
+      at: [-4.282730000000001,-15.54609],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[1.9,0.44917377049180335]],
+      capBottom: false,
+      near: 1
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-3.740959508196722,-15.54609],[-3.8209857853346034,-15.422366010570663],[-3.8135429910775724,-15.275204754098361],[-3.9447097747639397,-15.208069774763938],[-4.0118447540983615,-15.07690299107757],[-4.159006010570665,-15.084345785334602],[-4.282730000000001,-15.004319508196721],[-4.406453989429337,-15.084345785334602],[-4.55361524590164,-15.07690299107757],[-4.620750225236062,-15.208069774763938],[-4.75191700892243,-15.275204754098361],[-4.744474214665398,-15.422366010570663],[-4.8245004918032794,-15.54609],[-4.744474214665399,-15.669813989429336],[-4.75191700892243,-15.81697524590164],[-4.620750225236062,-15.88411022523606],[-4.55361524590164,-16.01527700892243],[-4.406453989429337,-16.007834214665397],[-4.282730000000001,-16.08786049180328],[-4.159006010570665,-16.007834214665397],[-4.0118447540983615,-16.01527700892243],[-3.9447097747639397,-15.88411022523606],[-3.8135429910775724,-15.81697524590164],[-3.8209857853346034,-15.669813989429336]]
+      },
+      y: 1,
+      h: 0.88,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-4.617845000000001,-13.093860000000001],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[1.6,0.4542491803278689]],
+      capBottom: false,
+      near: 1
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-4.0730646721311485,-13.093860000000001],[-4.1535355396975735,-12.969448655073835],[-4.146051396583559,-12.821469836065575],[-4.27794688462374,-12.75396188462374],[-4.345454836065574,-12.622066396583559],[-4.493433655073835,-12.629550539697574],[-4.617845000000001,-12.549079672131148],[-4.742256344926167,-12.629550539697574],[-4.8902351639344275,-12.622066396583559],[-4.957743115376262,-12.75396188462374],[-5.089638603416443,-12.821469836065575],[-5.082154460302428,-12.969448655073835],[-5.162625327868853,-13.093860000000001],[-5.082154460302428,-13.218271344926167],[-5.089638603416443,-13.366250163934428],[-4.957743115376262,-13.433758115376262],[-4.8902351639344275,-13.565653603416443],[-4.742256344926167,-13.558169460302429],[-4.617845000000001,-13.638640327868854],[-4.493433655073836,-13.558169460302429],[-4.345454836065574,-13.565653603416443],[-4.27794688462374,-13.433758115376262],[-4.146051396583559,-13.366250163934428],[-4.1535355396975735,-13.218271344926167]]
+      },
+      y: 1,
+      h: 0.58,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-8.304110000000001,13.880670000000002],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[2.3,0.44240655737704915]],
+      capBottom: false,
+      near: 1
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.759831311475411,13.880670000000002],[-7.840228080637079,14.004966785676697],[-7.832750828999228,14.152809344262296],[-7.9645248663137735,14.22025513368623],[-8.031970655737707,14.352029171000774],[-8.179813214323307,14.344551919362925],[-8.304110000000001,14.424948688524593],[-8.428406785676696,14.344551919362925],[-8.576249344262296,14.352029171000774],[-8.64369513368623,14.22025513368623],[-8.775469171000774,14.152809344262296],[-8.767991919362924,14.004966785676697],[-8.848388688524592,13.880670000000002],[-8.767991919362924,13.756373214323308],[-8.775469171000774,13.608530655737708],[-8.64369513368623,13.541084866313774],[-8.576249344262298,13.40931082899923],[-8.428406785676696,13.41678808063708],[-8.304110000000001,13.336391311475412],[-8.179813214323307,13.41678808063708],[-8.031970655737707,13.40931082899923],[-7.9645248663137735,13.541084866313774],[-7.832750828999229,13.608530655737706],[-7.840228080637079,13.756373214323308]]
+      },
+      y: 1,
+      h: 0.63,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-7.772873934426231,13.880670000000002],[-7.851344145064209,14.001988245190434],[-7.844046071806621,14.146288032786888],[-7.972662390254642,14.212117609745363],[-8.038491967213115,14.340733928193384],[-8.18279175480957,14.333435854935795],[-8.304110000000001,14.411906065573772],[-8.425428245190433,14.333435854935795],[-8.569728032786887,14.340733928193384],[-8.635557609745362,14.212117609745363],[-8.764173928193383,14.146288032786888],[-8.756875854935794,14.001988245190434],[-8.835346065573772,13.880670000000002],[-8.756875854935794,13.75935175480957],[-8.764173928193383,13.615051967213116],[-8.635557609745362,13.549222390254641],[-8.569728032786887,13.42060607180662],[-8.425428245190433,13.42790414506421],[-8.304110000000001,13.349433934426232],[-8.18279175480957,13.42790414506421],[-8.038491967213115,13.42060607180662],[-7.972662390254642,13.549222390254641],[-7.844046071806621,13.615051967213116],[-7.851344145064209,13.75935175480957]]
+      },
+      y: 1.65,
+      h: 0.63,
+      slot: 'wall',
+      color: 'd5cab4',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [3.8827299999999996,15.546090000000003],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[1.7,0.4525573770491803]],
+      capBottom: false,
+      near: 1
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[4.426507049180327,15.546090000000003],[4.346184378423417,15.670272226427226],[4.353654738585104,15.817978524590167],[4.222002151996194,15.885362151996198],[4.1546185245901635,16.017014738585107],[4.006912226427223,16.00954437842342],[3.8827299999999996,16.08986704918033],[3.758547773572777,16.00954437842342],[3.6108414754098357,16.017014738585107],[3.543457848003805,15.885362151996198],[3.4118052614148953,15.817978524590167],[3.4192756215765825,15.670272226427226],[3.338952950819672,15.546090000000003],[3.419275621576582,15.42190777357278],[3.4118052614148953,15.27420147540984],[3.543457848003805,15.206817848003809],[3.6108414754098352,15.075165261414899],[3.758547773572777,15.082635621576586],[3.8827299999999996,15.002312950819675],[4.006912226427222,15.082635621576586],[4.1546185245901635,15.075165261414899],[4.222002151996194,15.206817848003809],[4.353654738585104,15.27420147540984],[4.346184378423417,15.42190777357278]]
+      },
+      y: 1,
+      h: 0.6799999999999999,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [7.233879999999999,-8.976209999999998],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[1.6,0.4542491803278689]],
+      capBottom: false,
+      near: 1
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[7.7786603278688515,-8.976209999999998],[7.698189460302427,-8.851798655073832],[7.705673603416441,-8.703819836065572],[7.5737781153762604,-8.636311884623737],[7.506270163934426,-8.504416396583556],[7.358291344926165,-8.51190053969757],[7.233879999999999,-8.431429672131145],[7.109468655073833,-8.51190053969757],[6.961489836065573,-8.504416396583556],[6.893981884623738,-8.636311884623737],[6.762086396583557,-8.703819836065572],[6.769570539697572,-8.851798655073832],[6.689099672131147,-8.976209999999998],[6.769570539697572,-9.100621344926164],[6.762086396583557,-9.248600163934425],[6.893981884623738,-9.31610811537626],[6.961489836065573,-9.44800360341644],[7.109468655073833,-9.440519460302426],[7.233879999999999,-9.520990327868851],[7.358291344926164,-9.440519460302426],[7.506270163934426,-9.44800360341644],[7.5737781153762604,-9.31610811537626],[7.705673603416441,-9.248600163934425],[7.698189460302427,-9.100621344926164]]
+      },
+      y: 1,
+      h: 0.58,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-1.8552700000000004,-15.21436],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[1.5,0.45594098360655744]],
+      capBottom: false,
+      near: 1
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-1.3094863934426235,-15.21436],[-1.3901054578185632,-15.08971953657489],[-1.3826075317522208,-14.94146819672131],[-1.5147459212436722,-14.873835921243671],[-1.582378196721312,-14.74169753175222],[-1.7306295365748914,-14.749195457818562],[-1.8552700000000004,-14.668576393442622],[-1.9799104634251095,-14.749195457818562],[-2.128161803278689,-14.74169753175222],[-2.195794078756329,-14.873835921243671],[-2.32793246824778,-14.94146819672131],[-2.3204345421814376,-15.08971953657489],[-2.4010536065573773,-15.21436],[-2.3204345421814376,-15.339000463425108],[-2.3279324682477798,-15.487251803278689],[-2.195794078756329,-15.554884078756327],[-2.1281618032786893,-15.687022468247779],[-1.9799104634251095,-15.679524542181436],[-1.8552700000000004,-15.760143606557376],[-1.7306295365748916,-15.679524542181436],[-1.582378196721312,-15.687022468247779],[-1.5147459212436722,-15.554884078756327],[-1.382607531752221,-15.487251803278689],[-1.3901054578185632,-15.339000463425108]]
+      },
+      y: 1,
+      h: 0.48,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [-1.0217300000000002,14.875860000000003],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[1.8,0.4508655737704918]],
+      capBottom: false,
+      near: 1
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[-0.47895622950819694,14.875860000000003],[-0.5591307034555929,14.999813107928283],[-0.551674126246234,15.147246885245904],[-0.6830838113838723,15.21450618861613],[-0.7503431147540985,15.34591587375377],[-0.8977768920717208,15.33845929654441],[-1.0217300000000002,15.418633770491807],[-1.1456831079282797,15.33845929654441],[-1.2931168852459018,15.34591587375377],[-1.360376188616128,15.21450618861613],[-1.4917858737537664,15.147246885245904],[-1.4843292965444075,14.999813107928283],[-1.5645037704918034,14.875860000000003],[-1.4843292965444075,14.751906892071723],[-1.4917858737537664,14.604473114754102],[-1.3603761886161283,14.537213811383875],[-1.293116885245902,14.405804126246236],[-1.1456831079282797,14.413260703455595],[-1.0217300000000002,14.333086229508199],[-0.8977768920717211,14.413260703455595],[-0.7503431147540985,14.405804126246236],[-0.6830838113838724,14.537213811383875],[-0.5516741262462341,14.604473114754102],[-0.5591307034555929,14.751906892071723]]
+      },
+      y: 1,
+      h: 0.78,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'turned',
+      at: [5.476649999999999,-14.212399999999999],
+      n: 8,
+      slot: 'wall',
+      color: 'd6ccb8',
+      layers: [[1,0.46440000000000003],[1.6,0.4542491803278689]],
+      capBottom: false,
+      near: 1
+    },
+    {
+      t: 'prism',
+      of: {
+        ring: [[6.021430327868852,-14.212399999999999],[5.940959460302427,-14.087988655073833],[5.948443603416441,-13.940009836065572],[5.816548115376261,-13.872501884623738],[5.749040163934426,-13.740606396583557],[5.6010613449261655,-13.748090539697571],[5.476649999999999,-13.667619672131146],[5.352238655073833,-13.748090539697571],[5.204259836065573,-13.740606396583557],[5.136751884623738,-13.872501884623738],[5.004856396583557,-13.940009836065572],[5.012340539697572,-14.087988655073833],[4.931869672131147,-14.212399999999999],[5.012340539697572,-14.336811344926165],[5.004856396583557,-14.484790163934425],[5.136751884623738,-14.55229811537626],[5.204259836065573,-14.68419360341644],[5.352238655073833,-14.676709460302426],[5.476649999999999,-14.757180327868852],[5.601061344926165,-14.676709460302426],[5.749040163934426,-14.68419360341644],[5.816548115376261,-14.55229811537626],[5.948443603416441,-14.484790163934425],[5.940959460302427,-14.336811344926165]]
+      },
+      y: 1,
+      h: 0.58,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [6.884267689260388,1,-10.479716499086766],
+      size: [1.5336319331701993,0.44662532980862324,1.031068949648677],
+      deg: -13.382153514205552,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [6.111452140614265,1,-7.821054192165573],
+      size: [1.4081573756449657,0.7587551937246486,0.9776654882718183],
+      deg: -18.371155789015422,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [6.598841909122672,1,-3.4628717152924615],
+      size: [1.0268963044634536,0.3192454655278686,1.2336626030195796],
+      deg: -25.205610216877243,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [4.834534829819824,1,-11.479264585019214],
+      size: [1.3826189683669337,0.41541722627143246,1.0077151103446798],
+      deg: -10.63241508045812,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [0.6478547814007636,1,-12.999070230533308],
+      size: [1.2619249829379493,0.7054950992136705,0.7498119746566806],
+      deg: 22.232753834143633,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-2.965423954211559,1,2.8147060364049423],
+      size: [1.5384629157085263,0.7775934638351172,1.161354682902505],
+      deg: 40.82011448564944,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [2.556237725158053,1,-0.8680341021645974],
+      size: [0.9091114485213121,0.4817147073716459,0.6265388724052062],
+      deg: -3.116013294326149,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-1.030734861026674,1,-7.347734348775603],
+      size: [1.066390590028088,0.39443608419710585,0.7996273612136149],
+      deg: 34.40288016619294,
+      slot: 'wall',
+      color: 'cbbfa6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [3.3231738094459917,1,4.002201511884426],
+      size: [1.2552486098628717,0.45141081886897366,0.9186123693448549],
+      deg: 14.316785457039618,
+      slot: 'wall',
+      color: 'cbbfa6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [3.524832480681097,1,14.067210324103485],
+      size: [1.1638601098972652,0.46536126805719047,0.8629315795204284],
+      deg: -2.700369915040384,
+      slot: 'wall',
+      color: 'cbbfa6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-5.413761286617333,1,12.328418904472711],
+      size: [1.062490801728559,0.5845436049553303,1.0189895747783546],
+      deg: 24.191981531117104,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-0.6028291001858326,1,4.797248511839122],
+      size: [1.6212272805260621,0.3695432506359849,1.0014615023981135],
+      deg: 3.1821204767479143,
+      slot: 'wall',
+      color: 'd6ccb6',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-3.2979200000000004,1,-2.44196],
+      size: [0.9,0.55,16],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.96562,1,1.9465599999999998],
+      size: [0.9,0.45,9],
+      deg: 7.8,
+      slot: 'wall',
+      color: 'ddd3bf',
+      near: 1
     }
-   }
- }
- else if(kind==='M')mosque()
- else if(kind==='A')monastic()
- else if(kind==='P'){
-   const F=outline(plan,foot,h),modern=form.includes('v')
-   for(let f of F){
-     const b=f.length
-     if(b<.57)continue
-     if(modern){
-      const N=Math.ceil(b/1.37)
-      if(b<2.43)later(1,12,()=>wall(f,b/2,.317,b*.97,h-.38,glass,.18,-.112,'glass'))
-      else{
-        later(2,12,()=>wall(f,b/2,h-.781,b,.395,light,.341,-.186))
-        for(let j=1;j<N;j++)later(5,12,()=>wall(f,b*j/N,.141,.083,h-.314,dark,.088,-.069))
-      }
-      for(let j=0;j<N;j++)for(let k=0;k<9;k++)later(8,12,()=>wall(f,(j+.5)*b/N,k*h/9,b/N-.131,.084,shade(base,.806),.142,-.093))
-     }else{
-      dress(f,0,h)
-      const N=Math.max(1,Math.round(b/3.84))
-      if(b>1.626)for(let j=0;j<N;j++)for(let q=0;q<rows;q++){
-        opening(f,(j+.5)*b/N,(q+.266)*h/rows,.43*b/N,.5*h/rows,has('flat')?'f':'a')
-      }
-     }
-   }
+  ],
+  bury: 0.9
+};
 
-   for(let [side,shape,H,B] of towers){
-    const X=side==='r'?w*.35:side==='l'?-w*.354:0,Z=side==='a'?-d*.387:d*.383
-    
-    let closest=F.map(f=>f.P(f.length*.5,0,-B*.331)).sort((a,b)=>Math.hypot(a[0]-X,a[2]-Z)-Math.hypot(b[0]-X,b[2]-Z))[0]
-    tower(closest[0],closest[2],B,H,shape)
-   }
-   if(form.includes('c')){
-    for(let f of F){
-      if(f.length<5)continue
-      const Q=min(f.length*.179,4.45)
-      const u=f.length
-      later(1,12,()=>{
-        const A=f.P(0,h-.035,.084),B=f.P(u,h-.035,.084),C=f.P(u-Q,h+rise,-Q),D=f.P(Q,h+rise,-Q)
-        quad4(out,'roof',A,B,C,D,top)
-        const O=f.P(0,h,-2*Q),P=f.P(u,h,-2*Q)
-        quad4(out,'wall',A,O,P,B,shade(base,.77))
-        tri(out,'roof',A,D,O,top)
-        tri(out,'roof',B,P,C,top)
-        quad4(out,'roof',D,C,P,O,shade(top,.796))
-      })
-    }
-   }
-   if(form.includes('w')){
-     for(let x of [-.277,0,.277]){
-       block(w*x,-d*.041,w*.231,d*.71,h-.071,2.42)
-       pitched(w*x,-d*.041,w*.235,d*.712,h+2.3,3.72,top,.26)
-     }
-   }
-   if(modern)for(let i=0;i<3;i++){
-     const x=(i-1)*1.751
-     block(x,0,.86,4.26,h-.03,rise,edge)
-     block(x,0,.94,5.73,h+rise*.744,.738,light)
-   }
-   if(!modern&&rise>.21){
-    for(let f of F)if(f.length>1){
-       later(2,12,()=>wall(f,.5*f.length,h-.094,f.length,.512,light,.613,-.418))
-    }
-   }
- }else
-
-
-
-
-
-
-
- if(kind==='Z'){
-   const trees=[[0,0,1],[-.26,-.31,.83],[.25,.345,.74],[.31,-.14,.92],[-.27,.165,.725],[-.41,-.043,.693],[.11,-.391,.777],[.377,-.377,.646],[.411,.081,.83]]
-   const N=S(8,7,12,17)
-   for(let [X,Z,A] of trees){
-    let x=X*w,z=Z*d,y=A*h,R=w*.175*A,green=shade(top,1.53-.69*A)
-    lat(x,z,[[foot,R*.128],[y*.721,R*.054]],base,N)
-    if(level===0)lat(x,z,[[y*.61,R*.241],[y*.739,R*1.148],[y*.841,R*1.454],[y*.975,R*1.207],[y*1.065,R*.496]],green,N,'roof')
-    else lat(x,z,[[y*.637,R*.213],[y*.786,R],[y*.92,R*.871],[y,.241*R]],green,N,'roof')
-    if(level>=1)for(let i=0;i<7;i++){
-      const a=tau*i/7,X=x+c(a)*R*.683,Z=z+s(a)*R*.683,Y=y*(.846+.061*c(a*3))
-      later(3,12,()=>rod(facade([x,z],[c(a),s(a)]),0,y*.492,R*.683,Y,R*.063,-R*.032,R*.067,base))
-      later(2,8*N,()=>lat(X,Z,[[Y-.092*y,.189*R],[Y,.618*R],[Y+.097*y,.431*R],[Y+.128*y,.091*R]],shade(green,.816+.37*c(a*.827)),N,'roof'))
-      if(level>1)for(let j=0;j<6;j++){
-       const b=tau*j/6,U=X+c(b)*R*.486,V=Z+s(b)*R*.418,F=Y+y*(.067+.052*c(3*b+a))
-       later(7,6*N,()=>lat(U,V,[[F-.046*y,R*.132],[F,R*.259],[F+.059*y,R*.123]],shade(green,1.051+.327*c(b*2.4+a)),N,'roof'))
-      }
-    }
-   }
- }else if(kind==='U'){
-   // St Rule's tower survives at the site of the ruined Augustinian precinct.
-   const b=6.3
-   tower(0,-3.36,b,h,'v')
-   const fs=faces(0,-3.36,b,b)
-   entry(fs[2],b*.5,2.36,.018,4.65,'a',2)
-   for(let i=0;i<4;i++)later(2,12,()=>wall(fs[i],b/2,h-.09,b+.064,.351,light,.531,-.41))
-   for(let side of sides){
-     block(side*3.66,2.71,.97,8.62,foot,5.17-foot)
-     const F=faces(0,2.71,8.29,8.62)[side===1?1:3]
-     dress(F,0,5.17)
-     for(let j=1;j<4;j++)opening(F,j*2.16,1.861,.729,2.3,'a')
-   }
-   block(0,6.661,8.21,1.03,foot,5.13-foot)
-   const F=faces(0,6.661,8.21,1.03)[0]
-   dress(F,0,5.13)
-   for(let j=1;j<4;j++)opening(F,j*2.05,1.857,.852,2.167,'a')
- }else if(kind==='W'){
-   block(0,0,w,d,foot,h-foot)
-   pitched(0,0,w,d,h,rise,top,.061,.17,true)
-   for(const F of faces(0,0,w,d)){
-    const n=Math.max(2,Math.round(F.length/3.05)),span=F.length/n
-    dress(F,0,h)
-    for(let i=0;i<n;i++){
-      const u=span*(i+.5)
-      for(let j=1;j<=2;j++)opening(F,u,h*(.065+.309*j),span*.52,h*.202,'f')
-      if(i%4===1)entry(F,u,span*.481,.032,h*.235,'f')
-      else opening(F,u,.441,span*.761,h*.201,'f',accent,glass,2)
-      later(2,12,()=>wall(F,u,h*.267,span,.64,accent,.231,-.041))
-    }
-   }
- }else
-
-
-
-
- if(kind==='D'){
-   for(let side of sides){
-    block(side*w*.25,0,w*.5,d,foot,h-foot)
-    pitched(side*w*.25,0,w*.5,d,h,rise)
-    let fs=faces(side*w*.25,0,w*.5,d)
-    dress(fs[0],0,h);entry(fs[0],w*.25,.105*w,.038,h*.449,'a')
-    opening(fs[2],w*.25,h*.261,w*.169,h*.619,'g')
-    let f=fs[side<0?3:1]
-    dress(f,0,h)
-    for(let j=0;j<levels;j++)opening(f,d*(j+.5)/levels,h*.23,d/levels*.386,h*.534,'g')
-   }
-   for(let [side,shape,H,B] of towers)tower(0,.32*d,B,H,shape)
- }else
-
-
- if(kind==='V'){
-   // timber stave churches with a concentric lower gallery and raised lanterns
-   const aisles=form.includes('l'),W=w*(aisles?.581:1),D=d*(aisles?.782:1)
-   block(0,0,W,D,foot,h-foot)
-   pitched(0,0,W,D,h,rise)
-   if(aisles){
-    block(0,0,w,d,foot,h*.516-foot)
-    pitched(0,0,w,d,h*.516,h*.471,top,.43)
-    if(form.includes('t')){
-      block(0,0,W*.86,D*.71,h+rise*.316,h*.526)
-      pitched(0,0,W*.86,D*.71,h*1.52+rise*.316,rise*.716)
-    }
-   }
-   for(let F of faces(0,0,w,d)){
-     let k=Math.round(F.length/.285),Y=aisles?h*.516:h
-     for(let i=0;i<k;i++){
-      let u=(i+.5)*F.length/k
-      later(3,12,()=>wall(F,u,foot,.157,Y-foot,shade(base,.937+.184*c(2*i)),.098,-.057))
-      if(i%10===0)later(2,12,()=>wall(F,u,foot,.172,Y-foot,deep,.161,-.071))
-     }
-     for(let i=0;i<4;i++)later(5,12,()=>wall(F,F.length/2,Y*i/4,F.length,.115,shade(edge,.708),.113,-.076))
-   }
-   entry(faces(0,0,w,d)[0],w*.5,w*.211,.017,min(2.8,h*.461),'f',1)
-   for(let [side,shape,H,B] of towers)tower(0,side==='f'?d*.318:0,B,H,shape,h-.31)
- }else if(kind==='Q'){
-   const R=w*.5
-   lat(0,0,[[foot,R,d*.5],[h,R,d*.5]],base,n)
-   if(!has('bare'))dome(0,0,h,R,'d',top,.086,rise)
-   if(form.includes('p'))portico(0,d*.496,w*.71,.32,h*.83,4)
-   for(let i=0;i<n;i++){
-     const a=tau*i/n,b=tau*(i+1)/n,F=wallFace([R*c(b),d*.5*s(b)],[R*c(a),d*.5*s(a)])
-     if(!has('bare'))opening(F,F.length*.5,h*.213,F.length*.423,h*.536,'a')
-     dress(F,0,h)
-   }
-   const f=facade([0,d*.5],[1,0])
-   entry(f,0,min(w*.25,3.12),.012,h*.677,has('bare')?'f':'a')
-   for(let [side,shape,H,B] of towers)tower(-.36*w,.243*d,B,H,shape)
- }else if(kind==='R'){
-   // Roofless fabric, built up in broken lengths with actual gaps at the portals.
-   const pieces=form.includes('x')?[...[...faces(0,0,w*.63,d)],...faces(0,-.163*d,w,.233*d)]:faces(0,0,w,d)
-   for(let [j,F] of pieces.entries()){
-     const L=F.length,N=max(9,min(level===0?10:23,Math.round(L/1.16))),u=L/N
-     for(let i=0;i<N;i++){
-       if(j===0&&abs((i+.5)/N-.5)<.141||j>3&&abs((i+.5)/N-.5)<.327)continue
-       let peak=(j===0||j===2)&&!form.includes('x')?rise*(1-abs(2*(i+.5)/N-1)):0
-       const Y=(.869+.149*c(i*1.36+j*.791))*h+peak
-       wall(F,(i+.5)*u,foot,u+.012,Y-foot,base,.751,-.736,'wall')
-       later(3,12,()=>wall(F,(i+.5)*u,Y-.083,u*1.023,.169,light,.806,-.762))
-       const M=max(1,Math.round(Y/.31))
-       for(let k=0;k<M;k++){
-        const shadeStone=shade(base,.78+.27*(.5+.5*c(i*7+k*19+j*.297)))
-        for(let side of [0,1])later(7,12,()=>wall(F,(i+.5)*u,k*Y/M,u-.036,Y/M-.023,shadeStone,.127,side?-.797:-.029))
-        if(level===3)for(let side of [0,1])for(let m=0;m<3;m++)later(10,12,()=>wall(F,u*(i+(m+.5)/3),k*Y/M+.06,u*.294,Y/M-.124,shade(shadeStone,1+.129*c(m+i*.82+k*.44)),.164,side?-.817:-.041))
-       }
-     }
-   }
-   for(let [side,shape,H,B] of towers)tower(side==='l'?-w*.38:0,side==='c'?0:d*.42,B,H,shape)
- }else if(kind==='Y'){
-    const B=min(w,d),X=0,Z=0
-    tower(X,Z,B,h,'v')
-    if(w>B*1.161)for(let i of sides){
-      const A=(w-B)/2
-      block((B+A)*.5*i,Z,A,B*.618,foot,h*.256-foot)
-      const F=faces((B+A)*.5*i,Z,A,B*.618)[0]
-      dress(F,0,h*.256)
-      for(let j=1;j<4;j++)opening(F,A*j/4,h*.042,A*.142,h*.117,'a')
-    }
-    const F=faces(0,0,B,B)[0]
-    entry(F,B*.5,B*.26,.04,h*.169,'a',2)
-    if(!has('bare'))for(let i of sides)for(let j of sides)spike(i*B*.391,j*B*.391,h-.116,B*.118,rise)
- }else
-
-
-
- if(kind==='J'){
-  const R=min(w,d)/6
-  for(let i of [-1,0,1])for(let j of [-1,0,1]){
-    const X=i*2*R,Z=j*2*R,Y=h*(1-.234*(abs(i)+abs(j)))
-    lat(X,Z,[[foot,1.083*R],[Y,1.083*R],[Y+.38*R,.733*R],[Y+1.51*R,.733*R]],base,8,'wall',pi/8)
-    dome(X,Z,Y+1.51*R,.811*R,'b',top,0,R*1.285)
-    for(let k=0;k<8;k++){
-      const a=tau*k/8,F=facade([X+c(a)*R,Z+s(a)*R],[s(a),-c(a)])
-      opening(F,0,Y*.223,R*.32,Y*.48,'a',top)
-      if(level>1)for(let row=0;row<Y/.426;row++)later(9,12,()=>wall(F,0,row*.426,.85*R,.067,shade(base,.78),.077,-.042))
-    }
-    for(let ratio of [.81,.97])later(2,32,()=>lat(X,Z,[[Y*ratio,1.11*R],[Y*ratio+.28,1.13*R]],top,8,'trim',pi/8))
-  }
- }else basilica()
- for(let q of queue)for(let [price,draw] of q)if(count+price<=maxFaces)draw()
-}
-
-
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

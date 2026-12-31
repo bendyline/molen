@@ -1,11 +1,7 @@
 # Blueberry Hill (restaurant)
 
-Blueberry Hill (restaurant) — 2-level study with sign, canopy.
+Blueberry Hill on the Delmar Loop in St. Louis: a block of low brick shopfronts with large display windows, blue name boards with neon script and a sidewalk patio.
 
-Qualla blueberry-hill-restaurant-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/blueberry_hill_restaurant/models/generate.mjs`, then import and rebuild runtime levels with `--ids=blueberry_hill_restaurant`.
-
-## Exterior revision
-
-Pale upper frontage with dark vertical window divisions, a projecting horizontal band and broad glazed display bays along the pavement. Scale follows the existing plan. Added profiles, bay spacing, rear elevations and material colors are approximate. The photo controls visible details, not the site coordinates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/blueberry_hill_restaurant/models/generate.mjs`, then import and rebuild runtime levels with `--ids=blueberry_hill_restaurant`.

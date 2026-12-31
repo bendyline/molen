@@ -1,11 +1,7 @@
 # The Wonder House
 
-The Wonder House — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+A blocky concrete house wrapped in two tiers of porches on stout pillars, under a flat roof with a parapet.
 
-Qualla wonderhouse-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dh/dhv/wonderhouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wonderhouse`.
-
-## Exterior revision
-
-The house is largely concealed by tree cover. Use the compact mapped footprint with layered porches and pillars on multiple sides. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dh/dhv/wonderhouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wonderhouse`.

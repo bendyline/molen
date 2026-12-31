@@ -1,11 +1,7 @@
 # The Brewery That Couldn't Behave
 
-Broad metal-roofed Petaluma brewery with a tall tank group and open tasting terrace.
+Lagunitas in Petaluma: the entry to the beer garden between two galvanized corrugated pipe posts carrying the timber name board, with barrels and a plank fence before the brewery sheds.
 
-Qualla lagunitas-brewing-company-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qb/lagunitas_brewing_company/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lagunitas_brewing_company`.
-
-## Exterior revision
-
-Dark entrance between brick uprights with an overhead timber sign and narrow light posts. The production building is largely screened. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qb/lagunitas_brewing_company/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lagunitas_brewing_company`.

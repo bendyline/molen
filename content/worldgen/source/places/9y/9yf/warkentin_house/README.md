@@ -1,11 +1,7 @@
 # Warkentin House
 
-Warkentin House — 2-level study with tower, ridge.
+A large Victorian wooden house of 1887 in Newton, Kansas, with a tall hipped roof, a small purple attic gable, a wide veranda with lattice work across the street front and a carriage porch on brick arches at the right.
 
-Qualla warkentin-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yf/warkentin_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=warkentin_house`.
-
-## Exterior revision
-
-Deep veranda under a separate dark roof, grey pitched roof with a front-facing attic gable, dark shutters and ornamental porch fretwork. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yf/warkentin_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=warkentin_house`.

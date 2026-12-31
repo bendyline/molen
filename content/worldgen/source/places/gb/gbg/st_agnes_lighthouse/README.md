@@ -1,11 +1,7 @@
 # St Agnes Lighthouse
 
-White Scilly beacon with low gun ports, blocky keeper wing and dark lantern crown.
+The old St Agnes Lighthouse on the Isles of Scilly: a short, very broad white tower with two string courses, a railed gallery and a glazed lantern with a white domed cap, behind a white house with two gables and brick chimneys.
 
-Qualla st-agnes-lighthouse-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gb/gbg/st_agnes_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_agnes_lighthouse`.
-
-## Exterior revision
-
-The compact pale tower with a small pale crown stands out against the dark tree line. Daymark divisions, lamp frame spacing, cap profiles and bracket sizes estimated relative to the existing tower dimensions. The photograph constrains the visible exterior only. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gb/gbg/st_agnes_lighthouse/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_agnes_lighthouse`.

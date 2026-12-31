@@ -1,11 +1,7 @@
 # Royal Dramatic Theatre
 
-Royal Dramatic Theatre — 3-level study with arch, lanterns, stage house.
+The Royal Dramatic Theatre on Nybroplan in Stockholm, 1908: a wide pale marble front with canted corner bays, relief panels, a gilded entrance canopy and gilded lamp posts, and above the middle a square tower with a white ribbed dome.
 
-Qualla royal-dramatic-theatre-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u6/u6s/royal_dramatic_theatre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_dramatic_theatre`.
-
-## Exterior revision
-
-Ivory facade, dark recessed entrance and a higher central attic pavilion rising above flanking rooflines. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u6/u6s/royal_dramatic_theatre/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_dramatic_theatre`.

@@ -1,11 +1,7 @@
 # Wanshou Temple
 
-Wanshou Temple — red ceremonial pavilion with a transverse ridge and gold roof ornaments.
+Wanshou Temple in Beijing: the entrance front with a red wall, an open central archway between two stone lattice windows in white arched frames, a blue name board in a painted blue-green frieze, a grey tiled hip-and-gable roof and low screen walls with carved medallions.
 
-Qualla wanshou-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/wanshou_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wanshou_temple`.
-
-## Exterior revision
-
-Closely spaced red panels are under a blue-green painted beam and a dark tiled ridge with strongly lifted ends. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/wanshou_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wanshou_temple`.

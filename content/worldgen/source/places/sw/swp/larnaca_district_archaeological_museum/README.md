@@ -1,7 +1,7 @@
 # Larnaca District Archaeological Museum
 
-Larnaca District Archaeological Museum in Larnaca, Cyprus. Light plaster galleries around a mapped open central yard. Exterior bays estimated.
+The Larnaca District Archaeological Museum: white flat roofed galleries with grey-blue eaves round an open yard, and a raised entrance reached by a broad flight of steps.
 
-Qualla larnaca-district-archaeological-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swp/larnaca_district_archaeological_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=larnaca_district_archaeological_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swp/larnaca_district_archaeological_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=larnaca_district_archaeological_museum`.

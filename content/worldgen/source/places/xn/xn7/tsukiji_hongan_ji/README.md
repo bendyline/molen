@@ -1,7 +1,7 @@
 # Tsukiji Hongan-ji
 
-Tsukiji Hongan-ji. Cream masonry hall with flat flanking wings, round central pediment, several stupa-like roof towers and monumental approach steps.
+Tokyo temple of pale stone in an Indian-inspired style: a great lotus-shaped gable with a wheel window over a columned porch and broad stair, long two-storey wings and stupa-like domes.
 
-Qualla tsukiji-hongan-ji-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/tsukiji_hongan_ji/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tsukiji_hongan_ji`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/tsukiji_hongan_ji/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tsukiji_hongan_ji`.

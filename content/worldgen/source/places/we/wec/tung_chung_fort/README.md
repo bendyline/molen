@@ -1,7 +1,7 @@
 # Tung Chung Fort
 
-Tung Chung Fort. Stone gate with round entry on the front, rectangular rear passage and raised tiled gatehouse.
+Granite fort gate with a round-arched passage under a small grey brick gatehouse with tiled gable roof, the rampart terrace with old cannon on each side, and a stone house behind.
 
-Qualla tung-chung-fort-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/tung_chung_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tung_chung_fort`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/tung_chung_fort/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tung_chung_fort`.

@@ -1,7 +1,7 @@
 # Captain Whidbey Inn
 
-Captain Whidbey Inn in Oak Harbor, United States. Broad deep timber gable, heavy posts and lower porch under tree canopy.
+Two-storey log lodge of 1907 with a wide shingled gable roof, stone chimneys and a porch on posts.
 
-Qualla captain-whidbey-inn-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/captain_whidbey_inn/models/generate.mjs`, then import and rebuild runtime levels with `--ids=captain_whidbey_inn`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/c2/c28/captain_whidbey_inn/models/generate.mjs`, then import and rebuild runtime levels with `--ids=captain_whidbey_inn`.

@@ -8,25 +8,47 @@
   ],
   "heading": 0,
   "orientation": "fixed",
-  "datum": "terrain",
-  "elevation": 7.0862,
+  "datum": "sea-level",
+  "elevation": 0,
   "bounds": [
-    -122.49805776399816,
-    37.632712549730506,
-    -122.49412278819808,
-    37.633417724002875
+    -122.4980060387945,
+    37.6332967214876,
+    -122.49424416102771,
+    37.633775880668345
   ],
   "minLevel": 12,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/way/27524930",
-  "note": "Pacifica L-shaped concrete fishing pier with slender posts, repeating lamps and offshore turn. Mapped axis and approximate site centre. Live terrain fit (Qualla world 2026-10). Allow for deck clearance and pile immersion at the rendered waterline.",
-  "terrainReference": {
-    "anchor": [
-      -122.4960871,
-      37.6333773
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        139.83,
+        -8.11
+      ],
+      [
+        148.34,
+        -8.37
+      ],
+      [
+        152.59,
+        -1.11
+      ],
+      [
+        148.59,
+        6.15
+      ],
+      [
+        140.08,
+        6.4
+      ],
+      [
+        135.83,
+        -0.85
+      ]
     ],
-    "modelHeight": 0,
-    "basis": "Fit local zero at the mapped anchor to the terrain."
-  }
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
+  },
+  "source": "https://www.openstreetmap.org/way/27524930",
+  "note": "A concrete fishing pier on the ocean front at Pacifica, California. A narrow deck on tall paired piles runs about 330 m out from the sea wall and turns at the end. Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
 }

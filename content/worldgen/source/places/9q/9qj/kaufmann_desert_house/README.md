@@ -1,7 +1,7 @@
 # Kaufmann Desert House
 
-Kaufmann Desert House in Palm Springs, United States. Pale plan study. Interlocking wings and shaded terraces follow mapped desert house outline.
+Richard Neutra's Kaufmann house in Palm Springs: thin flat white roof planes over glass walls, a stone chimney and an upper shaded room screened by vertical aluminum louvers.
 
-Qualla kaufmann-desert-house-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/kaufmann_desert_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kaufmann_desert_house`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/kaufmann_desert_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kaufmann_desert_house`.

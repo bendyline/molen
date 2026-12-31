@@ -1,7 +1,7 @@
 # Brevard Museum of History & Natural Science
 
-Brevard Museum of History & Natural Science in Cocoa, United States. Earth-tone single-storey wings with deep red tile roofs and sparse dark openings.
+The Brevard Museum of History and Natural Science in Cocoa: single-storey yellow wings under dark red-brown hip roofs, a dark blue wave painted along the front wall beside the museum name, and a dark blue curved awning over the glass entrance.
 
-Qualla brevard-museum-of-history-natural-science-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/brevard_museum_of_history_natural_science/models/generate.mjs`, then import and rebuild runtime levels with `--ids=brevard_museum_of_history_natural_science`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djn/brevard_museum_of_history_natural_science/models/generate.mjs`, then import and rebuild runtime levels with `--ids=brevard_museum_of_history_natural_science`.

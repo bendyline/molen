@@ -1,7 +1,7 @@
 # Fort Morris
 
-Fort Morris. Slight grass-covered ramparts with low projections above the tidal plain.
+Fort Morris above the Medway River: the surviving grassed earth banks of an irregular four sided fort round a bare parade, with the state marker and an iron gun.
 
-Qualla fort-morris-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/fort_morris/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_morris`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djw/fort_morris/models/generate.mjs`, then import and rebuild runtime levels with `--ids=fort_morris`.

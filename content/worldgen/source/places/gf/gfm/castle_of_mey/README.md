@@ -1,11 +1,7 @@
 # Castle of Mey
 
-Castle of Mey — Z-plan tower house with northwest square tower, southeast wing and round bartizans.
+The Castle of Mey in Caithness: a sandstone castle with a tall square yellow-brown tower with round corner turrets, a slate-roofed middle block with dormers, a crenellated entrance porch and a low crenellated west wing.
 
-Qualla castle-of-mey-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfm/castle_of_mey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_mey`.
-
-## Exterior revision
-
-Brown tower with corner projections and a lower projecting entry porch beside the slate-roofed range. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfm/castle_of_mey/models/generate.mjs`, then import and rebuild runtime levels with `--ids=castle_of_mey`.

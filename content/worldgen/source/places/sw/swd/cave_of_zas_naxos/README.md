@@ -1,7 +1,7 @@
 # Cave of Zas
 
-Loose pale blocks lie under a low horizontal, cream and grey ceiling at Zas. The lip dips almost to the rubble on the left. Exposed portal and lip only.
+Cave of Zas: a long low mouth under a level cream and grey marble lip, with loose pale blocks before it.
 
-Qualla cave-of-zas-naxos-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swd/cave_of_zas_naxos/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cave_of_zas_naxos`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swd/cave_of_zas_naxos/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cave_of_zas_naxos`.

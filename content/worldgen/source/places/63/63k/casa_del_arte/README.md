@@ -1,11 +1,7 @@
 # Casa del Arte
 
-Casa del Arte — A side elevation has tall green-gray glazed bays divided by massive projecting concrete piers, adjacent to a lower, nearly blank rectangular volume.
+The Casa del Arte José Clemente Orozco of the Universidad de Concepción: toward the plaza a long blank wall of dark rough stone above a recessed glazed ground floor with white doors and broad steps; behind it the older half with concrete piers, tall windows and a glass roof; a star of low galleries at the side.
 
-Qualla casa-del-arte-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/63/63k/casa_del_arte/models/generate.mjs`, then import and rebuild runtime levels with `--ids=casa_del_arte`.
-
-## Exterior revision
-
-A side elevation has tall green-gray glazed bays divided by massive projecting concrete piers, adjacent to a lower, nearly blank rectangular volume. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/105821369 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/63/63k/casa_del_arte/models/generate.mjs`, then import and rebuild runtime levels with `--ids=casa_del_arte`.

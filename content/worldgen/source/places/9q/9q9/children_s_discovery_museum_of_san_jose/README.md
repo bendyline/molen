@@ -1,11 +1,7 @@
 # Children's Discovery Museum of San Jose
 
-Children's Discovery Museum of San Jose — Purple angular walls and a tall pale pink triangular entrance projection over a deep blue recess.
+Angular lilac-purple museum with sloped wedge roofs, a tall pale triangular peak over a deep blue recess, and a cream entrance gateway carrying its name.
 
-Qualla children-s-discovery-museum-of-san-jose-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/children_s_discovery_museum_of_san_jose/models/generate.mjs`, then import and rebuild runtime levels with `--ids=children_s_discovery_museum_of_san_jose`.
-
-## Exterior revision
-
-Purple angular walls and a tall pale pink triangular entrance projection over a deep blue recess. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/children_s_discovery_museum_of_san_jose/models/generate.mjs`, then import and rebuild runtime levels with `--ids=children_s_discovery_museum_of_san_jose`.

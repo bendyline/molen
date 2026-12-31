@@ -1,7 +1,7 @@
 # Labuan Maritime Museum
 
-Labuan Maritime Museum in Victoria, Malaysia. Large metal-framed central hall with pale roof members. Curved shell exterior estimated from story.
+The Labuan Marine Museum in the sea sports complex: a white building with curved teal glass walls, tall white columns and a row of white shell-shaped arched roofs over the entrance.
 
-Qualla labuan-maritime-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w8/w8c/labuan_maritime_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=labuan_maritime_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w8/w8c/labuan_maritime_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=labuan_maritime_museum`.

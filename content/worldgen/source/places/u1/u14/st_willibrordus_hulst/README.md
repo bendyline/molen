@@ -1,7 +1,7 @@
 # St Willibrordus Basilica, Hulst
 
-St Willibrordus Basilica, Hulst. High square crossing stage with eight outer concrete flanges framing the 1957 openwork carillon. Smaller inner frame, vertical rods and a narrow crown.
+Sint-Willibrordus in Hulst: a pale Gothic basilica with dark slate roofs and pinnacled gables, and over the crossing a tall stone stage carrying the open concrete spire of the 1950s, with slender ribs meeting under a figure at the top.
 
-Qualla st-willibrordus-hulst-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u14/st_willibrordus_hulst/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_willibrordus_hulst`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u14/st_willibrordus_hulst/models/generate.mjs`, then import and rebuild runtime levels with `--ids=st_willibrordus_hulst`.

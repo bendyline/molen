@@ -1,11 +1,7 @@
 # The Fortress That Swallowed a Hilltop
 
-The Fortress That Swallowed a Hilltop — Buton hilltop mosque with three nested roof tiers and an illustrative adjoining gate and curtain fragment.
+Royal mosque of the Buton sultanate citadel, with a fragment of the rough coral-stone rampart: a gate under a small gabled timber pavilion between battered round bastion blocks.
 
-Qualla buton-palace-fortress-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/qx/qxp/buton_palace_fortress/models/generate.mjs`, then import and rebuild runtime levels with `--ids=buton_palace_fortress`.
-
-## Exterior revision
-
-A low rough stone rampart with paired battered projections frames the entry. An open timber gate with steep triangular roof rises above the lintel. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/qx/qxp/buton_palace_fortress/models/generate.mjs`, then import and rebuild runtime levels with `--ids=buton_palace_fortress`.

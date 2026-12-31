@@ -1,7 +1,7 @@
 # Boll Weevil Monument
 
-Boll Weevil Monument. Circular fountain, black iron fence with ornate posts, flared pedestal, classical white figure raising an insect on a tray above her head.
+A white figure of a woman holding a black boll weevil above her head, on a lamp column in a round fountain.
 
-Qualla boll-weevil-monument-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djd/boll_weevil_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=boll_weevil_monument`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djd/boll_weevil_monument/models/generate.mjs`, then import and rebuild runtime levels with `--ids=boll_weevil_monument`.

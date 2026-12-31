@@ -1,7 +1,7 @@
 # Balhousie Castle
 
-Balhousie Castle in Perth, United Kingdom. Gabled grey house with multiple chimneys and narrow pointed corner turret.
+Scottish Baronial house of grey-pink stone, home of the Black Watch museum: crow-stepped gables, conical-capped turrets and a round stair tower in the angle of the front.
 
-Qualla balhousie-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/balhousie_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=balhousie_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfj/balhousie_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=balhousie_castle`.

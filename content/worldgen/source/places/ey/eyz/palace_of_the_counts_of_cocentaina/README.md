@@ -1,7 +1,7 @@
 # Palace of the Counts of Cocentaina
 
-Palace of the Counts of Cocentaina. Long gold-brown stone walls framed by square towers, shallow tiled roofs, sparse lower openings.
+The Palau Comtal of Cocentaina: a long tan stone front between two tall square towers, the western one with an open arcaded top, with small balconies, arched gateways and low tile roofs.
 
-Qualla palace-of-the-counts-of-cocentaina-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyz/palace_of_the_counts_of_cocentaina/models/generate.mjs`, then import and rebuild runtime levels with `--ids=palace_of_the_counts_of_cocentaina`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyz/palace_of_the_counts_of_cocentaina/models/generate.mjs`, then import and rebuild runtime levels with `--ids=palace_of_the_counts_of_cocentaina`.

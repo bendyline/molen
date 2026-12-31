@@ -1,7 +1,7 @@
 # Oranje Locks
 
-Three masonry chambers around the Middenkolk with staggered timber gates, corner lights, a narrow control house and a longer oblique fourth chamber to the south.
+Oranje Locks: parallel chambers between long grey masonry lock walls on the IJ, closed by dark timber mitre gates, with small control huts and lamp posts.
 
-Qualla oranje-locks-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/oranje_locks/models/generate.mjs`, then import and rebuild runtime levels with `--ids=oranje_locks`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/oranje_locks/models/generate.mjs`, then import and rebuild runtime levels with `--ids=oranje_locks`.

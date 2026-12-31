@@ -1,11 +1,7 @@
 # Ruby Lee Mill Site
 
-A rounded rusty brown marker boulder bears three short lines of pale lettering. No reconstruction of the wheel or stamp mill.
+The Ruby Lee mill site among granite boulders in the Mojave: a great rounded rock painted with the words Ruby Lee 1935 mill site, a small roofless shed of mortared fieldstone with old machinery, cracked concrete floors with a step, and a stone-lined well.
 
-Qualla ruby-lee-mill-site-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/ruby_lee_mill_site/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ruby_lee_mill_site`.
-
-## Exterior revision
-
-A rounded rusty brown marker boulder bears three short lines of pale lettering. No reconstruction of the wheel or stamp mill. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited image in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/ruby_lee_mill_site/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ruby_lee_mill_site`.

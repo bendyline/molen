@@ -1,11 +1,7 @@
 # Amberley Museum — Southdown Bus Garage
 
-The Southdown garage at Amberley Museum with a wide green frontage, corrugated siding, glazed roof strips and two period green-and-cream buses.
+The Southdown bus garage at Amberley Museum in West Sussex: a brick-ended shed with a wide open front, green doors folded back, a white gable with green bargeboards lettered SOUTHDOWN and vintage green and cream buses inside.
 
-Qualla amberley-museum-heritage-centre-wp. 8 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/amberley_museum_southdown_garage/models/generate.mjs`, then import and rebuild runtime levels with `--ids=amberley_museum_southdown_garage`.
-
-## Exterior revision
-
-Green and cream coach with a contrasting dark upright radiator grille and rounded pale top at the shed entrance. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. The replacement boundary follows openstreetmap.org/way/178446666 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcp/amberley_museum_southdown_garage/models/generate.mjs`, then import and rebuild runtime levels with `--ids=amberley_museum_southdown_garage`.

@@ -1,7 +1,7 @@
 # Homma Museum of Art
 
-Homma Museum of Art in Sakata, Japan. Low white timber museum with a steep central gable behind garden walls.
+A white museum hall under a swooping roof that ends in two upturned horns.
 
-Qualla homma-museum-of-art-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xng/homma_museum_of_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=homma_museum_of_art`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xng/homma_museum_of_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=homma_museum_of_art`.

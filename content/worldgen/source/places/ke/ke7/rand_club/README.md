@@ -1,7 +1,7 @@
 # Rand Club
 
-Rand Club in City of Johannesburg Metropolitan Municipality, South Africa. Heavy projecting classical cornice, large paired columns on raised podium and rusticated stone ground floor.
+The Rand Club in central Johannesburg: a five-storey Edwardian clubhouse with a rusticated stone ground floor, giant columns across the middle storeys, balconies and a heavy cornice.
 
-Qualla rand-club-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ke/ke7/rand_club/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rand_club`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ke/ke7/rand_club/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rand_club`.

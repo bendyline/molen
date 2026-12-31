@@ -1,11 +1,7 @@
 # The Louisville Slugger Museum
 
-Louisville Slugger Museum and Factory with the leaning Big Bat, a recessed entrance and the lower rear wing.
+The Louisville Slugger Museum and bat factory on West Main Street: a 36 m wood-coloured steel baseball bat stands barrel down in front of the recessed glass entrance and leans against the tall red brick Hillerich & Bradsby building.
 
-Qualla louisville-slugger-museum-wk. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/louisville_slugger_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=louisville_slugger_museum`.
-
-## Exterior revision
-
-A single wood-colored bat stands barrel down, leaning against the brick factory at the recessed entrance. A rounded knob projects above the roof. Deep rows of rectangular windows interrupt the red brickwork. The museum gives the bat length and diameters. Its lean, the widths between surveyed points, the wing heights, window spacing and the far elevations are estimates. See the credited image in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dng/louisville_slugger_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=louisville_slugger_museum`.

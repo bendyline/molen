@@ -1,7 +1,7 @@
 # Ishigakiyama Ichiya Castle
 
-Ishigakiyama Ichiya Castle. Battered coarse dark stone revetment hidden by forest, without reconstructed upper buildings.
+A surviving stretch of the stone revetment of Hideyoshi's castle: rough dark unworked stones piled in a steep face under earth and undergrowth.
 
-Qualla ishigakiyama-ichiya-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/ishigakiyama_ichiya_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ishigakiyama_ichiya_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn6/ishigakiyama_ichiya_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ishigakiyama_ichiya_castle`.

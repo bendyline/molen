@@ -1,7 +1,7 @@
 # Norwegian Fishing Village Museum
 
-Norwegian Fishing Village Museum in Bodø Municipality, Norway. Red timber harbour shed under a steep charcoal roof with tall arched doors.
+The Norwegian Fishing Village Museum at Å in Lofoten: a red boarded boathouse with a broad dark gable roof edged in pale blue, three wide arched openings in the gable front and a loft hatch.
 
-Qualla norwegian-fishing-village-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/uk/uk1/norwegian_fishing_village_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=norwegian_fishing_village_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/uk/uk1/norwegian_fishing_village_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=norwegian_fishing_village_museum`.

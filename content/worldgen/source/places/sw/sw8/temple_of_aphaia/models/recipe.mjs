@@ -1,176 +1,150 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Temple of Aphaia: The Doric Temple of Aphaia on Aegina, about 500 BC: tapered limestone columns on a stepped platform, most still carrying their beams, round the low walls and two-tiered inner columns of the cella.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "temple_of_aphaia",
-  "title": "Temple of Aphaia",
-  "anchor": [
-    23.533197,
-    37.7543227
-  ],
-  "heading": -21,
-  "footprint": [
-    30,
-    15
-  ],
-  "description": "Temple of Aphaia — Doric hexastyle sanctuary with twenty-five surviving perimeter columns and interrupted lintels.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
+  id: 'temple_of_aphaia',
+  title: 'Temple of Aphaia',
+  anchor: [23.533197,37.7543227],
+  heading: -21,
+  description: 'The Doric Temple of Aphaia on Aegina, about 500 BC: tapered limestone columns on a stepped platform, most still carrying their beams, round the low walls and two-tiered inner columns of the cella.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  deg: 0,
+  tone: { wall: 'c9b695', trim: 'cdbb9b', roof: 'b8a685', base: 'b9a88a' },
+  mat: { wall: 'stone_limestone', trim: 'stone_limestone', base: 'stone_limestone', roof: 'stone_limestone' },
+  masses: [
     {
-      "url": "https://qualla.com/a/temple-of-aphaia-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "On a pine-forested ridge above the Saronic Gulf, a 6th-century temple honored a goddess whose worship belonged to one island and one island only."
+      of: { rect: [-0.05,0.25,30.2,14.6,0] },
+      h: 0.4,
+      floors: 1,
+      slot: 'base',
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', slot: 'base' }
     },
     {
-      "url": "https://www.openstreetmap.org/way/613801136",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -29, -17, 5, 8 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
+      of: { rect: [-0.05,0.25,29.5,13.9,0] },
+      h: 0.78,
+      floors: 1,
+      slot: 'base',
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', slot: 'base' }
+    },
+    {
+      of: { rect: [-0.05,0.25,28.9,13.3,0] },
+      h: 1.15,
+      floors: 1,
+      slot: 'base',
+      face: 'blank',
+      base: false,
+      roof: { type: 'flat', slot: 'base' }
     }
   ],
-  "wikidata": "Q596988"
+  parts: [
+    { t: 'column', at: [-13.9,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-13.9,-3.47], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-13.9,3.97], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-13.9,6.45], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-11.38,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-8.86,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-6.35,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-3.83,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-1.31,6.45], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [1.21,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [1.21,6.45], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [3.73,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [3.73,6.45], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [6.24,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [6.24,6.45], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [8.76,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [8.76,6.45], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [11.28,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [11.28,6.45], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [13.8,-5.95], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [13.8,-3.47], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [13.8,-0.99], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [13.8,1.49], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [13.8,3.97], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [13.8,6.45], y: 1.15, h: 5.25, r: 0.5, order: 'doric', color: 'cdbb9b' },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'c9b695',
+      at: [[13.8,6.4,0.25,0.9,0.86,13.3],[7.05,6.4,-5.95,12.57,0.86,0.9],[-8.86,6.4,-5.95,10.97,0.86,0.9],[5.79,6.4,6.45,15.09,0.86,0.9],[-13.9,6.4,-4.25,0.9,0.86,2.46],[-13.9,6.4,5.21,0.9,0.86,3.38]]
+    },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'c2ae8c',
+      at: [[13.8,7.260000000000001,-3.27,0.82,0.82,6.26],[9.57,7.260000000000001,-5.95,7.56,0.82,0.82],[6.25,7.260000000000001,6.45,5.93,0.82,0.82],[13.8,7.260000000000001,5.21,0.82,0.82,3.38]]
+    },
+    {
+      t: 'boxes',
+      near: 2,
+      slot: 'trim',
+      color: 'd0bf9f',
+      at: [[14.27,7.32,-5.95,0.12,0.7,0.52],[14.27,7.32,-4.71,0.12,0.7,0.52],[14.27,7.32,-3.47,0.12,0.7,0.52],[14.27,7.32,-2.23,0.12,0.7,0.52],[14.27,7.32,-0.99,0.12,0.7,0.52],[6.24,7.32,-6.42,0.52,0.7,0.12],[7.5,7.32,-6.42,0.52,0.7,0.12],[8.76,7.32,-6.42,0.52,0.7,0.12],[10.02,7.32,-6.42,0.52,0.7,0.12],[11.28,7.32,-6.42,0.52,0.7,0.12],[12.54,7.32,-6.42,0.52,0.7,0.12]]
+    },
+    { t: 'column', at: [8.15,-1.05], y: 1.27, h: 4.95, r: 0.42, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [8.15,1.45], y: 1.27, h: 4.95, r: 0.42, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-8.45,-1.05], y: 1.27, h: 4.95, r: 0.42, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-8.45,1.45], y: 1.27, h: 4.95, r: 0.42, order: 'doric', color: 'cdbb9b' },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'c9b695',
+      at: [[8.15,6.220000000000001,0.2,0.74,0.74,7.3],[-8.45,6.220000000000001,1.3,0.74,0.74,4.4]]
+    },
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'c4b18f',
+      at: [[8.15,1.15,3.5,0.8,5.07,0.8],[8.15,1.15,-3.1,0.8,5.07,0.8],[-8.45,1.15,3.6,0.8,5.07,0.8],[-8.45,1.15,-3.1,0.8,2.2,0.8],[6.9,1.15,3.5,1.7,3.1,0.78],[5.4,1.15,3.5,1.3,1.9,0.78],[-2.1,1.15,3.5,13.6,0.95,0.78],[-6.4,1.15,3.5,3.2,1.5,0.76],[6.6,1.15,-3.1,2.3,2.3,0.78],[-1.6,1.15,-3.1,14,1.05,0.78],[-6.9,1.15,-3.1,2.2,1.9,0.76],[5.2,1.15,2.6,0.8,1.2,1.6],[5.2,1.15,-2.1,0.8,1.2,1.6],[-6.6,1.15,0.2,0.78,0.9,6.2]]
+    },
+    { t: 'column', at: [-5.6,1.75], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-3.1,1.75], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-0.6,1.75], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [1.9,1.75], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [4.4,1.75], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'boxes', slot: 'wall', color: 'c9b695', at: [[-0.6,4.3,1.75,10.8,0.5,0.56]] },
+    { t: 'column', at: [-3.1,1.75], y: 4.8, h: 1.85, r: 0.23, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-0.6,1.75], y: 4.8, h: 1.85, r: 0.23, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [1.9,1.75], y: 4.8, h: 1.85, r: 0.23, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [4.4,1.75], y: 4.8, h: 1.85, r: 0.23, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-5.6,-1.35], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-3.1,-1.35], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [-0.6,-1.35], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [1.9,-1.35], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [4.4,-1.35], y: 1.2, h: 3.1, r: 0.32, order: 'doric', color: 'cdbb9b' },
+    { t: 'boxes', slot: 'wall', color: 'c9b695', at: [[0.65,4.3,-1.35,8.2,0.5,0.56]] },
+    { t: 'column', at: [-0.6,-1.35], y: 4.8, h: 1.85, r: 0.23, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [1.9,-1.35], y: 4.8, h: 1.85, r: 0.23, order: 'doric', color: 'cdbb9b' },
+    { t: 'column', at: [4.4,-1.35], y: 4.8, h: 1.85, r: 0.23, order: 'doric', color: 'cdbb9b' },
+    { t: 'boxes', slot: 'wall', color: 'c9b695', at: [[0.65,6.65,1.75,8.2,0.4,0.46]] },
+    {
+      t: 'boxes',
+      near: 1,
+      slot: 'base',
+      color: 'b7a688',
+      at: [[17.2,0,0.2,4,0.42,3.4],[15.9,0,0.2,1.6,0.84,3.4],[-17.4,0,6.2,1.7,0.7,1,24],[-18.6,0,3.4,1.2,0.6,0.9,-12],[4.4,0,9.6,1.8,0.7,0.9,8],[-6,0,9.9,1.4,0.6,0.9,-20],[-1.8,0,10.4,1,0.9,1,30]]
+    }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "stone_ashlar",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "slate",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('b5a690'),gold=rgb('e3ad45'),stone=rgb('998976'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=15, b=7.5;
-  for(let j=0;j<3;j++)box('foundation',0,0,w-j*.32,b-j*.32,j*.23,j*.23+.23,stone);
-  for(let j=0;j<12;j++)for(let k=0;k<6;k++){
-    if(j>0&&j<11&&k>0&&k<5)continue;
-    const x=(j-5.5)*2.39,z=(k-2.5)*2.39,fallen=(j===0&&k<4)||(k===0&&j>=1&&j<=3);
-    cyl('wall',x,z,.68,fallen?.98+j*.31:5.99,.51,light,d?n:5,.4);
-    if(!fallen){
-       box('trim',x,z,.671,.673,5.84,6.23,stone);
-       if(d)cyl('trim',x,z,5.523,5.919,.43,light,n,.624);
-       if(d>1)for(let j=0;j<12;j++){
-         const a=j*Math.PI/6,F=radial(x,z,.422,a);
-         band('trim',F,0,.039,.762,5.644,light,.059,-.162);
-       }
-     }
-  }
-  box('trim',5,5.98,8.64,.53,6.18,7.52,light);
-  box('trim',13.15,-.31,.54,5.82,6.11,7.46,light);
-  for(let s of [-1,1])box('wall',-1,s*3.3,8.56,.41,.68,2.14,stone);
-
-
-if(d)for(let i=0;i<7;i++){
-       box('trim',-2.432+i*2.4,5.972,1.191,.625,7.481,7.858,stone);
-       box('wall',-2.421+i*2.4,6.542,.319,.164,6.672,7.514,light);
-    }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

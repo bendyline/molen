@@ -1,11 +1,7 @@
 # Nuomi Bridge
 
-Nuomi's low rhythmic masonry arcade over the Beigang River with projecting stone cutwaters.
+Nuomi (glutinous rice) Bridge: four round-headed stone arches on piers with rounded cutwaters over wider concrete plinths, a projecting course and a post-and-rail stone parapet. Spans and rise are estimated from photographs.
 
-Qualla nuomi-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsm/nuomi_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nuomi_bridge`.
-
-## Exterior revision
-
-Four pale tan masonry arches with dark barrel interiors, narrow parapet top and deep cutwater piers rising from shelf-like stones in the river. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsm/nuomi_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=nuomi_bridge`.

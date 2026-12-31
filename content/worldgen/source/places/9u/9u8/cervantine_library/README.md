@@ -1,11 +1,7 @@
 # Cervantine Library
 
-Cervantine Library — The reading-room interior has high-level daylight openings above full-height shelving.
+The Tec de Monterrey rectoría that holds the library: a long slab raised on slim columns over a glazed ground floor, its front filled by a huge red, ochre and stone relief mural.
 
-Qualla cervantine-library-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9u/9u8/cervantine_library/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cervantine_library`.
-
-## Exterior revision
-
-The reading-room interior has high-level daylight openings above full-height shelving. Their exterior rhythm is estimated. Only interior light openings were visible. The existing site and colors are retained. Exterior light placement, dimensions and secondary elevations remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9u/9u8/cervantine_library/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cervantine_library`.

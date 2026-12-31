@@ -1,11 +1,7 @@
 # Leaning Temple of Huma
 
-Leaning Temple of Huma — leaning Shiva shrine with a visibly inclined sanctuary and lower attached porch.
+The Leaning Temple of Huma on the Mahanadi: a whitewashed, deeply ribbed curving Shiva tower that visibly tilts, crowned by a pink ribbed disc and pot finial, with smaller leaning shrines in a low white walled court and an arched white gate.
 
-Qualla leaning-temple-of-huma-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tg/tgg/leaning_temple_of_huma/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leaning_temple_of_huma`.
-
-## Exterior revision
-
-A pale leaning shaft rises in vertical flutes ending at a red curved cap and dark finial. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tg/tgg/leaning_temple_of_huma/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leaning_temple_of_huma`.

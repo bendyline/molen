@@ -1,11 +1,7 @@
 # Urmia Lake Bridge
 
-Lake causeway with a rust-colored tied arch above repeating concrete trestles.
+Urmia Lake Bridge: a long low road deck with yellow railings on repeating rust-brown pile trestles across the salt lake, and over the navigation gap a white latticed tied arch joined overhead. The arch is placed at the middle of the deck line; its span and rise and the trestle spacing are estimates.
 
-Qualla urmia-lake-bridge-wp. 7 top-page days
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/tn/tn8/urmia_lake_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=urmia_lake_bridge`.
-
-## Exterior revision
-
-The long causeways narrow to a short exposed span across the darker channel. Overhead view constrains alignment only. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/tn/tn8/urmia_lake_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=urmia_lake_bridge`.

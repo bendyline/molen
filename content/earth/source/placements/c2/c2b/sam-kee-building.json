@@ -11,16 +11,38 @@
   "datum": "terrain",
   "elevation": 0,
   "bounds": [
-    -123.10496196267856,
-    49.28036894738275,
-    -123.10454297999898,
-    49.28047349356617
+    -123.10494157718767,
+    49.28038556596513,
+    -123.10455117977094,
+    49.280488240995446
   ],
   "minLevel": 14,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/way/147226230",
-  "note": "Sam Kee Building in Vancouver, Canada. Extremely narrow Chinatown shopfront with dark projecting upper bays. Depth based on the six-foot lot described in the story. Building extent estimated around the story point or nearest site axis. 30 × 2 m plan, 7.5 m to main cornice. Treat roof pitches, material tones, unseen elevations, bay rhythm, entrance side and secondary masses as estimates.",
+  "replaceFootprint": true,
+  "buildingCutout": {
+    "outline": [
+      [
+        15.57,
+        0.45
+      ],
+      [
+        15.05,
+        -1.51
+      ],
+      [
+        -14.55,
+        -1.1
+      ],
+      [
+        -14.69,
+        0.63
+      ]
+    ],
+    "minimumCoverage": 0.57,
+    "basis": "Replace the mapped building the model stands on, by its own outline."
+  },
+  "source": "https://www.openstreetmap.org/way/147226229",
+  "note": "Extremely shallow two-storey Chinatown commercial building of 1913: dark shopfronts below, four red upper bays projecting over the Pender Street sidewalk, a small arched pediment at the middle. Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
   "terrainReference": {
     "anchor": [
       -123.10475024,

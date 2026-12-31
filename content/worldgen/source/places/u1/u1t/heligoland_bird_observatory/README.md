@@ -1,7 +1,7 @@
 # Heligoland Bird Observatory
 
-Heligoland Bird Observatory in Wilhelmshaven, Germany. Gated tree-lined drive to the research station. Roof pitch and windows inferred on the principal footprint.
+The bird research institute in Wilhelmshaven: an old red brick wing with a red tiled roof and rows of dormers, joined to a flat-roofed new wing clad in blue-grey and orange panels.
 
-Qualla heligoland-bird-observatory-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1t/heligoland_bird_observatory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=heligoland_bird_observatory`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1t/heligoland_bird_observatory/models/generate.mjs`, then import and rebuild runtime levels with `--ids=heligoland_bird_observatory`.

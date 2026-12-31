@@ -1,11 +1,7 @@
 # Tainan Judicial Museum
 
-Tainan Judicial Museum — Courtyard side shows pale squared columns and deep continuous shelter along the brick wing.
+The former Tainan District Court of 1914, now the Judicial Museum: a long red brick building with pale stone trim and dark slate mansard roofs, an entrance portico of banded stone columns under a pediment, a gabled west pavilion and a domed octagonal tower toward the east.
 
-Qualla tainan-judicial-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/tainan_judicial_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tainan_judicial_museum`.
-
-## Exterior revision
-
-Courtyard side shows pale squared columns and deep continuous shelter along the brick wing. The principal roof is hidden by foliage. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/tainan_judicial_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tainan_judicial_museum`.

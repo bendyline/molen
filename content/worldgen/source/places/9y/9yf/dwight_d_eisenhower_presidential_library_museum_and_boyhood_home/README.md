@@ -1,11 +1,7 @@
 # Dwight D. Eisenhower Presidential Library, Museum and Boyhood Home
 
-Dwight D. Eisenhower Presidential Library, Museum and Boyhood Home — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The Eisenhower Center in Abilene, Kansas, on its lawns: the low limestone museum to the north, the library of 1962 opposite with six square piers before a tall glass entrance, the bronze general with his hands on his hips between them, the five pylons, the white wooden boyhood home with its railed porch roof, and the small Place of Meditation.
 
-Qualla dwight-d-eisenhower-presidential-library-museum-and-boyhood-home-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yf/dwight_d_eisenhower_presidential_library_museum_and_boyhood_home/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dwight_d_eisenhower_presidential_library_museum_and_boyhood_home`.
-
-## Exterior revision
-
-The spaced pale low ranges are divided by grass and a long straight approach. Preserve the offsets of the principal block and leave the lawns open. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yf/dwight_d_eisenhower_presidential_library_museum_and_boyhood_home/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dwight_d_eisenhower_presidential_library_museum_and_boyhood_home`.

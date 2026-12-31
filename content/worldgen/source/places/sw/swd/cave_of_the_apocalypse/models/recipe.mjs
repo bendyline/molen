@@ -1,159 +1,163 @@
-// Cave of the Apocalypse — 2-level study with arch, belfry.
-import { abox, rgb, tri, quad4 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-const site = { "id": "cave_of_the_apocalypse", "title": "Cave of the Apocalypse", "anchor": [26.54482158, 37.31448763], "heading": -81.87, "description": "Cave of the Apocalypse — 2-level study with arch, belfry.", "estimates": ["Principal range aligned with the selected mapped polygon. Smaller offsets and some internal courts are simplified. Estimated 7 m wall height. Roof, openings, extensions, colors and associated displays are illustrative. A selected building or historic exterior represents larger sites."], "sources": [{ "url": "https://qualla.com/a/cave-of-the-apocalypse-wp", "license": "Qualla story overlay, textual facts", "facts": "A grotto on the slopes of Patmos where, by Christian tradition, John of Patmos received the visions recorded in the Book of Revelation, now one of Christianity's most sacred sites." }, { "url": "https://www.openstreetmap.org/way/504766324", "license": "ODbL 1.0 © OpenStreetMap contributors. Qualla Protomaps z15, sequence 123645 on 2026-10-21. Per-element versions unavailable.", "facts": "Plan control near the story, approximately 36 × 34 metres." }], "footprint": [36.062, 34.224] };
-const surfaces = { "stone": { "slot": "wall", "graph": "stone_ashlar", "roughness": 0.88, "metallic": 0 }, "roof": { "slot": "roof", "graph": "metal_painted", "roughness": 0.8, "metallic": 0.1 }, "trim": { "slot": "trim", "graph": "concrete_plain", "roughness": 0.83, "metallic": 0 } };
-const layout = { "rank": 705, "rings": [[[-3.182, -17.112], [18.031, -17.112], [16.334, -7.778], [12.799, 2.828], [-2.333, 17.112], [-13.789, 14.708], [-18.031, -7.92]]], "faces": [5, 6, 0, 5, 0, 1, 5, 1, 2, 5, 2, 3, 5, 3, 4], "w": 36.062, "d": 34.224, "h": 7, "floors": 2, "pitch": 0, "bays": 3.56, "features": ["arch", "belfry"], "palette": ["f4f0eb", "66605e", "9b4d46", "374753", "f6f0db"] };
-function build(out, level) {
-  const L = level, S = (a, b, c, d2) => [a, b, c, d2][L], tau = 2 * Math.PI, cos = Math.cos, sin = Math.sin;
-  const shade = (color, f = 1) => rgb(color).map((v) => Math.min(1, v * f));
-  function box(x, y, z, w2, h2, d2, c, slot = "stone") {
-    abox(out, slot, [x - w2 / 2, y, z - d2 / 2], [x + w2 / 2, y + h2, z + d2 / 2], shade(c));
-  }
-  function profile(x, z, bands, c, n = 8, jitter = 0, slot = "stone", phase = 0) {
-    const rings2 = bands.map(([y, a, b = a, u = 0, v = 0], j) => Array.from({ length: n }, (_, i) => {
-      const t = phase + tau * i / n, k = 1 + jitter * (0.6 * sin(3 * t + x) + 0.3 * cos(5 * t - z) + 0.1 * cos(j + t * 2));
-      return [x + u + a * k * cos(t), y, z + v + b * k * sin(t)];
-    }));
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      for (let j = 1; j < rings2.length; j++) {
-        const a = rings2[j - 1], b = rings2[j], v = shade(Array.isArray(c) ? c[(j - 1) % c.length] : c, 1 + jitter * cos(3 * i));
-        tri(out, slot, a[i], b[i], b[k], v);
-        tri(out, slot, a[i], b[k], a[k], v);
-      }
-      if (i > 0 && i < n - 1) {
-        const a = rings2[0], b = rings2.at(-1);
-        tri(out, slot, a[0], a[i], a[k], shade(Array.isArray(c) ? c[0] : c));
-        tri(out, slot, b[0], b[k], b[i], shade(Array.isArray(c) ? c[(rings2.length - 2) % c.length] : c));
-      }
-    }
-  }
-  function rock(x, y, z, a, h2, b, c, n = S(5, 8, 11, 16), j = 0.14) {
-    profile(x, z, [[y, a * 0.92, b * 0.87], [y + 0.52 * h2, a, b], [y + 0.86 * h2, a * 0.79, b * 0.8, a * 0.07], [y + h2, a * 0.42, b * 0.36]], c, n, j);
-  }
-  function beam(p, q, r, c, slot = "stone") {
-    const [dx, dy, dz] = q.map((v2, i) => v2 - p[i]), d2 = Math.hypot(dx, dy, dz);
-    if (d2 < 1e-5) return;
-    const a = Math.atan2(dz, dx), u = [-sin(a), 0, cos(a)], v = [dy * cos(a) / d2, -Math.hypot(dx, dz) / d2, dy * sin(a) / d2];
-    const ring = (b) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t]) => b.map((a2, i) => a2 + r * (s * u[i] + t * v[i])));
-    const A = ring(p), B = ring(q);
-    for (let i = 0; i < 4; i++) {
-      let k = (i + 1) % 4;
-      quad4(out, slot, A[i], A[k], B[k], B[i], rgb(c));
-    }
-    quad4(out, slot, ...A.reverse(), rgb(c));
-    quad4(out, slot, ...B, rgb(c));
-  }
-  function hip(x, y, z, w2, h2, d2, c, top2 = 0.54, over = 0.1) {
-    const ring = (u, v, t) => [[-u, -v], [-u, v], [u, v], [u, -v]].map(([a, b]) => [a + x, t + y, b + z]);
-    const A = ring(w2 / 2, d2 / 2, 0), B = ring(w2 / 2, d2 / 2, over), C = ring(w2 * top2 / 2, d2 * 0.09, h2);
-    for (let i = 0; i < 4; i++) {
-      let j = (i + 1) % 4;
-      quad4(out, "roof", A[i], A[j], B[j], B[i], shade(c, 0.79));
-      quad4(out, "roof", B[i], B[j], C[j], C[i], rgb(c));
-    }
-    quad4(out, "roof", ...A.reverse(), rgb(c));
-    quad4(out, "roof", ...C, rgb(c));
-  }
-  const { rings, faces, w, d, h, floors, features, palette, pitch, bays } = layout;
-  const [body, roof, accent, glass, trim] = palette;
-  const pts = rings.flat();
-  function mass(lo, hi, colour, slot = "stone") {
-    const at = (i2, t) => [pts[i2][0], t, pts[i2][1]];
-    for (let i2 = 0; i2 < faces.length; i2 += 3) {
-      const [a, b, c] = faces.slice(i2, i2 + 3);
-      tri(out, slot, at(a, hi), at(c, hi), at(b, hi), rgb(colour));
-      tri(out, slot, at(a, lo), at(b, lo), at(c, lo), shade(colour, 0.78));
-    }
-    let i = 0;
-    for (let ring of rings) {
-      const start = i;
-      for (let k = 0; k < ring.length; k++, i++) {
-        const j = k + 1 === ring.length ? start : i + 1;
-        quad4(out, slot, at(i, lo), at(i, hi), at(j, hi), at(j, lo), rgb(colour));
-      }
-    }
-  }
-  const has = (s) => features.includes(s);
-  const base = Math.min(0.12 * h, 0.87), edge = Math.min(w, d), unit = h / floors;
-  const eave = Math.min(0.4, unit * 0.11);
-  const linked = has("ribbon") || has("glass") || has("office");
-  const hasPitch = pitch > 0;
-  const flat = !hasPitch && !has("round");
-  mass(-Math.max(0.69, h * 0.062), h, body);
-  if (pts.length > 0) {
-    mass(h, h + eave, roof, "roof");
-  }
-  const links = [];
-  for (const ring of rings) for (let i = 0; i < ring.length; i++) {
-    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length], length = Math.hypot(u - x, v - z);
-    if (length < 1.4) continue;
-    const dx = (u - x) / length, dz = (v - z) / length;
-    links.push({ x, z, length, dx, dz });
-  }
-  links.sort((a, b) => b.length - a.length);
-  const front = links.filter((x) => x.dx < -0.61).sort((a, b) => b.length + 2 * b.z - a.length - 2 * a.z)[0] || links[0];
-  function panel(link, k, y, width, height, deep, offset, c, slot = "trim") {
-    const { x, z, dx, dz } = link;
-    const p = (u, v, l) => [x + (k + u) * dx + (offset + l) * dz, y + v, z + (k + u) * dz - (offset + l) * dx];
-    const a = width * 0.5, P = [p(-a, 0, 0), p(a, 0, 0), p(a, 0, deep), p(-a, 0, deep)];
-    const Q = P.map(([x2, y2, z2]) => [x2, y2 + height, z2]);
-    for (let i = 0; i < 4; i++) {
-      const j = (i + 1) % 4;
-      quad4(out, slot, P[i], P[j], Q[j], Q[i], rgb(c));
-    }
-    quad4(out, slot, ...Q, rgb(c));
-    quad4(out, slot, ...P.reverse(), rgb(c));
-  }
-  // Patmos. Most of the white perimeter is unperforated.
-  for(const side of links){
-    const W=side.length
-    panel(side,W/2,h-.2,W,.79,.47,-.38,'f9f5ed')
-    if(L)panel(side,W/2,h+.58,W,.12,.55,-.42,'efe8dd')
-    if(side===front||W<5)continue
-    for(let k=0;k<Math.floor(W/5);k++){
-      const center=(k+.5)*W/Math.floor(W/5)
-      if(L)panel(side,center,4.24,.51,1.1,.1,-.018,'433839')
-      if(L>=2)for(let i=-1;i<=1;i++)panel(side,center+.127*i,4.21,.031,1.17,.048,.08,'776454')
-    }
-  }
-  const W=front.length,mid=W*.44
-  for(let j=0;j<3;j++){
-    const width=W*(.8-.23*j)
-    panel(front,width/2,h+.56+j*.53,width,.56,.42,-.32,'f4f0eb')
-  }
-  const door=(u,y,w,h,o,c)=>panel(front,mid+u,y,w,h,.13,o,c)
-  door(0,-.07,2.1,3.41,0,'cbbda9')
-  door(0,-.08,1.73,3.15,.06,'2e2924')
-  door(3.95,4.85,.55,1.34,-.02,'3e3025')
-  door(2.53,1.34,.77,1.19,-.03,'b69864')
-  const slices=S(9,19,41,83)
-  for(let i=0;i<slices;i++){
-    const t=(i+.5)*2/slices-1,H=Math.sqrt(1-t*t)
-    door(t*1.08,3.34,2.17/slices,H*1.08,.018,'9c886c')
-    door(t*.928,3.36,1.86/slices,H*.922,.051,'5a5454')
-    if(L)door(t*.83,3.39,1.67/slices,H*.81,.09,Math.abs(t)<.23?'cda35d':'928271')
-  }
-  if(L)for(const s of [-1,1]){
-    door(s*.94,.02,.134,3.2,.14,'eadbba')
-    door(s*1.54,3.2,.14,.57,.08,'272221')
-    door(s*1.54,3.52,.32,.23,.18,'382c27')
-    if(L>1)for(let j=0;j<12;j++)door(s*.94,j*.257,.16,.019,.148,'cab99c')
-  }
-  if(L>=2){
-    for(let j=0;j<11;j++)door(-.77+.154*j,.05,.021,2.94,.094,'544132')
-    for(const y of [.36,1.7,2.68])door(0,y,1.68,.069,.116,'6f5845')
-    for(let i=0;i<4;i++)panel(front,mid,-.29,3.17,.31+i*.06,1.64-i*.37,-.08,'c4beaf')
-  }
-}
-export {
-  build,
-  site,
-  surfaces
+// Cave of the Apocalypse: The Monastery of the Apocalypse on Patmos, over the cave of the revelation: rough whitewashed blocks of stepped heights, a gray stone doorway with a half round gold mosaic above it, and a ribbed white chapel roof with a cross.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
+
+export const site = {
+  id: 'cave_of_the_apocalypse',
+  title: 'Cave of the Apocalypse',
+  anchor: [26.54482158,37.31448763],
+  heading: -81.87,
+  description: 'The Monastery of the Apocalypse on Patmos, over the cave of the revelation: rough whitewashed blocks of stepped heights, a gray stone doorway with a half round gold mosaic above it, and a ribbed white chapel roof with a cross.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 0,
+  ground: false,
+  bury: 9,
+  tone: { wall: 'efede6', trim: 'cfcabd', roof: 'e4e0d5', base: 'd8d3c6', glass: '303a3e', door: '4a2e22' },
+  mat: { wall: 'plaster_lime', roof: 'plaster_lime' },
+  masses: [
+    {
+      of: { ring: [[-18.18,-8.38],[-13.51,14.21],[-2.52,17.2],[-2.5,-10],[-2.93,-17.52]] },
+      h: 7.2,
+      face: { style: 'blank' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.35 }
+    },
+    {
+      of: { ring: [[-2.5,-10],[-2.52,17.2],[12.52,3.3],[13,-10]] },
+      h: 5.2,
+      floors: 2,
+      face: { style: 'mill', bay: 4.2, w: 0.8, h: 1.1, head: 'flat', surround: 'flat', trim: '8d877c', frame: '40503f' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.35 }
+    },
+    {
+      of: { ring: [[-2.93,-17.52],[-2.5,-10],[13,-10],[12.52,3.3],[16.62,-8.32],[17.72,-17.35]] },
+      h: 9.4,
+      floors: 3,
+      face: { style: 'mill', bay: 4.2, w: 0.8, h: 1.1, head: 'flat', surround: 'flat', trim: '8d877c', frame: '40503f' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.4 }
+    },
+    {
+      of: { rect: [-12.6,-7,8,9,-12] },
+      y: 7.2,
+      h: 2.2,
+      face: 'blank',
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.25 }
+    },
+    {
+      of: { circle: [3,8,3.4,12] },
+      y: 5.2,
+      h: 3,
+      face: 'blank',
+      cornice: 'band',
+      roof: { type: 'kicked', rise: 2.6, color: 'ebe6da' }
+    }
+  ],
+  parts: [
+    { t: 'door', edge: 0, u: 0.62, w: 2.1, h: 3.3, head: 'flat', color: '3a241a', surround: 'flat', trim: '8d877c' },
+    {
+      t: 'sheet',
+      faces: [
+        [[-15.38,3.75,5.65],[-15.03,3.75,7.36],[-15.04,4.2,7.3]],
+        [[-15.38,3.75,5.65],[-15.04,4.2,7.3],[-15.08,4.63,7.13]],
+        [[-15.38,3.75,5.65],[-15.08,4.63,7.13],[-15.13,4.99,6.86]],
+        [[-15.38,3.75,5.65],[-15.13,4.99,6.86],[-15.21,5.27,6.5]],
+        [[-15.38,3.75,5.65],[-15.21,5.27,6.5],[-15.29,5.44,6.09]],
+        [[-15.38,3.75,5.65],[-15.29,5.44,6.09],[-15.38,5.5,5.65]],
+        [[-15.38,3.75,5.65],[-15.38,5.5,5.65],[-15.47,5.44,5.2]],
+        [[-15.38,3.75,5.65],[-15.47,5.44,5.2],[-15.56,5.27,4.79]],
+        [[-15.38,3.75,5.65],[-15.56,5.27,4.79],[-15.63,4.99,4.43]],
+        [[-15.38,3.75,5.65],[-15.63,4.99,4.43],[-15.69,4.63,4.16]],
+        [[-15.38,3.75,5.65],[-15.69,4.63,4.16],[-15.72,4.2,3.99]],
+        [[-15.38,3.75,5.65],[-15.72,4.2,3.99],[-15.74,3.75,3.93]]
+      ],
+      color: '8d877c',
+      slot: 'paint'
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[-15.46,3.8,5.66],[-15.17,3.8,7.08],[-15.18,4.18,7.03]],
+        [[-15.46,3.8,5.66],[-15.18,4.18,7.03],[-15.21,4.52,6.89]],
+        [[-15.46,3.8,5.66],[-15.21,4.52,6.89],[-15.25,4.83,6.67]],
+        [[-15.46,3.8,5.66],[-15.25,4.83,6.67],[-15.31,5.06,6.37]],
+        [[-15.46,3.8,5.66],[-15.31,5.06,6.37],[-15.38,5.2,6.03]],
+        [[-15.46,3.8,5.66],[-15.38,5.2,6.03],[-15.46,5.25,5.66]],
+        [[-15.46,3.8,5.66],[-15.46,5.25,5.66],[-15.54,5.2,5.29]],
+        [[-15.46,3.8,5.66],[-15.54,5.2,5.29],[-15.61,5.06,4.95]],
+        [[-15.46,3.8,5.66],[-15.61,5.06,4.95],[-15.67,4.83,4.66]],
+        [[-15.46,3.8,5.66],[-15.67,4.83,4.66],[-15.72,4.52,4.43]],
+        [[-15.46,3.8,5.66],[-15.72,4.52,4.43],[-15.74,4.18,4.29]],
+        [[-15.46,3.8,5.66],[-15.74,4.18,4.29],[-15.75,3.8,4.24]]
+      ],
+      color: 'c9a54e',
+      slot: 'paint'
+    },
+    {
+      t: 'sheet',
+      faces: [
+        [[-15.77,3.82,4.5],[-15.51,3.82,5.77],[-15.57,4.92,5.46],[-15.71,4.92,4.82]],
+        [[-15.5,3.82,5.93],[-15.38,3.82,6.51],[-15.41,5.02,6.37],[-15.47,5.02,6.07]]
+      ],
+      color: '5d7176',
+      slot: 'paint'
+    },
+    {
+      t: 'sheet',
+      faces: [[[-15.6,3.82,5.56],[-15.51,3.82,6],[-15.54,4.37,5.89],[-15.58,4.37,5.67]]],
+      color: '9a5a30',
+      slot: 'paint'
+    },
+    { t: 'boxes', at: [[-15.95,3.4,3.62,0.3,0.6,0.3],[-15.1,3.4,7.73,0.3,0.6,0.3]], color: '23211f', slot: 'paint' },
+    {
+      t: 'window',
+      edge: 0,
+      u: 0.86,
+      y: 3.6,
+      w: 0.8,
+      h: 1.2,
+      head: 'flat',
+      surround: 'flat',
+      trim: '8d877c',
+      color: '4a3a30'
+    },
+    {
+      t: 'window',
+      edge: 0,
+      u: 0.22,
+      y: 5.2,
+      w: 0.8,
+      h: 1.2,
+      head: 'flat',
+      surround: 'flat',
+      trim: '8d877c',
+      color: '4a3a30'
+    },
+    { t: 'finial', at: [3,8], y: 10.8, h: 1.4, kind: 'cross', color: '6a4a30' },
+    { t: 'finial', at: [-16.6,0], y: 7.5, h: 1, kind: 'cross', color: '8a3a2a' },
+    { t: 'box', at: [-14.3,7.3,9.4], size: [8.4,1.3,0.7], color: 'efede6', deg: 78.4 },
+    { t: 'box', at: [-13.9,8.6,11.3], size: [3.8,0.8,0.7], color: 'efede6', deg: 78.4 },
+    { t: 'rods', lines: [[[-13,9.4,-8],[-13,15,-8],0.07]], color: 'd8d6d0', slot: 'paint' }
+  ]
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

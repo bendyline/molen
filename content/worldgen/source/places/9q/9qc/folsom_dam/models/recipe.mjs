@@ -1,262 +1,138 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Folsom Dam: Folsom: a grey-tan concrete wall with eight tall gate bays and piers down its middle, a square elevator tower beside them, the powerhouse at the foot and very long rock and earth wing dams to both sides. Tower and gate sizes are estimated from photographs.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
+export const site = {
+  id: 'folsom_dam',
+  title: 'Folsom Dam',
+  anchor: [-121.1565,38.7077],
+  heading: 28,
+  description: 'Folsom: a grey-tan concrete wall with eight tall gate bays and piers down its middle, a square elevator tower beside them, the powerhouse at the foot and very long rock and earth wing dams to both sides. Tower and gate sizes are estimated from photographs.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
-function sweep(out,path,section,slot,colors){
- const rings=path.map(([x,y,z],i)=>{
-  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=Math.atan2(b[2]-a[2],b[0]-a[0]);
-  return section.map(([r,h])=>[x-Math.sin(t)*r,y+h,z+Math.cos(t)*r]);
- });
- for(let i=1;i<rings.length;i++)for(let j=0;j<section.length;j++){
-  const a=rings[i-1],b=rings[i],k=(j+1)%a.length,c=colors[j%colors.length];
-  tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
- }
- fan(out,slot,rings[0].slice().reverse(),colors[0]);
- fan(out,slot,rings.at(-1),colors[0]);
-}
-function ribbon(out,path,slot,w,z,lo,hi,c){
- const rings=path.map(([x,y,v],i)=>{
-  const a=path[Math.max(i-1,0)],b=path[Math.min(path.length-1,i+1)];
-  const t=Math.atan2(b[2]-a[2],b[0]-a[0]),P=(h,s)=>[x-s*Math.sin(t),h+y,v+s*Math.cos(t)];
-  return [P(lo,z+w/2),P(lo,z-w/2),P(hi,z-w/2),P(hi,z+w/2)];
- });
- for(let i=1;i<rings.length;i++){
-  const a=rings[i-1],b=rings[i];
-  for(let j=0;j<4;j++){
-   const k=(j+1)%4;
-   tri(out,slot,a[j],a[k],b[k],c);tri(out,slot,a[j],b[k],b[j],c);
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -1532.5,
+    z: -148.4,
+    step: 40,
+    nx: 57,
+    h: [8.1,17.9,30.9,24.9,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,8.3,9.5,24.7,28.7,25.1,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,8,7.8,15.6,30,25,25.1,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25.1,25,25,25,24.9,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,7.5,7.5,7.9,-1,29.5,24.9,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25.2,24.9,24.4,25.5,25.9,25.8,25.4,25,25.3,26.6,25.5,24.4,26.3,26.9,26.6,25.8,25.4,25.1,24.9,25,25,25,25.1,25.1,25.1,25.1,25.1,25.1,25.1,25.1,25,7,7.2,7.6,-1.1,28.3,25.9,25.1,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25.1,25.1,24.8,24.7,26.8,28.7,30.8,30.7,27.7,28,-23,28.6,-18.1,-42.3,-49.7,-52.7,-44.5,-53.1,-54.2,-37.8,-25.8,24.5,29.3,29.4,29,28.6,28,27.7,27.3,26.7,26.4,26.2,25.6,25.3,25.3,6.7,7,7.4,-1.2,-1.9,30.4,24.7,25,25,25,25,25,25,25,25,25,25,25,25,25.1,25,24.6,24.3,27.3,29.2,29.2,27.4,24.3,-63.6,-79.2,-77.9,-68.8,-19.4,7.6,-18.6,-42.6,-50.1,-52,-44.7,-53.7,-53.8,-37.2,-25.3,15.6,-9.3,-11.2,-0.6,0,0.4,0.5,0.8,1.5,2.8,4.7,7.7,12.3,29.1,6.4,6.7,7.2,-1.3,-1.9,-1.3,26.9,25.1,25,25,25,25,25,25,25,25.1,25.1,25.1,24.4,25.3,28.1,30.5,29,24,21.4,-9.6,-14.2,-24.4,-67.6,-79,-78,-67,-15.7,-10.4,-19,-42.8,-50.5,-51.3,-44.9,-54.3,-53.2,-36.6,-24.7,-1.2,-13.4,-10.1,-0.6,0.1,0.4,0.6,0.9,1.6,2.9,4.9,8,11.7,13.2,6,6.3,6.9,-1.3,-1.9,-1.2,30.1,24.8,25,25,25,25,25,25.2,24.9,24.1,25.3,28.2,30,28.6,22.3,-3.4,-6,-8,-8.9,-9.6,-15.2,-24.8,-71.4,-78.9,-78,-63.9,-12.1,-14.4,-19.6,-42.9,-51,-50.5,-45.1,-55.1,-52.3,-36.1,-25.7,-21,-17.2,-9.6,-0.6,0.1,0.4,0.6,0.9,1.6,2.7,5.2,8.4,13,15,5.6,5.9,6.5,-1.4,-1.9,-1.1,1.6,29,24.8,25.1,25.1,24.8,24.5,26.1,29.1,30.5,27.8,21.3,-1.4,-1.7,-2.5,-3.5,-6.3,-8,-9,-9.6,-16.2,-25.6,-74.5,-78.9,-78,-60.3,-11.9,-15.7,-25,-59.9,-57.8,-49.2,-48.2,-54.2,-51.1,-33.9,-20.3,-10.9,-17.3,-7.7,-0.6,0.2,0.4,0.6,1,1.6,3.2,5.4,8.8,13.7,19.4,5.2,5.5,5.9,-1.5,-1.9,-1,1.6,1.6,29.9,26.4,26.9,29.1,30.1,27.2,19.7,-1.2,-1.3,-1.6,-1.4,-1.8,-2.5,-3.6,-6.5,-8.1,-9,-9.7,-17.3,-27,-76.6,-78.8,-78,-56.6,-16.4,-19.2,-33.5,-57,-51.6,-50,-53,-55.2,-46.2,-25.3,-13.3,-7.3,-13.2,-5.9,-0.6,0,0.2,0.3,0.8,1.7,3.1,5.3,9.1,14.2,19.5,2.2,5,5.5,-1.6,-1.9,-0.7,1.7,1.5,-0.7,26.3,24.1,-4.1,-2.8,-2.4,-1.7,-1.2,-1.3,-1.6,-1.4,-1.9,-2.5,-3.6,-6.8,-8.2,-9.1,-9.7,-18.3,-29,-78.4,-78.8,-77.9,-53,-19.1,-24.2,-40,-55.9,-55.2,-53,-56.2,-55.8,-40.3,-23.5,-15.5,-11.1,-10.8,-2.3,-0.4,-0.3,-0.5,-0.6,-0.5,1.3,1.9,5.6,11.9,14.1,20.2,2.6,4.5,5,-1.7,-1.9,-0.5,1.8,1.4,-0.9,-2.6,-4.4,-4,-2.7,-2.4,-1.6,-1.2,-1.3,-1.6,-1.4,-1.9,-2.5,-3.7,-7,-8.2,-9.1,-9.7,-19.4,-31.5,-79.8,-78.7,-77.8,-49.3,-21.5,-25.5,-40.3,-55.5,-56.5,-52.7,-56.4,-55.6,-37.3,-19.4,-13.1,-14,-5.2,-0.8,-0.5,-0.9,-2,-1.7,0.1,2.7,5.7,7.3,8.1,12.1,18.9,2.7,5.4,1.5,-1.8,-1.9,-0.2,2,1.3,-1,-2.8,-4.5,-3.9,-2.6,-2.5,-1.5,-1.3,-1.4,-1.5,-1.5,-2,-2.6,-3.8,-7.2,-8.3,-9.2,-9.8,-20.4,-34.4,-80.8,-78.6,-77.4,-45.7,-50.6,-33.5,-47.3,-55.9,-56.2,-52.8,-57.1,-55.5,-33.7,-20,-18.5,-16.4,-7.2,-4.6,-6.7,-4,-4.4,-1.4,2.3,4.2,9.1,13.4,15.7,17.2,15.4,2.1,2.8,-0.9,-1.8,-1.9,0,1.7,1.1,-1.3,-3,-4.5,-3.8,-2.5,-2.5,-1.4,-1.3,-1.4,-1.5,-1.5,-2.1,-2.7,-3.9,-7.3,-8.4,-9.2,-9.9,-21,-37.5,-81.4,-78.5,-76.9,-42,-56.8,-49.8,-55.3,-56.2,-56.9,-54.6,-56.9,-56.3,-45.2,-28.2,-24.5,-18.7,-14.9,-15.4,-12.9,-9.3,-6.5,-1.2,6,12.9,15.9,18,23.1,25.2,23.1]
   }
- }
- quad4(out,slot,...rings[0].reverse(),c);quad4(out,slot,...rings.at(-1),c);
-}
+};
 
-
-export const site={
-  "id": "folsom_dam",
-  "title": "Folsom Dam",
-  "anchor": [
-    -121.1565,
-    38.7077
-  ],
-  "heading": 28,
-  "description": "Central bank of tall black gates flanked by light concrete shoulders.",
-  "sources": [
+const design = {
+  masses: [
     {
-      "url": "https://qualla.com/a/folsom-dam-wp",
-      "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location -121.1565, 38.7077."
-    },
-    {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1390414817",
-      "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Folsom Dam identification and published description. Use dimensions where published. Modelled crest length 427 m and structural height 104 m are approximate."
-    },
-    {
-      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=322&height=322&bbox=-121.1739978,38.6940457,-121.1390022,38.7213543",
-      "license": "CC BY 4.0",
-      "creator": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
-      "facts": "Central bank of tall black gates flanked by light concrete shoulders. Approximate exterior interpretation, including inferred details."
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Folsom_Dam_USACE_2004.JPG",
-      "license": "Public domain",
-      "creator": "United States Army Corps of Engineers, Michael Nevins",
-      "facts": "Central bank of tall black gates flanked by light concrete shoulders. Approximate exterior interpretation, including inferred details."
+      h: 20,
+      floors: 2,
+      face: { style: 'modern', bay: 7, w: 3 },
+      roof: { type: 'flat', parapet: 0.8, color: '8a877e' },
+      color: 'a9a395',
+      of: { ring: [[-143.2,178.8],[-142.2,155.4],[-70.3,158.7],[-71.1,184.3],[-93.8,182.6],[-110.5,181.3],[-124.2,180.2]] }
     }
   ],
-  "estimates": [
-    "Study centred on the story point. Read reservoir and downstream context from the north-up Sentinel-2 composite, with approximate orientation where the crest is unresolved or postdates the mosaic.",
-    "Use a crest datum of about 147 m above sea level. Where unrecorded, estimate freeboard above the reservoir or bank. Extend the wall into local terrain and infer gate spacing, curvature and armouring. Hidden foundations and hydraulic works are schematic."
+  parts: [
+    {
+      t: 'dam',
+      type: 'gravity',
+      path: [[-210.4,-5.9],[200.3,12.4]],
+      down: [-82.7,270.5],
+      y: 30,
+      h: 90,
+      walk: 12,
+      batter: 0.68,
+      color: '9d9789',
+      road: 'aaa597',
+      block: 15,
+      spill: [
+        {
+          at: 186,
+          w: 146,
+          bays: 8,
+          gate: 15,
+          pier: 4.4,
+          color: 'a8a193',
+          pierColor: 'aca696',
+          gateColor: '2f3436',
+          rise: 1,
+          bridge: false
+        }
+      ],
+      houses: [
+        { at: 101, w: 14, d: 16, h: 22, drop: 0, color: 'a49e8f', roofColor: '8b877b' },
+        { at: 186, w: 148, d: 8, h: 1.1, out: 0.001, drop: 0.4, color: 'a8a294', roofColor: 'aaa597', windows: false }
+      ]
+    },
+    {
+      t: 'dam',
+      type: 'gravity',
+      path: [[-210.4,-5.9],[200.3,12.4]],
+      down: [-82.7,270.5],
+      y: 20,
+      h: 1,
+      walk: 1,
+      batter: 0.001,
+      parapet: false,
+      cut: false,
+      near: 2,
+      color: '858378',
+      road: '858378',
+      houses: [
+        { at: 113, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 131.25, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 149.5, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 167.75, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 186, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 204.25, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 222.5, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 240.75, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 259, w: 2.4, d: 7, out: 0.001, h: 18, drop: -10.5, color: '8f8c80', roofColor: '8f8c80', windows: false },
+        { at: 186, w: 150, d: 8, out: 0.001, h: 19.6, drop: -18, color: '6e6e66', roofColor: '6e6e66', windows: false }
+      ]
+    },
+    {
+      t: 'dam',
+      type: 'embankment',
+      path: [[-210.4,-5.9],[-375,29.5],[-1053.2,245.1],[-1181.2,260],[-1279,176.1],[-1444.6,-92.7]],
+      down: [-571.1,416.9],
+      y: 30,
+      h: 46,
+      walk: 11,
+      batter: 2,
+      up: 2,
+      color: '8f8c84',
+      road: 'a9a294',
+      parapet: false
+    },
+    {
+      t: 'dam',
+      type: 'embankment',
+      path: [[200.3,12.4],[472.9,37.4],[695.6,51.5]],
+      down: [455.5,324.1],
+      y: 30,
+      h: 46,
+      walk: 11,
+      batter: 2,
+      up: 2,
+      color: '7d7a5c',
+      road: 'a9a294',
+      parapet: false,
+      smooth: 3
+    }
   ],
-  "orientationPolicy": "approximate-visualization",
-  "elevation": 147,
-  "groundY": -104,
-  "camera": [
-    0.24,
-    0.45
-  ],
-  "controlPoints": [
-    [
-      -213.5,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0
-    ],
-    [
-      213.5,
-      0,
-      0
-    ],
-    [
-      0,
-      -104,
-      62.4
-    ]
-  ]
+  bury: 2.5
 };
-const form={"L":427,"H":104,"w":10,"q":0,"toe":0.61,"paint":"aea89e","m":8,"bay":14,"start":-56,"kind":"gravity"};
-export function build(out,d){
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Measure generated triangles while choosing the number of real fittings at each distance.
- let used=0;const writer=out;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[990,3970,15950,63800][d],room=n=>limit-used>=n;
- 
- // House elements keep useful features at a distance. Complete groups of smaller details
- // enter with the remaining budget, in the order skyline trim, bays, roof and masonry.
- const phases=Array.from({length:8},()=>[]),defer=(p,n,f)=>phases[p].push([n,f]);
- const fill=()=>{for(let list of phases)for(let [cost,put] of list)if(room(cost))put()};
- const shade=(color,a)=>color.map(v=>a*v);
- const blue=C('46697e'),ash=C('a99886'),oak=C('78513a'),dusk=C('364248'),cream=C('e3cb9e'),russet=C('a34e32'),mint=C('78a794');
-
- const {L,H,w,q,toe,paint,m,bay,start,kind}=form;
- const earth=kind==='earth',rock=kind==='rock',crest=C(paint),curve=x=>q*(x*2/L)**2;
- const pt=(x,y=0,z=0)=>{let a=Math.atan(8*q*x/L/L);return [x-sin(a)*z,y,curve(x)+cos(a)*z]};
- const stride=q?[9,21,46,83][d]:2;
- const path=Array.from({length:stride+1},(_,i)=>pt((i/stride-.5)*L));
- const upstream=earth?w*.49+H*1.17:w*.55+H*.073;
- let section=[[w*.5+H*toe,-H],[-upstream,-H],[-w/2,-.26],[w/2,-.26]];
- sweep(out,path,section,'base',[I,earth?P:S,A,crest]);
- ribbon(out,path,'base',w,0,-.35,.08,rock?P:S);
- for(let s of sides){
- ribbon(out,path,'stone',.42,w*.477*s,-.19,.71,Q);
- if(d)ribbon(out,path,'steel',.12,w*.477*s,1.07,1.18,I)
- if(d>1)ribbon(out,path,'steel',.092,w*.477*s,.88,.973,I)
- }
- const gates=(u,v)=>{
- const a=pt(u,0,w/2),h=Math.min(H*.27,12),angle=Math.atan(8*q*u/L/L);
- const high=-h,offset=h*toe;
- if(v){let p=pt(u,-h,w*.42+offset*.62);
- b(...p,1.55,h+2.65,3.11+offset*1.39,P,'stone')
- defer(0,12,()=>beam(out,'base',pt(u,-.18,w*.5),pt(u,-H,w*.5+H*toe),1.53,1.38,A))
- }else{
- beam(out,'steel',pt(u-bay*.433,high*.51,w*.5+offset*.44),pt(u+bay*.433,high*.51,w*.5+offset*.44),1.16+offset*.4,h+.49,blue);
- defer(0,12,()=>beam(out,'steel',pt(u-bay*.48,1.38,w*.5),pt(u+bay*.48,1.38,w*.5),1.6,.88,Y))
- for(let i=1;i<=7;i++){
- let y=-h*i/8;
- defer(1,12,()=>beam(out,'steel',pt(u-bay*.433,y,w*.5+offset*.64+.63),pt(u+bay*.433,y,w*.5+offset*.64+.63),.23,.177,S))
- }
- for(let s of sides)for(let j=1;j<5;j++)defer(3,12,()=>beam(out,'steel',pt(u+s*j*bay*.079,-h,w*.5+offset*.64+.73),pt(u+s*j*bay*.079,0,w*.5+offset*.64+.73),.143,.173,I))
- }
- };
- if(m)for(let i=0;i<=m;i++){let u=start+bay*i;gates(u,true);if(i<m)gates(u+bay/2,false)}
- let M=Math.min(Math.ceil(L/2.65),[7,33,107,301][d]);
- for(let i=0;i<M;i++){
- const x=L*((i+.5)/M-.5);
- for(let s of sides){
- defer(1,12,()=>b(...pt(x,.59,s*w*.477),.148,.6,.156,I,'steel'));
- if(i%8===0)defer(2,24,()=>{b(...pt(x,.51,s*w*.477),.139,3.11,.143,K,'steel');b(...pt(x,3.52,s*w*.477),.44,.41,.46,cream,'glass')})
- }
- }
- if(earth){
- for(let j=1;j<7;j++){
- let y=-H*j/7;
- defer(0,8*stride+4,()=>ribbon(out,path,'base',Math.min(H*.171,6),w/2-y*toe,y-.7,y+.49,j%2?T:U))
- }
- }
- 
- if(d>=1){
- let M=Math.min(330,Math.ceil(L/1.82));
- for(let j=0;j<M;j++){
- let x=L*((j+.5)/M-.5);
- for(let s of sides){
- defer(3,12,()=>beam(out,'stone',pt(x-L*.486/M,.74,w*.477*s),pt(x+L*.486/M,.74,w*.477*s),.537,.182,shade(Q,.95+.061*sin(j*71))))
- if(d>=2){
- defer(4,12,()=>b(...pt(x,.687,s*w*.477),.069,.476,.071,I,'steel'))
- for(let k of sides)defer(5,12,()=>b(...pt(x+.54*k,.697,s*w*.477),.053,.41,.057,S,'steel'))
- }
- }
- }
- }
- if(d>1&&m){
- let h=Math.min(12,H*.27),z=w*.5+h*toe*.64+.821;
- for(let j=0;j<m;j++){
- let x=start+(j+.5)*bay;
- for(let i=0;i<=8;i++){
- let u=x+bay*(i-4)*.079;
- for(let k=1;k<8;k++)defer(4,12,()=>b(...pt(u,-h*k/8,z),.091,.094,.115,A,'steel'))
- for(let k=0;k<8;k++)defer(5,12,()=>beam(out,'steel',pt(u-.061,-h*(k+.5)/8,z),pt(u+.064,-h*(k+.5)/8,z),.068,.14,S))
- }
- for(let i=0;i<24;i++)defer(5,12,()=>b(...pt(x+(i-11.5)*bay/26,1.84,w*.5),bay/28,.11,1.21,shade(Y,.88+.087*sin(i*43)),'steel'))
- }
- }
-
- if(rock||H>7){
- let m0=Math.min(280,Math.max(12,Math.round(L/(rock?2.18:9.51))));
- for(let i=0;i<m0;i++){
- let x=(i/m0-.5)*L;
- if(m&&x>start-1.2&&x<start+m*bay+1.2)continue;
- let width=Math.max(.22,L/m0*.047);
- defer(earth?3:1,12,()=>beam(out,'base',pt(x,-.19,w*.5+.015),pt(x,-H,w*.5+H*toe+.033),width,.244,shade(crest,.8)))
- if(!earth)defer(2,12,()=>beam(out,'base',pt(x,-.22,-w*.5-.032),pt(x,-H,-upstream-.034),.211,.188,I))
- }
- }
- if(d>=2){
- let count=Math.min(301,Math.max(24,Math.ceil(L/(earth?5.46:2.82)))),rows=Math.min(61,Math.ceil(H/(rock?.52:1.97)));
- for(let j=0;j<rows;j++)for(let i=0;i<count;i++){
- let x0=L*(i/count-.5),x1=x0+L/count*.994;
- if(m&&x0>start-bay*.16&&x0<start+m*bay+bay*.22)continue;
- let y=-.26-(H-.26)*(j+.5)/rows,z=w*.5+(-y-.26)*H/(H-.26)*toe;
- let lift=earth?.21+.27*sin(j*16+i*61):.09;
- defer(6,12,()=>beam(out,'base',pt(x0,y,z+lift),pt(x1,y,z+lift),.27,(H-.26)/rows*.978,shade(crest,.919+(earth?.173:.083)*sin(j*26+i*61))))
- }
- }
- const office=(x,z,wid,dep,hgt,c=P,top=I)=>{
- let y=-H+.12;
- b(x,y,z,wid,hgt,dep,c);roof(out,x,y+hgt-.12,z,wid,dep,hgt*.12,top);
- let count=Math.min(36,Math.max(5,Math.round(wid/5)));
- for(let i=0;i<count;i++){
- let u=x+wid*((i+.5)/count-.5);
- for(let s of sides){
- defer(0,12,()=>b(u,y+hgt*.24,z+s*dep*.5,wid/count*.647,hgt*.54,.39,G,'glass'))
- defer(2,24,()=>{b(u,y+hgt*.24,z+s*(dep*.5+.19),.156,hgt*.54,.12,Q);b(u,y+hgt*.49,z+s*(dep*.5+.19),wid/count*.675,.18,.17,Q)})
- }
- }
- };
-
-for(let s of sides){let x=s*(bay*m/2+6),v=curve(x);b(x,-1.88,v,8.1,8.36,8.42,Q);b(x,6.32,v,9.51,.68,9.16,I,'roof');for(let j of sides)b(x,2.5,v+4.26+j*.04,6,.86,.25,G,'glass')}
-fill()
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

@@ -1,7 +1,7 @@
 # Royal Mail Hotel, Hungerford
 
-Royal Mail Hotel, Hungerford in . Low iron roof sweeping out above long post-supported pub verandah under trees.
+The Royal Mail Hotel at Hungerford on the Queensland border: low cream weatherboard ranges under rusty corrugated iron roofs, a post-supported verandah with green trim and the hotel name over the bar.
 
-Qualla royal-mail-hotel-hungerford-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/r4/r4y/royal_mail_hotel_hungerford/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_mail_hotel_hungerford`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/r4/r4y/royal_mail_hotel_hungerford/models/generate.mjs`, then import and rebuild runtime levels with `--ids=royal_mail_hotel_hungerford`.

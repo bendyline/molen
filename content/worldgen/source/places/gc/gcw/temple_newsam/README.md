@@ -1,11 +1,7 @@
 # Temple Newsam
 
-Temple Newsam — Red brick frontage with a prominent pale multi-story stone oriel, ornate projecting capitals and closely spaced tall window divisions.
+Temple Newsam near Leeds: a three-storey Tudor-Jacobean house of dull red brick with pale stone mullioned windows, three ranges round a court open to the park, canted bays on the wing ends, an open stone parapet and a small white cupola on the middle range.
 
-Qualla temple-newsam-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/temple_newsam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=temple_newsam`.
-
-## Exterior revision
-
-Red brick frontage with a prominent pale multi-story stone oriel, ornate projecting capitals and closely spaced tall window divisions. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcw/temple_newsam/models/generate.mjs`, then import and rebuild runtime levels with `--ids=temple_newsam`.

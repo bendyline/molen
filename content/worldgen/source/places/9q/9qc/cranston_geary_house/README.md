@@ -1,11 +1,7 @@
 # The State Architect's Only House
 
-The State Architect's Only House — 2-level study with ridge.
+Craftsman house with a dark lower storey, gray board-and-batten upper storey, broad gables with deep bracketed eaves, a porch on heavy brick piers and a brick chimney.
 
-Qualla cranston-geary-house-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/cranston_geary_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cranston_geary_house`.
-
-## Exterior revision
-
-Brown-green timber siding on the upper story, dark overhanging pitched roof with dormers and a covered porch supported by broad brick piers. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qc/cranston_geary_house/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cranston_geary_house`.

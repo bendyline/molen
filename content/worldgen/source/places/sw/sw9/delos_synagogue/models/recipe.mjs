@@ -1,327 +1,893 @@
-// Delos Synagogue — Qualla 3575
-export const site={"id":"delos_synagogue","title":"Delos Synagogue","anchor":[25.2744985,37.4048564],"heading":92,"description":"Delos Synagogue. Low stone perimeter, built-in benches around main room and series of smaller rooms along south per story.","estimates":["Story coordinate used as site control. Bearing and dimensions estimated, with no suppression of neighboring map buildings.","Exterior study only. Heights, fenestration, repeated ornament, unseen elevations and colors approximate. Ancillary structures and site furniture omitted."],"sources":[{"url":"https://qualla.com/a/delos-synagogue-wp","license":"Qualla story overlay, textual facts","date":"2026-12-28","facts":"A Hellenistic-era building in Delos, constructed between 150 and 128 BCE, that may be among the oldest surviving Jewish or Samaritan places of worship in the ancient diaspora — though scholars continue to debate exactly what it was."},{"url":"https://commons.wikimedia.org/wiki/File:Synagogue_of_Delos,_224595.jpg","license":"CC BY-SA 4.0","creator":"Zde","date":"2026-12-28","facts":"Low stone perimeter, built-in benches around main room and series of smaller rooms along south per story."}]}
-const design={"kind":"R","form":"","w":11,"d":19,"h":0.77,"rise":0,"levels":0,"marks":["-"],"colors":["b6ab96","53575a","e1d4c3","4e3026","785841"],"towers":[],"rows":3,"plan":[],"holes":[],"caps":[]}
-import {outwardRing,abox,facade,wallFace,tri,quad4,fan,lathe,fbox,rgb} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs'
-export const surfaces={
- wall:{slot:'wall',graph:'stone_ashlar',roughness:.91,metallic:0},
- roof:{slot:'roof',graph:'metal_painted',roughness:.77,metallic:.1},
- trim:{slot:'trim',graph:'concrete_plain',roughness:.78,metallic:0},
- glass:{slot:'window',graph:'window_grid',roughness:.36,metallic:.19}
-}
-// Local +Z faces the principal entrance. The skyline pass reserves the silhouette.
-// Lower priority ornament is evaluated only after the structure is complete.
-export function build(output,level){
- const {kind,form,w,d,h,rise,levels,marks,colors,plan,towers,rows}=design
- const pi=Math.PI,c=Math.cos,s=Math.sin,tau=2*pi,min=Math.min,max=Math.max,abs=Math.abs
- const [base,top,edge,deep,accent]=colors.map(hex=>rgb(hex))
- const shade=(v,k)=>v.map(x=>Math.min(1,x*k))
- const dark=shade(base,.69),light=shade(base,1.15),glass=rgb('273842'),shadow=rgb('191c20'),gold=rgb('cd9c42')
- const S=(a,b,c,d)=>[a,b,c,d][level],n=S(6,10,18,32),maxFaces=S(996,3992,15990,63990),queue=Array.from({length:12},()=>[])
- const has=m=>marks.includes(m),sides=[-1,1]
- const foot=max(-1.7,min(-.44,-h*.054)),mod=min(1.35,max(.31,h*.077))
- let count=0
- const emit=type=>(slot,material,points,...props)=>{count+=points.length-2;output[type](slot,material,points,...props)}
- const out={addTriangle:emit('addTriangle'),addQuad:emit('addQuad'),addConvexPolygon:emit('addConvexPolygon')}
- function later(priority,cost,fn){if(level===0&&priority>1||level===1&&priority>5||level===2&&priority>9)return;queue[priority].push([cost,fn])}
- function block(x,z,w,d,y,H,C=base,m='wall'){if(w>.001&&d>.001&&H>.001)abox(out,m,[x-w/2,y,z-d/2],[x+w/2,y+H,z+d/2],C)}
- function wall(F,x,y,w,h,color=base,thick=.19,offset=-.051,m='trim'){
-  if(w>.001&&h>.001&&thick>.001)fbox(out,m,F,x-w/2,x+w/2,y,y+h,offset,offset+thick,color,{bottom:true})
- }
- function rod(F,ax,ay,bx,by,w,p,t,col=edge){
-   const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)
-   if(L<.001)return
-   const u=-dy/L*w/2,v=dx/L*w/2
-   const pts=[[ax-u,ay-v],[bx-u,by-v],[bx+u,by+v],[ax+u,ay+v]]
-   const Q=pts.map(([x,y])=>F.P(x,y,p+t)),A=pts.map(([x,y])=>F.P(x,y,p))
-   quad4(out,'trim',...Q,col);quad4(out,'trim',...A.slice().reverse(),col)
-   for(let i=0;i<4;i++){let j=(i+1)%4;quad4(out,'trim',A[i],A[j],Q[j],Q[i],col)}
- }
- function lat(x,z,rings,color=base,N=n,m='wall',rot=0){
-   lathe(out,m,[x,z],rings.map(([y,r,a=r])=>[y,r,a]),N,color,{rotation:rot,capBottom:true})
- }
- function arc(F,x,y,r,kind,v,C=edge,N=S(4,6,10,16),width=.139*mod,stretch=1){
-   const pt=i=>{const u=i/N*2-1;return [x+r*s(u*pi/2),y+r*stretch*(kind==='g'?1.44*Math.sqrt(max(0,(1-abs(s(u*pi/2))**.93))):c(u*pi/2))]}
-   for(let i=0;i<N;i++)rod(F,...pt(i),...pt(i+1),width,v,width,C)
- }
- function opening(F,x,y,W,H,style='a',trim=edge,glaze=glass,priority=3,offset=.036*mod){
-   if(W<.09||H<.1)return
-   const r=W/2,g=style==='g',isFlat=style==='f',N=isFlat?1:S(2,4,8,16)
-   const fw=min(.21*mod,W*.108,H*.084),k=g?1.44:1,stretch=min(1,H*.62/(r*k))
-   const ht=isFlat?0:r*k*stretch,Y=y+H-ht
-   const rim=(i,R)=>{
-     let u=s((i/N*2-1)*pi/2),v=isFlat?0:g?k*Math.sqrt(max(0,1-abs(u)**.93)):Math.sqrt(max(0,1-u*u))
-     return [x+u*R,Y+R*stretch*v]
-   }
-   later(priority,N+2,()=>{
-     let pts=[F.P(x-r,y,offset),F.P(x+r,y,offset)]
-     for(let i=N;i>=0;i--)pts.push(F.P(...rim(i,r),offset))
-     fan(out,'glass',pts,glaze)
-   })
-   if(level>0)later(priority+2,30+N*6,()=>{
-     for(let f of sides)wall(F,x+f*(r+fw*.5),y,fw,Y-y+.01,trim,fw+offset+.035,-.012)
-     for(let i=0;i<N;i++){
-      const [a,b]=rim(i,r),[e,f]=rim(i+1,r),[A,B]=rim(i,r+fw),[E,G]=rim(i+1,r+fw)
-      let z=fw+offset
-      const t=isFlat?fw:0
-      let P=F.P(a,b,z),Q=F.P(e,f,z),R=F.P(E,G+t,z),T=F.P(A,B+t,z)
-      quad4(out,'trim',P,Q,R,T,trim)
-      quad4(out,'trim',F.P(a,b,0),F.P(e,f,0),Q,P,shade(trim,.8))
-      quad4(out,'trim',T,R,F.P(E,G+t,0),F.P(A,B+t,0),trim)
-     }
-   })
-   if(level>1)later(priority+3,12,()=>wall(F,x,y-fw*.82,W+3*fw,fw*.91,trim,fw*2+offset+.027,-.029))
-   if(level>1&&glaze===glass&&W>.65){
-    const count=style==='g'?3:1
-    later(priority+4,12*(count+1),()=>{
-     for(let i=0;i<count;i++)wall(F,x+W*((i+1)/(count+1)-.5),y,fw*.42,Y-y+ht*(i===1?.81:.28),trim,fw*.61,offset-.01)
-     wall(F,x,y+(Y-y)*.52,W,fw*.34,shade(trim,.79),fw*.56,offset-.011)
-    })
-    if(level===3&&g)later(10,132,()=>{
-      arc(F,x,Y,r*.76,'g',offset,trim,9,fw*.33,stretch)
-      for(let side of sides)rod(F,x+side*r*.52,Y-fw,x,Y+ht*.63,fw*.39,offset,fw*.54,trim)
-    })
-   }
- }
- function rose(F,x,y,R){
-  const K=S(6,10,20,32),points=Array.from({length:K},(_,i)=>F.P(x+R*c(i*tau/K),y+R*s(i*tau/K),.061))
-  later(1,K,()=>fan(out,'glass',points,deep))
-  if(level>0)for(let i=0;i<K;i++){
-   let a=tau*i/K,b=a+tau/K
-   later(2,12,()=>rod(F,x+R*c(a),y+R*s(a),x+R*c(b),y+R*s(b),.165*R,.01,.17*R,edge))
-   if(i%2===0)later(4,12,()=>rod(F,x,y,x+R*.94*c(a),y+R*.94*s(a),R*.063,.043,.081*R,edge))
-   if(level>1)for(let f of [.27,.74])later(8,12,()=>rod(F,x+R*f*c(a),y+R*f*s(a),x+R*f*c(b),y+R*f*s(b),.045*R,.08,.099*R,edge))
-  }
- }
- function faces(x,z,W,D){
-  return [[x-W/2,z+D/2,x+W/2,z+D/2],[x+W/2,z+D/2,x+W/2,z-D/2],[x+W/2,z-D/2,x-W/2,z-D/2],[x-W/2,z-D/2,x-W/2,z+D/2]].map(([a,b,u,v])=>wallFace([a,b],[u,v]))
- }
- function pitched(x,z,W,D,Y,H,roof=top,hip=0,over=.31*mod,turn=false){
-   const A=(turn?D:W)/2+over,B=(turn?W:D)/2+over,narrow=max(.035,A*.027),taper=min(.96,hip)*B
-   const layer=(a,b,y)=>[[-a,b],[a,b],[a,-b],[-a,-b]].map(([u,v])=>turn?[x+v,y,z-u]:[x+u,y,z+v])
-   let U=layer(A,B,Y-.108*mod),V=layer(A,B,Y+.071*mod),T=layer(narrow,B-taper,Y+H)
-   for(let i=0;i<4;i++){
-     let j=(i+1)%4
-     quad4(out,'roof',U[i],U[j],V[j],V[i],shade(roof,.75))
-     quad4(out,i%2===0&&hip===0?'wall':'roof',V[i],V[j],T[j],T[i],i%2===0&&hip===0?base:roof)
-   }
-   quad4(out,'roof',...U.reverse(),shade(roof,.61));quad4(out,'roof',...T,roof)
-   later(2,12,()=>block(x,z,turn?2*B-taper*2:.22*mod,turn?.22*mod:2*B-taper*2,Y+H-.03,.12*mod,shade(roof,1.17),'roof'))
-   if(level>1){
-     const bays=Math.max(2,Math.round((B-taper)*2/(level===2?3.21:1.12)))
-     for(let side of sides){
-       const F=facade([x,z],turn?[0,-1]:[1,0])
-       for(let i=0;i<bays;i++)later(9,12,()=>rod(F,side*(A-.036),Y+.114*mod,side*narrow,Y+H+.017*mod,level===2?.09:.053,(-.5+(i+.5)/bays)*(B-taper)*2,.056,shade(roof,1.23)))
-     }
-   }
- }
+// Delos Synagogue: The excavated synagogue on the east shore of Delos: low walls of thin flat stones round a main hall with benches and a marble seat, small rooms on the south side and the arched mouth of a cistern.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
- function cross(x,z,y,r){
-  block(x,z,.18*r,.18*r,y,1.82*r,accent,'trim')
-  later(0,12,()=>block(x,z,1.15*r,.169*r,y+1.19*r,.182*r,accent,'trim'))
- }
- // Curved coverings share their spring, drum and finial at every resolution.
- function dome(x,z,Y,R,shape='d',color=top,drum=.35,H=R){
-   const onion=shape==='o',bell=shape==='b',point=shape==='s',simple=shape==='p'
-   let a=Y+R*drum,steps=S(2,4,8,16),N=S(6,10,18,36)
-   if(drum>.035){
-     if(level===0&&count>670)block(x,z,1.51*R,1.51*R,Y-.05,R*drum+.074)
-     else lat(x,z,[[Y-.045,R*.853],[a+.043,R*.853]],light,N)
-     later(2,4*N,()=>lat(x,z,[[a-R*.118,R*.876],[a-.004,R*.934]],edge,N,'trim'))
-     if(level>=1)for(let i=0;i<N;i+=2){
-       const angle=tau*(i+.5)/N,q=R*.853*c(pi/N),F=facade([x+s(angle)*q,z+c(angle)*q],[c(angle),-s(angle)])
-       opening(F,0,Y+R*drum*.135,min(1.62*R/N,R*drum*.38),R*drum*.598,'a',edge,glass,4)
-     }
-   }
-   const bands=point?[[a,1.03*R],[a+H,.037*R]]:simple?[[a,R],[a+H*.62,.52*R],[a+H,.37*R]]:Array.from({length:steps+1},(_,j)=>{
-     const q=j/steps,r=onion?.79*(1-q)+.622*s(q*pi)+.097*s(q*2*pi):bell?.859*(1-q)+.127+.151*c(q*2*pi):Math.sqrt(max(.005,1-q*q))
-     return [a+H*q,max(.049,r)*R]
-   })
-   if(level===0&&count>850)return
-   lat(x,z,bands,color,N,'roof')
-   later(1,4*N,()=>lat(x,z,[[a-.081*R,1.012*R],[a+.012*R,1.033*R]],edge,N,'trim'))
-   if(!has('bare'))later(2,32,()=>lat(x,z,[[a+H-.045*R,.056*R],[a+H+.19*R,.026*R]],accent,8,'trim'))
-   if(level>=2){
-    for(let i=0;i<N;i+=2){
-      const t=tau*i/N,F=facade([x,z],[s(t),c(t)])
-      for(let j=1;j<bands.length;j++){
-        let [y1,r1]=bands[j-1],[y2,r2]=bands[j]
-        later(8,12,()=>rod(F,r1,y1,r2,y2,min(.112*R,.23*mod),-.039*R,.064*R,shade(color,1.27)))
-      }
-    }
-   }
- }
- function crest(F,y,width,aim,spacing=1.32*mod){
-   let K=max(2,Math.round(width/spacing)),q=width/K
-   for(let j=0;j<K;j++)later(1,12,()=>wall(F,(j+.5)*q,y-.027,q*.59,aim,edge,.51*mod,-.39*mod))
- }
- function tower(x,z,b,H,shape='q',bottom=foot,stone=base,roof=top){
-   const a=['r','c','u','o','m'].includes(shape),leg=H-bottom
-   if(level===0&&count>855){if(count<974)block(x,z,b,b,bottom,leg,stone);return}
-   const N=S(6,10,18,28),fs=faces(x,z,b,b),wallH=leg*.19
-   if(a){
-    lat(x,z,[[bottom,b*.5],[H,b*.5]],stone,N)
-    for(let j=0;j<N;j+=2){
-      const yaw=(j+.5)*tau/N,Y=H-wallH*.95,R=b*.5*c(pi/N),F=facade([x+s(yaw)*R,z+c(yaw)*R],[c(yaw),-s(yaw)])
-      opening(F,0,Y,min(.17*b,b*2.25/N),wallH*.58,'a',edge,shadow,3)
-      if(level>1)for(let row=1;row<=2;row++)later(7,12,()=>wall(F,0,H-leg*(.19+row*.27),min(.44,b*.058),leg*.087,shadow,.079,-.013))
-    }
-    for(let t of [.03,.71,.958])later(t>.8?2:5,4*N,()=>lat(x,z,[[bottom+leg*t,b*.515],[bottom+leg*t+.121*mod,b*.53]],edge,N,'trim'))
-    if(shape==='r')for(let j=0;j<N;j++){
-     const yaw=(j+.5)*tau/N,R=b*.5*c(pi/N),F=facade([x+s(yaw)*R,z+c(yaw)*R],[c(yaw),-s(yaw)])
-     later(1,12,()=>wall(F,0,H-.031,b*1.83/N,min(1.15,b*.18),edge,min(.71,b*.198),-min(.49,b*.123)))
-    }
-   }else{
-    block(x,z,b,b,bottom,leg,stone)
-    for(const F of fs){
-     if(shape==='q'||shape==='k')crest(F,H,b,min(.93,b*.109))
-     const nLights=shape==='k'?3:b>4.9?2:1
-     for(let i=0;i<nLights;i++){
-      const u=b*(i+1)/(nLights+1),W=b/(nLights*2.8)
-      opening(F,u,H-wallH*.98,W,wallH*.72,kind==='g'?'g':'a',edge,shadow,2)
-      if(level>1)for(let j=0;j<5;j++)later(8,12,()=>wall(F,u,H-wallH*.95+j*wallH*.083,W*.91,.097*mod,shade(edge,.52),.066,.043*mod))
-     }
-     if(shape==='k'){
-       for(let row=0;row<rows;row++)for(let i=0;i<4;i++){
-         const y=bottom+(row+.53)*leg*.79/rows
-         opening(F,b*(i+1)/5,y,b*.089,leg*.336/rows,'a',edge,glass,5)
-       }
-     }else if(level>0){
-       for(let row=1;row<4;row++)opening(F,b*.5,H-leg*(.225+row*.19),min(.89,b*.14),leg*.085,'a',edge,shadow,4)
-     }
-     for(let side of sides){
-      later(4,12,()=>wall(F,b*(.5+.439*side),bottom-.02,b*.13,leg+.04,light,.15*b,-.037*b))
-      if(level===3)for(let i=0;i<leg/.62;i+=2)later(11,12,()=>wall(F,b*(.5+.451*side),bottom+i*.62,b*.143,min(.41,leg-i*.62),edge,.17*b,-.039*b))
-     }
-    }
-    for(let ratio of [.28,.58,.77,.967])later(ratio>.77?2:6,12,()=>block(x,z,b*1.092,b*1.092,bottom+leg*ratio,.215*mod,edge,'trim'))
-   }
-   if(shape==='h'||shape==='p')pitched(x,z,b,b,H,b*(shape==='h'?.74:.43),roof,shape==='h'?.96:.54)
-   if(shape==='s'||shape==='c'||shape==='m')dome(x,z,H,b*(a?.55:.61),'s',roof,0,b*(shape==='s'?2.49:shape==='m'?1.85:1.05))
-   if(shape==='o'||shape==='u'||shape==='b')dome(x,z,H,b*.58,shape==='u'?'d':shape,roof,.15,b*.59)
-   if(shape==='m'){
-    for(let t of [.71,.87])later(2,6*N,()=>lat(x,z,[[bottom+t*leg-.17*b,b*.59],[bottom+t*leg,b*.794],[bottom+t*leg+.149*b,b*.794]],edge,N,'trim'))
-   }
-   if(has('clock')&&shape!=='m'){
-    const F=fs[0],R=.224*b,Y=H-leg*.289
-    later(2,16,()=>fan(out,'trim',Array.from({length:16},(_,i)=>F.P(.5*b+c(i*pi/8)*R,Y+s(i*pi/8)*R,.198*mod)),edge))
-    later(3,24,()=>{rod(F,b*.5,Y,b*.5+R*.55,Y-R*.21,R*.096,.203*mod,.061,deep);rod(F,b*.5,Y,b*.5-R*.36,Y+R*.647,R*.072,.222*mod,.066,deep)})
-   }
- }
- function portico(x,z,w,y,H,num=6,ped=true){
-  const span=w/num,r=.14*span
-  for(let i=0;i<num;i++){
-    let u=x-w/2+(i+.5)*span
-    lat(u,z,[[y-.03,r*1.12],[y+H,r*.91]],edge,S(4,8,12,21))
-    later(3,24,()=>{block(u,z,r*2.86,r*2.86,y,.127*H,edge);block(u,z,r*2.89,r*2.89,y+H*.88,.122*H,edge)})
-    if(level>=2)for(let f of [.069,.114,.837,.887])later(7,48,()=>lat(u,z,[[y+f*H,r*1.23],[y+f*H+.036*H,r*1.29]],light,12,'trim'))
-  }
-  block(x,z,w,span*.98,y+H-.019,.122*H,edge)
-  if(ped)pitched(x,z,w,span*.98,y+1.12*H,H*.36,top,0,.13)
-  for(let i=0;i<5;i++)later(2,12,()=>block(x,z+.172*i,w+(.06+.092*i)*span,span+.32*i,y-.09-i*.132,.232,edge))
- }
+export const site = {
+  id: 'delos_synagogue',
+  title: 'Delos Synagogue',
+  anchor: [25.2744985,37.4048564],
+  heading: 92,
+  description: 'The excavated synagogue on the east shore of Delos: low walls of thin flat stones round a main hall with benches and a marble seat, small rooms on the south side and the arched mouth of a cistern.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
 
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
 
- // Dressing in the wall frame keeps courses and cornices aligned across bays.
- function dress(F,y,H,L=F.length){
-   later(2,24,()=>{
-    wall(F,L*.5,y,L+.08,.44*mod,dark,.31*mod,-.136*mod)
-    wall(F,L*.5,y+H-.347*mod,L+.15,.246*mod,edge,.41*mod,-.196*mod)
-   })
-   for(let ratio of [.052,.112,.841,.954])later(6,12,()=>wall(F,L*.5,y+ratio*H,L+.11,.122*mod,light,.211*mod,-.081*mod))
-   if(level===3){
-    const M=max(1,Math.round(H/(.546*mod))),N=max(1,Math.round(L/(1.31*mod)))
-    for(let j=0;j<M;j++)later(10,12,()=>wall(F,L*.5,y+j*H/M,L,.032*mod,dark,.046*mod,-.029*mod))
-    for(let i=0;i<N;i++)for(let j=0;j<M;j++)later(11,12,()=>wall(F,L*(i+.76-.5*(j%2))/N,y+j*H/M,.024*mod,H/M,shade(base,.818),.043*mod,-.031*mod))
-   }
- }
- function spike(x,z,y,w,H,tint=light){
-  later(4,24,()=>{
-    block(x,z,w,w,y-.028,H*.41,tint,'trim')
-    lat(x,z,[[y+.39*H,.77*w],[y+H,.036*w]],tint,4,'trim',pi*.25)
-  })
-  later(7,12,()=>block(x,z,w*1.24,w*1.24,y+H*.385,w*.25,edge,'trim'))
- }
- function entry(F,x,W,Y,H,style='a',robes=1){
-  opening(F,x,Y,W,H,style,edge,deep,1,.089*mod)
-  let r=W/2,f=style==='g'?1.44:1,stretch=min(1,H*.62/(r*f)),y=Y+H-(style==='f'?0:r*f*stretch)
-  for(let j=0;j<robes;j++){
-    const ww=r+.29*mod*(j+1),mat=j%2?light:edge
-    later(3,24,()=>{for(let side of sides)wall(F,x+side*ww,Y,.225*mod,y-Y+.008,mat,.33*mod,-.012)})
-    if(style!=='f')later(4,12*S(3,6,10,20),()=>arc(F,x,y,ww,style,.064*mod,mat,S(3,6,10,20),.241*mod,stretch))
-    else later(4,12,()=>wall(F,x,y,2*ww+.225*mod,.21*mod,mat,.31*mod,-.018))
-  }
-  if(level>1){
-   for(let j=0;j<11;j++)later(7,12,()=>wall(F,x+W*(j-5)/11,Y,W*.08,y-Y,shade(deep,1.12+.196*(j%2)),.049*mod,.071*mod))
-   for(let j=0;j<3;j++)later(8,12,()=>wall(F,x,Y+(y-Y)*(.17+.32*j),.94*W,.079*mod,accent,.059*mod,.098*mod))
-   for(let side of sides)later(9,12,()=>wall(F,x+side*.084*W,Y+(y-Y)*.44,.06*W,.129*H,accent,.096*mod,.139*mod))
-  }
- }
+const design = {
+  front: 0,
+  tone: { wall: '8d8272', trim: 'b5ab99', base: '8d8272' },
+  mat: { wall: 'stone_drywall', base: 'stone_limestone_raw' },
+  masses: [],
+  parts: [
+    {
+      t: 'wall',
+      path: [[-7,8.5],[-7,-8.5]],
+      h: [1.9,1.4],
+      thick: 0.75,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    {
+      t: 'wall',
+      path: [[-7,-8.5],[-2,-8.5],[1.5,-8.4]],
+      h: [1.4,0.8,0.6],
+      thick: 0.75,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    {
+      t: 'wall',
+      path: [[-7,8.5],[7,8.5]],
+      h: [1.9,1.7],
+      thick: 0.75,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    {
+      t: 'wall',
+      path: [[7,8.5],[7,-3]],
+      h: [1.5,0.9],
+      thick: 0.75,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    {
+      t: 'wall',
+      path: [[1.8,-8.4],[7,-8.4]],
+      h: [0.7,0.6],
+      thick: 0.75,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    {
+      t: 'wall',
+      path: [[1.6,8.5],[1.6,2.5]],
+      h: [1.8,1.5],
+      thick: 0.75,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    {
+      t: 'wall',
+      path: [[1.6,0.8],[1.6,-5]],
+      h: [1.4,1],
+      thick: 0.75,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    {
+      t: 'wall',
+      path: [[1.6,2.6],[7,2.6]],
+      h: [1.2,1],
+      thick: 0.6,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    {
+      t: 'wall',
+      path: [[1.6,-3],[7,-3]],
+      h: [1,0.8],
+      thick: 0.6,
+      ragged: 0.35,
+      step: 0.8,
+      color: '8d8272',
+      slot: 'wall'
+    },
+    { t: 'box', at: [-6.3,0,1], size: [0.6,0.45,12], deg: 0, slot: 'wall', color: 'a59b8a', near: 1 },
+    { t: 'box', at: [-2.6,0,7.8], size: [6,0.45,0.55], deg: 0, slot: 'wall', color: 'a59b8a', near: 1 },
+    { t: 'box', at: [-6.25,0.45,0.5], size: [0.75,0.45,0.8], deg: 0, slot: 'wall', color: 'e2ddd2', near: 1 },
+    { t: 'box', at: [-6.55,0.9,0.5], size: [0.16,0.7,0.8], deg: 0, slot: 'wall', color: 'e2ddd2', near: 1 },
+    { t: 'box', at: [-6.25,0.9,0.05], size: [0.6,0.28,0.12], deg: 0, slot: 'wall', color: 'd9d3c6', near: 1 },
+    { t: 'box', at: [-6.25,0.9,0.95], size: [0.6,0.28,0.12], deg: 0, slot: 'wall', color: 'd9d3c6', near: 1 },
+    {
+      t: 'rock',
+      at: [-0.050000000000000044,-5.6],
+      y: 0,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 1,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'rock',
+      at: [-0.1375385376120204,-5.6],
+      y: 0.3635492607468353,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 2,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'rock',
+      at: [-0.38682720163547035,-5.6],
+      y: 0.67175144212722,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 3,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'rock',
+      at: [-0.7599140527801467,-5.6],
+      y: 0.8776855558857224,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 4,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'rock',
+      at: [-1.2,-5.6],
+      y: 0.95,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 5,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'rock',
+      at: [-1.6400859472198532,-5.6],
+      y: 0.8776855558857224,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 6,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'rock',
+      at: [-2.0131727983645296,-5.6],
+      y: 0.6717514421272202,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 7,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'rock',
+      at: [-2.2624614623879795,-5.6],
+      y: 0.36354926074683536,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 8,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'rock',
+      at: [-2.3499999999999996,-5.6],
+      y: 1.1634144591899854e-16,
+      w: 0.55,
+      d: 0.9,
+      h: 0.45,
+      shape: 'boulder',
+      seed: 9,
+      rough: 0.1,
+      color: 'b5ab99',
+      near: 2
+    },
+    {
+      t: 'box',
+      at: [-1.2,0.01,-5.949999999999999],
+      size: [1.8,0.7,0.12],
+      deg: 0,
+      slot: 'wall',
+      color: '1e1b17',
+      near: 1
+    },
+    { t: 'turned', at: [-4,-6], n: 10, layers: [[0,0.28],[1.5,0.24]], color: 'd8d2c4', near: 1 },
+    {
+      t: 'box',
+      at: [-6.597623914292838,0,-7.594093963314823],
+      size: [0.6410301694371878,0.2007696675326534,0.4021878762879353],
+      deg: 6.491031398294043,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.517254517282012,0,1.8222158075413741],
+      size: [0.8614356008178721,0.18954605346058778,0.7423286693600606],
+      deg: 170.3837803613319,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.118920920285825,0,4.722536674105813],
+      size: [0.5066558454216717,0.12028297827592258,0.5118615002659436],
+      deg: 31.87049091415037,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [4.20499156918609,0,0.597943406830515],
+      size: [0.8419596712766027,0.2550699245441099,0.5778776714242425],
+      deg: 72.00708817318413,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.5037320415972415,0,-6.090209848289476],
+      size: [0.40367323868147714,0.0888299492322048,0.5907911245435435],
+      deg: 22.929061000668003,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.773404136660231,0,0.48887860425230123],
+      size: [0.33277696884832203,0.10017043936074266,0.8079300072779553],
+      deg: 98.8896961784408,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.669069210658348,0,-1.6409411698770437],
+      size: [1.0144738805547702,0.16861367387166884,0.6591366212857592],
+      deg: 107.75818492647177,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.5996976754626715,0,-2.7650527259172186],
+      size: [1.1864344973985266,0.2277905677202114,0.5665591097979616],
+      deg: 62.68751230216004,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-3.005254090393546,0,-7.400602720398736],
+      size: [0.8664419020369845,0.29732273092368744,0.5312871847680245],
+      deg: 58.114318856091394,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-3.1271522826175913,0,5.274649752897513],
+      size: [0.4709098283531655,0.22214080995979757,0.797071802684605],
+      deg: 70.7363160470204,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [4.052678833274486,0,1.6644252658190322],
+      size: [1.0872436474018001,0.15430668228040761,0.6656611458471329],
+      deg: 65.06347582911303,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-4.998527607134789,0,-6.610294684120591],
+      size: [1.0187199741689117,0.2331703205747392,0.5597579081122568],
+      deg: 150.3484928097336,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.6779654325349096,0,-7.715181350575379],
+      size: [0.46577104947798464,0.23009587425277378,0.63552336282354],
+      deg: 27.347692571276657,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.19572999942848845,0,3.4352732055984774],
+      size: [0.3358181152659553,0.27434880053361355,0.46897427757222865],
+      deg: 150.20494693434097,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [6.199829201027672,0,-0.3280222156681223],
+      size: [1.1398474462050234,0.23058471213587778,0.8425187300855846],
+      deg: 78.68896452648983,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.802034907602721,0,-7.273566156287476],
+      size: [0.3660156342974005,0.25716493334489177,0.6073674388962647],
+      deg: 82.36365885583855,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.2922780609188038,0,-2.324084681609685],
+      size: [0.47486753546393823,0.20189675481146982,0.46479486283603816],
+      deg: 137.17790558802798,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.3976759856555967,0,-6.375404953200093],
+      size: [0.7820035255895943,0.11257334283207232,0.5231990326536815],
+      deg: 136.84254312740757,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-2.741028228467809,0,-0.5593161920827425],
+      size: [1.1759677311759293,0.12636081360576712,0.7032571058037025],
+      deg: 87.65317284858467,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.6957551480716813,0,-2.1294225948534082],
+      size: [0.9071877168059292,0.2765226651060035,0.5129975543650787],
+      deg: 179.96886416336935,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.375333791773456,0,-2.951561619970743],
+      size: [0.3620917397840376,0.1963239123003203,0.6208928131362856],
+      deg: 58.65311446536943,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.9456200940281247,0,0.2871761584129082],
+      size: [0.44454531257252455,0.14675005490274637,0.49047113761327743],
+      deg: 179.52295990638572,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-0.5582759141727704,0,2.7354066645425767],
+      size: [1.0863643668994143,0.28189020584425434,0.5464262483159202],
+      deg: 70.78663370142999,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.06985879515756821,0,-0.82815731727898],
+      size: [0.8152482276853399,0.29436866183503,0.7248167127719226],
+      deg: 73.34746731135411,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.5314274747536647,0,-1.573856745648131],
+      size: [0.5356692689171383,0.29838732430636294,0.729344410113685],
+      deg: 42.450234211259634,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.2796685003115176,0,-6.316988199165551],
+      size: [1.1088376851327892,0.2107714287707449,0.4556454997536007],
+      deg: 85.17430763001288,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.4698114259493575,0,7.661376885912091],
+      size: [0.567824335753836,0.18354935915374632,0.6702162645851337],
+      deg: 172.42766470295734,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.9957819242942065,0,2.796123166939301],
+      size: [0.8873662546218215,0.24246790485571507,0.7356643000085206],
+      deg: 47.96707296183663,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [3.8569864364606268,0,-1.0048029166668666],
+      size: [0.31560260137338314,0.16138075793226286,0.32199609329551276],
+      deg: 131.50200530490932,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.7748983714612656,0,-1.5552373945504598],
+      size: [1.0382874257109536,0.10365340364335729,0.2575137288344622],
+      deg: 84.97215624198883,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-6.08446966553315,0,-1.553537715949834],
+      size: [0.8451529517514411,0.17427246558213255,0.8427155606414729],
+      deg: 171.1283103707844,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.7242427967136003,0,6.48325377632084],
+      size: [0.9775997976202517,0.25595076976155434,0.7534201339368802],
+      deg: 114.65732314375104,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [4.079538981746667,0,4.862625716655806],
+      size: [0.6459611156703723,0.2189595953649653,0.7788708153780879],
+      deg: 99.53821785726502,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.219314682772064,0,7.4886383635404705],
+      size: [1.061904901388057,0.11316564266251664,0.6726078970463052],
+      deg: 171.27769717540485,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.045471315479591,0,2.468362746047024],
+      size: [0.6247128456946056,0.2630394107024369,0.4773882068821174],
+      deg: 94.07792032420538,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-3.1088281458750497,0,-5.423815420560453],
+      size: [0.4088002485264094,0.2525232625997268,0.8458395825679599],
+      deg: 82.7592659102563,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.1013087302918114,0,-3.994945472103984],
+      size: [0.3535190820943187,0.17660756336367112,0.4772294178731876],
+      deg: 13.44785839945444,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.0647821062546132,0,-0.008654762063480703],
+      size: [0.667842037448586,0.13405238627179172,0.4639711000090331],
+      deg: 123.68335554547764,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [1.184821208466226,0,-6.6787264340923755],
+      size: [1.123771249281136,0.1834945188572139,0.5564866359841483],
+      deg: 36.26729567361404,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.8745183283810123,0,4.085399879182409],
+      size: [1.1615120298049935,0.1368785390615829,0.40710729461028583],
+      deg: 150.69015452204744,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-2.9753495162238126,0,-6.180992937731087],
+      size: [0.9779078748905603,0.20164858093562005,0.4891812317255797],
+      deg: 155.6884835454116,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [6.331816167073239,0,0.5264484847553295],
+      size: [0.751107184659274,0.1187328500574142,0.2582115862556787],
+      deg: 3.6390597576457355,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [3.7896720951374956,0,3.6592763344101957],
+      size: [0.6069760743095428,0.21368200278546756,0.6684204055082148],
+      deg: 117.52661296982627,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.9175068171310734,0,-4.197484215813448],
+      size: [0.5746566463143828,0.09326223698130913,0.3547734859887387],
+      deg: 158.3937038194359,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.9518735056518919,0,-0.31756425291186385],
+      size: [1.1267400737045055,0.28054680595199893,0.7686390052170674],
+      deg: 169.72820497570942,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.275675294862909,0,4.696582740497115],
+      size: [1.1699692238448045,0.1222265945757863,0.8019319142922442],
+      deg: 95.90505292448451,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [4.856463466145314,0,-7.537605449341985],
+      size: [0.9449182261456355,0.18770878059217183,0.5267511253602575],
+      deg: 46.849178954423024,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.1622829542319684,0,1.83077360402363],
+      size: [0.851922908915171,0.26781403355664296,0.3330781449950664],
+      deg: 28.314879624319673,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [4.266668702320507,0,-6.908024362711247],
+      size: [0.34694264505381817,0.2181197692165709,0.6835306079283034],
+      deg: 164.67823529833845,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.6792849938754388,0,-2.5974449266667685],
+      size: [0.34180036002853903,0.21167024436018905,0.25490080462996884],
+      deg: 50.34702476595855,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-6.420682292534356,0,-2.917928030210514],
+      size: [0.6590772891692246,0.20515532752739052,0.42888114414125733],
+      deg: 136.6168746336442,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-3.680455705095295,0,-2.6897400443860047],
+      size: [0.38657291274823846,0.23423089235752398,0.5734759624691103],
+      deg: 18.15036550078092,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [3.1674845858325646,0,0.3799201065580924],
+      size: [0.8240942393541775,0.11712642405048312,0.42402459037211937],
+      deg: 129.3871152630947,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-4.455276698924264,0,4.563055975624852],
+      size: [0.9346002558873037,0.2575890594895878,0.8481532040974838],
+      deg: 48.27037992340996,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.113139331579738,0,-5.494237406875117],
+      size: [0.4322945240569741,0.19588275736006105,0.7995535014893642],
+      deg: 163.7098595237871,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.984661194581847,0,0.2432694995045992],
+      size: [0.335464397275571,0.14114166923851784,0.8173678866435624],
+      deg: 165.6212455060432,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.0066305283487917,0,4.800860656798287],
+      size: [0.7536595579952279,0.2648467440832624,0.5206212928847509],
+      deg: 99.62085420248138,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [4.231082614339462,0,4.127877822205367],
+      size: [0.8198938765655708,0.24044928473441363,0.6076232671540338],
+      deg: 112.27531735425598,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.3743566481277139,0,1.4397756575791991],
+      size: [1.104908077514222,0.1264588132623857,0.39529409340829313],
+      deg: 167.34837395481225,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [2.5022109588152777,0,-0.6550487171183565],
+      size: [0.6710368907875552,0.2797168473525517,0.5256003300080077],
+      deg: 4.423933375824212,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.643128518314626,0,-2.498190683544702],
+      size: [0.5761414686106804,0.2534731630391782,0.586685089458099],
+      deg: 19.889556681685875,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-4.856195733070464,0,-3.0081038973331937],
+      size: [0.9073761105571763,0.170515366201529,0.8275265884481028],
+      deg: 86.81161417943035,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [3.871964336965217,0,0.12680166593138154],
+      size: [0.9275024611165292,0.13716675201298983,0.41800295178219815],
+      deg: 7.683181021215013,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-1.3769489388805578,0,-3.3706857764025617],
+      size: [1.0247337751205703,0.08013651034801104,0.507262051877222],
+      deg: 60.991770141288534,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [5.769922739998401,0,-6.4345561780196405],
+      size: [0.660805276343974,0.26437943655270124,0.7005185670454607],
+      deg: 139.66689991749215,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-6.483626358715643,0,-5.222073859172907],
+      size: [0.33401149955299286,0.11208895241473288,0.5200633665873033],
+      deg: 166.50066984188774,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [0.4955890578662929,0,0.20035825306566402],
+      size: [1.1674402091966198,0.2920790142994742,0.7736181761713783],
+      deg: 75.20607370659992,
+      slot: 'wall',
+      color: 'c2b9a7',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-4.511408966179662,0,-2.9702964625183013],
+      size: [0.6502886880889016,0.17826195137494336,0.7098638872894756],
+      deg: 99.7061022649082,
+      slot: 'wall',
+      color: '857a69',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [3.700456196209627,0,-5.857830672458666],
+      size: [0.49349369927937803,0.1652142594127051,0.839248952730209],
+      deg: 152.1445609871971,
+      slot: 'wall',
+      color: 'b0a593',
+      near: 1
+    },
+    {
+      t: 'box',
+      at: [-5.599989133048798,0,-3.6574050316854407],
+      size: [0.8621418260327269,0.23098603227687348,0.6379394838530288],
+      deg: 149.67153535674865,
+      slot: 'wall',
+      color: '9c917f',
+      near: 1
+    },
+    { t: 'rock', at: [3,-9.1], w: 1.4, d: 1, h: 0.6, shape: 'boulder', seed: 23, rough: 0.12, color: '9a907e', near: 1 },
+    { t: 'rock', at: [-5,-9.1], w: 1.4, d: 1, h: 0.6, shape: 'boulder', seed: 15, rough: 0.12, color: '9a907e', near: 1 },
+    { t: 'rock', at: [5.5,-6], w: 1.4, d: 1, h: 0.6, shape: 'boulder', seed: 26, rough: 0.12, color: '9a907e', near: 1 },
+    { t: 'rock', at: [7.2,4], w: 1.4, d: 1, h: 0.6, shape: 'boulder', seed: 27, rough: 0.12, color: '9a907e', near: 1 },
+    { t: 'rock', at: [0,-9.1], w: 1.4, d: 1, h: 0.6, shape: 'boulder', seed: 20, rough: 0.12, color: '9a907e', near: 1 }
+  ],
+  bury: 0.9
+};
 
- // Three-dimensional arch rings with real openings in surviving ruined arcades.
- function arcade(F,x,spring,r,depth,point,priority){
-   const N=S(4,6,12,24)
-   const size=min(r*.34,.61*mod)
-   const p=(i,width,z)=>{
-    const u=i*tau/(2*N)
-    return F.P(x-c(u)*width,spring+width*(point?1.37*Math.sqrt(max(0,1-abs(c(u)))):s(u)),z)
-   }
-   for(let i=0;i<N;i++){
-     const A=p(i,r,.013),B=p(i,r+size,.013),C=p(i+1,r+size,.013),D=p(i+1,r,.013)
-     const E=p(i,r,-depth),K=p(i,r+size,-depth),G=p(i+1,r+size,-depth),J=p(i+1,r,-depth)
-     later(priority,8,()=>{
-       const stone=shade(base,1+.088*c(3*i))
-       quad4(out,'wall',D,C,B,A,stone)
-       quad4(out,'wall',E,K,G,J,stone)
-       quad4(out,'wall',C,G,K,B,light)
-       quad4(out,'wall',A,E,J,D,dark)
-     })
-     if(level>1)later(6,12,()=>{const u=i*tau/(2*N);rod(F,x-c(u)*r,spring+r*(point?1.37*Math.sqrt(max(0,1-abs(c(u)))):s(u)),x-c(u)*(r+size),spring+(r+size)*(point?1.37*Math.sqrt(max(0,1-abs(c(u)))):s(u)),.028*mod,-.033,.077,dark)})
-   }
- }
-
- // Individual wall lengths in the local site frame, from OSM linework,
- // open architectural photographs and the surviving-room descriptions.
- function ruin(x,z,X,Z,H,depth=.789,surface=base,bottom=foot,jagged=.169,immediate=true){
-   const f=wallFace([x,z],[X,Z]),L=f.length
-   const q=()=>wall(f,L*.5,bottom,L,H-bottom,surface,depth,-depth*.5,'wall')
-   if(immediate)q();else later(2,12,q)
-   const M=max(1,Math.round(L/.52)),N=max(1,Math.round((H-max(0,bottom))/.327))
-   for(let i=0;i<M;i++){
-     const shadeFactor=.92+.175*c(i*2.77+x)
-     if(jagged>0)later(2,12,()=>wall(f,(i+.5)*L/M,H-.067,L/M-.015,.079+jagged*(1.007+c(4.121*i+z)),shade(surface,shadeFactor),depth*.91,-depth*.446))
-     for(let j=0;j<N;j++)for(let v of sides){
-       if(level<2)continue
-       const y=max(0,bottom),D=(H-y)/N
-       later(7,12,()=>wall(f,(i+.5)*L/M,y+j*D,L/M-.016,D-.014,shade(surface,.994+.111*c((i+1)*(j+.64)*2.71+j*1.72+z)),.146,depth*v*.5-.077))
-     }
-   }
- }
- function support(F,x,Y,R,thick,style=true){
-   arcade(F,x,Y,R,thick,style,0)
-   for(let side of sides){
-    later(2,12,()=>wall(F,x+side*(R+.142),foot+.086,.296,Y-foot-.058,edge,thick+.218,-thick-.073))
-    later(4,12,()=>wall(F,x+side*(R+.109),Y-.133,.44,.191,light,thick+.293,-thick-.107))
-   }
- }
-
-
-
- // Turned local frame. Southern subsidiary rooms divide a stone bench-lined hall.
- const ends=[[-6.7,-8,3.12,-8,.752],[-6.7,-8,-6.7,8,.68],[-6.7,8,-4.6,8,.756],[-3.4,8,3.2,8,1.106],[3.2,8,3.2,6,.613],[3.2,4.5,3.2,-8,.912],[3.2,8,7,8,.727],[7,8,7,-8,.81],[7,-8,3.2,-8,1.09],[3.2,-3,7,-3,.571],[3.2,2,7,2,.843]]
- for(let a of ends)ruin(...a,.623,base,foot,.075)
- for(let a of [[-5.953,-7,-5.953,7],[-5.85,-7.184,2.29,-7.184],[-3.29,7.136,2.23,7.136]])ruin(...a,.424,.704,light,foot,.013)
- for(let k=0;k<4;k++){
-   let z=(k-1.5)*3.929
-   lat(-1.613,z,[[foot,.477],[.285,.46],[.326,.39],[.79+.289*c(k*7),.371]],edge,n)
- }
- for(let i=0;i<29;i++)later(5,6*n,()=>lat(5.65*s(i*2.791),7.4*c(i*7.931),[[foot,.27,.456],[.118,.269,.356],[.32,.086,.134]],shade(base,.834+.166*s(i)),n))
-
-
- for(let q of queue)for(let [price,draw] of q)if(count+price<=maxFaces)draw()
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

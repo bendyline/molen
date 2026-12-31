@@ -1,11 +1,7 @@
 # Dunrobin Castle
 
-Dunrobin Castle — White Scots baronial chateau with steep French roofs and clustered conical turrets.
+Dunrobin Castle above its formal garden and the sea: pale stone ranges in French chateau style with steep slate roofs, dormers, many slender round turrets with needle spires, a great square tower and a domed clock tower on the entrance side.
 
-Qualla dunrobin-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfm/dunrobin_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dunrobin_castle`.
-
-## Exterior revision
-
-White elevations, dark slate spires and slender gabled projections with prominent dark glazing. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfm/dunrobin_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dunrobin_castle`.

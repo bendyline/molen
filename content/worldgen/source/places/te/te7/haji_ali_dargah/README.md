@@ -1,11 +1,7 @@
 # Haji Ali Dargah
 
-Haji Ali Dargah — White island shrine with central marble dome, minaret and a sheltered court gallery.
+The Haji Ali Dargah on a rocky islet off Worli in Mumbai, reached by a causeway at low tide. A tall gate with small domes stands in the long low front; behind it are the white tomb with its ribbed dome and the slender minaret.
 
-Qualla haji-ali-dargah-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/te/te7/haji_ali_dargah/models/generate.mjs`, then import and rebuild runtime levels with `--ids=haji_ali_dargah`.
-
-## Exterior revision
-
-A deep white arch between narrow polygonal uprights is crowned by three small, open, domed kiosks. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/te/te7/haji_ali_dargah/models/generate.mjs`, then import and rebuild runtime levels with `--ids=haji_ali_dargah`.

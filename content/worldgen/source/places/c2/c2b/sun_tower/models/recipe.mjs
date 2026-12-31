@@ -1,133 +1,333 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Sun Tower: Beaux-Arts newspaper tower of 1912 in Vancouver, 82 m: a hexagonal brown shaft on an eight-storey corner block with a tall arcade, under a steep green dome with dormers and an open lantern.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "sun_tower",
-  "title": "Sun Tower",
-  "description": "Vancouver newspaper offices with an angled podium, rising hexagonal tower and domed copper roof.",
-  "anchor": [
-    -123.10806885,
-    49.2808383
-  ],
-  "heading": 0,
-  "estimates": [
-    "Offset from the story by -5 m east and 18 m south using the mapped reference. Local X heads 0 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/sun-tower-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Sun Tower article coordinate -123.108,49.281. 82 m Beaux-Arts domed hexagonal tower above a mapped 33.9 m office range."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=2065091",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Sun Tower."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/299782907",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184671871739, building bounds -30, -4, 15, 41 m in local east and south offsets from story."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/535102785",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 35184907191617, building_part bounds -7, -3, 15, 41 m in local east and south offsets from story. Height 33.9 m."
-    }
-  ]
+export const site = {
+  id: 'sun_tower',
+  title: 'Sun Tower',
+  anchor: [-123.1084612,49.2809652],
+  heading: -0.768946,
+  description: 'Beaux-Arts newspaper tower of 1912 in Vancouver, 82 m: a hexagonal brown shaft on an eight-storey corner block with a tall arcade, under a steep green dome with dormers and an open lantern.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('975941'),fascia=C('62867b'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:Math.min(w,t)*.27,w>=t);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<=N;i++)orn(2,24,()=>{let u=dx*i-span*.5;edge(u,h-.572,.39,.211,.168,stoneBand);edge(u,.141,.462,.48,.159,reveal)});
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(8,0,22,41,34,8,B,I);hall(-11,4,16,29,31,8,Q);const copper=C('779686');l(2,-10,[[32,10],[63,10],[64,11.2],[65,10],[69,9.11]],Q,'stone',6,.524);l(2,-10,[[68,9.68],[72,9.34],[76,7.41],[79,4.36],[81.9,.47]],copper,'roof',d?24:10);for(let i=0;i<6;i++){let a=i*tau/6,x=cos(a),z=sin(a);f(2+8.68*x+3.4*z,55,-10+8.68*z-3.4*x,2+8.68*x-3.4*z,55,-10+8.68*z+3.4*x,.35,16.2,G,'glass');if(d)for(let j=0;j<7;j++)f(2+8.68*x+4*z,46.89+j*2.81,-10+8.68*z-4*x,2+8.68*x-4*z,46.89+j*2.81,-10+8.68*z+4*x,.6,.51,P)}
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [{"ring":[[10.57,14.29],[5.8,-21.74],[-12.96,-12],[-12.98,14.31]]}],
+  parts: [],
+  ground: {
+    x: -17.9,
+    z: -27.1,
+    step: 6,
+    nx: 7,
+    h: [0.2,-0.2,-0.2,-0.3,-0.3,-0.5,-0.6,0.4,0,-0.3,-0.3,-0.4,-0.4,-0.6,0.6,0.2,-0.1,-0.4,-0.4,-0.4,-0.6,1,0.4,0.1,-0.2,-0.4,-0.5,-0.5,1.3,0.8,0.3,-0.1,-0.3,-0.4,-0.6,1.7,1.1,0.5,0,-0.2,-0.5,-0.7,1.9,1.3,0.6,0.1,-0.3,-0.6,-0.8,2,1.4,0.7,0.2,-0.4,-0.7,-1,2.2,1.5,0.8,0.1,-0.4,-0.8,-1.1]
+  }
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+const design = {
+  front: 2,
+  tone: {
+    wall: '94806c',
+    trim: 'a8957f',
+    roof: '8d8880',
+    roof2: '6fae9a',
+    base: 'a39480',
+    glass: '3f454c',
+    door: '4c3b30',
+    gold: 'c9a94b'
+  },
+  mat: { wall: 'brick', trim: 'stone_sandstone', roof: 'gravel', roof2: 'metal_copper', base: 'stone_granite' },
+  masses: [
+    {
+      of: 'plan',
+      h: 33,
+      floors: [6.4,3.9,3.9,3.9,3.9,6.6,4.4],
+      face: {
+        bay: 4.4,
+        w: 2.9,
+        h: 0.56,
+        sillAt: 0.22,
+        lights: [2,1],
+        surround: 'none',
+        rows: {
+          "0": { w: 3.2, h: 0.7, sillAt: 0.1, lights: [3,2] },
+          "5": { w: 3, h: 0.8, sillAt: 0.06, head: 'round', lights: [3,3], surround: 'arch' },
+          "6": { h: 0.5, sillAt: 0.24 }
+        }
+      },
+      faces: { "3": 'blank' },
+      base: { h: 1.2 },
+      courses: [1,5,6],
+      cornice: 'classical',
+      corniceScale: 1.6,
+      pilasters: { bay: 4.4, w: 0.9, d: 0.18, edges: [0,1,2] },
+      roof: { type: 'flat', parapet: 0.9 }
+    },
+    {
+      of: { ring: [[-5.039,2.158],[-12.9,-2.622],[-12.691,-11.82],[-4.621,-16.238],[3.24,-11.458],[3.031,-2.26]] },
+      y: 0.02,
+      h: 60,
+      floors: [6.4,3.9,3.9,3.9,3.9,6.6,4.4,3.35,3.35,3.35,3.35,3.35,3.35,3.35,3.35],
+      face: {
+        bay: 4,
+        n: 2,
+        w: 2.6,
+        h: 0.58,
+        sillAt: 0.2,
+        lights: [2,1],
+        edge: 0.7,
+        surround: 'none',
+        rows: {
+          "0": { w: 3, h: 0.72, sillAt: 0.08, lights: [3,2] },
+          "5": { w: 2.9, h: 0.8, sillAt: 0.06, head: 'round', lights: [3,3], surround: 'arch' }
+        }
+      },
+      base: { h: 1.2 },
+      courses: [1,5,6,13],
+      cornice: 'classical',
+      corniceScale: 1.5,
+      pilasters: { bay: 4.1, w: 0.75, d: 0.16 },
+      roof: { type: 'flat', parapet: 0.4 }
+    }
+  ],
+  parts: [
+    {
+      t: 'turned',
+      slot: 'roof2',
+      color: '6fae9a',
+      n: 6,
+      deg: 31.3,
+      at: [-4.83,-7.04],
+      layers: [[60,8.9],[60.5,9.1],[62.6,8.75],[64.8,8.15],[67,7],[69,5.5],[70.6,3.9],[71.6,2.9],[71.8,3.3],[72.2,3.3]]
+    },
+    {
+      near: 1,
+      t: 'rods',
+      slot: 'roof2',
+      color: 'a3d3c2',
+      lines: [
+        [[-5.038,60.6,2.108],[-5.016,64.8,1.158],0.17],
+        [[-5.016,64.8,1.158],[-4.956,69,-1.491],0.17],
+        [[-4.956,69,-1.491],[-4.897,71.6,-4.091],0.17],
+        [[-12.856,60.6,-2.646],[-12.023,64.8,-3.102],0.17],
+        [[-12.023,64.8,-3.102],[-9.698,69,-4.375],0.17],
+        [[-9.698,69,-4.375],[-7.418,71.6,-5.623],0.17],
+        [[-12.648,60.6,-11.794],[-11.837,64.8,-11.3],0.17],
+        [[-11.837,64.8,-11.3],[-9.572,69,-9.923],0.17],
+        [[-9.572,69,-9.923],[-7.351,71.6,-8.573],0.17],
+        [[-4.622,60.6,-16.188],[-4.644,64.8,-15.238],0.17],
+        [[-4.644,64.8,-15.238],[-4.704,69,-12.589],0.17],
+        [[-4.704,69,-12.589],[-4.763,71.6,-9.989],0.17],
+        [[3.196,60.6,-11.434],[2.363,64.8,-10.978],0.17],
+        [[2.363,64.8,-10.978],[0.038,69,-9.705],0.17],
+        [[0.038,69,-9.705],[-2.242,71.6,-8.457],0.17],
+        [[2.988,60.6,-2.286],[2.177,64.8,-2.78],0.17],
+        [[2.177,64.8,-2.78],[-0.088,69,-4.157],0.17],
+        [[-0.088,69,-4.157],[-2.309,71.6,-5.507],0.17]
+      ]
+    },
+    { t: 'turned', slot: 'glass', color: '56706a', n: 6, at: [-4.83,-7.04], layers: [[72,1.25],[77.2,1.25]] },
+    {
+      near: 1,
+      t: 'rods',
+      slot: 'roof2',
+      color: 'a3d3c2',
+      lines: [
+        [[-3.121,72.1,-6.332],[-3.121,77,-6.332],0.24],
+        [[-4.122,72.1,-5.331],[-4.122,77,-5.331],0.24],
+        [[-5.538,72.1,-5.331],[-5.538,77,-5.331],0.24],
+        [[-6.539,72.1,-6.332],[-6.539,77,-6.332],0.24],
+        [[-6.539,72.1,-7.748],[-6.539,77,-7.748],0.24],
+        [[-5.538,72.1,-8.749],[-5.538,77,-8.749],0.24],
+        [[-4.122,72.1,-8.749],[-4.122,77,-8.749],0.24],
+        [[-3.121,72.1,-7.748],[-3.121,77,-7.748],0.24]
+      ]
+    },
+    {
+      t: 'turned',
+      slot: 'roof2',
+      color: '6fae9a',
+      n: 8,
+      deg: 22.5,
+      at: [-4.83,-7.04],
+      layers: [[76.6,1.9],[77,2.5],[77.4,2.5],[77.6,2.1],[78.9,2],[80,1.4],[80.6,0.6],[81,0.3],[82,0.05]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      slot: 'roof2',
+      color: 'a3d3c2',
+      at: [[-10.253,60.9,-1.97,1.7,2.5,1.7,31.3],[-6.836,60.9,0.108,1.7,2.5,1.7,31.3],[-10.279,63.4,-1.927,2.1,0.35,2,31.3],[-6.862,63.4,0.151,2.1,0.35,2,31.3]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      slot: 'roof2',
+      color: 'a3d3c2',
+      at: [[-11.933,60.9,-9.202,1.7,2.5,1.7,91.3],[-12.024,60.9,-5.203,1.7,2.5,1.7,91.3],[-11.983,63.4,-9.203,2.1,0.35,2,91.3],[-12.074,63.4,-5.204,2.1,0.35,2,91.3]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      slot: 'roof2',
+      color: 'a3d3c2',
+      at: [[-6.509,60.9,-14.272,1.7,2.5,1.7,151.3],[-10.018,60.9,-12.351,1.7,2.5,1.7,151.3],[-6.533,63.4,-14.316,2.1,0.35,2,151.3],[-10.042,63.4,-12.395,2.1,0.35,2,151.3]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      slot: 'roof2',
+      color: 'a3d3c2',
+      at: [[0.593,60.9,-12.11,1.7,2.5,1.7,211.3],[-2.824,60.9,-14.188,1.7,2.5,1.7,211.3],[0.619,63.4,-12.153,2.1,0.35,2,211.3],[-2.798,63.4,-14.231,2.1,0.35,2,211.3]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      slot: 'roof2',
+      color: 'a3d3c2',
+      at: [[2.273,60.9,-4.878,1.7,2.5,1.7,271.3],[2.364,60.9,-8.877,1.7,2.5,1.7,271.3],[2.323,63.4,-4.877,2.1,0.35,2,271.3],[2.414,63.4,-8.876,2.1,0.35,2,271.3]]
+    },
+    {
+      near: 1,
+      t: 'boxes',
+      slot: 'roof2',
+      color: 'a3d3c2',
+      at: [[-3.151,60.9,0.192,1.7,2.5,1.7,331.3],[0.358,60.9,-1.729,1.7,2.5,1.7,331.3],[-3.127,63.4,0.236,2.1,0.35,2,331.3],[0.382,63.4,-1.685,2.1,0.35,2,331.3]]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'glass',
+      faces: [
+        [[-11.143,61.3,-1.469],[-10.289,61.3,-0.949],[-10.289,63.1,-0.949],[-11.143,63.1,-1.469]],
+        [[-7.725,61.3,0.609],[-6.871,61.3,1.129],[-6.871,63.1,1.129],[-7.725,63.1,0.609]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'glass',
+      faces: [
+        [[-12.811,61.3,-9.722],[-12.834,61.3,-8.722],[-12.834,63.1,-8.722],[-12.811,63.1,-9.722]],
+        [[-12.902,61.3,-5.723],[-12.925,61.3,-4.723],[-12.925,63.1,-4.723],[-12.902,63.1,-5.723]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'glass',
+      faces: [
+        [[-6.498,61.3,-15.293],[-7.375,61.3,-14.813],[-7.375,63.1,-14.813],[-6.498,63.1,-15.293]],
+        [[-10.007,61.3,-13.372],[-10.884,61.3,-12.892],[-10.884,63.1,-12.892],[-10.007,63.1,-13.372]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'glass',
+      faces: [
+        [[1.483,61.3,-12.611],[0.629,61.3,-13.131],[0.629,63.1,-13.131],[1.483,63.1,-12.611]],
+        [[-1.935,61.3,-14.689],[-2.789,61.3,-15.209],[-2.789,63.1,-15.209],[-1.935,63.1,-14.689]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'glass',
+      faces: [
+        [[3.151,61.3,-4.358],[3.174,61.3,-5.358],[3.174,63.1,-5.358],[3.151,63.1,-4.358]],
+        [[3.242,61.3,-8.357],[3.265,61.3,-9.357],[3.265,63.1,-9.357],[3.242,63.1,-8.357]]
+      ]
+    },
+    {
+      near: 1,
+      t: 'sheet',
+      slot: 'glass',
+      faces: [
+        [[-3.162,61.3,1.213],[-2.285,61.3,0.733],[-2.285,63.1,0.733],[-3.162,63.1,1.213]],
+        [[0.347,61.3,-0.708],[1.224,61.3,-1.188],[1.224,63.1,-1.188],[0.347,63.1,-0.708]]
+      ]
+    },
+    { near: 2, t: 'boxes', slot: 'roof2', color: 'a3d3c2', at: [[-7.635,66,-2.426,1.5,1.6,1.8,31.3]] },
+    {
+      near: 2,
+      t: 'sheet',
+      slot: 'glass',
+      color: '3f454c',
+      faces: [
+        [[-7.697,66.8,-1.363],[-7.778,67.094,-1.413],[-7.992,67.276,-1.542],[-8.256,67.276,-1.703],[-8.469,67.094,-1.833],[-8.551,66.8,-1.882],[-8.469,66.506,-1.833],[-8.256,66.324,-1.703],[-7.992,66.324,-1.542],[-7.778,66.506,-1.413]]
+      ]
+    },
+    { near: 2, t: 'boxes', slot: 'roof2', color: 'a3d3c2', at: [[-10.229,66,-7.163,1.5,1.6,1.8,91.3]] },
+    {
+      near: 2,
+      t: 'sheet',
+      slot: 'glass',
+      color: '3f454c',
+      faces: [
+        [[-11.18,66.8,-6.684],[-11.178,67.094,-6.779],[-11.172,67.276,-7.029],[-11.165,67.276,-7.338],[-11.159,67.094,-7.588],[-11.157,66.8,-7.684],[-11.159,66.506,-7.588],[-11.165,66.324,-7.338],[-11.172,66.324,-7.029],[-11.178,66.506,-6.779]]
+      ]
+    },
+    { near: 2, t: 'boxes', slot: 'roof2', color: 'a3d3c2', at: [[-7.423,66,-11.777,1.5,1.6,1.8,151.3]] },
+    {
+      near: 2,
+      t: 'sheet',
+      slot: 'glass',
+      color: '3f454c',
+      faces: [
+        [[-8.313,66.8,-12.361],[-8.229,67.094,-12.407],[-8.01,67.276,-12.527],[-7.739,67.276,-12.675],[-7.52,67.094,-12.795],[-7.436,66.8,-12.841],[-7.52,66.506,-12.795],[-7.739,66.324,-12.675],[-8.01,66.324,-12.527],[-8.229,66.506,-12.407]]
+      ]
+    },
+    { near: 2, t: 'boxes', slot: 'roof2', color: 'a3d3c2', at: [[-2.025,66,-11.654,1.5,1.6,1.8,211.3]] },
+    {
+      near: 2,
+      t: 'sheet',
+      slot: 'glass',
+      color: '3f454c',
+      faces: [
+        [[-1.963,66.8,-12.717],[-1.882,67.094,-12.667],[-1.668,67.276,-12.538],[-1.404,67.276,-12.377],[-1.191,67.094,-12.247],[-1.109,66.8,-12.198],[-1.191,66.506,-12.247],[-1.404,66.324,-12.377],[-1.668,66.324,-12.538],[-1.882,66.506,-12.667]]
+      ]
+    },
+    { near: 2, t: 'boxes', slot: 'roof2', color: 'a3d3c2', at: [[0.569,66,-6.917,1.5,1.6,1.8,271.3]] },
+    {
+      near: 2,
+      t: 'sheet',
+      slot: 'glass',
+      color: '3f454c',
+      faces: [
+        [[1.52,66.8,-7.396],[1.518,67.094,-7.301],[1.512,67.276,-7.051],[1.505,67.276,-6.742],[1.499,67.094,-6.492],[1.497,66.8,-6.396],[1.499,66.506,-6.492],[1.505,66.324,-6.742],[1.512,66.324,-7.051],[1.518,66.506,-7.301]]
+      ]
+    },
+    { near: 2, t: 'boxes', slot: 'roof2', color: 'a3d3c2', at: [[-2.237,66,-2.303,1.5,1.6,1.8,331.3]] },
+    {
+      near: 2,
+      t: 'sheet',
+      slot: 'glass',
+      color: '3f454c',
+      faces: [
+        [[-1.347,66.8,-1.719],[-1.431,67.094,-1.673],[-1.65,67.276,-1.553],[-1.921,67.276,-1.405],[-2.14,67.094,-1.285],[-2.224,66.8,-1.239],[-2.14,66.506,-1.285],[-1.921,66.324,-1.405],[-1.65,66.324,-1.553],[-1.431,66.506,-1.673]]
+      ]
+    },
+    {
+      near: 2,
+      t: 'boxes',
+      slot: 'trim',
+      color: 'b5a28b',
+      at: [[1.879,28.6,-20.071,0.7,3.4,0.6,152.7],[-1.881,28.6,-18.131,0.7,3.4,0.6,152.7],[-5.641,28.6,-16.191,0.7,3.4,0.6,152.7],[-9.401,28.6,-14.251,0.7,3.4,0.6,152.7],[-13.35,28.6,-7.617,0.7,3.4,0.6,90],[-13.35,28.6,-3.233,0.7,3.4,0.6,90],[-13.35,28.6,1.15,0.7,3.4,0.6,90],[-13.35,28.6,5.533,0.7,3.4,0.6,90],[-13.35,28.6,9.917,0.7,3.4,0.6,90],[10.347,28.6,9.754,0.7,3.4,0.6,262.4],[9.747,28.6,5.254,0.7,3.4,0.6,262.4],[9.147,28.6,0.754,0.7,3.4,0.6,262.4],[8.547,28.6,-3.746,0.7,3.4,0.6,262.4],[7.947,28.6,-8.246,0.7,3.4,0.6,262.4],[7.347,28.6,-12.746,0.7,3.4,0.6,262.4],[6.747,28.6,-17.246,0.7,3.4,0.6,262.4]]
+    },
+    { near: 1, t: 'boxes', slot: 'wall', at: [[3.2,33,7,5,4,5],[-7,33,9.5,6,3.2,5]] },
+    { near: 1, t: 'chimneys', at: [[5.5,-2,41,1.6,1.6]] },
+    { near: 1, t: 'window', mass: 1, edge: 0, y: 0, w: 4, h: 5.2, head: 'flat', glass: '3a322c', lights: [3,2] }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

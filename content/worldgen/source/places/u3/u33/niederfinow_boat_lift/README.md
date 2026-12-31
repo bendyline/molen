@@ -1,11 +1,7 @@
 # Niederfinow Boat Lift
 
-Historic Niederfinow lift with rows of riveted lattice frames flanking the canal trough under overhead girders.
+The old boat lift of Niederfinow from 1934: a dark riveted steel frame with crossed braces and leaning struts, a long glazed machine hall on top, and the canal bridge that reaches it from the west above Hebewerkstraße.
 
-Qualla niederfinow-boat-lift-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/niederfinow_boat_lift/models/generate.mjs`, then import and rebuild runtime levels with `--ids=niederfinow_boat_lift`.
-
-## Exterior revision
-
-Tall charcoal iron framing with pale inverted V braces, an overhanging glazed top gallery and a small roof cabin. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/niederfinow_boat_lift/models/generate.mjs`, then import and rebuild runtime levels with `--ids=niederfinow_boat_lift`.

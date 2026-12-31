@@ -1,7 +1,7 @@
 # Heritage Farm Museum and Village
 
-Heritage Farm Museum and Village in Huntington, United States. Wooded heritage farm, timber buildings with porch. A play structure is visible, porch and building form estimated from mapped range.
+Heritage Farm village in a wooded hollow: a dark timber barn with a blue-black metal roof and cross gable, a tall steel windmill and a log chapel with a small belfry.
 
-Qualla heritage-farm-museum-and-village-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnv/heritage_farm_museum_and_village/models/generate.mjs`, then import and rebuild runtime levels with `--ids=heritage_farm_museum_and_village`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnv/heritage_farm_museum_and_village/models/generate.mjs`, then import and rebuild runtime levels with `--ids=heritage_farm_museum_and_village`.

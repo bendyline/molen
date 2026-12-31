@@ -1,11 +1,7 @@
 # Okazaki Castle
 
-Okazaki Castle — Reconstructed Okazaki donjon with three roof tiers over a battered base.
+The rebuilt keep of Okazaki Castle: white walls in stacked diminishing tiers with grey tiled roofs and triangular gables, a railed top floor, on a rough stone base, with an attached turret.
 
-Qualla okazaki-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn1/okazaki_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=okazaki_castle`.
-
-## Exterior revision
-
-Steep pointed white triangular gable above multiple dark tiled eaves. Deep dark lower opening and a pale raised center ridge. Visible features guided by the credited exterior image. Dimensions, secondary elevations, hidden surfaces and exact detail positions are estimates. Existing anchor and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn1/okazaki_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=okazaki_castle`.

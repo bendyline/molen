@@ -1,7 +1,7 @@
 # Victoria Bridge, Montreal
 
-Repeated iron rail trusses on stone piers with side road decks.
+Victoria Bridge across the Saint Lawrence: two dozen dark steel through trusses over the railway, a road lane hung outside on each side and stone piers with sloping ice-breakers. Span length, truss height and the approach piers are estimates; the lift spans at the seaway are not shown.
 
-Qualla victoria-bridge-montreal-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/f2/f25/victoria_bridge_montreal/models/generate.mjs`, then import and rebuild runtime levels with `--ids=victoria_bridge_montreal`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/f2/f25/victoria_bridge_montreal/models/generate.mjs`, then import and rebuild runtime levels with `--ids=victoria_bridge_montreal`.

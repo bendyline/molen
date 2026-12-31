@@ -1,11 +1,7 @@
 # Gravina Museum of Fine Arts
 
-Gravina Museum of Fine Arts — 3-level study with arch, terrace.
+The Gravina palace in Alicante, now the fine arts museum: a three-storey cream stone townhouse with a tall arched doorway between columns and iron balconies.
 
-Qualla gravina-museum-of-fine-arts-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyz/gravina_museum_of_fine_arts/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gravina_museum_of_fine_arts`.
-
-## Exterior revision
-
-Deep stone arched doorway topped by a continuous wrought-iron balcony. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ey/eyz/gravina_museum_of_fine_arts/models/generate.mjs`, then import and rebuild runtime levels with `--ids=gravina_museum_of_fine_arts`.

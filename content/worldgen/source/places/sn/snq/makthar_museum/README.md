@@ -1,11 +1,7 @@
 # Makthar Museum
 
-Makthar Museum — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The small site museum of ancient Mactaris: a plain whitewashed flat-roofed house at the entrance to the ruins, with pointed Punic grave stones against its wall and the standing stone piers of an excavated basilica beside it.
 
-Qualla makthar-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sn/snq/makthar_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=makthar_museum`.
-
-## Exterior revision
-
-Light blocks border a dark line of planted ground at the archaeological site. Use the mapped step in the small building perimeter and keep the surrounding ground clear. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sn/snq/makthar_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=makthar_museum`.

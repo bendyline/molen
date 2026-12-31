@@ -1,11 +1,7 @@
 # Doune Castle
 
-Doune Castle — great hall and towering gatehouse behind a high curtain with a projecting round stair.
+Fourteenth-century castle beside the Teith: a tall gatehouse tower with a round stair front, the great hall and kitchen tower under steep roofs, and a high curtain wall closing the courtyard.
 
-Qualla doune-castle-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcv/doune_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=doune_castle`.
-
-## Exterior revision
-
-Rough gray-brown masonry, deep round-headed door at the base of a curtain wall and a tall plain wall face. Colors and visible architectural features follow the credited view. Roof dimensions, repeated elements, entrances and unseen elevations are approximate. Existing site orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcv/doune_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=doune_castle`.

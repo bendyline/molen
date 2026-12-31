@@ -3,66 +3,60 @@
   "title": "Mount Gay Rum",
   "asset": "molen.worldgen.structure.mount_gay_rum",
   "anchor": [
-    -59.626132,
-    13.112992
+    -59.6266485,
+    13.1122554
   ],
   "heading": 0,
   "orientation": "fixed",
-  "datum": "sea-level",
-  "elevation": 10,
+  "datum": "terrain",
+  "elevation": 0,
   "bounds": [
-    -59.62822576216126,
-    13.111285208767518,
-    -59.62403823783874,
-    13.114698791232483
+    -59.62682169469374,
+    13.112103693687025,
+    -59.62648242422871,
+    13.1123524176069
   ],
   "minLevel": 12,
   "status": "preview",
-  "replaceFootprint": false,
-  "source": "https://www.openstreetmap.org/#map=15/13.112992/-59.626132",
-  "note": "Mount Gay. Warehouses and visitor-centre site on the Barbados waterfront at the story pin. The model represents the coastal visitor complex at the mapped pin. The inland St Lucy estate lies elsewhere. Roof bays and tank dimensions are estimates.",
-  "groundCutout": {
+  "replaceFootprint": true,
+  "buildingCutout": {
     "outline": [
       [
-        -222.914,
-        -186.58
+        -6.53,
+        18.32
       ],
       [
-        222.914,
-        -186.58
+        -8.92,
+        -12.43
       ],
       [
-        222.914,
-        186.58
+        9.91,
+        -13.95
       ],
       [
-        -222.914,
-        186.58
+        11.42,
+        4.58
+      ],
+      [
+        7.93,
+        4.87
+      ],
+      [
+        8.8,
+        17.09
       ]
     ],
-    "basis": "Continuous relief replaces the inner terrain. Grade the outer overlap to the measured perimeter. The cutout leaves 1.8 percent of each half extent covered."
+    "minimumCoverage": 0.5,
+    "basis": "Hide the mapped buildings the model stands on, by their own outlines."
   },
-  "waterCutout": {
-    "outlines": [
-      [
-        [
-          -222.914,
-          -186.58
-        ],
-        [
-          222.914,
-          -186.58
-        ],
-        [
-          222.914,
-          186.58
-        ],
-        [
-          -222.914,
-          186.58
-        ]
-      ]
+  "source": "https://www.openstreetmap.org/#map=15/13.112992/-59.626132",
+  "note": "The visitor centre of the Mount Gay rum company beside Spring Garden Highway in Bridgetown: white two-storey buildings with red hipped roofs behind a low white and red wall, and a big red board with the yellow island of Barbados. Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.",
+  "terrainReference": {
+    "anchor": [
+      -59.6266485,
+      13.1122554
     ],
-    "basis": "Use the authored water inside the relief where it meets the measured banks."
+    "modelHeight": 0,
+    "basis": "Fit local zero at the model’s own spot to the terrain."
   }
 }

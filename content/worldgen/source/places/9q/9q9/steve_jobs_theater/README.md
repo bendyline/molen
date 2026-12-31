@@ -1,7 +1,7 @@
 # Steve Jobs Theater
 
-Circular glass lobby with a thin, apparently floating carbon roof and no exterior pillars.
+The entrance pavilion of the theater at Apple Park: a drum of clear glass 41 meters wide that carries a thin silver lens of a carbon-fiber roof without any visible column.
 
-Qualla steve-jobs-theater-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/steve_jobs_theater/models/generate.mjs`, then import and rebuild runtime levels with `--ids=steve_jobs_theater`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9q9/steve_jobs_theater/models/generate.mjs`, then import and rebuild runtime levels with `--ids=steve_jobs_theater`.
