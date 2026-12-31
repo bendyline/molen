@@ -53,6 +53,7 @@ const pyramid: TerrainPyramidDescriptor = {
 const airports: EarthAirports = {
   layouts: [],
   layoutsIn: async () => [],
+  facilitiesIn: async () => [],
   attribution: [],
   at: async () => [sydney],
   inBounds: async () => [sydney],

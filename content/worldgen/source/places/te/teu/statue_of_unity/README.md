@@ -10,7 +10,7 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 Native named Statue of Unity way614681966/Q7604504 establishes identity and anchor. Original pedestal/basement and entry shell ways651184068/842382859/979667347/980067315 retained separately. Native sculpture outline is a projected envelope, not a slab to extrude. Heading135degrees places local +Z toward northeast, consistent with the facing-dam identity; photographic walking/body pose must remain distinct from podium plan. Whole native footprint retained without replacing it with a generic star or rectangular block. Source map contains no surveyed sculptural surface or reliable completed vertical section.
 
-Exact five published CC0 originals individually inspected and native SHA1 matched, no external imagery or photographic/AI bitmap textures. Redscale/monochrome images govern shape; bronze palette is a bounded material interpretation.
+Exact five published CC0 originals individually inspected and native SHA1 matched, no external imagery or photographic/AI bitmap textures. Redscale/monochrome images govern shape; the paint follows color photographs seen beside them.
 
 Original sculpted cross sections and facial displacements establish bald head/nose/brow/cheeks/ears/chin, draped coat and dhoti, lowered hands, real separated walking legs, sandals/toes. Fine facial likeness/wrinkles, back and exact fold/casting-panel census are simplified medium-fi estimates; no scan or engineering replica claim.
 
@@ -20,4 +20,4 @@ Native mapped statue outline is a footprint proxy around the feet, not the full 
 
 Independent520mfield/4225samples/4rawTerrariumtiles frozen before geometry, unchanged. Urban/vegetation/water returns do not establish surveyed thresholds. Preview replaceFootprint=false and compatible actual host ground contact unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=statue_of_unity`. Add `--check` to verify exact regeneration. 39752 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=statue_of_unity`. Add `--check` to verify exact regeneration. 39752 triangles; 5 materials; no embedded photographs.

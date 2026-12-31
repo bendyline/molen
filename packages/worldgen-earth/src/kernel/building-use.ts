@@ -144,8 +144,8 @@ const USE_STYLES: Readonly<Partial<Record<BuildingUse, string>>> = {
   sports_hall: 'molen.worldgen.use.sports_hall',
   civic: 'molen.worldgen.use.civic',
   station: 'molen.worldgen.catalog.railway_station',
-  // A terminal looks as a station does, and its concourse is a station's (`station` profile).
-  terminal: 'molen.worldgen.catalog.railway_station',
+  // Its concourse is a station's (`station` profile), its outside an airport's.
+  terminal: 'molen.worldgen.airport.terminal',
   fire_station: 'molen.worldgen.catalog.brick_fire_station',
   library: 'molen.worldgen.catalog.public_library',
 };

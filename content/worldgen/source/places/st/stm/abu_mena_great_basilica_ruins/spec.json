@@ -10,7 +10,7 @@
     "longitude": 29.6633763,
     "latitude": 30.8410692
   },
-  "visualBrief": "Exposed remains of the late fifth-century Great Basilica at Abu Mena, expanded around the beginning of the sixth century. Broken limestone footings frame a broad open nave and transept. Chalk-gray marble bases and fallen fragments distinguish the column lines. The low curve of the eastern apse remains visible.",
+  "visualBrief": "Exposed remains of the late fifth-century Great Basilica at Abu Mena, expanded around the beginning of the sixth century. Broken limestone footings frame a broad open nave and transept. Chalk-gray marble bases and fallen fragments distinguish the column lines. The low curve of the eastern apse remains visible. A small modern church of honey-coloured timber, with a lantern and cross on each corner and a canvas roof, stands inside the nave.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/st/stm/abu_mena_great_basilica_ruins/models/landmark.mjs",
     "export": "buildMaster"
@@ -78,6 +78,31 @@
         "graph": "stone_marble",
         "roughness": 0.9,
         "metallic": 0
+      },
+      "boards": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "canvas": {
+        "slot": "roof",
+        "graph": "fabric_canvas",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "glazing": {
+        "slot": "window",
+        "name": "smoked-window-glass",
+        "roughness": 0.22,
+        "metallic": 0,
+        "localRef": "palette:#ffffff"
       }
     },
     "errorMeters": 0.46,
@@ -104,6 +129,31 @@
             "graph": "stone_marble",
             "roughness": 0.9,
             "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "canvas": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "name": "smoked-window-glass",
+            "roughness": 0.22,
+            "metallic": 0,
+            "localRef": "palette:#ffffff"
           }
         },
         "errorMeters": 0.18
@@ -128,6 +178,31 @@
             "graph": "stone_marble",
             "roughness": 0.9,
             "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "canvas": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "name": "smoked-window-glass",
+            "roughness": 0.22,
+            "metallic": 0,
+            "localRef": "palette:#ffffff"
           }
         },
         "errorMeters": 0.075
@@ -152,6 +227,31 @@
             "graph": "stone_marble",
             "roughness": 0.9,
             "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "canvas": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "name": "smoked-window-glass",
+            "roughness": 0.22,
+            "metallic": 0,
+            "localRef": "palette:#ffffff"
           }
         },
         "errorMeters": 0.023
@@ -247,7 +347,7 @@
   ],
   "limitations": [
     "The model represents the exposed archaeological remains as a generic transept basilica. Its extents are read from the published DAI site plan to about 2 m. Footings follow the outer lines, column bases stand every 3.5 m on lines halfway to the nave walls and on the transept centre line, and broken-stone heights are generic estimates informed by the daylight views.",
-    "The independent modern chapel footprint and western Tomb Church and baptistery remain clear. Adjacent excavations, ancient roof and upper walls, buried archaeology and temporary facilities are outside this model.",
+    "The timber church that stands inside the nave is included: its footprint is the one detected in aerial imagery, its heights, windows, lanterns and canvas roof are read from one photograph (Commons, Modern Church at Abu Mena, 2009), and its unseen long side repeats the seen one. The western Tomb Church and baptistery remain clear. Adjacent excavations, ancient roof and upper walls, buried archaeology and temporary facilities are outside this model.",
     "OpenStreetMap maps only the Abu Mena site node (name:en Church), and the stock map has no building perimeter for these ruins. The basilica is centred on that node, and its axis comes from the DAI site plan."
   ],
   "importOptions": {
@@ -261,26 +361,36 @@
     ],
     "max": [
       35.11687469482422,
-      3.1649539470672607,
+      6.1475677490234375,
       24.9251766204834
     ]
   },
   "size": [
     71.15842819213867,
-    7.612818956375122,
+    10.595432758331299,
     59.66674995422363
   ],
   "mesh": {
-    "triangles": 55944,
-    "vertices": 167832,
-    "materials": 3,
-    "bytes": 6715800,
-    "sha256": "sha256:8e32b3e099d07290ab0d548c970e2cb1acaa183429777e3adfc878de589d7972"
+    "triangles": 55718,
+    "vertices": 166228,
+    "materials": 7,
+    "bytes": 6657076,
+    "sha256": "sha256:845dc911e0dabaf4c78a3957011885bf03cdfc885f045bd88648a8e051e701f7"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -290,6 +400,11 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     }

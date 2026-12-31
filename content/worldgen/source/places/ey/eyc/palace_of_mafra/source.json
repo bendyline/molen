@@ -7,9 +7,8 @@
     "definitions": [
       "spec.json",
       "scene.json",
-      "site-controls.json",
-      "reference-observations.json",
-      "terrain-review.terrain.json"
+      "footprint.json",
+      "reference-observations.json"
     ],
     "models": [
       {
@@ -17,7 +16,7 @@
         "assetId": "molen.worldgen.structure.palace_of_mafra",
         "output": "assets/places/ey/eyc/palace_of_mafra/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:0266d11fde0926e769c365ea9e9397bc75592075fa6a421ce58ab8efdc7ccf6a"
+        "sha256": "sha256:18627e98dbe27dde6046d160bd6aa3eb76f4bac7b9e89b377ac1649740373a51"
       }
     ],
     "generators": [
@@ -26,31 +25,17 @@
         "path": "models/generate.mjs"
       },
       {
-        "id": "mafra-palace-model",
-        "path": "models/mafra-palace-model.mjs"
+        "id": "building",
+        "path": "models/building.mjs"
       }
     ],
     "scripts": [],
-    "textures": [
-      {
-        "id": "review-heightfield",
-        "path": "terrain-review.height.png"
-      }
-    ],
+    "textures": [],
     "sounds": [],
     "documents": [
-      "preview.png",
       "README.md",
-      "map-frame.json",
-      "native-map.json",
-      "reference-rights/photographs.json",
       "import-report.json",
-      "capture-report.json",
-      "shared-capture-report.json",
-      "medium-fi-report.json",
-      "placement-report.json",
-      "qa.json",
-      "QA-REVIEW.md"
+      "placement-report.json"
     ]
   }
 }

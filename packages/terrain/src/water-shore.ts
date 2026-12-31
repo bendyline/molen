@@ -267,29 +267,41 @@ export const waterHeightAt = (
   z: number,
 ): number => (body.heightAt === undefined ? body.height : body.heightAt(x, z));
 
-/** A river within this many metres of the water it meets runs on into it (see `waterJoins`). */
-const JOINED = 0.35;
+/**
+ * Waters whose levels part by less than this, in metres, along an edge they share run on into each
+ * other (see `waterJoins`). A river read from the elevation meets a lake, or the level a host set
+ * for the next reach of it, up to a metre or two off: a riffle or a low weir. Further apart it is a
+ * dam or a lock, whose wall is the ground there.
+ */
+const JOINED = 2;
 
 /**
- * The edges of a tile's waters across which another lies at the same height: no shore and no bank
- * between them. By body, ring and edge. Flat waters are one surface only at exactly one level; a
- * falling river meets the water it comes to at its height, but for what the two were read apart.
+ * The edges of a tile's waters across which another lies at about the same height: no shore and no
+ * ground between them. By body, ring and edge, the body across, which may stand up to `JOINED`
+ * higher or lower (`buildTerrainWaterBanks` closes that step); undefined at a shore. Taken for a
+ * shore, such an edge was closed with a bank up to the ground the elevation has under the water: a
+ * wall across the river, 40 m tall in the gorge below the Baihetan dam.
  */
 export function waterJoins(
   waters: readonly Pick<WaterShoreBody, 'polygon' | 'height' | 'heightAt'>[],
   size: number,
-): (body: number, ring: number, edge: number) => boolean {
-  if (!waters.some(({ heightAt }) => heightAt !== undefined)) {
+): (body: number, ring: number, edge: number) => number | undefined {
+  const levels = [...new Set(waters.map(({ height }) => height))].sort((a, b) => a - b);
+  // Flat waters, each at a level of its own or at exactly another's: no step to look for.
+  if (
+    !waters.some(({ heightAt }) => heightAt !== undefined) &&
+    levels.every((level, i) => i === 0 || level - (levels[i - 1] as number) >= JOINED)
+  ) {
     const joined = coLevelWaterEdges(waters);
     return (body, ringIndex, edge) => {
       const { polygon, height } = waters[body] as (typeof waters)[number];
       const edges = joined.get(height);
-      if (edges === undefined) return false;
+      if (edges === undefined) return undefined;
       const ring = [polygon.outer, ...(polygon.holes ?? [])][ringIndex] as TerrainSemanticPoint[];
       const waterOnLeft = ringSignedArea(ring) > 0 === (ringIndex === 0);
       const a = ring[edge] as TerrainSemanticPoint,
         b = ring[(edge + 1) % ring.length] as TerrainSemanticPoint;
-      return edges.has(waterOnLeft ? waterEdgeKey(b, a) : waterEdgeKey(a, b));
+      return edges.has(waterOnLeft ? waterEdgeKey(b, a) : waterEdgeKey(a, b)) ? body : undefined;
     };
   }
   // The bodies with water on the left of each directed edge.
@@ -311,17 +323,15 @@ export function waterJoins(
   );
   return (body, ringIndex, edge) => {
     const across = sides.get(keys[body]?.[ringIndex]?.[edge] ?? '');
-    if (across === undefined) return false;
+    if (across === undefined) return undefined;
     const water = waters[body] as (typeof waters)[number];
     const ring = [water.polygon.outer, ...(water.polygon.holes ?? [])][
       ringIndex
     ] as TerrainSemanticPoint[];
     const a = ring[edge] as TerrainSemanticPoint,
       b = ring[(edge + 1) % ring.length] as TerrainSemanticPoint;
-    return across.some((index) => {
+    return across.find((index) => {
       const other = waters[index] as (typeof waters)[number];
-      if (water.heightAt === undefined && other.heightAt === undefined)
-        return water.height === other.height;
       return [a, b].every(
         ([u, v]) =>
           Math.abs(
@@ -586,7 +596,7 @@ export class WaterShore {
           )
             return -1;
           // Wet on both sides at this level (see waterJoins).
-          if (joined(body, ringIndex, i)) return -1;
+          if (joined(body, ringIndex, i) !== undefined) return -1;
           const dx = (b[0] - a[0]) * size,
             dz = (b[1] - a[1]) * size;
           const length2 = dx * dx + dz * dz;

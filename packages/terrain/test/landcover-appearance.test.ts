@@ -135,4 +135,9 @@ describe('aerial land-cover precedence', () => {
       expect(crispLandcover(patch)).toBe(true);
     expect(orderLandcover([line, skin, turf])).toEqual([turf, skin, line]);
   });
+  it('ends a reviewed cover on its outline where it asks for it, whatever its name', () => {
+    const lawn = feature('barren', 0.1, 'parterre_lawn');
+    expect(crispLandcover(lawn)).toBe(false);
+    expect(crispLandcover({ ...lawn, edge: 'crisp' })).toBe(true);
+  });
 });

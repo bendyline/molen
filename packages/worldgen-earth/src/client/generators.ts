@@ -81,6 +81,7 @@ export function createInThreadWorldgenGenerator(
           ...(request.keep !== undefined ? { keep: request.keep } : {}),
           ...(request.focus !== undefined ? { focus: request.focus } : {}),
           ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
+          ...(request.water !== undefined ? { water: request.water } : {}),
           ...(request.landmarkGround !== undefined
             ? { landmarkGround: request.landmarkGround }
             : {}),

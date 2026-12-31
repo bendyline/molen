@@ -31,17 +31,19 @@ const surfaces = {
   copper: { slot: 'roof', graph: 'metal_copper', roughness: 0.81, metalness: 0.17 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.49, metalness: 0.1 },
 };
+// Stone, roofs and dome are the colours the story's photographs show, divided by the mean of the
+// shared material each is drawn in (material-means.ts), which multiplies them.
 const c = Object.fromEntries(
   Object.entries({
-    stone: 'c0ac8b',
-    stoneLight: 'd6c3a0',
-    trim: 'cdb58e',
-    shadowStone: 'ac9675',
-    plinth: 'b2a084',
-    graphite: '5e6662',
-    slate: '686c67',
-    copper: '4f5954',
-    seam: '68706a',
+    stone: 'dad2c5',
+    stoneLight: 'e9e2da',
+    trim: 'daceb9',
+    shadowStone: 'c1b8ac',
+    plinth: 'c9bda9',
+    graphite: 'a6aba2',
+    slate: 'b3b7ad',
+    copper: '6a7372',
+    seam: '98b3ac',
     shadow: '49413a',
     glass: '525e5f',
     clear: '68716b',

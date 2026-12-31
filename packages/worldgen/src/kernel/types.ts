@@ -639,6 +639,13 @@ export interface ScatterFrame {
   /** Frame units per meter (1 for metric frames). */
   unitsPerMeter: number;
   /**
+   * Frame units a rule's meters take when its cells and patches are laid out; `unitsPerMeter` when
+   * omitted. Give it where `unitsPerMeter` depends on where the host's world is anchored, a value
+   * of the place alone: cells are counted from the anchor origin, which may be thousands of
+   * kilometers off, so a spacing a millionth longer already moves every plant.
+   */
+  layoutUnitsPerMeter?: number;
+  /**
    * Edge of the cells closed woods are laid out on (`ScatterRule.stand`), frame units; the same for
    * every batch of a world, whatever its tier, and best a fraction of a batch's edge, so that each
    * batch's patches end where it does. Omitted, rules with a `stand` plant single trees.

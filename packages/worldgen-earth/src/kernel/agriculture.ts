@@ -787,7 +787,10 @@ export function prepareAgricultureTile(
         const id = agricultureFieldLabel(planting ?? parcel.id);
         const evidence = observed ? (observation ? 'classified' : 'mapped') : 'inferred';
         const soil = profile?.soil ?? crop.soil;
-        const grown = (crop.kind === 'pasture' ? profile?.pasture : undefined) ?? crop.color;
+        const grown =
+          (observed ? observation?.color : undefined) ??
+          (crop.kind === 'pasture' ? profile?.pasture : undefined) ??
+          crop.color;
         const cultivation: TerrainCultivation = {
           fieldId: parcel.id,
           ...(planting !== undefined ? { planting } : {}),

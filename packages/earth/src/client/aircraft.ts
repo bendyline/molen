@@ -429,6 +429,11 @@ export class EarthAircraft {
    */
   private abandoned: string | undefined;
 
+  /** Whether an aircraft's own model is in the scene: it loads after the aircraft is spawned. */
+  modelShown(id: string): boolean {
+    return this.visuals.has(id);
+  }
+
   /** Height of an aircraft's cockpit floor in its own frame, once its model has loaded. */
   cockpitFloor(id: string): number | undefined {
     return this.visuals.get(id)?.cockpit.floor;

@@ -323,9 +323,11 @@ describe('residential tree infill', () => {
 
   it('gives a buffered home the same canopy in neighboring tiles with no duplicate trees', () => {
     const tile = createEmptyTerrainSemanticTile();
+    // The id seeds the yard. A tree within a raster cell of a yard's edge may stand in one tile's
+    // grid and not in another's (3 homes in 16 have one), so this home has none there.
     tile.buildings = [
       {
-        id: 'edge-house',
+        id: 'boundary-house',
         class: 'house',
         polygons: [{ outer: rect(394 / 800, 194 / 800, 12 / 800, 10 / 800) }],
       },

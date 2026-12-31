@@ -1,25 +1,30 @@
 # Blackpool Tower
 
-Complete intrinsic Tower Buildings native brick polygon and roofs, four tapering open lattice stanchions with constituent pillars/diagonal bracing, central twin lift framing, pale-framed polygonal glass main gallery, three open upper galleries/corner cupolas, ogee open crown and158mmast. Original mapped component positions/heights, Qualla-first public-domain night view plus inspected exact creator own-work CC0native exterior control recognizable geometry. Adjacent Art Deco clock/store building and modern shops, beach/pier/promenade, seasonal illumination art, interiors/people/branding excluded. Hidden sections and small facade/roof census approximate.
+The seaside tower of 1894 as it stands on Blackpool's promenade: four lattice legs in dark oxblood red that rise from the roof of the Tower Buildings and draw together into one slim shaft, trussed girders and the twin lift shaft between them, brackets flaring to the eight-sided glazed deck, the open decks over it with their railings and four domed corner turrets, the openwork ogee crown, lantern and flagpole. Under it the whole red-brick block: arcaded ground floor, paired windows, two glazed galleries stepping back, pavilions with great lunettes and stepped gables, the ballroom's slate roof behind its red arched gable, the raised block with its corner turrets and the glazed roofs. The cream former Woolworths building of 1938 with its clock tower closes the front to the south. Across the road the Comedy Carpet of 2011 lies in the promenade, a cross of pale granite panels lettered in black, red and blue with a border of brown plaques and the greeting at its foot, and beyond it a row of tall bent masts stands over the sea steps.
 
-![Molen preview](preview.png)
+## Dimensions and sources
 
-Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.json](qa.json) and the [completion ledger](../../../../qualla-structures/batches/qualla-002.PROGRESS.md).
+- 518 ft 9 in (158.1 m) to the top of the flagpole; observation floor at 380 ft (116 m); legs 100 ft square at the ground (https://www.theblackpooltower.com/)
+- Outlines of the Tower Buildings (way 99715340), the raised block (669354518, 23 m high), the tower (213940301) and its parts, and the Woolworths building (146604178) (https://www.openstreetmap.org/way/213940301)
+- Taper of the legs, width of one leg, stages of the crown and storey heights of the promenade front, read through two cameras fitted to photographs from the promenade and the beach with the mapped corners and the published heights (the photographs listed below)
+- Outline of the Comedy Carpet (way 213926756), about 63 m from north to south and 47 m from the road to the sea (https://www.openstreetmap.org/way/213926756)
 
-- [Blackpool Tower](https://qualla.com/blackpool-tower/)
+## References
 
-Exact named intrinsic entertainment blockway99715340and Towerway213940301/Q880905with15original building-part outlines/heights/min-heights. Native min23m/height114m leg-part footprints control exposed taper positions; native112-115m lower gallery,115-124m main gallery,124-128m open stage,128-142/134-146m upper crown stages and158m mast control section relationships. Mapped solid/skeleton roof tags are geographic envelope approximations, rendered as actual open braced lattice from inspected photographs. Complete eight-vertex base block is actual building, not parcel; neighboring cream Art Deco store/modern shops not included. Independent untagged base facade/roof sections and exact member census are explicit estimates.
+- https://commons.wikimedia.org/wiki/File:Blackpool_Tower_and_the_Comedy_Carpet_-_geograph.org.uk_-_7478251.jpg: CC BY-SA 2.0. The whole promenade front square on, and the tower above it: bays, storeys, galleries, pavilions, lunettes, gables, lettering, leg lattice, girder levels, deck.
+- https://commons.wikimedia.org/wiki/File:Blackpool_,_The_Blackpool_Tower_-_geograph.org.uk_-_5020017.jpg: CC BY-SA 2.0. The top close up: white-framed windows ten to a long side and three to a corner, panels, railings, turrets, open stages, flared cornice, ogee cage, lantern, flag.
+- https://commons.wikimedia.org/wiki/File:Blackpool_-_Blackpool_Tower_-_20170518114241.jpg: CC BY-SA 4.0. From the air over the beach: roofs, raised block, glazed ranges, the cream neighbor with its clock tower and set-back storey, dark red steel.
+- https://commons.wikimedia.org/wiki/File:Blackpool_2013_(20).jpg: CC0. North side and ballroom roof: slate skirt, red arched gable, iron ridge, rounded corner, rows of small windows.
+- https://commons.wikimedia.org/wiki/File:Blackpool_Again_(4438972664).jpg: Tony Hisgett from Birmingham, UK, CC BY 2.0. From the beach to the north-west, corner on: silhouette of the legs at every height, stages of the crown.
+- https://commons.wikimedia.org/wiki/File:Blackpool_Tower_(5517).jpg: Nilfanion, CC BY-SA 4.0. Tower and block together from the headland; brick red against the darker steel.
+- https://commons.wikimedia.org/wiki/File:Blackpool,_the_Comedy_Carpet_from_above_-_geograph.org.uk_-_2792391.jpg: Chris Downer, CC BY-SA 2.0. The carpet from the tower: border of pale stones and brown plaques, panels and their size, direction of the lines, colors, the greeting at the foot, the bent masts on the seaward side.
+- https://commons.wikimedia.org/wiki/File:The_Comedy_Carpet_-_geograph.org.uk_-_7521053.jpg: Carroll Pierce, CC BY-SA 2.0. The carpet at eye level: black, red and blue letters in pale granite.
+- https://www.openstreetmap.org/way/213940301: OpenStreetMap contributors, ODbL 1.0. Plan of tower, block and neighbor; heights of the mapped parts.
 
-Qualla first: exact native MarkSJobling/Mjobling2006PD-userreleased night photograph controls silhouette only; clear supplemental MichaelDBeckwith2016native8688x5792own-workCC0photograph and pinned primary record control daytime structural form. Original SHA1matched; both viewed. Interior child/glassfloor/circus and unrelated/attribution/uncertain photographs excluded. No original photographic pixels or copied artwork/lettering embedded.
+## Limitations
 
-Exact original eight-vertex attached entertainment-block outline retained; native Towerway213940301/Q880905plus15component outlines/heights/min-heights control exposed legs/gallery/crown. Native solid/skillion tower tags are envelope approximations, interpreted as actual open braced steel. Published ground stanchion base100ft and30ftupper width support a bounded concealed root extension; native above-roof plan is not globally stretched.
-
-Three unequal brick storeys, separate north ballroom roof, central raised circus roof/clerestory and twin south glazed roof-garden ranges follow original intrinsic building scope. Nominal16meaves/22mnorthroof and independent untagged facade/clerestory heights, exact window/pediment/roof-garden census and hidden current conservation are architectural estimates from inspected exterior and official text facts. No independently mapped neighboring Art Deco store/clock tower or modern shops included.
-
-Four stanchions have constituent columns/open diagonal panels near, coarser representative bracing at district, and solid narrowed stanchion envelopes/sparse major crosses at skyline. Central closed twin lift framing remains narrow; surrounding inter-leg gaps stay open. Three upper gallery stages and original ogee rib/cupola interpretation remain open. Plate/member dimensions, connections, corner cupola census, concealed lift machinery and exact structural cross-sections are medium-fi estimates, not an engineering survey.
-
-Opaque blue-grey glazing approximates closed observation/roof-garden panes. Applied window/terracotta ornaments have limited depth; ground door panels are closed rather than navigable interiors. No seasonal light artwork, flags/branding, interior circus/ballroom decoration, people or neighborhood landscape.
-
-Independent220mrawTerrariumfield frozen before geometry at the fixed western entrance approach. Original tile bytes/grid/heightPNGremain unchanged, without flattening/fitting; composite coastal urban grade, beach/promenade edges and footings are approximate. No model ground platform or neighborhood terrain mesh. Flatstage is an inspection surface rather than geographic grade certification.
-
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=blackpool_tower`. Add `--check` to verify exact regeneration. 31888 triangles; 5 materials; no embedded photographs.
+- Members are drawn as plain bars: about thirty lattice panels to a leg, ten girder levels, no rivets, gusset plates or lamps. The number of panels is read from the photographs.
+- Storey heights of the block and its roofs are scaled from photographs between the mapped outline and the published heights; the back and the east side are simplified.
+- The former Woolworths building belongs to the picture, not to the tower: its south front is drawn with regular bays.
+- Shop fronts are plain; signs other than the building's own name, seasonal lights and the scaffolding of the 2010s are left out. Interiors are not drawn.
+- The Comedy Carpet's 160,000 letters are drawn as runs of blocks in panels, not as words; only the greeting at its foot can be read. Its lamps, benches and the tram stop are left out.

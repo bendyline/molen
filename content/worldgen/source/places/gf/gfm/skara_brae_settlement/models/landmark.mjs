@@ -20,9 +20,9 @@ export const surfaces = {
   slab: { slot: 'trim', graph: 'stone_granite', roughness: 0.92 },
 };
 
-// The meadow's own green as the World draws it in summer daylight.
-const moss = rgb('537356');
-const mossSoft = rgb('4d6b4f');
+// The mown turf over the midden, in the meadow's own green as the World draws it in summer daylight.
+const moss = rgb('465e42');
+const mossSoft = rgb('40573d');
 const soil = rgb('7d745b');
 const bedding = rgb('a89b82');
 const dressed = rgb('aca18c');

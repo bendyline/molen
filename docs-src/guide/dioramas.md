@@ -20,7 +20,9 @@ fair and a Saturday market, and three data-only rides stand alone: a Ferris whee
 (`ferris-wheel`), a carousel (`carousel`) and a whole fairground (`fairground`). Four data-only
 construction sites stage a block being rebuilt, groundworks first and then the structure, each on
 a small and a large pad (`construction-dig-small`, `construction-dig-large`,
-`construction-build-small`, `construction-build-large`). Every scene is a
+`construction-build-small`, `construction-build-large`). Two more play beside a parked airliner that
+the host supplies, its bags or containers being loaded while it is fueled (`airside-turnaround`,
+`airside-turnaround-wide`). Every scene is a
 self-contained source bundle with local bounds and fixed entity pools; the scripted ones carry a
 typed script.
 

@@ -29,6 +29,10 @@ type Water = {
 const BANK_COLOR = new THREE.Color('#77725b');
 const BEACH_DRY = new THREE.Color('#dac99e');
 const BEACH_WET = new THREE.Color('#c7b48a');
+/** The low step where one water runs down into the next: broken water over it, not earth. */
+const RIFFLE = new THREE.Color('#8b9c9c');
+/** Waters less than this apart, in metres, leave no step to close. */
+const LEVEL = 0.02;
 
 /**
  * What a shore's face is: the `beach` its sand or shingle runs down, a `bank` low enough to hold
@@ -85,6 +89,9 @@ const BANK_LEVEL = 0.75;
  * them; an edge the drop cannot reach (or an authored stage, which is not lowered) is banked
  * from the water's edge down to the ground. Inland, where `wooded` says a point of the shore is a
  * wood's, the bank leans out over the water: a river through forest has no wall along it.
+ *
+ * Where one water runs on into another a little lower (see `waterJoins`), only the step between the
+ * two is closed, by the higher one, whatever ground the elevation has there.
  */
 export function buildTerrainWaterBanks(
   waters: readonly Water[],
@@ -178,6 +185,15 @@ export function buildTerrainWaterBanks(
       out.rise = out.top - height;
       out.bottom = ground - groundOffset - 0.05;
     };
+    // Down to the water the body runs on into; nothing from the lower of the two.
+    const step = (next: Water, x: number, z: number, out: typeof p): void => {
+      out.top = waterHeightAt(water, x, z);
+      out.bottom = Math.min(out.top, waterHeightAt(next, x, z) - TERRAIN_WATER_BED_LIP);
+      out.beach = false;
+      out.woods = false;
+      out.inset = 0;
+      out.rise = 0;
+    };
     for (const [ringIndex, ring] of [polygon.outer, ...(polygon.holes ?? [])].entries()) {
       const wetLeft = ringSignedArea(ring) > 0 === (ringIndex === 0);
       // Where a beach's face runs into the water: at each corner along the miter of the two
@@ -187,12 +203,19 @@ export function buildTerrainWaterBanks(
       for (let i = 0; i < ring.length; i++) {
         const a = ring[i] as readonly [number, number];
         const b = ring[(i + 1) % ring.length] as readonly [number, number];
-        // Water on both sides, at this elevation.
-        if (joined(body, ringIndex, i)) continue;
         const ax = a[0] * size,
           az = a[1] * size,
           bx = b[0] * size,
           bz = b[1] * size;
+        // Water on both sides, at about this elevation.
+        const beyond = joined(body, ringIndex, i);
+        const next = beyond === undefined ? undefined : (waters[beyond] as Water);
+        if (
+          next !== undefined &&
+          waterHeightAt(water, ax, az) - waterHeightAt(next, ax, az) < LEVEL &&
+          waterHeightAt(water, bx, bz) - waterHeightAt(next, bx, bz) < LEVEL
+        )
+          continue;
         // Only the part over this tile's ground. Decoded and overzoomed areas reach a buffer past
         // the tile, where the sampler clamps to the edge cells: banks there stood in open water,
         // as tall as the edge ground (hundreds of metres on a coarse tile). Shore in the buffer
@@ -228,7 +251,8 @@ export function buildTerrainWaterBanks(
           pz = az + (bz - az) * pt;
         let pnx = ax0 + (ax1 - ax0) * pt,
           pnz = az0 + (az1 - az0) * pt;
-        rim(sample(ox + px, oz + pz) + groundOffset, beach, px, pz, p);
+        if (next) step(next, px, pz, p);
+        else rim(sample(ox + px, oz + pz) + groundOffset, beach, px, pz, p);
         for (let j = 1; j < cuts.length; j++) {
           const t = cuts[j] as number;
           if (t === pt) continue;
@@ -236,7 +260,8 @@ export function buildTerrainWaterBanks(
             qz = az + (bz - az) * t;
           const qnx = ax0 + (ax1 - ax0) * t,
             qnz = az0 + (az1 - az0) * t;
-          rim(sample(ox + qx, oz + qz) + groundOffset, beach, qx, qz, q);
+          if (next) step(next, qx, qz, q);
+          else rim(sample(ox + qx, oz + qz) + groundOffset, beach, qx, qz, q);
           const face = p.beach || q.beach;
           const kind = face
             ? 'beach'
@@ -245,11 +270,12 @@ export function buildTerrainWaterBanks(
               : (p.rise + q.rise) / 2 > (sea === true ? CLIFF_SEA : CLIFF_INLAND)
                 ? 'cliff'
                 : 'bank';
-          const cover = bankColor?.((px + qx) / 2, (pz + qz) / 2, kind);
+          const cover = next ? RIFFLE : bankColor?.((px + qx) / 2, (pz + qz) / 2, kind);
           if (cover !== undefined) {
             bankTop.copy(cover);
             bankFoot.copy(cover).multiplyScalar(face ? BEACH_FOOT : BANK_FOOT);
-            if (kind === 'bank' || kind === 'woods') grownQuads.push(written, wetLeft ? 1 : -1);
+            if (!next && (kind === 'bank' || kind === 'woods'))
+              grownQuads.push(written, wetLeft ? 1 : -1);
           }
           const top = cover !== undefined ? bankTop : face ? BEACH_DRY : BANK_COLOR,
             foot = cover !== undefined ? bankFoot : face ? BEACH_WET : BANK_COLOR;

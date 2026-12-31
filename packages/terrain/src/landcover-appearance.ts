@@ -139,6 +139,7 @@ export function orderLandcover(
 
 export function crispLandcover(feature: TerrainLandcoverFeature): boolean {
   return (
+    feature.edge === 'crisp' ||
     feature.cultivation !== undefined ||
     USES.has(landcoverAppearance(feature)) ||
     [

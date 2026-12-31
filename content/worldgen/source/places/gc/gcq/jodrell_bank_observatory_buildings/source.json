@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jodrell_bank_observatory_buildings",
+  "kind": "static-structure",
+  "title": "Jodrell Bank Observatory buildings",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jodrell_bank_observatory_buildings",
+        "output": "assets/places/gc/gcq/jodrell_bank_observatory_buildings/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e5d13e2f89d094cbb0971ba6cabc06c197ea0567e128909dca8a554f8d9783c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jodrell_bank_observatory_buildings",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json"
+    ]
+  }
+}

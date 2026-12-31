@@ -256,6 +256,31 @@ Reusable sign or furniture geometry recipe, with colors, facade appearance and d
               "yaw": {
                 "type": "number"
               },
+              "pitch": {
+                "description": "Tips the part about its own X before yaw, radians, its +Z end up: a ramp's slope.",
+                "type": "number"
+              },
+              "sides": {
+                "description": "Faces of a prism round `axis` in place of a box: a column, a wheel, a tank.",
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 24
+              },
+              "axis": {
+                "description": "What a prism lies along (default y).",
+                "type": "string",
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "top": {
+                "description": "Width of the far (+) end along `axis` over the near one: 0 a cone.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4
+              },
               "tiers": {
                 "minItems": 1,
                 "maxItems": 3,

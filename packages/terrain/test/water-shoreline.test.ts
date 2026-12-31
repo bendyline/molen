@@ -407,4 +407,48 @@ describe('mapped water banks', () => {
       geometry.dispose();
     }
   });
+  it('runs a river on into water a little lower over a low step, with no ground between', () => {
+    // The ground under both, 20 m and more over them here, was drawn as a wall across the river.
+    const gorge = (height: number, fall: number) => {
+      const upper = {
+        outer: [
+          [0.4, 0.2],
+          [0.6, 0.2],
+          [0.6, 0.5],
+          [0.4, 0.5],
+        ] as [number, number][],
+      };
+      const lower = {
+        outer: [
+          [0.4, 0.5],
+          [0.6, 0.5],
+          [0.6, 0.8],
+          [0.4, 0.8],
+        ] as [number, number][],
+      };
+      const geometry = buildTerrainWaterBanks(
+        [
+          { polygon: upper, height, heightAt: () => height },
+          { polygon: lower, height: height - fall, fixedStage: true },
+        ],
+        context,
+        0.18,
+      );
+      if (!geometry) throw new Error('Expected visible outer banks');
+      const position = geometry.getAttribute('position');
+      const across: number[] = [];
+      for (let i = 0; i < position.count; i += 3)
+        if ([i, i + 1, i + 2].every((j) => position.getZ(j) === 50))
+          across.push(position.getY(i), position.getY(i + 1), position.getY(i + 2));
+      geometry.dispose();
+      return across;
+    };
+    const step = gorge(-20, 0.6);
+    expect(step.length).toBeGreaterThan(0);
+    expect(Math.max(...step)).toBeCloseTo(-20, 5);
+    expect(Math.min(...step)).toBeCloseTo(-20.6 - 0.05, 5);
+    expect(gorge(-20, 0)).toEqual([]);
+    // A dam's ground stays: the waters are no longer one.
+    expect(Math.max(...gorge(-20, 8))).toBeGreaterThan(-10);
+  });
 });

@@ -1,354 +1,488 @@
 {
-  "planId": "green_bank_telescope",
   "id": "green_bank_telescope",
-  "assetId": "molen.worldgen.structure.green_bank_telescope",
+  "planId": "green_bank_telescope",
   "title": "Green Bank Telescope",
+  "assetId": "molen.worldgen.structure.green_bank_telescope",
   "wikidataId": "Q1544579",
-  "category": "scientific-observatory",
-  "quality": "medium-fi-exterior",
+  "category": "telescope",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
     "longitude": -79.839835,
-    "latitude": 38.433121111111106
+    "latitude": 38.433121
   },
-  "size": [
-    100.60551452636719,
-    143.95489811897278,
-    124.4893798828125
-  ],
-  "actualBounds": {
-    "min": [
-      -50.302757263183594,
-      -1.4500000476837158,
-      -60.059783935546875
-    ],
-    "max": [
-      50.302757263183594,
-      142.50489807128906,
-      64.42959594726562
-    ]
-  },
-  "visualBrief": "Open steel radio telescope with a 100-by-110-metre asymmetrical dish, azimuth track, elevation axle and outboard feed tower.",
-  "nativeAxes": {
-    "x": "east in the unrotated placement frame",
-    "y": "up",
-    "z": "south in the unrotated placement frame"
-  },
-  "appearance": {
-    "standard": "docs-src/guide/medium-fi.md",
-    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
-    "materialBudget": 6
+  "visualBrief": "The Robert C. Byrd Green Bank Telescope, the largest fully steerable radio telescope, tipped to 42 degrees in its clearing. A white dish of 100 m by 110 m, cut from one side of a much larger paraboloid, lies on a deep white space frame with a saw-toothed edge; two lattice legs rise from its upper edge and lean over it with the receiver room and the 8 m subreflector, so that nothing stands in front of the surface. Below are the great elevation wheel and a square lattice alidade that turns on four trucks on a circular track 64 m across.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dn/dnz/green_bank_telescope/models/building.mjs",
+    "export": "buildCloseup"
   },
   "referencePages": [
-    "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope,_2008.png"
+    "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope,_2008.png",
+    "https://commons.wikimedia.org/wiki/File:Robert_C._Byrd_Green_Bank_Telescope.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope_-_azimuth_track_and_pintle_bearing.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope_-_elevation_wheel.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope_-_Gregorian_focus_operation.jpg",
+    "https://commons.wikimedia.org/wiki/File:Green_Banks_-_GBT_1.jpg",
+    "https://planetarycomputer.microsoft.com/dataset/naip",
+    "https://greenbankobservatory.org/about/telescopes/gbt/",
+    "https://www.gb.nrao.edu/~fghigo/gbtdoc/vlbinfo.html",
+    "https://en.wikipedia.org/wiki/Green_Bank_Telescope"
   ],
-  "stories": [
+  "dimensions": [
     {
-      "id": "green-bank-telescope-wp",
-      "url": "https://qualla.com/green-bank-telescope/"
+      "fact": "Surface 100 m by 110 m, an off-axis part of a 208 m paraboloid with a focal length of 60 m; subreflector 8 m; track at 807.43 m above sea level",
+      "source": "https://greenbankobservatory.org/about/telescopes/gbt/"
+    },
+    {
+      "fact": "Elevation axle 48.22 m above the track; surveyed centre 38°25′59.236″ N, 79°50′23.406″ W",
+      "source": "https://www.gb.nrao.edu/~fghigo/gbtdoc/vlbinfo.html"
+    },
+    {
+      "fact": "Azimuth track 64 m across; 2,004 panels; about 485 feet (148 m) high; four trucks of four wheels",
+      "source": "https://en.wikipedia.org/wiki/Green_Bank_Telescope"
     }
   ],
-  "referenceInputHash": "sha256:8e891e9ff04a67317caf9842762106d98cfc1424249500bcae29c3760dbd6e16",
-  "sourceGeometry": {
-    "module": "content/worldgen/source/places/dn/dnz/green_bank_telescope/models/green-bank-telescope-model.mjs"
-  },
-  "recipeDependencies": {
-    "landmark-model-helpers.mjs": "sha256:00384d17ea16de37cfc9924105d69f8ff7a3ddea73da447cf9dc184a4948cf4e",
-    "authored-structure-mesh.mjs": "sha256:e3935bae2e34d73fa1971f2aeef407f5c825fd6a8d0a727a523ad5c71234a10a",
-    "structure-mesh.mjs": "sha256:ad5f4ab808f482c2a638499290d1af930e623909c3fc9072e40ce89eed3362f4",
-    "place-recipe-kit.mjs": "sha256:78e169bfda5e0c25b9f30b934713071aac38e462ef956b4b73d37d52e347a676"
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 806.8,
+    "anchor": [
+      -79.839835,
+      38.433121
+    ],
+    "heading": -0.174533,
+    "minLevel": 11,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
+    "mapIdentity": {
+      "maxDistance": 64
+    },
+    "bounds": [
+      -79.8403987,
+      38.432003,
+      -79.8390587,
+      38.4337137
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          8,
+          51.5
+        ],
+        [
+          21,
+          50
+        ],
+        [
+          33.4,
+          45.6
+        ],
+        [
+          44.5,
+          38.5
+        ],
+        [
+          53.7,
+          29.1
+        ],
+        [
+          60.7,
+          17.8
+        ],
+        [
+          65,
+          5.2
+        ],
+        [
+          66.5,
+          -8
+        ],
+        [
+          65,
+          -21.2
+        ],
+        [
+          60.7,
+          -33.8
+        ],
+        [
+          53.7,
+          -45.1
+        ],
+        [
+          44.5,
+          -54.5
+        ],
+        [
+          33.4,
+          -61.6
+        ],
+        [
+          21,
+          -66
+        ],
+        [
+          8,
+          -67.5
+        ],
+        [
+          -5,
+          -66
+        ],
+        [
+          -17.4,
+          -61.6
+        ],
+        [
+          -28.5,
+          -54.5
+        ],
+        [
+          -37.7,
+          -45.1
+        ],
+        [
+          -44.7,
+          -33.8
+        ],
+        [
+          -49,
+          -21.2
+        ],
+        [
+          -50.5,
+          -8
+        ],
+        [
+          -49,
+          5.2
+        ],
+        [
+          -44.7,
+          17.8
+        ],
+        [
+          -37.7,
+          29.1
+        ],
+        [
+          -28.5,
+          38.5
+        ],
+        [
+          -17.4,
+          45.6
+        ],
+        [
+          -5,
+          50
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            8,
+            51.5
+          ],
+          [
+            21,
+            50
+          ],
+          [
+            33.4,
+            45.6
+          ],
+          [
+            44.5,
+            38.5
+          ],
+          [
+            53.7,
+            29.1
+          ],
+          [
+            60.7,
+            17.8
+          ],
+          [
+            65,
+            5.2
+          ],
+          [
+            66.5,
+            -8
+          ],
+          [
+            65,
+            -21.2
+          ],
+          [
+            60.7,
+            -33.8
+          ],
+          [
+            53.7,
+            -45.1
+          ],
+          [
+            44.5,
+            -54.5
+          ],
+          [
+            33.4,
+            -61.6
+          ],
+          [
+            21,
+            -66
+          ],
+          [
+            8,
+            -67.5
+          ],
+          [
+            -5,
+            -66
+          ],
+          [
+            -17.4,
+            -61.6
+          ],
+          [
+            -28.5,
+            -54.5
+          ],
+          [
+            -37.7,
+            -45.1
+          ],
+          [
+            -44.7,
+            -33.8
+          ],
+          [
+            -49,
+            -21.2
+          ],
+          [
+            -50.5,
+            -8
+          ],
+          [
+            -49,
+            5.2
+          ],
+          [
+            -44.7,
+            17.8
+          ],
+          [
+            -37.7,
+            29.1
+          ],
+          [
+            -28.5,
+            38.5
+          ],
+          [
+            -17.4,
+            45.6
+          ],
+          [
+            -5,
+            50
+          ]
+        ],
+        [
+          [
+            40.9,
+            94.8
+          ],
+          [
+            25.3,
+            85.6
+          ],
+          [
+            4.6,
+            112
+          ],
+          [
+            18.5,
+            122.9
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped telescope, a circle about as wide as the dish, which would otherwise stand here as a round building, and the mapped shed south of the track, which stood here as a red brick house."
+    },
+    "source": "https://www.openstreetmap.org/way/48381034",
+    "notes": "Placed at the surveyed intersection of the axes and turned to compass 190 so that the sun lights the dish. The ground round the track is levelled in terrain/site-grades.json (green-bank-telescope-track)."
   },
   "runtimeLodOverlay": {
-    "module": "content/worldgen/source/places/dn/dnz/green_bank_telescope/models/green-bank-telescope-model.mjs",
+    "module": "content/worldgen/source/places/dn/dnz/green_bank_telescope/models/building.mjs",
     "level": "skyline",
-    "export": "skyline",
-    "errorMeters": 0.92,
+    "export": "buildSkyline",
     "surfaces": {
       "steel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.77,
-        "metallic": 0.13
+        "roughness": 0.86
       },
       "dish": {
-        "slot": "roof",
-        "graph": "metal_painted",
-        "roughness": 0.57,
-        "metallic": 0.19
-      },
-      "base": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.93
-      },
-      "trim": {
-        "slot": "trim",
+        "slot": "wall",
         "localRef": "palette:#ffffff",
-        "roughness": 0.79
+        "roughness": 0.88
       }
     },
+    "errorMeters": 2.4,
     "authoredLevels": {
       "district": {
-        "export": "district",
-        "errorMeters": 0.42,
+        "export": "buildDistrict",
         "surfaces": {
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.77,
-            "metallic": 0.13
+            "roughness": 0.86
           },
           "dish": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.19
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.93
-          },
-          "trim": {
-            "slot": "trim",
+            "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.79
+            "roughness": 0.88
           }
-        }
+        },
+        "errorMeters": 1
       },
       "street": {
-        "export": "street",
-        "errorMeters": 0.16,
+        "export": "buildStreet",
         "surfaces": {
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.77,
-            "metallic": 0.13
+            "roughness": 0.86
           },
           "dish": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.19
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.93
-          },
-          "trim": {
-            "slot": "trim",
+            "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.79
+            "roughness": 0.88
           }
-        }
+        },
+        "errorMeters": 0.3
       },
       "closeup": {
-        "export": "closeup",
-        "errorMeters": 0.057,
+        "export": "buildCloseup",
         "surfaces": {
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.77,
-            "metallic": 0.13
+            "roughness": 0.86
           },
           "dish": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.19
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.93
-          },
-          "trim": {
-            "slot": "trim",
+            "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.79
+            "roughness": 0.88
           }
-        }
+        },
+        "errorMeters": 0.05
       }
     }
   },
-  "portableCanonicalFallbacks": [
-    "metal_painted",
-    "concrete_plain"
-  ],
-  "fidelityTarget": "medium-fi",
-  "mediumFiContext": {
-    "scale": 1,
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
-    }
-  },
-  "fidelityStatus": "review-in-qa.json",
-  "reviewStatus": "review-in-qa.json",
-  "geographicProposal": {
-    "orientationPolicy": "mapped-footprint",
-    "status": "active-geographic-preview",
-    "groundContactReviewed": true,
-    "groundContactBasis": "USGS bare earth sampled at the observatory-surveyed support axis. The separately surveyed track elevation defines the wheel landing plane.",
-    "anchor": [
-      -79.839835,
-      38.433121111111106
-    ],
-    "heading": 0,
-    "ground": "terrain",
-    "elevationMode": "terrain-contact",
-    "groundModelY": 0,
-    "terrainReference": {
-      "anchor": [
-        -79.839835,
-        38.433121111111106
+  "qaCameras": [
+    {
+      "name": "side-on-to-the-arm",
+      "position": [
+        235,
+        70,
+        60
       ],
-      "modelHeight": 0,
-      "basis": "USGS bare earth sampled at the observatory-surveyed support axis. The separately surveyed track elevation defines the wheel landing plane."
-    },
-    "replaceFootprint": false,
-    "featureIds": [
-      "way/48381034"
-    ],
-    "source": "https://www.openstreetmap.org/way/48381034",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:cfafb38f553440b8e70d5ab8d66ca455dc28ac7185008523da78e191c455e8b1",
-    "notes": "An open steel support cradle sits below the elevated 100 by 110 metre asymmetrical reflecting surface. An off-axis trussed arm carries the subreflector outside the collecting aperture."
-  },
-  "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats",
-      "repeatMeters": [
-        2,
-        2
-      ]
+      "lookAt": [
+        0,
+        70,
+        8
+      ],
+      "fov": 45
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
-      "uv": "repeats",
-      "repeatMeters": [
-        2,
-        2
-      ]
+      "name": "into-the-dish",
+      "position": [
+        110,
+        150,
+        200
+      ],
+      "lookAt": [
+        0,
+        70,
+        20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "behind-from-the-ground",
+      "position": [
+        -95,
+        14,
+        -170
+      ],
+      "lookAt": [
+        0,
+        72,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "track-and-trucks",
+      "position": [
+        70,
+        16,
+        62
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 50
     }
   ],
   "limitations": [
-    "The telescope is a static high-elevation pose. The absolute azimuth and instantaneous observation target are representative.",
-    "The aperture span, base and axle are survey and specification based. Individual reflector panels, cabling, service equipment and connection details are represented at a coarser scale."
-  ],
-  "sourceLicense": "Original 3D work under the repository license. Native map under ODbL and USGS bare-earth elevations in the public domain.",
-  "qaLodCameras": [
-    {
-      "name": "green-bank-telescope-skyline",
-      "position": [
-        -194,
-        103,
-        201
-      ],
-      "lookAt": [
-        0,
-        66,
-        7
-      ],
-      "reviewLod": "skyline"
-    },
-    {
-      "name": "green-bank-telescope-district",
-      "position": [
-        -194,
-        103,
-        201
-      ],
-      "lookAt": [
-        0,
-        66,
-        7
-      ],
-      "reviewLod": "district"
-    },
-    {
-      "name": "green-bank-telescope-street",
-      "position": [
-        -194,
-        103,
-        201
-      ],
-      "lookAt": [
-        0,
-        66,
-        7
-      ],
-      "reviewLod": "street"
-    },
-    {
-      "name": "green-bank-telescope-closeup",
-      "position": [
-        -194,
-        103,
-        201
-      ],
-      "lookAt": [
-        0,
-        66,
-        7
-      ],
-      "reviewLod": "closeup"
-    }
-  ],
-  "qaCameras": [
-    {
-      "name": "feed-boom-and-open-frame",
-      "position": [
-        139,
-        41,
-        135
-      ],
-      "lookAt": [
-        0,
-        65,
-        12
-      ]
-    },
-    {
-      "name": "reflector-and-offset-feed",
-      "position": [
-        -122,
-        171,
-        134
-      ],
-      "lookAt": [
-        0,
-        94,
-        9
-      ]
-    },
-    {
-      "name": "azimuth-track-and-axle",
-      "position": [
-        -89,
-        37,
-        -74
-      ],
-      "lookAt": [
-        0,
-        24,
-        0
-      ]
-    }
+    "The dish stands still at 42 degrees towards compass 190; the real one moves all day.",
+    "The place of the axle behind the dish is not published; it was set so that the arm reaches the published 148 m at most, which also agrees with the photographs.",
+    "The shed south of the track is a plain metal hall: its plan is measured on the survey photo, its height and doors are estimated. The yard of containers beside it is left out.",
+    "The order and slope of the main members follow photographs; nodes and strut sizes of the space frame, box, arm and alidade are estimated and regular. The real frame has about four times as many members. Walkways, cables and actuators are left out."
   ],
   "importOptions": {
     "optimize": false
   },
+  "actualBounds": {
+    "min": [
+      -52.364192962646484,
+      -1.2000000476837158,
+      -56.280677795410156
+    ],
+    "max": [
+      52.364192962646484,
+      148.8640899658203,
+      122.03864288330078
+    ]
+  },
+  "size": [
+    104.72838592529297,
+    150.06409001350403,
+    178.31932067871094
+  ],
   "mesh": {
-    "triangles": 8050,
-    "vertices": 24150,
-    "materials": 4,
-    "bytes": 1034224,
-    "sha256": "sha256:9f5b5de609385d02359c8a1510a39fe440a9ddbd115b9bd1b757fdcdbeae1162"
-  }
+    "triangles": 41612,
+    "vertices": 83962,
+    "materials": 2,
+    "bytes": 3523876,
+    "sha256": "sha256:58328aaddbf078f918e41010910ddb477b7ed5c869b22ec5ae6dff906b333559"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
 }

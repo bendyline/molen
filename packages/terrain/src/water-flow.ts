@@ -91,6 +91,8 @@ export interface TerrainWaterFlowOther {
    * up or down.
    */
   same?: boolean;
+  /** The sea, or water open to it: what flows into it stands no lower. */
+  open?: boolean;
 }
 
 export interface TerrainWaterFlowInput {
@@ -219,6 +221,13 @@ export function* terrainWaterFlows(
     i < cols || i >= flowing.length - cols || i % cols === 0 || i % cols === cols - 1;
   /** The four points beside one, then the four at its corners. */
   const beyond = [-1, 1, -cols, cols, -cols - 1, -cols + 1, cols - 1, cols + 1];
+  /** Whether a water runs into the sea here, or into water open to it. */
+  const opens = others.some((other) => other?.open === true);
+  const reachesSea = (own: readonly number[]): boolean => {
+    if (!opens) return false;
+    const sea = (j: number): boolean => others[(beside[j] as number) - 1]?.open === true;
+    return own.some((i) => sea(i) || sea(i - 1) || sea(i + 1) || sea(i - cols) || sea(i + cols));
+  };
   /** Dry ground all over the tile, for whether the land around low water is a basin. */
   let land: Samples | undefined;
   const dryLand = (): Samples => {
@@ -281,6 +290,7 @@ export function* terrainWaterFlows(
       spacing,
       reach,
       low: width < 2 * input.cell ? LOW_NARROW : LOW_WIDE,
+      open: reachesSea(own),
       ...(seaLevel === undefined ? {} : { seaLevel }),
     });
 
@@ -427,6 +437,8 @@ interface LevelRules {
   reach: number;
   /** The share of its heights the surface stands above. */
   low: number;
+  /** Whether it runs into the sea, so that low land around it does not make it a basin's. */
+  open: boolean;
   seaLevel?: number;
 }
 
@@ -520,7 +532,7 @@ function levelAt(
   samples: Samples,
   banks: Samples,
   land: () => Samples,
-  { low, seaLevel }: LevelRules,
+  { low, open, seaLevel }: LevelRules,
 ): number | undefined {
   const { at, weights } = samples.near(x, z, reach);
   const n = weights.length;
@@ -588,6 +600,9 @@ function levelAt(
   if (bank !== undefined) level = Math.min(level, bank + TERRAIN_WATER_ABOVE_BANK);
   if (seaLevel === undefined || level >= seaLevel + TERRAIN_SEA_BAND) return level;
   // The sea's, unless the land around is a basin: a sounded bed under a tidal river reads as low.
+  // Water that runs into the sea is in no basin, though land made since the survey (Dubai's shore)
+  // reads as sea bed.
+  if (open) return seaLevel + TERRAIN_SEA_MARGIN;
   const dry = land().near(x, z, reach);
   const basin =
     dry.weights.length >= MIN_SAMPLES &&

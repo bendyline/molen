@@ -189,7 +189,9 @@ clipped house still matches its neighbors from above.
 `probabilityPerBay`), `ribbon` (one strip per floor), `grid` (glazing filling the bay, in one of
 three rhythms per building, below), or `none`; `groundFloor: 'storefront'` adds ground-floor glazing even when upper windows are
 `none`. Window height caps the storefront glass below a solid wall band; window width controls
-its pane spacing. `facade.bands` adds a
+its pane spacing. `windows.glass` lists the tints a style's glass may take (`blue-grey`,
+`green-grey`, `bronze`, `silver`); without it a building draws any of them by its window rhythm and
+wall. `facade.bands` adds a
 base band, floor lines, and a cornice from the trim material. Glazing uses surface quads, gated
 by `facade-texture`. The `facade-bands` feature adds raised window surrounds, sills, bounded
 storefront mullions, and projecting bands with exposed upper and lower faces. Structural entrance

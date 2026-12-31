@@ -13,7 +13,9 @@
  * moment. The answer is the average of the water cells within `reach`, the nearest most, so it
  * moves smoothly with the camera. Too little water seen within reach is `undefined` too, and the
  * region's color stands: one pond a kilometre off says nothing of the river beside the camera
- * (Haddon Hall's took the blue of a quarry's).
+ * (Haddon Hall's took the blue of a quarry's). A camera high up looks at water farther off, so the
+ * reach grows with its height: circling Tehri Dam at 1,650 m, the camera left the lake in full view
+ * 5 km behind the dam, and the emerald turned indigo and back once a turn.
  *
  * `terrainWaterTone` turns reflectance into the material's color. Seen from above, molen's water
  * draws a tint with `drawn` times its linear red, green and blue, and stands a little lighter and
@@ -92,19 +94,28 @@ export function decodeGroundToneWater(
 }
 
 export interface TerrainWaterTone {
-  /** The material color of the water seen near a point; undefined where none was, or not yet. */
-  at(longitude: number, latitude: number): string | undefined;
+  /**
+   * The material color of the water seen near a point; undefined where none was, or not yet.
+   * `height` is the camera's over the low ground around, where water lies, meters (default 0).
+   */
+  at(longitude: number, latitude: number, height?: number): string | undefined;
 }
 
 export interface TerrainWaterToneOptions {
   fetch?: typeof fetch;
   onError?: (error: Error) => void;
-  /** Meters within which water counts (default 5,000). */
+  /**
+   * Meters within which water counts (default 5,000). From high up it is `HEIGHT_REACH` times the
+   * camera's height, where that is more, and at most `MOST_REACH` times this.
+   */
   reach?: number;
 }
 
 /** Square meters of water beside the camera, or their worth farther off, that settle its color. */
 const LEAST_SEEN = 1_500_000;
+/** How far off, in heights of the camera, lies the water it mostly looks at. */
+const HEIGHT_REACH = 6;
+const MOST_REACH = 3;
 const EARTH_CIRCUMFERENCE = 40_075_016.686;
 const NO_CELLS = new Uint8Array(0);
 
@@ -113,7 +124,7 @@ export function createTerrainWaterTone(
   baseUrl?: string | URL,
   options: TerrainWaterToneOptions = {},
 ): TerrainWaterTone {
-  const reach = options.reach ?? 5000;
+  const nearest = options.reach ?? 5000;
   const documents = createTerrainShareGridDocuments(
     {
       label: 'ground tone',
@@ -131,7 +142,8 @@ export function createTerrainWaterTone(
   const arrived = new Map<string, TerrainGroundToneGrid | undefined>();
   const n = 2 ** source.level;
   return {
-    at(longitude, latitude) {
+    at(longitude, latitude, height = 0) {
+      const reach = Math.min(nearest * MOST_REACH, Math.max(nearest, height * HEIGHT_REACH));
       const sin = Math.sin((Math.min(85, Math.max(-85, latitude)) * Math.PI) / 180);
       const x = ((longitude + 180) / 360) * n;
       const z = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * n;

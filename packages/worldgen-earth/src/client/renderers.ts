@@ -40,6 +40,8 @@ import {
   terrainPyramidStreamRoot,
   terrainRootOffset,
   terrainSemanticTileContentHash,
+  terrainWaterStageOf,
+  terrainWaterSurfaceHeight,
   updateTerrainStreetLights,
 } from '@bendyline/molen-terrain/client';
 import {
@@ -124,6 +126,7 @@ import {
 } from '../kernel/container-yards';
 import { distantBuildingLooks } from '../kernel/distant-looks';
 import { withDistrictLevels } from '../kernel/district-heights';
+import { EARTH_WATER_OFFSET, floatingWaterSurfaces } from '../kernel/floating-homes';
 import { buildingLabels, isLandcoverDesignation } from '../kernel/labels';
 import { LAND_SITE_COLORS, prepareLandSites } from '../kernel/land-sites';
 import { isMapOverrideFeature, MAP_OVERRIDE_TAG } from '../kernel/map-override-tags';
@@ -1105,6 +1108,8 @@ export function createWorldgenSemanticRenderers(
               semantics: tileHash(request.tile),
               geometry: request.geom,
               ...(request.yardsAround !== undefined ? { yards: request.yardsAround } : {}),
+              // Staged beside the tile, not in its content.
+              ...(request.water !== undefined ? { water: request.water } : {}),
               ...(request.landmarkGround !== undefined
                 ? { landmarks: request.landmarkGround }
                 : {}),
@@ -1204,6 +1209,24 @@ export function createWorldgenSemanticRenderers(
     const around = asksAround(tile, geom) ? await yardsAround(context, geom) : undefined;
     const landmarks = features.scatter ? await landmarkGround(tile, context) : undefined;
     if (context.signal.aborted) return undefined;
+    const surfaces = features.buildings
+      ? floatingWaterSurfaces(
+          tile,
+          geom.size,
+          (polygon, feature, at) =>
+            terrainWaterStageOf(polygon) &&
+            terrainWaterSurfaceHeight(
+              polygon,
+              context,
+              EARTH_WATER_OFFSET,
+              0,
+              undefined,
+              feature.class,
+              at,
+            ),
+          (polygon) => terrainWaterStageOf(polygon)?.flow !== undefined,
+        )
+      : [];
     const input: WorldgenGenerateRequest = {
       tile,
       geom,
@@ -1233,6 +1256,7 @@ export function createWorldgenSemanticRenderers(
       ...(context.priority !== undefined ? { priority: context.priority } : {}),
       ...(focused !== undefined ? { focus: focused } : {}),
       ...(around !== undefined ? { yardsAround: around } : {}),
+      ...(surfaces.length > 0 ? { water: { surfaces } } : {}),
       ...(landmarks !== undefined ? { landmarkGround: landmarks } : {}),
     };
     // Buildings chosen round a viewer are theirs alone: the next step chooses again, so a cached

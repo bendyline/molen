@@ -42,6 +42,11 @@ export interface TerrainLandcoverFeature {
   polygons: TerrainSemanticPolygon[];
   /** Reviewed display overrides supplied by the host. They do not classify the feature. */
   landcoverPaletteAreas?: readonly TerrainLandcoverPaletteArea[];
+  /**
+   * `crisp`: laid out to a line (a clipped parterre, a raked court), so it is not drawn into the
+   * ground round it the way natural covers are. Absent: by its class (`crispLandcover`).
+   */
+  edge?: 'crisp';
   /** Optional normalized vegetation/decorator density multiplier. */
   density?: number;
   /**
@@ -73,6 +78,8 @@ export interface TerrainAgricultureObservation {
   /** Local crop calendar from the source, when available (no hemisphere shift). */
   sowingMonth?: number;
   harvestMonth?: number;
+  /** The planting's own color here (sRGB hex), in place of its crop's one for the world. */
+  color?: string;
 }
 
 export interface TerrainCultivation {
@@ -611,6 +618,8 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
           observation.rowAngle >= 180)
       )
         throw new Error('agriculture/rowAngle must be 0..<180');
+      if (observation.color !== undefined && !/^#[0-9a-f]{6}$/i.test(observation.color))
+        throw new Error('agriculture/color must be a six-digit hex color');
       if (
         observation.anchor &&
         (observation.anchor.length !== 2 ||

@@ -14,4 +14,4 @@ The official 111 m width and 112 m tower height and mapped roof parts constrain 
 
 The court lies 0.7 m under the front pavement, as in the open 1 m ground model of Hamburg (DGM1 2022). Plaza paving and façade thresholds are approximate.
 
-Build: `node content/worldgen/source/places/u1/u1x/hamburg_city_hall/models/generate-hamburg-city-hall.mjs`. Add `--check` to verify exact regeneration. 10381 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u1/u1x/hamburg_city_hall/models/generate-hamburg-city-hall.mjs`. Add `--check` to verify exact regeneration. 16901 triangles; 5 materials; no embedded photographs.

@@ -9,6 +9,7 @@ import {
 import { expect, it, vi } from 'vitest';
 import { loadEarthContent } from '../src/client/content';
 import {
+  earthLandcoverPalettes,
   readEarthLandcoverPatches,
   withEarthLandcoverPatches,
 } from '../src/client/landcover-patches';
@@ -427,6 +428,42 @@ it('keeps authored fields on stock terrain without inferred crops in either sema
     expect(createTile.mock.calls[1]?.[0]).toBe(tile);
   }
   expect(tile.landcover).toHaveLength(2);
+});
+
+it('ends a patch on its outline only where it asks for a crisp edge', () => {
+  const draw = (edge?: string) => {
+    const createTile = vi.fn();
+    withEarthLandcoverPatches(
+      { createTile },
+      readEarthLandcoverPatches({
+        ...doc,
+        patches: [{ ...doc.patches[0], ...(edge === undefined ? {} : { edge }) }],
+      }),
+      scale,
+    ).createEmptyTile?.(context(0));
+    return (createTile.mock.calls[0]?.[0] as ReturnType<typeof createEmptyTerrainSemanticTile>)
+      .landcover[0];
+  };
+  expect(draw('crisp')).toMatchObject({ edge: 'crisp' });
+  expect(draw()).not.toHaveProperty('edge');
+  expect(() => draw('soft')).toThrow('Invalid or duplicate Earth landcover patch');
+});
+
+it('keeps the patches’ own colors under a style’s palette, in its biomes too', () => {
+  const style = {
+    landcover: { grass: '#6f8a4f' },
+    landcoverByBiome: [{ biomes: [13], landcover: { park: '#7d8c55' } }],
+  };
+  const palettes = earthLandcoverPalettes(readEarthLandcoverPatches(doc), style);
+  expect(palettes.landcoverColors).toEqual({ peridotite: '#a77550', grass: '#6f8a4f' });
+  expect(palettes.landcoverColorsByBiome).toEqual([
+    { biomes: [13], colors: { peridotite: '#a77550', park: '#7d8c55' } },
+  ]);
+  expect(earthLandcoverPalettes(undefined, style)).toEqual({
+    landcoverColors: style.landcover,
+    landcoverColorsByBiome: [{ biomes: [13], colors: { park: '#7d8c55' } }],
+  });
+  expect(earthLandcoverPalettes(undefined, undefined)).toEqual({});
 });
 
 it('rejects missing palette colors, duplicate IDs, and degenerate outlines', () => {

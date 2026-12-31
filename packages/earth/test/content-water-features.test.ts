@@ -22,7 +22,9 @@ it('loads stock water settings for Protomaps without loading a style pack', asyn
   const style = earthWaterMeshOptions(content.waterFeatures, descriptor).waterFeatureStyle;
   expect(readJson).toHaveBeenCalledExactlyOnceWith(path);
   expect(style?.({ id: 115387003 })).toEqual({ elevation: 651.65 });
-  expect(style?.({ id: '3421157252' })).toEqual({ elevation: 534.18 });
+  expect(style?.({ id: '177168713' })).toEqual({ elevation: 1000 });
+  // Held at that level beside its dam only (its `stageOutline`), so not without a place.
+  expect(style?.({ id: '3421157252' })?.elevation).toBeUndefined();
   expect(style?.({ id: 35184436313130 })).toEqual({ hideLines: true });
   expect(style?.({ id: 35184420697779 })).toEqual({ hideLines: true });
   expect(style?.({ id: 35184420697770 })).toEqual({ hideLines: true });

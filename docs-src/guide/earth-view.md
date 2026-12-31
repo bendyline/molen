@@ -1291,7 +1291,10 @@ Limits of this version:
 - The terrain is not reshaped. Buildings are fitted to the ground as mapped ones are, and a model
   stands on the ground at its origin or on its footprint's highest, mean or lowest ground.
 - Cleared roads leave their grading: the ground stays leveled where the road ran. Bridges,
-  tunnels, railways and runways are never cut, and traffic turns around at the new dead ends.
+  tunnels, railways, runways and taxiways are never cut, and traffic turns around at the new dead
+  ends.
+- An airport's stands and jet bridges go whole with the cleared buildings, with the aircraft and
+  equipment round them. `view.survey` lists neither, so they do not keep a site from fitting.
 - From high altitude a generated building is a plain block in a neutral color, as every building
   is at that distance.
 - Vehicles the host owns elsewhere are not moved out of the way of a building that appears.
@@ -1565,6 +1568,7 @@ A patch with `vegetation: { kind: "wood" }` also supplies woodland to the worldg
 For an orchard, set `kind` to `"orchard"`, choose a `crop` from the ecology catalog, and give
 `rowAngle` in degrees from east towards south in the range [0, 180). The renderer preserves the
 field's identity across tile boundaries and uses the existing crop spacing and plant variants.
+The patch cover's color is the planting's own, of its leaves rather than of the soil between rows.
 List a generalized source class such as `garden` in `overlapClasses` to replace its cover only
 within the planted outline. Keep the source footprint, photo date and planting approximations
 in the site's review.
@@ -1578,6 +1582,16 @@ Use `vegetation: { kind: "authored" }` where a placed model supplies the crop or
 The patch paints the soil on the existing terrain and suppresses inferred planting for the
 listed `overlapClasses` inside its outline. Stekník's hop trellises use separate soil covers
 for the bare and planted fields within their mapped boundaries.
+
+Planting rules match a cover's name word by word, so name a cover that must stay bare without
+`garden`, `park`, `wood`, `grass` or another planted class: a cover called `book_garden_pavers`
+is planted as a garden.
+Paved classes match too: `plaza`, `square`, `pedestrian`, `pavement`, `footway`, `sidewalk` or
+`parking` anywhere in the name lays that paving over the patch, whatever its color.
+
+A patch's edge is drawn as natural ground's is, ragged over about 9 m. Set `edge: "crisp"` where
+the real one is a line, as round a parterre's lawns or a raked court. Chenonceau's gardens are
+laid this way: gravel first, then each clipped lawn on it.
 
 The world-explorer sample builds the worldgen collection as a small style core plus regional
 model archives. All material graphs, style documents, asset sidecars and catalogs remain in
@@ -2772,7 +2786,44 @@ disable automatic parking. Hosts composing their own loop can use `planAirportAp
 `EarthAirportPopulation` with callbacks into their aircraft world.
 
 Apron population ships for Boeing Field and the large and medium airports whose aprons
-OpenStreetMap maps. Small airports, and airports without mapped aprons, keep their runways only:
-catalog records never invent parking ground. The **Living places** picker also offers
+OpenStreetMap maps, and at every airport with mapped stands (below). An airport with neither keeps
+its runways only: catalog records never invent parking ground. The **Living places** picker also offers
 flight-school briefing and cargo handling at Boeing Field; these ground scenes reserve space
 beside the boardable fleet.
+
+### Terminals, stands and ground equipment
+
+A basemap says a terminal is a building like any other and a jet bridge a narrow one. The earth
+pack's facility records (`content/earth/airports/facilities`, inferred from OpenStreetMap) say
+which of the map's buildings is what, and `withEarthAirports` writes that into the semantic tiles
+before anything draws them. A view with the `molen.earth` and `molen.worldgen.default` packs needs
+no option for it. Airports of every size are drawn, each with what it has:
+
+| Part | Drawn as |
+| --- | --- |
+| Terminals and piers | Glazed curtain walls over a service level (`molen.worldgen.airport.terminal`, `.pier`), with taller departures halls standing out of the roof of a large terminal; plainer regional and small ones for smaller airports |
+| Hangars, cargo buildings, airfield sheds | Metal-clad sheds; a hangar has its doors on the side its apron is |
+| Parking garages | Open decks (the `parking` use), with the map's storeys or inferred ones |
+| Control tower | A shaft and a glazed cab of the tower's height |
+| Jet bridges | Rotunda, telescoping tunnel, wheels and a cab square to the aircraft's forward left door, higher for a wide-body |
+| Stands | Lead-in line, and the ground round it paved where the map has no apron |
+| Aircraft | At a fixed share of the stands, by the wingspan the stand has room for. The nearest twelve within 1.8 km can be boarded; the rest, out to 6 km, are plain shapes |
+| Ground equipment | Belt or container loaders, baggage trains, fuel and catering trucks, ground power, stairs and buses where there is no bridge, cones |
+| The rest | Floodlight masts, windsocks |
+
+These are generic buildings on mapped footprints: no airport is modeled, heights the map lacks are
+inferred, and which stands are taken, by what, is invented (the same on every visit). An airport
+OpenStreetMap maps sparsely has less.
+
+At some stands with clear ground on the aircraft's right the crew is at work: people, baggage or
+container trains and a fuel truck play as a data-only scene (`airside-turnaround`,
+`airside-turnaround-wide` in the `molen.dioramas` pack; see [Dioramas](dioramas.md)) in place of
+the still vehicles. They take slots of the view's `dioramas.maxActive`, nearest first, within
+420 m. Without that pack, with `dioramas: { maxActive: 0 }` or with `airportTraffic: false` those
+stands have the still equipment like any other.
+
+A host composing its own loop passes `{ turnrounds: true }` as the third argument of
+`withEarthAirports` only if it plays the scenes, reads the records with
+`content.airports.facilitiesIn(bounds)`, plans the aircraft with `planAirportStands`, and gets
+everything standing near the observer from `EarthAirportPopulationHost.show`, whose list
+`EarthAirportTurnrounds` turns into scenes in the host's `view.dioramas`.

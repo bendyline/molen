@@ -7,9 +7,8 @@
     "definitions": [
       "spec.json",
       "scene.json",
-      "site-controls.json",
-      "reference-observations.json",
-      "terrain-review.terrain.json"
+      "footprint.json",
+      "reference-observations.json"
     ],
     "models": [
       {
@@ -17,7 +16,7 @@
         "assetId": "molen.worldgen.structure.seville_cathedral",
         "output": "assets/places/ey/eye/seville_cathedral/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:29e93bc3252d2ca3db1de82761745ef2afa418a9332dd832eeabcb8bae01baf3"
+        "sha256": "sha256:3c24e3aeca4ddb28963e94127a268ddb9d7ebc6a686f4351a4729fe2a8de4cd8"
       }
     ],
     "generators": [
@@ -26,8 +25,8 @@
         "path": "models/generate.mjs"
       },
       {
-        "id": "cathedral",
-        "path": "models/cathedral.mjs"
+        "id": "building",
+        "path": "models/building.mjs"
       }
     ],
     "scripts": [],
@@ -35,16 +34,8 @@
     "sounds": [],
     "documents": [
       "README.md",
-      "map-frame.json",
       "import-report.json",
-      "capture-report.json",
-      "medium-fi-report.json",
-      "shared-capture-report.json",
-      "placement-report.json",
-      "qa.json",
-      "QA-REVIEW.md",
-      "terrain-review.height.png",
-      "preview.png"
+      "placement-report.json"
     ]
   }
 }

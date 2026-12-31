@@ -3,10 +3,17 @@ import type { AircraftData } from '@bendyline/molen-schema';
 import { pointInPolygon } from '@bendyline/molen-terrain/kernel';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  type EarthAirportFacilities,
+  standOccupied,
+  standTurnround,
+} from '../src/client/airport-facilities';
+import {
   airportStandClear,
   EarthAirportPopulation,
   type EarthAirportStand,
+  type EarthParkedAircraft,
   planAirportApron,
+  planAirportStands,
 } from '../src/client/airport-population';
 import {
   createEarthAirports,
@@ -200,7 +207,7 @@ describe('airport apron population', () => {
       for (let k = 0; k < 4; k++) await flush();
     }
     expect(spawn).toHaveBeenCalled();
-    expect(spawn.mock.calls.every(([stand]) => stand.id.startsWith('apron:SBBE:'))).toBe(true);
+    expect(spawn.mock.calls.every(([stand]) => /^(apron|stand):SBBE:/.test(stand.id))).toBe(true);
     population.dispose();
   });
   it('judges a stand by its airframe footprint against buildings the plan never saw', () => {
@@ -266,6 +273,7 @@ describe('airport apron population', () => {
     const data: EarthAirports = {
       layouts: [layout],
       layoutsIn: async () => [layout],
+      facilitiesIn: async () => [],
       attribution: [],
       at: async () => [airport],
       inBounds: async () => [airport],
@@ -319,6 +327,7 @@ describe('airport apron population', () => {
     const data: EarthAirports = {
       layouts: [layout],
       layoutsIn: async () => [layout],
+      facilitiesIn: async () => [],
       attribution: [],
       at: async () => [airport],
       inBounds: async () => [airport],
@@ -366,6 +375,7 @@ describe('airport apron population', () => {
     const data: EarthAirports = {
       layouts: [layout],
       layoutsIn: async () => [layout],
+      facilitiesIn: async () => [],
       attribution: [],
       at: async () => [airport],
       inBounds: async () => [airport],
@@ -400,6 +410,114 @@ describe('airport apron population', () => {
     population.dispose();
     expect(poses.has(id)).toBe(true);
   });
+  it('only shows what stands there for a host that spawns nothing, and says when it has', async () => {
+    const stands = planAirportApron(airport, layout, ENTITY_TYPES);
+    const observer = stands[0];
+    if (!observer) throw new Error('No stands');
+    const show = vi.fn();
+    const remove = vi.fn();
+    const ready = vi.fn(() => false);
+    const population = new EarthAirportPopulation(
+      {
+        layouts: [layout],
+        layoutsIn: async () => [layout],
+        facilitiesIn: async () => [],
+        attribution: [],
+        at: async () => [airport],
+        inBounds: async () => [airport],
+        augment: async (tile) => tile,
+      },
+      ENTITY_TYPES,
+      { remove, pose: () => undefined, ready, show },
+    );
+    expect(population.planning).toBe(false);
+    population.update(0, observer);
+    expect(population.planning).toBe(true);
+    await flush();
+    expect(population.planning).toBe(false);
+    // Not on a map's stand, and its ground not drawn yet: judged again at once when asked.
+    expect(show).toHaveBeenLastCalledWith([]);
+    ready.mockReturnValue(true);
+    population.update(1, observer);
+    expect(population.planning).toBe(false);
+    population.update(1, observer, true);
+    expect(population.planning).toBe(true);
+    await flush();
+    expect(show.mock.lastCall?.[0].map((p: { id: string }) => p.id)).toContain(observer.id);
+    expect(remove).not.toHaveBeenCalled();
+    population.dispose();
+  });
+  it('parks a civil airliner that fits at each taken stand, its nose on the mark', () => {
+    const facility = {
+      id: 'TEST',
+      stands: Array.from({ length: 60 }, (_, i) => [
+        10,
+        50 + i / 1000,
+        i * 6,
+        [36, 65, 26, 12][i % 4],
+        i % 4 === 3 ? 'light' : 'gate',
+        `${i}`,
+        1,
+      ]) as NonNullable<EarthAirportFacilities['stands']>,
+    };
+    const parked = planAirportStands(facility, ENTITY_TYPES);
+    expect(planAirportStands(facility, ENTITY_TYPES)).toEqual(parked);
+    expect(parked.map((p) => p.id)).toEqual(
+      facility.stands.flatMap((stand, i) =>
+        standOccupied('TEST', i, stand[4]) ? [`stand:TEST:${i}`] : [],
+      ),
+    );
+    for (const p of parked) {
+      const index = Number(p.id.split(':')[2]);
+      const stand = facility.stands[index] as (typeof facility.stands)[number];
+      expect(p.span).toBeLessThanOrEqual(stand[3]);
+      const nose = p.latitude + (Math.cos(p.heading) * p.length) / 2 / 111_195;
+      expect(nose).toBeCloseTo(stand[1], 6);
+      expect(p.turnround).toBe(standTurnround('TEST', index, stand));
+      // Never a type's own look, which for half of them is an air force's.
+      if (p.type !== undefined) expect(p.livery).toBeDefined();
+      expect(p.livery ?? '').not.toMatch(/air-force|army|indonesian-navy|luftwaffe/);
+    }
+    expect(parked.some((p) => p.type !== undefined)).toBe(true);
+    expect(parked.some((p) => p.turnround === 'airside-turnaround')).toBe(true);
+    expect(parked.some((p) => p.turnround === 'airside-turnaround-wide')).toBe(true);
+    expect(planAirportStands({ id: 'TEST' }, ENTITY_TYPES)).toEqual([]);
+  });
+  it('shows the mapped stands beyond the boardable dozen, and none once disposed', async () => {
+    const facility: EarthAirportFacilities = {
+      id: 'TEST',
+      size: 'large',
+      bounds: [9.99, 49.99, 10.01, 50.05],
+      stands: Array.from({ length: 60 }, (_, i) => [10, 50 + i / 1200, 90, 40, 'gate']),
+    };
+    const show = vi.fn((_shown: readonly EarthParkedAircraft[]) => {});
+    const spawn = vi.fn((_stand: EarthAirportStand) => true);
+    const population = new EarthAirportPopulation(
+      {
+        layouts: [],
+        layoutsIn: async () => [],
+        facilitiesIn: async () => [facility],
+        attribution: [],
+        at: async () => [],
+        inBounds: async () => [],
+        augment: async (tile) => tile,
+      },
+      ENTITY_TYPES,
+      { spawn, remove: () => {}, pose: () => undefined, show },
+    );
+    for (let n = 0; n < 20; n++) {
+      population.update(n * 1000, { latitude: 50, longitude: 10 });
+      await flush();
+    }
+    const shown = show.mock.lastCall?.[0] ?? [];
+    expect(shown.length).toBeGreaterThan(25);
+    expect(spawn).toHaveBeenCalledTimes(12);
+    // Nearest first, which is what the scenes and the instanced shapes are given.
+    const latitudes = shown.map((p) => p.latitude);
+    expect(latitudes).toEqual([...latitudes].sort((a, b) => a - b));
+    population.dispose();
+    expect(show.mock.lastCall?.[0]).toEqual([]);
+  });
   it('cancels an aircraft that finishes loading after disposal', async () => {
     let complete: (() => void) | undefined;
     const remove = vi.fn();
@@ -407,6 +525,7 @@ describe('airport apron population', () => {
       {
         layouts: [layout],
         layoutsIn: async () => [layout],
+        facilitiesIn: async () => [],
         attribution: [],
         at: async () => [airport],
         inBounds: async () => [airport],

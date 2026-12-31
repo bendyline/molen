@@ -204,6 +204,19 @@ describe('EarthSiteSurvey', () => {
     expect(stream?.width).toBe(2);
     expect(surveyWayKind({ class: 'aeroway', subclass: 'runway', lines: [] })).toBe('runway');
     expect(surveyWayKind({ class: 'ferry', lines: [] })).toBeUndefined();
+    // The stands and jet bridges an airport's facilities lay out are not ways to keep clear of.
+    expect(surveyWayKind({ class: 'aeroway', subclass: 'jet_bridge', lines: [] })).toBeUndefined();
+    expect(
+      surveyWayKind({
+        class: 'aeroway',
+        subclass: 'parking_position',
+        tags: { 'molen:stand': 'gate' },
+        lines: [],
+      }),
+    ).toBeUndefined();
+    expect(surveyWayKind({ class: 'aeroway', subclass: 'parking_position', lines: [] })).toBe(
+      'runway',
+    );
   });
 
   it('reads the finest tiles, falls back where they are missing, and drops evicted tiles', () => {

@@ -25,6 +25,7 @@
  *   agree without talking to each other.
  */
 import {
+  clipPolygonToBox,
   pointInPolygon,
   polygonArea,
   type TerrainBuildingFeature,
@@ -45,16 +46,21 @@ import {
   AIRPORT_STAND_BRIDGED_TAG,
   AIRPORT_STAND_SUBCLASS,
   AIRPORT_STAND_TAG,
+  AIRPORT_STAND_WORKED_TAG,
   AIRPORT_TOWER_CLASS,
   AIRPORT_WINDSOCK_CLASS,
   type AirportBuildingKind,
   STAND_AIRCRAFT,
+  type StandAircraft,
   standAircraftFor,
 } from '@bendyline/molen-worldgen-earth/kernel';
 
 export type EarthAirportStandKind = 'gate' | 'remote' | 'cargo' | 'light';
 
-/** `[longitude, latitude, heading in degrees, span it leaves room for in meters, kind, name]`. */
+/**
+ * `[longitude, latitude, heading in degrees, span it leaves room for in meters, kind, name, room]`:
+ * `room` is 1 where the ground on the aircraft's right is clear for loaders and trains of carts.
+ */
 export type EarthAirportStandRecord = [
   longitude: number,
   latitude: number,
@@ -62,6 +68,7 @@ export type EarthAirportStandRecord = [
   span: number,
   kind: EarthAirportStandKind,
   ref?: string,
+  room?: 0 | 1,
 ];
 
 export interface EarthAirportFacilityBuilding {
@@ -94,8 +101,8 @@ export interface EarthAirportFacilities {
   stands?: EarthAirportStandRecord[];
   masts?: TerrainSemanticPoint[];
   windsocks?: TerrainSemanticPoint[];
-  /** Apron the map leaves out: the ground under the stands and along the terminal's walls. */
-  pads?: TerrainSemanticPoint[][];
+  /** Apron the map leaves out, as `[outer, ...holes]`: the ground round the stands. */
+  pads?: TerrainSemanticPoint[][][];
 }
 
 /** Share of stands with an aircraft on them, by kind. */
@@ -120,6 +127,29 @@ export function standOccupied(
   kind: EarthAirportStandKind,
 ): boolean {
   return unitHash(`${airport}:stand:${index}`) < OCCUPANCY[kind];
+}
+
+/** The scenes of an aircraft being turned round, by the size of aircraft (content/dioramas). */
+export const TURNROUND_SCENES: Readonly<Partial<Record<StandAircraft, string>>> = {
+  narrowbody: 'airside-turnaround',
+  widebody: 'airside-turnaround-wide',
+};
+/** Share of the taken stands with room for it where one plays. */
+const WORKED = 0.5;
+
+/**
+ * The scene that plays at a stand: at some of the stands with an airliner and the room to work
+ * round it. The same answer to every caller, as `standOccupied`: the worker leaves the scene's
+ * vehicles out of the stand's equipment, and the page plays it.
+ */
+export function standTurnround(
+  airport: string,
+  index: number,
+  [, , , span, kind, , room]: EarthAirportStandRecord,
+): string | undefined {
+  if (room !== 1 || kind === 'light' || !standOccupied(airport, index, kind)) return undefined;
+  if (unitHash(`${airport}:turnround:${index}`) >= WORKED) return undefined;
+  return TURNROUND_SCENES[standAircraftFor(span)];
 }
 
 /** Largest tile that gets stands, bridges and the other small things, meters. */
@@ -176,6 +206,8 @@ export interface AirportFacilityFrame {
   local: (point: TerrainSemanticPoint) => TerrainSemanticPoint;
   /** Tile edge in ground meters. */
   size: number;
+  /** Whether the view plays the turnround scenes (`standTurnround`), whose vehicles are left out. */
+  turnrounds?: boolean;
 }
 
 const inTile = ([u, v]: TerrainSemanticPoint, margin = 0): boolean =>
@@ -199,7 +231,7 @@ export function applyAirportFacilities(
   tile: TerrainSemanticTile,
   facilities: readonly EarthAirportFacilities[],
   airfield: readonly TerrainSemanticPolygon[],
-  { local, size }: AirportFacilityFrame,
+  { local, size, turnrounds }: AirportFacilityFrame,
 ): TerrainSemanticTile {
   if (size > BUILDING_TILE_M || (facilities.length === 0 && airfield.length === 0)) return tile;
   const detailed = size <= DETAIL_TILE_M;
@@ -218,12 +250,15 @@ export function applyAirportFacilities(
       if (inTile(at, 40 * m)) byPoint.push({ building, at });
     }
     for (const pad of facility.pads ?? []) {
-      const outer = pad.map(local);
-      if (outer.some((p) => inTile(p, 60 * m))) pads.push({ outer });
+      const [outer, ...holes] = pad.map((ring) => ring.map(local));
+      if (outer === undefined) continue;
+      const edge = 24 * m;
+      pads.push(...clipPolygonToBox({ outer, holes }, [-edge, -edge, 1 + edge, 1 + edge]));
     }
     if (!detailed) continue;
     const bridged = new Set((facility.bridges ?? []).map((b) => b.stand));
-    (facility.stands ?? []).forEach(([lon, lat, heading, span, kind, ref], index) => {
+    (facility.stands ?? []).forEach((record, index) => {
+      const [lon, lat, heading, span, kind, ref] = record;
       const nose = local([lon, lat]);
       if (!inTile(nose, 80 * m)) return;
       const aircraft = standAircraftFor(span);
@@ -240,6 +275,9 @@ export function applyAirportFacilities(
             ? { [AIRPORT_STAND_AIRCRAFT_TAG]: aircraft }
             : {}),
           ...(bridged.has(index) ? { [AIRPORT_STAND_BRIDGED_TAG]: '1' } : {}),
+          ...(turnrounds && standTurnround(facility.id, index, record) !== undefined
+            ? { [AIRPORT_STAND_WORKED_TAG]: '1' }
+            : {}),
         },
         lines: [[nose, [nose[0] - Math.sin(back) * reach, nose[1] + Math.cos(back) * reach]]],
       });

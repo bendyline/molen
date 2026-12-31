@@ -55,6 +55,8 @@ import type {
   WorldgenSemanticRenderers,
 } from '@bendyline/molen-worldgen-earth/client';
 import {
+  AIRPORT_BRIDGE_SUBCLASS,
+  AIRPORT_STAND_TAG,
   type ResolvedMapOverride,
   type StructureIndex,
   unprojectMercator,
@@ -111,6 +113,9 @@ export function surveyWayKind(
   feature: TerrainTransportationFeature,
 ): EarthSurveyWayKind | undefined {
   if (NOT_GROUND.test(feature.class) || NOT_GROUND.test(feature.subclass ?? '')) return undefined;
+  // An airport's stands and jet bridges are furniture: a host's ground clears them.
+  if (feature.subclass === AIRPORT_BRIDGE_SUBCLASS || feature.tags?.[AIRPORT_STAND_TAG])
+    return undefined;
   if (isAeroway(feature)) return 'runway';
   return transportKind(feature);
 }

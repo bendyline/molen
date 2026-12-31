@@ -92,14 +92,19 @@ function heightsFor(
 }
 
 /** The lake's piece in a tile (at level 4), clipped to the tile and its buffer as decoders keep. */
-function piece(x: number, z: number, level = LEVEL): TerrainSemanticPolygon | undefined {
+function piece(
+  x: number,
+  z: number,
+  level = LEVEL,
+  box = LAKE,
+): TerrainSemanticPolygon | undefined {
   const size = terrainPyramidTileSize(pyramid, level);
   const buffer = size / 64;
   const [ox, oz] = terrainPyramidTileOrigin(pyramid, { level, x, z });
-  const west = Math.max(LAKE.west, ox - buffer);
-  const east = Math.min(LAKE.east, ox + size + buffer);
-  const north = Math.max(LAKE.north, oz - buffer);
-  const south = Math.min(LAKE.south, oz + size + buffer);
+  const west = Math.max(box.west, ox - buffer);
+  const east = Math.min(box.east, ox + size + buffer);
+  const north = Math.max(box.north, oz - buffer);
+  const south = Math.min(box.south, oz + size + buffer);
   if (west >= east || north >= south) return undefined;
   const u = (value: number): number => (value - ox) / size;
   const v = (value: number): number => (value - oz) / size;
@@ -246,6 +251,21 @@ describe('water stage rules', () => {
       0,
     );
     expect(stage).toEqual({ level: -412, sea: false });
+  });
+
+  it('is the sea in a lagoon with an inlet, however low the land around it', () => {
+    // Venice's lagoon lies among reclaimed fields: its shores read under the sea, as a polder's do.
+    const low = { interior: Array(60).fill(-4), shore: ramp(-2.5, -0.6) };
+    expect(terrainWaterStageFromSamples({ ...low, inlet: true }, 0)).toMatchObject({
+      level: 0,
+      sea: true,
+    });
+    const polder = terrainWaterStageFromSamples(low, 0);
+    expect(polder?.sea).toBe(false);
+    expect(polder?.level).toBeLessThan(-1);
+    // An inlet does not fill a basin far below the sea.
+    const basin = { interior: Array(60).fill(-412), shore: ramp(-410, -380), inlet: true };
+    expect(terrainWaterStageFromSamples(basin, 0)).toEqual({ level: -412, sea: false });
   });
 
   it('reads nothing without interior heights', () => {
@@ -696,6 +716,186 @@ describe('createTerrainWaterStages', () => {
     expect(await stages.transformHeightfield(ctx, heights)).toBe(ctx.heightfield);
   });
 
+  it('closes the gap between water held up and the hillside at its height', async () => {
+    // A reservoir filled to 100 m since the survey. Its mapped north shore comes down a little low
+    // on the valley's side, 20 m under the water; past its south shore, the dam, is the valley.
+    const valley = (x: number, z: number): number => {
+      if (inLake(x, z)) return 40;
+      return z < LAKE.north ? Math.min(140, 80 + (LAKE.north - z) * 33) : 45;
+    };
+    const features: TerrainPackageSemanticSource = {
+      async load({ level, x, z }) {
+        const tile = createEmptyTerrainSemanticTile();
+        const polygon = piece(x, z, level);
+        if (polygon)
+          tile.water = [{ id: 7, class: 'water', subclass: 'reservoir', polygons: [polygon] }];
+        return tile;
+      },
+    };
+    const heights = heightsFor(valley);
+    const stages = createTerrainWaterStages({
+      native: features,
+      tiles: features,
+      pyramid,
+      sourceMinLevel: 0,
+      sourceMaxLevel: LEVEL,
+      heights,
+      seaLevel: 0,
+      exclude: () => true,
+      authored: () => 100,
+    });
+    const north = await contextFor(heights, { level: 6, x: 14, z: 12 });
+    const met = await stages.transformHeightfield(north, heights);
+    expect(north.heightfield.sampleHeight(930, 802.25)).toBeLessThan(90);
+    expect(met.sampleHeight(930, 802.25)).toBeGreaterThan(98);
+    // Its bed goes down from there; the hill above is as it was.
+    expect(met.sampleHeight(930, 802.75)).toBeGreaterThan(97);
+    expect(met.sampleHeight(930, 815)).toBeLessThan(95);
+    expect(met.sampleHeight(930, 798)).toBeCloseTo(140, 0);
+    // Below the dam there is no hill to meet, and nothing moves.
+    const south = await contextFor(heights, { level: 6, x: 14, z: 14 });
+    const below = await stages.transformHeightfield(south, heights);
+    for (const z of [951, 952, 956]) expect(below.sampleHeight(930, z)).toBeCloseTo(45, 0);
+  });
+
+  it('leaves the ground at the foot of a dam in a gorge', async () => {
+    // The reservoir is held at 100 m and the river below its dam at 50 m, which the river's own
+    // course in the elevation is far over: the gorge's side is as high as the reservoir by both.
+    const gorge = (x: number, z: number): number => {
+      if (inLake(x, z)) return 40;
+      if (z < LAKE.south) return 140;
+      return x > 940 - (z - LAKE.south) ? 140 : z < LAKE.south + 3 ? 45 : 90;
+    };
+    const river = { west: 900, east: 939, north: LAKE.south + 3, south: 1010 };
+    const features: TerrainPackageSemanticSource = {
+      async load({ level, x, z }) {
+        const tile = createEmptyTerrainSemanticTile();
+        const lake = piece(x, z, level);
+        if (lake)
+          tile.water.push({ id: 7, class: 'water', subclass: 'reservoir', polygons: [lake] });
+        const tail = piece(x, z, level, river);
+        if (tail) tile.water.push({ id: 8, class: 'water', subclass: 'river', polygons: [tail] });
+        return tile;
+      },
+    };
+    const heights = heightsFor(gorge);
+    const shaped = async (tailwater: number | undefined) => {
+      const stages = createTerrainWaterStages({
+        native: features,
+        tiles: features,
+        pyramid,
+        sourceMinLevel: 0,
+        sourceMaxLevel: LEVEL,
+        heights,
+        seaLevel: 0,
+        exclude: ({ id }) => id === 7 || tailwater !== undefined,
+        authored: ({ id }) => (id === 7 ? 100 : tailwater),
+      });
+      const south = await contextFor(heights, { level: 6, x: 14, z: 14 });
+      return stages.transformHeightfield(south, heights);
+    };
+    const foot = [934, 935, 936, 937].map((x): [number, number] => [x, LAKE.south + 1.5]);
+    const alone = await shaped(undefined);
+    expect(Math.max(...foot.map(([x, z]) => alone.sampleHeight(x, z)))).toBeGreaterThan(60);
+    const met = await shaped(50);
+    for (const [x, z] of foot) expect(met.sampleHeight(x, z)).toBeCloseTo(gorge(x, z), 0);
+  });
+
+  it('meets a basin a host holds in a feature whose other basins are staged', async () => {
+    // Koyna's reservoir and a pond under the Ghats are one map feature: only the lake is held.
+    const valley = (x: number, z: number): number => {
+      if (inLake(x, z)) return 40;
+      return z < LAKE.north ? Math.min(140, 80 + (LAKE.north - z) * 33) : 45;
+    };
+    const features: TerrainPackageSemanticSource = {
+      async load({ level, x, z }) {
+        const tile = createEmptyTerrainSemanticTile();
+        const polygon = piece(x, z, level);
+        if (polygon)
+          tile.water = [{ id: 7, class: 'water', subclass: 'reservoir', polygons: [polygon] }];
+        return tile;
+      },
+    };
+    const heights = heightsFor(valley);
+    const address = { level: 6, x: 14, z: 12 };
+    const shore = async (exclude: boolean): Promise<number> => {
+      const stages = createTerrainWaterStages({
+        native: features,
+        tiles: features,
+        pyramid,
+        sourceMinLevel: 0,
+        sourceMaxLevel: LEVEL,
+        heights,
+        seaLevel: 0,
+        exclude: () => exclude,
+        authored: () => 100,
+      });
+      const met = await stages.transformHeightfield(await contextFor(heights, address), heights);
+      return met.sampleHeight(930, 802.25);
+    };
+    expect(await shore(false)).toBeGreaterThan(98);
+    expect(await shore(false)).toBeCloseTo(await shore(true), 3);
+  });
+
+  it('shapes the ground to the height a host holds a river at, not to its own course', async () => {
+    // A river dammed since the survey, held at 100 m for its northern reach only: it is staged
+    // along all of its old course, at 40 m, as well.
+    const valley = (x: number, z: number): number =>
+      inLake(x, z) ? 40 : z < LAKE.north ? Math.min(140, 80 + (LAKE.north - z) * 33) : 45;
+    const features: TerrainPackageSemanticSource = {
+      async load({ level, x, z }) {
+        const tile = createEmptyTerrainSemanticTile();
+        const river = piece(x, z, level);
+        if (river) tile.water = [{ id: 8, class: 'water', subclass: 'river', polygons: [river] }];
+        return tile;
+      },
+    };
+    const heights = heightsFor(valley);
+    const stages = createTerrainWaterStages({
+      native: features,
+      tiles: features,
+      pyramid,
+      sourceMinLevel: 0,
+      sourceMaxLevel: LEVEL,
+      heights,
+      seaLevel: 0,
+      exclude: () => true,
+      authored: (_feature, { outer }, { origin, tileSize }) =>
+        origin[1] + (outer.reduce((sum, [, v]) => sum + v, 0) / outer.length) * tileSize < 870
+          ? 100
+          : undefined,
+    });
+    const address = { level: 6, x: 14, z: 12 };
+    const river = (await stages.source.load(address, new AbortController().signal))?.water[0];
+    const [polygon] = river?.polygons ?? [];
+    expect(polygon && terrainWaterStageOf(polygon)?.flow).toBeDefined();
+    const met = await stages.transformHeightfield(await contextFor(heights, address), heights);
+    expect(met.sampleHeight(930, 802.25)).toBeGreaterThan(98);
+  });
+
+  it('brings the bed up to the shore under a sea a host holds at a height of its own', async () => {
+    // The Gulf of Finland outside St Petersburg's barrier: 4 m deep at the quays, no edge to drop.
+    const quays = (x: number, z: number): number => (inLake(x, z) ? -3 : 2);
+    const heights = heightsFor(quays);
+    const bed = async (held: boolean): Promise<number> => {
+      const stages = createTerrainWaterStages({
+        native: seaFor(),
+        tiles: seaFor(),
+        pyramid,
+        sourceMinLevel: 0,
+        sourceMaxLevel: LEVEL,
+        heights,
+        seaLevel: 0,
+        ...(held ? { exclude: () => true, authored: () => 1 } : {}),
+      });
+      const context = await contextFor(heights, { level: 6, x: 14, z: 12 });
+      const shaped = await stages.transformHeightfield(context, heights);
+      return shaped.sampleHeight(930, LAKE.north + 0.25);
+    };
+    expect(await bed(true)).toBeGreaterThan(-1);
+    expect(await bed(false)).toBeLessThan(-2);
+  });
+
   it('stands a pond within a metre of its lowest banks', async () => {
     const pond: TerrainPackageSemanticSource = {
       async load(address) {
@@ -758,6 +958,27 @@ describe('createTerrainWaterStages', () => {
     const ground = (x: number, z: number): number => (inLake(x, z) ? 6 : z > LAKE.south ? 0 : 8);
     const lagoon = await stagedPolygon(stagesFor(ground, open, { seaLevel: 0 }), 3);
     expect(terrainWaterStageOf(lagoon)).toMatchObject({ level: 0, sea: true });
+  });
+
+  it('reads a ditch too thin for the points of its lattice from the ground along it', async () => {
+    // 240 units long and 0.3 across, 6 m under the sea: without a level it is drawn at the sea's.
+    const ditch: TerrainPackageSemanticSource = {
+      async load(address) {
+        const tile = createEmptyTerrainSemanticTile();
+        if (address.level !== LEVEL || address.x !== 3 || address.z !== 3) return tile;
+        const [ox, oz] = terrainPyramidTileOrigin(pyramid, address);
+        const at = (x: number, z: number): [number, number] => [(x - ox) / SIZE, (z - oz) / SIZE];
+        const outer = [at(774, 880.1), at(1014, 880.1), at(1014, 880.4), at(774, 880.4)];
+        tile.water = [{ id: 21, class: 'water', polygons: [{ outer }] }];
+        return tile;
+      },
+    };
+    const polder = (_: number, z: number): number => (z > 879 && z < 881.5 ? -6.5 : -6);
+    const stages = stagesFor(polder, ditch, { seaLevel: 0 });
+    const stage = terrainWaterStageOf(await stagedPolygon(stages, 3));
+    expect(stage?.sea).toBe(false);
+    expect(stage?.level).toBeGreaterThan(-8);
+    expect(stage?.level).toBeLessThan(-5);
   });
 
   it('reads the ground in fields the stream places in a frame of its own', async () => {

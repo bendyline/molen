@@ -11,7 +11,7 @@
     "longitude": -74.000833,
     "latitude": 40.764722
   },
-  "visualBrief": "The aircraft carrier USS Intrepid (CV-11) of 1943 at Pier 86 on the Hudson, a museum since 1982: grey hull 872 ft long with a black boot top, closed bow of 1957 with INTREPID across it and two bridle arms, angled flight deck with its deck-edge lift, island to starboard with two bridges, stack, pole mast and radars; on the deck the white pavilion of the space shuttle Enterprise, a second white tent and twenty aircraft, among them the black Lockheed A-12, an F-14 Tomcat and the E-1B Tracer with its great radome. Across the pier the missile submarine USS Growler (SSG-577) of 1958, grey with a black deck, a tall sail numbered 577, two missile hangars in the bow and a Regulus missile raised on its launcher; at the end of the pier the British Airways Concorde G-BOAD.",
+  "visualBrief": "The aircraft carrier USS Intrepid (CV-11) of 1943 at Pier 86 on the Hudson, a museum since 1982: grey hull 872 ft long with a black boot top, closed bow of 1957 with INTREPID across it and two bridle arms, angled flight deck with its deck-edge lift, island to starboard with two bridges, stack, pole mast and radars; on the deck the white pavilion of the space shuttle Enterprise, a second white tent and twenty aircraft, among them the black Lockheed A-12, an F-14 Tomcat and the E-1B Tracer with its great radome. Across the pier the missile submarine USS Growler (SSG-577) of 1958, grey with a black deck, a tall sail numbered 577, two missile hangars in the bow and a Regulus missile raised on its launcher; at the end of the pier the British Airways Concorde G-BOAD. Between them lies the paved deck of Pier 86 with its brick promenade, four open steel stairs under roofs of green glass, the white shelter by the submarine and the museum's visitor building with its blue wall.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/dr/dr5/intrepid_museum/models/building.mjs",
     "export": "buildCloseup"
@@ -58,6 +58,8 @@
     "https://en.wikipedia.org/wiki/Concorde",
     "https://en.wikipedia.org/wiki/Intrepid_Museum",
     "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:Vista_arerea_della_USS_Intrepid_-_porto_di_New_York.jpg",
+    "https://commons.wikimedia.org/wiki/File:At_the_Intrepid_Museum_2023_151.jpg",
     "https://www.openstreetmap.org/way/280459838"
   ],
   "dimensions": [
@@ -104,10 +106,10 @@
     "groundContactReviewed": true,
     "groundContactBasis": "The water line, Y = 0, lies at the World's river level of 2.15 m. The hull goes on 3 m below it.",
     "bounds": [
-      -74.0023374,
+      -74.0023485,
       40.7640212,
-      -73.9993164,
-      40.7654515
+      -73.9988536,
+      40.7659041
     ],
     "buildingCutout": {
       "outline": [
@@ -464,13 +466,136 @@
             103.8,
             -75.4
           ]
+        ],
+        [
+          [
+            153.5,
+            -67.2
+          ],
+          [
+            153.2,
+            -18.9
+          ],
+          [
+            134,
+            -18.9
+          ],
+          [
+            131.5,
+            -19.6
+          ],
+          [
+            62,
+            -19.6
+          ],
+          [
+            25.8,
+            -20.9
+          ],
+          [
+            23.4,
+            -32.6
+          ],
+          [
+            4,
+            -32.4
+          ],
+          [
+            -3.5,
+            -34.4
+          ],
+          [
+            -24,
+            -33.2
+          ],
+          [
+            -80.5,
+            -25.8
+          ],
+          [
+            -141.2,
+            -15.4
+          ],
+          [
+            -155.6,
+            -17.8
+          ],
+          [
+            -155,
+            -61.4
+          ],
+          [
+            -153.6,
+            -65.2
+          ],
+          [
+            -149,
+            -68
+          ],
+          [
+            -144.5,
+            -68.6
+          ],
+          [
+            34,
+            -65.9
+          ],
+          [
+            104.6,
+            -66.6
+          ]
         ]
       ],
       "minimumCoverage": 0.8,
-      "basis": "Round the mapped ship, the pavilion, the tent and the parts of the island, 1.5 m outside them, and round the mapped submarine, 1.5 m outside her; the visitor building and the stair towers on the pier stay."
+      "basis": "Round the mapped ship, the shuttle pavilion, the tent and the parts of the island, 1.5 m outside them; round the mapped submarine; and round Pier 86 with everything mapped on it: the visitor building, the shed, the shelter by the submarine and two parts of a building that is no longer there on the aerial survey."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          147,
+          -64.7
+        ],
+        [
+          146.8,
+          -19.4
+        ],
+        [
+          45.4,
+          -19.1
+        ],
+        [
+          -28.4,
+          -19
+        ],
+        [
+          -153.2,
+          -20.3
+        ],
+        [
+          -152.5,
+          -60.7
+        ],
+        [
+          -151.6,
+          -63.5
+        ],
+        [
+          -147.8,
+          -65.5
+        ],
+        [
+          -144.4,
+          -66.1
+        ],
+        [
+          34.2,
+          -63.4
+        ]
+      ],
+      "basis": "Pier 86, half a metre inside its mapped edge (way 35184522899404 of the tiles): the model lays the paved deck, and the surface elevation carries the ship as a hump across it."
     },
     "source": "https://www.openstreetmap.org/way/50603780",
-    "notes": "Origin amidships, +X to the bow (east-south-east), +Z to starboard. The World stands its river 1.8 m above the real one. Nothing is graded."
+    "notes": "Origin amidships, +X to the bow (east-south-east), +Z to starboard. The World stands its river 1.8 m above the real one, so the pier's deck lies 1.15 m over it, level with the avenue. Nothing is graded; the ground under the pier is opened."
   },
   "runtimeLodOverlay": {
     "module": "content/worldgen/source/places/dr/dr5/intrepid_museum/models/building.mjs",
@@ -493,6 +618,11 @@
         "localRef": "palette:#ffffff",
         "roughness": 0.55,
         "metallic": 0.05
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94
       },
       "glass": {
         "slot": "window",
@@ -523,6 +653,11 @@
             "roughness": 0.55,
             "metallic": 0.05
           },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -552,6 +687,11 @@
             "roughness": 0.55,
             "metallic": 0.05
           },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -580,6 +720,11 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.55,
             "metallic": 0.05
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
           },
           "glass": {
             "slot": "window",
@@ -667,37 +812,37 @@
   "limitations": [
     "Heights are scaled from photographs, not measured; the ridge of the shuttle pavilion, 16 m over the deck, is the least certain. Enterprise itself stands inside and is not drawn.",
     "The aircraft are simplified shapes at their mapped places: types, colours and wings are recognisable, markings are left out. The aircraft on deck change now and then; one trainer mapped on the port lift is left out because the air photograph shows the lift empty.",
-    "The port side towards the pier is known only from one distant view: the flare under the angled deck is plain. Lifeboats, guns, cables, nets, deck markings and the patches of test paint on the hull are left out or simplified.",
+    "The port side towards the pier is known only from one distant view: the flare under the angled deck is plain. Lifeboats, guns, cables, nets and most deck markings are left out; the dark camouflage panels of the after hull are placed from one broadside photograph.",
     "USS Growler is drawn as she is painted now, grey with a black deck; a photograph of 1989 shows her all black. Her hull goes 2.5 m below the water, not to her true draught of 5.7 m. Small fittings, moorings and gangways are left out.",
-    "The Concorde stands on the pier as the World draws it, some 0.3 m over the water, level and with the airline name left out.",
-    "The pier, the gangways, the stair towers (with the one at the Concorde) and the visitor building are not part of the model."
+    "The Concorde stands level, with the airline name left out.",
+    "Pier 86: the stairs are of one pattern, tables, flags and plants stand by rule, and the gangways' exact ways are simplified. The pier lies lower over the water than in life because the World's river stands too high."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -152.0065155029297,
+      -153.6999969482422,
       -3,
       -77.07500457763672
     ],
     "max": [
-      138.5,
+      151.5,
       49.20000076293945,
       27.200000762939453
     ]
   },
   "size": [
-    290.5065155029297,
+    305.1999969482422,
     52.20000076293945,
     104.27500534057617
   ],
   "mesh": {
-    "triangles": 18841,
-    "vertices": 55233,
-    "materials": 4,
-    "bytes": 2217160,
-    "sha256": "sha256:0f250f499b4dee3568dcd622ffb2477cfd133520188f1e34bebe787252b6255e"
+    "triangles": 24114,
+    "vertices": 68874,
+    "materials": 5,
+    "bytes": 2771980,
+    "sha256": "sha256:5ba6bcb1778d8d3a4456cf252e71debf063ced5e3308928671a9fd5cf5438f43"
   },
   "sharedSurfaces": [
     {
@@ -708,6 +853,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ]

@@ -31,20 +31,23 @@ export const surfaces = {
   metal: surface('trim', 'metal_bronze_cast', 0.86, 0.39),
 };
 
+// The stone, roof paving and tile are what the photographs show, divided by the mean of the shared
+// material each is drawn in (material-means.ts): undivided, the graph's own tone darkened them again
+// and the cathedral stood dark brown over the white town.
 const c = palette({
-  granite: '9d917b',
-  warm: 'af9977',
-  weather: '887d6a',
-  cut: 'b7a78b',
-  streak: '8b8a83',
-  paving: '8d7862',
-  clay: '986747',
+  granite: 'b8aa91',
+  warm: 'cdb48c',
+  weather: 'a0937d',
+  cut: 'd7c4a4',
+  streak: 'a4a29a',
+  paving: 'caad9a',
+  clay: 'c58861',
   slate: '7d817b',
   glass: '4c4e46',
   amber: '8b7755',
   bark: '47382d',
   bronze: '5b5f4e',
-  inner: '76664f',
+  inner: '8b795e',
 });
 
 const [U, V] = plan.axis;

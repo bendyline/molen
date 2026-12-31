@@ -56,6 +56,8 @@ export const AIRPORT_STAND_TAG = 'molen:stand';
 export const AIRPORT_STAND_AIRCRAFT_TAG = 'molen:aircraft';
 /** On a stand with a jet bridge at its door. */
 export const AIRPORT_STAND_BRIDGED_TAG = 'molen:bridged';
+/** On a stand where a scene plays the loading: the kit leaves that scene's vehicles to it. */
+export const AIRPORT_STAND_WORKED_TAG = 'molen:worked';
 
 /** Transportation subclass of a jet bridge: a line from the terminal's wall to the cab's face. */
 export const AIRPORT_BRIDGE_SUBCLASS = 'jet_bridge';

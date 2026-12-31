@@ -93,6 +93,11 @@ ten seconds. An export waits for the scenes in a frame to load. `EARTH_REPLAY_FE
 this molen does all that; clips recorded before it did play as they always have, their scenes at
 rest.
 
+The aircraft standing at an airport's stands that nobody can board, and the scenes that load some of
+them, are planned from the content, the same on every visit, so a playback plans them again rather
+than reading them from the clip. The ones that were spawned near the player are vehicles like any
+other and come with it; the stand of one the player took stays empty.
+
 > [!NOTE]
 > Not recorded yet: the parachute, harbor boats under way, courses and emitters, doors and lifts, and
 > the phases of traffic signals. In a replay they are absent or at rest.

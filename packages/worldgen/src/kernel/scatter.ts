@@ -592,6 +592,8 @@ export function* sampleScatterSteps(
   const exclusionCache = new Map<string, Exclusion>();
   const proximityCache = new Map<string, RasterGrid>();
   const frame = request.frame;
+  // What a rule's meters measure in the frame: the place's own, whatever the host's world is.
+  const layoutUnits = frame.layoutUnitsPerMeter ?? frame.unitsPerMeter;
   const accepted: Array<{
     candidate: Candidate;
     model: string;
@@ -764,10 +766,10 @@ export function* sampleScatterSteps(
       Math.sqrt(10_000 / rule.densityPerHectare),
       rule.minSpacing / SPACING_PER_CELL,
     );
-    const cellFrame = cellMeters * frame.unitsPerMeter;
+    const cellFrame = cellMeters * layoutUnits;
     const row = rule.rows;
-    const cellX = row === undefined ? cellFrame : row.interval * frame.unitsPerMeter;
-    const cellZ = row === undefined ? cellFrame : row.spacing * frame.unitsPerMeter;
+    const cellX = row === undefined ? cellFrame : row.interval * layoutUnits;
+    const cellZ = row === undefined ? cellFrame : row.spacing * layoutUnits;
     const angle = ((row?.angle ?? 0) * dmath.PI) / 180;
     const cos = row === undefined ? 1 : dmath.cos(angle),
       sin = row === undefined ? 0 : dmath.sin(angle);
@@ -776,8 +778,7 @@ export function* sampleScatterSteps(
     const ruleSlopeMax = rule.slopeMax ?? doc.defaults.slopeMax;
     const ruleCap = rule.lod?.maxInstancesPerBatch ?? doc.defaults.lod.maxInstancesPerBatch;
     const cap = Math.min(ruleCap, input.budget.maxInstancesPerRule);
-    const clusterScale =
-      rule.clustering !== undefined ? rule.clustering.scale * frame.unitsPerMeter : 1;
+    const clusterScale = rule.clustering !== undefined ? rule.clustering.scale * layoutUnits : 1;
     const clusterSalt =
       rule.clustering?.sharedSeed === undefined
         ? salt
@@ -932,7 +933,7 @@ export function* sampleScatterSteps(
             (1 - rule.clustering.threshold);
           factor *= ramp < 0 ? 0 : ramp > 1 ? 1 : ramp;
           if (rule.clustering.detailScale !== undefined) {
-            const detailScale = rule.clustering.detailScale * frame.unitsPerMeter;
+            const detailScale = rule.clustering.detailScale * layoutUnits;
             const detail = fbm2(gx / detailScale, gz / detailScale, clusterSalt + 193, 2, 2, 0.5);
             factor *= Math.max(0, Math.min(1, (detail - 0.2) * 2.2));
           }

@@ -61,21 +61,34 @@ export {
   type EarthRunwayPlacementOptions,
   type EarthWhenNearOptions,
 } from './client/airfields';
+export type {
+  EarthAirportFacilities,
+  EarthAirportFacilityBuilding,
+  EarthAirportStandKind,
+  EarthAirportStandRecord,
+} from './client/airport-facilities';
 export {
   EarthAirportLights,
   type EarthAirportLightsOptions,
   runwayLights,
 } from './client/airport-lights';
-export type { EarthAirportPopulationHost, EarthAirportStand } from './client/airport-population';
+export type {
+  EarthAirportPopulationHost,
+  EarthAirportStand,
+  EarthParkedAircraft,
+} from './client/airport-population';
 export {
   airportStandClear,
   EarthAirportPopulation,
   planAirportApron,
+  planAirportStands,
 } from './client/airport-population';
 export { createAirportTerrainGrading } from './client/airport-terrain';
+export { EarthAirportTurnrounds, turnroundScene } from './client/airport-turnrounds';
 export {
   createEarthAirports,
   type EarthAirport,
+  type EarthAirportAugmentOptions,
   type EarthAirportIndex,
   type EarthAirportLayout,
   type EarthAirports,

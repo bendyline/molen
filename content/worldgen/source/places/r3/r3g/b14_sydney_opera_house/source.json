@@ -7,9 +7,8 @@
     "definitions": [
       "spec.json",
       "scene.json",
-      "site-controls.json",
-      "reference-observations.json",
-      "terrain-review.terrain.json"
+      "footprint.json",
+      "reference-observations.json"
     ],
     "models": [
       {
@@ -17,7 +16,7 @@
         "assetId": "molen.worldgen.structure.b14_sydney_opera_house",
         "output": "assets/places/r3/r3g/b14_sydney_opera_house/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:d5724620da2bb928c83488e67f8aa45491d388ea5621791d75b6cdf92c87464f"
+        "sha256": "sha256:fac175edbddf9e9f2d53031e3e72c183cdced906bcc5e3f9d03c476e7242c9b2"
       }
     ],
     "generators": [
@@ -26,17 +25,12 @@
         "path": "models/generate.mjs"
       },
       {
-        "id": "opera-house",
-        "path": "models/opera-house.mjs"
+        "id": "building",
+        "path": "models/building.mjs"
       }
     ],
     "scripts": [],
-    "textures": [
-      {
-        "id": "review-heightfield",
-        "path": "terrain-review.height.png"
-      }
-    ],
+    "textures": [],
     "sounds": [],
     "documents": [
       "README.md",

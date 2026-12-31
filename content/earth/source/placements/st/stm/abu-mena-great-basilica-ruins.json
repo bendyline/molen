@@ -30,7 +30,7 @@
     "maxDistance": 28
   },
   "source": "https://www.openstreetmap.org/node/6565629885",
-  "note": "Approximate placement. The east-facing axis is 82 degrees true, based on nearby HD outlines. Place the centre 4.5 m east and 8.75 m north of OSM node 6565629885 to fit the open northern ruins between surviving buildings. Keep the modern chapel. A common horizontal factor of 0.978 matches the 68.51 m mesh to the published 67 m basilica length, with the terrain profile carried along the same axis. Individual stones are uncertain.",
+  "note": "Approximate placement. The east-facing axis is 82 degrees true, based on nearby HD outlines. Place the centre 4.5 m east and 8.75 m north of OSM node 6565629885 to fit the open northern ruins between surviving buildings. The modern timber church inside the nave is part of the model. A common horizontal factor of 0.978 matches the 68.51 m mesh to the published 67 m basilica length, with the terrain profile carried along the same axis. Individual stones are uncertain.",
   "scale": [
     0.978,
     1,
@@ -369,33 +369,45 @@
           52.3,
           66.6
         ]
+      ],
+      [
+        [
+          5.9,
+          2.0
+        ],
+        [
+          6.6,
+          10.2
+        ],
+        [
+          -7.8,
+          11.2
+        ],
+        [
+          -8.5,
+          2.9
+        ]
+      ],
+      [
+        [
+          2.7,
+          -2.4
+        ],
+        [
+          3.3,
+          2.5
+        ],
+        [
+          -10.2,
+          5.0
+        ],
+        [
+          -10.9,
+          0.0
+        ]
       ]
     ],
     "minimumCoverage": 0.97,
-    "basis": "Restrict to two generated building polygons crossing the northern nave wall and north transept of the open ruins. OpenStreetMap has no corresponding building ways. Retain the central wooden chapel, its adjoining strip and all neighbours. The remaining masks clear eleven machine-detected shapes (Microsoft, Google) over the excavated town south and east of the basilica, which the World drew as plastered houses of two storeys: OpenStreetMap has no building there, and photographs of 2002 and 2009 (Commons, EG Abu Mina 0206 and Landscape at Abu Mena) show only open walls and rubble round the one modern church."
-  },
-  "neighborBuildings": [
-    {
-      "outline": [
-        [
-          -14,
-          -3
-        ],
-        [
-          8,
-          -3
-        ],
-        [
-          8,
-          12
-        ],
-        [
-          -14,
-          12
-        ]
-      ],
-      "levels": 1,
-      "basis": "The modern timber church inside the ruins is a single tall storey under a low gable (Commons, Modern Church at Abu Mena, 2009-03-21)."
-    }
-  ]
+    "basis": "Restrict to two generated building polygons crossing the northern nave wall and north transept of the open ruins. OpenStreetMap has no corresponding building ways. The model includes the wooden church that stands in the nave, so its detected footprint and the strip beside it (no such building in the photographs) are cleared too. Retain all other neighbours. The remaining masks clear eleven machine-detected shapes (Microsoft, Google) over the excavated town south and east of the basilica, which the World drew as plastered houses of two storeys: OpenStreetMap has no building there, and photographs of 2002 and 2009 (Commons, EG Abu Mina 0206 and Landscape at Abu Mena) show only open walls and rubble round the one modern church."
+  }
 }

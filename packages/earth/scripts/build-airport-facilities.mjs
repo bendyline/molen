@@ -70,7 +70,8 @@ const unit = (a) => {
 /** The left hand of a direction (east, north). */
 const left = (d) => [-d[1], d[0]];
 const bearing = (d) => Math.atan2(d[0], d[1]);
-const turn = (a, b) => Math.abs(((((a - b) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+const turn = (a, b) =>
+  Math.abs(((((a - b) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
 const segmentNearest = (p, a, b) => {
   const d = sub(b, a);
   const t = Math.max(0, Math.min(1, dot(sub(p, a), d) / (dot(d, d) || 1)));
@@ -180,10 +181,7 @@ const interior = (shape) => {
     depth = -1;
   for (let i = 1; i < 16; i++)
     for (let j = 1; j < 16; j++) {
-      const p = [
-        box[0] + ((box[2] - box[0]) * i) / 16,
-        box[1] + ((box[3] - box[1]) * j) / 16,
-      ];
+      const p = [box[0] + ((box[2] - box[0]) * i) / 16, box[1] + ((box[3] - box[1]) * j) / 16];
       if (!within(p, shape)) continue;
       const { d } = ringNearest(p, shape.outer);
       if (d > depth) [best, depth] = [p, d];
@@ -279,10 +277,165 @@ for (const [key, e] of [...elements].sort(([a], [b]) => (a < b ? -1 : 1))) {
   byAirport.get(airport).push({ key, kind, e, points });
 }
 
+// --- pavement ---
+const CELL = 3;
+/** Distance in cells to the nearest set cell of a grid (two-pass chamfer over a padded copy). */
+const distances = (set, w, h) => {
+  const W = w + 2;
+  const d = new Float32Array(W * (h + 2)).fill(1e6);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) if (set[y * w + x]) d[(y + 1) * W + x + 1] = 0;
+  const pass = (from, to, step) => {
+    // The cells already visited: beside this one, and the three of the row before.
+    const [beside, row] = [-step, -step * W];
+    for (let y = from[1]; y !== to[1]; y += step)
+      for (let x = from[0], i = y * W + x; x !== to[0]; x += step, i += step) {
+        let v = d[i];
+        if (v === 0) continue;
+        if (d[i + beside] + 1 < v) v = d[i + beside] + 1;
+        if (d[i + row] + 1 < v) v = d[i + row] + 1;
+        if (d[i + row - 1] + 1.35 < v) v = d[i + row - 1] + 1.35;
+        if (d[i + row + 1] + 1.35 < v) v = d[i + row + 1] + 1.35;
+        d[i] = v;
+      }
+  };
+  pass([1, 1], [w + 1, h + 1], 1);
+  pass([w, h], [0, 0], -1);
+  const out = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) out.set(d.subarray((y + 1) * W + 1, (y + 1) * W + 1 + w), y * w);
+  return out;
+};
+/**
+ * The ground round an airport's stands as one smooth pavement: the stands' own rectangles, with the
+ * notches and slivers between them, the mapped apron and the terminal's walls closed. Polygons as
+ * `[outer, ...holes]`; what the map's aprons already cover is left to them but for an overlap.
+ */
+const paving = (quads, onApron, solids) => {
+  if (!quads.length) return [];
+  const REACH = 24 / CELL; // closes gaps up to twice this
+  const NEAR = 36 / CELL;
+  const [x0, z0, x1, z1] = boxOf(quads.flat(), 60);
+  const w = Math.ceil((x1 - x0) / CELL),
+    h = Math.ceil((z1 - z0) / CELL);
+  // An airport whose stands lie kilometres apart is paved by its rectangles.
+  if (w * h > 6e6) return quads.map((q) => [q]);
+  const center = (x, y) => [x0 + (x + 0.5) * CELL, z0 + (y + 0.5) * CELL];
+  const paint = (grid, ring, test, value = 1) => {
+    const b = boxOf(ring);
+    for (
+      let y = Math.max(0, Math.floor((b[1] - z0) / CELL));
+      y <= Math.min(h - 1, Math.ceil((b[3] - z0) / CELL));
+      y++
+    )
+      for (
+        let x = Math.max(0, Math.floor((b[0] - x0) / CELL));
+        x <= Math.min(w - 1, Math.ceil((b[2] - x0) / CELL));
+        x++
+      )
+        if (!grid[y * w + x] && test(center(x, y))) grid[y * w + x] = value;
+  };
+  const stand = new Uint8Array(w * h);
+  for (const q of quads) {
+    const ring = [...q, q[0]];
+    paint(stand, ring, (p) => inside(p, ring));
+  }
+  const solid = new Uint8Array(w * h);
+  for (const o of solids)
+    if (o.box[2] > x0 && o.box[0] < x1 && o.box[3] > z0 && o.box[1] < z1)
+      paint(solid, o.outer, (p) => within(p, o));
+  const apron = new Uint8Array(w * h);
+  // Only near a stand: the rest of a large apron has no bearing on it.
+  const byStand = distances(stand, w, h);
+  for (let i = 0; i < apron.length; i++)
+    if (byStand[i] < NEAR * 2 && onApron(center(i % w, Math.floor(i / w)))) apron[i] = 1;
+  const paved = new Uint8Array(w * h);
+  const ground = new Uint8Array(w * h);
+  for (let i = 0; i < paved.length; i++) {
+    paved[i] = stand[i] || apron[i] || solid[i] ? 1 : 0;
+    ground[i] = stand[i] || apron[i] ? 1 : 0;
+  }
+  const out = distances(paved, w, h);
+  const open = new Uint8Array(w * h);
+  for (let i = 0; i < open.length; i++) open[i] = out[i] > REACH ? 1 : 0;
+  const back = distances(open, w, h);
+  const byGround = distances(ground, w, h);
+  const fill = new Uint8Array(w * h);
+  for (let i = 0; i < fill.length; i++)
+    if (stand[i] || (!apron[i] && back[i] > REACH && byStand[i] < NEAR && byGround[i] < REACH))
+      fill[i] = 1;
+  // Under the walls and over the edge of the mapped apron, so that no seam shows.
+  const seam = distances(fill, w, h);
+  for (let i = 0; i < fill.length; i++) if (seam[i] <= 2 && (apron[i] || solid[i])) fill[i] = 1;
+  // Outlines on the cells' corners, kept to the left of each edge.
+  const at = (x, y) => x >= 0 && y >= 0 && x < w && y < h && fill[y * w + x] === 1;
+  const next = new Map();
+  const edge = (ax, ay, bx, by) => {
+    const k = ay * (w + 1) + ax;
+    if (!next.has(k)) next.set(k, []);
+    next.get(k).push([bx, by]);
+  };
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (!at(x, y)) continue;
+      if (!at(x, y - 1)) edge(x, y, x + 1, y);
+      if (!at(x + 1, y)) edge(x + 1, y, x + 1, y + 1);
+      if (!at(x, y + 1)) edge(x + 1, y + 1, x, y + 1);
+      if (!at(x - 1, y)) edge(x, y + 1, x, y);
+    }
+  const outers = [],
+    holes = [];
+  for (const [k, list] of next)
+    while (list.length) {
+      const ring = [[k % (w + 1), Math.floor(k / (w + 1))]];
+      let to = list.pop();
+      while (to[0] !== ring[0][0] || to[1] !== ring[0][1]) {
+        ring.push(to);
+        const choices = next.get(to[1] * (w + 1) + to[0]);
+        // Where two corners meet, turn so that the ring stays simple.
+        const d = sub(to, ring.at(-2));
+        const pick =
+          choices.length === 1
+            ? 0
+            : choices.findIndex((c) => {
+                const e = sub(c, to);
+                return d[0] * e[1] - d[1] * e[0] > 0;
+              });
+        to = choices.splice(Math.max(0, pick), 1)[0];
+      }
+      ring.push(ring[0]);
+      // Midpoints of the steps, which turns a stair into a slope before it is simplified.
+      const smooth = ring
+        .slice(1)
+        .map((p, i) => [
+          x0 + ((p[0] + ring[i][0]) / 2) * CELL,
+          z0 + ((p[1] + ring[i][1]) / 2) * CELL,
+        ]);
+      const area = signedArea([...smooth, smooth[0]]);
+      if (Math.abs(area) < (area > 0 ? 60 : 150)) continue;
+      // From its two farthest points, so that the simplification has ends to hold.
+      let far = 0;
+      smooth.forEach((p, i) => {
+        if (len(sub(p, smooth[0])) > len(sub(smooth[far], smooth[0]))) far = i;
+      });
+      const line = [
+        ...simplify(smooth.slice(0, far + 1), 2.6).slice(0, -1),
+        ...simplify([...smooth.slice(far), smooth[0]], 2.6),
+      ];
+      if (line.length < 4) continue;
+      (area > 0 ? outers : holes).push(line);
+    }
+  return outers.map((outer) => [
+    outer.slice(0, -1),
+    ...holes.filter((o) => inside(o[0], outer)).map((o) => o.slice(0, -1)),
+  ]);
+};
+
 // --- terminals ---
 const PIER = /concourse|pier\b|satellite|\bgates?\b|finger|jet[ée]e|satélite|flugsteig/i;
-const CARGO = /cargo|freight|fracht|fret\b|carga|fedex|\bups\b|\bdhl\b|air mail|catering|warehouse|貨物/i;
-const PRIVATE = /general aviation|aviación general|\bfbo\b|jet cent(er|re)|executive|business aviation|private|\bvip\b|helicopter|heliport|signature|atlantic aviation|million air/i;
+const CARGO =
+  /cargo|freight|fracht|fret\b|carga|fedex|\bups\b|\bdhl\b|air mail|catering|warehouse|貨物/i;
+const PRIVATE =
+  /general aviation|aviación general|\bfbo\b|jet cent(er|re)|executive|business aviation|private|\bvip\b|helicopter|heliport|signature|atlantic aviation|million air/i;
 /** The direction (mod 90°) most of a ring's length runs in. */
 const grain = (ring) => {
   const bins = new Array(18).fill(0),
@@ -290,7 +443,8 @@ const grain = (ring) => {
   for (let i = 1; i < ring.length; i++) {
     const d = sub(ring[i], ring[i - 1]);
     const l = len(d);
-    const a = (((Math.atan2(d[1], d[0]) % (Math.PI / 2)) + Math.PI / 2) % (Math.PI / 2)) / (Math.PI / 36);
+    const a =
+      (((Math.atan2(d[1], d[0]) % (Math.PI / 2)) + Math.PI / 2) % (Math.PI / 2)) / (Math.PI / 36);
     const bin = Math.floor(a) % 18;
     bins[bin] += l;
     sums[bin] += l * a;
@@ -334,7 +488,8 @@ const hallsOf = (shape) => {
         while (stack.length && stack.at(-1)[1] >= height) {
           const [start, tall] = stack.pop();
           const area = tall * (i - start);
-          if (!best || area > best.area) best = { area, i0: start, i1: i, j0: j - tall + 1, j1: j + 1 };
+          if (!best || area > best.area)
+            best = { area, i0: start, i1: i, j0: j - tall + 1, j1: j + 1 };
           from = start;
         }
         stack.push([from, height]);
@@ -370,8 +525,13 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
     return { outer, holes: p.holes?.map((h) => h.map(local.to)), box: boxOf(outer) };
   });
   const onApron = (p) => apronShapes.some((s) => inBox(p, s.box) && within(p, s));
-  const runways = airport.runways.map((r) => ({ a: local.to(r.ends[0]), b: local.to(r.ends[1]), w: r.width }));
-  const clearOfRunways = (p, d) => runways.every((r) => segmentNearest(p, r.a, r.b).d > d + r.w / 2);
+  const runways = airport.runways.map((r) => ({
+    a: local.to(r.ends[0]),
+    b: local.to(r.ends[1]),
+    w: r.width,
+  }));
+  const clearOfRunways = (p, d) =>
+    runways.every((r) => segmentNearest(p, r.a, r.b).d > d + r.w / 2);
 
   const shapes = (kind) =>
     features
@@ -386,7 +546,9 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
             outer,
             ...(holes?.length ? { holes } : {}),
             box: boxOf(outer),
-            area: Math.abs(signedArea(outer)) - (holes ?? []).reduce((s, h) => s + Math.abs(signedArea(h)), 0),
+            area:
+              Math.abs(signedArea(outer)) -
+              (holes ?? []).reduce((s, h) => s + Math.abs(signedArea(h)), 0),
           };
         }),
       )
@@ -396,7 +558,13 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
   // Terminals, and what kind each is.
   const terminals = shapes('terminal').map((s) => {
     const name = `${s.tags.name ?? ''} ${s.tags['name:en'] ?? ''} ${s.tags.operator ?? ''} ${s.tags['terminal:type'] ?? ''} ${s.tags.terminal ?? ''}`;
-    const kind = CARGO.test(name) ? 'cargo' : PRIVATE.test(name) ? 'private' : PIER.test(name) ? 'pier' : 'terminal';
+    const kind = CARGO.test(name)
+      ? 'cargo'
+      : PRIVATE.test(name)
+        ? 'private'
+        : PIER.test(name)
+          ? 'pier'
+          : 'terminal';
     return { ...s, kind };
   });
   const passenger = terminals.filter((t) => t.kind === 'terminal' || t.kind === 'pier');
@@ -532,7 +700,10 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
     })
     .sort(
       (a, b) =>
-        (b.height ?? 0) - (a.height ?? 0) || Number(b.main) - Number(a.main) || b.area - a.area || (a.id < b.id ? -1 : 1),
+        (b.height ?? 0) - (a.height ?? 0) ||
+        Number(b.main) - Number(a.main) ||
+        b.area - a.area ||
+        (a.id < b.id ? -1 : 1),
     );
   const placedTowers = [];
   for (const t of towers) {
@@ -566,7 +737,14 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
     const near = nearestTerminal(nose);
     if (near.d === 0) return;
     if (!clearOfRunways(nose, 60)) return;
-    stands.push({ nose, axis, heading: bearing(axis), gap: near.d, terminal: near.terminal, ...given });
+    stands.push({
+      nose,
+      axis,
+      heading: bearing(axis),
+      gap: near.d,
+      terminal: near.terminal,
+      ...given,
+    });
   };
   for (const f of features.filter((x) => x.kind === 'stand')) {
     const ref = f.e.tags?.ref ?? f.e.tags?.name;
@@ -600,7 +778,10 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
     .map((f) => {
       const line = simplify(f.points.map(local.to), 0.6);
       const total = line.slice(1).reduce((s, p, i) => s + len(sub(p, line[i])), 0);
-      const [a, b] = [nearestTerminal(line[0], terminals).d, nearestTerminal(line.at(-1), terminals).d];
+      const [a, b] = [
+        nearestTerminal(line[0], terminals).d,
+        nearestTerminal(line.at(-1), terminals).d,
+      ];
       return { key: f.key, path: a <= b ? line : [...line].reverse(), total, ref: f.e.tags?.ref };
     })
     .filter((b) => b.total >= 6 && b.total <= 160 && !same(b.path[0], b.path.at(-1)));
@@ -629,7 +810,9 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
   const plain = (s) => (/^[A-Z]*\d+$/i.test(s.ref ?? '') ? 0 : 1);
   stands.sort(
     (a, b) =>
-      (b.bridges?.length ?? 0) - (a.bridges?.length ?? 0) || plain(a) - plain(b) || (a.key < b.key ? -1 : 1),
+      (b.bridges?.length ?? 0) - (a.bridges?.length ?? 0) ||
+      plain(a) - plain(b) ||
+      (a.key < b.key ? -1 : 1),
   );
   const middle = (s) => add(s.nose, s.axis, -18);
   const apart = (a, b) => {
@@ -665,23 +848,42 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
           const wall = add(a, along, l / 2 + (k - (n - 1) / 2) * pitch);
           const nose = add(wall, out, 17);
           let paved = 0;
-          for (const u of [-15, -5, 5, 15]) for (const v of [4, 16, 28, 40]) if (onApron(add(add(nose, along, u), out, v))) paved++;
+          for (const u of [-15, -5, 5, 15])
+            for (const v of [4, 16, 28, 40]) if (onApron(add(add(nose, along, u), out, v))) paved++;
           if (paved < 14) continue;
-          const s = { nose, axis: [-out[0], -out[1]], heading: bearing([-out[0], -out[1]]), gap: 17, terminal: t, long: 60, inferred: true };
+          const s = {
+            nose,
+            axis: [-out[0], -out[1]],
+            heading: bearing([-out[0], -out[1]]),
+            gap: 17,
+            terminal: t,
+            long: 60,
+            inferred: true,
+          };
           const center = add(nose, out, 20);
           if (kept.some((o) => apart(o, s) < 34)) continue;
-          if (solids.some((o) => inBox(center, o.box, 30) && (within(center, o) || ringNearest(center, o.outer).d < 17))) continue;
+          if (
+            solids.some(
+              (o) =>
+                inBox(center, o.box, 30) &&
+                (within(center, o) || ringNearest(center, o.outer).d < 17),
+            )
+          )
+            continue;
           kept.push(s);
         }
       }
     }
   // Bridges an airport's map leaves out. An airport that maps most of its contact stands' bridges
   // means the rest are walked to; one that maps few or none has only not drawn them yet.
-  const contact = kept.filter((s) => !s.light && contactGap(s) && s.terminal && s.terminal.area >= 2500);
+  const contact = kept.filter(
+    (s) => !s.light && contactGap(s) && s.terminal && s.terminal.area >= 2500,
+  );
   const served = contact.filter((s) => s.bridges).length;
   const infer =
     served < contact.length * 0.35 &&
-    ((airport.type === 'large_airport' && hallArea >= 15_000) || (size !== 'small' && hallArea >= 12_000));
+    ((airport.type === 'large_airport' && hallArea >= 15_000) ||
+      (size !== 'small' && hallArea >= 12_000));
   const outBridges = [];
   const finish = (path, stand) => {
     outBridges.push({ path, stand });
@@ -712,7 +914,13 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
       const rotunda = add(near.at, outward, Math.min(9, Math.max(3.4, near.d * 0.45)));
       const path = [near.at, rotunda, end];
       if (len(sub(end, rotunda)) < 9) continue;
-      if (outBridges.some((o) => crosses(rotunda, end, o.path.at(-2), o.path.at(-1)) || len(sub(o.path[0], near.at)) < 6)) continue;
+      if (
+        outBridges.some(
+          (o) =>
+            crosses(rotunda, end, o.path.at(-2), o.path.at(-1)) || len(sub(o.path[0], near.at)) < 6,
+        )
+      )
+        continue;
       s.bridges = [];
       finish(path, s);
       count('bridges inferred');
@@ -724,31 +932,100 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
   for (const s of kept) {
     let room = Infinity;
     for (const o of kept) if (o !== s) room = Math.min(room, apart(s, o));
-    const wide = room === Infinity || room > 75 ? (s.light || ga ? 16 : airport.type === 'large_airport' ? 48 : 40) : room;
+    const wide =
+      room === Infinity || room > 75
+        ? s.light || ga
+          ? 16
+          : airport.type === 'large_airport'
+            ? 48
+            : 40
+        : room;
     let span = Math.max(10, Math.min(68, wide - (wide > 30 ? 4.5 : 3)));
     if (s.light) span = Math.min(span, 16);
     // Nose to tail inside whatever stands behind and beside: the terminal's own corners.
     const half = Math.min(18, span / 2);
     for (const back of [6, 18, 32])
       for (const side of [-1, 0, 1]) {
-        const p = add(add(s.nose, s.axis, -back), left(s.axis), side * (back === 18 ? half : Math.min(half, 5)));
+        const p = add(
+          add(s.nose, s.axis, -back),
+          left(s.axis),
+          side * (back === 18 ? half : Math.min(half, 5)),
+        );
         for (const o of solids)
-          if (inBox(p, o.box, 1) && within(p, o)) span = side === 0 ? 0 : Math.min(span, Math.max(0, half * 2 - 6));
+          if (inBox(p, o.box, 1) && within(p, o))
+            span = side === 0 ? 0 : Math.min(span, Math.max(0, half * 2 - 6));
       }
     if (span < 9.5) continue;
-    const cargo = !s.bridges && nearestTerminal(s.nose, terminals.filter((t) => t.kind === 'cargo')).d < 60;
-    const kind = s.light || ga || span < 19 ? 'light' : cargo ? 'cargo' : s.gap < 60 ? 'gate' : 'remote';
+    const cargo =
+      !s.bridges &&
+      nearestTerminal(
+        s.nose,
+        terminals.filter((t) => t.kind === 'cargo'),
+      ).d < 60;
+    const kind =
+      s.light || ga || span < 19 ? 'light' : cargo ? 'cargo' : s.gap < 60 ? 'gate' : 'remote';
     s.index = outStands.length;
     s.span = span;
     outStands.push([
       ...local.from(s.nose),
-      Math.round(((s.heading * 180) / Math.PI + 360) * 10) % 3600 / 10,
+      (Math.round(((s.heading * 180) / Math.PI + 360) * 10) % 3600) / 10,
       Math.floor(span),
       kind,
       s.ref && s.ref.length <= 6 ? s.ref : '',
     ]);
     count(`stands ${kind}`);
     if (s.inferred) count('stands inferred');
+  }
+
+  // Stands with clear ground on the working side, the aircraft's right, where trains of carts turn
+  // and a loader stands (the scenes of content/dioramas/generate-airside.mjs, and the ground each
+  // needs, in meters right of the centre line and back from the nose).
+  const taken = kept
+    .filter((s) => s.index !== undefined)
+    .flatMap((s) => {
+      const [length, half] = s.light ? [9, 5] : [s.span > 50 ? 62 : 38, s.span / 2 - 3];
+      const points = [];
+      for (let back = 0; back <= length; back += 3) points.push(add(s.nose, s.axis, -back));
+      for (let out = -half; out <= half; out += 3)
+        points.push(
+          add(add(s.nose, s.axis, -(length * 0.32 + Math.abs(out) * 0.55)), left(s.axis), out),
+        );
+      return points.map((p) => ({ s, p }));
+    });
+  for (const bridge of outBridges)
+    for (let i = 1; i < bridge.path.length; i++) {
+      const [a, b] = [bridge.path[i - 1], bridge.path[i]];
+      const steps = Math.ceil(len(sub(b, a)) / 2);
+      for (let k = 0; k <= steps; k++) taken.push({ p: add(a, sub(b, a), k / Math.max(1, steps)) });
+    }
+  for (const s of kept) {
+    if (s.index === undefined || s.light || s.span < 34) continue;
+    const grounds =
+      s.span >= 52
+        ? [
+            [4, 24, -1.5, 25],
+            [10, 17, 24, 34],
+          ]
+        : [
+            [4, 20.5, -1, 19],
+            [7.5, 13.5, 17, 27],
+          ];
+    const clear = grounds.every(([r0, r1, b0, b1]) => {
+      for (const o of taken) {
+        if (o.s === s) continue;
+        const [back, across] = fromStand(s, o.p);
+        if (-across > r0 - 2 && -across < r1 + 2 && back > b0 - 2 && back < b1 + 2) return false;
+      }
+      for (let right = r0; right <= r1; right += 2)
+        for (let back = b0; back <= b1; back += 2) {
+          const p = add(add(s.nose, s.axis, -back), left(s.axis), -right);
+          if (solids.some((o) => inBox(p, o.box, 1) && within(p, o))) return false;
+        }
+      return true;
+    });
+    if (!clear) continue;
+    outStands[s.index].push(1);
+    count('stands with room to work');
   }
 
   // Floodlight masts ahead of the noses, between one stand and the next.
@@ -759,9 +1036,23 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
       for (const side of [1, -1]) {
         const p = add(add(s.nose, left(s.axis), side * (s.span / 2 + 2.5)), s.axis, 3);
         if (masts.some((m) => len(sub(m, p)) < 62)) continue;
-        if (solids.some((o) => inBox(p, o.box, 3) && (within(p, o) || ringNearest(p, o.outer).d < 2))) continue;
-        if (outBridges.some((o) => o.path.slice(1).some((b, i) => segmentNearest(p, o.path[i], b).d < 5))) continue;
-        if (kept.some((o) => { const [back, across] = fromStand(o, p); return back > -2 && back < 45 && Math.abs(across) < (o.span ?? 20) / 2; })) continue;
+        if (
+          solids.some((o) => inBox(p, o.box, 3) && (within(p, o) || ringNearest(p, o.outer).d < 2))
+        )
+          continue;
+        if (
+          outBridges.some((o) =>
+            o.path.slice(1).some((b, i) => segmentNearest(p, o.path[i], b).d < 5),
+          )
+        )
+          continue;
+        if (
+          kept.some((o) => {
+            const [back, across] = fromStand(o, p);
+            return back > -2 && back < 45 && Math.abs(across) < (o.span ?? 20) / 2;
+          })
+        )
+          continue;
         masts.push(p);
         break;
       }
@@ -770,7 +1061,7 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
 
   // Ground a map's aprons leave out where aircraft stand: round each stand, and between a
   // terminal's wall and the apron in front of it.
-  const pads = [];
+  const quads = [];
   const pad = (corners) => {
     let bare = 0;
     for (const u of [0.1, 0.3, 0.5, 0.7, 0.9])
@@ -782,7 +1073,7 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
         );
         if (!onApron(p) && !solids.some((o) => inBox(p, o.box) && within(p, o))) bare++;
       }
-    if (bare >= 2) pads.push(corners);
+    if (bare >= 2) quads.push(corners);
   };
   for (const s of kept) {
     if (s.index === undefined) continue;
@@ -803,9 +1094,15 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
       const out = [along[1], -along[0]];
       const mid = add(a, along, l / 2);
       if (![20, 32, 44].some((d) => onApron(add(mid, out, d)))) continue;
-      pad([add(a, along, -1), add(b, along, 1), add(add(b, along, 1), out, 26), add(add(a, along, -1), out, 26)]);
+      pad([
+        add(a, along, -1),
+        add(b, along, 1),
+        add(add(b, along, 1), out, 26),
+        add(add(a, along, -1), out, 26),
+      ]);
     }
   }
+  const pads = paving(quads, onApron, solids);
   count('pads', pads.length);
   const windsocks = features
     .filter((f) => f.kind === 'windsock' && f.e.type === 'node')
@@ -838,7 +1135,7 @@ for (const [airport, features] of [...byAirport].sort(([a], [b]) => (a.id < b.id
     ...(outStands.length ? { stands: outStands } : {}),
     ...(masts.length ? { masts: masts.map(local.from) } : {}),
     ...(windsocks.length ? { windsocks } : {}),
-    ...(pads.length ? { pads: pads.map((p) => p.map(local.from)) } : {}),
+    ...(pads.length ? { pads: pads.map((p) => p.map((ring) => ring.map(local.from))) } : {}),
   });
   count(`airports ${size}`);
 }

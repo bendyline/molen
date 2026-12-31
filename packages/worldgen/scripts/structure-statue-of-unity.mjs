@@ -17,15 +17,20 @@ const plan = JSON.parse(
   ref = 'palette:#ffffff',
   base = plan.estimatedParameters.pedestalAboveLocalEntry;
 const C = {
-  bronze: rgb('897760'),
-  recess: rgb('706450'),
+  // Dark gray-brown bronze cladding over a red sandstone pedestal and a buff outer terrace, as in the
+  // color photographs of 2019 to 2021. The bronze and the red stone are painted plainly: the shared
+  // cast-bronze graph multiplied its own orange in and drew the statue tan.
+  bronze: rgb('5c554c'),
+  recess: rgb('403b36'),
+  red: rgb('80544b'),
   stone: rgb('b9a68d'),
   cap: rgb('c3b297'),
   glass: rgb('59686a'),
 };
 const surfaces = {
-  bronze: { slot: 'trim', graph: 'metal_bronze_cast', roughness: 0.81, metallic: 0.48 },
-  recess: { slot: 'trim', graph: 'metal_bronze_cast', roughness: 0.88, metallic: 0.4 },
+  bronze: { slot: 'trim', localRef: ref, roughness: 0.74, metallic: 0.15 },
+  recess: { slot: 'trim', localRef: ref, roughness: 0.74, metallic: 0.15 },
+  red: { slot: 'foundation', localRef: ref, roughness: 0.94, metallic: 0 },
   stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.94, metallic: 0 },
   cap: { slot: 'roof', graph: 'stone_sandstone', roughness: 0.95, metallic: 0 },
   glass: { slot: 'window', localRef: ref, roughness: 0.45, metallic: 0.1 },
@@ -107,7 +112,7 @@ function podium(o, d) {
   const outer = plan.rings[1],
     upper = plan.rings[2],
     support = plan.rings[4];
-  function prism(ring, y0, y1, portals = false) {
+  function prism(ring, y0, y1, portals = false, wall = 'stone', top = 'cap') {
     const winding = Math.sign(
       ring.reduce((sum, a, i) => {
         const b = ring[(i + 1) % ring.length];
@@ -118,7 +123,7 @@ function podium(o, d) {
     for (let i = 0; i < idx.length; i += 3)
       T(
         o,
-        'cap',
+        top,
         idx.slice(i, i + 3).map((i) => [ring[i][0], y1, ring[i][1]]),
         [0, 1, 0],
       );
@@ -134,32 +139,32 @@ function podium(o, d) {
         for (let k = 0; k < bays; k++) {
           const l = (k + 0.5) / bays - w / 2,
             r = l + w;
-          Q(o, 'stone', [p(k / bays, y0), p(l, y0), p(l, y1), p(k / bays, y1)], n);
-          Q(o, 'stone', [p(r, y0), p((k + 1) / bays, y0), p((k + 1) / bays, y1), p(r, y1)], n);
-          Q(o, 'stone', [p(l, y1 - 1.6), p(r, y1 - 1.6), p(r, y1), p(l, y1)], n);
+          Q(o, wall, [p(k / bays, y0), p(l, y0), p(l, y1), p(k / bays, y1)], n);
+          Q(o, wall, [p(r, y0), p((k + 1) / bays, y0), p((k + 1) / bays, y1), p(r, y1)], n);
+          Q(o, wall, [p(l, y1 - 1.6), p(r, y1 - 1.6), p(r, y1), p(l, y1)], n);
           const inward = n.map((v) => -v * 1.1),
             q = (t, y) => p(t, y).map((v, i) => v + inward[i]);
           Q(
             o,
-            'stone',
+            wall,
             [p(l, y0), q(l, y0), q(l, y1 - 1.6), p(l, y1 - 1.6)],
             [b[0] - a[0], 0, b[1] - a[1]],
           );
           Q(
             o,
-            'stone',
+            wall,
             [p(r, y0), p(r, y1 - 1.6), q(r, y1 - 1.6), q(r, y0)],
             [-(b[0] - a[0]), 0, -(b[1] - a[1])],
           );
           Q(o, 'glass', [q(l, y0), q(r, y0), q(r, y1 - 1.6), q(l, y1 - 1.6)], n);
         }
-      } else Q(o, 'stone', [p(0, y0), p(1, y0), p(1, y1), p(0, y1)], n);
+      } else Q(o, wall, [p(0, y0), p(1, y0), p(1, y1), p(0, y1)], n);
     }
   }
   prism(outer, 0, 7.5, d > 0);
-  prism(upper, 7.5, 11);
-  prism(support, 11, base - 0.7, d > 1);
-  prism(support, base - 0.7, base);
+  prism(upper, 7.5, 11, false, 'red', 'red');
+  prism(support, 11, base - 0.7, d > 1, 'red', 'red');
+  prism(support, base - 0.7, base, false, 'red', 'red');
   if (d > 0) {
     const a = support[4],
       b = support[0],
@@ -536,7 +541,7 @@ export const statueOfUnityModel = {
   },
   limitations: [
     plan.geometryBasis,
-    'Exact five published CC0 originals individually inspected and native SHA1 matched, no external imagery or photographic/AI bitmap textures. Redscale/monochrome images govern shape; bronze palette is a bounded material interpretation.',
+    'Exact five published CC0 originals individually inspected and native SHA1 matched, no external imagery or photographic/AI bitmap textures. Redscale/monochrome images govern shape; the paint follows color photographs seen beside them.',
     'Original sculpted cross sections and facial displacements establish bald head/nose/brow/cheeks/ears/chin, draped coat and dhoti, lowered hands, real separated walking legs, sandals/toes. Fine facial likeness/wrinkles, back and exact fold/casting-panel census are simplified medium-fi estimates; no scan or engineering replica claim.',
     'Primary182m controls toe-to-crown sculpture height. Intrinsic podium vertical section26.5m is an explicit above-local-entry estimate; old promotional240m/58m figures are not adopted as a surveyed completed local section. Inner partitions, slab depths, portal census, canopy/ramp/lattice geometry and concealed supports estimated.',
     'Native mapped statue outline is a footprint proxy around the feet, not the full upper-body projected silhouette. Shoulder overhang is original photo-based reconstruction. Four intrinsic native podium/entry outlines retained. Separate long river bridges/mainland buildings, island/river/landscape/people/signs/interiors omitted.',

@@ -16,6 +16,7 @@ export {
   AIRPORT_STAND_BRIDGED_TAG,
   AIRPORT_STAND_SUBCLASS,
   AIRPORT_STAND_TAG,
+  AIRPORT_STAND_WORKED_TAG,
   AIRPORT_TOWER_CLASS,
   AIRPORT_WINDSOCK_CLASS,
   airportBuildingKind,
@@ -71,12 +72,17 @@ export type {
 } from './kernel/ecology-atlas';
 export { checkEcologyAtlas, createEcologyResolver } from './kernel/ecology-atlas';
 export { ECOLOGY_ATLAS_EXAMPLE, registerEcologyAtlasSchema } from './kernel/ecology-atlas-schema';
-export type { FloatingHome, FloatingHomeWater } from './kernel/floating-homes';
+export type {
+  FloatingHome,
+  FloatingHomeWater,
+  FloatingWaterSurface,
+} from './kernel/floating-homes';
 export {
   associateFloatingHomes,
   FLOATING_HOME_LABEL,
   FLOATING_HOME_STYLE,
   floatingWaterLevel,
+  floatingWaterSurfaces,
 } from './kernel/floating-homes';
 export {
   buildingLabels,

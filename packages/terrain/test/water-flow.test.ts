@@ -105,4 +105,19 @@ describe('the surface of flowing water', () => {
     expect(polder.at(LENGTH / 2, LENGTH / 2)).toBeLessThan(-3);
     expect(polder.at(LENGTH / 2, LENGTH / 2)).toBeGreaterThan(-7);
   });
+
+  it('stands no lower than the sea it runs into, whatever the land beside it reads', () => {
+    // Land made since the survey reads as the sea bed it was built on: Dubai's shore, at -5 m.
+    const made = (x: number): number => (inRiver(x) ? -9 : -5);
+    const canal = (open: boolean) =>
+      river(made, {
+        seaLevel: 0,
+        beside: (_, z) => (z < 400 ? 1 : 0),
+        others: [{ surface: TERRAIN_SEA_MARGIN, ...(open ? { open } : {}) }],
+      });
+    for (const z of [420, LENGTH / 2, LENGTH - 200])
+      expect(canal(true).at(LENGTH / 2, z)).toBeCloseTo(TERRAIN_SEA_MARGIN, 6);
+    // Beside water that is not the sea's, it is a basin's.
+    expect(canal(false).at(LENGTH / 2, LENGTH - 200)).toBeLessThan(-3);
+  });
 });

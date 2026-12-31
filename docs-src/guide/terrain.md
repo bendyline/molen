@@ -762,12 +762,24 @@ the whole body:
   is not, the water stands no higher than the lowest tenth of the dry ground around it, read four
   elevation cells out.
 - Water at or below `seaLevel` is the sea's, unless its shores lie below sea level too: a basin
-  such as the Dead Sea keeps its own level.
+  such as the Dead Sea keeps its own level, and a polder's water stands within a metre of its land.
+  Low land makes no basin of water that opens onto the sea, as Venice's lagoon does.
+- A pond a few elevation cells across is read from the ground in it and on its banks.
 - A reef that overlaps or borders the tile's mapped sea is the sea's, whatever the ground under it
   reads: drawn at the sea's datum, its ground leveled with the sea's, and where that ground is a
   fill, the land beside it capped by the reef's own `bank` as a lake's shore is. Staged like lakes,
   barrier reefs stood in the open sea in pieces at 3 to 20 m. A reef away from the sea (rocks just
-  under a lake's surface) is staged like the lake.
+  under a lake's surface) is staged like the lake. A reef the sea is mapped over is drawn as part of
+  the sea, a faint outline just under the waves.
+
+Rivers, canals and ditches are staged as well, with a surface that falls along their course
+(`flow` in the stage) instead of one level. It is read from the ground along the river, stands at
+most a metre over its banks, and comes level with the lake, the sea or the river it runs into. Water held
+back by a dam, more than 2 m above the river's own surface, does not draw the river up to it. A
+river that runs into the sea stands no lower than the sea.
+
+`inlandSeas` names seas the map has as the ocean but which have no way to it, each with its bounds
+and level. The Earth view passes the Caspian's (`earthInlandSeas`), which stands at -29 m.
 
 The returned `waterStages.transformHeightfield` goes on the stream before road grading: in tiles
 from the feature tiles' finest level on, it brings the ground under staged water down to its
@@ -776,7 +788,23 @@ whose inside is not level the ground within six elevation cells of the shore sta
 than its `bank` (the lower quartile of its shore), then no higher than a slope that steepens to
 the vertical over six more cells, so it meets the hills behind without a step. Road grading and
 tunnels read that same ground (`waterStages.correctReferenceGround`, composed for you), or the
-shore road would climb the fill again. `terrainWaterStageOf(polygon)` returns the level staged for
+shore road would climb the fill again.
+
+It also raises ground, where the elevation lies under the water at the very shore and the water
+would stand on a wall. Under harbors and estuaries the data is often their soundings, so the bed is
+made to shelve down from the shore. And a reservoir filled since the elevation was surveyed lies
+over its dry valley, its mapped shore a little low on the valley's side: within about five of the
+finest elevation cells, the gap between water a host holds at a height of its own and the hillside
+at that height is closed. The valley below a dam is left alone, and so is the ground at its foot
+where the next water down is held at a height of its own as well. Ground is shaped to a held height
+wherever there is one, not to the level the water would have been staged at. Road grading does not
+cut below ground raised this way.
+
+Two waters that share an edge and stand less than 2 m apart run on into each other: a river into
+the next reach of it, held at a height of its own, or into a lake. A low riffle closes the step
+between them. Further apart, the ground between them is a dam's or a lock's, and both have a bank.
+
+`terrainWaterStageOf(polygon)` returns the level staged for
 a polygon of a staged tile, and `terrainWaterSurfaceHeight` draws it. `exclude` leaves water a host
 stages itself as it is, as the Earth view does for the `water-features` document's entries.
 
@@ -1008,8 +1036,9 @@ palette's colors, which leave the shade between plants to the renderer, and the 
 yellows what it lights, so `TERRAIN_GROUND_TONE` lifts a tone and takes that yellow off first. Tiles coarser than the grid's level keep the palette.
 
 A document may also carry `water`, the color its lakes, rivers and sea were seen to have, on its own
-coarser cells. `createTerrainWaterTone(source).at(longitude, latitude)` averages those within 5 km of
-a point and returns the water material's color, and the Earth view gives it to the visible water
+coarser cells. `createTerrainWaterTone(source).at(longitude, latitude, height)` averages those within
+5 km of a point, or within six times the camera's height over the low ground around where that is
+more (15 km at most), and returns the water material's color, and the Earth view gives it to the visible water
 before the habitat's; a named water's own (`waters` in a regional catalog) still comes first, and so
 does the region's where less than about 1.5 km² of water was seen near the camera: one pond says
 nothing of the river beside it. Build both from pictures of the months plants are in leaf, with the

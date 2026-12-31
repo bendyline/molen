@@ -1,20 +1,13 @@
-import './../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
+import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  encodeGlb,
-  MeshBufferBuilder,
-} from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
+import { encodeGlb, MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import {
-  hashBytes,
-  readOptionalJson,
-  writeIndex,
-} from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildMaster, surfaces } from './cathedral.mjs';
+import { hashBytes, readOptionalJson, writeIndex } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
+import { buildCloseup, surfaces } from './building.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const specPath = resolve(dir, '../spec.json');
@@ -26,11 +19,11 @@ const [spec, source] = await Promise.all([
 ]);
 const author = createArchitecturalSurfaceAuthoring(surfaces);
 const builder = new MeshBufferBuilder();
-buildMaster(author.wrap(builder));
+buildCloseup(author.wrap(builder));
 const mesh = builder.finalize();
 validateAuthoredMesh(mesh, spec.assetId);
 const materials = author.materials(mesh.groups);
-const bytes = Buffer.from(encodeGlb(mesh, materials, 'Molen Seville Cathedral master'));
+const bytes = Buffer.from(encodeGlb(mesh, materials, spec.title));
 const sha256 = hashBytes(bytes);
 const min = [Infinity, Infinity, Infinity],
   max = [-Infinity, -Infinity, -Infinity];

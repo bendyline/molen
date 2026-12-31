@@ -93,7 +93,13 @@ export interface EarthAirports {
   augment(
     tile: TerrainSemanticTile,
     context: TerrainPyramidTileLayerContext,
+    options?: EarthAirportAugmentOptions,
   ): Promise<TerrainSemanticTile>;
+}
+
+export interface EarthAirportAugmentOptions {
+  /** The view plays scenes of aircraft being turned round (airport-turnrounds.ts). */
+  turnrounds?: boolean;
 }
 
 /** Keep airport content outside npm packages; the pack supplies the reader and documents. */
@@ -215,7 +221,7 @@ export async function createEarthAirports(
       const path = index.cells[`${cell.x}-${cell.y}`];
       return path ? load(path) : [];
     },
-    async augment(tile, context) {
+    async augment(tile, context, { turnrounds = false } = {}) {
       const scale = context.pyramid.metersPerUnit ?? 1;
       const geo = (x: number, z: number): TerrainSemanticPoint =>
         webMercatorToWgs84(x / scale, z / scale);
@@ -362,7 +368,7 @@ export async function createEarthAirports(
         // A full layout names the airport's buildings itself.
         facilities.filter((f) => !relevant.some((l) => l.id === f.id && l.tile.buildings.length)),
         laidOut.landcover.filter((f) => f.class === 'aerodrome').flatMap((f) => f.polygons),
-        { local, size: context.tileSize },
+        { local, size: context.tileSize, turnrounds },
       );
       deriveTerrainSemanticTilePacket(tile, augmented);
       return augmented;
@@ -374,12 +380,13 @@ export async function createEarthAirports(
 export function withEarthAirports(
   renderer: TerrainSemanticTileRenderer,
   airports?: EarthAirports,
+  options?: EarthAirportAugmentOptions,
 ): TerrainSemanticTileRenderer {
   if (!airports) return renderer;
   return {
     async createEmptyTile(context) {
       const empty = createEmptyTerrainSemanticTile();
-      const tile = await airports.augment(empty, context);
+      const tile = await airports.augment(empty, context, options);
       // No airport here: whatever else supplements the basemap (a map override) still may.
       if (tile === empty) return renderer.createEmptyTile?.(context);
       // Missing basemap coverage is not evidence of a forest around the airport. Suppress
@@ -401,7 +408,7 @@ export function withEarthAirports(
       return renderer.createTile(tile, context);
     },
     async createTile(tile, context) {
-      return renderer.createTile(await airports.augment(tile, context), context);
+      return renderer.createTile(await airports.augment(tile, context, options), context);
     },
     disposeTile: (object) => renderer.disposeTile?.(object),
   };

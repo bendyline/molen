@@ -39,9 +39,13 @@
  *   the ground under it reads. The map gives reefs as water, and staged like lakes from the
  *   elevation over them (bathymetry, or a fill from the island's hills) Tahiti's barrier reef and
  *   Bora Bora's stood in the open sea in pieces at 3.5 to 20 m, walls of earth round each. A reef
- *   in a lake (rocks just under its surface, as Finland's lakes map them) is staged like the lake.
- * - At or below the sea's level it is the sea's, unless its shores lie below the sea as well (a
- *   basin like the Dead Sea's, the Caspian's or the Salton Sea's), which keeps its own.
+ *   the sea is mapped over is drawn as part of it, as a faint outline under the waves
+ *   (`terrainReefInSea`). A reef in a lake (rocks just under its surface, as Finland's lakes map
+ *   them) is staged like the lake.
+ * - At or below the sea's level it is the sea's, unless its shores lie below the sea as well: a
+ *   basin like the Dead Sea's or the Salton Sea's keeps its own, and water among land a little
+ *   under the sea (a polder's) stands within a metre of that land. Low land does not make a basin
+ *   of water that opens onto the sea: Venice's lagoon lies among reclaimed fields at -1.5 m.
  *
  * The level is kept for each polygon of the tiles this stages (`terrainWaterStageOf`), and
  * `terrainWaterSurfaceHeight` draws it, so the water layer, harbors and wildlife agree. Ground
@@ -69,7 +73,8 @@
  * sea, falling only to 11 m 400 m out, and every ground triangle across the shore climbed those
  * 47 m within one cell, a wall of sand along the beach. At level 12, 3% of the samples inside
  * Oʻahu's mapped sea stood more than 3 m above it (up to 142 m), 7% of Seattle's (up to 53 m),
- * and Sydney's reached 174 m. So ground under mapped sea that stands above `seaLevel` is brought
+ * and Sydney's reached 174 m. (A sea with no way to the ocean, the Caspian, the map has as the
+ * ocean too; the host names it and its level, `inlandSeas`.) So ground under mapped sea that stands above `seaLevel` is brought
  * down, in every tile, not only from the finest level on: coarser tiles read the sea from the tile
  * as decoded, unstaged (whether a lake there was staged yet would be timing), and only where their
  * ground reaches within `SEA_BAND` of the sea's level (a tile that never does holds no sea worth
@@ -97,10 +102,27 @@
  * itself, the ground drawn across it fell from street to bed within one cell, and pavements and
  * lamps sagged into the canal along every quay.
  *
- * What it leaves as it was: flowing water (a river falls along its length, and a tile's own level
- * suits it), pools and fountains, standing water a host stages itself (`exclude`: an authored
- * level; not the sea, whose ground is leveled whatever it is drawn at), and small ponds wholly
- * inside one tile (a few elevation samples across).
+ * Flowing water falls along its length, so its stage is a surface and not a level (`flow`,
+ * water-flow.ts), worked out for all of a finest feature tile's rivers together from the ground
+ * along them and the water they meet. A pond a few elevation cells across is read from the ground
+ * in it and its banks, in its own tile (`smallStage`).
+ *
+ * The ground is raised to the water as well as lowered to it, where the data holds it under the
+ * water at the very shore, and the water would stand on a wall:
+ * - Under a harbour or an estuary the data is often its soundings, and the ground drawn between the
+ *   last sample on land and the first in the water has fallen half the way at the shore. The bed is
+ *   made to shelve from the shore (`shelveBeds`).
+ * - A reservoir filled since the survey lies over its dry valley, its mapped shore a little low on
+ *   the valley's side. Ground between water a host holds at a height of its own and the hillside at
+ *   that height is raised to close the gap (`meetHillsides`). The valley below a dam has no such
+ *   hillside beyond it and stays, as does the foot of a dam in a gorge, whose sides are within
+ *   reach (`DAM_REACHES`), so an authored level past its dam still stands on a wall: bound the
+ *   entry instead.
+ * Ground raised so carries floors (ground-floors.ts), which road grading keeps to: a road graded
+ * over the soundings cut a trench through a breakwater at Papeete.
+ *
+ * What it leaves as it was: pools and fountains, and the level of water a host stages itself
+ * (`exclude`: an authored level).
  * Bodies too large to read within nine tiles three levels up (large lakes, which the data holds
  * level, and a city's canals joined to its harbour and river) take a level read the same way from
  * their pieces in one coarse tile, the coarsest they were too large at, so every tile inside it
@@ -109,9 +131,9 @@
  * finest feature tiles (a distant view) takes a level read from the tile's own piece.
  *
  * Related files: semantic-client.ts (`terrainWaterSurfaceHeight`, the water mesh),
- * package-semantic-client.ts (wires this into the feature tiles), road-grading.ts (the same
- * one-level reading of the ground for roads), water-shore.ts and water-shoreline.ts (shores and
- * banks).
+ * package-semantic-client.ts (wires this into the feature tiles), water-flow.ts (rivers),
+ * ground-floors.ts and road-grading.ts (the same one-level reading of the ground for roads),
+ * water-shore.ts and water-shoreline.ts (shores and banks).
  *
  * Gotchas:
  * - Bodies are worked out in the package's pyramid frame; the stream's fields may be placed in
@@ -174,6 +196,8 @@ export interface TerrainWaterStage {
   level: number;
   /** At the sea's level: drawn at the sea's datum, as the sea is. */
   sea: boolean;
+  /** At the sea's level because the map has it open onto the sea: a cove, a lagoon with an inlet. */
+  open?: boolean;
   /**
    * Where the data under the body is not level (a fill, not a surface): the height of the dry
    * ground around it (the lower quartile of its shore). Ground just past its shore, where a fill
@@ -199,6 +223,8 @@ export interface TerrainWaterStage {
 export interface TerrainWaterStageSamples {
   interior: readonly number[];
   shore: readonly number[];
+  /** Whether it opens onto the sea anywhere. */
+  inlet?: boolean;
 }
 
 /** A sea with no way to the ocean, which the map has as part of it. */
@@ -250,8 +276,9 @@ export interface TerrainWaterStagesOptions {
   /** Water the host stages itself (an authored level): left as the tile has it. */
   exclude?: (feature: TerrainWaterFeature) => boolean;
   /**
-   * The height a host draws an excluded polygon's surface at, in the tile its `origin` and
-   * `tileSize` place: what water mapped beside it as a piece of the same body is drawn at too.
+   * The height a host draws a polygon's surface at, in the tile its `origin` and `tileSize` place:
+   * what the ground under and beside it is shaped to and, where its feature is excluded, what water
+   * mapped beside it as a piece of the same body is drawn at too.
    */
   authored?: (
     feature: TerrainWaterFeature,
@@ -329,6 +356,14 @@ const SEA_BAND = TERRAIN_SEA_BAND;
  */
 const SEA_SHORE = 0.25;
 const SEA_WITHIN = 0.5;
+/**
+ * And at the sea's level where this much of its shore is the sea's own, whatever the ground in it
+ * reads: a marina, a dock, a lagoon with an inlet. Eilat's marina read 5 m up, from the hotels round
+ * it. Less is a great lake that comes down to the sea at a lock (Mälaren, in Stockholm).
+ */
+const SEA_MOUTH = 1 / 300;
+/** How near the two outlines of a mouth lie: this part of an elevation cell (2 to 3 m). */
+const MOUTH_GAP = 6;
 /** Ground this little (metres) above a body's level is at it, and left as it is. */
 const LEVEL_TOLERANCE = 0.05;
 /**
@@ -401,6 +436,8 @@ const BED_SOUNDED = 6;
  */
 const HILLSIDE_CELLS = 5;
 const HILLSIDE_FADE = 0.4;
+/** Ground this many times that reach from lower held water is a dam's, not a hillside's gap. */
+const DAM_REACHES = 2;
 
 function quantile(sorted: readonly number[], q: number): number {
   return sorted[Math.floor((sorted.length - 1) * q)] as number;
@@ -430,6 +467,11 @@ export function terrainWaterStageFromSamples(
   if (seaLevel !== undefined && level < seaLevel + SEA_BAND) {
     const land = shores ? quantile(shore, 0.5) : Infinity;
     if (land >= seaLevel - TERRAIN_BASIN_DEPTH) {
+      level = seaLevel;
+      sea = true;
+    } else if (samples.inlet === true && land >= seaLevel - SEA_BAND) {
+      // Low land around it, but it opens onto the sea: Venice's lagoon, among reclaimed fields. A
+      // polder's water meets the sea nowhere.
       level = seaLevel;
       sea = true;
     } else if (land >= seaLevel - SEA_BAND) {
@@ -614,6 +656,8 @@ const RAVINE_FALL = 6;
 const RAVINE_FIT = 0.6;
 /** A pond within one tile narrower than this many finest-level elevation cells is left be. */
 const MIN_BODY_CELLS = 4;
+/** The most pieces of a body too thin for its lattice whose ground is read (`measure`). */
+const MOST_THREADS = 16;
 
 const NEVER = new AbortController().signal;
 
@@ -770,6 +814,49 @@ function pointsInside(polygon: WorldPolygon): [number, number][] {
   return middle === undefined ? [] : [middle];
 }
 
+/** Places along a polygon's outline whose ground is read, on both sides of it (`shoreBeside`). */
+const SHORE_PLACES = 16;
+
+/**
+ * Points `out` metres past a polygon's outline, at places spread evenly along it, in none of
+ * `waters` (its own polygon among them, or the inner side counts).
+ */
+function shoreBeside(
+  polygon: WorldPolygon,
+  out: number,
+  waters: readonly WorldPolygon[],
+): [number, number][] {
+  const near = waters.filter((water) => boundsTouch(water.bounds, polygon.bounds, out));
+  const ring = polygon.rings[0] as Float64Array;
+  const count = ring.length / 2;
+  const edge = (i: number): [ax: number, az: number, dx: number, dz: number, length: number] => {
+    const j = (i + 1) % count;
+    const ax = ring[i * 2] as number,
+      az = ring[i * 2 + 1] as number;
+    const dx = (ring[j * 2] as number) - ax,
+      dz = (ring[j * 2 + 1] as number) - az;
+    return [ax, az, dx, dz, Math.hypot(dx, dz)];
+  };
+  let around = 0;
+  for (let i = 0; i < count; i++) around += edge(i)[4];
+  const shore: [number, number][] = [];
+  const every = around / SHORE_PLACES;
+  let next = every / 2;
+  for (let i = 0; i < count && every > 0; i++) {
+    const [ax, az, dx, dz, length] = edge(i);
+    for (; next < length; next += every) {
+      const t = next / length;
+      for (const side of [out / length, -out / length]) {
+        const x = ax + dx * t - dz * side,
+          z = az + dz * t + dx * side;
+        if (!near.some((water) => containsPoint(water, x, z))) shore.push([x, z]);
+      }
+    }
+    next -= length;
+  }
+  return shore;
+}
+
 /** A polygon's area and about how wide it is: a channel's width, half a round lake's. */
 function extentOf(polygon: WorldPolygon): { area: number; width: number } {
   let area = 0,
@@ -901,7 +988,7 @@ function latticeSamples(
   out: number,
   shoreClip?: readonly number[],
   seas: readonly WorldPolygon[] = [],
-): { interior: [number, number][]; shore: [number, number][]; sea: boolean } {
+): { interior: [number, number][]; shore: [number, number][]; sea: boolean; inlet: boolean } {
   const { x0, z0, step, cols, rows } = lattice;
   const cells = new Uint8Array(cols * rows);
   rasterize(lattice, others, cells, WET);
@@ -965,6 +1052,7 @@ function latticeSamples(
   return {
     interior,
     shore,
+    inlet: open > 0,
     sea:
       under !== undefined &&
       (under > interior.length * SEA_WITHIN || (beyond > 0 && open >= beyond * SEA_SHORE)),
@@ -1040,6 +1128,124 @@ interface ShoreTile {
 }
 
 /**
+ * Each edge of a polygon's outline by its two ends, whichever way it runs, and its length; without
+ * those along the sides of the tile it was cut to (`bounds`), or past them.
+ */
+function eachShoreEdge(
+  polygon: WorldPolygon,
+  bounds: readonly [number, number, number, number],
+  each: (key: string, length: number) => void,
+): void {
+  const clip = (a: number, b: number, low: number, high: number): boolean =>
+    (a <= low && b <= low) || (a >= high && b >= high);
+  const [west, north, east, south] = bounds;
+  for (const ring of polygon.rings) {
+    const n = ring.length / 2;
+    for (let i = 0, j = n - 1; i < n; j = i++) {
+      const ax = ring[j * 2] as number,
+        az = ring[j * 2 + 1] as number,
+        bx = ring[i * 2] as number,
+        bz = ring[i * 2 + 1] as number;
+      if (clip(ax, bx, west, east) || clip(az, bz, north, south)) continue;
+      const forward = ax < bx || (ax === bx && az < bz);
+      each(
+        forward ? `${ax},${az},${bx},${bz}` : `${bx},${bz},${ax},${az}`,
+        Math.hypot(bx - ax, bz - az),
+      );
+    }
+  }
+}
+
+/**
+ * The share of a body's shore the sea comes up to, with no land, quay or dam between them: that lies
+ * within `gap` of a sea's outline. The map draws a mouth once for each of the two, and thins the
+ * points of one line without the other's, so the edges seldom match exactly.
+ */
+function mouthOf(
+  polygons: readonly WorldPolygon[],
+  seas: readonly WorldPolygon[],
+  gap: number,
+): number {
+  const [west, north, east, south] = polygons.reduce(
+    ([a, b, c, d], { bounds }) => [
+      Math.min(a, bounds[0]),
+      Math.min(b, bounds[1]),
+      Math.max(c, bounds[2]),
+      Math.max(d, bounds[3]),
+    ],
+    [Infinity, Infinity, -Infinity, -Infinity],
+  );
+  const around = [west - gap, north - gap, east + gap, south + gap] as const;
+  // The sea's edges near the body, by the squares they cross: an outline is thousands of edges.
+  const side = Math.max(gap * 16, Math.max(east - west, south - north) / 512);
+  const squares = new Map<number, number[]>();
+  const square = (x: number, z: number): number =>
+    Math.floor((z - around[1]) / side) * 1024 + Math.floor((x - around[0]) / side);
+  for (const { bounds, rings } of seas) {
+    if (!boundsTouch(bounds, around, 0)) continue;
+    for (const ring of rings) {
+      const n = ring.length / 2;
+      for (let i = 0, j = n - 1; i < n; j = i++) {
+        const ax = ring[j * 2] as number,
+          az = ring[j * 2 + 1] as number,
+          bx = ring[i * 2] as number,
+          bz = ring[i * 2 + 1] as number;
+        const x0 = Math.max(around[0], Math.min(ax, bx) - gap),
+          x1 = Math.min(around[2], Math.max(ax, bx) + gap),
+          z0 = Math.max(around[1], Math.min(az, bz) - gap),
+          z1 = Math.min(around[3], Math.max(az, bz) + gap);
+        if (x0 > x1 || z0 > z1) continue;
+        for (let z = z0; ; z = Math.min(z1, z + side)) {
+          for (let x = x0; ; x = Math.min(x1, x + side)) {
+            const key = square(x, z);
+            const held = squares.get(key);
+            if (held === undefined) squares.set(key, [ax, az, bx, bz]);
+            else held.push(ax, az, bx, bz);
+            if (x >= x1) break;
+          }
+          if (z >= z1) break;
+        }
+      }
+    }
+  }
+  if (squares.size === 0) return 0;
+  const bySea = (x: number, z: number): boolean => {
+    const edges = squares.get(square(x, z));
+    if (edges === undefined) return false;
+    for (let k = 0; k < edges.length; k += 4) {
+      const ax = edges[k] as number,
+        az = edges[k + 1] as number;
+      const dx = (edges[k + 2] as number) - ax,
+        dz = (edges[k + 3] as number) - az;
+      const along = dx * dx + dz * dz;
+      const t = along === 0 ? 0 : Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / along));
+      if (Math.hypot(ax + t * dx - x, az + t * dz - z) <= gap) return true;
+    }
+    return false;
+  };
+  let shore = 0,
+    open = 0;
+  for (const { rings } of polygons)
+    for (const ring of rings) {
+      const n = ring.length / 2;
+      for (let i = 0, j = n - 1; i < n; j = i++) {
+        const ax = ring[j * 2] as number,
+          az = ring[j * 2 + 1] as number;
+        const dx = (ring[i * 2] as number) - ax,
+          dz = (ring[i * 2 + 1] as number) - az;
+        const length = Math.hypot(dx, dz);
+        const pieces = Math.max(1, Math.ceil(length / (gap * 4)));
+        shore += length;
+        for (let k = 0; k < pieces; k++) {
+          const t = (k + 0.5) / pieces;
+          if (bySea(ax + dx * t, az + dz * t)) open += length / pieces;
+        }
+      }
+    }
+  return shore > 0 ? open / shore : 0;
+}
+
+/**
  * The larger standing water a body is a piece of: the one most of its shared shore borders, where
  * that is at least `JOINED_SHORE` of its shore and the other's shore, as far as the body's tiles
  * hold it, is the longer. A feature's separate waters are counted together there, so two adjoining
@@ -1060,35 +1266,16 @@ function joinedWater(tiles: readonly ShoreTile[]): Body['joined'] {
     }
   >();
   for (const { bounds, pieces, beside: others } of tiles) {
-    const clip = (a: number, b: number, low: number, high: number): boolean =>
-      (a <= low && b <= low) || (a >= high && b >= high);
-    const walk = (polygon: WorldPolygon, each: (key: string, length: number) => void): void => {
-      for (const ring of polygon.rings) {
-        const n = ring.length / 2;
-        for (let i = 0, j = n - 1; i < n; j = i++) {
-          const ax = ring[j * 2] as number,
-            az = ring[j * 2 + 1] as number,
-            bx = ring[i * 2] as number,
-            bz = ring[i * 2 + 1] as number;
-          if (clip(ax, bx, bounds[0], bounds[2]) || clip(az, bz, bounds[1], bounds[3])) continue;
-          const forward = ax < bx || (ax === bx && az < bz);
-          each(
-            forward ? `${ax},${az},${bx},${bz}` : `${bx},${bz},${ax},${az}`,
-            Math.hypot(bx - ax, bz - az),
-          );
-        }
-      }
-    };
     const edges = new Set<string>();
     for (const piece of pieces)
-      walk(piece, (key, length) => {
+      eachShoreEdge(piece, bounds, (key, length) => {
         edges.add(key);
         shore += length;
       });
     for (const { id, polygon } of others) {
       let shared = 0;
       let length = 0;
-      walk(polygon, (key, side) => {
+      eachShoreEdge(polygon, bounds, (key, side) => {
         length += side;
         if (edges.has(key)) shared += side;
       });
@@ -1633,6 +1820,17 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     const lattice = latticeOver(bounds, step, out + 2);
     const samples = latticeSamples(lattice, polygons, others, out, shoreClip, seas);
     const { interior, shore } = samples;
+    const mouth = mouthOf(polygons, seas, finestCell / MOUTH_GAP);
+    const inlet = samples.inlet || mouth > 0;
+    // A ditch kilometres long and a few metres wide falls between the points: read along it.
+    // Without a level it was drawn at the sea's, 8 m over the polders south of Rotterdam.
+    if (interior.length === 0)
+      for (const polygon of polygons.slice(0, MOST_THREADS)) {
+        interior.push(...pointsInside(polygon));
+        shore.push(
+          ...shoreBeside(polygon, SHORE_CELLS * finestCell, [...polygons, ...others, ...seas]),
+        );
+      }
     if (interior.length === 0) return undefined;
     // One elevation level for the body, whichever tile asks: as road grading reads its ground.
     const elevation = Math.max(pyramid.minLevel, Math.min(level, pyramid.maxLevel - 2));
@@ -1646,14 +1844,19 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       {
         interior: interior.map(([x, z]) => ground(x, z)),
         shore: shore.map(([x, z]) => ground(x, z)),
+        inlet,
       },
       its?.level,
     );
+    if (stage === undefined || its === undefined) return stage;
     // Open to the sea: a cove, a dock, a lagoon with no bar the map knows.
-    if (stage === undefined || stage.sea || its === undefined || !samples.sea) return stage;
-    return stage.bank === undefined
-      ? { ...its }
-      : { ...its, bank: Math.max(its.level, stage.bank) };
+    if (!stage.sea && !samples.sea && mouth < SEA_MOUTH) return stage;
+    const { bank } = stage;
+    return {
+      ...its,
+      ...(bank === undefined ? {} : { bank: Math.max(its.level, bank) }),
+      ...(inlet ? { open: true } : {}),
+    };
   };
 
   /**
@@ -1934,31 +2137,17 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     const [seed] = inside;
     if (seed === undefined) return undefined;
     const { sea } = tile;
-    if (sea !== undefined && tile.seas.some((other) => containsPoint(other, ...seed)))
+    if (
+      sea !== undefined &&
+      (tile.seas.some((other) => containsPoint(other, ...seed)) ||
+        mouthOf([polygon], tile.seas, finestCell / MOUTH_GAP) >= SEA_MOUTH)
+    )
       return { ...sea };
     const ground = await tileGround(tile);
     if (ground === undefined) return undefined;
-    const shore: number[] = [];
-    const ring = polygon.rings[0] as Float64Array;
-    const count = ring.length / 2;
-    const out = 1.5 * finestCell;
-    const every = Math.max(1, Math.floor(count / 16));
-    for (let i = 0; i < count; i += every) {
-      const j = (i + 1) % count;
-      const ax = ring[i * 2] as number,
-        az = ring[i * 2 + 1] as number;
-      const dx = (ring[j * 2] as number) - ax,
-        dz = (ring[j * 2 + 1] as number) - az;
-      const length = Math.hypot(dx, dz);
-      if (length === 0) continue;
-      for (const side of [out / length, -out / length]) {
-        const x = ax + dx / 2 - dz * side,
-          z = az + dz / 2 + dx * side;
-        if (tile.water.some((other) => containsPoint(other, x, z))) continue;
-        if (tile.seas.some((other) => containsPoint(other, x, z))) continue;
-        shore.push(ground(x, z));
-      }
-    }
+    const shore = shoreBeside(polygon, 1.5 * finestCell, [...tile.water, ...tile.seas]).map(
+      ([x, z]) => ground(x, z),
+    );
     const own = inside.map(([x, z]) => ground(x, z)).sort((a, b) => a - b);
     shore.sort((a, b) => a - b);
     let level = quantile(own, 0.25);
@@ -2150,7 +2339,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
         if ((extents[i]?.width ?? 0) < 3 * step) eachEdgePoint(grid, polygon, mark);
       }
       if (sea !== undefined && tile.seas.length > 0) {
-        others.push({ surface: sea.level + TERRAIN_SEA_MARGIN });
+        others.push({ surface: sea.level + TERRAIN_SEA_MARGIN, open: true });
         for (const polygon of tile.seas) settled.push({ polygon, index: others.length });
       }
       for (const { polygon, index } of settled) rasterize(grid, [polygon], beside, index);
@@ -2198,8 +2387,9 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
             return;
           }
           const stage = await stillStage(feature, polygon, tile).catch(() => undefined);
-          if (stage !== undefined)
-            other.surface = stage.sea ? stage.level + TERRAIN_SEA_MARGIN : stage.level;
+          if (stage === undefined) return;
+          other.surface = stage.sea ? stage.level + TERRAIN_SEA_MARGIN : stage.level;
+          if (stage.open === true) other.open = true;
         }),
       );
       if (disposed) return undefined;
@@ -2357,7 +2547,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
 
   /** Whether a host draws any of a feature's water in a tile at a height of its own. */
   const heldHere = (feature: TerrainWaterFeature, address: TerrainPyramidTileAddress): boolean => {
-    if (options.authored === undefined || options.exclude?.(feature) !== true) return false;
+    if (options.authored === undefined) return false;
     const { origin, size } = placeOf(address);
     return (feature.polygons ?? []).some(
       (polygon) =>
@@ -2371,8 +2561,8 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     polygon: TerrainSemanticPolygon,
     address: TerrainPyramidTileAddress,
   ): number | undefined => {
-    if (options.authored === undefined || isSea(feature) || options.exclude?.(feature) !== true)
-      return undefined;
+    // Whether or not the rest of its map feature is staged here: a host may hold one basin of it.
+    if (options.authored === undefined || isSea(feature)) return undefined;
     const { origin, size } = placeOf(address);
     return options.authored(feature, polygon, { origin, tileSize: size, pyramid });
   };
@@ -2460,25 +2650,31 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
         // A coarser tile's lakes are left be: whether one was staged yet would be timing.
         if (!fine) continue;
         for (const polygon of feature.polygons ?? []) {
+          // The height a host draws it at, over one worked out here: a river held for a reach of its
+          // course is staged along all of it, and below the Baihetan dam that course, 100 m over
+          // the tailwater the host holds, raised the valley floor over the dam's foot.
+          const level = heldLevel(feature, polygon, address);
           const stage = stages.get(polygon);
-          if (stage === undefined) {
-            const level = heldLevel(feature, polygon, address);
-            if (level !== undefined)
-              held.push({ polygon: toWorld(polygon, origin, tileSize), level });
+          if (level !== undefined) {
+            const shape = toWorld(polygon, origin, tileSize);
+            held.push({ polygon: shape, level });
+            // One basin of a feature staged here: the ground's fill is leveled as in the others.
+            if (stage && !options.exclude?.(feature) && !surfaceOnly.has(stage))
+              if (!townStages.has(stage)) pieces.push({ polygon: shape, stage, quay: false });
             continue;
           }
-          if (seaReefs.has(polygon)) continue;
+          if (stage === undefined || seaReefs.has(polygon)) continue;
           const shape = toWorld(polygon, origin, tileSize);
           const quay = townStages.has(stage);
           if (!surfaceOnly.has(stage)) pieces.push({ polygon: shape, stage, quay });
           if (quay) continue;
-          const { level, flow } = stage;
+          const { flow } = stage;
           beds.push({
             polygon: shape,
             level: flow
               ? (x, z) => flow((x - origin[0]) / tileSize, (z - origin[1]) / tileSize)
-              : () => level,
-            low: sea !== undefined && level < sea.level + SEA_BAND,
+              : () => stage.level,
+            low: sea !== undefined && stage.level < sea.level + SEA_BAND,
           });
         }
       }
@@ -2636,7 +2832,7 @@ interface HeldWater {
 /** Samples past a field's edges `meetHillsides` reads. */
 function hillsidePad(heightfield: Heightfield, cell: number): number {
   const [x, z] = heightfield.cellSize;
-  return Math.ceil((HILLSIDE_CELLS * cell + Math.max(x, z)) / Math.min(x, z)) + 1;
+  return Math.ceil((DAM_REACHES * (HILLSIDE_CELLS * cell + Math.max(x, z))) / Math.min(x, z)) + 1;
 }
 
 /**
@@ -2647,7 +2843,9 @@ function hillsidePad(heightfield: Heightfield, cell: number): number {
  * water on a wall 20 m high, along most of the Three Gorges. Ground between the two, with the water
  * on one side of it and ground as high as the water within reach on the other, is raised to the
  * water; and the bed under the water there starts at the shore and slopes down, as a sounded one
- * does. The valley below a dam has no such ground beyond it, only to its sides, and stays.
+ * does. The valley below a dam has no such ground beyond it, only to its sides, and stays. In a
+ * gorge its sides are within reach of the dam's foot too, so nothing is raised between two waters
+ * held at different heights (`DAM_REACHES`): the dam stands there.
  */
 function meetHillsides(
   heightfield: Heightfield,
@@ -2706,6 +2904,21 @@ function meetHillsides(
       if ((ground[i] as number) >= (levels[water[i] as number] as number) - BED_LIP)
         high[i] = INSIDE;
     }
+  // How far lower water is held, where the tile and its surroundings hold any.
+  let top = Number.NEGATIVE_INFINITY;
+  for (const { level } of waters) top = Math.max(top, level);
+  const low = levels.map((level) => (level < top - BED_SOUNDED ? level : Number.NEGATIVE_INFINITY));
+  const foot = low.some((level) => level !== Number.NEGATIVE_INFINITY) ? index() : undefined;
+  const toFoot = foot
+    ? distanceFrom(
+        Uint8Array.from(low, (level) => (level === Number.NEGATIVE_INFINITY ? 0 : INSIDE)),
+        wide,
+        deep,
+        xStep,
+        zStep,
+        foot,
+      )
+    : undefined;
   const hill = index();
   const toHigh = distanceFrom(high, wide, deep, xStep, zStep, hill);
   // The shore as it stands, or is brought up: how far each sample of the gap is raised.
@@ -2716,6 +2929,13 @@ function meetHillsides(
     if (wet[i] !== 0 || from > reach || high[i] !== 0) continue;
     const gap = from + (toHigh[i] as number);
     if (gap >= reach) continue;
+    if (
+      toFoot !== undefined &&
+      (toFoot[i] as number) < DAM_REACHES * reach &&
+      (low[(foot as Float32Array)[i] as number] as number) <
+        (levels[water[i] as number] as number) - BED_SOUNDED
+    )
+      continue;
     // The hillside lies beyond the ground from the water, not along the shore from it.
     const w = water[i] as number,
       h = hill[i] as number;

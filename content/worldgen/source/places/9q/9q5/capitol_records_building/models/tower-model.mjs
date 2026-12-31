@@ -31,6 +31,9 @@ const colors = {
   sign: rgb('f5f4eb'),
 };
 const concrete = rgb('d7d6cf'),
+  shade = rgb('fafaf5'),
+  shadeUnder = rgb('8b9498'),
+  spandrel = rgb('c9d2d6'),
   aluminum = rgb('c1c7c6'),
   signBacking = rgb('343b3e'),
   mast = rgb('c9cbc5');
@@ -68,7 +71,7 @@ function cylinderStrip(out, k, a, b, r0, y0, r1, y1, normal, color = colors[k]) 
   );
 }
 function tower(out, lod) {
-  const segments = [16, 24, 32, 44][lod];
+  const segments = [15, 24, 36, 48][lod];
   const core = towerRadius - 0.84;
   const deck = podiumTop - 0.21,
     floors = 12,
@@ -94,22 +97,54 @@ function tower(out, lod) {
     );
     for (let j = 1; j <= floors; j++) {
       const y = deck + step * j;
-      const lip = j === floors ? 0.46 : 0.29;
-      cylinderStrip(out, 'edge', a, b, towerRadius, y - lip, towerRadius, y, n);
+      // Each floor's sunshade is a pale enamelled awning that slopes out and down from the window
+      // head (Jelson25's aerial photograph): from above they hide most of the glass.
+      const inner = j === floors ? towerRadius - 0.12 : core;
+      const outer = towerRadius + (j === floors ? 0.42 : 0.18);
+      const head = j === floors ? y + 0.03 : y + 0.1;
+      const eave = y - 0.72;
+      const slope = [n[0] * 0.7, 0.72, n[2] * 0.7];
+      cylinderStrip(out, 'edge', a, b, outer, eave, inner, head, slope, shade);
       if (lod) {
+        cylinderStrip(out, 'edge', a, b, outer, eave - 0.09, outer, eave, n, shade);
         cylinderStrip(
           out,
           'edge',
           a,
           b,
+          outer,
+          eave - 0.09,
           core,
-          y - 0.49,
-          towerRadius,
-          y - lip,
-          [0, -1, 0],
-          aluminum,
+          y - 0.12,
+          slope.map((v) => -v),
+          shadeUnder,
         );
-        cylinderStrip(out, 'edge', a, b, towerRadius, y, core, y + 0.07, [0, 1, 0]);
+      }
+      // The spandrel panels under this floor's windows, down to the shade below them.
+      if (!blank)
+        cylinderStrip(
+          out,
+          'edge',
+          a,
+          b,
+          core + 0.05,
+          y - step + 0.05,
+          core + 0.05,
+          y - step + 1.05,
+          n,
+          spandrel,
+        );
+      // The dark joints between lengths of awning, set round by a third of a length at each floor.
+      if (lod > 1 && (i * 3 + j * 4) % 12 === 0) {
+        const lift = (p) => [p[0] + n[0] * 0.02, p[1] + 0.03, p[2] + n[2] * 0.02];
+        const c = a + (b - a) * 0.12;
+        face(
+          out,
+          'dark',
+          [point(a, outer, eave), point(c, outer, eave), point(c, inner, head), point(a, inner, head)].map(lift),
+          slope,
+          signBacking,
+        );
       }
       if (lod > 1 && !blank) {
         cylinderStrip(
@@ -118,9 +153,9 @@ function tower(out, lod) {
           a,
           b,
           core + 0.034,
-          y - 1.09,
+          y - 0.62,
           core + 0.034,
-          y - 0.49,
+          y - 0.12,
           n,
           aluminum,
         );
@@ -134,9 +169,9 @@ function tower(out, lod) {
             t - mullion,
             t + mullion,
             core + 0.082,
-            y - step + 0.08,
+            y - step + 1.05,
             core + 0.082,
-            y - 1.07,
+            y - 0.62,
             outward(t, t),
             aluminum,
           );

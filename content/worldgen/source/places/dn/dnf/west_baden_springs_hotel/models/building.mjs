@@ -47,7 +47,7 @@ const RED = [rgb('ab5f53'), rgb('b56c60'), rgb('935247'), rgb('90544b')],
   GILT = rgb('d2a53a');
 const GLASS = rgb('39444c'),
   SASH = rgb('efeee8'),
-  SKYLIGHT = rgb('b7c6cc'),
+  SKYLIGHT = rgb('5d6d75'),
   DARK = rgb('2b2c2b'),
   SHADOW = rgb('8b9399');
 

@@ -32,6 +32,12 @@ interface WaterStageSplit {
   heading: number;
   negativeZ: number;
   positiveZ: number;
+  /**
+   * The split's two levels hold inside this outline only: a mapped river goes on past the dam's
+   * tailwater, falling. Read as the entry's `stageOutline`, and kept in here because molen-earth
+   * 0.0.35 and older refuse a document whose entry has both.
+   */
+  outline?: TerrainSemanticRing;
 }
 
 type EarthWaterFeature = TerrainWaterFeatureStyle & {
@@ -56,7 +62,7 @@ const finite = (value: unknown): value is number =>
 
 function readStageSplit(value: unknown): WaterStageSplit {
   if (!value || typeof value !== 'object') throw new Error('Invalid water stage split');
-  const { anchor, heading, negativeZ, positiveZ } = value as Record<string, unknown>;
+  const { anchor, heading, negativeZ, positiveZ, outline } = value as Record<string, unknown>;
   if (
     !Array.isArray(anchor) ||
     anchor.length !== 2 ||
@@ -69,7 +75,13 @@ function readStageSplit(value: unknown): WaterStageSplit {
     !finite(positiveZ)
   )
     throw new Error('Invalid water stage split');
-  return { anchor: [anchor[0], anchor[1]], heading, negativeZ, positiveZ };
+  return {
+    anchor: [anchor[0], anchor[1]],
+    heading,
+    negativeZ,
+    positiveZ,
+    ...(outline === undefined ? {} : { outline: readShoreline(outline) }),
+  };
 }
 
 function readShoreline(value: unknown): TerrainSemanticRing {
@@ -125,8 +137,7 @@ export function readEarthWaterFeatures(value: unknown): EarthWaterFeatures {
         split === undefined &&
         exclude === undefined) ||
       (elevation !== undefined && (!finite(elevation) || split !== undefined)) ||
-      (stageOutline !== undefined &&
-        (id < 0 || (!finite(elevation) && split === undefined) || hidePolygons === true)) ||
+      (stageOutline !== undefined && (id < 0 || !finite(elevation) || hidePolygons === true)) ||
       (preserveOutsideStage !== undefined &&
         (preserveOutsideStage !== true || stageOutline === undefined || exclude !== undefined)) ||
       (hideLines !== undefined && hideLines !== true) ||
@@ -145,12 +156,14 @@ export function readEarthWaterFeatures(value: unknown): EarthWaterFeatures {
       styles.has(String(id))
     )
       throw new Error(`Invalid or duplicate Earth water feature ${id}`);
+    const sides = split === undefined ? undefined : readStageSplit(split);
+    const region = stageOutline === undefined ? sides?.outline : readShoreline(stageOutline);
     styles.set(String(id), {
       ...(elevation === undefined ? {} : { elevation }),
       ...(hideLines === true ? { hideLines } : {}),
       ...(hidePolygons === true ? { hidePolygons } : {}),
-      ...(split === undefined ? {} : { split: readStageSplit(split) }),
-      ...(stageOutline === undefined ? {} : { stageOutline: readShoreline(stageOutline) }),
+      ...(sides === undefined ? {} : { split: sides }),
+      ...(region === undefined ? {} : { stageOutline: region }),
       ...(preserveOutsideStage === true ? { preserveOutsideStage } : {}),
       ...(shoreline === undefined ? {} : { shoreline: readShoreline(shoreline) }),
       ...(exclude === undefined ? {} : { exclude: readShoreline(exclude) }),

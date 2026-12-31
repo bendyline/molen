@@ -13,7 +13,8 @@
  * A stand's equipment is laid out in the aircraft's own frame, right of the nose and back from
  * it, where each vehicle works: belt loaders at the holds, the refueller under the right wing,
  * catering at the galley door, stairs where no bridge reaches. Each stand leaves some out, by its
- * own identity. An empty stand keeps only what waits beside its head.
+ * own identity. An empty stand keeps only what waits beside its head, and one where a scene plays
+ * the loading leaves that scene's vehicles to it (`AIRPORT_STAND_WORKED_TAG`).
  *
  * Related files: airport-tags.ts, airport-buildings.ts, semantic-adapter.ts (the caller),
  * content/worldgen/landmarks/README.md; in the Earth package, airport-population.ts, which parks
@@ -47,6 +48,7 @@ import {
   AIRPORT_STAND_BRIDGED_TAG,
   AIRPORT_STAND_SUBCLASS,
   AIRPORT_STAND_TAG,
+  AIRPORT_STAND_WORKED_TAG,
   AIRPORT_TOWER_CLASS,
   AIRPORT_WINDSOCK_CLASS,
   airportBuildingKind,
@@ -246,6 +248,8 @@ interface Station {
   /** Only where no jet bridge reaches, or only where one does. */
   when?: 'bridged' | 'open';
   color?: 'livery' | 'plain' | 'metal';
+  /** What a turnround scene brings itself, on a stand where one plays. */
+  scene?: true;
 }
 
 /** A tractor and its carts, drawn up in a line. */
@@ -256,8 +260,9 @@ const train = (
   carts: number,
   pitch: number,
   share: number,
+  scene?: true,
 ): Station[] => [
-  { model: 'baggage_tractor', right, back, faces: 'ahead', share },
+  { model: 'baggage_tractor', right, back, faces: 'ahead', share, ...(scene && { scene }) },
   ...Array.from(
     { length: carts },
     (_, i): Station => ({
@@ -267,6 +272,7 @@ const train = (
       faces: 'ahead',
       share: share - i * 0.08,
       color: model === 'uld_dolly' ? 'metal' : 'plain',
+      ...(scene && { scene }),
     }),
   ),
 ];
@@ -275,10 +281,10 @@ const STATIONS: Readonly<Record<StandAircraft, readonly Station[]>> = {
   narrowbody: [
     { model: 'tug', right: 0, back: -1.7, faces: 'astern', share: 0.45 },
     { model: 'gpu', right: 3.6, back: -0.4, faces: 'ahead', share: 0.7 },
-    { model: 'belt_loader', right: 6.5, back: 9.2, faces: 'left', share: 0.75 },
+    { model: 'belt_loader', right: 6.5, back: 9.2, faces: 'left', share: 0.75, scene: true },
     { model: 'belt_loader', right: 6.5, back: 27.4, faces: 'left', share: 0.5 },
-    ...train('baggage_cart', 12, -1.5, 3, 3.9, 0.85),
-    { model: 'hydrant_truck', right: 10.6, back: 17.4, faces: 'ahead', share: 0.55 },
+    ...train('baggage_cart', 12, -1.5, 3, 3.9, 0.85, true),
+    { model: 'hydrant_truck', right: 10.6, back: 17.4, faces: 'ahead', share: 0.55, scene: true },
     {
       model: 'catering_truck',
       right: 6.5,
@@ -296,12 +302,20 @@ const STATIONS: Readonly<Record<StandAircraft, readonly Station[]>> = {
   widebody: [
     { model: 'tug', right: 0, back: -1.2, faces: 'astern', share: 0.5 },
     { model: 'gpu', right: 4.4, back: 0.4, faces: 'ahead', share: 0.8 },
-    { model: 'cargo_loader', right: 7.9, back: 14, faces: 'left', share: 0.85 },
+    { model: 'cargo_loader', right: 7.9, back: 14, faces: 'left', share: 0.85, scene: true },
     { model: 'cargo_loader', right: 7.9, back: 45.5, faces: 'left', share: 0.6 },
-    ...train('uld_dolly', 15.5, -4, 4, 4.5, 0.9),
+    ...train('uld_dolly', 15.5, -4, 4, 4.5, 0.9, true),
     ...train('baggage_cart', 12, 48, 2, 3.9, 0.6),
-    { model: 'hydrant_truck', right: 14.5, back: 27, faces: 'ahead', share: 0.6 },
-    { model: 'catering_truck', right: 7.6, back: 7.4, faces: 'left', share: 0.5, color: 'plain' },
+    { model: 'hydrant_truck', right: 14.5, back: 27, faces: 'ahead', share: 0.6, scene: true },
+    {
+      model: 'catering_truck',
+      right: 7.6,
+      back: 7.4,
+      faces: 'left',
+      share: 0.5,
+      color: 'plain',
+      scene: true,
+    },
     { model: 'catering_truck', right: 7.6, back: 53, faces: 'left', share: 0.35, color: 'plain' },
     { model: 'stairs', right: -7.2, back: 8, faces: 'right', share: 1, when: 'open' },
     { model: 'apron_bus', right: -15, back: 4, faces: 'ahead', share: 0.6, when: 'open' },
@@ -343,6 +357,7 @@ function standEquipment(
   const aircraft = feature.tags?.[AIRPORT_STAND_AIRCRAFT_TAG];
   const bridged = feature.tags?.[AIRPORT_STAND_BRIDGED_TAG] !== undefined;
   const gate = feature.tags?.[AIRPORT_STAND_TAG] === 'gate';
+  const worked = feature.tags?.[AIRPORT_STAND_WORKED_TAG] !== undefined;
   const stations =
     aircraft !== undefined && Object.hasOwn(STAND_AIRCRAFT, aircraft)
       ? STATIONS[aircraft as StandAircraft]
@@ -356,6 +371,7 @@ function standEquipment(
   stations.forEach((station, index) => {
     if (station.when === 'bridged' && !bridged) return;
     if (station.when === 'open' && bridged) return;
+    if (station.scene && worked) return;
     const roll = hashString(`${id}:${index}`);
     if (unit01(roll, 0) >= station.share) return;
     const cone = station.model === 'cone';

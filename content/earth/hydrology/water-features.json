@@ -917,12 +917,7 @@
       "id": 25998213,
       "name": "Neva at Palace Embankment",
       "elevation": 14.29,
-      "stageOutline": [
-        [30.15, 59.98],
-        [30.41, 59.98],
-        [30.41, 59.9],
-        [30.15, 59.9]
-      ],
+      "stageOutline": [[30.15, 59.98], [30.41, 59.98], [30.41, 59.9], [30.15, 59.9]],
       "basis": "Representative open-water elevation in the retained standard terrain near the Winter Canal junction. Bounded on 2026-12-29: held up the whole mapped river, it stood 4 to 7 m over its banks near Lake Ladoga. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -1009,12 +1004,7 @@
       "id": 97433583,
       "name": "Kwanza River below Capanda Dam",
       "elevation": 875,
-      "stageOutline": [
-        [15.4565, -9.78],
-        [15.49, -9.78],
-        [15.49, -9.81],
-        [15.4565, -9.81]
-      ],
+      "stageOutline": [[15.4565, -9.78], [15.49, -9.78], [15.49, -9.81], [15.4565, -9.81]],
       "basis": "Representative tailrace stage for the mapped reach immediately downstream of the concrete spillways. Bounded on 2026-12-29: held along the whole mapped reach, 5 km, the river stood up to 31 m over its bed. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -1122,12 +1112,7 @@
       "id": 34665813,
       "name": "Orange River tailrace at Gariep Dam",
       "elevation": 1203.97,
-      "stageOutline": [
-        [25.495, -30.6],
-        [25.53, -30.6],
-        [25.53, -30.66],
-        [25.495, -30.66]
-      ],
+      "stageOutline": [[25.495, -30.6], [25.53, -30.6], [25.53, -30.66], [25.495, -30.66]],
       "basis": "Representative river stage matches the retained model datum minus 57 metres and the nearby native channel. Bounded on 2026-12-29: held along the whole mapped river, it stood 27 m over its banks further down. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -1259,14 +1244,14 @@
         "anchor": [28.50748352372309, -29.339320110514674],
         "heading": 0.6898000165598435,
         "negativeZ": 1901.4,
-        "positiveZ": 1899.8
+        "positiveZ": 1899.8,
+        "outline": [
+          [28.4765625, -29.3055613],
+          [28.5205078, -29.3055613],
+          [28.5205078, -29.3438754],
+          [28.4765625, -29.3438754]
+        ]
       },
-      "stageOutline": [
-        [28.4765625, -29.3055613],
-        [28.5205078, -29.3055613],
-        [28.5205078, -29.3438754],
-        [28.4765625, -29.3438754]
-      ],
       "basis": "The two mapped water polygons flank the lower dam. Classify their stages in the lower dam frame. Bounded on 2026-12-29: held along the whole mapped river, the lower stage stood 27 m over its bed 6 km down. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -1279,24 +1264,14 @@
       "id": 28779293,
       "name": "Vanderkloof Reservoir",
       "elevation": 1170.5,
-      "exclude": [
-        [24.69, -29.985],
-        [24.706, -29.985],
-        [24.706, -29.996],
-        [24.69, -29.996]
-      ],
+      "exclude": [[24.69, -29.985], [24.706, -29.985], [24.706, -29.996], [24.69, -29.996]],
       "basis": "Representative stage below the crest and at the documented overflow sill. On 2026-12-29 the piece the map has in the valley 3 km below the dam was cut out of this level: it stood 56 m over its banks."
     },
     {
       "id": 67943263,
       "name": "Orange River below Vanderkloof Dam",
       "elevation": 1106,
-      "stageOutline": [
-        [24.722, -29.96],
-        [24.76, -29.96],
-        [24.76, -30.02],
-        [24.722, -30.02]
-      ],
+      "stageOutline": [[24.722, -29.96], [24.76, -29.96], [24.76, -30.02], [24.722, -30.02]],
       "basis": "Representative downstream level shown in the retained dam photos and consistent with the standard raster. Bounded on 2026-12-29: held along the whole mapped river, it stood 15 m over its banks. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -1308,8 +1283,17 @@
     {
       "id": 79336373,
       "name": "Shivsagar Reservoir at Koyna Dam",
-      "elevation": 645,
-      "basis": "The level that meets the mapped shore on the terrain. Lowered on 2026-12-29 from 659.43 m, a full pool below the 664.45 m crest: the elevation holds the lake at about 642 m, and the full pool stood on walls of 11 m on average round it."
+      "elevation": 642,
+      "stageOutline": [
+        [73.58, 17.87],
+        [73.84, 17.87],
+        [73.84, 17.37],
+        [73.704, 17.37],
+        [73.704, 17.66],
+        [73.58, 17.66]
+      ],
+      "preserveOutsideStage": true,
+      "basis": "The level that meets the mapped shore on the terrain. Lowered on 2026-12-29 from 659.43 m, a full pool below the 664.45 m crest: the elevation holds the lake there, and the full pool stood on walls of 11 m on average round it. The outline leaves out a pond of the same map feature at 17.6019, 73.6974, at the foot of the Ghats some 450 m below the lake, which reads its own level."
     },
     {
       "id": 2879944142,
@@ -1353,16 +1337,16 @@
         "anchor": [78.89679595828056, 16.086618323666798],
         "heading": 1.7977,
         "negativeZ": 265,
-        "positiveZ": 190
+        "positiveZ": 190,
+        "outline": [
+          [77.5, 16.6],
+          [78.9038, 16.6],
+          [78.9038, 16.0],
+          [79.3, 16.0],
+          [79.3, 15.4],
+          [77.5, 15.4]
+        ]
       },
-      "stageOutline": [
-        [77.5, 16.6],
-        [78.9038, 16.6],
-        [78.9038, 16.0],
-        [79.3, 16.0],
-        [79.3, 15.4],
-        [77.5, 15.4]
-      ],
       "basis": "The mapped headwater reaches use a representative full reservoir stage. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 19746710, with the line turned so that all mapped arms of the reservoir lie on its upper side. Bounded on 2026-12-29: past the first kilometre below the dam the river reads its level from the terrain, where 190 m stood 15 to 20 m over its bed. The upper level became 265 m, which meets the mapped shore on the terrain."
     },
     {
@@ -1428,12 +1412,7 @@
       "id": 5062363042,
       "name": "Jinsha River below Wudongde",
       "elevation": 855.32,
-      "stageOutline": [
-        [102.62, 26.34],
-        [102.66, 26.34],
-        [102.66, 26.3185],
-        [102.62, 26.3185]
-      ],
+      "stageOutline": [[102.62, 26.34], [102.66, 26.34], [102.66, 26.3185], [102.62, 26.3185]],
       "basis": "The mapped downstream reach joins the Wudongde tailrace. Bounded on 2026-12-29: held along the whole mapped reach, 10 km, the river stood up to 49 m over its banks. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -1571,12 +1550,7 @@
       "id": 91048063,
       "name": "Xingu River at Belo Monte",
       "elevation": 8,
-      "stageOutline": [
-        [-51.795, -3.095],
-        [-51.745, -3.095],
-        [-51.745, -3.135],
-        [-51.795, -3.135]
-      ],
+      "stageOutline": [[-51.795, -3.095], [-51.745, -3.095], [-51.745, -3.135], [-51.795, -3.135]],
       "basis": "Representative tailrace setting for the mapped powerhouse and divider, 8 m, where the banks stand (11.7 m until 2026-12-29). Bounded on 2026-12-29: held along the whole mapped river, it stood up to 10 m over its banks near the Amazon. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -1820,12 +1794,7 @@
       "id": 28708213,
       "name": "Nile downstream of Merowe",
       "elevation": 259.67205516666667,
-      "stageOutline": [
-        [32.02, 18.7],
-        [32.09, 18.7],
-        [32.09, 18.6670632],
-        [32.02, 18.6670632]
-      ],
+      "stageOutline": [[32.02, 18.7], [32.09, 18.7], [32.09, 18.6670632], [32.02, 18.6670632]],
       "basis": "Local tailwater below the powerhouse and spillway. Bounded on 2026-12-29: held along the whole mapped river, it stood 6 to 12 m over its banks. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -1897,12 +1866,7 @@
       "id": 130277193,
       "name": "Jhelum downstream of Mangla",
       "elevation": 263.49723592708335,
-      "stageOutline": [
-        [73.62, 33.15],
-        [73.67, 33.15],
-        [73.67, 33.1262],
-        [73.62, 33.1262]
-      ],
+      "stageOutline": [[73.62, 33.15], [73.67, 33.15], [73.67, 33.1262], [73.62, 33.1262]],
       "basis": "Representative tailwater at the modeled generating hall. Bounded on 2026-12-29: held along the whole mapped reach, the river stood 6 m over its banks. Past the outline the river reads its level from the terrain, as rivers do."
     },
     {
@@ -4200,6 +4164,43 @@
       ],
       "preserveOutsideStage": true,
       "basis": "OpenStreetMap water polygon 318576262 includes both reaches. Stage the lower end only, 0.303 m below the documented 105.753 m navigation level to bring the raised tank within 4 cm of the native upper reach. The local boundary returns beneath the ground near the south edge of the lift site."
+    },
+    {
+      "id": 177669013,
+      "name": "Monroe Harbor, south end",
+      "elevation": 175.9,
+      "stageOutline": [
+        [-87.6166, 41.8702],
+        [-87.6138, 41.8702],
+        [-87.6138, 41.86815],
+        [-87.6166, 41.86815]
+      ],
+      "preserveOutsideStage": true,
+      "basis": "In tile 15/8409/12180 the map water (cut from the zoom-13 archive) gives the south end of Monroe Harbor the ID 177669013, which it shares with Burnham Harbor, not the harbor's own (22714253). Read alone it was a 340 m pond, brown to a straight edge at the tile's border. Hold this piece at 175.9 m, the level the harbor and Lake Michigan are staged at on both sides of it. Burnham Harbor lies outside the outline and keeps its automatic level."
+    },
+    {
+      "id": 14651897572,
+      "name": "Pond on the Quebrada Gauya above Angel Falls",
+      "elevation": 1511.6,
+      "basis": "The mapped pond, 100 m long, lies across a slope of the terrain model that falls 19 m from end to end, and stood in a pit at its lowest bank. The site grades angel-falls-canyon-north and angel-falls-canyon-south lay its banks level at 1,512 m, the height of the Copernicus DEM (GLO-30) at its middle."
+    },
+    {
+      "id": 35185837278591,
+      "name": "Quebrada Gauya between its pond and the tableland above Angel Falls",
+      "hideLines": true,
+      "basis": "The model angel_falls_kerepakupai_vena draws this stream from the pond to the falls along its mapped line."
+    },
+    {
+      "id": 35185837278587,
+      "name": "Unnamed stream west of the pond above Angel Falls",
+      "hideLines": true,
+      "basis": "A stream a few metres wide at most, mapped across the tableland of Auyán-tepui in straight pieces up to 100 m long. Drawn as a ribbon over open ground it read as a broken white line up hill and down."
+    },
+    {
+      "id": 35185837278588,
+      "name": "Unnamed brook south-west of the pond above Angel Falls",
+      "hideLines": true,
+      "basis": "The same as the stream it runs into, 35185837278587."
     }
   ]
 }

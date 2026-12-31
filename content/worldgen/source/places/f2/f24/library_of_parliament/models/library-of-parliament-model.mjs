@@ -30,15 +30,19 @@ const plan = read('plan-controls.json'),
 const [cx, cz] = d.center;
 const base = terrain(d.center) - 0.26;
 const y = (h) => base + h;
+// Stone and roofs as photographed since the 2006 restoration: new copper gone dark brown, not green,
+// under pale lead ribs and gablets. Each is divided by the mean of the shared material it is drawn
+// in (material-means.ts), which multiplies it.
 const c = palette({
-  stone: 'a99a83',
-  tan: 'baab90',
-  sharp: 'c0af91',
-  band: '937f6c',
-  darkStone: '837866',
-  copper: '739081',
-  copper2: '668577',
-  greenDark: '547165',
+  stone: 'c4c2ba',
+  tan: 'd6d1c5',
+  sharp: 'e0d4be',
+  band: 'ae9a89',
+  darkStone: 'a09d96',
+  copper: '705d5a',
+  copper2: '685552',
+  greenDark: '62504f',
+  lead: 'c7c5d0',
   shadow: '434e4c',
   window: '4f5b51',
   iron: '526660',
@@ -313,7 +317,7 @@ function copperRoof(out, level) {
     axes,
     c.copper,
   );
-  shell(out, shape(5.61), () => y(d.upperRidge - 0.06), y(d.lanternShoulder), style('wall', c.tan));
+  shell(out, shape(5.61), () => y(d.upperRidge - 0.06), y(d.lanternShoulder), style('copper', c.lead));
   for (const w of windows(shape(5.61))) {
     if (level === 0) continue;
     lancet(
@@ -331,10 +335,10 @@ function copperRoof(out, level) {
       const m = w.length * 0.5;
       face(
         out,
-        'trim',
+        'copper',
         [w.p(m - 0.89, y(42.84), 0.12), w.p(m + 0.89, y(42.84), 0.12), w.p(m, y(46.14), 0.28)],
         w.normal,
-        c.sharp,
+        c.lead,
       );
     }
   }
@@ -364,9 +368,9 @@ function copperRoof(out, level) {
           'copper',
           [cx + a[0] * radA, y(hA), cz + a[1] * radA],
           [cx + a[0] * radB, y(hB), cz + a[1] * radB],
-          0.09,
-          0.088,
-          c.copper2,
+          0.3,
+          0.2,
+          c.lead,
         );
       }
     }

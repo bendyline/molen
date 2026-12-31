@@ -145,6 +145,12 @@ raises a `spacing_infeasible` notice. `clustering` thins further: with a `thresh
 ground under it is bare, which suits a savanna and leaves holes in a closed wood. The bundled
 habitats whose woods stand at least half closed use a threshold of zero for that reason.
 
+A place grows the same plants in every view of it. The grid is counted from the projection's
+origin, and its cells are a rule's meters at the latitude of the row of zoom-8 tiles the ground lies
+in (`ScatterFrame.layoutUnitsPerMeter`), never at the latitude the view was opened at: spaced by
+that, a view opened a street away stood shrubs where another had oaks. A host that builds its own
+`ScatterRequest` in a frame whose scale depends on the view should pass the same value.
+
 A tile keeps no more than its tier's cap of one rule's plants (12,000 at High on the finest
 level). The plants kept grow wider where the cap thinned them, up to 2.2 times, each by how much was
 cut around it, so a wood far from the camera covers the ground it covers up close.

@@ -4,6 +4,7 @@
  * scatter polygons/exclusions with a world-anchored frame.
  */
 
+import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
   isTerrainCoverGridFeature,
   landcoverAppearance,
@@ -15,6 +16,7 @@ import {
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
   transportKind,
+  WEB_MERCATOR_EARTH_RADIUS_METERS,
   waterwayWidth,
   woodsOverParks,
 } from '@bendyline/molen-terrain/kernel';
@@ -379,10 +381,28 @@ export function scatterRequestFromTile(
       originX: -geom.originX,
       originZ: -geom.originZ,
       unitsPerMeter: 1 / geom.metersPerUnit,
+      ...layoutScale(geom),
       ...standLattice(geom),
     },
     keep,
   };
+}
+
+/** Edge of the rows of ground whose plants are spaced alike, projected units: a zoom-8 tile's. */
+const LAYOUT_ROW = (2 * dmath.PI * WEB_MERCATOR_EARTH_RADIUS_METERS) / 2 ** 8;
+
+/**
+ * Projected units a scatter rule's meters take here (`ScatterFrame.layoutUnitsPerMeter`): those of
+ * the row of zoom-8 tiles the ground is in, true to its latitude within about 2%. The world's own
+ * scale is that of the latitude its view was opened at, and spaced by it a garden grew other plants
+ * for a view opened a street away. Every tile that draws plants lies in one row, so all levels
+ * agree; rows meet at a zoom-8 tile's edge. None in a local package, which is metric already.
+ */
+function layoutScale(geom: TileGeometry): { layoutUnitsPerMeter?: number } {
+  if (geom.metersPerUnit === 1) return {};
+  const row = Math.floor((geom.originZ + geom.size / 2) / geom.metersPerUnit / LAYOUT_ROW);
+  const northing = ((row + 0.5) * LAYOUT_ROW) / WEB_MERCATOR_EARTH_RADIUS_METERS;
+  return { layoutUnitsPerMeter: (dmath.exp(northing) + dmath.exp(-northing)) / 2 };
 }
 
 /** The widest cell closed woods are laid out on, projected units: 38 m on a web-mercator pyramid. */

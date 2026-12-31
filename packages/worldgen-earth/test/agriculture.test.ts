@@ -124,6 +124,27 @@ describe('agricultural regions', () => {
     expect(left.rules).toEqual(right.rules);
     expect(prepareAgricultureTile(left.tile, geom, environment)).toEqual(left);
   });
+  it('grows a planting of a known color in it, whatever its crop wears elsewhere', () => {
+    const july = { ...geom, vegetationMonth: 7 };
+    const grown = (color?: string) =>
+      prepareAgricultureTile(
+        tileWith({
+          crop: 'grapes',
+          agriculture: {
+            fieldId: 'vines',
+            source: 'survey',
+            rowAngle: 27,
+            ...(color && { color }),
+          },
+        }),
+        july,
+        environment,
+      ).tile.landcover[0]?.cultivation;
+    const known = grown('#56702f');
+    const own = grown();
+    expect(known).toEqual({ ...own, color: '#56702f' });
+    expect(own?.color).not.toBe('#56702f');
+  });
   it('never converts natural habitat or a farmyard into crops', () => {
     for (const kind of ['forest', 'scrub', 'residential', 'farmyard', 'park']) {
       const tile = tileWith({ class: kind });

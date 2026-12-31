@@ -30,27 +30,33 @@ const white = 'palette:#ffffff',
 const surfaces = {
   wall: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.94, metallic: 0 },
   stone: { slot: 'trim', graph: 'stone_sandstone_raw', roughness: 0.9, metallic: 0 },
-  copper: { slot: 'roof', graph: 'metal_copper', roughness: 0.81, metallic: 0.19 },
+  // Plain colour, not the copper graph: the graph is green itself, and the two together drew the
+  // pale verdigris of the photographs as a dark emerald.
+  copper: { slot: 'roof', localRef: white, roughness: 0.84, metallic: 0 },
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.73, metallic: 0.18 },
   glazing: { slot: 'window', localRef: white, roughness: 0.51, metallic: 0 },
 };
 const c = Object.fromEntries(
   Object.entries({
-    wall: 'c1ae91',
-    base: 'a5957e',
-    stone: 'c7b79e',
-    stoneShade: 'a89985',
-    slate: '497c74',
-    copper: '5d9c8a',
-    copperLight: '77a492',
+    wall: 'd6c9b2',
+    base: 'bfb09a',
+    stone: 'dccfb9',
+    stoneShade: 'bfb29d',
+    slate: '68958b',
+    copper: '7ba99d',
+    copperLight: '8ab4a8',
     glass: '4a5150',
     recess: '444840',
     gold: 'bd9a58',
     burgundy: '764f49',
     granite: '7d5850',
-    bronze: '6a8272',
+    bronze: '7d9a8c',
     water: '748c8a',
     dark: '66645b',
+    pavilionGlass: '8ba19c',
+    pavilionGlassEnd: '7c948f',
+    pavilionSteel: '4a675c',
+    kiosk: '6d6a60',
   }).map(([name, hex]) => [name, rgb(hex)]),
 );
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -699,6 +705,138 @@ function courtyardFountain(out, lod) {
   }
 }
 
+/**
+ * The two glass-vaulted pavilions on the Rathausmarkt (bus shelters and kiosks): a long
+ * barrel with lower cross barrels along both sides, on green steel columns. Plans from their
+ * OpenStreetMap roofs; the springing (3.9 m) and the crown (8.6 m) are read off the photographs
+ * against the people under them, so they are estimates.
+ */
+const PAVILIONS = [
+  { from: -49.4, to: -7.4, floor: -1.75, bays: [-46.8, -42.3, -37.7, -32.8, -28.3, -23.5, -18.8, -14.2, -9.6], kiosks: [-41.6, -14.3] },
+  { from: 5.9, to: 48.3, floor: -1.05, bays: [9.1, 13.6, 18.1, 22.9, 27.5, 32.3, 37.1, 41.9], kiosks: [14.2, 41.4] },
+];
+const PAVILION = { axis: -77.6, half: 3.6, reach: 6.1, spring: 3.9, rise: 4.7, bayHalf: 1.75, bayRise: 2.7 };
+
+/** Half a cylinder lying along x or z, closed below and at the ends asked for. */
+function barrel(out, along, [x, z], [from, to], half, spring, rise, sides, colors, ends = [true, true]) {
+  const at = (u, v, y) => (along === 'x' ? [u, y, z + v] : [x + v, y, u]);
+  const arc = (i) => {
+    const t = (i / sides) * Math.PI;
+    return [Math.cos(t) * half, spring + Math.sin(t) * rise];
+  };
+  for (let i = 0; i < sides; i++) {
+    const [a, ya] = arc(i),
+      [b, yb] = arc(i + 1),
+      t = ((i + 0.5) / sides) * Math.PI,
+      across = Math.cos(t),
+      expected = along === 'x' ? [0, Math.sin(t), across] : [across, Math.sin(t), 0];
+    face(out, 'glazing', [at(from, a, ya), at(to, a, ya), at(to, b, yb), at(from, b, yb)], expected, colors[0]);
+    [from, to].forEach((u, end) => {
+      if (!ends[end]) return;
+      const sign = end === 0 ? -1 : 1;
+      face(
+        out,
+        'glazing',
+        [at(u, 0, spring), at(u, a, ya), at(u, b, yb)],
+        along === 'x' ? [sign, 0, 0] : [0, 0, sign],
+        colors[1],
+      );
+    });
+  }
+  face(
+    out,
+    'glazing',
+    [at(from, -half, spring), at(to, -half, spring), at(to, half, spring), at(from, half, spring)],
+    [0, -1, 0],
+    colors[1],
+  );
+}
+
+function marketPavilions(out, lod) {
+  const { axis, half, reach, rise, bayHalf, bayRise } = PAVILION;
+  const glass = [c.pavilionGlass, c.pavilionGlassEnd],
+    sides = [5, 6, 10, 14][lod],
+    baySides = [3, 3, 6, 8][lod];
+  for (const { from, to, floor, bays, kiosks } of PAVILIONS) {
+    const spring = floor + PAVILION.spring;
+    if (lod === 0) {
+      barrel(out, 'x', [0, axis], [from, to], reach - 1, floor, 7.6, sides, glass);
+      continue;
+    }
+    barrel(out, 'x', [0, axis], [from, to], half, spring, rise, sides, glass);
+    for (const x of bays)
+      for (const side of [-1, 1]) {
+        const inner = axis + side * (half - 1.1),
+          outer = axis + side * reach;
+        barrel(
+          out,
+          'z',
+          [x, 0],
+          side < 0 ? [outer, inner] : [inner, outer],
+          bayHalf,
+          spring,
+          bayRise,
+          baySides,
+          glass,
+          side < 0 ? [true, false] : [false, true],
+        );
+        if (lod > 1)
+          for (const foot of [-1.5, 1.5])
+            beam(
+              out,
+              'metal',
+              [x + foot, floor - 0.6, outer - side * 0.2],
+              [x + foot, spring, outer - side * 0.2],
+              0.26,
+              0.26,
+              c.pavilionSteel,
+            );
+        // The arch of each cross barrel, a steel rim round its glass.
+        if (lod === 3)
+          beamPath(
+            out,
+            'metal',
+            Array.from({ length: baySides + 1 }, (_, i) => {
+              const t = (i / baySides) * Math.PI;
+              return [x + Math.cos(t) * bayHalf, spring + Math.sin(t) * bayRise, outer + side * 0.06];
+            }),
+            0.2,
+            0.2,
+            c.pavilionSteel,
+          );
+      }
+    // The gutter beam both sides at the springing, and the ribs of the long vault.
+    for (const side of [-1, 1])
+      beam(
+        out,
+        'metal',
+        [from, spring - 0.05, axis + side * (half + 0.05)],
+        [to, spring - 0.05, axis + side * (half + 0.05)],
+        0.34,
+        0.36,
+        c.pavilionSteel,
+      );
+    if (lod > 1) {
+      const ribs = lod === 3 ? 9 : 5;
+      for (let i = 0; i < ribs; i++) {
+        const x = from + 0.15 + ((to - from - 0.3) * i) / (ribs - 1);
+        beamPath(
+          out,
+          'metal',
+          Array.from({ length: sides + 1 }, (_, j) => {
+            const t = (j / sides) * Math.PI;
+            return [x, spring + Math.sin(t) * (rise + 0.08), axis + Math.cos(t) * (half + 0.08)];
+          }),
+          0.24,
+          0.24,
+          c.pavilionSteel,
+        );
+      }
+    }
+    for (const x of kiosks) box(out, 'metal', x, floor - 0.4, axis, 5.4, 3.7, 4.9, c.kiosk);
+  }
+}
+
 const ring = cleanRing(outline);
 if (
   ring.reduce((sum, p, i) => {
@@ -715,6 +853,7 @@ function build(out, lod) {
   towerBody(out, lod);
   copperTower(out, lod);
   courtyardFountain(out, lod);
+  marketPavilions(out, lod);
 }
 export const rathausSkyline = (out) => build(out, 0);
 export const rathausDistrict = (out) => build(out, 1);
@@ -752,8 +891,16 @@ export const rathausModel = {
   lookAt,
   buildingCutout: {
     outline,
+    // `outlines` stands in for `outline`, so the hall comes first in it.
+    outlines: [outline, ...PAVILIONS.map(({ from, to }) => [
+      [from - 1.6, PAVILION.axis - PAVILION.reach - 1.6],
+      [from - 1.6, PAVILION.axis + PAVILION.reach + 1.9],
+      [to + 1.6, PAVILION.axis + PAVILION.reach + 1.9],
+      [to + 1.6, PAVILION.axis - PAVILION.reach - 1.6],
+    ])],
     minimumCoverage: 0.94,
-    basis: 'Named native OpenStreetMap city hall perimeter, ODbL 1.0.',
+    basis:
+      'Named native OpenStreetMap city hall perimeter and the two pavilion roofs on the Rathausmarkt, ODbL 1.0.',
   },
   mediumFiContext: {
     scale: 2.05,
@@ -763,7 +910,6 @@ export const rathausModel = {
   embeddedCanonicalGraphs: [
     'stone_sandstone',
     'stone_sandstone_raw',
-    'metal_copper',
     'metal_painted',
   ],
   qaCameras: [

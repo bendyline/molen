@@ -11,27 +11,33 @@ import {
 import site from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
-  cladding: { slot: 'wall', graph: 'metal_corrugated', roughness: 0.9 },
-  door: { slot: 'door', graph: 'metal_standing_seam', roughness: 0.91 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.92 },
+  // Insulated aluminum panels, smooth and matt at the distances the building is seen from: the shared
+  // metal graphs draw a third darker and warmer than its white and grey paint.
+  cladding: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.9 },
+  door: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.91 },
+  trim: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.92 },
   concrete: { slot: 'foundation', graph: 'concrete_boardformed', roughness: 0.98 },
   roof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.97 },
   glazing: { slot: 'window', graph: 'window_grid', roughness: 0.52 },
   paint: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.96 },
 };
+/** NASA's paint since 2007: white walls, dark grey round the doors and up the middle of each end. */
 const C = {
-  white: rgb('d5d4cc'),
-  frame: rgb('ceccc2'),
-  doors: rgb('a09a87'),
-  strip: rgb('858173'),
-  darker: rgb('ada695'),
-  roof: rgb('a6a7a2'),
+  white: rgb('f4f5f4'),
+  frame: rgb('e7e8e7'),
+  grey: rgb('6b6a6d'),
+  doors: rgb('8d9194'),
+  strip: rgb('4f5054'),
+  lights: rgb('c6c9ba'),
+  roof: rgb('b3bbb8'),
+  lowRoof: rgb('c3b8a4'),
+  vent: rgb('eceeee'),
   concrete: rgb('a9a69c'),
   sky: rgb('5e6a72'),
   red: rgb('ae2832'),
-  ivory: rgb('ebe5d6'),
+  ivory: rgb('f3f1ea'),
   navy: rgb('273a63'),
-  blue: rgb('344a72'),
+  blue: rgb('1f4b93'),
 };
 const y = (H) => site.grade + H;
 const face = (a, b) => wallFace(a, b);
@@ -56,6 +62,10 @@ function skin(out, slot, F, lo, hi, bottom, top, offset, tint) {
   );
 }
 
+/** Dark grey round each tall door, metres, and the height of the sliding doors below it. */
+const BAY_SURROUND = 4.2;
+const LOW_DOORS = 34.6;
+
 function bayWall(out, F, bays, level) {
   const top = y(site.highHeight);
   let start = 0;
@@ -63,7 +73,7 @@ function bayWall(out, F, bays, level) {
     const { lo, hi, recess } = bay;
     const H = y(bay.height);
     skin(out, 'cladding', F, start, lo, site.foundation, top, 0, C.white);
-    skin(out, 'cladding', F, lo, hi, H, top, 0, C.white);
+    skin(out, 'cladding', F, lo, hi, H, top, 0, C.grey);
     skin(out, 'door', F, lo, hi, site.foundation, H, -recess, C.doors);
     quad4(
       out,
@@ -92,6 +102,11 @@ function bayWall(out, F, bays, level) {
       F.P(lo, H, 0),
       C.strip,
     );
+    for (const [a, b] of [
+      [lo - BAY_SURROUND, lo],
+      [hi, hi + BAY_SURROUND],
+    ])
+      skin(out, 'cladding', F, a, b, y(LOW_DOORS), top - 0.03, 0.24, C.grey);
     if (level) {
       const sections = [17.84, 35.46, 54.73, 73.94, 92.98, 112.34, 130.85];
       for (const h of sections) {
@@ -121,6 +136,14 @@ function bayWall(out, F, bays, level) {
     start = hi;
   }
   skin(out, 'cladding', F, start, F.length, site.foundation, top, 0, C.white);
+  // The sliding lower doors, one grey band across both bays.
+  const [first, last] = [bays[0].lo - BAY_SURROUND, bays.at(-1).hi + BAY_SURROUND];
+  for (const [a, b] of [
+    [first, bays[0].lo],
+    [bays[0].hi, bays.at(-1).lo],
+    [bays.at(-1).hi, last],
+  ])
+    skin(out, 'door', F, a, b, y(0.05), y(LOW_DOORS), 0.27, C.doors);
 }
 
 function paintFlag(out, F, level) {
@@ -169,10 +192,10 @@ function markings(out, F, level) {
     F.P(
       U + R * Math.cos((2 * Math.PI * i) / count),
       H + R * Math.sin((2 * Math.PI * i) / count),
-      0.032,
+      0.24,
     );
   for (let i = 0; i < count; i++)
-    tri(out, 'paint', F.P(U, H, 0.032), circle(i), circle(i + 1), C.blue);
+    tri(out, 'paint', F.P(U, H, 0.24), circle(i), circle(i + 1), C.blue);
   const mark = [
     [-13.5, -6.2],
     [-4.1, -1.6],
@@ -181,8 +204,8 @@ function markings(out, F, level) {
   ];
   for (let i = 1; i < mark.length; i++) {
     const [a, b] = [mark[i - 1], mark[i]];
-    const P = ([u, h]) => F.P(U + u, H + h, 0.046);
-    const Q = ([u, h]) => F.P(U + u + 0.34, H + h - 1.06, 0.046);
+    const P = ([u, h]) => F.P(U + u, H + h, 0.36);
+    const Q = ([u, h]) => F.P(U + u + 0.34, H + h - 1.06, 0.36);
     quad4(out, 'paint', P(a), Q(a), Q(b), P(b), C.red);
   }
   const stencil = [
@@ -226,7 +249,7 @@ function markings(out, F, level) {
         const len = Math.hypot(c - a, d - b);
         const x = (-(d - b) * 0.075) / len,
           z = ((c - a) * 0.075) / len;
-        const P = (u, v) => F.P(U - 12.28 + i * 6.15 + u * 6.05, H - 3.48 + v * 6.83, 0.057);
+        const P = (u, v) => F.P(U - 12.28 + i * 6.15 + u * 6.05, H - 3.48 + v * 6.83, 0.48);
         quad4(
           out,
           'paint',
@@ -248,7 +271,7 @@ function tallBay(out, level) {
   bayWall(out, facades.east, site.doors.slice(2), level);
   for (const F of [facades.north, facades.south]) {
     skin(out, 'cladding', F, 0, F.length, base, top, 0, C.white);
-    skin(out, 'door', F, 57.25, 113.3, y(17.6), top - 0.027, 0.11, C.darker);
+    skin(out, 'door', F, 57.25, 113.3, y(17.6), top - 0.027, 0.24, C.grey);
     if (level) {
       for (const u of [0.16, 56.78, 113.61, F.length - 0.54]) {
         fbox(out, 'trim', F, u, u + 0.39, y(0.04), top, -0.015, 0.18, C.white);
@@ -269,11 +292,11 @@ function tallBay(out, level) {
   }
   const F = facades.south;
   const topDoor = 137.4;
-  fbox(out, 'trim', F, 64.2, 102.4, y(64.4), y(topDoor), 0.12, 0.31, C.white);
-  fbox(out, 'door', F, 68.52, 98.24, y(64.38), y(128.72), 0.31, 0.53, C.doors);
+  fbox(out, 'trim', F, 64.2, 102.4, y(64.4), y(topDoor), 0.24, 0.48, C.white);
+  fbox(out, 'door', F, 68.52, 98.24, y(64.38), y(128.72), 0.48, 0.72, C.lights);
   if (level >= 2)
     for (let h = 72.6; h < topDoor - 9; h += 8.23) {
-      skin(out, 'trim', F, 68.56, 98.2, y(h), y(h + 0.13), 0.575, C.strip);
+      skin(out, 'trim', F, 68.56, 98.2, y(h), y(h + 0.13), 0.78, C.doors);
     }
   markings(out, F, level);
   const cap = withFootprintCaps(out);
@@ -308,22 +331,30 @@ function tallBay(out, level) {
         skin(out, 'door', W, x, x + 0.6, top + 0.45, top + H - 0.27, depth / 2 + 0.022, C.strip);
       }
   }
+  for (const [s, t] of ROOF_VENTS) {
+    const W = facade(at(s * site.width, t * site.depth), site.axis);
+    fbox(out, 'trim', W, -2.3, 2.3, top, top + 1.5, -2.3, 2.3, C.vent);
+  }
 }
+
+/** The white ventilators on the high roof, as fractions of its width and depth (USDA NAIP, 30 July 2025). */
+const ROOF_VENTS = [[0.423, 0.05], [0.584, 0.059], [0.744, 0.127], [0.91, 0.157], [0.267, 0.131], [0.101, 0.127], [0.551, 0.236], [0.707, 0.318], [0.877, 0.334], [0.199, 0.223], [0.099, 0.302], [0.263, 0.312], [0.441, 0.397], [0.566, 0.403], [0.444, 0.58], [0.547, 0.584], [0.723, 0.676], [0.899, 0.678], [0.264, 0.67], [0.435, 0.76], [0.582, 0.777], [0.714, 0.856], [0.88, 0.855], [0.104, 0.847], [0.275, 0.859], [0.422, 0.942], [0.583, 0.921], [0.762, 0.967]];
 
 function lowBay(out, level) {
   const model = withFootprintCaps(out);
-  const parameters = { topSlot: 'roof', topColor: C.roof };
+  const parameters = { topSlot: 'roof', topColor: C.lowRoof };
   let current = 17.2;
   extrude(model, 'cladding', site.low, site.foundation, y(current), C.white, parameters);
   for (const p of site.lowParts) {
-    extrude(model, 'cladding', p.ring, y(current), y(p.height), C.white, parameters);
+    const tint = p.height <= 40 ? C.grey : C.white;
+    extrude(model, 'cladding', p.ring, y(current), y(p.height), tint, parameters);
     current = p.height;
   }
   extrude(model, 'trim', site.link, y(4.7), y(8.2), C.frame, { ...parameters, bottom: true });
   if (!level) return;
   const F = wallFace(at(56.4, 221.25), at(92.02, 221.25));
   fbox(out, 'trim', F, 2.85, F.length - 2.85, y(0.15), y(59.6), 0.014, 0.22, C.frame);
-  fbox(out, 'door', F, 5.1, F.length - 5.1, y(0.12), y(54.7), 0.225, 0.296, C.doors);
+  fbox(out, 'door', F, 5.1, F.length - 5.1, y(0.12), y(54.7), 0.225, 0.296, C.lights);
   for (const h of [17.2, 24.9, 39.8, 54.4]) {
     skin(out, 'trim', F, 5.16, F.length - 5.17, y(h), y(h + 0.53), 0.302, C.strip);
   }

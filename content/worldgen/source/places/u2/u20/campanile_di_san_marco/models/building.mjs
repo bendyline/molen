@@ -33,8 +33,8 @@ export const surfaces = {
   dark: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.8 },
 };
 
-const BRICK = rgb('a4563d'),
-  BRICK_DEEP = rgb('8f4833');
+const BRICK = rgb('bd8063'),
+  BRICK_DEEP = rgb('a96f55');
 const STONE = rgb('ded9cc'),
   STONE_SHADE = rgb('b9b3a5'),
   ROSE = rgb('cdb3a0'),

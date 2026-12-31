@@ -3,1147 +3,353 @@
   "planId": "seville_cathedral",
   "title": "Seville Cathedral",
   "assetId": "molen.worldgen.structure.seville_cathedral",
-  "category": "cathedral",
   "wikidataId": "Q231606",
-  "quality": "medium-fi-exterior",
+  "category": "cathedral",
+  "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -5.9930956,
-    "latitude": 37.3857422
+    "longitude": -5.9930741,
+    "latitude": 37.3857908
   },
-  "visualBrief": "The Giralda rises from the corner of the open orange-tree court. A brick shaft with lozenge relief supports open bells, narrowing Renaissance stages, and the bronze Giraldillo. The cathedral retains its crossing pinnacles, side chapels, roof terraces and flying buttresses.",
+  "visualBrief": "The largest Gothic church in the world with the minaret of the mosque that stood here before it. Five aisles lie under flat terraces of brick and mortar; above them the nave and transept form a cross, edged with pierced cresting and crocketed pinnacles and held by two tiers of flying buttresses, with the square cimborrio at the crossing. Portals under tall gables open in the west front and in both transepts, whose fronts carry roses between round stair turrets, one of them twisted. The domed Royal Chapel with its round apse stands in the east; on the south side Renaissance annexes with balustrades and tall finials surround the brick dome of the Great Sacristy; the church of the Sagrario closes the court in the west. The Giralda, 13.6 m square, rises in brick with lattice panels and twin windows to its Renaissance belfry, the bronze lilies and the turning Giraldillo at 94.7 m. The Court of the Oranges in the north keeps its grid of orange trees, channels, fountain, arcades and the Puerta del Perdón.",
   "sourceGeometry": {
-    "module": "content/worldgen/source/places/ey/eye/seville_cathedral/models/cathedral.mjs",
-    "export": "buildMaster"
+    "module": "content/worldgen/source/places/ey/eye/seville_cathedral/models/building.mjs",
+    "export": "buildCloseup"
   },
   "referencePages": [
-    "https://www.catedraldesevilla.es/en/the-cathedral/world-heritage-site/",
-    "https://www.openstreetmap.org/relation/5641600"
+    "https://commons.wikimedia.org/wiki/File:%22Ein_wahres_Meisterwerk_der_gotischen_Architektur%22._04.jpg",
+    "https://commons.wikimedia.org/wiki/File:%22Ein_wahres_Meisterwerk_der_gotischen_Architektur%22._03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sevilla-9_(48037769758).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_Seville_at_bright_beautiful_sunlight.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_Seville_at_bright_sunlight.jpg",
+    "https://commons.wikimedia.org/wiki/File:View_of_roof_of_Cathedral_from_Giralda_of_Seville_on_March_9_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sevilla_2022_-_north_facade.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_sunset_with_palm_(4281433272).jpg",
+    "https://commons.wikimedia.org/wiki/File:Catedral_de_Sevilla_K01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sevilla_2015_10_17_1674_(24093066069).jpg",
+    "https://commons.wikimedia.org/wiki/File:Sevilla_-_Catedral_-_Southwest_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:Catedral_de_Sevilla,_fachada_este_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterior_de_la_c%C3%BApula_de_la_sacrist%C3%ADa_mayor_002.jpg",
+    "https://commons.wikimedia.org/wiki/File:Iglesia_del_Sagrario_(Sevilla)._Cubiertas.jpg",
+    "https://commons.wikimedia.org/wiki/File:Puerta_del_perd%C3%B3n_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Giralda_DSCF3774.jpg",
+    "https://commons.wikimedia.org/wiki/File:104,5_Meter_hoch_ist_der_Glockenturm_der_Kathedrale_von_Sevilla._01.jpg",
+    "https://commons.wikimedia.org/wiki/File:ES_Sevilla_1105_(142)_(17059229630).jpg",
+    "https://commons.wikimedia.org/wiki/File:ES_Sevilla_1105_(415)_(17060480379).jpg",
+    "https://commons.wikimedia.org/wiki/File:104,5_Meter_hoch_ist_der_Glockenturm_der_Kathedrale_von_Sevilla._06.jpg",
+    "https://centrodedescargas.cnig.es/CentroDescargas/lidar-tercera-cobertura",
+    "https://www.ign.es/wms-inspire/pnoa-ma",
+    "https://www.openstreetmap.org/relation/5641600",
+    "https://es.wikipedia.org/wiki/Giralda",
+    "https://www.catedraldesevilla.es/en/the-cathedral/world-heritage-site/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Plan and heights of the mapped building parts: nave, choir and transept 36 m, aisles 25.4 m, crossing 42-49 m, Royal Chapel 32 m with its dome to 41.4 m and corner pavilions to 40 m, side chapels 18 m, apse 25.4 m, annexes 9.8 and 12 m, Great Sacristy 20 m with its dome to 33 m, chapter house 15-18.6 m, Sagrario 25.4 m with its dome to 43 m, Puerta del Perdón 24 m; the positions of the orange trees and of the chain round the church",
+      "source": "https://www.openstreetmap.org/relation/5641600"
+    },
+    {
+      "fact": "Giralda: 94.69 m to the top of the Giraldillo; shaft 13.6 m square and 50.5 m high; belfry stage to 60.45 m, cornice 65.3 m, clock stage to 74.4 m, round stage to 81 m, dome to 87 m",
+      "source": "https://es.wikipedia.org/wiki/Giralda"
+    },
+    {
+      "fact": "Church 116 by 76 m, five aisles; nave 36.38 m high",
+      "source": "https://www.catedraldesevilla.es/en/the-cathedral/world-heritage-site/"
+    },
+    {
+      "fact": "Ground round the cathedral between 8.3 m in the west and 10.8 m in the east (Spanish lidar terrain model, 0.5 m)",
+      "source": "https://centrodedescargas.cnig.es/CentroDescargas/lidar-tercera-cobertura"
+    }
   ],
   "geographicProposal": {
-    "id": "seville-cathedral",
-    "title": "Seville Cathedral",
-    "asset": "molen.worldgen.structure.seville_cathedral",
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 21.1,
     "anchor": [
-      -5.9930956,
-      37.3857422
+      -5.9930741,
+      37.3857908
     ],
-    "heading": 0,
-    "orientation": "fixed",
-    "datum": "sea-level",
-    "elevation": 21.27734375,
+    "heading": 0.092852,
+    "minLevel": 12,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "The model stands on Y = 0 at its anchor; anything lower is foundation carried into the slope.",
     "bounds": [
-      -5.994009111476306,
-      37.38513983998778,
-      -5.992297188521316,
-      37.38669116575414
+      -5.9940517,
+      37.3851145,
+      -5.9922634,
+      37.3867399
     ],
-    "minLevel": 13,
-    "status": "source-map-preview",
-    "replaceFootprint": true,
-    "mapIdentity": {
-      "wikidata": "Q231606",
-      "names": [
-        "Seville Cathedral",
-        "Catedral de Sevilla",
-        "Catedral de Santa María de la Sede",
-        "Seville Cathedral"
-      ],
-      "maxDistance": 115
-    },
     "buildingCutout": {
       "outline": [
         [
-          35.689839,
-          -103.639089
+          -77.76,
+          -54.16
         ],
         [
-          36.5655,
-          -94.12116
+          -77.69,
+          -98.3
         ],
         [
-          40.165442,
-          -58.654446
+          -74.66,
+          -101.73
         ],
         [
-          40.430794,
-          -56.049552
+          -10.17,
+          -101.9
         ],
         [
-          54.069884,
-          -57.485583
+          45,
+          -101.74
         ],
         [
-          55.44087,
-          -44.483387
+          49.56,
+          -98.1
         ],
         [
-          55.538165,
-          -43.592826
+          49.46,
+          -69.04
         ],
         [
-          48.214451,
-          -42.61321
+          50.74,
+          -60.75
         ],
         [
-          49.081268,
-          -34.587037
+          57.64,
+          -51.9
         ],
         [
-          49.426225,
-          -29.911601
+          62.99,
+          -47
         ],
         [
-          54.264476,
-          -30.41254
+          66.02,
+          -42.93
         ],
         [
-          57.112587,
-          -29.655565
+          66.49,
+          -22.92
         ],
         [
-          58.793149,
-          -27.651807
+          66.8,
+          -10.41
         ],
         [
-          59.182332,
-          -24.278816
+          69.39,
+          -5.53
         ],
         [
-          59.394614,
-          -21.484689
+          70.27,
+          -0.05
         ],
         [
-          59.52729,
-          -20.382624
+          69.45,
+          5.13
         ],
         [
-          61.986218,
-          -19.625649
+          66.83,
+          10.21
         ],
         [
-          64.117879,
-          -18.044909
+          66.42,
+          60.07
         ],
         [
-          65.763061,
-          -15.729459
+          64.79,
+          64.21
         ],
         [
-          66.647567,
-          -12.913071
+          61.64,
+          68.24
         ],
         [
-          66.700638,
-          -8.760849
+          57.3,
+          70.27
         ],
         [
-          66.019568,
-          -6.389741
+          -51.77,
+          70.66
         ],
         [
-          65.055456,
-          -4.719948
+          -55.62,
+          68.63
         ],
         [
-          63.66678,
-          -3.517697
+          -58.25,
+          66.31
         ],
         [
-          61.358218,
-          -1.814508
+          -60.79,
+          63.88
         ],
         [
-          61.499739,
-          -0.701313
+          -61.18,
+          49.61
         ],
         [
-          61.791626,
-          1.992619
+          -72.86,
+          49.63
         ],
         [
-          61.915457,
-          3.940709
-        ],
-        [
-          61.703176,
-          5.699556
-        ],
-        [
-          60.756754,
-          7.369347
-        ],
-        [
-          58.651628,
-          8.348958
-        ],
-        [
-          53.477265,
-          9.139325
-        ],
-        [
-          53.901828,
-          13.703418
-        ],
-        [
-          54.335236,
-          18.267508
-        ],
-        [
-          65.913427,
-          17.087524
-        ],
-        [
-          68.620017,
-          49.080619
-        ],
-        [
-          64.745878,
-          54.624295
-        ],
-        [
-          17.265568,
-          59.255155
-        ],
-        [
-          15.841512,
-          39.217764
-        ],
-        [
-          14.983541,
-          39.818887
-        ],
-        [
-          13.895598,
-          39.740964
-        ],
-        [
-          13.011091,
-          39.329083
-        ],
-        [
-          12.400782,
-          38.828148
-        ],
-        [
-          12.312331,
-          37.915332
-        ],
-        [
-          6.324222,
-          38.360608
-        ],
-        [
-          0.336112,
-          38.794752
-        ],
-        [
-          0.344958,
-          39.729832
-        ],
-        [
-          -0.150366,
-          40.642647
-        ],
-        [
-          -0.999492,
-          41.266033
-        ],
-        [
-          -1.945914,
-          41.544331
-        ],
-        [
-          -3.582251,
-          43.314301
-        ],
-        [
-          -2.635829,
-          48.9693
-        ],
-        [
-          -0.778366,
-          60.913803
-        ],
-        [
-          -43.942285,
-          65.054857
-        ],
-        [
-          -48.842451,
-          61.047386
-        ],
-        [
-          -50.328422,
-          44.817107
-        ],
-        [
-          -62.93264,
-          45.908032
-        ],
-        [
-          -63.489879,
-          39.295688
-        ],
-        [
-          -66.178779,
-          39.551721
-        ],
-        [
-          -66.797933,
-          30.145264
-        ],
-        [
-          -65.975342,
-          30.134132
-        ],
-        [
-          -65.957652,
-          28.686983
-        ],
-        [
-          -64.984695,
-          28.486609
-        ],
-        [
-          -62.941485,
-          26.772295
-        ],
-        [
-          -63.127231,
-          25.358541
-        ],
-        [
-          -63.304133,
-          23.933656
-        ],
-        [
-          -64.27709,
-          23.989316
-        ],
-        [
-          -65.62154,
-          22.787069
-        ],
-        [
-          -66.797933,
-          22.775937
-        ],
-        [
-          -66.797933,
-          21.362183
-        ],
-        [
-          -67.921257,
-          21.373315
-        ],
-        [
-          -67.921257,
-          20.427102
-        ],
-        [
-          -69.265707,
-          20.41597
-        ],
-        [
-          -70.159058,
-          11.41024
-        ],
-        [
-          -72.264184,
-          11.621747
-        ],
-        [
-          -72.617986,
-          7.937076
-        ],
-        [
-          -69.787566,
-          7.725569
-        ],
-        [
-          -70.459791,
-          1.391494
-        ],
-        [
-          -71.12317,
-          -4.931455
-        ],
-        [
-          -73.847451,
-          -4.719948
-        ],
-        [
-          -74.201253,
-          -8.415758
-        ],
-        [
-          -72.087283,
-          -8.638397
-        ],
-        [
-          -73.007169,
-          -17.755478
-        ],
-        [
-          -71.538888,
-          -17.900193
-        ],
-        [
-          -71.556579,
-          -18.835279
-        ],
-        [
-          -70.477481,
-          -18.846411
-        ],
-        [
-          -70.468636,
-          -20.271304
-        ],
-        [
-          -69.522214,
-          -20.260172
-        ],
-        [
-          -69.495678,
-          -21.20639
-        ],
-        [
-          -69.159566,
-          -21.829781
-        ],
-        [
-          -67.938947,
-          -21.863177
-        ],
-        [
-          -68.071623,
-          -23.321466
-        ],
-        [
-          -68.204299,
-          -24.779755
-        ],
-        [
-          -69.274552,
-          -24.768623
-        ],
-        [
-          -69.902551,
-          -25.380882
-        ],
-        [
-          -69.911396,
-          -26.082197
-        ],
-        [
-          -71.185086,
-          -26.071065
-        ],
-        [
-          -71.308917,
-          -27.729731
-        ],
-        [
-          -72.36148,
-          -27.818787
-        ],
-        [
-          -73.131,
-          -36.679853
-        ],
-        [
-          -78.800687,
-          -93.920783
-        ],
-        [
-          -57.997093,
-          -95.724179
-        ],
-        [
-          -24.615817,
-          -98.440406
-        ],
-        [
-          -20.30827,
-          -98.830029
-        ],
-        [
-          -15.929963,
-          -99.230784
+          -77.17,
+          37.11
         ]
       ],
-      "outlines": [
+      "minimumCoverage": 0.8,
+      "basis": "The mapped cathedral, Giralda, Sagrario and court with all their parts, inside the chain line round the church."
+    },
+    "groundCutout": {
+      "outline": [
         [
-          [
-            -74.201253,
-            -8.415758
-          ],
-          [
-            -72.087283,
-            -8.638397
-          ],
-          [
-            -73.007169,
-            -17.755478
-          ],
-          [
-            -71.538888,
-            -17.900193
-          ],
-          [
-            -71.556579,
-            -18.835279
-          ],
-          [
-            -70.477481,
-            -18.846411
-          ],
-          [
-            -70.468636,
-            -20.271304
-          ],
-          [
-            -69.522215,
-            -20.260172
-          ],
-          [
-            -69.495678,
-            -21.20639
-          ],
-          [
-            -69.159566,
-            -21.829781
-          ],
-          [
-            -67.938947,
-            -21.863177
-          ],
-          [
-            -68.071623,
-            -23.321466
-          ],
-          [
-            -68.204299,
-            -24.779755
-          ],
-          [
-            -69.274552,
-            -24.768623
-          ],
-          [
-            -69.902551,
-            -25.380882
-          ],
-          [
-            -69.911396,
-            -26.082197
-          ],
-          [
-            -71.185086,
-            -26.071065
-          ],
-          [
-            -71.308917,
-            -27.729731
-          ],
-          [
-            -72.36148,
-            -27.818787
-          ],
-          [
-            -73.131,
-            -36.679853
-          ],
-          [
-            -78.800687,
-            -93.920783
-          ],
-          [
-            -57.997093,
-            -95.724179
-          ],
-          [
-            -39.813183,
-            -97.2038
-          ],
-          [
-            -38.83687,
-            -85.771497
-          ],
-          [
-            -56.935686,
-            -84.013243
-          ],
-          [
-            -52.813885,
-            -38.661349
-          ],
-          [
-            -34.958533,
-            -40.357442
-          ],
-          [
-            -28.441016,
-            35.960536
-          ],
-          [
-            -35.840205,
-            36.66856
-          ],
-          [
-            -34.646121,
-            49.125147
-          ],
-          [
-            -27.376692,
-            48.423424
-          ],
-          [
-            -26.102538,
-            63.34335
-          ],
-          [
-            -43.942285,
-            65.054857
-          ],
-          [
-            -48.842451,
-            61.047386
-          ],
-          [
-            -50.328422,
-            44.817107
-          ],
-          [
-            -62.93264,
-            45.908032
-          ],
-          [
-            -63.489879,
-            39.295688
-          ],
-          [
-            -66.178779,
-            39.551721
-          ],
-          [
-            -66.797933,
-            30.145264
-          ],
-          [
-            -65.975342,
-            30.134132
-          ],
-          [
-            -65.957652,
-            28.686983
-          ],
-          [
-            -64.984695,
-            28.486609
-          ],
-          [
-            -62.941485,
-            26.772295
-          ],
-          [
-            -63.127231,
-            25.358541
-          ],
-          [
-            -63.304133,
-            23.933656
-          ],
-          [
-            -64.27709,
-            23.989316
-          ],
-          [
-            -65.62154,
-            22.787069
-          ],
-          [
-            -66.797933,
-            22.775937
-          ],
-          [
-            -66.797934,
-            21.362183
-          ],
-          [
-            -67.921257,
-            21.373315
-          ],
-          [
-            -67.921257,
-            20.427102
-          ],
-          [
-            -69.265707,
-            20.41597
-          ],
-          [
-            -70.159058,
-            11.41024
-          ],
-          [
-            -72.264184,
-            11.621747
-          ],
-          [
-            -72.617987,
-            7.937076
-          ],
-          [
-            -69.787566,
-            7.725569
-          ],
-          [
-            -70.459791,
-            1.391494
-          ],
-          [
-            -71.12317,
-            -4.931455
-          ],
-          [
-            -73.847451,
-            -4.719948
-          ]
+          -76.35,
+          -53.41
         ],
         [
-          [
-            -39.813183,
-            -97.2038
-          ],
-          [
-            -24.615817,
-            -98.440406
-          ],
-          [
-            -20.30827,
-            -98.830029
-          ],
-          [
-            -15.929964,
-            -99.230784
-          ],
-          [
-            -9.677921,
-            -99.764706
-          ],
-          [
-            -8.722263,
-            -88.574266
-          ],
-          [
-            -15.018921,
-            -87.965125
-          ],
-          [
-            -19.361848,
-            -87.608899
-          ],
-          [
-            -23.704775,
-            -87.241541
-          ],
-          [
-            -38.83687,
-            -85.771497
-          ]
+          -76.64,
+          -97.1
         ],
         [
-          [
-            -34.958533,
-            -40.357442
-          ],
-          [
-            -14.258245,
-            -42.323778
-          ],
-          [
-            -13.701006,
-            -45.618852
-          ],
-          [
-            -12.046979,
-            -46.375829
-          ],
-          [
-            -11.242078,
-            -48.702419
-          ],
-          [
-            -8.986586,
-            -48.913928
-          ],
-          [
-            -7.810193,
-            -46.776581
-          ],
-          [
-            -5.174088,
-            -47.026299
-          ],
-          [
-            2.143794,
-            38.663693
-          ],
-          [
-            0.336112,
-            38.794752
-          ],
-          [
-            0.344958,
-            39.729832
-          ],
-          [
-            -0.150366,
-            40.642647
-          ],
-          [
-            -0.999492,
-            41.266033
-          ],
-          [
-            -1.945915,
-            41.544331
-          ],
-          [
-            -3.582251,
-            43.314301
-          ],
-          [
-            -2.635829,
-            48.9693
-          ],
-          [
-            -0.778366,
-            60.913803
-          ],
-          [
-            -26.102538,
-            63.34335
-          ],
-          [
-            -27.376692,
-            48.423424
-          ],
-          [
-            -22.422241,
-            47.945167
-          ],
-          [
-            -22.908719,
-            42.913553
-          ],
-          [
-            -23.62517,
-            35.49971
-          ],
-          [
-            -28.441016,
-            35.960536
-          ]
+          -73.65,
+          -100.49
         ],
         [
-          [
-            -9.677921,
-            -99.764706
-          ],
-          [
-            35.689839,
-            -103.639089
-          ],
-          [
-            36.5655,
-            -94.12116
-          ],
-          [
-            40.165442,
-            -58.654446
-          ],
-          [
-            40.430794,
-            -56.049552
-          ],
-          [
-            54.069884,
-            -57.485583
-          ],
-          [
-            55.44087,
-            -44.483387
-          ],
-          [
-            55.538165,
-            -43.592826
-          ],
-          [
-            48.214451,
-            -42.61321
-          ],
-          [
-            49.081268,
-            -34.587037
-          ],
-          [
-            49.426225,
-            -29.911601
-          ],
-          [
-            54.264476,
-            -30.41254
-          ],
-          [
-            57.112586,
-            -29.655565
-          ],
-          [
-            58.793149,
-            -27.651807
-          ],
-          [
-            59.182332,
-            -24.278816
-          ],
-          [
-            59.394614,
-            -21.484689
-          ],
-          [
-            59.52729,
-            -20.382624
-          ],
-          [
-            61.986218,
-            -19.625649
-          ],
-          [
-            64.117879,
-            -18.044909
-          ],
-          [
-            65.76306,
-            -15.729459
-          ],
-          [
-            66.647567,
-            -12.913071
-          ],
-          [
-            66.700638,
-            -8.760849
-          ],
-          [
-            66.019568,
-            -6.389741
-          ],
-          [
-            65.055456,
-            -4.719948
-          ],
-          [
-            63.66678,
-            -3.517697
-          ],
-          [
-            61.358218,
-            -1.814508
-          ],
-          [
-            61.499739,
-            -0.701313
-          ],
-          [
-            61.791626,
-            1.992619
-          ],
-          [
-            61.915457,
-            3.94071
-          ],
-          [
-            61.703176,
-            5.699556
-          ],
-          [
-            60.756754,
-            7.369347
-          ],
-          [
-            58.651629,
-            8.348958
-          ],
-          [
-            53.477265,
-            9.139325
-          ],
-          [
-            53.901828,
-            13.703418
-          ],
-          [
-            54.335236,
-            18.267508
-          ],
-          [
-            65.913427,
-            17.087524
-          ],
-          [
-            68.620017,
-            49.080619
-          ],
-          [
-            64.745878,
-            54.624295
-          ],
-          [
-            17.265568,
-            59.255155
-          ],
-          [
-            15.841512,
-            39.217764
-          ],
-          [
-            14.983541,
-            39.818887
-          ],
-          [
-            13.895598,
-            39.740964
-          ],
-          [
-            13.011091,
-            39.329083
-          ],
-          [
-            12.400782,
-            38.828148
-          ],
-          [
-            12.312331,
-            37.915332
-          ],
-          [
-            6.324222,
-            38.360608
-          ],
-          [
-            2.143794,
-            38.663693
-          ],
-          [
-            -5.174088,
-            -47.026299
-          ],
-          [
-            -2.052055,
-            -47.32205
-          ],
-          [
-            3.714927,
-            -47.867518
-          ],
-          [
-            4.546364,
-            -50.160712
-          ],
-          [
-            6.79301,
-            -50.383354
-          ],
-          [
-            8.013629,
-            -48.279403
-          ],
-          [
-            9.986079,
-            -47.867518
-          ],
-          [
-            11.020951,
-            -44.672631
-          ],
-          [
-            22.882184,
-            -45.71904
-          ],
-          [
-            24.907704,
-            -45.897152
-          ],
-          [
-            20.653228,
-            -91.416066
-          ],
-          [
-            -8.722263,
-            -88.574266
-          ]
+          -10.08,
+          -100.3
+        ],
+        [
+          44.2,
+          -100.35
+        ],
+        [
+          48.68,
+          -96.77
+        ],
+        [
+          48.31,
+          -67.92
+        ],
+        [
+          49.49,
+          -59.75
+        ],
+        [
+          56.25,
+          -51.1
+        ],
+        [
+          61.54,
+          -46.33
+        ],
+        [
+          64.53,
+          -42.36
+        ],
+        [
+          64.9,
+          -22.76
+        ],
+        [
+          65.2,
+          -10.53
+        ],
+        [
+          67.8,
+          -5.76
+        ],
+        [
+          68.71,
+          -0.38
+        ],
+        [
+          67.92,
+          4.69
+        ],
+        [
+          65.32,
+          9.66
+        ],
+        [
+          65.33,
+          58.91
+        ],
+        [
+          63.74,
+          63
+        ],
+        [
+          60.65,
+          66.99
+        ],
+        [
+          56.37,
+          68.98
+        ],
+        [
+          -51.01,
+          69.25
+        ],
+        [
+          -54.79,
+          67.26
+        ],
+        [
+          -57.38,
+          64.96
+        ],
+        [
+          -59.87,
+          62.57
+        ],
+        [
+          -60.14,
+          48.4
+        ],
+        [
+          -71.71,
+          48.52
+        ],
+        [
+          -75.88,
+          36.16
         ]
       ],
-      "minimumCoverage": 0.84,
-      "basis": "Replace the named cathedral and its mapped building parts. Partition the exterior mask around both courtyards."
+      "basis": "The model draws the raised pavement round the church, the court and every floor inside this line."
     },
     "source": "https://www.openstreetmap.org/relation/5641600",
-    "note": "The cathedral and Giralda use their mapped footprints. The open courts, independent plazas and neighboring blocks remain host features.",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:dc3a9a3717929d05c9e58bdb4d25c6bb6baf3d9f842d468fd91cfaa660639fc7"
+    "notes": "The crossing stands at the anchor; +X runs along the mapped nave to the Royal Chapel, 5.3 degrees north of east. Plan and part heights follow the mapped parts. The planet elevation data rise to 25 m under the cathedral where the lidar survey has 10 m level ground, and lie about 11.5 m above it all round, so the site is graded from the survey in terrain/site-grades.json, raised to meet the streets; Y = 0 is the pavement."
   },
   "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/ey/eye/seville_cathedral/models/building.mjs",
+    "level": "skyline",
     "export": "buildSkyline",
     "surfaces": {
       "stone": {
         "slot": "wall",
         "graph": "stone_limestone",
-        "roughness": 0.97
-      },
-      "trim": {
-        "slot": "trim",
-        "graph": "stone_sandstone_raw",
         "roughness": 0.94
       },
       "brick": {
-        "slot": "wall",
-        "graph": "brick_flemish",
-        "roughness": 0.97
-      },
-      "cap": {
-        "slot": "roof",
-        "graph": "stone_travertine",
-        "roughness": 0.94
+        "slot": "trim",
+        "graph": "brick_longformat",
+        "roughness": 0.93
       },
       "tile": {
         "slot": "roof",
-        "graph": "tile_ceramic",
-        "roughness": 0.91
+        "graph": "clay_fired",
+        "roughness": 0.92
       },
-      "copper": {
-        "slot": "trim",
-        "graph": "metal_copper",
-        "roughness": 0.83,
-        "metallic": 0.19
-      },
-      "gate": {
-        "slot": "door",
-        "graph": "wood_vertical",
-        "roughness": 0.97
+      "leaf": {
+        "slot": "foundation",
+        "graph": "plaster_lime",
+        "roughness": 0.98
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.75
+        "roughness": 0.5
       }
     },
-    "errorMeters": 2.25,
-    "module": "content/worldgen/source/places/ey/eye/seville_cathedral/models/cathedral.mjs",
-    "level": "skyline",
+    "errorMeters": 2.4,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
@@ -1151,46 +357,30 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.97
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_sandstone_raw",
             "roughness": 0.94
           },
           "brick": {
-            "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.97
-          },
-          "cap": {
-            "slot": "roof",
-            "graph": "stone_travertine",
-            "roughness": 0.94
+            "slot": "trim",
+            "graph": "brick_longformat",
+            "roughness": 0.93
           },
           "tile": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.91
+            "graph": "clay_fired",
+            "roughness": 0.92
           },
-          "copper": {
-            "slot": "trim",
-            "graph": "metal_copper",
-            "roughness": 0.83,
-            "metallic": 0.19
-          },
-          "gate": {
-            "slot": "door",
-            "graph": "wood_vertical",
-            "roughness": 0.97
+          "leaf": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.98
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.75
+            "roughness": 0.5
           }
         },
-        "errorMeters": 1.04
+        "errorMeters": 0.8
       },
       "street": {
         "export": "buildStreet",
@@ -1198,46 +388,30 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.97
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_sandstone_raw",
             "roughness": 0.94
           },
           "brick": {
-            "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.97
-          },
-          "cap": {
-            "slot": "roof",
-            "graph": "stone_travertine",
-            "roughness": 0.94
+            "slot": "trim",
+            "graph": "brick_longformat",
+            "roughness": 0.93
           },
           "tile": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.91
+            "graph": "clay_fired",
+            "roughness": 0.92
           },
-          "copper": {
-            "slot": "trim",
-            "graph": "metal_copper",
-            "roughness": 0.83,
-            "metallic": 0.19
-          },
-          "gate": {
-            "slot": "door",
-            "graph": "wood_vertical",
-            "roughness": 0.97
+          "leaf": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.98
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.75
+            "roughness": 0.5
           }
         },
-        "errorMeters": 0.39
+        "errorMeters": 0.22
       },
       "closeup": {
         "export": "buildCloseup",
@@ -1245,186 +419,143 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.97
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_sandstone_raw",
             "roughness": 0.94
           },
           "brick": {
-            "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.97
-          },
-          "cap": {
-            "slot": "roof",
-            "graph": "stone_travertine",
-            "roughness": 0.94
+            "slot": "trim",
+            "graph": "brick_longformat",
+            "roughness": 0.93
           },
           "tile": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.91
+            "graph": "clay_fired",
+            "roughness": 0.92
           },
-          "copper": {
-            "slot": "trim",
-            "graph": "metal_copper",
-            "roughness": 0.83,
-            "metallic": 0.19
-          },
-          "gate": {
-            "slot": "door",
-            "graph": "wood_vertical",
-            "roughness": 0.97
+          "leaf": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.98
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.75
+            "roughness": 0.5
           }
         },
-        "errorMeters": 0.14
+        "errorMeters": 0.05
       }
-    }
-  },
-  "mediumFiContext": {
-    "groundY": 0,
-    "scale": 1,
-    "focus": {
-      "center": [
-        1,
-        25,
-        -23
-      ]
-    },
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
     }
   },
   "qaCameras": [
     {
-      "name": "giralda-from-orange-court",
+      "name": "southeast-plaza",
       "position": [
-        -41,
-        6.8,
-        -69
-      ],
-      "lookAt": [
-        47,
-        48,
-        -47
-      ],
-      "fov": 55
-    },
-    {
-      "name": "giralda-bells-and-weather-vane",
-      "position": [
-        93,
-        82,
-        -88
-      ],
-      "lookAt": [
-        50,
-        77,
-        -46
-      ],
-      "fov": 51
-    },
-    {
-      "name": "west-portals-and-pinnacles",
-      "position": [
-        -122,
+        135,
         22,
-        17
+        125
       ],
       "lookAt": [
-        -55,
-        24,
+        20,
+        22,
+        10
+      ],
+      "fov": 45
+    },
+    {
+      "name": "giralda-east",
+      "position": [
+        165,
+        45,
+        -45
+      ],
+      "lookAt": [
+        45,
+        46,
+        -38
+      ],
+      "fov": 45
+    },
+    {
+      "name": "court-from-north",
+      "position": [
+        -15,
+        110,
+        -190
+      ],
+      "lookAt": [
+        -5,
+        8,
+        -35
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west-front",
+      "position": [
+        -190,
+        45,
+        45
+      ],
+      "lookAt": [
+        -50,
+        22,
         0
       ],
-      "fov": 59
-    },
-    {
-      "name": "roof-terraces-and-chapels",
-      "position": [
-        119,
-        69,
-        110
-      ],
-      "lookAt": [
-        4,
-        23,
-        11
-      ],
-      "fov": 54
+      "fov": 45
     }
   ],
   "limitations": [
-    "The tower’s horizontal tier widths follow mapped parts. Published height sets the Giraldillo’s tip; the intermediate stage elevations and relief are approximately reconstructed. The cathedral’s mapped roof levels are interpreted from the available photography."
+    "Storey heights, bays and ornament between the mapped levels are read from photographs, not surveyed.",
+    "The lower chapels between the buttresses are drawn to one height all round; their many small roofs, stairs and the offices in the south-east block are left out.",
+    "Statues, reliefs, crockets and tracery are plain shapes in the right places. The lozenges of the lattice panels are about a third larger than the real ones, so that they do not shimmer.",
+    "The orange trees belong to the model and stand on the mapped positions; the scaffolding of 2017-2024 on the Giralda is not shown."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -78.80068969726562,
-      -2.1500000953674316,
-      -103.64441680908203
+      -77.42961120605469,
+      -1.2000000476837158,
+      -101.49855041503906
     ],
     "max": [
-      68.6200180053711,
-      97.5199966430664,
-      65.05485534667969
+      69.88262939453125,
+      94.5999984741211,
+      70.30400848388672
     ]
   },
   "size": [
-    147.42070770263672,
-    99.66999673843384,
-    168.69927215576172
+    147.31224060058594,
+    95.79999852180481,
+    171.80255889892578
   ],
   "mesh": {
-    "triangles": 33014,
-    "vertices": 65126,
-    "materials": 8,
-    "bytes": 2745396,
-    "sha256": "sha256:29e93bc3252d2ca3db1de82761745ef2afa418a9332dd832eeabcb8bae01baf3"
+    "triangles": 64000,
+    "vertices": 131626,
+    "materials": 5,
+    "bytes": 5509828,
+    "sha256": "sha256:3c24e3aeca4ddb28963e94127a268ddb9d7ebc6a686f4351a4729fe2a8de4cd8"
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_vertical",
-      "slot": "door",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ]

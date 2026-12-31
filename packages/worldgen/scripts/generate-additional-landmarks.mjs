@@ -146,7 +146,6 @@ import { jamaDelhiStudy } from './jama-delhi-model.mjs';
 import { jamekStudy } from './jamek-model.mjs';
 import { jupiterStudy } from './jupiter-model.mjs';
 import { kadyrovStudy } from './kadyrov-model.mjs';
-import { kairouanStudy } from './kairouan-model.mjs';
 import { kapaliStudy } from './kapali-model.mjs';
 import { karnakStudy } from './karnak-model.mjs';
 import { kdeiStudy } from './kdei-model.mjs';
@@ -423,7 +422,6 @@ const additions = [
   qolStudy,
   parisMosqueStudy,
   tulunStudy,
-  kairouanStudy,
   mazarStudy,
   nasirStudy,
   isfahanStudy,

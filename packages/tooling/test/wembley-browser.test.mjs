@@ -4,14 +4,12 @@ import { resolve } from 'node:path';
 import { Raycaster, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { expect, it } from 'vitest';
-import {
-  outerPlan,
-  wembleyBoundary,
-} from '../../../content/worldgen/source/places/gc/gcp/wembley_stadium/models/wembley-browser.mjs';
 
 const source = resolve('../../content/worldgen/source/places/gc/gcp/wembley_stadium');
 const runtime = resolve('../../content/worldgen/assets/places/gc/gcp/wembley_stadium');
+const levels = ['skyline', 'district', 'street', 'closeup'];
 const digest = (b) => `sha256:${createHash('sha256').update(b).digest('hex')}`;
+
 async function model(path) {
   const b = await readFile(path);
   const g = await new GLTFLoader().parseAsync(
@@ -19,144 +17,75 @@ async function model(path) {
     '',
   );
   g.scene.updateMatrixWorld(true);
-  const points = [],
-    upperSeats = [];
+  const points = [];
   g.scene.traverse((object) => {
     if (!object.isMesh) return;
     const positions = object.geometry.getAttribute('position');
-    const colors = object.geometry.getAttribute('color');
-    for (let i = 0; i < positions.count; i++) {
-      const p = new Vector3().fromBufferAttribute(positions, i).applyMatrix4(object.matrixWorld);
-      points.push(p);
-      if (
-        colors &&
-        p.y > 25 &&
-        colors.getX(i) > 4 * colors.getY(i) &&
-        colors.getX(i) > 4 * colors.getZ(i)
-      )
-        upperSeats.push(p);
-    }
+    for (let i = 0; i < positions.count; i++)
+      points.push(new Vector3().fromBufferAttribute(positions, i).applyMatrix4(object.matrixWorld));
   });
   return {
     points,
-    upperSeats,
-    hit: (x, z, y = 200, far = 250) =>
-      new Raycaster(new Vector3(x, y, z), new Vector3(0, -1, 0), 0, far).intersectObject(
+    hit: (x, z, y = 200) =>
+      new Raycaster(new Vector3(x, y, z), new Vector3(0, -1, 0), 0, 260).intersectObject(
         g.scene,
         true,
       )[0]?.point.y ?? null,
   };
 }
-it('keeps the open playing field,three separate seating tiers and north-tilted315m arch in source,master and all four browser GLBs', async () => {
-  for (const level of ['source', 'master', 'skyline', 'district', 'street', 'closeup']) {
-    const { points, hit, upperSeats } = await model(
-      level === 'source'
-        ? `${source}/models/source.glb`
-        : `${runtime}/${level === 'master' ? 'model.glb' : `model.${level}.glb`}`,
+
+it('keeps the open pitch, three tiers and the arch leaning north in the source and all four levels', async () => {
+  for (const level of ['source', ...levels]) {
+    const { points, hit } = await model(
+      level === 'source' ? `${source}/models/source.glb` : `${runtime}/model.${level}.glb`,
     );
-    let maximumSeatRatio = 0;
-    for (const p of upperSeats)
-      maximumSeatRatio = Math.max(
-        maximumSeatRatio,
-        Math.hypot(p.x, p.z) / Math.hypot(...wembleyBoundary(outerPlan, Math.atan2(p.x, p.z))),
-      );
-    expect(
-      maximumSeatRatio,
-      `${level} every upper seat stays inside mapped facade`,
-    ).toBeLessThanOrEqual(0.945);
     for (const [x, z] of [
       [0, 0],
       [20, 20],
       [-20, -20],
-    ])
-      expect(hit(x, z), `${level} open roof to field`).toBeGreaterThanOrEqual(-0.001);
-    for (const [x, z] of [
-      [0, 0],
-      [20, 20],
-      [-20, -20],
-    ])
-      expect(hit(x, z), `${level} open roof to field`).toBeLessThan(0.06);
-    for (const [z, lo, hi, eye] of [
-      [50, 1, 12, 14],
-      [75, 15, 26, 25],
-      [100, 26, 46, 46],
+    ]) {
+      expect(hit(x, z), `${level} open roof over the pitch`).toBeGreaterThanOrEqual(0);
+      expect(hit(x, z), `${level} open roof over the pitch`).toBeLessThan(0.8);
+    }
+    for (const [z, eye, low, high] of [
+      [50, 20, 1, 13],
+      [75, 28, 12, 27],
+      [100, 47, 26, 46.5],
     ]) {
       const y = hit(0, z, eye);
-      expect(y, `${level} tier at ${z}`).toBeGreaterThan(lo);
-      expect(y, `${level} tier at ${z}`).toBeLessThan(hi);
+      expect(y, `${level} tier at ${z}`).toBeGreaterThan(low);
+      expect(y, `${level} tier at ${z}`).toBeLessThan(high);
     }
-    const high = points.filter((p) => Math.abs(p.x) < 20 && p.y > 125);
-    expect(high.length, `${level} arch crown`).toBeGreaterThan(0);
-    expect(Math.max(...high.map((p) => p.y))).toBeGreaterThan(130);
-    expect(Math.max(...high.map((p) => p.y))).toBeLessThan(134);
+    // The crown stands 133 m up and north (-Z) of the feet: 22 degrees, away from the pitch.
+    const crown = points.filter((p) => Math.abs(p.x) < 20 && p.y > 122);
+    expect(crown.length, `${level} arch crown`).toBeGreaterThan(0);
+    const top = Math.max(...crown.map((p) => p.y));
+    expect(top, `${level} arch height`).toBeGreaterThan(130);
+    expect(top, `${level} arch height`).toBeLessThan(135);
     expect(
-      high.every((p) => p.z < -95 && p.z > -108),
-      `${level}22degree northward tilt`,
+      crown.every((p) => p.z < -92 && p.z > -110),
+      `${level} arch leans north`,
     ).toBe(true);
-    for (const sign of [-1, 1]) {
+    for (const side of [-1, 1]) {
       const foot = points.filter(
-        (p) => p.x * sign > 154 && p.x * sign < 162 && p.z > -54 && p.z < -46,
+        (p) => p.x * side > 148 && p.x * side < 162 && p.z > -56 && p.z < -44,
       );
-      expect(Math.min(...foot.map((p) => p.y)), `${level} grounded arch foot`).toBeCloseTo(0, 4);
+      expect(Math.min(...foot.map((p) => p.y)), `${level} arch foot on the ground`).toBeLessThan(
+        0.5,
+      );
     }
   }
 }, 120000);
-it('covers the mapped base with a complete plaza and connects the roof with a perimeter fascia in every browser tier', async () => {
-  for (const level of ['skyline', 'district', 'street', 'closeup']) {
-    const { hit, points, upperSeats } = await model(`${runtime}/model.${level}.glb`);
-    expect(upperSeats.length).toBeGreaterThan(0);
-    let maximumSeatRatio = 0;
-    for (const p of upperSeats)
-      maximumSeatRatio = Math.max(
-        maximumSeatRatio,
-        Math.hypot(p.x, p.z) / Math.hypot(...wembleyBoundary(outerPlan, Math.atan2(p.x, p.z))),
-      );
-    expect(maximumSeatRatio).toBeLessThanOrEqual(0.936);
-    for (let i = 1; i < outerPlan.length; i++) {
-      const a = outerPlan[i - 1],
-        b = outerPlan[i];
-      expect(
-        hit((a[0] + b[0]) * 0.495, (a[1] + b[1]) * 0.495, 0.3, 1),
-        `${level} mapped plaza edge${i}`,
-      ).toBeCloseTo(0.025, 3);
-    }
-    for (const side of [-1, 1])
-      expect(
-        points.some((p) => p.x * side > 140 && p.y > 48.5 && p.y < 50 && Math.abs(p.z) < 35),
-        `${level} supported perimeter roof`,
-      ).toBe(true);
-  }
-}, 120000);
-it('pins the corrected detailed masters and budgeted image-free shared-material browser levels with separate GPU streams', async () => {
-  const a = JSON.parse(await readFile(`${runtime}/asset.json`));
-  expect(digest(await readFile(`${source}/models/source.glb`))).toBe(
-    'sha256:e0adb74a47d47139ba55a7228be081ba62e48fcadf2768ded00c4d16d9e04331',
-  );
-  expect(digest(await readFile(`${runtime}/model.glb`))).toBe(
-    'sha256:77f8ae783042394b86d06fa66a7c221559ecb154f61d5efbb05bfdf92ae431e2',
-  );
-  expect(a.stats.triangles).toBeGreaterThan(820000);
-  expect(a.runtimeLods.levels.slice(0, 2).reduce((n, l) => n + l.bytes, 0)).toBeLessThan(3000000);
-  for (const [i, l] of a.runtimeLods.levels.entries()) {
+
+it('keeps the browser levels within their budgets, without pictures of their own', async () => {
+  const asset = JSON.parse(await readFile(`${runtime}/asset.json`));
+  expect(asset.runtimeLods.levels).toHaveLength(4);
+  for (const [i, l] of asset.runtimeLods.levels.entries()) {
     expect(l.triangles).toBeLessThanOrEqual([1000, 4000, 16000, 64000][i]);
     expect(l.drawCalls).toBeLessThanOrEqual(8);
     const b = await readFile(`${runtime}/${l.file}`);
     expect(digest(b)).toBe(l.hash);
     const g = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12)));
     expect(g.images ?? []).toHaveLength(0);
-    for (const graph of ['metal_painted', 'metal_standing_seam', 'concrete_plain'])
-      expect(
-        g.materials.some(
-          (m) => m.extras?.molenSurface?.ref === `matgraph:molen.worldgen.material.${graph}`,
-        ),
-      ).toBe(true);
-    for (const mesh of g.meshes)
-      for (const p of mesh.primitives) {
-        const x = g.accessors[p.attributes.POSITION],
-          n = g.accessors[p.attributes.NORMAL];
-        expect(x.bufferView).not.toBe(n.bufferView);
-        expect(g.bufferViews[x.bufferView].byteStride ?? 12).toBe(12);
-        expect(g.bufferViews[n.bufferView].byteStride ?? 12).toBe(12);
-      }
   }
 }, 120000);

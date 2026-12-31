@@ -17,10 +17,12 @@ import { layered } from '../../../../../../../../packages/worldgen/scripts/layer
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { abox, extrude, facade, fan, quad4, rgb, tri, wallFace } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
+// The World's sun warms and the shared graphs darken: the grays below are set by their look there.
 export const surfaces = {
   steel: { slot: 'wall', graph: 'metal_painted', roughness: 0.85, metallic: 0.04 },
   sheet: { slot: 'roof', graph: 'membrane', roughness: 0.95 },
   paint: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.55, metallic: 0.05 },
+  paving: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.94 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.15, metallic: 0.2 },
 };
 
@@ -97,20 +99,22 @@ const grown = (draw, maxTriangles, over, options = {}) =>
   layered(outward(draw, { maxTriangles, ...options }), { over });
 
 
-const HULL = rgb('828a8d'),
-  HULL_SHADE = rgb('747c80'),
+const HULL = rgb('a7b3b9'),
+  HULL_SHADE = rgb('909ca3'),
   BOOT = rgb('2a2c2f'),
   RED_LEAD = rgb('5b3a36'),
-  ISLAND = rgb('8a9295'),
-  ISLAND_DARK = rgb('6a7276'),
+  ISLAND = rgb('adb8be'),
+  ISLAND_DARK = rgb('86929a'),
   OPEN = rgb('2b2f32'),
   MAST = rgb('303336'),
-  DECK_GREY = rgb('8d9091'),
-  DECK_PATCH = rgb('83878a'),
-  EDGE = rgb('a5a9aa'),
+  DECK_GREY = rgb('b1b5bb'),
+  DECK_PATCH = rgb('a4a9af'),
+  EDGE = rgb('c0c6c9'),
   RAIL = rgb('9aa1a3'),
-  TENT = rgb('dddeda'),
-  TENT_SHADE = rgb('cfd1cf'),
+  TENT = rgb('eeefed'),
+  TENT_SHADE = rgb('dfe1e1'),
+  TENT_BAND = rgb('b9bfc3'),
+  CAMOUFLAGE = rgb('69757d'),
   BEIGE = rgb('b9b1a6'),
   GLASS = rgb('35414a'),
   WHITE = rgb('dcdddb'),
@@ -235,6 +239,30 @@ function skin(out, slot, low, high, side, color) {
     }
   }
 }
+/** The dark panels of the wartime pattern left on the after part of the starboard side, leaning forward. */
+function camouflage(out, d) {
+  if (d < 1) return;
+  const at = (x, y) => {
+    let [a, b] = [0, 1];
+    for (let i = 0; i < 24; i++) {
+      const m = (a + b) / 2;
+      if (shell(m, y, 1, true)[0] < x) a = m;
+      else b = m;
+    }
+    const p = shell(a, y, 1, true);
+    return [p[0], y, p[2] + 0.09];
+  };
+  const rows = pick(d, [2.2, 8.1], [2.2, 8.1], [2.2, 5, 8.1], [2.2, 4, 6, 8.1]);
+  for (const [x0, x1, lean, w] of [[-113, -101, 5, 1.1], [-92, -78, 9, 0.8], [-62, -50, 11, 0.9], [-36, -21, 8, 0.7], [-6, 3, 6, 1.4]])
+    for (let j = 0; j + 1 < rows.length; j++) {
+      const f = (x, y, wide) => x + (lean * (y - 2.2)) / 5.9 + wide * (y - 2.2) * (w - 1);
+      const cut = pick(d, 1, 1, 2, 3);
+      for (let i = 0; i < cut; i++) {
+        const side = (y, k) => at(f(x0, y, 0) + ((f(x1, y, 1) - f(x0, y, 0)) * k) / cut, y);
+        face(out, 'steel', [side(rows[j], i), side(rows[j], i + 1), side(rows[j + 1], i + 1), side(rows[j + 1], i)], [0, 0.1, 1], CAMOUFLAGE);
+      }
+    }
+}
 function hull(out, d) {
   const [under, over] = ROWS(d);
   const whole = (y, side) => [...bodyLine(y, side, d), ...foreLine(y, side, d).slice(1)];
@@ -292,6 +320,10 @@ function decks(out, d) {
     if (d > 1) for (const [a, b] of [[-26, 14.3], [-21.5, 12.2]]) rod(out, 'steel', [x, 16, a], [x, b, a], 0.25, HULL_SHADE);
   }
   if (d > 1) for (const [z, y] of [[-26, 14.3], [-21.5, 12.2]]) rod(out, 'steel', [8.5, y, z], [19.5, y, z], 0.3, HULL_SHADE);
+  // lines of the angled deck: white at its sides, yellow down the middle
+  if (d > 1)
+    for (const [a, b, w, color] of [[[-58, -2.6], [21, -13.2], 0.5, WHITE], [[-74, -12.6], [14, -23.4], 0.4, YELLOW], [[-76, -21.4], [2, -30], 0.5, WHITE], [[64, -9], [127, -9], 0.4, WHITE], [[64, 9], [127, 9], 0.4, WHITE]])
+      face(out, 'paint', [[a[0], DECK + 0.05, a[1] - w / 2], [b[0], DECK + 0.05, b[1] - w / 2], [b[0], DECK + 0.05, b[1] + w / 2], [a[0], DECK + 0.05, a[1] + w / 2]], [0, 1, 0], color);
   // slightly darker plates in the flight deck
   if (d > 1) for (const [x0, x1, z0, z1] of [[-60, -52.5, -8, 11], [54, 69, -9.6, 0.4], [6, 21, -30.4, -19.6]]) face(out, 'sheet', [[x0, DECK + 0.02, z0], [x1, DECK + 0.02, z0], [x1, DECK + 0.02, z1], [x0, DECK + 0.02, z1]], [0, 1, 0], DECK_PATCH);
 }
@@ -594,15 +626,15 @@ function tents(out, d) {
   const [f, g] = [[-61.4, -19.4], [-60.6, 2.6]],
     k = [-75.4, 2.6],
     CUT = RIDGE - ((2.6 + 5) / 14.8) * (RIDGE - EAVE);
-  const wall = (p, q, h0, h1, want, color = TENT) => face(out, 'sheet', [P(p, y0), P(q, y0), P(q, h1), P(p, h0)], want, color);
+  const wall = (p, q, h0, h1, want, color = TENT) => face(out, 'paint', [P(p, y0), P(q, y0), P(q, h1), P(p, h0)], want, color);
   wall(a, e, EAVE, EAVE, [0, 0, 1]);
   wall(b, c, EAVE, EAVE, [0, 0, -1], TENT_SHADE);
   wall(c, f, EAVE, EAVE, [0, 0, -1], TENT_SHADE);
-  face(out, 'sheet', [P(b, y0), P(a, y0), P(a, EAVE), P(r0, RIDGE), P(b, EAVE)], [-1, 0, 0], TENT_SHADE);
-  face(out, 'sheet', [P(f, y0), P([-61, -5.4], y0), P(g, y0), P(g, CUT), P(r2, RIDGE), P(f, EAVE)], [1, 0, 0], TENT);
-  face(out, 'sheet', [P(e, y0), P(e, EAVE), P(k, CUT), P(k, y0)], [1, 0, 0], TENT_SHADE);
+  face(out, 'paint', [P(b, y0), P(a, y0), P(a, EAVE), P(r0, RIDGE), P(b, EAVE)], [-1, 0, 0], TENT_SHADE);
+  face(out, 'paint', [P(f, y0), P([-61, -5.4], y0), P(g, y0), P(g, CUT), P(r2, RIDGE), P(f, EAVE)], [1, 0, 0], TENT);
+  face(out, 'paint', [P(e, y0), P(e, EAVE), P(k, CUT), P(k, y0)], [1, 0, 0], TENT_SHADE);
   wall(k, g, CUT, CUT, [0, 0, 1]);
-  const roof = (points, color) => face(out, 'sheet', points, [0, 1, 0], color);
+  const roof = (points, color) => face(out, 'paint', points, [0, 1, 0], color);
   roof([P(k, CUT), P(g, CUT), P(r2, RIDGE), P(r1, RIDGE)], TENT);
   const bays = pick(d, 1, 1, 5, 10); // the main roof twists a little: one plane to a bay
   for (let i = 0; i < bays; i++)
@@ -618,35 +650,45 @@ function tents(out, d) {
         [s, q, w] = [mix(P(a, EAVE), P(e, EAVE), t), mix(P(r0, RIDGE), P(r1, RIDGE), t), mix(P(b, EAVE), P(c, EAVE), t)];
       for (const m of [s, w]) {
         const lift = (p, x) => [p[0] + x, p[1] + 0.07, p[2] + Math.sign(m[2] - q[2]) * 0.03];
-        face(out, 'sheet', [lift(m, -0.14), lift(m, 0.14), lift(q, 0.14), lift(q, -0.14)], [0, 1, 0], m === s ? TENT_SHADE : TENT);
+        face(out, 'paint', [lift(m, -0.14), lift(m, 0.14), lift(q, 0.14), lift(q, -0.14)], [0, 1, 0], m === s ? TENT_SHADE : TENT);
         const o = Math.sign(m[2]) * 0.05;
-        face(out, 'sheet', [[m[0] - 0.14, y0, m[2] + o], [m[0] + 0.14, y0, m[2] + o], [m[0] + 0.14, EAVE, m[2] + o], [m[0] - 0.14, EAVE, m[2] + o]], [0, 0, m[2]], m === s ? TENT_SHADE : TENT);
       }
     }
+  }
+  // the walls are hung in strips, white and gray in turn
+  if (d > 0) {
+    const strips = pick(d, 0, 5, 14, 28);
+    for (const [p, q, o] of [[a, e, 0.06], [b, c, -0.06]])
+      for (let i = 0; i < strips; i++) {
+        const [s, u] = [(i + 0.56) / strips, (i + 0.98) / strips].map((k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k + o]);
+        face(out, 'paint', [P(s, y0 + 0.3), P(u, y0 + 0.3), P(u, EAVE - 0.3), P(s, EAVE - 0.3)], [0, 0, o], TENT_BAND);
+      }
   }
   // its entrance hall
   const [x0, x1, z0, z1, h, t] = [-75.4, -60.4, 2.6, 10.6, 23.6, 24.9],
     zm = (z0 + z1) / 2;
   box(out, 'steel', x0, x1, y0, h, z0, z1, BEIGE, false);
-  for (const [z, s] of [[z0, -1], [z1, 1]]) face(out, 'sheet', [[x0, h, z], [x1, h, z], [x1, t, zm], [x0, t, zm]], [0, 1, s * 0.1], TENT_SHADE);
+  for (const [z, s] of [[z0, -1], [z1, 1]]) face(out, 'paint', [[x0, h, z], [x1, h, z], [x1, t, zm], [x0, t, zm]], [0, 1, s * 0.1], TENT_SHADE);
   for (const [x, s] of [[x0, -1], [x1, 1]]) face(out, 'steel', [[x, h, z0], [x, h, z1], [x, t, zm]], [s, 0, 0], BEIGE);
   if (d > 1) {
     for (const [u, w] of [[-72.6, 4], [-67.4, 4]]) for (let i = 0; i < 3; i++) box(out, 'glass', u + (i * w) / 3 + 0.08, u + ((i + 1) * w) / 3 - 0.08, 20, 22, z1, z1 + 0.08, GLASS);
     box(out, 'glass', x1, x1 + 0.08, y0, y0 + 2.6, 5, 8, GLASS, false);
   }
-  // the second tent: a barrel of white cloth on low walls
+  // the second hall: a low white gable, as the aerial survey shows it
   const [u0, u1, v0, v1] = [-51.6, -20.2, -3.9, 12.9],
-    steps = pick(d, 4, 6, 10, 16),
-    r = (v1 - v0) / 2;
-  const arch = (x) => Array.from({ length: steps + 1 }, (_, i) => {
-    const q = Math.PI * (i / steps);
-    return [x, y0 + 2.2 + 4.6 * Math.sin(q), (v0 + v1) / 2 + r * Math.cos(q)];
-  });
-  const [s0, s1] = [arch(u0), arch(u1)];
-  for (let i = 0; i < steps; i++) face(out, 'sheet', [s0[i], s1[i], s1[i + 1], s0[i + 1]], [0, 0.4 + (i > 0 && i < steps - 1 ? 1 : 0), s0[i][2] + s0[i + 1][2] - v0 - v1], TENT);
-  for (const [z, s] of [[v0, -1], [v1, 1]]) face(out, 'sheet', [[u0, y0, z], [u1, y0, z], [u1, y0 + 2.2, z], [u0, y0 + 2.2, z]], [0, 0, s], TENT);
-  for (const [x, s, points] of [[u0, -1, s0], [u1, 1, s1]]) face(out, 'sheet', [[x, y0, v1], ...points, [x, y0, v0]], [s, 0, 0], TENT_SHADE);
-  if (d > 1) for (const x of [-44, -28]) box(out, 'glass', x, x + 1.6, y0 + 1.1, y0 + 2.1, v1, v1 + 0.06, GLASS);
+    [low, top, vm] = [y0 + 3.4, y0 + 6.6, (v0 + v1) / 2];
+  for (const [z, s] of [[v0, -1], [v1, 1]]) {
+    face(out, 'paint', [[u0, y0, z], [u1, y0, z], [u1, low, z], [u0, low, z]], [0, 0, s], TENT_SHADE);
+    face(out, 'paint', [[u0 - 0.3, low - 0.1, z + s * 0.3], [u1 + 0.3, low - 0.1, z + s * 0.3], [u1 + 0.3, top, vm], [u0 - 0.3, top, vm]], [0, 1, s * 0.4], TENT);
+  }
+  for (const [x, s] of [[u0, -1], [u1, 1]]) face(out, 'paint', [[x, y0, v0], [x, y0, v1], [x, low, v1], [x, top - 0.05, vm], [x, low, v0]], [s, 0, 0], TENT_SHADE);
+  if (d > 1) {
+    for (let i = 1; i < 7; i++) {
+      const x = u0 + ((u1 - u0) * i) / 7;
+      for (const [z, s] of [[v0, -1], [v1, 1]]) face(out, 'paint', [[x - 0.12, low, z + s * 0.3], [x + 0.12, low, z + s * 0.3], [x + 0.12, top + 0.08, vm], [x - 0.12, top + 0.08, vm]], [0, 1, s * 0.4], TENT_BAND);
+    }
+    box(out, 'glass', u0 - 0.06, u0, y0, y0 + 2.6, vm - 1.6, vm + 1.6, GLASS, false);
+  }
 }
 
 // ---------------------------------------------------------------- aircraft
@@ -974,7 +1016,7 @@ function growler(out, d) {
 }
 
 // ---------------------------------------------------------------- the Concorde at the end of the pier
-const PIER = 0.3; // the World's pier over the water there
+const PIER = 1.15; // the pier's deck over the World's river, level with the avenue
 function concorde(out, d) {
   const { L, P } = frameOf([-91.2, -57.6], [-152, -47.3], PIER),
     y = 5.3, // axis of the body
@@ -1037,8 +1079,156 @@ function concorde(out, d) {
   });
 }
 
-export const parts = { hull, decks, fittings, letters, island, tents, aircraft, growler, concorde };
-const build = (d) => (out) => Object.values(parts).forEach((draw) => draw(out, d));
+// ---------------------------------------------------------------- Pier 86
+const [ASPHALT, BAND, BRICK, BRICK_DARK, WALLS, PANEL, FIN, ROOFING, CANOPY, PLANT] = ['a8a39c', 'cfcac1', 'cfa693', 'b48b78', 'a59f93', 'dfe2e2', '2f6fa6', '6a6c6f', '94b8a6', '5d7346'].map(rgb);
+/** The pier as mapped, from its north corner on land round its river end; the last 14 m slope to the esplanade. */
+const PIER_EDGE = [[151.5, -65.2], [151.2, -19], [45.4, -18.6], [-28.4, -18.5], [-153.7, -19.8], [-153, -60.9], [-152, -63.9], [-148, -66], [-144.5, -66.6], [34.2, -63.9]];
+const FAR = 137;
+const slab2 = (out, x0, x1, z0, z1, y, color) => face(out, 'paving', [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], [0, 1, 0], color);
+function pier(out, d) {
+  const body2 = PIER_EDGE.map(([x, z]) => [Math.min(x, FAR), z]);
+  extrude(out, 'paving', body2, -3, PIER, WALLS, { topColor: ASPHALT });
+  face(out, 'paving', [[FAR, PIER, -65], [151.5, 0.55, -65.2], [151.2, 0.55, -19], [FAR, PIER, -19]], [0, 1, 0], ASPHALT);
+  for (const [z, s] of [[-65.1, -1], [-19, 1]]) face(out, 'paving', [[FAR, -3, z], [151.4, -3, z], [151.4, 0.55, z], [FAR, PIER, z]], [0, 0, s], WALLS);
+  // brick along the north side and round the river end
+  const y = PIER + 0.06;
+  face(out, 'paving', [[-144.4, y, -66.2], [100, y, -64.6], [100, y, -56], [-144.4, y, -56.4]], [0, 1, 0], BRICK);
+  face(out, 'paving', [[-144.4, y, -66.2], [-144.4, y, -20.2], [-153.2, y, -20.2], [-152.6, y, -60.9], [-151.6, y, -63.7], [-147.8, y, -65.7]], [0, 1, 0], BRICK);
+  if (d < 1) return;
+  // paler strips laid along the pier, breaking joint
+  const strips = pick(d, 0, 3, 8, 8),
+    pitch = 33 / strips;
+  for (let i = 0; i < strips; i++) {
+    const z = -54.6 + pitch * i;
+    for (let x = -142 + (i % 3) * 9; x < 132; x += pick(d, 31, 62, 31, 31)) slab2(out, x, Math.min(x + pick(d, 27, 56, 27, 27), 135), z, z + pitch * 0.42, y, BAND);
+  }
+  for (const x of [-60, 22, 78]) slab2(out, x, x + 2.6, -56, -20, y + 0.05, BRICK_DARK);
+  // kerb and rail along the water
+  const curb = [[136, -64.9], [34.2, -63.6], [-144.4, -66.2], [-147.8, -65.6], [-151.6, -63.6], [-152.6, -60.8], [-153.3, -20.2], [-140, -20.1]];
+  if (d > 1) for (let i = 0; i + 1 < curb.length; i++) rod(out, 'paving', [curb[i][0], PIER + 0.15, curb[i][1]], [curb[i + 1][0], PIER + 0.15, curb[i + 1][1]], 0.45, WALLS, { h: 0.5 });
+  if (d > 1) railing(out, curb, PIER + 0.3, 1.1, d, 3.2);
+  // piles under the edge
+  if (d > 1) for (let x = -148; x < 134; x += pick(d, 0, 0, 12, 6)) box(out, 'paving', x - 0.4, x + 0.4, -3, 0.7, -66.9 + (x + 148) * 0.0098, -65.6 + (x + 148) * 0.0098, WALLS, false);
+  stairs(out, d);
+  visitors(out, d);
+  // the shed beside the second stair, the shelter by the submarine
+  box(out, 'steel', -42, -31.2, PIER - 0.2, 7.4, -42.6, -32.2, HULL_SHADE, false);
+  for (const [z, s] of [[-43.1, -1], [-31.7, 1]]) face(out, 'paint', [[-42.6, 7.3, z], [-30.6, 7.3, z], [-30.6, 9.2, -37.4], [-42.6, 9.2, -37.4]], [0, 1, s * 0.3], TENT);
+  for (const [x, s] of [[-42.02, -1], [-31.18, 1]]) face(out, 'steel', [[x, 7.4, -42.6], [x, 7.4, -32.2], [x, 9.1, -37.4]], [s, 0, 0], HULL_SHADE);
+  box(out, 'paint', 72.5, 96.8, PIER - 0.2, 4, -62, -54.5, TENT_SHADE, false);
+  for (const [z, s] of [[-62.4, -1], [-54.1, 1]]) face(out, 'paint', [[72.1, 3.9, z], [97.2, 3.9, z], [97.2, 5.6, -58.25], [72.1, 5.6, -58.25]], [0, 1, s * 0.4], TENT);
+  for (const [x, s] of [[72.48, -1], [96.82, 1]]) face(out, 'paint', [[x, 4, -62], [x, 4, -54.5], [x, 5.5, -58.25]], [s, 0, 0], TENT_SHADE);
+  if (d > 1) for (let x = 74; x < 95; x += 4.2) for (const z of [-62.05, -54.45]) face(out, 'glass', [[x, 1.9, z], [x + 2.8, 1.9, z], [x + 2.8, 3.4, z], [x, 3.4, z]], [0, 0, z < -58 ? -1 : 1], GLASS);
+  // sails over the way in from the avenue
+  for (const z of [-55, -46, -37]) {
+    const [x0, x1, z0, z1, h] = [138.6, 147, z - 4.3, z + 4.3, 4.2],
+      tip = [142.8, 7.4, z];
+    const corners = [[x0, h, z0], [x1, h, z0], [x1, h, z1], [x0, h, z1]];
+    corners.forEach((c, i) => {
+      face(out, 'paint', [c, corners[(i + 1) % 4], tip], [0, 1, 0], TENT);
+      if (d > 1) rod(out, 'steel', [c[0], 0.3, c[2]], c, 0.18, MAST);
+    });
+  }
+  if (d < 2) return;
+  // tables with benches under the flagpoles, and the plants at the river end
+  for (let i = 0; i < 12; i++) {
+    const x = -96 + i * 15.6;
+    for (const o of [-2.4, 1.6]) {
+      box(out, 'paint', x + o, x + o + 2.2, PIER + 0.62, PIER + 0.76, -61.6 + (i % 2) * 1.6, -60.7 + (i % 2) * 1.6, TENT);
+      if (d > 2) for (const w of [-0.75, 1.15]) box(out, 'paint', x + o, x + o + 2.2, PIER + 0.34, PIER + 0.44, -61.6 + (i % 2) * 1.6 + w, -61.2 + (i % 2) * 1.6 + w, TENT_SHADE);
+      box(out, 'steel', x + o + 0.95, x + o + 1.25, PIER, PIER + 0.62, -61.3 + (i % 2) * 1.6, -61 + (i % 2) * 1.6, MAST, false);
+    }
+    if (i % 2 === 0) {
+      rod(out, 'steel', [x - 5, PIER, -64], [x - 5, PIER + 10.5, -64], 0.16, PALE);
+      face(out, 'paint', [[x - 5, PIER + 8.6, -64], [x - 2.6, PIER + 8.4, -63.7], [x - 2.6, PIER + 9.9, -63.7], [x - 5, PIER + 10.1, -64]], [0, 0, 1], i % 4 ? FIN : RED);
+    }
+  }
+  for (const [x, z, r, h] of [[-142.6, -56.2, 2.6, 5], [-139.8, -38, 3.1, 5.4], [-136.6, -33, 2.4, 4.6], [-147, -26, 2.4, 4.4], [104, -57, 2.8, 5.6], [112, -60, 2.5, 5], [120, -57.5, 2.7, 5.4], [129, -60, 2.6, 5]]) {
+    const n = pick(d, 0, 0, 5, 8);
+    rod(out, 'steel', [x, PIER, z], [x, PIER + h * 0.45, z], 0.24, BRICK_DARK);
+    tube(out, 'paving', [circle(x, PIER + h * 0.36, z, r * 0.55, n), circle(x, PIER + h * 0.58, z, r, n, 0), circle(x, PIER + h * 0.85, z, r * 0.74, n), circle(x, PIER + h, z, r * 0.25, n, 0)], PLANT);
+  }
+}
+
+/** Four open steel stairs with roofs of pale green glass, each with its bridge to the hangar deck. */
+function stairs(out, d) {
+  for (const [x, z, size] of [[-80.3, -37.6, 8.6], [-23.4, -38.2, 8.6], [37.9, -36.8, 8.6], [62.5, -37.6, 10.4]]) {
+    const [h, roof] = [size / 2, 12.4];
+    for (const a of [-1, 1]) for (const b of d > 1 ? [-1, 1] : [a]) rod(out, 'steel', [x + a * (h - 1), PIER, z + b * (h - 1)], [x + a * (h - 1), roof, z + b * (h - 1)], 0.36, ISLAND_DARK);
+    box(out, 'paint', x - h, x + h, roof, roof + 0.28, z - h, z + h, CANOPY);
+    if (d > 1) for (const o of [-0.5, 0, 0.5]) for (const along of [0, 1]) box(out, 'steel', x + (along ? -h : o * size - 0.1), x + (along ? h : o * size + 0.1), roof - 0.3, roof, z + (along ? o * size - 0.1 : -h), z + (along ? o * size + 0.1 : h), ISLAND_DARK);
+    if (d < 2) {
+      box(out, 'steel', x - 1.3, x + 1.3, HANGAR - 0.35, HANGAR, z - h + 1, -13.6, HULL_SHADE);
+      continue;
+    }
+    // landings and flights
+    box(out, 'steel', x - h + 0.8, x + h - 0.8, HANGAR - 0.3, HANGAR, z - 1.2, z + h - 0.8, HULL_SHADE);
+    box(out, 'steel', x + h - 2.6, x + h - 0.8, 4.4, 4.7, z - h + 0.8, z - 1.2, HULL_SHADE);
+    const flight = (x0, y0, x1, y1, z0, z1) => {
+      const q = [[x0, y0, z0], [x0, y0, z1], [x1, y1, z1], [x1, y1, z0]];
+      face(out, 'steel', q, [0, 1, 0], HULL_SHADE);
+      face(out, 'steel', q.map(([a, b, c]) => [a, b - 0.35, c]), [0, -1, 0], HULL_SHADE);
+      for (const c of [z0, z1]) face(out, 'steel', [[x0, y0 - 0.35, c], [x1, y1 - 0.35, c], [x1, y1 + 1, c], [x0, y0 + 1, c]], [0, 0, c === z0 ? -1 : 1], ISLAND);
+    };
+    flight(x - h + 0.9, PIER, x + h - 2.6, 4.7, z - h + 0.8, z - h + 2.4);
+    flight(x + h - 2.6, 4.7, x - h + 1.2, HANGAR, z - 2.9, z - 1.3);
+    // the bridge
+    box(out, 'steel', x - 1.3, x + 1.3, HANGAR - 0.35, HANGAR, z + h - 0.8, -13.6, HULL_SHADE);
+    for (const a of [-1.3, 1.3]) face(out, 'steel', [[x + a, HANGAR, z + h - 0.8], [x + a, HANGAR, -15], [x + a, HANGAR + 1.1, -15], [x + a, HANGAR + 1.1, z + h - 0.8]], [a, 0, 0], ISLAND);
+    railing(out, [[x - h + 0.9, z - 1.1], [x - h + 0.9, z + h - 0.9], [x + h - 0.9, z + h - 0.9], [x + h - 0.9, z - 1.1]], HANGAR, 1.1, d, 2);
+  }
+}
+
+/** The visitor building at the foot of the pier: white panels, a blue wall standing through it, dark roofs. */
+function visitors(out, d) {
+  const g = PIER - 0.2;
+  box(out, 'paint', 85.9, 124.5, g, 11.6, -32.4, -20, PANEL, false);
+  box(out, 'paint', 85.9, 124.5, g, 10.4, -44.8, -33.2, PANEL, false);
+  box(out, 'glass', 124.5, 130.2, g, 9, -44.8, -30.3, GLASS, false);
+  box(out, 'paint', 84.9, 128.4, g, 12.9, -33.3, -32.3, FIN, false);
+  slab2(out, 86.4, 124, -31.9, -20.5, 11.66, ROOFING);
+  slab2(out, 86.4, 124, -44.3, -33.8, 10.46, ROOFING);
+  slab2(out, 125, 129.8, -44.4, -30.8, 9.06, FIN);
+  if (d < 2) return;
+  for (const [x, z, w, l, h] of [[92, -28, 5, 3, 2], [99, -24.5, 3, 2.6, 1.6], [104.5, -29, 6, 3, 1.8], [113, -25, 4, 3, 2.1], [118, -29.4, 2.6, 2.6, 1.4]]) box(out, 'steel', x, x + w, 11.6, 11.6 + h, z, z + l, PALE, false);
+  const west = (z0, z1, y0, y1, color, slot = 'glass') => face(out, slot, [[85.82, y0, z0], [85.82, y0, z1], [85.82, y1, z1], [85.82, y1, z0]], [-1, 0, 0], color);
+  west(-43.6, -34.4, g, 3.4, OPEN);
+  west(-43.6, -34.4, 4.7, 6.9, GLASS);
+  west(-43.6, -34.4, 8.3, 9.5, GLASS);
+  west(-30.2, -23.4, 5.8, 8.8, GLASS);
+  west(-27.6, -25, g, 3.4, OPEN);
+  face(out, 'paint', [[86, 4.1, -44.4], [82.4, 3.7, -44.4], [82.4, 3.7, -33.6], [86, 4.1, -33.6]], [0, 1, 0], TENT);
+  face(out, 'paint', [[86, 4, -44.4], [82.4, 3.6, -44.4], [82.4, 3.6, -33.6], [86, 4, -33.6]], [0, -1, 0], TENT_SHADE);
+  const bays = pick(d, 0, 0, 5, 9);
+  for (let i = 0; i < bays; i++) {
+    const [x0, x1] = [87 + (36.6 * i) / bays, 87 + (36.6 * (i + 0.84)) / bays];
+    for (const [y0, y1] of [[1.6, 4.4], [5, 7], [8.1, 9.5]]) face(out, 'glass', [[x0, y0, -44.88], [x1, y0, -44.88], [x1, y1, -44.88], [x0, y1, -44.88]], [0, 0, -1], GLASS);
+  }
+  // seams between the panels
+  if (d > 2) for (let x = 89; x < 124; x += 4) face(out, 'paint', [[x - 0.05, g, -19.93], [x + 0.05, g, -19.93], [x + 0.05, 11.5, -19.93], [x - 0.05, 11.5, -19.93]], [0, 0, 1], TENT_BAND);
+}
+
+export const parts = { hull, camouflage, decks, fittings, letters, island, tents, aircraft, growler, pier, concorde };
+/**
+ * Undersides hang over the river, whose light is blue and dim; the World lights them as if over dry
+ * ground, which turned the gray under the angled deck to mustard. Their paint makes up for it.
+ */
+const OVER_WATER = [0.7, 0.79, 1.12];
+const overWater = (out) =>
+  new Proxy(out, {
+    get(to, name) {
+      const method = to[name];
+      if (typeof method !== 'function') return method;
+      const color = { addTriangle: 5, addQuad: 5, addConvexPolygon: 5 }[name];
+      if (color === undefined) return method.bind(to);
+      return (...args) => {
+        const down = Math.min(1, Math.max(0, (-args[3][1] - 0.15) / 0.45));
+        if (down > 0) args[color] = args[color].map((v, i) => Math.min(1, v * (1 + down * (OVER_WATER[i] - 1))));
+        return method.apply(to, args);
+      };
+    },
+  });
+const build = (d) => (out) => Object.values(parts).forEach((draw) => draw(overWater(out), d));
 export const raw = { skyline: build(0), district: build(1), street: build(2), closeup: build(3) };
 const OVER = ['paint', 'glass'];
 export const buildSkyline = grown(raw.skyline, 1000, OVER);
