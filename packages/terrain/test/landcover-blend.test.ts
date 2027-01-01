@@ -327,9 +327,10 @@ describe('landcover class blending', () => {
       cls: string,
       at: number,
       options: Parameters<typeof createLandcoverMesh>[2] = { steepGround: {} },
+      rest: Partial<TerrainLandcoverFeature> = {},
     ): number => {
       const mesh = createLandcoverMesh(
-        tile([{ class: cls, polygons: rect(0, 1) } as TerrainLandcoverFeature]),
+        tile([{ class: cls, polygons: rect(0, 1), ...rest } as TerrainLandcoverFeature]),
         steep,
         { landcoverColors: { grass: '#406030' }, landcoverDetail: { grass: [0.4, 0] }, ...options },
       );
@@ -347,6 +348,19 @@ describe('landcover class blending', () => {
     // Mapped rock is rock on the level too, where a host shows rock at all.
     expect(detailOf('bare_rock', 25)).toBeCloseTo(-0.8, 5);
     expect(detailOf('bare_rock', 25, {})).toBe(0);
+    // An area can name its own rock: a smooth granite dome, not broken ledges.
+    const smooth = {
+      landcoverPaletteAreas: [
+        {
+          bounds: [200, 400, 300, 500] as const,
+          colors: {},
+          detail: { bare_rock: [-0.1, 0] as const },
+        },
+      ],
+    };
+    const dome = detailOf('grass', 87.5, { steepGround: {}, landcoverDetail: {} }, smooth);
+    expect(dome).toBeLessThan(0);
+    expect(dome).toBeGreaterThanOrEqual(-0.1);
   });
 
   it("grows undergrowth on a wood's floor, thinning out at its edge", () => {

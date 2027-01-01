@@ -35,7 +35,9 @@ export function landcoverAppearance(feature: TerrainLandcoverFeature): string {
 /**
  * Broad uses under smaller physical cover, independent of vector source order. Imagery-classified
  * cover (`evidence: 'classified'`) lies under everything mapped, whatever its class: a mapped
- * residential street in a classified forest is the street's ground, not the forest's.
+ * residential street in a classified forest is the street's ground, not the forest's. Cover the
+ * host reviewed (`evidence: 'reviewed'`) lies over everything mapped: a tile's edge can leave a
+ * mapped outline a smaller piece than the patch laid over it, which must not turn the two around.
  */
 export function orderLandcover(
   features: readonly TerrainLandcoverFeature[],
@@ -49,9 +51,11 @@ export function orderLandcover(
           ? 0
           : feature.evidence === 'classified'
             ? 1
-            : USES.has(landcoverAppearance(feature))
-              ? 2
-              : 3,
+            : feature.evidence === 'reviewed'
+              ? 4
+              : USES.has(landcoverAppearance(feature))
+                ? 2
+                : 3,
       area: feature.polygons.reduce((sum, polygon) => sum + polygonArea(polygon), 0),
     }))
     .sort((a, b) => a.use - b.use || b.area - a.area || a.index - b.index)

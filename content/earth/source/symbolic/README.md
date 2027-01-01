@@ -13,3 +13,12 @@ For a documented physical feature, model the visible exterior separately under a
 Verify its position, orientation, terrain contact and scale in the actual scene at all
 four LODs. A real portal is a different model from a cutaway of the chamber behind it.
 When no exterior is documented, leave the site without an authored landmark.
+
+## Landscape studies
+
+Records labelled "Landscape study shown by the live terrain" are models of mountains, craters, canyons and headlands. They
+were placed once and taken off the map, because the live terrain shows those places in finer detail and without edges.
+Do not place them again. Where the terrain itself is wrong, correct the ground instead: add a terrain grade to
+`content/earth/terrain/site-grades.json` and, for bare rock, a color patch to
+`content/earth/terrain/landcover-patches.json`. Name the grade after the place with `-ground` at the end, since a symbolic
+record and a grade cannot share a name, and say in its `basis` which terrain build it was checked against.

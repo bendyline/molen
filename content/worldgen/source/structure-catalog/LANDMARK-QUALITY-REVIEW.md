@@ -32,7 +32,8 @@ while the models were rebuilt; the full list, one entry per model, is in
 | hot spring | 13 | 6 | 0 | 2 | 5 | 0 | 0 | 0 | 1 | 5 | 0 |
 | **All** | 5758 | 4741 | 165 | 175 | 537 | 135 | 5 | 424 | 3036 | 1216 | 65 |
 
-"Not on the map" are records without a place, most of them caves, which were not reworked. "Left alone" are five models that
+"Landscape slab" are models of terrain; all but 11 have since been taken off the map (see the findings). "Not on the map" are
+records without a place, most of them caves, which were not reworked. "Left alone" are five models that
 another session was working on.
 
 Grades judge likeness against free photographs and the mapped plan: 5 unmistakable, 4 good, 3 fair, 2 weak. They are the
@@ -113,12 +114,29 @@ These were found on the way and not changed, because they belong to the engine, 
    river. In the same way, separate waters that share one map feature get one level: a lake and the river below its dam,
    or a chain of moats. A scan found 274 such features near the new models, most of them with their parts far from the model.
    Splitting them by level belongs in `packages/terrain/src/water-stages.ts`.
-4. **Landscape slabs.** The new mountains, canyons, headlands and volcanoes are flat-sided pieces of terrain laid over the
-   real terrain. They hide better ground, show edges, and their terrain grades cover about 37,300 km². They also bury other
-   models: Naruko, Yamba and Searsville dams and 23 more new models stand inside one.
+4. **Landscape slabs: removed (owner's decision, 1 January 2027).** The new mountains, canyons, headlands and volcanoes were
+   flat-sided pieces of terrain laid over the real terrain. Of 530 terrain patches, 449 were coarser than the app's own
+   ground, and 482 differed from it by less than 5% of the relief. 526 of these models are now symbolic records
+   without a place, and their 1,508 terrain grades are gone. Four small craters keep a grade, because the published ground is too
+   coarse for them (Wolfe Creek, Boxhole, Hickman, Aouelloul), and Zuma Rock has a new one, because both open height
+   sources have a hole where it stands. Seven cave mouths and sinkholes stay: they are small pits set into the real ground.
+   Objects that stood on a slab went with it and could come back on their own: the Himmelbjerget tower, the Cape Henry and
+   Cape Palos lighthouses, the Victoria Falls Big Tree, the Mount Parish building, the Petroleum Museum at Miri, the
+   Cape May-Lewes ferry and the Palatine Hill ruins.
+   41 older landscape models that were on the map before this branch went the same day, among them Table Mountain, Diamond
+   Head, Meteor Crater, Monument Valley, Devils Tower and Jebel Barkal. Where the published ground alone loses a famous
+   shape, the shape is now in the ground: public-domain USGS heights draw Devils Tower, the Monument Valley buttes and the
+   Garden of the Gods; mapped outlines and published heights draw Stac Lee, Skellig Michael, Tre Cime di Lavaredo, Petit
+   Piton, Seongsan Ilchulbong and Surtsey. Mount Fuji, the White Cliffs of Dover, Deadvlei and Mokuʻāweoweo got the color
+   of their rock. Three waterfalls keep their models, because nothing else in the app draws falling water: Niagara Falls,
+   Angel Falls and Victoria Falls. Two places lost buildings with their slab and could come back as buildings only: the
+   Red Clouds Golden Summit on Fanjingshan with its two halls, and the monastery cells of Skellig Michael.
+   Color patches (`content/earth/terrain/landcover-patches.json`) now lie over smaller mapped cover and over cover read
+   from imagery, cross tile edges without a seam, and can name their rock as `broken` or `smooth`. Before, most of
+   Uluṟu stayed the color of the plain.
 5. **The published ground contains buildings in dense city centers.** In Hong Kong, Santiago, Johannesburg, Guayaquil and
    Mecca it rises and falls by 10 to 40 m within a block, so streets and buildings there stand on bumps. Narrow rock towers
-   are the opposite case: Zuma Rock, Wolf Rock and the summit of the Tiger Cave Temple are cut off by 60 to 250 m. On some
+   are the opposite case: Zuma Rock (now shaped by a grade), Wolf Rock and the summit of the Tiger Cave Temple are cut off by 60 to 250 m. On some
    shores the ground carries a false ridge or a blurred copy of a sea rock; terrain pads correct it at Percé Rock and the
    Carsaig Arches.
 6. **`check-outward-faces.mjs --ids=` fails on Windows** with `ERR_UNSUPPORTED_ESM_URL_SCHEME`, because it imports a drive
@@ -128,9 +146,12 @@ These were found on the way and not changed, because they belong to the engine, 
 8. **Steep streams that the map draws as plain water are leveled like ponds.** The burn at Edradour Distillery cut a trench
    through the hillside. A data entry hides it there; the rule is in `packages/terrain/src/water-stages.ts`. A scan found
    138 more places with plain water within 220 m of a model; most are real ponds or moats.
-9. **One test fails:** `packages/earth/test/content-packs.test.ts` expects Seattle to load one map cell. The slab
-   `koksilah_ridge` reaches 100 m into that cell from the next one, so the app loads both.
-10. **`readPackSource` in `packages/pack/src/node.ts` opens every file of a pack at once.** With 12,543 model records that is
+9. **Terrain grades that ask for a finer mesh than the app can draw are skipped without a word.** `surfaceSpacing` below about
+   9 m has no effect in `packages/earth/src/client/site-grades.ts`; many small pads ask for 5 m. They still level the
+   ground, on the ordinary mesh of about 18 m.
+10. **`content/earth/terrain/site-grades.json` is one file of 28 MB** (53 MB before the slabs went). Every edit rewrites it and
+   the app loads it whole at the start. Splitting it by map cell, like the placements, would fix both.
+11. **`readPackSource` in `packages/pack/src/node.ts` opens every file of a pack at once.** With 12,543 model records that is
    more than Windows allows (`EMFILE`). A test that did the same now reads in groups; the function itself is unchanged.
 
 ## How the placements were checked
@@ -146,7 +167,11 @@ refers to an older placement. Before this review it was empty. None was marked a
 
 - **The review queue:** look at the 4,893 placements in the app in batches, or accept the measured check for those whose model
   stayed on its building.
-- **The landscape slabs:** take them off the map and keep the models unplaced, or keep them.
+- **Niagara Falls and Angel Falls:** both keep an old, coarse model. Niagara is a blue-green block, and without it the map
+  draws the upper river at the level of the gorge. Angel Falls shows gaps between the model and the cliff. Both need a new
+  model of the falling water, like the one of Victoria Falls.
+- **Tryfan and Glyder Fawr:** both still wear a faceted rock cap.
+- **The terrain grade file:** the owner wants it split by map cell, after the current branch is merged.
 - **The places under "Not rebuilt on purpose":** most have nothing left to see at the mapped spot, or show the same building
   as another landmark.
 - **Places that no longer stand** but are placed as present-day `preview` models. They could become `historical`, which

@@ -43,6 +43,17 @@ describe('aerial land-cover precedence', () => {
     ])
       expect(orderLandcover(input)).toEqual([open, forest, homes, wood]);
   });
+  it('keeps reviewed cover above a mapped outline that a tile edge left smaller', () => {
+    const scrub = feature('scrub', 0.2),
+      wood = feature('wood', 0.9),
+      wall: TerrainLandcoverFeature = { ...feature('crater_wall', 0.6), evidence: 'reviewed' },
+      pan: TerrainLandcoverFeature = { ...feature('crater_pan', 0.1), evidence: 'reviewed' };
+    for (const input of [
+      [pan, wall, scrub, wood],
+      [wood, scrub, wall, pan],
+    ])
+      expect(orderLandcover(input)).toEqual([wood, scrub, wall, pan]);
+  });
   it('does not blend pavement, fields or courts into neighboring natural cover', () => {
     for (const id of ['farmland', 'gravel', 'parking', 'pavement'])
       expect(crispLandcover(feature(id, 1))).toBe(true);

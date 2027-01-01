@@ -30,7 +30,10 @@ export interface TerrainStructureIdentity {
 export interface TerrainLandcoverPaletteArea {
   bounds: readonly [number, number, number, number];
   colors: Readonly<Record<string, string>>;
-  /** [brush, bare] ground detail, each in [0, 1]. */
+  /**
+   * [brush, bare] ground detail, each in [0, 1]; a brush below zero is rock, broken at -1. Named
+   * for `bare_rock`, it is also the texture of the area's steep ground.
+   */
   detail?: Readonly<Record<string, readonly [number, number]>>;
 }
 
@@ -47,9 +50,14 @@ export interface TerrainLandcoverFeature {
   /**
    * `classified`: a classification of imagery (a global land-cover raster turned into polygons)
    * rather than a mapped outline. Coarse, but complete where maps are empty; finer tiles carry
-   * it beneath their own land use (classified-cover.ts). Absent means mapped.
+   * it beneath their own land use (classified-cover.ts).
+   *
+   * `reviewed`: cover the host laid over the map on purpose, after checking the place. It shows
+   * above every mapped outline, however small that outline's piece of a tile is.
+   *
+   * Absent means mapped.
    */
-  evidence?: 'classified';
+  evidence?: 'classified' | 'reviewed';
   /** Optional observed cultivation tags. Absence is unknown, never inferred irrigation. */
   crop?: string;
   trees?: string;
