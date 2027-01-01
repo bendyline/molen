@@ -433,6 +433,7 @@ export {
   type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
+  terrainBuiltUpSurroundings,
   withTerrainBuiltUp,
 } from './built-up-grid';
 export { createCanopyTileEnricher } from './canopy-client';

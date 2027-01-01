@@ -11,6 +11,7 @@ import {
   createEmptyTerrainSemanticTile,
   setTerrainSemanticTileContentHash,
   type TerrainBuildingFeature,
+  type TerrainBuiltUpCoverage,
   type TerrainSemanticLine,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
@@ -396,7 +397,7 @@ describe('streets fitted between their walls', () => {
     expect(again.transportation).toBe(fitted.transportation);
     expect(again.buildings).toBe(fitted.buildings);
     expect(terrainSemanticTileContentHash(fitted)).toBe(
-      `base|street-fit@2:${TERRAIN_STREET_WIDTHS.id}:${SIZE}`,
+      `base|street-fit@3:${TERRAIN_STREET_WIDTHS.id}:${SIZE}`,
     );
     const packet = terrainSemanticTilePacket(fitted);
     expect(packet).toBeDefined();
@@ -517,5 +518,129 @@ describe('streets fitted in slices', () => {
     const fitted = await stayed;
     expect(fitted).not.toBe(tile);
     expect(pieces(fitted)).toEqual(pieces(withTerrainStreetsFitted(town(), SIZE)));
+  });
+});
+
+describe('roads narrowed by the country round them', () => {
+  /** Evidence whose surroundings go from `west` built at the tile's west edge to `east`. */
+  const evidence = (west: number, east = west): TerrainBuiltUpCoverage => ({
+    source: 'fixture',
+    year: 2020,
+    columns: 1,
+    rows: 1,
+    box: [0, 0, 1, 1],
+    values: [west],
+    surroundings: { size: 1, values: [west, east, west, east] },
+  });
+  const inCountry = (
+    transportation: TerrainTransportationFeature[],
+    share: TerrainBuiltUpCoverage = evidence(0.01),
+    buildings: TerrainBuildingFeature[] = [],
+  ): TerrainSemanticTile => ({ ...tileOf(transportation, buildings), builtUp: share });
+  const widthsOf = (tile: TerrainSemanticTile, widths?: TerrainStreetWidths) =>
+    pieces(withTerrainStreetsFitted(tile, SIZE, widths)).map((p) => p.width);
+
+  it('draws a main road between fields two lanes wide, with or without footprints', () => {
+    const drawn = (subclass: string, props = {}): (number | undefined)[] =>
+      widthsOf(inCountry([street(subclass, -400, 400, props)]));
+    expect(drawn('trunk')).toEqual([8]);
+    expect(drawn('primary')).toEqual([7]);
+    expect(drawn('secondary')).toEqual([6]);
+    expect(drawn('tertiary')).toEqual([5]);
+    // One carriageway of a divided road: two lanes as well.
+    expect(drawn('trunk', { oneway: true })).toEqual([7]);
+    const [road] = pieces(withTerrainStreetsFitted(inCountry([street('primary')]), SIZE));
+    expect(road?.length).toBeCloseTo(800, 6);
+    expect(inferLaneCount(street('primary', -400, 400, { width: 7 }), 7)).toBe(2);
+    // A farm a long way off is no wall, and merged blocks are none either.
+    const farm = [house(box(0, 20, 60, 80))];
+    expect(widthsOf(inCountry([street('primary')], evidence(0.01), farm))).toEqual([7]);
+    const merged = inCountry([street('primary')], evidence(0.01), row(-450, 450, 3));
+    merged.buildingsGeneralized = true;
+    expect(widthsOf(merged)).toEqual([7]);
+  });
+
+  it('keeps a main road its width through a village, and narrower where its walls are nearer', () => {
+    // Room for 2 x (9 - 0.6) between the fronts, which a city street would fill.
+    const wide = inCountry([street('primary')], evidence(0.04), row(-450, 450, 9));
+    expect(widthsOf(wide)).toEqual([7]);
+    const tight = inCountry([street('primary')], evidence(0.04), row(-450, 450, 3.8));
+    expect(widthsOf(tight)).toEqual([6]);
+  });
+
+  it('leaves a city road, a measured road, a ramp, a motorway and a tunnel as they are', () => {
+    const city = inCountry([street('primary')], evidence(0.4));
+    expect(withTerrainStreetsFitted(city, SIZE)).toBe(city);
+    for (const road of [
+      street('primary', -400, 400, { width: 10 }),
+      street('primary', -400, 400, { lanes: 4 }),
+      street('primary', -400, 400, { tunnel: true }),
+      street('primary_link'),
+      street('motorway'),
+    ]) {
+      const tile = inCountry([road]);
+      expect(withTerrainStreetsFitted(tile, SIZE).transportation).toEqual([road]);
+    }
+    // Evidence that does not say how the country round the tile is built.
+    const { surroundings: _, ...bare } = evidence(0.01);
+    const unsaid = inCountry([street('primary')], bare);
+    expect(withTerrainStreetsFitted(unsaid, SIZE)).toBe(unsaid);
+  });
+
+  it('opens a road out a meter at a time where it comes into a city', () => {
+    // From open country in the west to a city in the east: 15% built a third of the way.
+    const tile = inCountry([street('primary')], evidence(0, 0.45));
+    const all = pieces(withTerrainStreetsFitted(tile, SIZE));
+    expect(all.map((p) => p.width)).toEqual([7, 8, 9, 10, 11, undefined]);
+    for (const [i, piece] of all.entries())
+      if (i > 0) expect(piece.west).toBeCloseTo(all[i - 1]?.east as number, 6);
+    expect(all.reduce((sum, p) => sum + p.length, 0)).toBeCloseTo(800, 6);
+    expect(all[1]?.length).toBeCloseTo(9, 6);
+    // 9 m would be painted three lanes: a country road has two.
+    expect(all[2]?.lanes).toBe(2);
+  });
+
+  it('carries a road over a bridge, and up to it, at one width', () => {
+    const roads = [
+      street('primary', -400, -60),
+      street('primary', -60, -20, {
+        bridgeApproachProfile: { startOffset: 0, endOffset: 4 },
+      } as unknown as Partial<TerrainTransportationFeature>),
+      street('primary', -20, 20, { bridge: true, layer: 1 }),
+      street('primary', 20, 400),
+    ];
+    expect(widthsOf(inCountry(roads))).toEqual([7, 7, 7, 7]);
+    // Where the city begins under it, the deck is as wide as the wider road, all along.
+    const long = inCountry([street('primary', -400, 400, { bridge: true })], evidence(0, 0.45));
+    expect(withTerrainStreetsFitted(long, SIZE)).toBe(long);
+    const edge = inCountry([street('primary', -400, 400, { bridge: true })], evidence(0, 0.28));
+    expect(widthsOf(edge)).toEqual([9]);
+  });
+
+  it('draws a stub between two pieces of a road as they are', () => {
+    const roads = [
+      street('primary', -400, -3),
+      street('primary', -3, -1),
+      street('primary', -1, 400),
+    ];
+    expect(widthsOf(inCountry(roads))).toEqual([7, 7, 7]);
+  });
+
+  it('reads the table of the region', () => {
+    const at = (subclass: string, share: number) =>
+      widthsOf(inCountry([street(subclass)], evidence(share)), TERRAIN_STREET_WIDTHS_NORTH_AMERICA);
+    expect(at('primary', 0.01)).toEqual([7]);
+    expect(at('primary', 0.06)).toEqual([10]);
+    expect(at('primary', 0.12)).toEqual([undefined]);
+    const { surroundings: _, ...plain } = TERRAIN_STREET_WIDTHS;
+    const same = inCountry([street('primary')]);
+    expect(withTerrainStreetsFitted(same, SIZE, plain)).toBe(same);
+  });
+
+  it('fits again when the same roads come with other evidence', () => {
+    const bare = tileOf([street('primary')], [house(box(0, 20, 60, 80))]);
+    expect(withTerrainStreetsFitted(bare, SIZE)).toBe(bare);
+    expect(widthsOf({ ...bare, builtUp: evidence(0.01) })).toEqual([7]);
+    expect(widthsOf({ ...bare, builtUp: evidence(0.2) })).toEqual([9]);
   });
 });

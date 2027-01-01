@@ -997,7 +997,21 @@ street the map gives no width to between the footprints that line it:
   Canada, is a third wider. A host names its own with `streetFit: { widths }`. A width includes
   the parking lanes. Where a wall leaves no room for a sidewalk, or a mapped sidewalk, cycle track
   or frontage road runs alongside, the street steps down to the next width in its table that fits.
-  A road without walls beside it keeps its class width.
+  A road without walls beside it keeps its class width, or what the next rule leaves of it.
+- **Country roads.** Out of town a main road is two lanes, whatever its class, with no walls to
+  say so. Where the tile's [built-up evidence](terrain.md) says little is built in the 2.5 km
+  square round a road, the road is drawn no wider than the table's `surroundings` allow: a primary
+  road under 15% built is 7 m, not 12 m and four lanes, and under 25% it is 9 m; a trunk road is 8 m,
+  a secondary road 6 m, a tertiary or unclassified one 5 m. A village on the road does not widen it,
+  which is how roads measure: the widths are medians of 19,800 stretches, surveyed in France and
+  tagged in ten other countries, and tagged lane counts in fifteen large cities set where the
+  widening starts. In the United States and Canada only the emptiest country (under 2 to 3% built)
+  narrows a two-way road to 7 m, and a primary road is 10 m up to 10%. At the edge of a city a road
+  opens out 1 m at a time over 9 m each, and a stretch shorter than 150 m takes its narrower
+  neighbor's width. This rule only narrows, needs no footprints, and does nothing in a tile
+  without the evidence.
+- **Bridges.** A bridge, and a road graded up to one, is narrowed by the country-road rule alone,
+  at one width from end to end. Road grading still clears what crosses it for the class width.
 - **Stretches.** A narrowing is held 12 m past the walls that need it, and a stretch shorter than
   30 m takes its narrower neighbor's width, so a street does not change width lot by lot. A road
   that changes width part way is drawn as pieces that meet end to end.
@@ -1009,14 +1023,14 @@ street the map gives no width to between the footprints that line it:
   corners of a building that stand in the street are moved out to its edge. A building the mapped
   line runs through is clipped. One that would lose half its area or more is dropped.
 
-Left as mapped: roads with a mapped `width` or `lanes`, bridges and the roads graded up to them,
-tunnels, roads on another `layer`, ramps, motorways, service roads, paths and rails. Buildings
-raised off the ground (skybridges, upper floors over an arcade) and tiles whose footprints are
-generalized are ignored.
+Left as mapped: roads with a mapped `width` or `lanes`, tunnels, roads on another `layer` that are
+no bridge, ramps, motorways, service roads, paths and rails. Buildings raised off the ground
+(skybridges, upper floors over an arcade) are ignored, and so are footprints a tile holds only
+generalized; its country roads are still narrowed.
 
 The fit runs on the graded tile in slices of about 2 ms, like the grading. Over Qualla's zoom-13
 tile of Singaraja it takes about 23 ms in all, and 21 ms for a zoom-15 tile there with every
-footprint. On that zoom-15 tile, the share of points along a street with a wall more than
+footprint. Country-road widths add 0.1 to 0.2 ms to a zoom-15 tile. On that zoom-15 tile of Singaraja, the share of points along a street with a wall more than
 0.25 m into the carriageway fell from 20% to none on the trunk road, from 39% to 0.7% on
 residential streets and from 71% to 1.3% on living streets.
 

@@ -408,6 +408,14 @@ export interface TerrainBuiltUpCoverage {
   box: [number, number, number, number];
   /** Share of each cell's ground under buildings, 0..1, row-major north to south. */
   values: number[];
+  /**
+   * How built up the country round each place is: a village is a built cell in open fields, and a
+   * suburb as thinly built is not. The mean share of the ground for a kilometer or so round each
+   * point of a lattice laid corner to corner over the tile's unit square, `size` steps each way,
+   * `(size + 1)²` values row-major north to south. Neighboring tiles hold the same values along
+   * the edge they share. Absent when the evidence does not say (built-up-grid.ts).
+   */
+  surroundings?: { size: number; values: number[] };
 }
 
 function assertFinite(value: number, path: string): void {
@@ -798,6 +806,16 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
       !(box[3] > box[1])
     )
       throw new Error(`${name} must be a grid of shares 0..1 over a tile-unit box`);
+    const { surroundings } = coverage;
+    if (
+      surroundings !== undefined &&
+      (!Number.isSafeInteger(surroundings.size) ||
+        surroundings.size < 1 ||
+        !Array.isArray(surroundings.values) ||
+        surroundings.values.length !== (surroundings.size + 1) ** 2 ||
+        surroundings.values.some((value) => !(value >= 0 && value <= 1)))
+    )
+      throw new Error(`${name}/surroundings must be a lattice of shares 0..1`);
   }
   if (tile.canopy?.heights !== undefined) {
     const { columns, rows, box, values } = tile.canopy.heights;

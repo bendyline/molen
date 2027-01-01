@@ -2710,7 +2710,8 @@ with `composeEarthGroundGrading(semantic.roadGrading, airportGrading)`. See
 [Road grading](surface-rendering.md#road-grading). Streets the map gives no width to are also
 fitted between the buildings that line them, narrower or wider, so a town of narrow streets does
 not have its houses standing in the road and a suburb's streets have room to park; the United
-States and Canada have a table of widths of their own. `streetFit: false` draws every street at its class width (see
+States and Canada have a table of widths of their own. Where a package's built-up evidence shows
+open country, main roads are drawn with two lanes, as most are. `streetFit: false` draws every street at its class width (see
 [Street widths](surface-rendering.md#street-widths)).
 
 The `molen.earth` content pack supplies a lazy worldwide runway catalog and a detailed Boeing

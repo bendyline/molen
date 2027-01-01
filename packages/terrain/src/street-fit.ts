@@ -43,6 +43,15 @@
  * frontage road, the other carriageway. There it steps down to the next width in its table that
  * fits, and the narrowing above goes on from the class width.
  *
+ * Out of town a main road is two lanes, whatever its class, and has no walls to say so. Where the
+ * tile's evidence says little is built for a kilometer or so round it (road-setting.ts), a road is
+ * drawn no wider than its table says for such country: a primary road between fields and through
+ * the village on it 7 m, not 12 m and four lanes. It opens out to its town width a meter at a time
+ * at the edge of the city. This part needs no footprints, so a tile whose footprints are missing
+ * or generalized still draws its country roads as the finer tile does that takes its place. A
+ * bridge, and a road graded up to one, is narrowed the same way at one width from end to end: what
+ * crosses it is graded to clear its class width, and a narrower deck clears that too.
+ *
  * A footprint the street still runs into, because the floor kept the street wider than the gap,
  * is cut back to the street's edge: the corners standing in the street are moved out to its edge
  * (the footprint keeps its outline otherwise). A footprint the mapped line runs through is cut
@@ -50,10 +59,11 @@
  * the map, of the road's line or the building's, and drawing the building over the road is the
  * worse of the two outcomes.
  *
- * Left as mapped: a road with a mapped width or lane count, a bridge or a road graded to one, a
- * tunnel, a road on another layer, a ramp, a motorway, a service road, a path or a rail; a
- * building raised off the ground (a skybridge, an arcade's upper floors) or underground (a
- * negative `layer`); a tile whose footprints are generalized (merged blocks, not walls).
+ * Left as mapped: a road with a mapped width or lane count, a tunnel, a road on another layer
+ * that is no bridge, a ramp, a motorway, a service road, a path or a rail; a building raised off
+ * the ground (a skybridge, an arcade's upper floors) or underground (a negative `layer`). Walls are
+ * not looked for along a bridge or a road graded to one, nor in a tile whose footprints are
+ * generalized (merged blocks, not walls).
  *
  * Where it runs: package-semantic-client.ts fits a feature tile after road grading, on its way
  * to the layer's renderer, so the grading keeps solving the plain road tiles it caches and
@@ -74,6 +84,13 @@ import polygonClipping, { type Polygon } from 'polygon-clipping';
 import { CURB_PARKING_LANE } from './curb-parking';
 import { pointInPolygon, polygonArea, ringSignedArea } from './polygon';
 import { breathe } from './road-separation';
+import {
+  type RoadSpan,
+  roadSettingRuns,
+  type TerrainBuiltShare,
+  taperedSpans,
+  terrainBuiltShare,
+} from './road-setting';
 import { releaseScratch, takeScratch } from './scratch';
 import {
   deriveTerrainSemanticTileContentHash,
@@ -92,6 +109,7 @@ import {
   TERRAIN_STREET_WIDTHS,
   type TerrainStreetWidthRow,
   type TerrainStreetWidths,
+  terrainRoadSettingRows,
   terrainStreetWidthRows,
 } from './street-widths';
 import {
@@ -165,20 +183,39 @@ function widenedLanes(category: string, oneway: boolean, width: number): number 
   return oneway ? Math.max(1, Math.round((width - 2 * CURB_PARKING_LANE) / 3.3)) : 2;
 }
 
-/** Whether a road is drawn at its class width and may be fitted to its walls. */
-function fittable(feature: TerrainTransportationFeature): boolean {
+/** Whether a road is a street above ground drawn at its class width. */
+function unmeasured(feature: TerrainTransportationFeature): boolean {
   return (
     feature.width === undefined &&
     feature.lanes === undefined &&
-    feature.bridge !== true &&
     feature.tunnel !== true &&
-    feature.bridgeApproachProfile === undefined &&
-    feature.bridgeConnections === undefined &&
-    (feature.layer ?? 0) === 0 &&
     !isAeroway(feature) &&
     !isTransportLink(feature) &&
     transportKind(feature) === 'street'
   );
+}
+
+/** Whether a road is a bridge, or graded up to one. */
+function raised(feature: TerrainTransportationFeature): boolean {
+  return (
+    feature.bridge === true ||
+    feature.bridgeApproachProfile !== undefined ||
+    feature.bridgeConnections !== undefined
+  );
+}
+
+/** Whether a road is drawn at its class width and may be fitted to its walls. */
+function fittable(feature: TerrainTransportationFeature): boolean {
+  return unmeasured(feature) && !raised(feature) && (feature.layer ?? 0) === 0;
+}
+
+/**
+ * Lanes painted on a street narrower than its class: two, not three round a turning lane, where
+ * the width would be read as three. Only then: a lane count is also what gives a residential
+ * street a center line.
+ */
+function narrowedLanes(feature: TerrainTransportationFeature, width: number): number | undefined {
+  return feature.oneway !== true && inferLaneCount(feature, width) === 3 ? 2 : undefined;
 }
 
 /**
@@ -677,7 +714,65 @@ class StreetFitter {
   constructor(
     private readonly walls: Walls,
     private readonly widths: TerrainStreetWidths,
+    private readonly share?: TerrainBuiltShare,
   ) {}
+
+  /** The widest a measured line is drawn anywhere along it, up to its class width. */
+  private widest(
+    feature: TerrainTransportationFeature,
+    line: TerrainSemanticLine,
+    distances: readonly number[],
+    classWidth: number,
+  ): number {
+    const runs = line.length < 2 ? undefined : this.setting(feature, line, distances);
+    return runs === undefined
+      ? classWidth
+      : Math.min(classWidth, Math.max(...runs.map((run) => run.width)));
+  }
+
+  /**
+   * The features to draw in place of a bridge or a road graded up to one, or undefined when all of
+   * it keeps its class width. Each line keeps one width from end to end, since its deck or its
+   * grade is made for the whole of it: a two-lane road does not open out over every stream.
+   */
+  carry(feature: TerrainTransportationFeature): TerrainTransportationFeature[] | undefined {
+    const classWidth = transportWidth(feature, 'street');
+    const pieces = feature.lines.map((original): RoadPiece => {
+      const { line, distances } = measureLine(original, this.walls.tileSize);
+      const width = this.widest(feature, line, distances, classWidth);
+      return width === classWidth ? { line: original } : { line: original, width };
+    });
+    return pieces.some((piece) => piece.width !== undefined)
+      ? piecesAtWidths(feature, classWidth, pieces)
+      : undefined;
+  }
+
+  /**
+   * The stretches of a measured line by the widest the country round them lets it be drawn, or
+   * undefined when nothing holds it in.
+   */
+  setting(
+    feature: TerrainTransportationFeature,
+    line: TerrainSemanticLine,
+    distances: readonly number[],
+  ): RoadSpan[] | undefined {
+    const category = feature.subclass ?? feature.class;
+    const rows = terrainRoadSettingRows(this.widths, category, feature.oneway === true);
+    if (this.share === undefined || rows === undefined) return undefined;
+    const { tileSize } = this.walls;
+    let i = 1;
+    const at = (distance: number): readonly [number, number] => {
+      // Asked in order along the line.
+      while (i < distances.length - 1 && (distances[i] as number) < distance) i++;
+      const a = line[i - 1] as TerrainSemanticPoint;
+      const b = line[i] as TerrainSemanticPoint;
+      const d0 = distances[i - 1] as number;
+      const t = (distance - d0) / ((distances[i] as number) - d0 || 1);
+      return [(a[0] + (b[0] - a[0]) * t) * tileSize, (a[1] + (b[1] - a[1]) * t) * tileSize];
+    };
+    const runs = roadSettingRuns(distances.at(-1) ?? 0, at, this.share, rows, tileSize);
+    return runs.some((run) => run.width !== Number.POSITIVE_INFINITY) ? runs : undefined;
+  }
 
   /**
    * Measure the frontage of every fittable street and find those it widens. Pauses (yields)
@@ -873,70 +968,124 @@ class StreetFitter {
     const classWidth = transportWidth(feature, 'street');
     const floor = terrainStreetWidthFloor(category, classWidth);
     if (!(classWidth > floor)) return undefined;
-    const pieces: { line: TerrainSemanticLine; width?: number }[] = [];
+    const pieces: RoadPiece[] = [];
     let changed = false;
     for (const [lineIndex, original] of feature.lines.entries()) {
       const { line, distances } = measureLine(original, this.walls.tileSize);
       const length = distances.at(-1) ?? 0;
       if (line.length < 2 || length < STATION) {
-        pieces.push({ line: original });
+        // A few meters between two pieces of one road, which are narrowed as it is.
+        const width = this.widest(feature, line, distances, classWidth);
+        if (width === classWidth) pieces.push({ line: original });
+        else {
+          changed = true;
+          pieces.push({ line: original, width });
+        }
         continue;
       }
       const surveyed = this.surveyed.get(streetKey(feature, index, lineIndex));
-      const stations = this.stations(line, distances, classWidth, floor, surveyed);
-      const stretches = stretchesOf(stations);
-      if (stretches.every((stretch) => stretch.width === classWidth)) {
+      const setting = this.setting(feature, line, distances);
+      let spans: RoadSpan[];
+      if (this.walls.empty) {
+        if (setting === undefined) {
+          pieces.push({ line: original });
+          continue;
+        }
+        spans = joinedSpans(
+          setting.map((run) => ({ ...run, width: Math.min(run.width, classWidth) })),
+        );
+      } else {
+        const stations = this.stations(line, distances, classWidth, floor, surveyed);
+        if (setting !== undefined) {
+          let run = 0;
+          for (let i = 0; i < stations.count; i++) {
+            while (
+              run < setting.length - 1 &&
+              (stations.at[i] as number) >= (setting[run] as RoadSpan).to
+            )
+              run++;
+            stations.allowed[i] = Math.min(
+              stations.allowed[i] as number,
+              (setting[run] as RoadSpan).width,
+            );
+          }
+        }
+        const stretches = stretchesOf(stations);
+        // Stretches become pieces of the line, their ends halfway between stations.
+        const bound = (index: number): number =>
+          index <= 0
+            ? 0
+            : index >= stations.count
+              ? length
+              : ((stations.at[index - 1] as number) + (stations.at[index] as number)) / 2;
+        spans = stretches.map(({ from, to, width }) => ({
+          from: bound(from),
+          to: bound(to + 1),
+          width,
+        }));
+        if (spans.some((span) => span.width !== classWidth)) this.noteCuts(stations, stretches);
+      }
+      if (spans.every((span) => span.width === classWidth)) {
         pieces.push({ line: original });
         continue;
       }
       changed = true;
       // One width all along: the line as mapped, with nothing to split.
-      if (stretches.length === 1 && (stretches[0] as Stretch).width > classWidth) {
-        pieces.push({ line: original, width: (stretches[0] as Stretch).width });
+      if (spans.length === 1) {
+        pieces.push({ line: original, width: (spans[0] as RoadSpan).width });
         continue;
       }
-      this.noteCuts(stations, stretches);
-      // Stretches become pieces of the line, their ends halfway between stations.
-      const bound = (index: number): number =>
-        index <= 0
-          ? 0
-          : index >= stations.count
-            ? length
-            : ((stations.at[index - 1] as number) + (stations.at[index] as number)) / 2;
-      for (const stretch of stretches) {
-        const piece = sliceLine(line, distances, bound(stretch.from), bound(stretch.to + 1));
+      // Where the road leaves the country it opens out by steps; a pinch between walls does not.
+      const held = (span: RoadSpan): boolean =>
+        setting?.some((run) => run.width === span.width) === true;
+      for (const span of taperedSpans(spans, held)) {
+        const piece = sliceLine(line, distances, span.from, span.to);
         pieces.push(
-          stretch.width === classWidth ? { line: piece } : { line: piece, width: stretch.width },
+          span.width === classWidth ? { line: piece } : { line: piece, width: span.width },
         );
       }
     }
-    if (!changed) return undefined;
-    // One feature per width with its pieces; class-width pieces carry no width, as before.
-    const byWidth = new Map<number | undefined, TerrainSemanticLine[]>();
-    for (const { line, width } of pieces) {
-      const list = byWidth.get(width);
-      if (list === undefined) byWidth.set(width, [line]);
-      else list.push(line);
-    }
-    const replacement: TerrainTransportationFeature[] = [];
-    for (const [width, lines] of byWidth) {
-      if (width === undefined) {
-        replacement.push({ ...feature, lines });
-        continue;
-      }
-      // Two lanes, not three round a turning lane, where the width would be read as three. Only
-      // then: a lane count is also what gives a residential street a center line.
-      const oneway = feature.oneway === true;
-      const lanes =
-        width > classWidth
-          ? widenedLanes(category, oneway, width)
-          : !oneway && inferLaneCount(feature, width) === 3
-            ? 2
-            : undefined;
-      replacement.push({ ...feature, lines, width, ...(lanes !== undefined ? { lanes } : {}) });
-    }
-    return replacement;
+    return changed ? piecesAtWidths(feature, classWidth, pieces) : undefined;
   }
+}
+
+/** A piece of a road and the width it is drawn at; none: its class width. */
+interface RoadPiece {
+  line: TerrainSemanticLine;
+  width?: number;
+}
+
+/** A road cut into pieces, one feature per width; class-width pieces carry no width, as before. */
+function piecesAtWidths(
+  feature: TerrainTransportationFeature,
+  classWidth: number,
+  pieces: readonly RoadPiece[],
+): TerrainTransportationFeature[] {
+  const byWidth = new Map<number | undefined, TerrainSemanticLine[]>();
+  for (const { line, width } of pieces) {
+    const list = byWidth.get(width);
+    if (list === undefined) byWidth.set(width, [line]);
+    else list.push(line);
+  }
+  return [...byWidth].map(([width, lines]) => {
+    if (width === undefined) return { ...feature, lines };
+    const lanes =
+      width > classWidth
+        ? widenedLanes(feature.subclass ?? feature.class, feature.oneway === true, width)
+        : narrowedLanes(feature, width);
+    return { ...feature, lines, width, ...(lanes !== undefined ? { lanes } : {}) };
+  });
+}
+
+/** Spans that meet end to end, those of one width joined. */
+function joinedSpans(spans: readonly RoadSpan[]): RoadSpan[] {
+  const out: RoadSpan[] = [];
+  for (const span of spans) {
+    const last = out.at(-1);
+    if (last !== undefined && last.width === span.width) last.to = span.to;
+    else out.push({ ...span });
+  }
+  return out;
 }
 
 /**
@@ -1156,20 +1305,28 @@ interface StreetFit {
  * cut footprints.
  */
 function* fitSteps(
-  transportation: readonly TerrainTransportationFeature[],
-  buildings: readonly TerrainBuildingFeature[],
+  tile: TerrainSemanticTile,
   tileSize: number,
   widths: TerrainStreetWidths,
 ): Generator<undefined, StreetFit | undefined, undefined> {
-  if (buildings.length === 0 || !transportation.some(fittable)) return undefined;
+  const { transportation } = tile;
+  // Merged blocks are not walls.
+  const buildings = tile.buildingsGeneralized === true ? [] : tile.buildings;
+  const share =
+    widths.surroundings === undefined ? undefined : terrainBuiltShare(tile.builtUp, tileSize);
+  if (!transportation.some(unmeasured)) return undefined;
   const walls = new Walls(buildings, tileSize);
-  if (walls.empty) return undefined;
+  if (walls.empty && share === undefined) return undefined;
   yield;
-  const fitter = new StreetFitter(walls, widths);
-  yield* fitter.survey(transportation);
+  const fitter = new StreetFitter(walls, widths, share);
+  if (!walls.empty) yield* fitter.survey(transportation);
   let roads: TerrainTransportationFeature[] | undefined;
   for (const [index, feature] of transportation.entries()) {
-    const replacement = fittable(feature) ? fitter.fit(feature, index) : undefined;
+    const replacement = fittable(feature)
+      ? fitter.fit(feature, index)
+      : unmeasured(feature) && raised(feature)
+        ? fitter.carry(feature)
+        : undefined;
     if (replacement === undefined) {
       roads?.push(feature);
       continue;
@@ -1187,6 +1344,8 @@ function* fitSteps(
 interface Known {
   tileSize: number;
   widths: TerrainStreetWidths;
+  /** The built-up evidence it read: a tile may come again with some after a failed download. */
+  builtUp: TerrainSemanticTile['builtUp'];
   fit?: StreetFit | undefined;
   done: boolean;
   pending?: Promise<StreetFit | undefined>;
@@ -1209,7 +1368,9 @@ function knownFor(
   widths: TerrainStreetWidths,
 ): Known | undefined {
   const known = fits.get(tile.transportation)?.get(tile.buildings);
-  return known?.tileSize === tileSize && known.widths === widths ? known : undefined;
+  return known?.tileSize === tileSize && known.widths === widths && known.builtUp === tile.builtUp
+    ? known
+    : undefined;
 }
 
 function remember(tile: TerrainSemanticTile, known: Known): void {
@@ -1233,13 +1394,15 @@ function applied(
     transportation: fit.transportation,
     ...(fit.buildings !== undefined ? { buildings: fit.buildings } : {}),
   };
-  deriveTerrainSemanticTileContentHash(tile, derived, `street-fit@2:${widths.id}:${tileSize}`);
+  deriveTerrainSemanticTileContentHash(tile, derived, `street-fit@3:${widths.id}:${tileSize}`);
   deriveTerrainSemanticTilePacket(tile, derived);
   return derived;
 }
 
+/** Whether a tile says nothing of its streets: no footprints, and no word of what is built. */
 const skipped = (tile: TerrainSemanticTile): boolean =>
-  tile.buildings.length === 0 || tile.buildingsGeneralized === true;
+  (tile.buildings.length === 0 || tile.buildingsGeneralized === true) &&
+  tile.builtUp?.surroundings === undefined;
 
 /**
  * The tile with its streets fitted between the buildings that line them, and footprints the
@@ -1257,10 +1420,11 @@ export function withTerrainStreetsFitted(
   if (skipped(tile)) return tile;
   let known = knownFor(tile, tileSize, widths);
   if (known === undefined || !known.done) {
-    const steps = fitSteps(tile.transportation, tile.buildings, tileSize, widths);
+    const steps = fitSteps(tile, tileSize, widths);
     let step = steps.next();
     while (!step.done) step = steps.next();
-    known = { tileSize, widths, fit: step.value, done: true, waiting: 0 };
+    const { builtUp } = tile;
+    known = { tileSize, widths, builtUp, fit: step.value, done: true, waiting: 0 };
     remember(tile, known);
   }
   return applied(tile, known, known.fit);
@@ -1304,9 +1468,10 @@ export async function withTerrainStreetsFittedSliced(
   } else {
     const run = slicing.run ?? (<T>(task: () => T): Promise<T> => breathe().then(task));
     const sliceMs = slicing.sliceMs ?? 2;
-    const steps = fitSteps(tile.transportation, tile.buildings, tileSize, widths);
+    const steps = fitSteps(tile, tileSize, widths);
     // The caller starting the fit waits on it from the start.
-    const started: Known = { tileSize, widths, done: false, waiting: 1 };
+    const { builtUp } = tile;
+    const started: Known = { tileSize, widths, builtUp, done: false, waiting: 1 };
     // A cancelled or failed fit is forgotten before its promise settles, so a caller arriving
     // next starts a fit of its own rather than joining one that has stopped.
     const forget = (): void => {

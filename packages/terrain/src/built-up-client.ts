@@ -8,7 +8,8 @@
  * tiles under one grid document, as the agriculture enricher's are.
  *
  * What a tile gets:
- * - a document was found: the part of its grid over the tile;
+ * - a document was found: the part of its grid over the tile, and how built up the country round
+ *   the tile is;
  * - no document (404 or 204) inside the source's `bounds`: evidence that nothing is built;
  * - outside `bounds`, coarser than the grid's level, or a failed download: no `builtUp` at all,
  *   and readers behave as they do without a grid.
@@ -31,6 +32,7 @@ import {
   type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
+  terrainBuiltUpSurroundings,
   withTerrainBuiltUp,
 } from './built-up-grid';
 import type { TerrainPyramidTileAddress } from './pyramid-types';
@@ -65,7 +67,7 @@ export interface TerrainShareGridKind {
   attach?(
     tile: TerrainSemanticTile,
     coverage: TerrainBuiltUpCoverage,
-    from?: { address: TerrainPyramidTileAddress; grid: TerrainShareGrid },
+    from?: { address: TerrainPyramidTileAddress; grid: TerrainShareGrid; cells: Uint8Array },
   ): TerrainSemanticTile;
   /**
    * In place of `attach`, derive the tile from its whole document (cover-client.ts, whose outlines
@@ -89,7 +91,14 @@ export function createBuiltUpTileEnricher(
       label: 'built-up',
       hashKey: 'builtUp',
       decode: (grid) => decodeBuiltUpGrid(grid as TerrainBuiltUpGrid),
-      attach: (tile, coverage) => withTerrainBuiltUp(tile, coverage),
+      attach: (tile, coverage, from) =>
+        withTerrainBuiltUp(tile, {
+          ...coverage,
+          surroundings:
+            from === undefined
+              ? { size: 1, values: [0, 0, 0, 0] }
+              : terrainBuiltUpSurroundings(from.address, from.grid, from.cells),
+        }),
     },
     source,
     baseUrl,
@@ -253,7 +262,8 @@ export function createTerrainShareGridTileEnricher(
           loaded === undefined
             ? emptyTerrainBuiltUpCoverage(source)
             : terrainBuiltUpCoverage(address, loaded.grid, loaded.cells);
-        const from = loaded === undefined ? undefined : { address, grid: loaded.grid };
+        const from =
+          loaded === undefined ? undefined : { address, grid: loaded.grid, cells: loaded.cells };
         if (coverage !== undefined) enriched = kind.attach?.(tile, coverage, from) ?? tile;
       }
       if (enriched === tile) return tile;

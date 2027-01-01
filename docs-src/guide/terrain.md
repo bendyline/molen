@@ -960,8 +960,14 @@ is built there, so a release need only hold tiles with something built; outside 
 when a download fails, a tile carries no evidence and readers behave as they do without a grid.
 Pick a level and a power-of-two resolution whose cells nest in the terrain tiles (level 11 with
 128 cells makes each cell a zoom-18 tile): a cell cut by a tile edge is compared with only part of
-its footprints. The grid is an observation, not a rendering recipe; worldgen's building infill is
-its reader (see [worldgen](worldgen.md)). Name the dataset's license in `attribution`. A release
+its footprints. A tile's `builtUp` also says how built up the country round it is: `surroundings`
+(`size`, and `(size + 1)²` `values`) is a lattice over the tile, corner to corner, of the mean
+share over the 2.5 km square centered on each point, which tiles sharing an edge agree on. It is
+computed from one document (`terrainBuiltUpSurroundings`), so a point near the document's own edge
+averages only the part of its square inside it, and tiles on either side of that edge can differ a little.
+The grid is an observation, not a rendering recipe; worldgen's building infill (see
+[worldgen](worldgen.md)) and the widths of country roads (see
+[Street widths](surface-rendering.md#street-widths)) are its readers. Name the dataset's license in `attribution`. A release
 of separate areas (a few cities, for development) lists them as `areas`, an array of boxes in
 place of `bounds`: a tile is covered when it overlaps any of them.
 

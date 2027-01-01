@@ -76,6 +76,7 @@ export {
   type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
+  terrainBuiltUpSurroundings,
   withTerrainBuiltUp,
 } from './built-up-grid';
 export {
@@ -375,8 +376,10 @@ export {
 export {
   TERRAIN_STREET_WIDTHS,
   TERRAIN_STREET_WIDTHS_NORTH_AMERICA,
+  type TerrainRoadSettingRow,
   type TerrainStreetWidthRow,
   type TerrainStreetWidths,
+  terrainRoadSettingRows,
   terrainStreetWidthRows,
 } from './street-widths';
 export {
