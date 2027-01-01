@@ -10,7 +10,7 @@ export const site = {
   anchor: [-54.56159,-25.5887148],
   heading: 59.088,
   description: 'Tancredo Neves Bridge: a haunched concrete box girder cantilevered from two tall piers over the Iguazu gorge, white barriers, a green rail and tall lamps on both sides. Only the deck was photographed: pier places (a 214 m middle span), girder depths and the side supports are estimates.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -370,7 +370,8 @@ const design = {
       near: 1
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1.8, 0.004, -0.000008], foot: -78, top: -10 }
 };
 
 export const surfaces = landmarkSurfaces(design);

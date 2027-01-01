@@ -10,7 +10,7 @@
     "longitude": -9.11375061,
     "latitude": 38.72465137
   },
-  "visualBrief": "The National Tile Museum in the former Madre de Deus convent in Lisbon: low whitewashed ranges under clay tile roofs round a cloister, with the taller church along the street and its carved Manueline stone doorway.",
+  "visualBrief": "The National Tile Museum in the Madre de Deus convent, Lisbon: the tall white church front with a crested parapet, pinnacles and a carved Manueline portal, the square stone bell tower beside the ochre convent wing, and tile-roofed ranges round the cloister behind.",
   "referencePages": [
     "https://qualla.com/a/national-museum-of-the-azulejo-wp",
     "https://www.openstreetmap.org/way/1451054089",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.15,
+    "errorMeters": 2.13,
     "module": "content/worldgen/source/places/ey/eyc/national_museum_of_the_azulejo/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.94
+        "errorMeters": 0.87
       },
       "street": {
         "export": "street",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.22
+        "errorMeters": 0.26
       },
       "closeup": {
         "export": "closeup",
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -27.2383975982666,
+      -28.2722225189209,
       -0.8999999761581421,
-      -38.45000076293945
+      -38.521514892578125
     ],
     "max": [
       22.569660186767578,
-      14.337282180786133,
+      23.25,
       7.987434387207031
     ]
   },
   "size": [
-    49.80805778503418,
-    15.237282156944275,
-    46.437435150146484
+    50.84188270568848,
+    24.149999976158142,
+    46.508949279785156
   ],
   "mesh": {
-    "triangles": 25196,
-    "vertices": 50724,
-    "materials": 7,
-    "bytes": 2132700,
-    "sha256": "sha256:1680eddff3177ff792883577d1338f9b183f12f8a73be016601dfe6690de2e24"
+    "triangles": 57592,
+    "vertices": 115378,
+    "materials": 8,
+    "bytes": 4849452,
+    "sha256": "sha256:f4cdc4ae7c112847dc4a25adde60258196a016196d02fb8fd392d7ab3a28e41b"
   },
   "sharedSurfaces": [
     {
@@ -394,12 +394,17 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -428,42 +433,42 @@
     {
       "name": "overview",
       "position": [
-        17.93,
-        35.91,
-        47.13
+        7.36,
+        24.11,
+        57.36
       ],
       "lookAt": [
-        -2.33,
-        6.72,
-        -15.23
+        -2.85,
+        11.18,
+        -15.27
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -22.85,
-        18.24,
-        54.58
+        -35.56,
+        22.84,
+        50.69
       ],
       "lookAt": [
-        -2.33,
-        6.72,
-        -15.23
+        -2.85,
+        11.18,
+        -15.27
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        35.46,
-        70.81,
-        28.37
+        29.44,
+        80.96,
+        38.64
       ],
       "lookAt": [
-        -2.33,
-        6.72,
-        -15.23
+        -2.85,
+        11.18,
+        -15.27
       ],
       "fov": 50
     }
@@ -473,11 +478,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -2.334368769704378,
-        6.718640977154693,
-        -15.231282917258655
+        -2.851281444377948,
+        11.175,
+        -15.267041003347915
       ]
     },
-    "cameraYaw": 0.1141592653589793
+    "cameraYaw": -0.06037365984045365
   }
 }

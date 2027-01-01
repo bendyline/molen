@@ -17,7 +17,7 @@ export const site = {
 const plan = { outlines: [], parts: [] };
 
 const design = {
-  front: 7,
+  front: 3,
   tone: { wall: '8a4e3e', trim: 'e6e2d6', roof: '4f545c', base: '5c463e', door: '3a2a22', glass: '39444e' },
   mat: { wall: 'brick', roof: 'tile_ceramic' },
   masses: [
@@ -29,42 +29,69 @@ const design = {
         style: 'arched',
         bay: 3.6,
         w: 1.5,
-        h: 0.72,
-        sillAt: 0.18,
-        surround: 'arch',
+        h: 0.6,
+        sillAt: 0.26,
+        surround: 'none',
         lights: [3,4],
         trim: 'e6e2d6',
         frame: 'f0eee6'
       },
       faces: {
+        "0": 'blank',
         "1": {
           style: 'arched',
           bay: 3.6,
           w: 1.5,
-          h: 0.72,
-          sillAt: 0.18,
-          surround: 'arch',
+          h: 0.6,
+          sillAt: 0.26,
+          surround: 'none',
           lights: [3,4],
           trim: 'e6e2d6',
           frame: 'f0eee6',
           n: 5
         },
+        "2": {
+          style: 'arched',
+          bay: 3.6,
+          w: 1.5,
+          h: 0.6,
+          sillAt: 0.26,
+          surround: 'none',
+          lights: [3,4],
+          trim: 'e6e2d6',
+          frame: 'f0eee6',
+          n: 1
+        },
+        "3": 'blank',
+        "4": {
+          style: 'arched',
+          bay: 3.6,
+          w: 1.5,
+          h: 0.6,
+          sillAt: 0.26,
+          surround: 'none',
+          lights: [3,4],
+          trim: 'e6e2d6',
+          frame: 'f0eee6',
+          n: 1
+        },
         "5": {
           style: 'arched',
           bay: 3.6,
           w: 1.5,
-          h: 0.72,
-          sillAt: 0.18,
-          surround: 'arch',
+          h: 0.6,
+          sillAt: 0.26,
+          surround: 'none',
           lights: [3,4],
           trim: 'e6e2d6',
           frame: 'f0eee6',
           n: 5
         }
       },
+      pilasters: { bay: 4.1, w: 0.75, d: 0.28, caps: false, color: '854a3b' },
       base: { h: 0.6 },
       cornice: 'simple',
-      corniceColor: 'e6e2d6',
+      corniceColor: '6d4034',
       roof: { type: 'hip', pitch: 47, over: 0.35 }
     }
   ],
@@ -83,7 +110,7 @@ const design = {
       topColor: '4f545c',
       finial: 'vane'
     },
-    { t: 'portal', mass: 0, edge: 1, x: 18.3, w: 2.4, h: 3.4, d: 0.35, doorW: 1.4, doorH: 2.8, rise: 0.8 }
+    { t: 'door', mass: 0, edge: 3, w: 1.7, h: 3.1, head: 'round', surround: 'arch', trim: 'e6e2d6' }
   ],
   bury: 0.9
 };

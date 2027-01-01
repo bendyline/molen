@@ -32,7 +32,16 @@ const design = {
       of: 'plan',
       h: 6.8,
       floors: 1,
-      face: { style: 'arched', bay: 3.4, w: 1.5, h: 0.62, sillAt: 0.2, surround: 'arch', glass: '6a3028' },
+      face: {
+        style: 'arched',
+        bay: 3.4,
+        w: 1.5,
+        h: 0.62,
+        sillAt: 0.2,
+        surround: 'arch',
+        glass: '6a3028',
+        shutters: { color: '7a4232', kind: 'louvre' }
+      },
       base: { h: 1.1 },
       courses: true,
       cornice: 'classical',

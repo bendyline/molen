@@ -1,11 +1,7 @@
 # Avebury
 
-Interpretive outer and two inner sarsen circles with interrupted sections of bank. Stones and gaps indicate the prehistoric plan.
+Standing sarsen stones of the Avebury henge: the outer ring inside the ditch and parts of the two inner circles, each stone rough and different. The bank and ditch are left to the terrain.
 
-Qualla avebury-wp. 44 Wikidata sitelinks
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/avebury/models/generate.mjs`, then import and rebuild runtime levels with `--ids=avebury`.
-
-## Exterior revision
-
-Low curved green embankment, interrupted at paths, with subtle darker inner slopes near the circles. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gc/gcn/avebury/models/generate.mjs`, then import and rebuild runtime levels with `--ids=avebury`.

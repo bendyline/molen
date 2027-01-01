@@ -7,24 +7,14 @@ import {
 export const site = {
   id: 'cimpe_castle',
   title: 'Çimpe Castle',
-  anchor: [27.0113297,40.6444473],
-  heading: 12,
+  anchor: [26.7342,40.4965],
+  heading: 0,
   description: 'The exposed stretch of Cimpe Castle on the Gallipoli shore: low broken courses of rough masonry backed by an earth bank.',
-  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
-const plan = {
-  outlines: [],
-  parts: [],
-  ground: {
-    x: -15,
-    z: -9.4,
-    step: 6,
-    nx: 7,
-    h: [-9,-7.3,-5.8,-4.5,-3.3,-2.5,-1.7,-5.7,-4,-2.5,-1.2,0,0.8,1.6,-2.5,-0.8,0.7,1.8,3,3.6,4.2,0.4,1.9,3.4,4.5,5.6,6.3,6.8]
-  }
-};
+const plan = { outlines: [], parts: [] };
 
 const design = {
   tone: { wall: '93866f', base: '85795f' },

@@ -83,8 +83,8 @@ const design = {
     { t: 'box', at: [-11,16.6,1.75], size: [3.4,0.35,3.4], color: '2c2f33' },
     { t: 'turned', at: [-11,1.75], slot: 'roof', color: '2c2f33', n: 4, layers: [[16.900000000000002,2],[17.9,0.1]] },
     { t: 'turned', at: [2,-5], slot: 'trim', color: '2b2c2e', n: 12, layers: [[0,0.85],[19,0.85],[19.05,1],[19.5,1]] },
-    { t: 'sign', at: [27.1,-6.95], deg: 7, y: 4.4, h: 0.65, text: 'GLEN GARIOCH', color: '2a2422', board: 'd8d2c4' },
-    { t: 'window', at: [27.05,-6.98], deg: 7, y: 1.2, w: 3.6, h: 2.6, lights: [4,3] },
+    { t: 'sign', at: [27.1,-6.95], deg: -7.5, y: 4.4, h: 0.65, text: 'GLEN GARIOCH', color: '2a2422', board: 'd8d2c4' },
+    { t: 'window', at: [27.05,-6.98], deg: -7.5, y: 1.2, w: 3.6, h: 2.6, lights: [4,3] },
     { t: 'door', mass: 0, edge: 0, u: 0.35, w: 1.6, h: 2.5 }
   ],
   bury: 0.9

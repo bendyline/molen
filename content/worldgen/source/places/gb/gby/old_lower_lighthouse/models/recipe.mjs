@@ -30,7 +30,7 @@ const design = {
       roof: { type: 'gable', pitch: 40, over: 0.2, verge: 'coped' }
     },
     {
-      of: { rect: [4.6,-2.4,4.6,6,-22] },
+      of: { rect: [4.6,-2.4,4.6,6,22] },
       h: 4,
       floors: 1,
       face: { style: 'cottage', bay: 2.4, w: 0.9, h: 0.45, lights: [2,2], surround: 'none' },

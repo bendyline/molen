@@ -1,11 +1,7 @@
 # Susendal Church
 
-Susendal Church — log sanctuary with steep dark roof, low side wing and entrance belfry.
+Log church of golden-brown timber with steep slate roofs, a porch on posts at the gable and a square wooden tower with a dark pointed spire.
 
-Qualla susendal-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u7/u79/susendal_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=susendal_church`.
-
-## Exterior revision
-
-Red wooden siding, crisp white corner boards and rectangular white muntin grids, plus a low shingled tower cap over a projecting porch. Outer profile and visible material contrasts follow the cited view. Existing mapped site controls are retained. Unseen faces repeat the bay spacing, roof and trim dimensions derive from the nave width and wall height, and unmeasured projections and roof colors are estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u7/u79/susendal_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=susendal_church`.

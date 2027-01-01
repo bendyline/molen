@@ -1,11 +1,7 @@
 # Chung Li-ho Museum
 
-Chung Li-ho Museum — 2-level study with shrine.
+A two-storey cream museum with a deep balcony behind a glass railing over the wide glazed entrance, grey louvred windows and a thin projecting roof edge.
 
-Qualla chung-li-ho-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/chung_li_ho_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chung_li_ho_museum`.
-
-## Exterior revision
-
-Two cream-colored levels with a deep projecting upper balcony, horizontal fascia and wide dark glazed entry below. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/chung_li_ho_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=chung_li_ho_museum`.

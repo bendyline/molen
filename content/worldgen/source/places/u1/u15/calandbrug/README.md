@@ -1,6 +1,6 @@
 # Calandbrug
 
-Calandbrug over the Caland canal in the port of Rotterdam: a broad road and rail bridge with blue warren trusses, its middle span lifting between four tall concrete towers joined in pairs by steel beams, with a blue control cabin on one tower. The 80 m lift span, truss heights and pier places are estimates; the span is shown down.
+Calandbrug over the Caland canal in the port of Rotterdam: a broad road and rail bridge with two blue warren trusses, its middle span lifting between four tall concrete towers joined in pairs by steel beams, with a blue control cabin round one tower. The places and heights of deck, trusses and towers follow the open Dutch aerial photograph and height survey; the pier places are estimates and the span is shown down.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

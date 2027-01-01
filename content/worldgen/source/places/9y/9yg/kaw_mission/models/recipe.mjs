@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'kaw_mission',
   title: 'Kaw Mission',
-  anchor: [-96.4939,38.6658],
-  heading: 28,
+  anchor: [-96.4939587,38.6659437],
+  heading: 0.593412,
   description: 'A two-storey limestone mission school with tall stone chimneys at the gable ends and a white columned porch on one end.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -22,7 +22,7 @@ const design = {
   mat: { wall: 'stone_limestone', roof: 'shingle_cedar', trim: 'wood_painted_lap' },
   masses: [
     {
-      of: { ring: [[-7.2,4.4],[7.2,4.4],[7.2,-4.4],[-7.2,-4.4]] },
+      of: { ring: [[-7.2,4.9],[7.2,4.9],[7.2,-4.9],[-7.2,-4.9]] },
       h: 6,
       floors: 2,
       face: { bay: 2.8, w: 1, h: 0.55, lights: [2,3], surround: 'flat' },
@@ -32,7 +32,7 @@ const design = {
       roof: { type: 'gable', pitch: 36, dir: 0, over: 0.35 }
     },
     {
-      of: { ring: [[2,-4.4],[7.2,-4.4],[7.2,-10],[2,-10]] },
+      of: { ring: [[2,-4.9],[7.2,-4.9],[7.2,-10],[2,-10]] },
       h: 2.9,
       y: 0.02,
       floors: 1,
@@ -43,10 +43,15 @@ const design = {
   ],
   parts: [
     { t: 'veranda', mass: 0, edge: 3, depth: 3, h: 3.1, bay: 2.7, r: 0.2, roofColor: '7c4a3e', rise: 0.9 },
-    { t: 'portico', mass: 0, edge: 0, w: 2.2, depth: 1.2, h: 3, n: 2, r: 0.12, ped: 0.8, back: 0.4 },
-    { t: 'door', mass: 0, edge: 0, w: 1.2, h: 2.4 },
+    { t: 'portico', mass: 0, edge: 0, u: 0.7, w: 2.2, depth: 1.2, h: 3, n: 2, r: 0.12, ped: 0.8, back: 0.4 },
+    { t: 'door', mass: 0, edge: 0, u: 0.7, w: 1.2, h: 2.4 },
     { t: 'window', mass: 0, edge: 3, y: 7, w: 0.8, h: 1.1, surround: 'flat' },
-    { t: 'chimneys', at: [[-6.6,0,11.4,0.9,1.5],[6.6,0,11.4,0.9,1.5]], color: 'b9ad93', pots: false }
+    {
+      t: 'chimneys',
+      at: [[-6.75,-2.1,11.4,1,1.5],[-6.75,2.1,11.4,1,1.5],[6.75,-2.1,11.4,1,1.5],[6.75,2.1,11.4,1,1.5]],
+      color: 'b9ad93',
+      pots: false
+    }
   ],
   bury: 0.9
 };

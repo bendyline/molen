@@ -147,7 +147,12 @@ const design = {
       roof: { type: 'flat', parapet: 0.55, crenel: { w: 0.6, gap: 0.5, h: 0.75, style: 'pointed' } }
     }
   ],
-  parts: [{"t":"door","at":[-13,19.95],"deg":0,"w":1.4,"h":2.4,"head":"round","color":"2a1d12"}],
+  parts: [
+    { t: 'wall', path: [[19.6,-16],[17.43,-9]], h: 10.2, thick: 0.3, color: 'ab9270' },
+    { t: 'wall', path: [[17.43,-9],[15.88,-4]], h: 9.75, thick: 0.3, color: 'ab9270' },
+    { t: 'wall', path: [[15.88,-4],[14.18,1.5]], h: 9.4, thick: 0.3, color: 'ab9270' },
+    { t: 'door', at: [-13,19.95], deg: 0, w: 1.4, h: 2.4, head: 'round', color: '2a1d12' }
+  ],
   bury: 0.9
 };
 

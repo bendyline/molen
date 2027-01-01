@@ -1,6 +1,6 @@
 # Omni La Costa Resort & Spa
 
-The main hotel range of the Omni La Costa resort in Carlsbad: white stucco wings of three storeys round a garden court, dark-framed windows, arched ground-floor doors and low red tile hip roofs.
+The main hotel range of the Omni La Costa resort in Carlsbad: white stucco wings under low red tile hip roofs round a garden court with a pool, with dark-framed windows and arched doors on the ground floor.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

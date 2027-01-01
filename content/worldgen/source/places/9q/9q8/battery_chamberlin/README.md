@@ -1,6 +1,6 @@
 # Battery Chamberlin
 
-Battery Chamberlin above Baker Beach in the Presidio: a low concrete coast battery with four round gun platforms facing the sea, curved parapets and one six-inch gun in the western position.
+Battery Chamberlin above Baker Beach in the Presidio: a low concrete coast battery whose four round gun platforms rise in white-walled steps with black and yellow stairs behind curved parapets, with one six-inch gun in the western position.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

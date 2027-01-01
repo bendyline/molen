@@ -1,7 +1,7 @@
 # Leila's Hair Museum
 
-Leila's Hair Museum in Independence, United States. Light single-storey shop with shallow gable, broad glazed front and red lower trim in the museum years.
+Single-storey shop building with a wide low white front gable, a band of dark display windows between brick piers and a rough stone pier.
 
-Qualla leila-s-hair-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/leila_s_hair_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leila_s_hair_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yu/leila_s_hair_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=leila_s_hair_museum`.

@@ -25,7 +25,17 @@ const design = {
       of: { rect: [0,-1.3,16,12.8,0] },
       h: 7.3,
       floors: 2,
-      face: { style: 'georgian', bay: 3, w: 1.05, h: 0.6, sillAt: 0.16, surround: 'flat', frame: 'f2eee0', trim: '2a2a28' },
+      face: {
+        style: 'georgian',
+        bay: 3,
+        w: 1.05,
+        h: 0.6,
+        sillAt: 0.16,
+        surround: 'flat',
+        frame: 'f2eee0',
+        trim: '2a2a28',
+        shutters: { color: '24272b', kind: 'louvre' }
+      },
       base: { h: 0.9 },
       roof: { type: 'none' }
     },

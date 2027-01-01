@@ -1,7 +1,7 @@
 # Miniatures Museum of Taiwan
 
-Miniatures Museum of Taiwan in Taipei, Taiwan. Pale pink commercial tower with a vertical recessed dark bay, bands of dark blue punched windows and tall glazed base.
+A pale pink granite office tower with a regular grid of small blue windows, stacked dark balconies on the south side and a tall red-brown stone base; the museum of miniatures is inside it.
 
-Qualla miniatures-museum-of-taiwan-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/miniatures_museum_of_taiwan/models/generate.mjs`, then import and rebuild runtime levels with `--ids=miniatures_museum_of_taiwan`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/miniatures_museum_of_taiwan/models/generate.mjs`, then import and rebuild runtime levels with `--ids=miniatures_museum_of_taiwan`.

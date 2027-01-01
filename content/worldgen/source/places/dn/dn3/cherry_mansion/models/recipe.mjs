@@ -39,7 +39,7 @@ const design = {
       of: 'plan',
       h: 7.2,
       floors: 2,
-      face: { style: 'georgian', bay: 3, w: 1.05, h: 0.6, surround: 'none' },
+      face: { style: 'georgian', bay: 3, w: 1.05, h: 0.6, surround: 'none', shutters: { color: '24272b', kind: 'louvre' } },
       base: { h: 0.8, out: 0.08 },
       cornice: 'classical',
       roof: { type: 'hip', pitch: 33, over: 0.45, top: 10.2 }

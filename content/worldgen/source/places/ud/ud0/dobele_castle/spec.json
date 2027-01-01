@@ -10,7 +10,7 @@
     "longitude": 23.272806,
     "latitude": 56.6222698
   },
-  "visualBrief": "The ruined Livonian Order castle at Dobele, on a mound by the Berze River: long broken fieldstone curtain walls and the tall shell of the chapel with its brick window jambs.",
+  "visualBrief": "The ruined Livonian Order castle at Dobele: the tall roofless chapel of brown fieldstone and red brick with arched openings, a small brick turret with a dark pointed roof at its west end and a glazed arch at the east, and long broken walls with rows of openings running south round the court.",
   "referencePages": [
     "https://qualla.com/a/dobele-castle-wp",
     "https://www.openstreetmap.org/way/785600522",
@@ -34,7 +34,7 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "stone_drywall",
+        "graph": "slate",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -52,13 +52,13 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone_raw",
+        "graph": "brick",
         "roughness": 0.8,
         "metallic": 0
       },
       "block": {
         "slot": "trim",
-        "graph": "stone_drywall",
+        "graph": "brick",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 2.12,
     "module": "content/worldgen/source/places/ud/ud0/dobele_castle/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -120,7 +120,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "stone_drywall",
+            "graph": "slate",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -138,13 +138,13 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "brick",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_drywall",
+            "graph": "brick",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.42
+        "errorMeters": 1.2
       },
       "street": {
         "export": "street",
@@ -204,7 +204,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "stone_drywall",
+            "graph": "slate",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -222,13 +222,13 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "brick",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_drywall",
+            "graph": "brick",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.19
+        "errorMeters": 0.22
       },
       "closeup": {
         "export": "closeup",
@@ -288,7 +288,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "stone_drywall",
+            "graph": "slate",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -306,13 +306,13 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "brick",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_drywall",
+            "graph": "brick",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -365,32 +365,52 @@
   },
   "actualBounds": {
     "min": [
-      -18.299999237060547,
-      -5.70845365524292,
-      -63.80202865600586
+      -20.100000381469727,
+      -5.525057792663574,
+      -63.814910888671875
     ],
     "max": [
-      16.127161026000977,
-      11.99155044555664,
-      94.6991958618164
+      16.112382888793945,
+      18.3799991607666,
+      94.77153015136719
     ]
   },
   "size": [
-    34.42716026306152,
-    17.70000410079956,
-    158.50122451782227
+    36.21238327026367,
+    23.905056953430176,
+    158.58644104003906
   ],
   "mesh": {
-    "triangles": 1172,
-    "vertices": 2510,
-    "materials": 1,
-    "bytes": 105932,
-    "sha256": "sha256:d94224f897f753fdab4a9b2c99cd6c6435fedfaebb264e193783bf04916a4ce2"
+    "triangles": 23470,
+    "vertices": 46940,
+    "materials": 5,
+    "bytes": 1974804,
+    "sha256": "sha256:c50ee65d7fcf8824d2cb2b65ef1b4e552a1ce41b37bc5908db88be505d355b63"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.storefront",
+      "slot": "window",
       "uv": "repeats"
     }
   ],
@@ -398,42 +418,42 @@
     {
       "name": "overview",
       "position": [
-        95.06,
-        72.67,
-        -107.62
+        -52.24,
+        65.61,
+        170.13
       ],
       "lookAt": [
-        -1.09,
-        3.14,
-        15.45
+        -1.99,
+        6.43,
+        15.48
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        164.08,
-        30.59,
-        -37.02
+        -139.66,
+        33.96,
+        121.58
       ],
       "lookAt": [
-        -1.09,
-        3.14,
-        15.45
+        -1.99,
+        6.43,
+        15.48
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        32.21,
-        145.28,
-        -108.12
+        9.28,
+        152.45,
+        146.48
       ],
       "lookAt": [
-        -1.09,
-        3.14,
-        15.45
+        -1.99,
+        6.43,
+        15.48
       ],
       "fov": 50
     }
@@ -443,11 +463,11 @@
     "scale": 2,
     "focus": {
       "center": [
-        -1.0864197769040977,
-        3.141548483907064,
-        15.448584648529724
+        -1.9938087331615257,
+        6.427471020408163,
+        15.47830880396674
       ]
     },
-    "cameraYaw": 2.2783675378319477
+    "cameraYaw": -0.5141592653589793
   }
 }

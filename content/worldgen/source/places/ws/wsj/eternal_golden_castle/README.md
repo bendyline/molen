@@ -1,7 +1,7 @@
 # Eternal Golden Castle
 
-Eternal Golden Castle. Low red brick angled perimeter ringing open court. Arched access on bridge alignment.
+The Eternal Golden Castle in Tainan: a square moated battery with four pointed corner bastions, grassed ramparts with brick footings, a red brick gate tunnel with a name tablet and a white stone bridge over the moat.
 
-Qualla eternal-golden-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/eternal_golden_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=eternal_golden_castle`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsj/eternal_golden_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=eternal_golden_castle`.

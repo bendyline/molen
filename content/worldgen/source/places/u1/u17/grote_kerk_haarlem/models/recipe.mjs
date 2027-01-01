@@ -452,10 +452,10 @@ const design = {
       layers: [[62,1.6],[66,1.4],[66.4,2],[68,1.5],[70,0.5],[71.5,1],[73,0.35],[77,0.06]]
     },
     { t: 'finial', at: [0,-6.5], y: 77, kind: 'vane', h: 2.6 },
-    { t: 'clock', at: [4.75,-6.5], deg: -90, y: 40.6, r: 1.5 },
-    { t: 'clock', at: [2.9085361479749637e-16,-1.75], deg: 0, y: 40.6, r: 1.5 },
-    { t: 'clock', at: [-4.75,-6.499999999999999], deg: 90, y: 40.6, r: 1.5 },
-    { t: 'clock', at: [-8.725608443924891e-16,-11.25], deg: 180, y: 40.6, r: 1.5 },
+    { t: 'clock', at: [5.19,-6.5], deg: -90, y: 40.6, r: 1.5 },
+    { t: 'clock', at: [0,-1.31], deg: 0, y: 40.6, r: 1.5 },
+    { t: 'clock', at: [-5.19,-6.5], deg: 90, y: 40.6, r: 1.5 },
+    { t: 'clock', at: [0,-11.69], deg: 180, y: 40.6, r: 1.5 },
     { t: 'window', at: [0,54.8], deg: 0, y: 10, w: 8.6, h: 16, head: 'pointed', lights: [7,3], trim: 'c2b095' },
     { t: 'door', at: [0,54.82], deg: 0, w: 3, h: 5.4, head: 'pointed', surround: 'arch' },
     {
@@ -1211,7 +1211,7 @@ const design = {
       color: 'c2b095'
     }
   ],
-  bury: 1.42
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

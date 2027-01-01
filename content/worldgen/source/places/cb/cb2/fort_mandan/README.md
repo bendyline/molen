@@ -1,6 +1,6 @@
 # Fort Mandan
 
-The rebuilt Fort Mandan of Lewis and Clark: a triangular stockade of tall weathered upright logs with pointed tops, a wide gate in the west side and low log huts inside.
+The rebuilt Fort Mandan of Lewis and Clark: a triangular stockade of upright logs with pointed tops and a wide gate, inside it low log huts whose plank roofs rise to the outer wall, with timber chimneys, around a small yard with a flagpole.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

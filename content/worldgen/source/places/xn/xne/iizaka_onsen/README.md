@@ -1,6 +1,6 @@
 # Iizaka Onsen
 
-Sabako-yu, the wooden public bathhouse at the heart of the Iizaka hot spring town: timber and plaster walls under a grey tiled hip-and-gable roof with a raised vent roof on top and a curtained entrance. Its form here is estimated.
+Sabako-yu, the wooden public bathhouse at the heart of the Iizaka hot spring town: timber and plaster walls under one long gabled roof of gray tiles with a raised vent roof along its ridge.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

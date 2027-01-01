@@ -18,14 +18,15 @@ const plan = { outlines: [], parts: [] };
 
 const design = {
   cornice: 'none',
+  ground: false,
   tone: { base: '8f8172', wall: '8f8172', trim: 'b9b3a6' },
   mat: { base: 'stone_granite', wall: 'stone_granite', trim: 'concrete_plain' },
-  profile: [[-122.485,0,0],[-107,0,0],[0,0.9,0],[107,0,0],[122.485,0,0]],
+  profile: [[-122.485,0,0],[-112,0,0],[-5,0.9,0],[102,0,0],[122.485,0,0]],
   masses: [],
   parts: [
     {
       t: 'deck',
-      path: [[-122.485,0,0],[-107,0,0],[0,0.9,0],[107,0,0],[122.485,0,0]],
+      path: [[-122.485,0,0],[-112,0,0],[-5,0.9,0],[102,0,0],[122.485,0,0]],
       w: 9.4,
       thick: 0.35,
       walk: 1.7,
@@ -39,29 +40,29 @@ const design = {
     },
     {
       t: 'cable',
-      from: [-107,22.3,-3.1],
-      to: [107,22.3,-3.1],
+      from: [-112,22.3,-3.1],
+      to: [102,22.3,-3.1],
       sag: 20.2,
       box: [0.5,1.1],
       color: 'c9c8c0',
       hang: { every: 2.65, y: [0.2,0.2], r: 0.035, color: 'c9c8c0' }
     },
-    { t: 'cable', from: [-107,22.3,-3.1], to: [-146,1,-3.1], box: [0.5,1.1], color: 'c9c8c0' },
-    { t: 'cable', from: [107,22.3,-3.1], to: [146,1,-3.1], box: [0.5,1.1], color: 'c9c8c0' },
+    { t: 'cable', from: [-112,22.3,-3.1], to: [-151,1,-3.1], box: [0.5,1.1], color: 'c9c8c0' },
+    { t: 'cable', from: [102,22.3,-3.1], to: [141,1,-3.1], box: [0.5,1.1], color: 'c9c8c0' },
     {
       t: 'cable',
-      from: [-107,22.3,3.1],
-      to: [107,22.3,3.1],
+      from: [-112,22.3,3.1],
+      to: [102,22.3,3.1],
       sag: 20.2,
       box: [0.5,1.1],
       color: 'c9c8c0',
       hang: { every: 2.65, y: [0.2,0.2], r: 0.035, color: 'c9c8c0' }
     },
-    { t: 'cable', from: [-107,22.3,3.1], to: [-146,1,3.1], box: [0.5,1.1], color: 'c9c8c0' },
-    { t: 'cable', from: [107,22.3,3.1], to: [146,1,3.1], box: [0.5,1.1], color: 'c9c8c0' },
+    { t: 'cable', from: [-112,22.3,3.1], to: [-151,1,3.1], box: [0.5,1.1], color: 'c9c8c0' },
+    { t: 'cable', from: [102,22.3,3.1], to: [141,1,3.1], box: [0.5,1.1], color: 'c9c8c0' },
     {
       t: 'archbridge',
-      at: [-107,0],
+      at: [-112,0],
       deg: 90,
       len: 11.6,
       w: 9.4,
@@ -74,7 +75,7 @@ const design = {
     },
     {
       t: 'archbridge',
-      at: [-107,0],
+      at: [-112,0],
       deg: 90,
       len: 10.4,
       w: 8.2,
@@ -85,12 +86,12 @@ const design = {
       ring: 0.5,
       deck: '8f8172'
     },
-    { t: 'box', at: [-107,21.6,0], size: [9.6,0.7,12], deg: 0, color: 'b9b3a6' },
-    { t: 'box', at: [-107,22.3,0], size: [8.4,2.2,10.4], deg: 0 },
-    { t: 'box', at: [-107,24.5,0], size: [10,0.8,12.2], deg: 0, color: 'b9b3a6' },
+    { t: 'box', at: [-112,21.6,0], size: [9.6,0.7,12], deg: 0, color: 'b9b3a6' },
+    { t: 'box', at: [-112,22.3,0], size: [8.4,2.2,10.4], deg: 0 },
+    { t: 'box', at: [-112,24.5,0], size: [10,0.8,12.2], deg: 0, color: 'b9b3a6' },
     {
       t: 'archbridge',
-      at: [107,0],
+      at: [102,0],
       deg: 90,
       len: 11.6,
       w: 9.4,
@@ -103,7 +104,7 @@ const design = {
     },
     {
       t: 'archbridge',
-      at: [107,0],
+      at: [102,0],
       deg: 90,
       len: 10.4,
       w: 8.2,
@@ -114,13 +115,13 @@ const design = {
       ring: 0.5,
       deck: '8f8172'
     },
-    { t: 'box', at: [107,21.6,0], size: [9.6,0.7,12], deg: 0, color: 'b9b3a6' },
-    { t: 'box', at: [107,22.3,0], size: [8.4,2.2,10.4], deg: 0 },
-    { t: 'box', at: [107,24.5,0], size: [10,0.8,12.2], deg: 0, color: 'b9b3a6' },
-    { t: 'box', at: [107,-26.6,0], size: [16,26,14], deg: 0, color: '8a5a48' },
-    { t: 'box', at: [-107,-30.6,0], size: [16,30,14], deg: 0, color: '8a5a48' }
+    { t: 'box', at: [102,21.6,0], size: [9.6,0.7,12], deg: 0, color: 'b9b3a6' },
+    { t: 'box', at: [102,22.3,0], size: [8.4,2.2,10.4], deg: 0 },
+    { t: 'box', at: [102,24.5,0], size: [10,0.8,12.2], deg: 0, color: 'b9b3a6' },
+    { t: 'box', at: [102,-26.6,0], size: [16,26,14], deg: 0, color: '8a5a48' },
+    { t: 'box', at: [-112,-30.6,0], size: [16,30,14], deg: 0, color: '8a5a48' }
   ],
-  bury: 2.5
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

@@ -10,7 +10,7 @@
     "longitude": -81.83387247,
     "latitude": 27.87444008
   },
-  "visualBrief": "A blocky concrete house wrapped in two tiers of porches on stout pillars, under a flat roof with a parapet.",
+  "visualBrief": "The Wonder House in Bartow, Florida, which the contractor Conrad Schuck built of concrete and stone from 1926: a tall house on a cross plan under red tile gables, with porches and open roof terraces in its corners.",
   "referencePages": [
     "https://qualla.com/a/wonderhouse-wp",
     "https://www.openstreetmap.org/way/673218593",
@@ -23,7 +23,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_drywall",
+        "graph": "stucco",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -35,7 +35,7 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
+        "graph": "tile_ceramic",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.52,
+    "errorMeters": 1.94,
     "module": "content/worldgen/source/places/dh/dhv/wonderhouse/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -109,7 +109,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -121,7 +121,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
+            "graph": "tile_ceramic",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -186,14 +186,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.63
+        "errorMeters": 0.85
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -205,7 +205,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
+            "graph": "tile_ceramic",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -270,14 +270,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.19
+        "errorMeters": 0.17
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -289,7 +289,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
+            "graph": "tile_ceramic",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -366,31 +366,31 @@
   },
   "actualBounds": {
     "min": [
-      -8.719046592712402,
+      -9.210000038146973,
       -0.8999999761581421,
-      -8.080594062805176
+      -10.214994430541992
     ],
     "max": [
-      8.759559631347656,
-      13.100000381469727,
-      10.048663139343262
+      9.454999923706055,
+      13.199999809265137,
+      12.100000381469727
     ]
   },
   "size": [
-    17.47860622406006,
-    14.000000357627869,
-    18.129257202148438
+    18.664999961853027,
+    14.099999785423279,
+    22.31499481201172
   ],
   "mesh": {
-    "triangles": 11810,
-    "vertices": 23816,
-    "materials": 6,
-    "bytes": 1002916,
-    "sha256": "sha256:229658aa69682f4a9b7c9dbc8db8e85d62279586eed7689911eafb522b8b6755"
+    "triangles": 13994,
+    "vertices": 28124,
+    "materials": 8,
+    "bytes": 1185104,
+    "sha256": "sha256:f1055e34a2932f8e55828963d177991e59dd59c7ff39c9c34537a042eda7da69"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -400,7 +400,17 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -410,7 +420,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -424,42 +434,42 @@
     {
       "name": "overview",
       "position": [
-        15.84,
-        15,
-        27.68
+        15.37,
+        21.64,
+        32.2
       ],
       "lookAt": [
-        0.02,
-        6.1,
-        0.98
+        0.12,
+        6.15,
+        0.94
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -1.88,
-        10.72,
-        30.09
+        -4.45,
+        11.12,
+        32.01
       ],
       "lookAt": [
-        0.02,
-        6.1,
-        0.98
+        0.12,
+        6.15,
+        0.94
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        20.62,
-        34.53,
-        16.19
+        21.62,
+        37.82,
+        19.68
       ],
       "lookAt": [
-        0.02,
-        6.1,
-        0.98
+        0.12,
+        6.15,
+        0.94
       ],
       "fov": 50
     }
@@ -469,11 +479,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.020256550525063588,
-        6.1000000000000005,
-        0.984034582895637
+        0.1225000000000005,
+        6.1499999999999995,
+        0.9425029447771625
       ]
     },
-    "cameraYaw": 0.334938716813914
+    "cameraYaw": 0.2537856055185257
   }
 }

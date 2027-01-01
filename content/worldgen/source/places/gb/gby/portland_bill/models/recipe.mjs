@@ -31,7 +31,7 @@ const plan = {
 
 const design = {
   front: 0,
-  bury: 2.5,
+  bury: 2,
   tone: {
     wall: 'f4f2ed',
     wall2: 'efece4',
@@ -220,7 +220,7 @@ const design = {
       size: [0.7,1.4,0.3],
       slot: 'glass',
       color: '4b575b',
-      deg: 150
+      deg: -150
     },
     {
       t: 'box',
@@ -229,7 +229,7 @@ const design = {
       size: [0.7,1.4,0.3],
       slot: 'glass',
       color: '4b575b',
-      deg: 330
+      deg: -330
     },
     {
       t: 'box',
@@ -238,7 +238,7 @@ const design = {
       size: [0.7,1.4,0.3],
       slot: 'glass',
       color: '4b575b',
-      deg: 150
+      deg: -150
     },
     {
       t: 'box',
@@ -247,7 +247,7 @@ const design = {
       size: [0.7,1.4,0.3],
       slot: 'glass',
       color: '4b575b',
-      deg: 330
+      deg: -330
     },
     {
       t: 'box',
@@ -267,7 +267,7 @@ const design = {
       color: '4b575b',
       deg: 330
     },
-    { t: 'chimneys', near: 1, at: [[-8.5,-11.5,10.4,1.4,0.8,39],[-15.8,-20,10.4,1.4,0.8,39]], color: 'efece4' },
+    { t: 'chimneys', near: 1, at: [[-8.5,-11.5,10.4,1.4,0.8,-39],[-15.8,-20,10.4,1.4,0.8,-39]], color: 'efece4' },
     { t: 'boxes', at: [[39.8,0,85.2,2.9,0.7,2.9,40]], slot: 'base', color: 'cfcbc0' },
     { t: 'obelisk', at: [39.8,85.2], w: 2.1, h: 7.2, slot: 'base', color: 'dcd8cd', deg: 40 }
   ]

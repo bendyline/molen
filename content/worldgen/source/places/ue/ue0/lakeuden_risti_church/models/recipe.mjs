@@ -1,173 +1,125 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Lakeuden Risti Church: Aalto's white church with a tapering plan and shallow green copper roof, rows of narrow slit windows, and a free-standing white cross-shaped bell tower with black slots.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "lakeuden_risti_church",
-  "title": "Lakeuden Risti Church",
-  "anchor": [
-    22.8453365,
-    62.786794
-  ],
-  "heading": 88,
-  "footprint": [
-    65,
-    57
-  ],
-  "description": "Lakeuden Risti Church — white modern nave with linear clerestory and a detached 65 m cross-shaped bell tower.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
+  id: 'lakeuden_risti_church',
+  title: 'Lakeuden Risti Church',
+  anchor: [22.8453365,62.786794],
+  heading: 88,
+  description: 'Aalto\'s white church with a tapering plan and shallow green copper roof, rows of narrow slit windows, and a free-standing white cross-shaped bell tower with black slots.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 2,
+  gutter: false,
+  tone: { wall: 'ecebe4', trim: 'd8d6cf', roof: '6f9484', base: '6b6a66', glass: '2b343a', door: '5b3f28', wall2: '6f9484' },
+  mat: { wall: 'plaster_lime', wall2: 'metal_copper', roof: 'metal_copper', trim: 'plaster_lime' },
+  masses: [
     {
-      "url": "https://qualla.com/a/lakeuden-risti-church-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "Alvar Aalto's 'Cross of the Plains' -- a Lutheran church in Seinajoki with a 65-meter bell tower shaped like a cross, the first building in what became Finland's most complete modernist civic center."
+      of: { ring: [[-9.2,-30.9],[1.1,-30.9],[17.3,29.8],[-8.6,30.6]] },
+      h: 15.6,
+      face: 'blank',
+      base: { h: 0.5, out: 0.1 },
+      cornice: 'band',
+      corniceColor: '6f9484',
+      roof: { type: 'gable', rise: 3.6, dir: 90, over: 0.4, verge: 'board', gableColor: '6f9484' }
     },
     {
-      "url": "https://www.openstreetmap.org/way/1072254808",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -30, -19, 32, 25 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
+      of: { rect: [-15.3,-23.7,12,14.4,0] },
+      h: 6,
+      face: { style: 'modern', bay: 3, w: 1.6, h: 0.5 },
+      roof: { type: 'flat', parapet: 0.5 },
+      y: 0.02
     }
   ],
-  "wikidata": "Q11874486"
+  parts: [
+    { t: 'box', at: [-3.4,12,30.4788], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [-2.1799999999999997,12,30.44098], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [-0.96,12,30.40316], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [0.26000000000000023,12,30.36534], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [1.48,12,30.32752], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [2.6999999999999997,12,30.2897], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [3.9200000000000004,12,30.25188], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [5.139999999999999,12,30.21406], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [6.359999999999999,12,30.17624], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [7.58,12,30.13842], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [8.799999999999999,12,30.1006], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [10.02,12,30.06278], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [11.24,12,30.02496], size: [0.55,2.3,0.14], deg: -1.8, slot: 'glass' },
+    { t: 'box', at: [3.9,0,30.35], size: [12.6,4.8,0.5], deg: -1.8, color: '3b332c', slot: 'door' },
+    {
+      t: 'box',
+      at: [-0.10000000000000009,0.1,30.784],
+      size: [3.2,3.7,0.16],
+      deg: -1.8,
+      color: '6a4a30',
+      slot: 'door',
+      near: 1
+    },
+    { t: 'box', at: [3.9,0.1,30.66], size: [3.2,3.7,0.16], deg: -1.8, color: '6a4a30', slot: 'door', near: 1 },
+    { t: 'box', at: [7.9,0.1,30.536], size: [3.2,3.7,0.16], deg: -1.8, color: '6a4a30', slot: 'door', near: 1 },
+    { t: 'box', at: [3.9,4.8,31.1], size: [14,0.45,2.2], deg: -1.8, color: 'ecebe4', slot: 'trim' },
+    { t: 'box', at: [-2.3000000000000003,0,32.0922], size: [0.35,4.8,0.35], color: '3b332c', slot: 'trim', near: 1 },
+    { t: 'box', at: [1.9,0,31.962], size: [0.35,4.8,0.35], color: '3b332c', slot: 'trim', near: 1 },
+    { t: 'box', at: [5.9,0,31.837999999999997], size: [0.35,4.8,0.35], color: '3b332c', slot: 'trim', near: 1 },
+    { t: 'box', at: [10.1,0,31.7078], size: [0.35,4.8,0.35], color: '3b332c', slot: 'trim', near: 1 },
+    { t: 'box', at: [2.304,3,-26.670999999999996], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [3.2436,3,-23.150399999999998], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [4.1832,3,-19.6298], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [5.122800000000001,3,-16.109199999999998], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [6.0624,3,-12.588599999999996], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [7.002000000000001,3,-9.067999999999994], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [7.941600000000001,3,-5.547399999999996], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [8.8812,3,-2.026799999999995], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [9.8208,3,1.4938000000000033], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [10.7604,3,5.0144000000000055], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [11.700000000000001,3,8.535000000000014], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [12.639599999999998,3,12.055600000000002], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [13.5792,3,15.576200000000004], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [14.5188,3,19.096800000000005], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [15.458400000000001,3,22.617400000000014], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [16.398,3,26.138], size: [0.75,9,0.2], deg: -105, slot: 'glass' },
+    { t: 'box', at: [-9.09478,3,-12], size: [0.2,8.5,0.8], slot: 'glass' },
+    { t: 'box', at: [-9.035979999999999,3,-6], size: [0.2,8.5,0.8], slot: 'glass' },
+    { t: 'box', at: [-8.977179999999999,3,0], size: [0.2,8.5,0.8], slot: 'glass' },
+    { t: 'box', at: [-8.918379999999999,3,6], size: [0.2,8.5,0.8], slot: 'glass' },
+    { t: 'box', at: [-8.85958,3,12], size: [0.2,8.5,0.8], slot: 'glass' },
+    { t: 'box', at: [-8.80078,3,18], size: [0.2,8.5,0.8], slot: 'glass' },
+    { t: 'box', at: [-30.3,0,-12.9], size: [5.2,60,6.4], color: 'ecebe4', slot: 'wall' },
+    { t: 'box', at: [-32,59.8,-15.2], size: [1.8,5.4,1.8], color: 'ecebe4', slot: 'wall' },
+    { t: 'box', at: [-28.6,59.8,-15.2], size: [1.8,5.4,1.8], color: 'ecebe4', slot: 'wall' },
+    { t: 'box', at: [-32,59.8,-10.600000000000001], size: [1.8,5.4,1.8], color: 'ecebe4', slot: 'wall' },
+    { t: 'box', at: [-28.6,59.8,-10.600000000000001], size: [1.8,5.4,1.8], color: 'ecebe4', slot: 'wall' },
+    { t: 'box', at: [-30.3,59.8,-12.9], size: [3.4,4.6,4.4], color: '23282a', slot: 'trim' },
+    { t: 'box', at: [-30.3,46,-12.9], size: [7.8,2.2,3], color: 'ecebe4', slot: 'wall' },
+    { t: 'box', at: [-30.3,46.3,-12.9], size: [2.6,1.6,9], color: 'ecebe4', slot: 'wall' },
+    { t: 'box', at: [-31.400000000000002,49.5,-16.12], size: [0.7,9,0.06], color: '23282a', slot: 'trim' },
+    { t: 'box', at: [-31.400000000000002,49.5,-9.68], size: [0.7,9,0.06], color: '23282a', slot: 'trim' },
+    { t: 'box', at: [-29.2,49.5,-16.12], size: [0.7,9,0.06], color: '23282a', slot: 'trim' },
+    { t: 'box', at: [-29.2,49.5,-9.68], size: [0.7,9,0.06], color: '23282a', slot: 'trim' },
+    { t: 'box', at: [-32.92,49.5,-14.3], size: [0.06,9,0.7], color: '23282a', slot: 'trim' },
+    { t: 'box', at: [-27.68,49.5,-14.3], size: [0.06,9,0.7], color: '23282a', slot: 'trim' },
+    { t: 'box', at: [-32.92,49.5,-11.5], size: [0.06,9,0.7], color: '23282a', slot: 'trim' },
+    { t: 'box', at: [-27.68,49.5,-11.5], size: [0.06,9,0.7], color: '23282a', slot: 'trim' },
+    { t: 'clock', at: [-30.3,-9.600000000000001], deg: 0, y: 36, r: 1.3, near: 1 },
+    { t: 'clock', at: [-27.6,-12.9], deg: -90, y: 36, r: 1.3, near: 1 },
+    { t: 'clock', at: [-33,-12.9], deg: 90, y: 36, r: 1.3, near: 1 },
+    { t: 'clock', at: [-30.3,-16.2], deg: 180, y: 36, r: 1.3, near: 1 }
+  ],
+  bury: 0.9
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "plaster_lime",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "slate",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
-};
-
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('45685d'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=32.5, b=28.5;
-  const points=[[-10,-24],[10,-24],[17,23],[-17,23]],floor=points.map(([x,z])=>[x,0,z]),roof=points.map(([x,z])=>[x,13-z*.085,z]);
-  for(let j=0;j<4;j++){
-    let k=(j+1)%4;
-    quad4(out,'wall',floor[j],roof[j],roof[k],floor[k],ivory);
-  }
-  quad4(out,'roof',...roof.slice().reverse(),slate);
-  quad4(out,'wall',...floor,ivory);
-  const x=-31,z=-10;
-  box('wall',x,z,3.2,1.23,0,65,ivory);box('wall',x,z,1.21,3.21,0,64.93,ivory);
-  box('trim',x,z,9,1.31,48,52,ivory);box('trim',x,z,1.3,8.86,48.07,51.93,ivory);
-  if(d){
-    for(let s of [-1,1])for(let j=-5;j<=5;j++)box('window',s*(13.57+j*.59),j*4,.46,1.07,7,10.24,glass);
-    for(let j=-5;j<=5;j++)box('door',j*2,23,.89,.26,0,4.428,shade);
-    for(let j=0;j<6;j++)box('door',x,z+1.3,1.981,.24,52.772+j*1.933,54.678+j*1.933,shade);
-  }
-
-hip(out,'roof',0,0,11.015,4.978,17.231,23.187,.079,23.086,slate);
-     if(d)for(let j=-4;j<=4;j++)box('window',j*1.643,23.141,.186,.081,8.184,10.927,shade);
-     for(let s of [-1,1])box('window',x+s*2.304,z+1.256,.573,.163,52.812,64.707,shade);
-
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

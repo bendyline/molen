@@ -10,7 +10,7 @@ export const site = {
   anchor: [80.99629027,7.00790372],
   heading: 27.84567,
   description: 'A small roofed footbridge of nearly black timber. Slender turned posts and baluster railings stand on two tree trunks, under a hipped tile roof with a scalloped yellow edge.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -484,7 +484,8 @@ const design = {
     },
     { t: 'boxes', color: '9a8c78', slot: 'base', at: [[-7.3,-11,0,1.5,10.15,2.6],[7.3,-11,0,1.5,10.15,2.6]] }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [2.55, 0.006663, 0], foot: -11, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

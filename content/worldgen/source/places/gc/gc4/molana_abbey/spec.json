@@ -10,7 +10,7 @@
     "longitude": -7.88431378,
     "latitude": 51.9979234
   },
-  "visualBrief": "The ruin of an abbey on an island in the River Blackwater in Ireland. Roofless rubble walls grown over with ivy still show the long church, with tall pointed windows in its choir, and the ranges round a square cloister.",
+  "visualBrief": "The ruin of Molana Abbey on the bank of the River Blackwater: roofless rubble walls hung with creeper. The choir keeps a wall of three tall pointed arches on one side and a row of narrow lancets on the other; the ranges round the square cloister stand lower.",
   "referencePages": [
     "https://qualla.com/a/molana-abbey-wp",
     "https://commons.wikimedia.org/wiki/File:Molana_Priory_Choir_View_N_2007_08_07.jpg",
@@ -34,15 +34,15 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "gravel",
+        "graph": "slate",
         "roughness": 0.8,
         "metallic": 0
       },
       "roof2": {
         "slot": "roof",
-        "graph": "thatch",
+        "graph": "metal_painted",
         "roughness": 0.6,
-        "metallic": 0
+        "metallic": 0.2
       },
       "flat": {
         "slot": "roof",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.9,
     "module": "content/worldgen/source/places/gc/gc4/molana_abbey/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -120,15 +120,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "gravel",
+            "graph": "slate",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "thatch",
+            "graph": "metal_painted",
             "roughness": 0.6,
-            "metallic": 0
+            "metallic": 0.2
           },
           "flat": {
             "slot": "roof",
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.4
+        "errorMeters": 0.84
       },
       "street": {
         "export": "street",
@@ -204,15 +204,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "gravel",
+            "graph": "slate",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "thatch",
+            "graph": "metal_painted",
             "roughness": 0.6,
-            "metallic": 0
+            "metallic": 0.2
           },
           "flat": {
             "slot": "roof",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.22
       },
       "closeup": {
         "export": "closeup",
@@ -288,15 +288,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "gravel",
+            "graph": "slate",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "thatch",
+            "graph": "metal_painted",
             "roughness": 0.6,
-            "metallic": 0
+            "metallic": 0.2
           },
           "flat": {
             "slot": "roof",
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -22.323749542236328,
-      -5.480832576751709,
-      -23.323749542236328
+      -22.145000457763672,
+      -5.482499122619629,
+      -23.1560001373291
     ],
     "max": [
-      22.60340690612793,
-      7.872437477111816,
-      23.811460494995117
+      22.335956573486328,
+      9.395547866821289,
+      23.5357723236084
     ]
   },
   "size": [
-    44.92715644836426,
-    13.353270053863525,
-    47.135210037231445
+    44.48095703125,
+    14.878046989440918,
+    46.6917724609375
   ],
   "mesh": {
-    "triangles": 7508,
-    "vertices": 15270,
-    "materials": 4,
-    "bytes": 642712,
-    "sha256": "sha256:fcc22da5d57ff183ced93414eb0177920a076c5bf5bb88bd8cc7f1b205165d90"
+    "triangles": 22935,
+    "vertices": 61231,
+    "materials": 3,
+    "bytes": 2482004,
+    "sha256": "sha256:152eef05c324072e59ead2eafa103a977ddeceea11c874d2c7b84a8d1924ac68"
   },
   "sharedSurfaces": [
     {
@@ -394,12 +394,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.thatch",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -413,42 +408,42 @@
     {
       "name": "overview",
       "position": [
-        52.53,
-        36.86,
-        32.98
+        -56.82,
+        25.42,
+        30.45
       ],
       "lookAt": [
-        0.14,
-        1.2,
-        0.24
+        0.1,
+        1.96,
+        0.19
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        28.02,
-        12.22,
-        63.99
+        -68.38,
+        12.87,
+        -7.46
       ],
       "lookAt": [
-        0.14,
-        1.2,
-        0.24
+        0.1,
+        1.96,
+        0.19
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        54.02,
-        61.79,
-        8.86
+        -34.5,
+        62.9,
+        42.79
       ],
       "lookAt": [
-        0.14,
-        1.2,
-        0.24
+        0.1,
+        1.96,
+        0.19
       ],
       "fov": 50
     }
@@ -458,11 +453,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.13982832623551822,
-        1.1958025137000075,
-        0.24385533425636652
+        0.09547835080993394,
+        1.9565244620677982,
+        0.18988609542576285
       ]
     },
-    "cameraYaw": 0.8122909661567113
+    "cameraYaw": -1.2821041362364842
   }
 }

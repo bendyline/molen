@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'redstone_castle',
   title: 'Redstone Castle',
-  anchor: [-107.24162063,39.16911277],
-  heading: 1,
+  anchor: [-107.2416786,39.1691397],
+  heading: -1.99,
   description: 'Redstone Castle in the Crystal River valley: a long irregular mansion with a red sandstone ground storey, sage green upper floors with white windows, brown hipped roofs with dormers, a polygonal white-windowed tower and tall red stone chimneys.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -221,6 +221,39 @@ const design = {
       cornice: 'eaves',
       corniceColor: 'e2ded2',
       roof: { type: 'cone', rise: 4.6, over: 0.7, finial: 'ball' }
+    },
+    {
+      of: { rect: [13.5,-13,7,16,0] },
+      y: 0.05,
+      h: 4.2,
+      floors: 1,
+      face: { style: 'arched', bay: 3.2, w: 1.7, h: 0.55, head: 'segment', surround: 'none', frame: 'e2ded2', lights: [3,2] },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat' }
+    },
+    {
+      of: { rect: [13.5,-13,7,16,0] },
+      y: 4.25,
+      h: 2.4,
+      floors: 1,
+      color: '8e9686',
+      face: {
+        style: 'victorian',
+        bay: 2.9,
+        w: 1.5,
+        h: 0.55,
+        head: 'flat',
+        surround: 'flat',
+        trim: 'e2ded2',
+        frame: 'e2ded2',
+        lights: [2,2]
+      },
+      base: false,
+      cornice: 'eaves',
+      corniceColor: 'e2ded2',
+      slot: 'wall2',
+      roof: { type: 'hip', pitch: 35, over: 0.8 }
     }
   ],
   parts: [

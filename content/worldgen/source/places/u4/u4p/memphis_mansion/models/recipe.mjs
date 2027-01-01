@@ -26,7 +26,15 @@ const design = {
       of: { ring: [[-17.6,-2],[18.2,-2],[18.2,10],[-17.6,10]] },
       h: 10.4,
       floors: 2,
-      face: { style: 'georgian', bay: 4.6, w: 1.4, h: 0.5, lights: [3,4], frame: 'f0ece2' },
+      face: {
+        style: 'georgian',
+        bay: 4.6,
+        w: 1.4,
+        h: 0.5,
+        lights: [3,4],
+        frame: 'f0ece2',
+        shutters: { color: '26402f', kind: 'louvre' }
+      },
       faces: { "0": 'blank' },
       base: { h: 0.7, out: 0.08 },
       cornice: 'classical',
@@ -38,7 +46,7 @@ const design = {
       h: 8,
       floors: 2,
       color: 'e4e0d4',
-      face: { style: 'georgian', bay: 3.4, w: 1.2 },
+      face: { style: 'georgian', bay: 3.4, w: 1.2, shutters: { color: '26402f', kind: 'louvre' } },
       cornice: 'simple',
       roof: { type: 'gable', pitch: 32, over: 0.3 }
     }

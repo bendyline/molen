@@ -7,7 +7,7 @@ import {
 export const site = {
   id: 'saikazaki',
   title: 'Saikazaki',
-  anchor: [135.1410038,34.1882694],
+  anchor: [135.1409582,34.1882568],
   heading: 0,
   description: 'The white lighthouse on the cliff of Saikazaki, the western point of Wakayama above the Kii Channel: a short round tower with a viewing gallery and a lantern, on a small walled terrace.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]

@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'bury_art_museum',
   title: 'Bury Art Museum',
-  anchor: [-2.29846001,53.59154033],
-  heading: -58.736,
+  anchor: [-2.2988583,53.5917431],
+  heading: -0.37891,
   description: 'Bury Art Museum, an Edwardian building in pale sandstone: a banded street front with a columned central porch, a sculpted frieze, a pedimented crest above and a balustraded parapet, with red brick sides.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -23,7 +23,7 @@ const design = {
   mat: { wall: 'stone_sandstone', wall2: 'brick', roof: 'membrane' },
   masses: [
     {
-      of: { ring: [[16.5,2],[-16.4,2],[-16.4,11.6],[16.5,11.6]] },
+      of: { ring: [[7.184,-15.552],[5.35,15.319],[14.933,15.889],[16.767,-14.983]] },
       h: 11.4,
       floors: [2.6,4.4,4.4],
       base: { h: 0.6, out: 0.12 },
@@ -55,7 +55,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.4 }
     },
     {
-      of: { ring: [[16.5,-12.4],[-16.4,-12.4],[-16.4,2],[16.5,2]] },
+      of: { ring: [[-14.378,-16.833],[-16.212,14.038],[5.35,15.319],[7.184,-15.552]] },
       h: 11,
       floors: [2.6,4.2,4.2],
       slot: 'wall2',
@@ -67,7 +67,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.5 }
     },
     {
-      of: { ring: [[6,11.6],[-6,11.6],[-6,13],[6,13]] },
+      of: { ring: [[16.203,-5.49],[15.491,6.489],[16.889,6.572],[17.6,-5.406]] },
       h: 12.4,
       floors: [2.6,4.6,5.2],
       y: 0.02,
@@ -107,7 +107,7 @@ const design = {
       t: 'boxes',
       slot: 'trim',
       color: 'a8966e',
-      at: [[-3.4,8.2,13.08,2.8,1.4,0.14],[0,8.2,13.08,2.8,1.4,0.14],[3.4,8.2,13.08,2.8,1.4,0.14]]
+      at: [[17.123,8.2,3.982,2.8,1.4,0.14,-86.6],[17.324,8.2,0.588,2.8,1.4,0.14,-86.6],[17.526,8.2,-2.806,2.8,1.4,0.14,-86.6]]
     },
     {
       t: 'front',
@@ -119,8 +119,8 @@ const design = {
       finial: 'ball'
     },
     { t: 'window', mass: 2, edge: 2, y: 12.8, w: 2, h: 2.6, head: 'round', surround: 'arch' },
-    { t: 'column', at: [-2,13.2], y: 12.4, h: 3.2, r: 0.22, color: 'cdbd98' },
-    { t: 'column', at: [2,13.2], y: 12.4, h: 3.2, r: 0.22, color: 'cdbd98' }
+    { t: 'column', at: [17.326,2.591], y: 12.4, h: 3.2, r: 0.22, color: 'cdbd98', deg: -86.6 },
+    { t: 'column', at: [17.563,-1.402], y: 12.4, h: 3.2, r: 0.22, color: 'cdbd98', deg: -86.6 }
   ],
   bury: 0.9
 };

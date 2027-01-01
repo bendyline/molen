@@ -10,7 +10,7 @@
     "longitude": -80.20520354,
     "latitude": 38.14136573
   },
-  "visualBrief": "The Stulting House near Hillsboro, a large white wooden house with a dark hipped roof, two brick chimneys and a two-storey porch in the middle of its front. An old log barn stands behind it.",
+  "visualBrief": "The Stulting House near Hillsboro, birthplace of Pearl S. Buck: a square white two-storey house with a low shingled hip roof topped by a flat railed deck, two brick chimneys, a two-tier columned porch in the middle of the front and a bay window beside it. A log barn stands behind.",
   "referencePages": [
     "https://qualla.com/a/pearl-s-buck-birthplace-wp",
     "https://www.openstreetmap.org/way/1149304832",
@@ -22,7 +22,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "wood_painted_lap",
+        "graph": "wood_vertical",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -34,9 +34,9 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
+        "graph": "shingle_cedar",
         "roughness": 0.8,
-        "metallic": 0.2
+        "metallic": 0
       },
       "roof2": {
         "slot": "roof",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2,
+    "errorMeters": 2.1,
     "module": "content/worldgen/source/places/dn/dny/pearl_s_buck_birthplace/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -108,7 +108,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "wood_painted_lap",
+            "graph": "wood_vertical",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -120,9 +120,9 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
+            "graph": "shingle_cedar",
             "roughness": 0.8,
-            "metallic": 0.2
+            "metallic": 0
           },
           "roof2": {
             "slot": "roof",
@@ -185,14 +185,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.61
+        "errorMeters": 0.65
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "wood_painted_lap",
+            "graph": "wood_vertical",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -204,9 +204,9 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
+            "graph": "shingle_cedar",
             "roughness": 0.8,
-            "metallic": 0.2
+            "metallic": 0
           },
           "roof2": {
             "slot": "roof",
@@ -269,14 +269,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.18
+        "errorMeters": 0.21
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "wood_painted_lap",
+            "graph": "wood_vertical",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -288,9 +288,9 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
+            "graph": "shingle_cedar",
             "roughness": 0.8,
-            "metallic": 0.2
+            "metallic": 0
           },
           "roof2": {
             "slot": "roof",
@@ -370,22 +370,22 @@
       -39.01660919189453
     ],
     "max": [
-      7.240591049194336,
-      12.100000381469727,
-      10.131153106689453
+      7.510866165161133,
+      10.600000381469727,
+      9.467255592346191
     ]
   },
   "size": [
-    17.63637638092041,
-    13.000000357627869,
-    49.147762298583984
+    17.906651496887207,
+    11.500000357627869,
+    48.48386478424072
   ],
   "mesh": {
-    "triangles": 4038,
-    "vertices": 8088,
-    "materials": 8,
-    "bytes": 344376,
-    "sha256": "sha256:066e84754e0f3e2dae4500d3503a8aea4334299921c0d4dc281001f26304525e"
+    "triangles": 6804,
+    "vertices": 13664,
+    "materials": 7,
+    "bytes": 577808,
+    "sha256": "sha256:983f44b8a6890562dad5099dc48b7a65dee125994395dbe1b55d4f8ef95cb7f5"
   },
   "sharedSurfaces": [
     {
@@ -394,13 +394,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -409,7 +404,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -419,7 +414,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -433,42 +428,42 @@
     {
       "name": "overview",
       "position": [
-        22.56,
-        17.31,
-        35.05
+        2.42,
+        12.64,
+        40.51
       ],
       "lookAt": [
-        -1.58,
-        5.6,
-        -14.44
+        -1.44,
+        4.85,
+        -14.77
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -9.71,
-        14.44,
-        40.75
+        -29.37,
+        13.6,
+        32.87
       ],
       "lookAt": [
-        -1.58,
-        5.6,
-        -14.44
+        -1.44,
+        4.85,
+        -14.77
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        32.28,
-        55.49,
-        15.07
+        18.37,
+        53.46,
+        24.25
       ],
       "lookAt": [
-        -1.58,
-        5.6,
-        -14.44
+        -1.44,
+        4.85,
+        -14.77
       ],
       "fov": 50
     }
@@ -478,11 +473,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -1.5775971889466502,
-        5.6,
-        -14.44272867533457
+        -1.442459575199318,
+        4.85,
+        -14.77467733423409
       ]
     },
-    "cameraYaw": 0.2537856055185257
+    "cameraYaw": -0.13018682992022684
   }
 }

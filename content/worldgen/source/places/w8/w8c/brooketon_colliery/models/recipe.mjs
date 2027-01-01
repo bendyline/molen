@@ -1,344 +1,223 @@
-export const site={
-  "id": "brooketon_colliery",
-  "title": "Brooketon Colliery",
-  "anchor": [
-    115.05,
-    5.03333
-  ],
-  "heading": 0,
-  "description": "Historical coal mine headframe with pit house and inclined braces.",
-  "sources": [
-    {
-      "url": "https://qualla.com/a/brooketon-colliery-wp",
-      "license": "Qualla. Geographic and descriptive facts only.",
-      "facts": "Subject and story location 115.05, 5.03333."
-    },
-    {
-      "url": "https://en.wikipedia.org/w/index.php?oldid=1282977287",
-      "license": "Wikipedia contributors, CC BY-SA 4.0. Factual reference only.",
-      "facts": "Brooketon Colliery identification and published description. All undocumented dimensions are estimates."
-    },
-    {
-      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=320&height=320&bbox=115.0466634,5.0300062,115.0533366,5.0366538",
-      "license": "CC BY 4.0",
-      "creator": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
-      "facts": "North-up Sentinel-2 regional context only. Small features below resolution."
-    }
-  ],
-  "estimates": [
-    "Use the story point as an approximate anchor. Local X runs 0° clockwise from east. Unrecorded orientation is approximate.",
-    "Interpret the principal silhouette and colour breaks from the open references. Infer obscured sides by symmetry and distribute smaller fittings evenly. Unmeasured dimensions and colour matches are estimates."
-  ],
-  "orientationPolicy": "approximate-visualization",
-  "historical": true,
-  "appearance": {
-    "kind": "historical",
-    "currentWorldEligible": false,
-    "representedDate": "1905-01-01",
-    "validFrom": "1900-01-01",
-    "validUntil": "1910-01-01"
-  }
-};
-import { abox, lathe, rgb, quad4, tri, fan } from "../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs";
-export const surfaces = {
-  stone: { slot: "wall", graph: "stone_ashlar", roughness: 0.92, metallic: 0 },
-  base: { slot: "foundation", graph: "concrete_plain", roughness: 0.92, metallic: 0 },
-  steel: { slot: "trim", graph: "metal_painted", roughness: 0.57, metallic: 0.25 },
-  glass: { slot: "window", graph: "window_grid", roughness: 0.28, metallic: 0.21 },
-  roof: { slot: "roof", graph: "metal_painted", roughness: 0.66, metallic: 0.21 },
-  wall: { slot: "wall", graph: "concrete_plain", roughness: 0.91, metallic: 0 }
-};
-function beam(out, slot, A, B, w, h, c) {
-  const [dx, dy, dz] = B.map((v, i) => v - A[i]), length = Math.hypot(dx, dy, dz), t = Math.atan2(dz, dx);
-  const a = [-Math.sin(t), 0, Math.cos(t)], b = [dy * Math.cos(t) / length, -Math.hypot(dx, dz) / length, dy * Math.sin(t) / length];
-  const loop = (p) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([s, t2]) => p.map((v, i) => v + 0.5 * (s * w * a[i] + t2 * h * b[i])));
-  const L = loop(A), R = loop(B);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    quad4(out, slot, L[i], L[j], R[j], R[i], c);
-  }
-  quad4(out, slot, ...L.reverse(), c);
-  quad4(out, slot, ...R, c);
-}
-function roof(out, x, y, z, w, l, rise, c, inset = 0, ridgeX = true) {
-  const a = (w + 0.57) / 2, b = (l + 0.57) / 2;
-  const ring = (x1, z1, h) => [[-x1, -z1], [-x1, z1], [x1, z1], [x1, -z1]].map(([u, v]) => [x + u, y + h, z + v]);
-  const B = ring(a, b, 0), A = ring(a, b, 0.17), T = ring(ridgeX ? a - inset : 0.078, ridgeX ? 0.078 : b - inset, rise);
-  for (let j = 0; j < 4; j++) {
-    const k = (j + 1) % 4;
-    quad4(out, "roof", B[j], B[k], A[k], A[j], c);
-    quad4(out, "roof", A[j], A[k], T[k], T[j], c);
-  }
-  quad4(out, "roof", ...B.reverse(), c);
-  quad4(out, "roof", ...T, c);
-}
-export function build(out, d) {
-  const b = (x, y, z, w, h, t, c, s = "wall") => abox(out, s, [x - w / 2, y, z - t / 2], [x + w / 2, y + h, z + t / 2], c);
-  const f = (x, y, z, u, v, w, a, h, c, s = "steel") => beam(out, s, [x, y, z], [u, v, w], a, h, c);
-  const l = (x, z, rows, c, s = "stone", n2 = [8, 12, 20, 32][d], rot = 0) => lathe(out, s, [x, z], rows.map(([y, r, q = r]) => [y, r, q]), n2, c, { capBottom: true, rotation: rot });
-  const C = rgb, W = C("e8e5d9"), K = C("272d32"), G = C("405c68"), A = C("a7a295"), S = C("797e7e"), I = C("575851"), R = C("bb3e2a"), Y = C("dca845"), T = C("956646"), B = C("875243"), U = C("697656"), P = C("c5b399"), Q = C("ccbaa1");
-  const sides = [-1, 1], tau = Math.PI * 2, cos = Math.cos, sin = Math.sin;
-  let used = 0;
-  const writer = out;
-  const count = (name) => (slot, ref, pts, ...args) => {
-    used += pts.length - 2;
-    writer[name](slot, ref, pts, ...args);
-  };
-  out = { addQuad: count("addQuad"), addTriangle: count("addTriangle"), addConvexPolygon: count("addConvexPolygon") };
-  const limit = [990, 3970, 15950, 63800][d], room = (n2) => limit - used >= n2;
-  const phases = Array.from({ length: 8 }, () => []), defer = (p, n2, f2) => phases[p].push([n2, f2]);
-  const fill = () => {
-    for (let list of phases) for (let [cost, put] of list) if (room(cost)) put();
-  };
-  const shade = (color, a) => color.map((v) => a * v);
-  const blue = C("46697e"), ash = C("a99886"), oak = C("78513a"), dusk = C("364248"), cream = C("e3cb9e"), russet = C("a34e32"), mint = C("78a794");
-  const hall = (x, z, w, t, e, levels = 2, c = B, top = I, rise = Math.min(2.9, 0.25 * Math.min(w, t)), opt = "") => {
-    const metal = opt.includes("metal"), hip = opt.includes("hip"), plain = opt.includes("plain"), gable = !hip && rise > 0;
-    const off = rise ? 0.28 : 0.12, axis = w >= t, W0 = axis ? w : t, T0 = axis ? t : w;
-    const slot = opt.includes("stone") ? "stone" : metal ? "steel" : "wall", edge = shade(c, 1.25);
-    b(x, -0.28, z, w, e + 0.28, t, c, slot);
-    if (!rise) b(x, e - 0.029, z, w + 0.3, 0.32, t + 0.3, top, "roof");
-    else roof(out, x, e - 0.068, z, w, t, rise, top, hip ? Math.min(W0 * 0.41, T0 * 0.42) : 0, axis);
-    const wide = axis ? x : z;
-    const slope = (u, y, v, u1, y1, v1, a, h, c2, slot2 = "roof") => axis ? f(x + u, y, z + v, x + u1, y1, z + v1, a, h, c2, slot2) : f(x + v, y, z + u, x + v1, y1, z + u1, a, h, c2, slot2);
-    defer(0, 24, () => {
-      b(x, -0.26, z, w + 0.264, 0.73, t + 0.264, S, "base");
-      b(x, e - 0.24, z, w + 0.21, 0.21, t + 0.21, edge, "steel");
-    });
-    const cw = levels > 0 ? Math.min(4.2, e / levels) : 2.9;
-    for (let side = 0; side < 2; side++) {
-      let dir = side === 0, width = dir ? w : t, dep = dir ? t : w;
-      let bays = plain ? 0 : Math.max(1, Math.min(32, Math.round(width / (metal ? 6.78 : 3.34)))), story = e / Math.max(1, levels);
-      const dx = width / bays;
-      for (let sign of sides) {
-        const face = (u, y, q, a, h, v, c2, slot2 = "steel") => dir ? b(x + u, y, z + sign * (dep / 2 + q), a, h, v, c2, slot2) : b(x + sign * (dep / 2 + q), y, z + u, v, h, a, c2, slot2);
-        const brace = (u, y, v, u1, y1, v1, a, h, c2, m = "steel") => dir ? f(x + u, y, z + sign * (dep / 2 + v), x + u1, y1, z + sign * (dep / 2 + v1), a, h, c2, m) : f(x + sign * (dep / 2 + v), y, z + u, x + sign * (dep / 2 + v1), y1, z + u1, a, h, c2, m);
-        if (!plain) for (let i = 0; i < bays; i++) {
-          let u = -width / 2 + (i + 0.5) * dx, win = dx * (metal ? 0.736 : opt.includes("glass") ? 0.899 : 0.526), h = Math.min(story * 0.64, metal ? 4.7 : 2.81), door = dir && i === Math.floor(bays / 2) && sign === 1;
-          for (let j = 0; j < levels; j++) {
-            let y = j * story + Math.min(2, (story - h) * 0.51), entrance = door && j === 0;
-            if (entrance) {
-              let D = Math.min(story * 0.84, 5.1), dw = dx * (metal ? 0.86 : 0.67);
-              defer(0, 24, () => {
-                face(u, 0.033, 0.053, dw, D, 0.26, metal ? S : oak);
-                face(u, D, 0.141, dw + 0.41, 0.22, 0.61, edge);
-              });
-              defer(1, 48, () => {
-                for (let s of sides) face(u + s * (dw * 0.5 + 0.113), 0.12, 0.037, 0.19, D, 0.37, edge);
-                face(u, 0.027, 0.45, dw + 0.79, 0.21, 1.13, A);
-                face(u, 0.076, 0.19, 0.087, D - 0.12, 0.094, K);
-              });
-              if (d > 1) defer(5, 144, () => {
-                for (let k = 0; k < 10; k++) face(u + (k - 4.5) * dw * 0.094, 0.249, 0.195, dw * 0.083, D - 0.36, 0.048, metal ? S : T);
-                for (let s of sides) face(u + 0.24 * s, 1.04, 0.249, 0.067, 0.37, 0.089, Y);
-              });
-              continue;
-            }
-            if (!d) {
-              if (i === 0) defer(1, 12, () => face(0, y, 0.021, width * 0.928, h, 0.157, G, "glass"));
-              continue;
-            }
-            defer(1, 12, () => face(u, y, 0.039, win, h, 0.194, G, "glass"));
-            if (d > 1) {
-              defer(2, 24, () => {
-                face(u, y - 0.145, 0.06, win + 0.31, 0.145, 0.352, edge);
-                face(u, y + h, 0.053, win + 0.25, 0.171, 0.347, edge);
-              });
-              defer(3, 48, () => {
-                for (let k of sides) face(u + (win * 0.5 + 0.068) * k, y, 0.048, 0.129, h, 0.304, edge);
-                face(u, y, 0.147, 0.064, h, 0.068, edge);
-                face(u, y + h * 0.54, 0.146, win, 0.064, 0.068, edge);
-              });
-            }
-            if (d === 3) {
-              defer(5, 60, () => {
-                for (let k of sides) {
-                  face(u + k * win * 0.24, y, 0.147, 0.032, h, 0.052, edge);
-                  face(u, y + h * (0.506 + k * 0.245), 0.145, win, 0.031, 0.053, edge);
-                }
-                face(u, y - 0.21, 0.039, win + 0.14, 0.081, 0.29, edge);
-              });
-              if (opt.includes("arch")) defer(5, 96, () => {
-                for (let k = 0; k < 8; k++) {
-                  let theta = tau * k / 16, g = tau * (k + 1) / 16;
-                  brace(u + win * 0.53 * cos(theta), y + h + 0.38 * sin(theta), 0.165, u + win * 0.53 * cos(g), y + h + 0.38 * sin(g), 0.165, 0.138, 0.18, edge);
-                }
-              });
-            }
-          }
-          if (d && i > 0) defer(3, 12, () => face(u - dx * 0.5, 0.25, 0.042, metal ? 0.24 : 0.196, e - 0.41, 0.27, shade(c, 0.828)));
-        }
-        if (d) for (let s of sides) defer(2, 24, () => {
-          face(s * (width / 2 - 0.23), 0.27, 0.078, 0.38, e - 0.37, 0.213, edge);
-          face(s * (width / 2 - 0.57), 0.19, 0.179, 0.113, e - 0.34, 0.125, I);
-        });
-        if (d >= 2) for (let i = 1; i < levels; i++) defer(3, 12, () => face(0, i * story, 0.026, width - 0.18, 0.141, 0.23, shade(edge, 0.92)));
-        if (d === 3) {
-          let nx = Math.ceil(width / (metal ? 0.62 : 1.12)), ny = Math.ceil(e / (metal ? 1.02 : 0.46));
-          for (let j = 0; j < ny; j++) defer(7, 12 * nx, () => {
-            for (let k = 0; k < nx; k++) face((k + 0.5) * width / nx - width / 2, j * e / ny + 0.02, 0.02, width / nx - 0.024, e / ny - 0.037, 0.062, shade(c, 0.92 + 0.071 * sin(k * 30 + j * 13)), slot);
-          });
-        }
-      }
-    }
-    if (d >= 1) {
-      for (let s of sides) {
-        defer(2, 12, () => slope(-W0 * 0.5 - off, e + 0.018, s * (T0 * 0.5 + off), W0 * 0.5 + off, e + 0.018, s * (T0 * 0.5 + off), 0.12, 0.13, S, "steel"));
-        if (rise) {
-          let cols = Math.ceil(W0 / (d === 1 ? 1.64 : d === 2 ? 0.88 : 0.43));
-          for (let i = 0; i < cols; i++) {
-            let u = (i + 0.5) * W0 / cols - W0 / 2, end = hip ? Math.min(1, (W0 * 0.5 + 0.24 - Math.abs(u)) / Math.min(W0 * 0.41, T0 * 0.42)) : 1;
-            defer(4, 12, () => slope(u, e + 0.115, s * (T0 * 0.5 + 0.275), u, e + 0.113 + (rise - 0.17) * end, s * ((T0 * 0.5 + 0.275) * (1 - end) + 0.074 * end), 0.063, 0.081, shade(top, 0.82)));
-          }
-          if (d === 3 && rise > 0.26) {
-            let rows = Math.ceil(T0 / (metal ? 1.91 : 0.75));
-            for (let i = 1; i < rows; i++) {
-              let u = i / rows, v = (T0 * 0.5 + 0.29) * (1 - u) + 0.078 * u, y = e + 0.119 + (rise - 0.17) * u, r = W0 * 0.5 + 0.27 - (hip ? Math.min(W0 * 0.41, T0 * 0.42) * u : 0);
-              defer(4, 12, () => slope(-r, y, v * s, r, y, v * s, 0.054, 0.061, shade(top, 1.12)));
-            }
-          }
-        } else {
-          defer(2, 12, () => slope(-W0 * 0.5, e + 0.31, T0 * 0.49 * s, W0 * 0.5, e + 0.31, T0 * 0.49 * s, 0.28, 0.266, edge));
-          if (d > 1) for (let k = 0; k < Math.min(W0 / 2, 44); k++) defer(4, 12, () => slope(k * 2 - W0 * 0.5, e + 0.306, 0, k * 2 - W0 * 0.5, e + 0.306, s * T0 * 0.48, 0.041, 0.049, shade(top, 0.86)));
-        }
-      }
-    }
-  };
-  const stack = (x, z, h, r, c = B, a = 0.65) => {
-    let n2 = [8, 14, 24, 40][d];
-    l(x, z, [[-0.49, r], [h - 0.4, r * a], [h, r * a * 1.08]], c, "wall", n2);
-    defer(0, 4 * n2, () => l(x, z, [[h - 0.155, r * a * 1.036], [h + 0.019, r * a * 0.97]], K, "steel", n2));
-    if (d) {
-      for (let i = 0; i < 5; i++) {
-        let t = (i + 1) / 5.25, r0 = r * (1 + (a - 1) * t) + 0.065;
-        defer(2, 4 * n2, () => l(x, z, [[h * t, r0], [h * t + 0.11, r0]], I, "steel", n2));
-      }
-      defer(1, 12, () => b(x, -0.36, z, r * 2.28, h * 0.13, r * 2.28, S, "base"));
-      if (d === 3) for (let j = 1; j < h / 0.48; j++) {
-        let y = j * 0.48, r0 = r * (1 + (a - 1) * y / h) + 0.026;
-        defer(6, 68, () => l(x, z, [[y, r0], [y + 0.033, r0]], shade(c, 0.78), "wall", 17));
-      }
-    }
-  };
-  const kiln = (x, z, h, w, c = I) => {
-    const r = w * 0.694;
-    l(x, z, [[h - 0.34, r], [h + w * 0.35, r * 0.24], [h + w * 0.45, r * 0.25]], c, "roof", 4, Math.PI / 4);
-    l(x, z, [[h + w * 0.43, r * 0.33], [h + w * 0.49, r * 0.33], [h + w * 0.62, 0.063]], c, "roof", 4, Math.PI / 4);
-    if (d) for (let s of sides) {
-      defer(1, 24, () => {
-        b(x + 0.13 * w * s, h + w * 0.32, z, 0.16, w * 0.154, w * 0.31, W);
-        b(x, h + w * 0.32, z + 0.13 * w * s, w * 0.31, w * 0.154, 0.16, W);
-      });
-      if (d > 1) for (let i = 1; i <= 6; i++) {
-        let u = i / 7, y = h + w * 0.35 * u - 0.34 + 0.34 * u, q = w * (0.49 - 0.37 * u);
-        defer(4, 24, () => {
-          b(x + q * s, y, z, 0.17, 0.12, q * 2, A);
-          b(x, y, z + q * s, q * 2, 0.12, 0.17, A);
-        });
-      }
-    }
-  };
-  const battlements = (x, z, w, t, y, c) => {
-    for (let s of sides) {
-      b(x, y - 0.26, z + s * (t * 0.5 - 0.15), w, 0.81, 0.57, c, "stone");
-      b(x + s * (w * 0.5 - 0.16), y - 0.25, z, 0.57, 0.815, t, c, "stone");
-      for (let i = 0; i <= w / 1.71; i++) defer(0, 12, () => b(x - w * 0.5 + 0.35 + i * 1.64, y + 0.51, z + s * (t * 0.5 - 0.15), 0.89, 0.72, 0.63, c, "stone"));
-      for (let i = 1; i < t / 1.61 - 0.3; i++) defer(0, 12, () => b(x + s * (w * 0.5 - 0.15), y + 0.51, z - t * 0.5 + i * 1.61, 0.63, 0.72, 0.87, c, "stone"));
-    }
-  };
-  const turret = (x, z, r, foot, y, c, cap = 0, slate = I) => {
-    let n2 = [8, 14, 24, 36][d];
-    l(x, z, [[foot - 0.21, r * 0.78], [foot + 0.93, r], [y - 0.48, r], [y - 0.32, r * 1.11], [y, r * 1.12]], c, "stone", n2);
-    if (cap) l(x, z, [[y - 0.054, r * 1.19], [y + 0.18, r * 1.22], [y + cap, 0.098]], slate, "roof", n2);
-    else for (let i = 0; i < 8; i++) {
-      let a = i * tau / 8;
-      defer(0, 12, () => b(x + r * 0.976 * cos(a), y - 0.08, z + r * 0.976 * sin(a), r * 0.46, r * 0.39, r * 0.45, c, "stone"));
-    }
-    for (let s of sides) for (let j = 1; j < (y - foot - 0.5) / 3; j++) {
-      defer(1, 24, () => {
-        b(x, y - j * 3, z + s * r, 0.42, 1.19, 0.38, K, "glass");
-        b(x + s * r, y - j * 3, z, 0.32, 1.21, 0.44, K, "glass");
-      });
-    }
-    if (d) for (let j = 0; j <= 3; j++) defer(2, 4 * n2, () => l(x, z, [[y - 0.49 - j * 0.177, r * 1.055], [y - 0.41 - j * 0.177, r * 1.058]], shade(c, 0.78), "stone", n2));
-    if (d >= 2) {
-      let M = Math.max(12, Math.round(r * tau / 0.48)), J = Math.ceil((y - foot) / 0.31);
-      for (let j = 1; j < J; j++) defer(6, M * 12, () => {
-        for (let i = 0; i < M; i++) {
-          let a = (i + j % 2 * 0.5) * tau / M, b0 = a + 0.967 * tau / M, Y2 = foot + (y - foot) * (j + 0.5) / J;
-          f(x + r * cos(a), Y2, z + r * sin(a), x + r * cos(b0), Y2, z + r * sin(b0), 0.115, (y - foot) / J - 0.018, shade(c, 0.86 + 0.139 * cos(i * 58 + j * 11)), "stone");
-        }
-      });
-    }
-  };
-  const clad = (y0, y1, R2, F, material, palette, maxRows = 99, maxCols = 72, cap = limit) => {
-    const target = Math.min(cap, limit) - used;
-    if (target < 12 * 12) return;
-    const height = y1 - y0, rf = F || 12, run = tau * R2((y0 + y1) * 0.5);
-    const rows = Math.min(maxRows, Math.floor(Math.sqrt(target * height / (6 * run))));
-    if (rows < 2) return;
-    let cols = Math.min(Math.floor(target / 12 / rows), maxCols);
-    if (F) cols = F * Math.floor(cols / F);
-    if (cols < rf) return;
-    const point = (i, y, dep) => {
-      let a = tau * i / cols + (F ? Math.PI / F : 0), w = F ? tau / F : 1;
-      const j = i * F / cols % 1;
-      const r = (F ? R2(y) * cos(w / 2) / cos((j - 0.5) * w) : R2(y)) + dep;
-      return [r * cos(a), y, r * sin(a)];
-    };
-    const emit = (a, b2, c, d2, C2) => quad4(out, material, a, b2, c, d2, C2);
-    const rise = height / rows, thick = Math.min(0.057, 0.12 * rise), gap = Math.min(0.018, 0.027 * rise);
-    for (let k = 0; k < rows; k++) {
-      let low = y0 + k * rise + gap, high = low + rise - gap * 2;
-      let tone = palette((low + high) / 2);
-      for (let j = 0; j < cols; j++) {
-        let u = j + (F ? 0 : k % 2 * 0.5) + 0.012, v = u + 0.976;
-        let outY = thick * (0.95 + 0.12 * cos(j * 1.83 + k * 17)), inner = -thick - 0.042;
-        let A2 = point(u, low, outY), B2 = point(v, low, outY), C2 = point(v, high, outY), D = point(u, high, outY);
-        let E = point(u, low, inner), F0 = point(v, low, inner), G2 = point(v, high, inner), I2 = point(u, high, inner);
-        const c = tone.map((t) => t * (0.956 + 0.038 * sin(k * 68 + j * 5.85)));
-        emit(A2, D, C2, B2, c);
-        emit(E, F0, G2, I2, c);
-        emit(E, A2, B2, F0, c);
-        emit(I2, G2, C2, D, c);
-        emit(E, I2, D, A2, c);
-        emit(B2, C2, G2, F0, c);
-      }
-    }
-  };
-  const n = [10, 18, 36, 64][d];
-  const course = (x, z, h, r, q, c, facets = n, y = -0.36) => l(x, z, [[y, r], [h, q]], c, "stone", facets, Math.PI / facets);
-  const shaft = (h, r, q, c, N = n) => {
-    course(0, 0, h, r, q, c, N);
-    fill();
-    clad(0.05, h - 0.018, (y) => r + (q - r) * (y + 0.36) / (h + 0.36), N === n ? 0 : N, "stone", () => c, 185, 130);
-  };
-  const dial = (x, y, z, r) => {
-    let count2 = [8, 18, 36, 60][d];
-    for (let k = 0; k < count2; k++) {
-      let a = tau * k / count2, t = tau * (k + 1) / count2;
-      f(x + r * cos(a), y + r * sin(a), z, x + r * cos(t), y + r * sin(t), z, 0.3, r * 0.17, Y);
-      if (d) f(x + 0.94 * r * cos(a), y + 0.94 * r * sin(a), z, x, y, z, 0.21, r * 0.96 * tau / count2, K);
-    }
-    for (let a of [0.53, 2.19]) f(x, y, z + 0.2, x + r * 0.81 * cos(a), y + r * 0.81 * sin(a), z + 0.2, 0.11, r * 0.086, W);
-    if (d) for (let i = 0; i < 12; i++) {
-      let a = tau * i / 12;
-      f(x + r * 0.68 * cos(a), y + r * 0.68 * sin(a), z + 0.14, x + r * 0.87 * cos(a), y + r * 0.87 * sin(a), z + 0.14, 0.076, r * 0.08, W);
-    }
-  };
-  hall(-16, 0, 18, 13, 6.2, 1, oak, I, 3.5);
-  for (let s of sides) for (let t of sides) {
-    f(s * 5, 0, t * 4, s * 2.7, 22, t * 2, 0.59, 0.59, T);
-    for (let i = 0; i < 6; i++) f(s * (5 - 0.39 * i), i * 3.61, t * 3, -s * (4.6 - 0.39 * i), (i + 1) * 3.61, t * 3, 0.28, 0.28, T);
-  }
-  b(0, 21, 0, 8, 0.61, 7, oak);
-  roof(out, 0, 23, 0, 8, 7, 2, I, 0, true);
-  for (let s of sides) b(s * 2.5, 21, 0, 0.36, 2.34, 4, T);
-  fill();
-}
+// Brooketon Colliery: The mouth of the Brooketon coal mine near Muara in Brunei as it looked about 1900, when the Sarawak government of Rajah Charles Brooke worked it: a two-deck timber frame against the rock, with a haulage way and coal wagons on narrow tracks. The mine closed in 1924; today only overgrown remains are left.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const site = {
+  id: 'brooketon_colliery',
+  title: 'Brooketon Colliery',
+  anchor: [115.050225,5.03333],
+  heading: -1.5708,
+  description: 'The mouth of the Brooketon coal mine near Muara in Brunei as it looked about 1900, when the Sarawak government of Rajah Charles Brooke worked it: a two-deck timber frame against the rock, with a haulage way and coal wagons on narrow tracks. The mine closed in 1924; today only overgrown remains are left.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+};
+
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -21,
+    z: -26.8,
+    step: 6,
+    nx: 8,
+    h: [1.7,2.2,2.6,2.9,3.1,3.1,3.1,3.1,1.4,2,2.2,2.5,2.8,2.8,2.8,2.8,1.1,1.6,1.8,2.1,2.3,2.3,2.3,2.3,0.6,0.9,1.1,1.2,1.4,1.5,1.6,1.7,0.1,0.2,0.3,0.4,0.5,0.7,0.9,1.1,-0.4,-0.4,-0.4,-0.4,-0.3,-0.1,0.2,0.5,-0.8,-0.8,-0.8,-0.8,-0.7,-0.5,-0.3,-0.2,-1.1,-1.1,-1.1,-1.1,-1.1,-1,-0.9,-0.8,-1.4,-1.4,-1.4,-1.4,-1.4,-1.4,-1.4,-1.4,-1.7,-1.7,-1.7,-1.7,-1.7,-1.7,-1.7,-1.7]
+  }
+};
+
+const design = {
+  front: 0,
+  tone: { wall: '5f7247', trim: '8a7358', base: '8d7f6b', metal: '6c625a', glass: '1c1a18', door: '1c1a18', roof: '5f7247' },
+  mat: { wall: 'gravel', trim: 'wood_vertical', base: 'stone_sandstone_raw', metal: 'metal_painted', roof: 'gravel' },
+  masses: [],
+  parts: [
+    {
+      t: 'cave',
+      at: [0,0],
+      toward: [0,1],
+      w: 3.5,
+      h: 5.6,
+      arch: 8,
+      wide: 34,
+      high: 9.8,
+      depth: 7,
+      batter: 0.3,
+      taper: 0.8,
+      rough: 0.8,
+      beds: 0.25,
+      color: '8d7f6b',
+      stain: '5d5344',
+      cap: '55703f',
+      floor: '4b443a',
+      seed: 11
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '8a7358',
+      lines: [
+        [[-2.1,0,1.6],[-1.85,3,1.6],0.2],
+        [[2.1,0,1.6],[1.85,3,1.6],0.2],
+        [[-2.7,3.1,1.6],[2.7,3.1,1.6],0.2],
+        [[-1.7,3.2,1.6],[-1.15,6.4,1.6],0.17],
+        [[1.7,3.2,1.6],[1.15,6.4,1.6],0.17],
+        [[-1.9,6.55,1.6],[1.9,6.55,1.6],0.18]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '6f5c46',
+      near: 1,
+      lines: [
+        [[-0.75,3.2,1.55],[-0.62,6.4,1.55],0.1],
+        [[0.75,3.2,1.55],[0.62,6.4,1.55],0.1],
+        [[-1.6,4.35,1.5],[1.6,4.35,1.5],0.1],
+        [[-2.1,0,-0.6],[-1.85,3,-0.6],0.16],
+        [[2.1,0,-0.6],[1.85,3,-0.6],0.16],
+        [[-2.3,3.1,-0.6],[2.3,3.1,-0.6],0.16],
+        [[-1.85,3.1,1.6],[-1.85,3.1,-1.2],0.12],
+        [[1.85,3.1,1.6],[1.85,3.1,-1.2],0.12],
+        [[-4.4,3.4,2.2],[-1.35,6.1,1.5],0.11],
+        [[-4.2,3.05,1.9],[-2,3.15,1.6],0.1],
+        [[3.9,2.3,1.7],[1.9,3,1.6],0.1]
+      ]
+    },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '9a8464',
+      near: 1,
+      at: [[0,3.24,1,3.6,0.1,1.9,0],[0,4.4,1.38,1.5,0.9,0.08,0],[0,6.72,1.2,4,0.1,1.4,0]]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '8a7358',
+      near: 1,
+      lines: [
+        [[2.75,0,2.6],[2.35,3.3,1.9],0.05],
+        [[3.25,0,2.6],[2.85,3.3,1.9],0.05],
+        [[0.95,3.3,1.95],[0.85,5.1,1.62],0.04],
+        [[1.35,3.3,1.95],[1.25,5.1,1.62],0.04]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '8a7358',
+      near: 2,
+      lines: [
+        [[2.72,0.24,2.55],[3.22,0.24,2.55],0.03],
+        [[2.68,0.58,2.48],[3.18,0.58,2.48],0.03],
+        [[2.64,0.93,2.4],[3.14,0.93,2.4],0.03],
+        [[2.6,1.27,2.33],[3.1,1.27,2.33],0.03],
+        [[2.55,1.62,2.26],[3.05,1.62,2.26],0.03],
+        [[2.51,1.96,2.18],[3.01,1.96,2.18],0.03],
+        [[2.47,2.3,2.11],[2.97,2.3,2.11],0.03],
+        [[2.43,2.65,2.04],[2.93,2.65,2.04],0.03],
+        [[2.39,2.99,1.97],[2.89,2.99,1.97],0.03],
+        [[0.94,3.53,1.91],[1.34,3.53,1.91],0.028],
+        [[0.92,3.85,1.85],[1.32,3.85,1.85],0.028],
+        [[0.9,4.17,1.79],[1.3,4.17,1.79],0.028],
+        [[0.88,4.49,1.73],[1.28,4.49,1.73],0.028],
+        [[0.87,4.81,1.67],[1.27,4.81,1.67],0.028]
+      ]
+    },
+    {
+      t: 'rods',
+      slot: 'metal',
+      color: '6c625a',
+      near: 1,
+      lines: [
+        [[-0.85,0.16,-3],[-0.77,0.16,-0.37],0.05],
+        [[-0.77,0.16,-0.37],[-0.52,0.16,2.25],0.05],
+        [[-0.52,0.16,2.25],[-0.12,0.16,4.88],0.05],
+        [[-0.12,0.16,4.88],[0.45,0.16,7.5],0.05],
+        [[0.45,0.16,7.5],[1.18,0.16,10.13],0.05],
+        [[1.18,0.16,10.13],[2.08,0.16,12.75],0.05],
+        [[2.08,0.16,12.75],[3.13,0.16,15.38],0.05],
+        [[3.13,0.16,15.38],[4.35,0.16,18],0.05],
+        [[-0.05,0.16,-3],[0.03,0.16,-0.37],0.05],
+        [[0.03,0.16,-0.37],[0.28,0.16,2.25],0.05],
+        [[0.28,0.16,2.25],[0.68,0.16,4.88],0.05],
+        [[0.68,0.16,4.88],[1.25,0.16,7.5],0.05],
+        [[1.25,0.16,7.5],[1.98,0.16,10.13],0.05],
+        [[1.98,0.16,10.13],[2.88,0.16,12.75],0.05],
+        [[2.88,0.16,12.75],[3.93,0.16,15.38],0.05],
+        [[3.93,0.16,15.38],[5.15,0.16,18],0.05],
+        [[0.75,0.16,-3],[0.88,0.16,-0.37],0.05],
+        [[0.88,0.16,-0.37],[1.16,0.16,2.25],0.05],
+        [[1.16,0.16,2.25],[1.61,0.16,4.88],0.05],
+        [[1.61,0.16,4.88],[2.22,0.16,7.5],0.05],
+        [[2.22,0.16,7.5],[3,0.16,10.13],0.05],
+        [[3,0.16,10.13],[3.94,0.16,12.75],0.05],
+        [[3.94,0.16,12.75],[5.04,0.16,15.38],0.05],
+        [[5.04,0.16,15.38],[6.3,0.16,18],0.05],
+        [[1.55,0.16,-3],[1.68,0.16,-0.37],0.05],
+        [[1.68,0.16,-0.37],[1.96,0.16,2.25],0.05],
+        [[1.96,0.16,2.25],[2.41,0.16,4.88],0.05],
+        [[2.41,0.16,4.88],[3.03,0.16,7.5],0.05],
+        [[3.03,0.16,7.5],[3.8,0.16,10.13],0.05],
+        [[3.8,0.16,10.13],[4.74,0.16,12.75],0.05],
+        [[4.74,0.16,12.75],[5.84,0.16,15.38],0.05],
+        [[5.84,0.16,15.38],[7.1,0.16,18],0.05]
+      ]
+    },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '6f5c46',
+      near: 1,
+      at: [[0.35,0,-3,3.3,0.12,0.2,0],[0.36,0,-2.12,3.3,0.12,0.2,-1.18],[0.39,0,-1.25,3.3,0.12,0.2,-2.36],[0.43,0,-0.37,3.3,0.12,0.2,-3.54],[0.5,0,0.5,3.3,0.12,0.2,-4.72],[0.58,0,1.38,3.3,0.12,0.2,-5.89],[0.68,0,2.25,3.3,0.12,0.2,-7.06],[0.8,0,3.13,3.3,0.12,0.2,-8.22],[0.94,0,4,3.3,0.12,0.2,-9.37],[1.1,0,4.88,3.3,0.12,0.2,-10.52],[1.27,0,5.75,3.3,0.12,0.2,-11.66],[1.46,0,6.63,3.3,0.12,0.2,-12.79],[1.67,0,7.5,3.3,0.12,0.2,-13.91],[1.91,0,8.38,3.3,0.12,0.2,-15.02],[2.15,0,9.25,3.3,0.12,0.2,-16.11],[2.42,0,10.13,3.3,0.12,0.2,-17.2],[2.71,0,11,3.3,0.12,0.2,-18.27],[3.01,0,11.88,3.3,0.12,0.2,-19.33],[3.33,0,12.75,3.3,0.12,0.2,-20.38],[3.67,0,13.63,3.3,0.12,0.2,-21.41],[4.03,0,14.5,3.3,0.12,0.2,-22.43],[4.41,0,15.38,3.3,0.12,0.2,-23.43],[4.8,0,16.25,3.3,0.12,0.2,-24.42],[5.22,0,17.13,3.3,0.12,0.2,-25.39],[5.65,0,18,3.3,0.12,0.2,-26.35]]
+    },
+    { t: 'boxes', slot: 'metal', color: '5b5750', near: 1, at: [[-0.45,0.42,4.2,1,0.14,1.5,-4]] },
+    {
+      t: 'prism',
+      near: 1,
+      of: { rect: [-0.45,4.2,1.35,1.5,-4] },
+      y: 0.56,
+      h: 0.95,
+      inset: -0.22,
+      slot: 'metal',
+      color: '7c7266',
+      top: '3a3632'
+    },
+    {
+      t: 'rods',
+      slot: 'metal',
+      color: '4a4642',
+      near: 2,
+      lines: [[[-1.07,0.3,3.7],[0.16999999999999998,0.3,3.7],0.24],[[-1.07,0.3,4.7],[0.16999999999999998,0.3,4.7],0.24]]
+    },
+    { t: 'boxes', slot: 'metal', color: '5b5750', near: 1, at: [[3.4,0.42,13.2,1,0.14,1.5,-17]] },
+    {
+      t: 'prism',
+      near: 1,
+      of: { rect: [3.4,13.2,1.35,1.5,-17] },
+      y: 0.56,
+      h: 0.95,
+      inset: -0.22,
+      slot: 'metal',
+      color: '7c7266',
+      top: '3a3632'
+    },
+    {
+      t: 'rods',
+      slot: 'metal',
+      color: '4a4642',
+      near: 2,
+      lines: [[[2.78,0.3,12.7],[4.02,0.3,12.7],0.24],[[2.78,0.3,13.7],[4.02,0.3,13.7],0.24]]
+    }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

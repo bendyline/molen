@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'fort_bayard_washington_d_c',
   title: 'Fort Bayard (Washington, D.C.)',
-  anchor: [-77.0814,38.9583],
-  heading: 0,
+  anchor: [-77.0912195,38.9562159],
+  heading: 3.141593,
   description: 'Only a park sign marks the vanished Civil War earthwork: a wide brown National Park Service board between a post and a taller dark pillar.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };

@@ -1,11 +1,7 @@
 # Cross Temple, Fangshan
 
-Cross Temple, Fangshan — temple site with low stone platform outlines and a pair of memorial slabs.
+The site of the Cross Temple of the Church of the East in Fangshan as it is today: no standing temple, but a walled yard of rubble stone with old hall platforms and column bases, two tall steles, one inside a wooden fence, and the grey protection tablet by the wooden gate.
 
-Qualla cross-temple-fangshan-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/cross_temple_fangshan/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cross_temple_fangshan`.
-
-## Exterior revision
-
-A tall pale carved stone stele with slim square edges and rounded head stands on a wider low footing at the edge of the ruins. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/cross_temple_fangshan/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cross_temple_fangshan`.

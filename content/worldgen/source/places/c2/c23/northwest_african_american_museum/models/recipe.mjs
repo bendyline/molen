@@ -87,7 +87,7 @@ const design = {
     }
   ],
   parts: [
-    { t: 'door', x: 0, w: 3.2, h: 4.3, y: 0.7, head: 'round', steps: 4, color: '3c322c', mass: 5, edge: 0 },
+    { t: 'door', w: 3.2, h: 4.3, y: 0.7, head: 'round', steps: 4, color: '3c322c', mass: 5, edge: 0 },
     { t: 'box', at: [0.5,5.3,11.96], size: [4.3,0.45,0.12], color: 'b9ae98' },
     { t: 'box', at: [0.5,6.4,11.95], size: [2.2,2.4,0.1], slot: 'glass' },
     {

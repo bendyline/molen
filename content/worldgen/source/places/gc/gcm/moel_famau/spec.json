@@ -10,7 +10,7 @@
     "longitude": -3.2559,
     "latitude": 53.1545
   },
-  "visualBrief": "The base of the Jubilee Tower on the summit of Moel Famau, begun in 1810 for the jubilee of King George III: a square block of rough stone with sloping sides and corner bastions, left after the obelisk above it fell.",
+  "visualBrief": "The stump of the Jubilee Tower on the summit of Moel Famau, begun in 1810 for the jubilee of King George III: a broken block of dark rubble with a doorway in each side, standing on grass banks held by low stone walls. The obelisk above it fell in a storm in 1862.",
   "referencePages": [
     "https://qualla.com/a/moel-famau-wp",
     "https://www.openstreetmap.org/#map=15/53.1545/-3.2559",
@@ -45,9 +45,9 @@
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "gravel",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -104,7 +104,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.27,
     "module": "content/worldgen/source/places/gc/gcm/moel_famau/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -131,9 +131,93 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "block": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.32,
+            "metallic": 0.05
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.5,
+            "metallic": 0.45
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.7,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.67
+      },
+      "street": {
+        "export": "street",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wall2": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof2": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 0.6,
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -192,90 +276,6 @@
         },
         "errorMeters": 0.3
       },
-      "street": {
-        "export": "street",
-        "surfaces": {
-          "wall": {
-            "slot": "wall",
-            "graph": "stone_drywall",
-            "roughness": 0.86,
-            "metallic": 0
-          },
-          "wall2": {
-            "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.86,
-            "metallic": 0
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "gravel",
-            "roughness": 0.8,
-            "metallic": 0
-          },
-          "roof2": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.6,
-            "metallic": 0.2
-          },
-          "flat": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.85,
-            "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.8,
-            "metallic": 0
-          },
-          "block": {
-            "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.8,
-            "metallic": 0
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_drywall",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "glass": {
-            "slot": "window",
-            "graph": "storefront",
-            "roughness": 0.32,
-            "metallic": 0.05
-          },
-          "dark": {
-            "slot": "trim",
-            "graph": "stucco",
-            "roughness": 0.8,
-            "metallic": 0
-          },
-          "paint": {
-            "slot": "trim",
-            "graph": "stucco",
-            "roughness": 0.8,
-            "metallic": 0
-          },
-          "bronze": {
-            "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.5,
-            "metallic": 0.45
-          },
-          "door": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.7,
-            "metallic": 0
-          }
-        },
-        "errorMeters": 0.08
-      },
       "closeup": {
         "export": "closeup",
         "surfaces": {
@@ -299,9 +299,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -370,27 +370,27 @@
   },
   "actualBounds": {
     "min": [
-      -6.5,
+      -11.975473403930664,
       -2.5,
-      -6.5
+      -11.975473403930664
     ],
     "max": [
-      9,
-      6.699999809265137,
-      6.5
+      11.975473403930664,
+      5.860528945922852,
+      11.975473403930664
     ]
   },
   "size": [
-    15.5,
-    9.199999809265137,
-    13
+    23.950946807861328,
+    8.360528945922852,
+    23.950946807861328
   ],
   "mesh": {
-    "triangles": 532,
-    "vertices": 1068,
-    "materials": 4,
-    "bytes": 47632,
-    "sha256": "sha256:02fd6fd554e23f8ac05bd85118bb9af702e0b6374f6590a7f9cd902eecb147aa"
+    "triangles": 2646,
+    "vertices": 5334,
+    "materials": 5,
+    "bytes": 227104,
+    "sha256": "sha256:10ae146cc408df5028af4df63c159512895e00fa896edb6c2d446b4812416a65"
   },
   "sharedSurfaces": [
     {
@@ -404,7 +404,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -418,13 +423,13 @@
     {
       "name": "overview",
       "position": [
-        20.24,
-        7.68,
-        11.87
+        29.97,
+        10.49,
+        18.73
       ],
       "lookAt": [
-        1.25,
-        2.1,
+        0,
+        1.68,
         0
       ],
       "fov": 50
@@ -432,13 +437,13 @@
     {
       "name": "profile",
       "position": [
-        9.91,
-        5.52,
-        19.8
+        14.5,
+        7.41,
+        33.16
       ],
       "lookAt": [
-        1.25,
-        2.1,
+        0,
+        1.68,
         0
       ],
       "fov": 50
@@ -446,13 +451,13 @@
     {
       "name": "above",
       "position": [
-        20.53,
-        23.78,
-        3.08
+        28.74,
+        34,
+        4.59
       ],
       "lookAt": [
-        1.25,
-        2.1,
+        0,
+        1.68,
         0
       ],
       "fov": 50
@@ -463,8 +468,8 @@
     "scale": 1,
     "focus": {
       "center": [
-        1.25,
-        2.1,
+        0,
+        1.6802645210821536,
         0
       ]
     },

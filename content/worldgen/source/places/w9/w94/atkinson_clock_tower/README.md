@@ -1,11 +1,7 @@
 # Atkinson Clock Tower
 
-White painted timber Atkinson tower with two clock faces, louvered bell chamber and steep dark pointed roof.
+Memorial clock tower of 1905 in Kota Kinabalu: a slender white timber tower narrowing upward, with tall louvred slots, clock faces near the top and a red flared pyramid roof with a weather vane, inside a white picket fence.
 
-Qualla atkinson-clock-tower-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w9/w94/atkinson_clock_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=atkinson_clock_tower`.
-
-## Exterior revision
-
-Slim light clock case with dark edging under a red flared cap. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w9/w94/atkinson_clock_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=atkinson_clock_tower`.

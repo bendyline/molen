@@ -26,7 +26,16 @@ const design = {
       of: { ring: [[-8.8,4.6],[9.5,4.6],[9.5,-7.4],[-8.8,-7.4]] },
       h: 5,
       floors: [1.8,3.2],
-      face: { bay: 3, w: 1, h: 0.66, lights: [3,4], surround: 'flat', trim: 'f6f4ee', rows: { "0": { h: 0.5 } } },
+      face: {
+        bay: 3,
+        w: 1,
+        h: 0.66,
+        lights: [3,4],
+        surround: 'flat',
+        trim: 'f6f4ee',
+        rows: { "0": { h: 0.5 } },
+        shutters: { color: '26402f', kind: 'louvre' }
+      },
       base: false,
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 36, gables: [1,3], gableColor: 'eeede6', over: 0.3 }

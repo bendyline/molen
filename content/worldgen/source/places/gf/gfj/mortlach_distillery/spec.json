@@ -10,7 +10,7 @@
     "longitude": -3.12691452,
     "latitude": 57.44122017
   },
-  "visualBrief": "Malt whisky distillery of 1823 in Dufftown: stone ranges with slate roofs set at right angles along the lane, shown with a kiln roof and a stack as is usual for the type.",
+  "visualBrief": "Mortlach distillery in Dufftown: long warm-grey stone warehouses with slate roofs on both sides of the lane, a kiln with a steep pyramid roof and capped vent, a slim pagoda ventilator, cream-rendered still buildings and a thin white stack.",
   "referencePages": [
     "https://qualla.com/a/mortlach-distillery-wp",
     "https://en.wikipedia.org/?curid=35198825",
@@ -24,7 +24,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_ashlar",
+        "graph": "stone_drywall",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -66,7 +66,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_drywall",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -101,7 +101,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.83,
+    "errorMeters": 1.5,
     "module": "content/worldgen/source/places/gf/gfj/mortlach_distillery/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -110,7 +110,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -152,7 +152,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -187,14 +187,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.57
+        "errorMeters": 0.73
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -236,7 +236,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -271,14 +271,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.19
+        "errorMeters": 0.23
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -320,7 +320,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -367,27 +367,27 @@
   },
   "actualBounds": {
     "min": [
-      -22.350000381469727,
-      -2.504333257675171,
-      -50.60281753540039
+      -60.39175033569336,
+      -2.524583339691162,
+      -50.468196868896484
     ],
     "max": [
-      36.900001525878906,
-      21.854175567626953,
-      49.76169204711914
+      36.8650016784668,
+      23.314361572265625,
+      49.80621337890625
     ]
   },
   "size": [
-    59.25000190734863,
-    24.358508825302124,
-    100.36450958251953
+    97.25675201416016,
+    25.838944911956787,
+    100.27441024780273
   ],
   "mesh": {
-    "triangles": 24939,
-    "vertices": 50421,
-    "materials": 7,
-    "bytes": 2118708,
-    "sha256": "sha256:c374db8077d110de781f1d45033b1092a71fcc287d7037ba9eb38837e823a351"
+    "triangles": 61694,
+    "vertices": 124254,
+    "materials": 9,
+    "bytes": 5218668,
+    "sha256": "sha256:a54bb24e846f6e4a87c720d77b779ca1c0209415c8f2f832da34a5afce0a10bc"
   },
   "sharedSurfaces": [
     {
@@ -396,8 +396,13 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -406,17 +411,22 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -430,42 +440,42 @@
     {
       "name": "overview",
       "position": [
-        -96.77,
-        59.64,
-        41.62
+        -145.22,
+        51.67,
+        53.59
       ],
       "lookAt": [
-        7.27,
-        9.67,
-        -0.42
+        -11.76,
+        10.39,
+        -0.33
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -114.36,
-        29.4,
-        -27.11
+        -157.55,
+        34.03,
+        -32.32
       ],
       "lookAt": [
-        7.27,
-        9.67,
-        -0.42
+        -11.76,
+        10.39,
+        -0.33
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -62.04,
-        118.39,
-        68.7
+        -93.63,
+        138.8,
+        81.3
       ],
       "lookAt": [
-        7.27,
-        9.67,
-        -0.42
+        -11.76,
+        10.39,
+        -0.33
       ],
       "fov": 50
     }
@@ -475,9 +485,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        7.274999999999999,
-        9.674921279796862,
-        -0.42056416773528227
+        -11.763374231176599,
+        10.39488888888889,
+        -0.3309914127636162
       ]
     },
     "cameraYaw": 4.896361415823442

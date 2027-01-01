@@ -1,6 +1,6 @@
 # Pulaski Skyway
 
-Pulaski Skyway: the black elevated highway across the Jersey meadows, with a humped cantilever through truss over each of the two rivers, high concrete piers and a long run of arched deck trusses. Span places, truss heights and pier spacing are estimates.
+Pulaski Skyway: the black elevated highway across the Jersey meadows, with a humped cantilever through truss over each of the two rivers, high concrete piers and a long run of arched deck trusses. The two river crossings are placed by their piers in an open aerial photograph; truss heights and the other piers are estimates.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

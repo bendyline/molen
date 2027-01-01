@@ -10,7 +10,7 @@ export const site = {
   anchor: [23.5908372,38.4449209],
   heading: -74.216,
   description: 'The high bridge of Chalkida over the Euripus: two H-shaped pylons of slender pale concrete legs with a cross beam near the top, two planes of white stays in fans and a thin road deck on piers. A 215 m main span, pylon height, cable count and approach piers are estimates.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -402,7 +402,8 @@ const design = {
       near: 3
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1, -0.020173, 0], foot: -35.8, top: -3 }
 };
 
 export const surfaces = landmarkSurfaces(design);

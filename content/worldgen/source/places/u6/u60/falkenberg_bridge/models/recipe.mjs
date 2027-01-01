@@ -10,7 +10,7 @@ export const site = {
   anchor: [12.49432106,56.90299267],
   heading: -21.5226,
   description: 'Tullbron, Falkenberg: five stone arches over the Ätran with pointed cutwaters, a gently raised deck and the white parapet of small openings. Spans and rise are estimated from photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -94,7 +94,8 @@ const design = {
       near: 2
     }
   ],
-  bury: 0.9
+  bury: 0.9,
+  raise: { by: [1.2, -0.026205, 0], foot: -8, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

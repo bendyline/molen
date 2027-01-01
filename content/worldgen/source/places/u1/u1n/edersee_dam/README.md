@@ -1,6 +1,6 @@
 # Edersee Dam
 
-Edersee: a sweeping curved wall of grey-brown rubble masonry with a long row of round-headed overflow arches under the walk, two stone towers with steep slate roofs and slate-roofed power stations at the foot. Arch count, tower and roof sizes are estimated.
+Edersee Dam in Hesse: a curved wall of grey-brown rubble stone, 400 m along the crest, with 39 round-headed overflow openings under the road, a stone gatehouse with a steep slate roof and an open hall at each end of the overflow, and the power stations and valve houses at its foot. Heights of the buildings and the pattern of the carved panels are estimated.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

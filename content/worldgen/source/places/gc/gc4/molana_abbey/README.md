@@ -1,6 +1,6 @@
 # Molana Abbey
 
-The ruin of an abbey on an island in the River Blackwater in Ireland. Roofless rubble walls grown over with ivy still show the long church, with tall pointed windows in its choir, and the ranges round a square cloister.
+The ruin of Molana Abbey on the bank of the River Blackwater: roofless rubble walls hung with creeper. The choir keeps a wall of three tall pointed arches on one side and a row of narrow lancets on the other; the ranges round the square cloister stand lower.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

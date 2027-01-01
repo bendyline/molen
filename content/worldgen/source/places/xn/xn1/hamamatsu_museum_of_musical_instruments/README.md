@@ -1,11 +1,7 @@
 # Hamamatsu Museum of Musical Instruments
 
-Hamamatsu Museum of Musical Instruments — 2-level study with glass.
+A low building of salmon-pink tiles with small square windows over a glazed ground floor, a tall glass hall with coloured panels and a blue name pylon at the entrance, and a white wire tree by the street.
 
-Qualla hamamatsu-museum-of-musical-instruments-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn1/hamamatsu_museum_of_musical_instruments/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hamamatsu_museum_of_musical_instruments`.
-
-## Exterior revision
-
-A wide salmon-colored upper wall with sparse small square windows projects over a continuous pale-framed glazed ground story. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn1/hamamatsu_museum_of_musical_instruments/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hamamatsu_museum_of_musical_instruments`.

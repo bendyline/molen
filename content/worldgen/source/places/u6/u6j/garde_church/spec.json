@@ -10,7 +10,7 @@
     "longitude": 18.5823565,
     "latitude": 57.3171559
   },
-  "visualBrief": "Garde Church on Gotland: a whitewashed medieval country church with steep wooden roofs, a narrower chancel and a high west tower with paired arched openings, gables on each face and a thin dark spire.",
+  "visualBrief": "Garde Church on Gotland: a slim whitewashed west tower whose four steep gables with twin arches carry a tall eight-sided spire of tarred boards, a low nave behind it and a higher chancel with a steep roof and a traceried east window.",
   "referencePages": [
     "https://qualla.com/a/garde-church-wp",
     "https://www.openstreetmap.org/way/1191878785",
@@ -40,9 +40,9 @@
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "shingle_cedar",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.29,
+    "errorMeters": 1.18,
     "module": "content/worldgen/source/places/u6/u6j/garde_church/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -126,9 +126,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "shingle_cedar",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.46
+        "errorMeters": 0.57
       },
       "street": {
         "export": "street",
@@ -210,9 +210,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "shingle_cedar",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.11
+        "errorMeters": 0.19
       },
       "closeup": {
         "export": "closeup",
@@ -294,9 +294,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "shingle_cedar",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -5,
+      -5.199999809265137,
       -0.8999999761581421,
-      -17.065000534057617
+      -17.020000457763672
     ],
     "max": [
-      5,
-      41.790000915527344,
-      16.959999084472656
+      4.900000095367432,
+      40.20000076293945,
+      17.790000915527344
     ]
   },
   "size": [
-    10,
-    42.690000891685486,
-    34.02499961853027
+    10.099999904632568,
+    41.100000739097595,
+    34.810001373291016
   ],
   "mesh": {
-    "triangles": 4490,
-    "vertices": 9070,
-    "materials": 7,
-    "bytes": 384628,
-    "sha256": "sha256:4612a840cd5493c9f8a3ab8c412e8b06982b6c7b6f838360fa6564f6338713c9"
+    "triangles": 4360,
+    "vertices": 8760,
+    "materials": 8,
+    "bytes": 372392,
+    "sha256": "sha256:585d805ba9255da5228d3ecb44acc8fe666259f1b3f63399dfbc3eae34fd7374"
   },
   "sharedSurfaces": [
     {
@@ -394,12 +394,17 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.shingle_cedar",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -428,42 +433,42 @@
     {
       "name": "overview",
       "position": [
-        45.21,
-        36.04,
-        50.16
+        51.25,
+        29.98,
+        -39.77
       ],
       "lookAt": [
-        0,
-        20.45,
-        -0.05
+        -0.15,
+        19.65,
+        0.38
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        8.83,
-        30.99,
-        65.93
+        64.95,
+        29.98,
+        -3.74
       ],
       "lookAt": [
-        0,
-        20.45,
-        -0.05
+        -0.15,
+        19.65,
+        0.38
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        43.25,
-        73.48,
-        20.19
+        22.94,
+        72.42,
+        -41.14
       ],
       "lookAt": [
-        0,
-        20.45,
-        -0.05
+        -0.15,
+        19.65,
+        0.38
       ],
       "fov": 50
     }
@@ -473,11 +478,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0,
-        20.445000000000004,
-        -0.05250000000000199
+        -0.15000000000000036,
+        19.65,
+        0.3849999999999998
       ]
     },
-    "cameraYaw": 0.5330382858376184
+    "cameraYaw": 2.0340214425527416
   }
 }

@@ -1,6 +1,6 @@
 # Owyhee Dam
 
-Owyhee Dam: a pale curved concrete wall in a desert canyon, with a separate ring spillway in the reservoir.
+Owyhee Dam: a pale curved concrete wall in a desert canyon, its crest road between parapets with small lamp pylons, and a separate ring spillway at the lake shore.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

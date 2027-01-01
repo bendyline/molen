@@ -1,6 +1,6 @@
 # Gundicha Temple
 
-Puri temple in a walled garden: a line of halls with stepped pyramid roofs leading to a curved tower, and a cream-yellow gatehouse with a tiered roof, green-banded cap and dark doorway in the crenellated wall.
+Puri temple in a walled garden: a line of stone halls with stepped pyramid roofs leading to a curved tower, and in the battlemented cream wall the painted Lion Gate, a blue stepped pyramid over a golden door between red pillars.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -82,7 +82,7 @@ const design = {
       layers: [[34.88,13.89855483784344],[35.12,13.653586723157362]]
     },
     { t: 'door', at: [22.9,4], deg: -90, w: 1.8, h: 2.6 },
-    { t: 'sign', mass: 1, edge: 0, text: 'STERNWARTE BOCHUM', h: 0.6, y: 3.6, w: 9, color: '3a4650' }
+    { t: 'sign', mass: 1, edge: 10, text: 'STERNWARTE BOCHUM', h: 0.6, y: 3.6, w: 9, color: '3a4650' }
   ],
   bury: 0.9
 };

@@ -1,7 +1,7 @@
 # Taichung Military Kindred Village Museum
 
-Taichung Military Kindred Village Museum in Taichung, Taiwan. Mint green timber village house, shallow roof and porch facing street.
+A single-storey military village house: weathered grey walls, mint green bargeboards, eaves and window frames, a low tiled roof and the red entrance gates on the street.
 
-Qualla taichung-military-kindred-village-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsm/taichung_military_kindred_village_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=taichung_military_kindred_village_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsm/taichung_military_kindred_village_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=taichung_military_kindred_village_museum`.

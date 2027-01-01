@@ -134,7 +134,7 @@ const design = {
     { t: 'window', at: [27.06,14.8], deg: -90, y: 6.1, w: 2, h: 1.4, lights: [4,2], frame: 'e6e2d8', trim: 'd4ccbb' },
     { t: 'window', at: [27.06,5.6], deg: -90, y: 6.6, w: 2, h: 1.1, lights: [4,2], frame: 'e6e2d8', trim: 'd4ccbb' },
     { t: 'window', at: [27.06,10.4], deg: -90, y: 6.6, w: 2, h: 1.1, lights: [4,2], frame: 'e6e2d8', trim: 'd4ccbb' },
-    { t: 'rods', lines: [[[31.4,11,4],[31.4,19,4],0.09]], color: 'd8d8d4' },
+    { t: 'rods', lines: [[[31.4,9.3,4],[31.4,19,4],0.09]], color: 'd8d8d4' },
     { t: 'chimneys', at: [[-24,8,11.5,1.2,0.9],[-10,8,11.5,1.2,0.9],[4,8,11.5,1.2,0.9]], pots: 2 }
   ],
   bury: 0.9

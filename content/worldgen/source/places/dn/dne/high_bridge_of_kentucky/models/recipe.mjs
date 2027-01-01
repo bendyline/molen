@@ -10,7 +10,7 @@ export const site = {
   anchor: [-84.7201967,37.8172516],
   heading: -61.053,
   description: 'A railway bridge high above the Kentucky River: three equal spans of deep, dark steel truss under the tracks, on two tapering lattice towers with pale stone bases.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -1067,7 +1067,8 @@ const design = {
       ]
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [8.25, -0.002624, 0.00002], foot: -99, top: -19 }
 };
 
 export const surfaces = landmarkSurfaces(design);

@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'john_fox_jr_house',
   title: 'John Fox Jr. House',
-  anchor: [-82.77833333,36.86583333],
-  heading: 45,
+  anchor: [-82.7782996,36.8660669],
+  heading: 0.785,
   description: 'Rambling dark-stained wooden lodge with silvery metal roofs, tall red brick chimneys, dormers and a long porch on posts over a stone floor.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };

@@ -47,7 +47,7 @@ const design = {
       roof: { type: 'gable', rise: 3, dir: 118, over: 0.3, gableColor: '5a6e9c' }
     },
     {
-      of: { rect: [-10,12,9,14,-22] },
+      of: { rect: [-10,12,9,14,22] },
       y: 11,
       h: 3.4,
       floors: 1,
@@ -71,7 +71,7 @@ const design = {
       roof: { type: 'gable', rise: 3, dir: 112, over: 0.3, gableColor: '5a6e9c' }
     },
     {
-      of: { rect: [26,2,16,20,-22] },
+      of: { rect: [26,2,16,20,22] },
       y: 11,
       h: 6,
       floors: 1,
@@ -92,7 +92,7 @@ const design = {
     { t: 'box', at: [-19,5,-27], size: [13,6.5,10], color: '657a70', slot: 'trim', deg: -28 },
     { t: 'box', at: [-21.4,6.4,-31.5], size: [9,3.8,0.3], color: '2c4a8a', slot: 'trim', deg: -28 },
     { t: 'rods', color: '9aa0a4', lines: [[[-25,0,-27],[-25,5.2,-27],0.25],[[-18,0,-30.5],[-18,5.2,-30.5],0.25]] },
-    { t: 'window', edge: 1, u: 0.2, y: 0, w: 8, h: 4.5, head: 'flat', surround: 'none', lights: [5,2], sill: false },
+    { t: 'window', edge: 1, u: 0.32, y: 0, w: 8, h: 4.5, head: 'flat', surround: 'none', lights: [5,2], sill: false },
     { t: 'boxes', at: [[33.9,8.5,21.45,10,7.5,0.2,32]], color: '2f86c0', slot: 'trim' },
     {
       t: 'rods',

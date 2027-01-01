@@ -1,4 +1,4 @@
-// Acrisure Arena: Acrisure Arena in Palm Desert: a large pale arena with a raised roof over the bowl and, on the entrance side, a two-storey dark glass front with white posts under a deep grey beam.
+// Acrisure Arena: Acrisure Arena in Palm Desert: a large pale hall whose flat white bowl roof with rounded corners rises above a lower ring, a second hall with rooftop plant on its north side, and a west entrance with a dark glass front under a deep gray beam and a slatted canopy.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,7 +9,7 @@ export const site = {
   title: 'Acrisure Arena',
   anchor: [-116.34057,33.7798373],
   heading: 34.824,
-  description: 'Acrisure Arena in Palm Desert: a large pale arena with a raised roof over the bowl and, on the entrance side, a two-storey dark glass front with white posts under a deep grey beam.',
+  description: 'Acrisure Arena in Palm Desert: a large pale hall whose flat white bowl roof with rounded corners rises above a lower ring, a second hall with rooftop plant on its north side, and a west entrance with a dark glass front under a deep gray beam and a slatted canopy.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -25,31 +25,32 @@ const plan = {
 
 const design = {
   ground: false,
-  front: 17,
   tone: { wall: 'cfc8ba', trim: '8d8a84', base: '8d8a84', roof: 'c6c4be', glass: '34424a', door: '3a3e42' },
   mat: { wall: 'stucco', roof: 'membrane', trim: 'metal_painted' },
   masses: [
     {
       of: 'plan',
-      h: 13,
-      floors: [6,7],
+      h: 12,
+      floors: [6,6],
       face: 'blank',
       base: { h: 1, out: 0.08, color: '8d8a84' },
       cornice: 'band',
       corniceColor: '8d8a84',
-      roof: { type: 'flat', parapet: 0.9 }
+      roof: { type: 'flat', parapet: 0.9, color: 'd3d2cc' }
     },
     {
-      of: { ring: [[-32,-24],[-16,-38],[44,-38],[60,-16],[60,40],[42,56],[-12,56],[-32,36]] },
-      y: 13.02,
-      h: 8,
+      of: {
+        ring: [[-26,57],[46,57],[54.21,56.18],[61.07,53.13],[66.65,48.1],[70.41,41.6],[71.97,34.26],[71.97,5.74],[70.41,-1.6],[66.65,-8.1],[61.07,-13.13],[54.21,-16.18],[46,-17],[-26,-17]]
+      },
+      y: 12.02,
+      h: 9.5,
       floors: 1,
-      color: 'b4b0a8',
-      face: { style: 'ribbon', ribbon: true, h: 0.22, sillAt: 0.55 },
+      color: 'b9b6ae',
+      face: { style: 'ribbon', ribbon: true, h: 0.2, sillAt: 0.6 },
       base: false,
       cornice: 'band',
       corniceColor: '8d8a84',
-      roof: { type: 'hip', pitch: 8, over: 0.6 }
+      roof: { type: 'flat', parapet: 0.35, coping: true, color: 'e0e0dc' }
     },
     {
       of: { rect: [-46.95,14.25,3.5,39.5,0] },
@@ -65,16 +66,6 @@ const design = {
   ],
   parts: [
     { t: 'box', at: [-50.1,4.6,14.2], size: [3,2.6,40.5], color: '8d8a84' },
-    {
-      t: 'sign',
-      at: [-51.660000000000004,14.2],
-      deg: 90,
-      y: 5.2,
-      h: 1.35,
-      text: 'SPOTLIGHT 29\nMAIN ENTRANCE',
-      color: 'f2f0ea',
-      w: 24
-    },
     { t: 'rods', color: '7c8084', lines: [[[-55.7,0,-3],[-55.7,12.6,-3],0.25]] },
     { t: 'rods', color: '7c8084', lines: [[[-55.7,0,6],[-55.7,12.6,6],0.25]] },
     { t: 'rods', color: '7c8084', lines: [[[-55.7,0,15],[-55.7,12.6,15],0.25]] },
@@ -83,7 +74,33 @@ const design = {
     { t: 'box', at: [-52.7,12.5,14.2], size: [8,0.35,40], color: '9a9c9e' },
     { t: 'box', at: [20,2,69.65], size: [70,4,0.3], color: '34424a', slot: 'glass' },
     { t: 'box', at: [76.10000000000001,2,22], size: [0.3,4,60], color: '34424a', slot: 'glass' },
-    { t: 'sign', at: [76.7,22], deg: -90, y: 8, h: 2.6, text: 'ACRISURE ARENA', color: '3c3a36', w: 44 }
+    { t: 'sign', at: [75.95,22], deg: -90, y: 8, h: 2.6, text: 'ACRISURE ARENA', color: '3c3a36', w: 44 },
+    { t: 'sign', at: [-51.66,14.2], deg: 90, y: 5.2, h: 1.1, text: 'SPOTLIGHT\nMAIN ENTRANCE', color: 'f2f0ea', w: 14 },
+    { t: 'sign', at: [-51.66,2], deg: 90, y: 5.1, h: 1.8, text: '29', color: 'd1b46a', w: 4 },
+    { t: 'sign', at: [-51.66,26.4], deg: 90, y: 5.1, h: 1.8, text: '29', color: 'd1b46a', w: 4 },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '6f7478',
+      near: 1,
+      at: [[-34,13.4,11,22,0.35,1.5,0],[-34,13.4,14.6,22,0.35,1.5,0],[-34,13.4,18.2,22,0.35,1.5,0],[-34,13.4,21.8,22,0.35,1.5,0],[-34,13.4,25.4,22,0.35,1.5,0],[-34,13.4,29,22,0.35,1.5,0],[-34,13.4,32.6,22,0.35,1.5,0],[-34,13.4,36.2,22,0.35,1.5,0],[-34,13.4,39.8,22,0.35,1.5,0],[-34,13.4,43.4,22,0.35,1.5,0],[-34,13.4,47,22,0.35,1.5,0],[-34,13.4,50.6,22,0.35,1.5,0],[-34,13.4,54.2,22,0.35,1.5,0]]
+    },
+    { t: 'boxes', slot: 'trim', color: '6f7478', far: 0, at: [[-34,13.4,32,22,0.35,44,0]] },
+    {
+      t: 'rods',
+      slot: 'trim',
+      color: '7c8084',
+      near: 1,
+      lines: [[[-43,13.2,10],[-43,13.2,55],0.22],[[-34,13.2,10],[-34,13.2,55],0.22],[[-25,13.2,10],[-25,13.2,55],0.22]]
+    },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '9fa3a5',
+      near: 1,
+      at: [[-20,12,-57,12,2,3,0],[-17,12,-52,16,2.2,3,0],[-31,12,-54,3,1.6,3,0],[17,12,-56,14,2,4,0],[27,12,-56,5,2,4,0],[16,12,-49,10,2.2,4,0],[20,12,-43,5,1.8,5,0],[5,12,-52,3,2.4,5,0],[-14,12,-35,5,1.6,2,0],[27,12,-62,4,1.4,2,0]]
+    },
+    { t: 'boxes', slot: 'trim', color: 'c6c4be', at: [[-42,12,-24,16,4.6,12,0],[-37,12,-8,20,3,14,0]] }
   ],
   bury: 0.9
 };

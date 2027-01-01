@@ -10,7 +10,7 @@
     "longitude": -84.25971134,
     "latitude": 35.77785213
   },
-  "visualBrief": "Tellico Dam: a short concrete wall with three gated spillway bays between heavy sloping piers, joined to grassy embankments. The extent of the embankments is estimated.",
+  "visualBrief": "Tellico Dam: a short concrete wall with three gated spillway bays between heavy sloping piers. The long earth dam that joins it on the right stands in the terrain and is not part of the model.",
   "referencePages": [
     "https://qualla.com/a/tellico-dam-wp",
     "https://en.wikipedia.org/?curid=1457274",
@@ -102,7 +102,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.28,
+    "errorMeters": 1.85,
     "module": "content/worldgen/source/places/dn/dnk/tellico_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -188,7 +188,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.33
+        "errorMeters": 0.35
       },
       "street": {
         "export": "street",
@@ -272,7 +272,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.12
+        "errorMeters": 0.13
       },
       "closeup": {
         "export": "closeup",
@@ -368,27 +368,27 @@
   },
   "actualBounds": {
     "min": [
-      -181.24905395507812,
-      -28.649999618530273,
-      -55.83060836791992
+      -66,
+      -15.587499618530273,
+      -6.5
     ],
     "max": [
-      182.82180786132812,
-      11.350000381469727,
-      61.08544921875
+      90,
+      11.25,
+      9
     ]
   },
   "size": [
-    364.07086181640625,
-    40,
-    116.91605758666992
+    156,
+    26.837499618530273,
+    15.5
   ],
   "mesh": {
-    "triangles": 5276,
-    "vertices": 10638,
-    "materials": 4,
-    "bytes": 449156,
-    "sha256": "sha256:a5aabddd6115ff360854cc4318e3e44198d3bba8a1af72d1e30bfc538f081954"
+    "triangles": 2916,
+    "vertices": 5880,
+    "materials": 3,
+    "bytes": 249012,
+    "sha256": "sha256:5d320cc17673b6a04fea4c7ec639908f21f8c506d3bb1c21f50355a727221348"
   },
   "sharedSurfaces": [
     {
@@ -397,17 +397,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     }
@@ -416,54 +411,54 @@
     {
       "name": "overview",
       "position": [
-        -230.8,
-        104.33,
-        -316.12
+        -82.94,
+        44.15,
+        -129.43
       ],
       "lookAt": [
-        0.79,
-        -8.65,
-        2.63
+        12,
+        -2.17,
+        1.25
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -10.78,
-        56.06,
-        -405.78
+        7.26,
+        24.36,
+        -166.19
       ],
       "lookAt": [
-        0.79,
-        -8.65,
-        2.63
+        12,
+        -2.17,
+        1.25
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -256.85,
-        325.46,
-        -152.68
+        -98.18,
+        140.71,
+        -65.17
       ],
       "lookAt": [
-        0.79,
-        -8.65,
-        2.63
+        12,
+        -2.17,
+        1.25
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": -39.53063201904297,
-    "scale": 3,
+    "scale": 2,
     "focus": {
       "center": [
-        0.7863726855403286,
-        -8.650000000000002,
-        2.6274193548387075
+        12,
+        -2.16875,
+        1.25
       ]
     },
     "cameraYaw": -2.7132741228718347

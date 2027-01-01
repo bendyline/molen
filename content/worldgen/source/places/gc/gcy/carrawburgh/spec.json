@@ -10,7 +10,7 @@
     "longitude": -2.22202703,
     "latitude": 55.03498186
   },
-  "visualBrief": "The fort of Brocolitia on Hadrian’s Wall: grassed banks over the buried walls on three sides of the platform with gaps at the gates, a stretch of bared masonry on the west, and below it the small roofless temple of Mithras with its stub posts, benches and three altars.",
+  "visualBrief": "The temple of Mithras at Carrawburgh on Hadrian’s Wall: a small roofless stone temple with a doorway at the south, a gravel nave between raised turf benches lined with stub posts, and three altars against the north wall. Up the slope the grassed banks of the fort of Brocolitia.",
   "referencePages": [
     "https://qualla.com/a/carrawburgh-wp",
     "https://commons.wikimedia.org/wiki/File:Balineum_Carrawburgh.png",
@@ -31,7 +31,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "stone_ashlar",
+        "graph": "stone_drywall",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -117,7 +117,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -201,7 +201,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -285,7 +285,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -369,33 +369,28 @@
   "actualBounds": {
     "min": [
       -58.18894577026367,
-      -13.577374458312988,
+      -12.240031242370605,
       -61.33053207397461
     ],
     "max": [
       64.0814437866211,
       2.177950620651245,
-      131.57528686523438
+      130.8699951171875
     ]
   },
   "size": [
     122.27038955688477,
-    15.755325078964233,
-    192.90581893920898
+    14.41798186302185,
+    192.2005271911621
   ],
   "mesh": {
-    "triangles": 756,
-    "vertices": 1726,
+    "triangles": 8926,
+    "vertices": 20766,
     "materials": 4,
-    "bytes": 74076,
-    "sha256": "sha256:29c20971f889040383188270e2fd270167b9e12c0b9d6586c5412f4cc03966cf"
+    "bytes": 857580,
+    "sha256": "sha256:f10d50ba0ace17b0ef5fbe7df28f5a651d05e5e18d5d0716e6dd212626f582e3"
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "wall",
@@ -407,8 +402,13 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -416,42 +416,42 @@
     {
       "name": "overview",
       "position": [
-        -78.86,
-        124.86,
-        -140.31
+        -166.52,
+        112.99,
+        -79.54
       ],
       "lookAt": [
         2.95,
-        -5.7,
-        35.12
+        -5.03,
+        34.77
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        42.71,
-        32.95,
-        -205.65
+        -86.74,
+        33.52,
+        -191.5
       ],
       "lookAt": [
         2.95,
-        -5.7,
-        35.12
+        -5.03,
+        34.77
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -127.34,
-        189.26,
-        -82.52
+        -168.22,
+        188.68,
+        1.24
       ],
       "lookAt": [
         2.95,
-        -5.7,
-        35.12
+        -5.03,
+        34.77
       ],
       "fov": 50
     }
@@ -462,10 +462,10 @@
     "focus": {
       "center": [
         2.9462504226599044,
-        -5.699711814754045,
-        35.12237649084271
+        -5.03104024691358,
+        34.76973412625331
       ]
     },
-    "cameraYaw": 3.3779249665883753
+    "cameraYaw": 3.918977034706617
   }
 }

@@ -1,6 +1,6 @@
 # Newington Green Unitarian Church
 
-A plain nonconformist chapel of 1708 on the north side of Newington Green, with a stucco front of the 1860s: pilasters, a low pediment and a pair of round-headed windows. Mary Wollstonecraft worshipped here.
+A plain nonconformist chapel of 1708 on the north side of Newington Green with a front of 1860 in pale pink stucco: a white pediment, two tall round-headed windows and a red door under a cream tablet. Mary Wollstonecraft worshipped here.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -1,6 +1,6 @@
 # Cartoixa d'Escaladei
 
-The ruined charterhouse of Escaladei below the Montsant cliffs: broken stone walls of the church and the monks' ranges on their mapped outline, and one rebuilt plastered cloister walk with round arches on square piers.
+The ruined charterhouse of Escaladei below the Montsant cliffs: the baroque portal with the Virgin in a niche, broken stone walls of the church and the monks’ ranges on their mapped outline, and one rebuilt plastered cloister walk with round arches on square piers.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

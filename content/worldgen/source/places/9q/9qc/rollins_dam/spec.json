@@ -10,7 +10,7 @@
     "longitude": -120.95319488,
     "latitude": 39.13580638
   },
-  "visualBrief": "Rollins: a high ochre earth bank with a dirt crest road and grey rock on the lake side, a long curved ungated overflow weir with its concrete chute beside the west end and a small gatehouse. The downstream face is not photographed; weir size is estimated.",
+  "visualBrief": "Rollins: a high bank of grey gravel and earth with a dirt road on top, and beside its west end a long curved overflow weir with a wide pale concrete chute that narrows down the hillside. Height of the chute walls and the small house are estimated.",
   "referencePages": [
     "https://qualla.com/a/rollins-dam-wp",
     "https://en.wikipedia.org/?curid=36992441",
@@ -101,7 +101,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.23,
     "module": "content/worldgen/source/places/9q/9qc/rollins_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -187,7 +187,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.3
+        "errorMeters": 0.66
       },
       "street": {
         "export": "street",
@@ -271,7 +271,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.16
       },
       "closeup": {
         "export": "closeup",
@@ -367,32 +367,37 @@
   },
   "actualBounds": {
     "min": [
-      -252.23036193847656,
-      -7,
-      -178.34913635253906
+      -249.1523895263672,
+      0.014999999664723873,
+      -148.40200805664062
     ],
     "max": [
-      274.86456298828125,
-      75.5,
+      274.183837890625,
+      76,
       162.140380859375
     ]
   },
   "size": [
-    527.0949249267578,
-    82.5,
-    340.48951721191406
+    523.3362274169922,
+    75.98500000033528,
+    310.5423889160156
   ],
   "mesh": {
-    "triangles": 6825,
-    "vertices": 13729,
-    "materials": 6,
-    "bytes": 579924,
-    "sha256": "sha256:86f627c90c9db0afafb941ef10e2ead7c8c9541279d06ae642423326cf80a0e8"
+    "triangles": 7253,
+    "vertices": 14869,
+    "materials": 8,
+    "bytes": 627008,
+    "sha256": "sha256:99754ff86ac6240b4e1ffbe8a08c77ca32cef9fb325c6ef8ce7f715249dfa280"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -406,7 +411,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -416,7 +426,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -425,42 +435,42 @@
     {
       "name": "overview",
       "position": [
-        -134.13,
-        219.65,
-        621.88
+        -128.53,
+        217.8,
+        617.81
       ],
       "lookAt": [
-        11.32,
-        34.25,
-        -8.1
+        12.52,
+        38.01,
+        6.87
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -482.04,
-        140.44,
-        445.92
+        -465.93,
+        140.99,
+        447.17
       ],
       "lookAt": [
-        11.32,
-        34.25,
-        -8.1
+        12.52,
+        38.01,
+        6.87
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        97.83,
-        592.06,
-        486.65
+        96.06,
+        576.69,
+        484.65
       ],
       "lookAt": [
-        11.32,
-        34.25,
-        -8.1
+        12.52,
+        38.01,
+        6.87
       ],
       "fov": 50
     }
@@ -470,9 +480,9 @@
     "scale": 4,
     "focus": {
       "center": [
-        11.31710227626479,
-        34.25,
-        -8.104376886472949
+        12.515734572153988,
+        38.0075,
+        6.869184434394981
       ]
     },
     "cameraYaw": -0.4268928027592629

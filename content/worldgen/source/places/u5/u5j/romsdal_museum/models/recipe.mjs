@@ -91,8 +91,7 @@ const design = {
   parts: [
     { t: 'window', mass: 2, edge: 2, u: 0.45, y: 5.2, w: 2.8, h: 2.6, head: 'flat', surround: 'flat', lights: [1,1] },
     { t: 'window', mass: 4, edge: 2, u: 0.6, y: 6, w: 1.8, h: 1.8, head: 'flat', surround: 'flat', lights: [1,1] },
-    { t: 'door', mass: 2, edge: 2, u: 0.6, w: 2.6, h: 3.2, steps: 0 },
-    { t: 'chimneys', at: [[-1,16,6,0.5,0.5]], pots: 0, color: '3a3a38' }
+    { t: 'door', mass: 2, edge: 2, u: 0.6, w: 2.6, h: 3.2, steps: 0 }
   ],
   bury: 0.9
 };

@@ -1,6 +1,6 @@
 # Moel Famau
 
-The base of the Jubilee Tower on the summit of Moel Famau, begun in 1810 for the jubilee of King George III: a square block of rough stone with sloping sides and corner bastions, left after the obelisk above it fell.
+The stump of the Jubilee Tower on the summit of Moel Famau, begun in 1810 for the jubilee of King George III: a broken block of dark rubble with a doorway in each side, standing on grass banks held by low stone walls. The obelisk above it fell in a storm in 1862.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

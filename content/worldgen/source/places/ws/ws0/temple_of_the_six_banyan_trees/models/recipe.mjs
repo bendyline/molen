@@ -220,7 +220,17 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 1, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 1, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    {
+      t: 'turned',
+      far: 0,
+      at: [0,0],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof',
+      color: '4f7a62',
+      layers: [[4.55,8.65],[6.300000000000001,6.199999999999999]]
+    },
     {
       t: 'colonnade',
       mass: 2,
@@ -237,7 +247,17 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 2, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 2, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    {
+      t: 'turned',
+      far: 0,
+      at: [0,0],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof',
+      color: '4f7a62',
+      layers: [[9.4,8.209999999999999],[11.15,5.76]]
+    },
     {
       t: 'colonnade',
       mass: 3,
@@ -254,7 +274,8 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 3, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 3, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'turned', far: 0, at: [0,0], n: 8, deg: 22.5, slot: 'roof', color: '4f7a62', layers: [[14.25,7.77],[16,5.32]] },
     {
       t: 'colonnade',
       mass: 4,
@@ -271,7 +292,17 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 4, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 4, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    {
+      t: 'turned',
+      far: 0,
+      at: [0,0],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof',
+      color: '4f7a62',
+      layers: [[19.099999999999998,7.329999999999999],[20.85,4.879999999999999]]
+    },
     {
       t: 'colonnade',
       mass: 5,
@@ -288,7 +319,17 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 5, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 5, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    {
+      t: 'turned',
+      far: 0,
+      at: [0,0],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof',
+      color: '4f7a62',
+      layers: [[23.949999999999996,6.89],[25.699999999999996,4.4399999999999995]]
+    },
     {
       t: 'colonnade',
       mass: 6,
@@ -305,7 +346,17 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 6, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 6, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    {
+      t: 'turned',
+      far: 0,
+      at: [0,0],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof',
+      color: '4f7a62',
+      layers: [[28.799999999999997,6.449999999999999],[30.549999999999997,3.9999999999999996]]
+    },
     {
       t: 'colonnade',
       mass: 7,
@@ -322,7 +373,17 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 7, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 7, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    {
+      t: 'turned',
+      far: 0,
+      at: [0,0],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof',
+      color: '4f7a62',
+      layers: [[33.65,6.009999999999999],[35.4,3.559999999999999]]
+    },
     {
       t: 'colonnade',
       mass: 8,
@@ -339,7 +400,17 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 8, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 8, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    {
+      t: 'turned',
+      far: 0,
+      at: [0,0],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof',
+      color: '4f7a62',
+      layers: [[38.49999999999999,5.569999999999999],[40.24999999999999,3.1199999999999997]]
+    },
     {
       t: 'colonnade',
       mass: 9,
@@ -356,14 +427,26 @@ const design = {
       rail: 1,
       near: 2
     },
-    { t: 'bands', mass: 9, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    { t: 'bands', near: 1, mass: 9, edges: 'all', ys: [0.35], h: 0.5, d: 0.1, color: '9a3426' },
+    {
+      t: 'turned',
+      far: 0,
+      at: [0,0],
+      n: 8,
+      deg: 22.5,
+      slot: 'roof',
+      color: '4f7a62',
+      layers: [[43.349999999999994,5.13],[45.099999999999994,2.68]]
+    },
     {
       t: 'turned',
       at: [0,0],
-      layers: [[45.2,1.6],[46,1],[46.6,0.35],[47.2,0.8],[47.5,0.35],[48.1,0.75],[48.400000000000006,0.35],[49,0.7],[49.300000000000004,0.3],[49.900000000000006,0.62],[50.2,0.3],[50.800000000000004,0.55],[51.1,0.25],[51.7,0.5],[52.1,0.2],[53.2,0.18],[53.800000000000004,0.6],[54.400000000000006,0.2],[56,0.04]],
+      layers: [[44.15,1.6],[44.949999999999996,1],[45.55,0.35],[46.15,0.8],[46.449999999999996,0.35],[47.05,0.75],[47.35,0.35],[47.949999999999996,0.7],[48.25,0.3],[48.85,0.62],[49.15,0.3],[49.75,0.55],[50.05,0.25],[50.65,0.5],[51.05,0.2],[52.15,0.18],[52.75,0.6],[53.349999999999994,0.2],[54.95,0.04]],
       slot: 'trim',
-      color: '6a5a3c'
+      color: '6a5a3c',
+      near: 1
     },
+    { t: 'turned', at: [0,0], layers: [[44.15,1.3],[54.95,0.05]], slot: 'trim', color: '6a5a3c', far: 0, n: 4 },
     { t: 'door', mass: 1, edge: 1, w: 2, h: 3.2, head: 'round', surround: 'arch', color: '6e241a' },
     { t: 'steps', mass: 0, edge: 1, n: 6, w: 3.6, h: 1.4, out: 2, color: 'a8a49a', slot: 'base' }
   ],

@@ -1,6 +1,6 @@
 # John C. Campbell Folk School
 
-Main house of the folk school at Brasstown, North Carolina, with the craft shop in its south wing: brown board walls under steep red metal roofs with many cross gables and a porch.
+Keith House, the main building of the John C. Campbell Folk School in Brasstown: a cream-white clapboard house with green window frames, grey shingled roofs with a central dormer gable, red brick chimneys and a low wing with a red door.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -7,7 +7,7 @@ import {
 export const site = {
   id: 'fort_mountain_murray_county_georgia',
   title: 'Fort Mountain (Murray County, Georgia)',
-  anchor: [-84.7091016,34.7828575],
+  anchor: [-84.7092657,34.7828889],
   heading: 0,
   description: 'The stone fire tower on the summit of Fort Mountain, built by the Civilian Conservation Corps in the 1930s: a square tower of local rubble with a wooden lookout room under a shingled hip roof.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
@@ -18,7 +18,7 @@ const plan = { outlines: [], parts: [] };
 
 const design = {
   front: 0,
-  bury: 2.5,
+  bury: 1.8,
   tone: { wall: 'a08d74', wall2: '7a5c42', trim: '8f7c64', roof: '5f5347', base: '917e67', glass: '2f3436', door: '5a4030' },
   mat: {
     wall: 'stone_drywall',

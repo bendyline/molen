@@ -1,6 +1,6 @@
 # Victoria Bridge, Montreal
 
-Victoria Bridge across the Saint Lawrence: two dozen dark steel through trusses over the railway, a road lane hung outside on each side and stone piers with sloping ice-breakers. Span length, truss height and the approach piers are estimates; the lift spans at the seaway are not shown.
+Victoria Bridge across the Saint Lawrence: two dozen dark steel through trusses over the railway, a road lane hung outside on each side and stone piers with sloping ice-breakers. The row has 25 spans with a longer one in the middle, on the piers of the first bridge; the piers are spaced evenly over the published length of the ironwork, and truss height and abutments are estimates. The lift spans at the seaway are not shown.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

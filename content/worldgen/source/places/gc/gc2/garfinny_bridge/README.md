@@ -1,6 +1,6 @@
 # Garfinny Bridge
 
-Garfinny Bridge: a single small rubble arch with rough low parapets. No photograph shows it; the form follows the recorded description, 10 m length and 2.8 m width, and the arch size and stonework are estimates.
+Garfinny Bridge near Dingle: a small old humpbacked bridge of thin rough stones over a stream, with one round arch, a ring of stones set on edge and low ragged parapets that ramp up to the middle.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -10,7 +10,7 @@ export const site = {
   anchor: [-80.04336252,39.15301017],
   heading: -15.9454,
   description: 'A white covered bridge of two lanes that carries a street over the Tygart Valley River. Twin arched portals, two great timber arches showing on the siding, an open strip under a red roof, and stone and concrete piers identify it.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -153,7 +153,8 @@ const design = {
       ]
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1.95, -0.015849, 0], foot: -9.3, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

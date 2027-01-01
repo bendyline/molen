@@ -1,6 +1,6 @@
 # The Wonder House
 
-A blocky concrete house wrapped in two tiers of porches on stout pillars, under a flat roof with a parapet.
+The Wonder House in Bartow, Florida, which the contractor Conrad Schuck built of concrete and stone from 1926: a tall house on a cross plan under red tile gables, with porches and open roof terraces in its corners.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

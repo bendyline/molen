@@ -10,7 +10,7 @@
     "longitude": 0.1613467,
     "latitude": 52.66418516
   },
-  "visualBrief": "The Wisbech and Fenland Museum beside Saint Peter and Saint Paul, one of the early purpose-built museums (1840s): a plain two-storey block of pale brick with tall upper windows, a pedimented door, a parapet, low slate roof and a lower side wing.",
+  "visualBrief": "The Wisbech and Fenland Museum on Museum Square: a purpose-built block of pale buff brick of 1840s date, two tall storeys on a raised basement with heavy window hoods, a porch of four Doric columns lettered MUSEUM, a deep cornice, parapet and tall chimneys behind a railed forecourt.",
   "referencePages": [
     "https://qualla.com/a/wisbech-fenland-museum-wp",
     "https://www.openstreetmap.org/way/400457302",
@@ -64,7 +64,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_limestone",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.21,
+    "errorMeters": 2.19,
     "module": "content/worldgen/source/places/u1/u12/wisbech_fenland_museum/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -150,7 +150,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.81
+        "errorMeters": 0.94
       },
       "street": {
         "export": "street",
@@ -234,7 +234,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.23
+        "errorMeters": 0.28
       },
       "closeup": {
         "export": "closeup",
@@ -318,7 +318,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -358,34 +358,34 @@
     }
   },
   "limitations": [
-    "Outline and wall positions follow the mapped building and 2 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
+    "Outline and wall positions follow the mapped building and 1 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -18.95215606689453,
+      -22.174999237060547,
       -0.8999999761581421,
-      -10.89291763305664
+      -10.977892875671387
     ],
     "max": [
-      18.932159423828125,
-      13.800000190734863,
-      11.188884735107422
+      19.057024002075195,
+      14.199999809265137,
+      11.301663398742676
     ]
   },
   "size": [
-    37.884315490722656,
-    14.700000166893005,
-    22.081802368164062
+    41.23202323913574,
+    15.099999785423279,
+    22.279556274414062
   ],
   "mesh": {
-    "triangles": 7758,
-    "vertices": 15614,
-    "materials": 7,
-    "bytes": 659436,
-    "sha256": "sha256:c737d12aa5d1f27f7ba235ca8c3b7ed25d083cea7549b6a5b38d06fc21e88ff5"
+    "triangles": 11542,
+    "vertices": 23102,
+    "materials": 8,
+    "bytes": 974884,
+    "sha256": "sha256:47574e5ed79801ddb82bf1e9f735d36fa45b2bae88410b61043e190f00d5d5a3"
   },
   "sharedSurfaces": [
     {
@@ -394,12 +394,17 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -409,7 +414,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     },
@@ -428,42 +433,42 @@
     {
       "name": "overview",
       "position": [
-        16.92,
-        19.41,
-        42.04
+        -44.73,
+        18.84,
+        23.12
       ],
       "lookAt": [
-        -0.01,
-        6.45,
-        0.15
+        -1.56,
+        6.65,
+        0.16
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -10.05,
-        13.87,
-        45.91
+        -51.32,
+        14.58,
+        -5.4
       ],
       "lookAt": [
-        -0.01,
-        6.45,
-        0.15
+        -1.56,
+        6.65,
+        0.16
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        27.99,
-        50.48,
-        28.22
+        -28.08,
+        53.37,
+        32.81
       ],
       "lookAt": [
-        -0.01,
-        6.45,
-        0.15
+        -1.56,
+        6.65,
+        0.16
       ],
       "fov": 50
     }
@@ -473,11 +478,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.009998472039921324,
-        6.449999999999999,
-        0.14798375788799856
+        -1.5589883628898686,
+        6.6499999999999995,
+        0.16188537452823493
       ]
     },
-    "cameraYaw": 0.18397243543875247
+    "cameraYaw": -1.2821041362364842
   }
 }

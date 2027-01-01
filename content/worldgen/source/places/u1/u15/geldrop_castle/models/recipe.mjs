@@ -45,7 +45,8 @@ const design = {
         trim: 'e6e2d6',
         frame: 'eeeae0',
         n: 2,
-        rows: { "0": 'blank' }
+        rows: { "0": 'blank' },
+        shutters: { color: '3a3f3a', kind: 'board' }
       },
       faces: { "1": 'blank' },
       base: { h: 1.5, out: 0.12 },
@@ -66,7 +67,8 @@ const design = {
         surround: 'flat',
         trim: 'e6e2d6',
         frame: 'eeeae0',
-        rows: { "0": 'blank' }
+        rows: { "0": 'blank' },
+        shutters: { color: '3a3f3a', kind: 'board' }
       },
       base: { h: 1.5, out: 0.12 },
       cornice: 'eaves',
@@ -86,7 +88,8 @@ const design = {
         surround: 'flat',
         trim: 'e6e2d6',
         frame: 'eeeae0',
-        rows: { "0": 'blank' }
+        rows: { "0": 'blank' },
+        shutters: { color: '3a3f3a', kind: 'board' }
       },
       base: { h: 1.5, out: 0.12 },
       cornice: 'eaves',
@@ -105,7 +108,8 @@ const design = {
         surround: 'flat',
         trim: 'e6e2d6',
         frame: 'eeeae0',
-        rows: { "0": 'blank' }
+        rows: { "0": 'blank' },
+        shutters: { color: '3a3f3a', kind: 'board' }
       },
       base: { h: 1.5, out: 0.12 },
       cornice: 'eaves',

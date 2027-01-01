@@ -40,7 +40,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.6, coping: '9a3a30' }
     },
     {
-      of: { rect: [1,0.4,5.6,7.4,48] },
+      of: { rect: [1,0.4,5.6,7.4,-48] },
       h: 12,
       floors: 1,
       face: 'blank',

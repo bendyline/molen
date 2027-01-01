@@ -1230,7 +1230,7 @@ const design = {
       color: 'cbc7bd',
       layers: [[55.6,0.35],[58.45,0.35],[58.485,0.45499999999999996],[60.2,0.05]]
     },
-    { t: 'statue', at: [-0.5,0.2], y: 62.2, h: 7.4, deg: 7.5, color: 'a88a48', slot: 'metal', pedestal: [1,0] },
+    { t: 'statue', at: [-0.5,0.2], y: 62.2, h: 7.4, deg: 7.5, color: 'a88a48', slot: 'bronze', pedestal: [1,0] },
     { t: 'rods', color: 'a88a48', lines: [[[-3.474,67.7,-0.192],[2.474,67.7,0.592],0.4]] },
     {
       t: 'sheet',

@@ -1,7 +1,7 @@
 # Narborough Bone Mill
 
-Surviving iron waterwheel and masonry race at the Narborough mill ruins.
+The waterwheel of Narborough Bone Mill beside the River Nar: a broad iron breast wheel with overlapping curved buckets, held between rendered pit walls, with the timber frame of the sluice upstream.
 
-Qualla narborough-bone-mill-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/narborough_bone_mill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=narborough_bone_mill`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u12/narborough_bone_mill/models/generate.mjs`, then import and rebuild runtime levels with `--ids=narborough_bone_mill`.

@@ -10,12 +10,11 @@
     "longitude": -114.5107,
     "latitude": 33.7329
   },
-  "visualBrief": "Palo Verde: a low earth bank across the river with a short block of gate piers off to one side. No photograph of this dam; the gate block, its three bays and its place are estimated from the mapped outline and the record.",
+  "visualBrief": "Palo Verde Diversion Dam on the Colorado River near Blythe: a low sandy earth bank with a road on it, ending in a rounded concrete head beside a gate structure of three wide bays, from which the river leaves in white water; a canal intake opens on the far bank.",
   "referencePages": [
     "https://qualla.com/a/palo-verde-dam-wp",
     "https://en.wikipedia.org/w/index.php?oldid=1303501836",
     "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&format=image/jpeg&srs=EPSG:4326&width=322&height=322&bbox=-114.5271186,33.7192457,-114.4942814,33.7465543",
-    "https://commons.wikimedia.org/wiki/File:Glen_Canyon_Dam_MC.jpg",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2980/6559.png"
   ],
   "runtimeLodOverlay": {
@@ -23,7 +22,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stucco",
+        "graph": "concrete_plain",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -35,7 +34,7 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
+        "graph": "concrete_plain",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -109,7 +108,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "concrete_plain",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -121,7 +120,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "concrete_plain",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -193,7 +192,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "concrete_plain",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -205,7 +204,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "concrete_plain",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -270,14 +269,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.1
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "concrete_plain",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -289,7 +288,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "concrete_plain",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -366,32 +365,37 @@
   },
   "actualBounds": {
     "min": [
-      -35.92954635620117,
-      -4.849999904632568,
-      -118.89016723632812
+      -46,
+      -12,
+      -166.5147247314453
     ],
     "max": [
-      45.05288314819336,
-      11.649999618530273,
-      232.83673095703125
+      39,
+      13.575918197631836,
+      209
     ]
   },
   "size": [
-    80.98242950439453,
-    16.499999523162842,
-    351.7268981933594
+    85,
+    25.575918197631836,
+    375.5147247314453
   ],
   "mesh": {
-    "triangles": 4276,
-    "vertices": 8620,
-    "materials": 4,
-    "bytes": 364504,
-    "sha256": "sha256:46453fe2d5401427e2d7a5316fc1ee19800aa7823b47f0a583f5699fcfc8feeb"
+    "triangles": 4308,
+    "vertices": 8714,
+    "materials": 5,
+    "bytes": 368716,
+    "sha256": "sha256:a3c4d25464eeeba4a3afaf0a793a533ffbb8095ec1d2783047475c86e9721d16"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -400,13 +404,13 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
-      "slot": "roof",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -414,42 +418,42 @@
     {
       "name": "overview",
       "position": [
-        351.75,
-        110.04,
-        -76.3
+        316.85,
+        177.75,
+        -149.09
       ],
       "lookAt": [
-        4.56,
-        3.4,
-        56.97
+        -3.5,
+        0.79,
+        21.24
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        379.74,
-        64.48,
-        146.2
+        405.33,
+        65.94,
+        66.94
       ],
       "lookAt": [
-        4.56,
-        3.4,
-        56.97
+        -3.5,
+        0.79,
+        21.24
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        201.3,
-        306.74,
-        -132.48
+        182.74,
+        328.88,
+        -208.07
       ],
       "lookAt": [
-        4.56,
-        3.4,
-        56.97
+        -3.5,
+        0.79,
+        21.24
       ],
       "fov": 50
     }
@@ -459,11 +463,11 @@
     "scale": 3,
     "focus": {
       "center": [
-        4.561668086815043,
-        3.4000000000000004,
-        56.973280838179534
+        -3.5,
+        0.7879591836734701,
+        21.242636007430775
       ]
     },
-    "cameraYaw": 1.7373154697137059
+    "cameraYaw": 1.8594885173533087
   }
 }

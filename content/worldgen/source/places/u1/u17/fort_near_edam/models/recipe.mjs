@@ -49,14 +49,14 @@ const design = {
     }
   ],
   parts: [
-    { t: 'door', at: [-52,27.3], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
-    { t: 'door', at: [-39,27.3], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
-    { t: 'door', at: [-26,27.3], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
-    { t: 'door', at: [-13,27.3], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
-    { t: 'door', at: [13,27.3], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
-    { t: 'door', at: [26,27.3], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
-    { t: 'door', at: [39,27.3], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
-    { t: 'door', at: [52,27.3], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
+    { t: 'door', at: [-49.4,27.55], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
+    { t: 'door', at: [-39,27.53], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
+    { t: 'door', at: [-26,27.51], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
+    { t: 'door', at: [-13,27.49], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
+    { t: 'door', at: [13,27.45], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
+    { t: 'door', at: [26,27.43], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
+    { t: 'door', at: [39,27.41], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
+    { t: 'door', at: [52,27.39], deg: 0, w: 1.3, h: 2.7, head: 'segment', color: '3f5240' },
     {
       t: 'chimneys',
       at: [[-55,25.3,7,0.8,0.8,0],[-45,25.3,7,0.8,0.8,0],[-35,25.3,7,0.8,0.8,0],[-25,25.3,7,0.8,0.8,0],[-15,25.3,7,0.8,0.8,0],[-5,25.3,7,0.8,0.8,0],[5,25.3,7,0.8,0.8,0],[15,25.3,7,0.8,0.8,0],[25,25.3,7,0.8,0.8,0],[35,25.3,7,0.8,0.8,0],[45,25.3,7,0.8,0.8,0],[55,25.3,7,0.8,0.8,0]],
@@ -111,7 +111,7 @@ const design = {
         [[60,5.5,26.6],[60,6.6,26.6],0.04]
       ]
     },
-    { t: 'sign', at: [0,27.35], deg: 0, y: 3.9, h: 0.55, text: 'FORT BIJ EDAM', color: '5a5346' }
+    { t: 'sign', at: [0,27.48], deg: 0, y: 3.9, h: 0.55, text: 'FORT BIJ EDAM', color: '5a5346' }
   ],
   bury: 0.9
 };

@@ -25,7 +25,7 @@ const design = {
       of: 'plan',
       h: 6.1,
       floors: 2,
-      face: { style: 'cottage', bay: 3.4, w: 1, h: 0.55 },
+      face: { style: 'cottage', bay: 3.4, w: 1, h: 0.55, shutters: { color: '24272b', kind: 'panel' } },
       faces: { "2": 'blank' },
       base: { h: 0.5, out: 0.06 },
       cornice: 'simple',

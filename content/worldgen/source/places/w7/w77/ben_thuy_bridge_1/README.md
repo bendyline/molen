@@ -1,11 +1,7 @@
 # Bến Thủy Bridge 1
 
-Bến Thủy 1 crosses the Lam with a trussed center section on concrete piers and lower girder approaches.
+Bến Thủy Bridge 1 over the Lam river: a long grey road bridge with low dividing blocks, railings, curved lamp posts and one grey-green steel truss span with a boxed portal in the middle.
 
-Qualla ben-thuy-bridge-1-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/w7/w77/ben_thuy_bridge_1/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ben_thuy_bridge_1`.
-
-## Exterior revision
-
-Rectangular gray-green portal stands beyond two narrow outer lanes with low dividing barriers and regularly spaced curved light standards. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/w7/w77/ben_thuy_bridge_1/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ben_thuy_bridge_1`.

@@ -66,7 +66,7 @@ const design = {
   parts: [
     { t: 'colonnade', mass: 1, edges: [1,3,0], depth: 2.6, h: 5.4, bay: 3.9, r: 0.28, roof: 0, color: '463b33' },
     { t: 'bands', mass: 2, ys: [2.4,6.4], h: 0.4, out: 0.35, color: '463b33' },
-    { t: 'box', at: [16.9,22.2,0], size: [0.25,2.4,1.2], color: 'c2a04e', near: 1 },
+    { t: 'box', at: [11.8,22.2,0], size: [0.25,2.4,1.2], color: 'c2a04e', near: 1 },
     {
       t: 'karahafu',
       mass: 1,

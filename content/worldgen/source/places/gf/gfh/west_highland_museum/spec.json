@@ -10,7 +10,7 @@
     "longitude": -5.1111,
     "latitude": 56.8177
   },
-  "visualBrief": "The West Highland Museum on Cameron Square in Fort William: a two-storey rendered town house with stone window margins, a slate roof with dormers and end chimneys, and the Bronze Ford in front.",
+  "visualBrief": "The West Highland Museum on Cameron Square in Fort William: a former bank of brown sandstone, two storeys with four bays, small pediments over the outer bays, two red doors under pedimented hoods, arched hoods over the ground-floor windows and stone end chimneys.",
   "referencePages": [
     "https://qualla.com/a/west-highland-museum-wp",
     "https://commons.wikimedia.org/wiki/File:West_Highland_Museum_-_geograph.org.uk_-_2701449.jpg",
@@ -21,7 +21,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stucco",
+        "graph": "stone_ashlar",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -98,7 +98,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.07,
+    "errorMeters": 1.63,
     "module": "content/worldgen/source/places/gf/gfh/west_highland_museum/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -107,7 +107,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -184,14 +184,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.61
+        "errorMeters": 0.78
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -268,14 +268,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.11
+        "errorMeters": 0.22
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -364,31 +364,31 @@
   },
   "actualBounds": {
     "min": [
-      -6.551669120788574,
+      -6.833525657653809,
       -0.8999999761581421,
-      -16.239999771118164
+      -4.855504512786865
     ],
     "max": [
-      8.251668930053711,
-      11.5,
-      10.811197280883789
+      8.590571403503418,
+      13.600000381469727,
+      11.115504264831543
     ]
   },
   "size": [
-    14.803338050842285,
-    12.399999976158142,
-    27.051197052001953
+    15.424097061157227,
+    14.500000357627869,
+    15.971008777618408
   ],
   "mesh": {
-    "triangles": 3183,
-    "vertices": 6519,
-    "materials": 6,
-    "bytes": 276652,
-    "sha256": "sha256:6ec75b777626b45c50f75ecb39064f3110aebf90283dedc2f78a430584312444"
+    "triangles": 3706,
+    "vertices": 7454,
+    "materials": 8,
+    "bytes": 317524,
+    "sha256": "sha256:2aca1b7a2558bea9f777b9b1eee089deea2a6acfa5ad7181896791905bc43eb6"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -403,12 +403,22 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -422,42 +432,42 @@
     {
       "name": "overview",
       "position": [
-        22.5,
-        12.77,
-        -26.76
+        20.35,
+        13.07,
+        -18.49
       ],
       "lookAt": [
-        0.85,
-        5.3,
-        -2.71
+        0.88,
+        6.35,
+        3.13
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        32.87,
-        10.52,
-        -10.47
+        28.2,
+        10.8,
+        -3.49
       ],
       "lookAt": [
-        0.85,
-        5.3,
-        -2.71
+        0.88,
+        6.35,
+        3.13
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        10.31,
-        37.43,
-        -30.06
+        8.62,
+        32.64,
+        -19.24
       ],
       "lookAt": [
-        0.85,
-        5.3,
-        -2.71
+        0.88,
+        6.35,
+        3.13
       ],
       "fov": 50
     }
@@ -467,9 +477,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.8499999999999996,
-        5.3,
-        -2.714401528399886
+        0.8785227800178554,
+        6.35,
+        3.13
       ]
     },
     "cameraYaw": 2.2085543677521744

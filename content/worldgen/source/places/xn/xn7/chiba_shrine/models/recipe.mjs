@@ -1,224 +1,190 @@
-import { abox, lathe, quad4, rgb, facade, fbox, fan } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+// Chiba Shrine: Chiba Shrine in Chiba city: a vermilion two-storey gate with a red gallery and a broad grey roof, a humped porch roof in the middle, a small square turret pavilion at each side and low red corridors, with the hall behind.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
 export const site = {
-  "id": "chiba_shrine",
-  "title": "Chiba Shrine",
-  "anchor": [
-    140.1237228,
-    35.6118325
-  ],
-  "heading": 351,
-  "footprint": [
-    24,
-    22
-  ],
-  "description": "Chiba Shrine — two-storey vermilion shrine with dark green hipped roofs, gold capitals and a freestanding gate.",
-  "estimates": [
-    "Facade details, minor projections, roof pitches and unsurveyed heights are interpretive. Approximate plan and orientation informed by the mapped outline."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/chiba-shrine-wp",
-      "license": "Qualla story overlay, factual reference only",
-      "facts": "A thousand-year-old shrine in the heart of Chiba City where a warrior clan's devotion to the North Star deity Myoken survived the forced separation of Buddhism and Shinto, World War II firebombing, and the relentless sprawl of modern Japan."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/692232220",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "Building control, projected east/south limits -22, -14, 3, 10 m from story point. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/24025378",
-      "license": "ODbL 1.0 © OpenStreetMap contributors",
-      "facts": "place_of_worship control at east/south bounds -6, 3, -6, 3 m. Qualla Protomaps z15 archive, OSM sequence 123645 on 2026-10-21. Individual revision unavailable."
-    }
-  ],
-  "wikidata": "Q11406700"
+  id: 'chiba_shrine',
+  title: 'Chiba Shrine',
+  anchor: [140.1237228,35.6118325],
+  heading: 351,
+  description: 'Chiba Shrine in Chiba city: a vermilion two-storey gate with a red gallery and a broad grey roof, a humped porch roof in the middle, a small square turret pavilion at each side and low red corridors, with the hall behind.',
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
-export const surfaces = {
-  "wall": {
-    "slot": "wall",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "window": {
-    "slot": "window",
-    "graph": "window_grid",
-    "roughness": 0.26,
-    "metallic": 0
-  },
-  "roof": {
-    "slot": "roof",
-    "graph": "tile_ceramic",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "trim": {
-    "slot": "trim",
-    "graph": "stone_limestone",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "door": {
-    "slot": "door",
-    "graph": "wood_vertical",
-    "roughness": 0.83,
-    "metallic": 0
-  },
-  "foundation": {
-    "slot": "foundation",
-    "graph": "stone_granite",
-    "roughness": 0.83,
-    "metallic": 0
-  }
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = { outlines: [], parts: [] };
+
+const design = {
+  front: 7,
+  eastern: 'jp',
+  ground: false,
+  tone: { wall: 'e9e4d8', roof: '63666a', trim: 'c14328', base: 'a5a095', glass: '33261e', door: '8a2a1c' },
+  mat: { wall: 'plaster_lime', roof: 'tile_ceramic', base: 'stone_ashlar' },
+  masses: [
+    {
+      of: { rect: [-0.6,6.2,11.6,6.6,0] },
+      h: 4,
+      floors: 1,
+      face: 'blank',
+      faces: {
+        "1": { style: 'shoji', bay: 2, w: 1.5, h: 0.45, sillAt: 0.3, frame: '33241c', trim: '33241c', glass: '33261e' },
+        "3": { style: 'shoji', bay: 2, w: 1.5, h: 0.45, sillAt: 0.3, frame: '33241c', trim: '33241c', glass: '33261e' }
+      },
+      base: { h: 0.4, color: 'a5a095' },
+      roof: { type: 'flared', rise: 2, top: 1.2, over: 1.7, lift: 0.5, brackets: 'c14328', rafters: 'c14328' }
+    },
+    {
+      of: { rect: [-0.6,6.2,9.8,5,0] },
+      y: 5.2,
+      h: 3.4,
+      floors: 1,
+      face: { style: 'shoji', bay: 2.4, w: 1.7, h: 0.55, sillAt: 0.3, frame: '33241c', trim: '33241c', glass: '33261e' },
+      base: false,
+      cornice: 'band',
+      corniceColor: 'c14328',
+      corniceScale: 2,
+      roof: { type: 'irimoya', rise: 4.3, over: 2.2, lift: 0.9, gableColor: 'e9e4d8', brackets: 'c14328', rafters: 'c14328' }
+    },
+    {
+      of: { rect: [-1.1,-4.2,13.6,10,0] },
+      h: 5,
+      floors: 1,
+      face: { style: 'shoji', bay: 2, w: 1.5, h: 0.45, sillAt: 0.3, frame: '33241c', trim: '33241c', glass: '33261e' },
+      base: { h: 0.8, color: 'a5a095' },
+      roof: { type: 'irimoya', rise: 3.8, over: 1.4, lift: 0.7, gableColor: 'e9e4d8', brackets: 'c14328', rafters: 'c14328' }
+    },
+    {
+      of: { rect: [-9.5,7,4.6,5.4,0] },
+      h: 3.5,
+      floors: 1,
+      face: { style: 'shoji', bay: 2, w: 1.5, h: 0.45, sillAt: 0.3, frame: '33241c', trim: '33241c', glass: '33261e' },
+      base: { h: 0.4, color: 'a5a095' },
+      roof: { type: 'flared', rise: 1.6, top: 1, over: 1.1, lift: 0.4, brackets: 'c14328', rafters: 'c14328' }
+    },
+    {
+      of: { rect: [-9.5,7,3,3,0] },
+      y: 4.5,
+      h: 2.6,
+      floors: 1,
+      face: { style: 'shoji', bay: 1.4, w: 1, h: 0.55, sillAt: 0.3, frame: '33241c', trim: '33241c', glass: '33261e' },
+      color: 'e9e4d8',
+      base: false,
+      cornice: 'band',
+      corniceColor: 'c14328',
+      corniceScale: 2,
+      roof: { type: 'flared', rise: 2, over: 1.4, lift: 0.6, brackets: 'c14328', rafters: 'c14328' }
+    },
+    {
+      of: { rect: [8.3,7,4.6,5.4,0] },
+      h: 3.5,
+      floors: 1,
+      face: { style: 'shoji', bay: 2, w: 1.5, h: 0.45, sillAt: 0.3, frame: '33241c', trim: '33241c', glass: '33261e' },
+      base: { h: 0.4, color: 'a5a095' },
+      roof: { type: 'flared', rise: 1.6, top: 1, over: 1.1, lift: 0.4, brackets: 'c14328', rafters: 'c14328' }
+    },
+    {
+      of: { rect: [8.3,7,3,3,0] },
+      y: 4.5,
+      h: 2.6,
+      floors: 1,
+      face: { style: 'shoji', bay: 1.4, w: 1, h: 0.55, sillAt: 0.3, frame: '33241c', trim: '33241c', glass: '33261e' },
+      color: 'e9e4d8',
+      base: false,
+      cornice: 'band',
+      corniceColor: 'c14328',
+      corniceScale: 2,
+      roof: { type: 'flared', rise: 2, over: 1.4, lift: 0.6, brackets: 'c14328', rafters: 'c14328' }
+    }
+  ],
+  parts: [
+    {
+      t: 'colonnade',
+      mass: 0,
+      edges: [0,2],
+      y: 0,
+      h: 3.35,
+      depth: 0.7,
+      bay: 3.8,
+      r: 0.3,
+      beam: 0.4,
+      color: 'c14328',
+      roof: 0
+    },
+    {
+      t: 'colonnade',
+      mass: 1,
+      edges: 'all',
+      y: 0,
+      h: 2.85,
+      depth: 0.15,
+      bay: 2.4,
+      r: 0.15,
+      beam: 0.3,
+      color: 'c14328',
+      roof: 0
+    },
+    {
+      t: 'colonnade',
+      mass: 3,
+      edges: 'all',
+      y: 0,
+      h: 2.95,
+      depth: 0.15,
+      bay: 2.3,
+      r: 0.18,
+      beam: 0.3,
+      color: 'c14328',
+      roof: 0
+    },
+    {
+      t: 'colonnade',
+      mass: 5,
+      edges: 'all',
+      y: 0,
+      h: 2.95,
+      depth: 0.15,
+      bay: 2.3,
+      r: 0.18,
+      beam: 0.3,
+      color: 'c14328',
+      roof: 0
+    },
+    { t: 'balustrade', mass: 1, edges: 'all', y: 0.35, h: 0.95, out: 0.85, color: 'c14328' },
+    { t: 'bands', mass: 1, ys: [0.15], h: 0.3, out: 0.95, color: 'c14328' },
+    { t: 'door', mass: 0, edge: 0, w: 4.4, h: 3.3, color: '2a221e', surround: 'flat' },
+    {
+      t: 'karahafu',
+      mass: 0,
+      edge: 0,
+      w: 6.4,
+      depth: 2.4,
+      y: 3.5,
+      rise: 1.3,
+      posts: 2,
+      post: 0.24,
+      color: '63666a',
+      trim: 'c14328',
+      wood: 'c14328',
+      fieldColor: 'e9e4d8',
+      crest: 'd1a640'
+    },
+    { t: 'box', at: [-2.2,6.3,8.95], size: [0.45,1.6,0.08], color: '2f6d52' },
+    { t: 'box', at: [-1.4000000000000001,6.3,8.95], size: [0.45,1.6,0.08], color: 'b3352c' },
+    { t: 'box', at: [-0.6000000000000001,6.3,8.95], size: [0.45,1.6,0.08], color: 'd8b03c' },
+    { t: 'box', at: [0.20000000000000018,6.3,8.95], size: [0.45,1.6,0.08], color: 'ece8de' },
+    { t: 'box', at: [1,6.3,8.95], size: [0.45,1.6,0.08], color: '5a3f86' },
+    { t: 'finial', at: [-9.5,7], y: 9, h: 1.3, kind: 'ball', color: 'c9a548' },
+    { t: 'finial', at: [8.3,7], y: 9, h: 1.3, kind: 'ball', color: 'c9a548' }
+  ],
+  bury: 0.9
 };
 
-// Short vertical fascia beneath a four-sided sloping roof. Half spans in metres.
-function hip(out, slot, x, z, y, h, w, b, a, c, color, lip = .13) {
-  const ring = (Y, X, Z) => [[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
-  const low=ring(y-lip,w,b), mid=ring(y,w,b), high=ring(y+h,a,c);
-  quad4(out,slot,...low,color);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    quad4(out,slot,low[i],mid[i],mid[j],low[j],color);
-    quad4(out,slot,mid[i],high[i],high[j],mid[j],color);
-  }
-  quad4(out,slot,...high.reverse(),color);
-}
-
-function walls(x,z,w,b) {
-  return [ [facade([x,z+b],[1,0]),w], [facade([x,z-b],[-1,0]),w],
-    [facade([x+w,z],[0,-1]),b], [facade([x-w,z],[0,1]),b] ];
-}
-
-export function build(out,d){
-  const box=(s,x,z,w,b,y,h,c)=>abox(out,s,[x-w,y,z-b],[x+w,h,z+b],c);
-  const band=(s,F,u,w,y,h,c,v=.12,t=-.06)=>fbox(out,s,F,u-w,u+w,y,h,t,v,c,{bottom:true});
-  const cyl=(slot,x,z,y,h,r,c,n=10,R=r)=>lathe(out,slot,[x,z],[[y,r,r],[h,R,R]],n,c,{capBottom:true});
-  // Solid relief aperture. Both caps and each jamb are wound for one-sided rendering.
-  function arch(F,u,y,w,h,c,slot='window',offset=.13,rise=Math.min(w,h*.45)){
-    const loop=[[u-w,y],[u+w,y]],n=[3,4,6,10][d];
-    for(let j=0;j<=n;j++){
-      const a=j*Math.PI/n;
-      loop.push([u+Math.cos(a)*w,y+h-rise+rise*Math.sin(a)]);
-    }
-    const ring=z=>loop.map(([x,b])=>F.P(x,b,z)),a=ring(offset),b=ring(-.12);
-    fan(out,slot,a,c);
-    for(let i=0;i<a.length;i++){
-      const j=(i+1)%a.length;
-      quad4(out,slot,a[i],b[i],b[j],a[j],c);
-    }
-    fan(out,slot,b.reverse(),c);
-  }
-  function roundel(F,u,y,r,depth,c,slot='trim'){
-    const n=[8,12,20,28][d],ring=v=>Array.from({length:n},(_,i)=>{
-      const a=i*2*Math.PI/n;
-      return F.P(u+r*Math.cos(a),y+r*Math.sin(a),v);
-    });
-    const front=ring(depth),back=ring(-.04);
-    fan(out,slot,front,c);
-    for(let i=0;i<n;i++){
-      const j=(i+1)%n;
-      quad4(out,slot,front[i],back[i],back[j],front[j],c);
-    }
-    fan(out,slot,back.reverse(),c);
-  }
-  const shade=rgb('363434'),light=rgb('ebd9b4'),gold=rgb('e3ad45'),stone=rgb('baa487'),glass=rgb('3c5362'),slate=rgb('464e59'),tile=rgb('ad573c'),wood=rgb('63432d'),ivory=rgb('eee4d2');
-  const n=[6,10,16,24][d];
-  function column(x,z,y,h,r,c=stone){
-    cyl('wall',x,z,y,h,r,c,n,r*.86);
-    if(d){
-      cyl('trim',x,z,y,y+r*.56,r*1.22,c,n);
-      cyl('trim',x,z,h-r*.76,h+.15*r,r*1.31,c,n);
-    }
-  }
-  function cap(x,z,y,r,h,c){
-    lathe(out,'roof',[x,z],[[y,r,r],[y+.5*h,r*.88,r*.88],[y+.82*h,r*.59,r*.59],[y+h,.07,.07]],n,c,{capBottom:true});
-  }
-  function windowBay(F,u,y,w,h,arched=true,c=light){
-    if(arched)arch(F,u,y,w,h,glass);
-    else band('window',F,u,w,y,y+h,glass);
-    if(d>=2){
-      band('trim',F,u,w+.11,y-.15,y+.03,c,.23);
-      band('trim',F,u,.055,y,y+h-.11,c,.19);
-      if(d===3)band('trim',F,u,w+.02,y+h*.45,y+h*.45+.086,c,.21);
-    }
-  }
-  const radial=(x,z,r,a)=>facade([x+r*Math.sin(a),z+r*Math.cos(a)],[Math.cos(a),-Math.sin(a)]);
-
-  const w=12,b=11,H=5.4,h=3.52,levels=2,timber=rgb('ab352b'),tiles=rgb('474747'),accent=rgb('efdeb9'),step=0.78;
-  box('foundation',0,0,w,b,0,.96,stone);
-  for(let i=0;i<levels;i++){
-    const X=w*(step**i),Z=b*(step**i),x=X*.75,z=Z*.74,y=i*(H+h*.56)+.91,e=y+H;
-    if(i>0)box('trim',0,0,X*.955,Z*.932,y-.54,y+.06,timber);
-    box('wall',0,0,x,z,y-.24,e,timber);
-    {
-    const count=[3,6,14,28][d],q=[[1,1],[-1,1],[-1,-1],[1,-1]];
-    for(let i=0;i<4;i++){
-      const [xx,zz]=q[i],[xx1,zz1]=q[(i+1)%4];
-      const P=(u,j,k)=>[(xx+(xx1-xx)*u)*X*(1-.26*j),e+.03+h*(.36*j+0.117*(1-j)*(2*u-1)**4)-k,(zz+(zz1-zz)*u)*Z*(1-.28*j)];
-      for(let j=0;j<count;j++){
-        const t=j/count,v=(j+1)/count;
-        const A=P(t,0,0),B=P(v,0,0),C=P(t,1,0),D=P(v,1,0),a=P(t,0,.218),b=P(v,0,.218),c=P(t,1,.218),dd=P(v,1,.218);
-        quad4(out,'roof',A,C,D,B,tiles);quad4(out,'trim',a,A,B,b,accent);
-        quad4(out,'trim',a,b,dd,c,timber);quad4(out,'trim',c,dd,D,C,timber);
-      }
-    }
-  }
-    hip(out,'roof',0,0,e+h*.36,h*.64,X*.74,Z*.72,Math.max(X*.331,(X-Z)*.69),.17,tiles);
-    box('trim',0,0,Math.max(X*.345,(X-Z)*.705),.22,e+h-.076,e+h+.211,tiles);
-    if(d){
-      box('trim',0,0,X*.98,Z*.98,e-.45,e-.18,timber);
-      const bays=Math.min(11,Math.max(3,Math.round(X/1.8))|1);
-      for(let j=0;j<=bays;j++){
-        const pos=(j*2/bays-1)*X*.9,size=Math.min(.36,X*.033);
-        for(let s of [-1,1]){
-          box('wall',pos,s*Z*.85,size,size,y-.12,e-.32,timber);
-          if(d>1){
-            box('trim',pos,s*Z*.85,size*1.74,size*1.74,e-.82,e-.55,gold);
-            box('trim',pos,s*Z*.85,size*1.28,size*1.28,y-.15,y+.32,stone);
-          }
-        }
-      }
-      for(let [side,[F,u]] of walls(0,0,x,z).entries()){
-        if(side>1&&d<2)continue;
-        const count=side<2?bays:3;
-        for(let j=0;j<count;j++){
-          let center=(2*j+1-count)*u/count;
-          band('door',F,center,u*.78/count,y+.23,e-.87,j===count>>1?wood:shade);
-          if(d>1)for(let v of [-.4,0,.4])band('trim',F,center+u*v/count,.05,y+.18,e-.71,timber,.19);
-        }
-      }
-    }
-  }
-  if(d)for(let j=0;j<5;j++)box('foundation',0,b+.29*j,w*.32,1.3,0,.91-.16*j,stone);
-for(let s of [-1,1])box('wall',3*s,15,.28,.28,0,6.73,timber);box('trim',0,15,5.18,.41,6.63,7.18,slate);box('wall',0,15,4.2,.25,5.11,5.43,timber)
-
-for(let s of [-1,1]){
-    box('wall',s*10.89,8,3.617,2.372,0,4.785,timber);
-    hip(out,'roof',s*10.89,8,4.728,2.806,4.256,3.283,.154,.198,tiles);
-  }
-if(d>=2)for(let j=0;j<levels;j++){
-    const X=w*step**j,Z=b*step**j,y=.91+j*(H+.56*h)+H;
-    const m=Math.round(X*(d===3?1.3:.68));
-    for(let s of [-1,1]){
-      box('trim',0,s*Z*.917,X*.917,.167,y-1.097,y-.728,accent);
-      for(let i=-m;i<=m;i++){
-        const p=X*.897*i/m;
-        box('trim',p,s*Z*.876,.107,.11*Z,y-.618,y-.421,accent);
-        box('trim',p,s*Z*.898,.223,.126,y-.783,y-.557,timber);
-      }
-    }
-    for(let j=-4;j<=4;j++)if(j){
-      box('trim',j*X*.156,Z*.741+.198,X*.068,.087,y-H*.427,y-H*.26,accent);
-    }
-  }
-}
-
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

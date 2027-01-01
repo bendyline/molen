@@ -1,4 +1,4 @@
-// Concordia Log Cabin College (Altenburg, Missouri): The 1839 log cabin college of the Saxon Lutherans, dark squared logs with pale chinking, standing under an open protective pavilion with a hip roof and small white gables.
+// Concordia Log Cabin College (Altenburg, Missouri): The 1839 log cabin college of the Saxon Lutherans in Altenburg, dark squared logs with pale chinking, under an open protective pavilion with a hip roof and small white gables, with a second lower open pavilion beside it.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -7,14 +7,24 @@ import {
 export const site = {
   id: 'concordia_log_cabin_college_altenburg_missouri',
   title: 'Concordia Log Cabin College (Altenburg, Missouri)',
-  anchor: [-89.6025,37.6286],
-  heading: 0,
-  description: 'The 1839 log cabin college of the Saxon Lutherans, dark squared logs with pale chinking, standing under an open protective pavilion with a hip roof and small white gables.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  anchor: [-89.586161,37.6305314],
+  heading: 1.570796,
+  description: 'The 1839 log cabin college of the Saxon Lutherans in Altenburg, dark squared logs with pale chinking, under an open protective pavilion with a hip roof and small white gables, with a second lower open pavilion beside it.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
-const plan = { outlines: [], parts: [] };
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -20.2,
+    z: -10.2,
+    step: 6,
+    nx: 7,
+    h: [-0.8,-0.3,0,0.2,0.4,0.5,0.6,-1,-0.5,-0.2,0,0.3,0.4,0.5,-1.1,-0.8,-0.5,-0.2,0.1,0.3,0.4,-1.2,-0.9,-0.6,-0.3,0,0.2,0.4,-1.1,-0.9,-0.7,-0.4,-0.1,0.1,0.3]
+  }
+};
 
 const design = {
   front: 0,
@@ -107,6 +117,26 @@ const design = {
       faces: [
         [[1.3000000000000003,4.4,6.25],[3.2,6.2,6.25],[3.2,6.2,3],[1.3000000000000003,4.4,4.5]],
         [[3.2,6.2,6.25],[5.1,4.4,6.25],[5.1,4.4,4.5],[3.2,6.2,3]]
+      ]
+    },
+    { t: 'turned', at: [-15.5,-4], layers: [[0,0.15],[3.2,0.15]], n: 8, color: '6a625a', near: 1 },
+    { t: 'turned', at: [-15.5,1], layers: [[0,0.15],[3.2,0.15]], n: 8, color: '6a625a', near: 1 },
+    { t: 'turned', at: [-15.5,6], layers: [[0,0.15],[3.2,0.15]], n: 8, color: '6a625a', near: 1 },
+    { t: 'turned', at: [-7.5,-4], layers: [[0,0.15],[3.2,0.15]], n: 8, color: '6a625a', near: 1 },
+    { t: 'turned', at: [-7.5,1], layers: [[0,0.15],[3.2,0.15]], n: 8, color: '6a625a', near: 1 },
+    { t: 'turned', at: [-7.5,6], layers: [[0,0.15],[3.2,0.15]], n: 8, color: '6a625a', near: 1 },
+    { t: 'box', at: [-11.5,3.2,6], size: [8.6,0.35,0.22], color: 'ece8dc', deg: 0, near: 1 },
+    { t: 'box', at: [-11.5,3.2,-4], size: [8.6,0.35,0.22], color: 'ece8dc', deg: 0, near: 1 },
+    { t: 'box', at: [-15.7,3.2,1], size: [0.22,0.35,10.2], color: 'ece8dc', deg: 0, near: 1 },
+    { t: 'box', at: [-7.3,3.2,1], size: [0.22,0.35,10.2], color: 'ece8dc', deg: 0, near: 1 },
+    {
+      t: 'sheet',
+      color: '55504b',
+      faces: [
+        [[-16.2,3.55,6.6],[-6.8,3.55,6.6],[-11.5,6,2]],
+        [[-6.8,3.55,-4.6],[-16.2,3.55,-4.6],[-11.5,6,0]],
+        [[-6.8,3.55,6.6],[-6.8,3.55,-4.6],[-11.5,6,0],[-11.5,6,2]],
+        [[-16.2,3.55,-4.6],[-16.2,3.55,6.6],[-11.5,6,2],[-11.5,6,0]]
       ]
     }
   ],

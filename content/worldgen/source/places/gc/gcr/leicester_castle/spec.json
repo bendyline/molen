@@ -10,7 +10,7 @@
     "longitude": -1.14119,
     "latitude": 52.6323
   },
-  "visualBrief": "Great Hall of Leicester Castle, a medieval aisled hall that served as a courthouse until the twentieth century. A two-storey red-brick front of the 1690s with stone dressings faces the castle yard under a broad slate roof, with a brick court wing behind.",
+  "visualBrief": "Great Hall of Leicester Castle, a medieval aisled hall that served as a courthouse until the twentieth century. Its front of the 1690s is one tall storey of red brick with three white cross windows on each side of a pedimented middle bay, under a broad slate roof.",
   "referencePages": [
     "https://qualla.com/a/leicester-castle-wp",
     "https://commons.wikimedia.org/wiki/File:Leicester_Castle_Yard_south_gateway.jpg",
@@ -98,7 +98,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.38,
+    "errorMeters": 2.24,
     "module": "content/worldgen/source/places/gc/gcr/leicester_castle/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -184,7 +184,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.76
+        "errorMeters": 0.73
       },
       "street": {
         "export": "street",
@@ -268,7 +268,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.2
+        "errorMeters": 0.26
       },
       "closeup": {
         "export": "closeup",
@@ -364,27 +364,27 @@
   },
   "actualBounds": {
     "min": [
-      -14.987274169921875,
-      -2.7401866912841797,
-      -24.71332550048828
+      -15.114376068115234,
+      -2.733520030975342,
+      -24.519649505615234
     ],
     "max": [
-      15.139913558959961,
-      18.678001403808594,
-      26.044925689697266
+      15.292926788330078,
+      19.431480407714844,
+      26.199684143066406
     ]
   },
   "size": [
-    30.127187728881836,
-    21.418188095092773,
-    50.75825119018555
+    30.407302856445312,
+    22.165000438690186,
+    50.71933364868164
   ],
   "mesh": {
-    "triangles": 10615,
-    "vertices": 21289,
-    "materials": 6,
-    "bytes": 897592,
-    "sha256": "sha256:a9e2b143e498fd61e9efa66f4b7fdeec0589988e157fb44b05c9e2c44c2bfc14"
+    "triangles": 8268,
+    "vertices": 16564,
+    "materials": 7,
+    "bytes": 699776,
+    "sha256": "sha256:f1374791f16c109d4c99f3a8a095a3591578b72a22505269063304ba25a3fd73"
   },
   "sharedSurfaces": [
     {
@@ -398,7 +398,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -408,7 +413,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -422,42 +427,42 @@
     {
       "name": "overview",
       "position": [
-        32.71,
-        23.32,
-        52.89
+        32.78,
+        23.73,
+        53.16
       ],
       "lookAt": [
-        0.08,
-        7.97,
-        0.67
+        0.09,
+        8.35,
+        0.84
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -2.54,
-        17.96,
-        63.68
+        -2.53,
+        18.36,
+        63.97
       ],
       "lookAt": [
-        0.08,
-        7.97,
-        0.67
+        0.09,
+        8.35,
+        0.84
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        44.43,
-        68.16,
-        31.82
+        44.82,
+        69.06,
+        32.26
       ],
       "lookAt": [
-        0.08,
-        7.97,
-        0.67
+        0.09,
+        8.35,
+        0.84
       ],
       "fov": 50
     }
@@ -467,9 +472,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.07631951697774664,
-        7.968907076143382,
-        0.665800870006624
+        0.08927515788089035,
+        8.348980447375022,
+        0.8400169322306024
       ]
     },
     "cameraYaw": 0.35850536063818544

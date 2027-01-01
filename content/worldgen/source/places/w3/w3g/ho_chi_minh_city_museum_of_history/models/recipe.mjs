@@ -148,7 +148,7 @@ const design = {
     { t: 'portal', mass: 10, edge: 1, w: 6, h: 6, d: 1.6, doorW: 3, doorH: 4.2, rise: 1.2, roofColor: '5b5348' },
     { t: 'box', at: [36.2,7.2,0], size: [0.2,1.4,6], color: 'f3ead0', slot: 'trim' },
     { t: 'steps', mass: 10, edge: 1, n: 5, w: 7, h: 1, out: 3 },
-    { t: 'finial', at: [18,26,0], h: 2.6, kind: 'spire' }
+    { t: 'finial', at: [18,24.55,0], h: 2.6, kind: 'spire' }
   ],
   eastern: 'vn',
   bury: 0.9

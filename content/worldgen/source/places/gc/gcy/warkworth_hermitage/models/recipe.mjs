@@ -56,7 +56,7 @@ const design = {
     { t: 'rock', at: [-8,0.6], w: 5, d: 4, h: 5.4, shape: 'boulder', rough: 0.11, seed: 3, color: '8f775a' },
     { t: 'rock', at: [8.2,0.2], w: 5.4, d: 4, h: 6.4, shape: 'boulder', rough: 0.11, seed: 9, color: '8f775a' },
     { t: 'door', mass: 1, edge: 2, w: 1.2, h: 2.3, y: 1.6, head: 'round', surround: 'arch', steps: 0 },
-    { t: 'window', mass: 1, edge: 2, x: 0, u: 0.2, y: 2.4, w: 0.7, h: 1.3, head: 'round', lights: [1,2] },
+    { t: 'window', mass: 1, edge: 2, u: 0.2, y: 2.4, w: 0.7, h: 1.3, head: 'round', lights: [1,2] },
     { t: 'rose', mass: 1, edge: 2, u: 0.74, y: 3.2, r: 0.45, petals: 4 },
     { t: 'window', mass: 1, edge: 2, u: 0.9, y: 2.2, w: 0.55, h: 1, head: 'round', lights: [1,1] },
     {

@@ -34,7 +34,8 @@ const design = {
         frame: 'eeeae0',
         trim: 'ddd6c6',
         edge: 0.6,
-        rows: { "0": { h: 0.45 } }
+        rows: { "0": { h: 0.45 } },
+        shutters: { color: '2f3a30', kind: 'board' }
       },
       base: { h: 0.9 },
       courses: [1],
@@ -55,7 +56,8 @@ const design = {
         frame: 'eeeae0',
         trim: 'ddd6c6',
         edge: 0.6,
-        rows: { "0": { h: 0.45 } }
+        rows: { "0": { h: 0.45 } },
+        shutters: { color: '2f3a30', kind: 'board' }
       },
       base: { h: 0.9 },
       courses: [1],
@@ -77,7 +79,8 @@ const design = {
         frame: 'eeeae0',
         trim: 'ddd6c6',
         edge: 0.6,
-        rows: { "0": { h: 0.45 } }
+        rows: { "0": { h: 0.45 } },
+        shutters: { color: '2f3a30', kind: 'board' }
       },
       base: { h: 0.9 },
       courses: [1],

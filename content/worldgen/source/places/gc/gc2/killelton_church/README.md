@@ -1,6 +1,6 @@
 # Killelton Church
 
-The roofless drystone oratory of Killelton near Camp in Kerry, rebuilt to about head height: four thick rubble walls on a low plinth with a narrow doorway in the west end.
+The roofless drystone oratory of Killelton near Camp in Kerry: four thick rubble walls a little over head height on a low paved step, with a narrow doorway in the west end whose jambs dip toward the opening, and lower rubble walls beside the approach.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

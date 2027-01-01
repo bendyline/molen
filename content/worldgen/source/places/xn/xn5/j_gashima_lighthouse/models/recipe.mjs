@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'j_gashima_lighthouse',
   title: 'Jōgashima Lighthouse',
-  anchor: [139.6111279,35.1350752],
-  heading: 0.4537856055185257,
+  anchor: [139.6111015,35.1351021],
+  heading: -0.05236,
   description: 'The Jogashima lighthouse at Miura: a short white round tower with a painted panel at its foot, a corbelled gallery, a lantern with slanted glazing bars and a white dome, joined to a flat-roofed white building behind a low white wall.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -22,7 +22,7 @@ const design = {
   mat: { wall: 'plaster_lime', trim: 'stucco', roof: 'metal_painted', base: 'stucco' },
   masses: [
     {
-      of: { rect: [-0.6,-4.4,11,6,0] },
+      of: { rect: [4.8,-2.6,5.4,10.2,0] },
       h: 4.1,
       floors: 1,
       face: { style: 'modern', bay: 2.8, w: 0.6, h: 0.2, sillAt: 0.6 },
@@ -63,7 +63,7 @@ const design = {
     { t: 'box', near: 1, slot: 'trim', color: 'c9ccc8', at: [0,0.5,1.7], size: [1.5,2.3,0.14] },
     { t: 'box', near: 1, slot: 'trim', color: '4f86b4', at: [0,0.8,1.76], size: [0.9,1.5,0.08] },
     { t: 'box', near: 2, slot: 'trim', color: '5d7a52', at: [0,0.8,1.81], size: [0.9,0.45,0.04] },
-    { t: 'wall', path: [[-8,-0.5],[-8,3.4],[2.6,3.4],[2.6,1.8]], h: 1.3, thick: 0.3, color: 'eceae4', slot: 'trim' },
+    { t: 'wall', path: [[-3,0.5],[-3,7],[10,7],[10,-8]], h: 1.3, thick: 0.3, color: 'eceae4', slot: 'trim' },
     { t: 'box', slot: 'base', color: '9a9890', at: [5.4,0,3], size: [1,1.1,1] },
     {
       t: 'rods',

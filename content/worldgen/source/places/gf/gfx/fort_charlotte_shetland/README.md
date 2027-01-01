@@ -1,6 +1,6 @@
 # Fort Charlotte, Shetland
 
-Five-sided artillery fort above the harbour of Lerwick, rebuilt in the 1780s. Dark rubble walls with a projecting stone cordon and low cannon on the parapet enclose a parade with a long two-storey barrack range between gabled end blocks.
+Fort Charlotte above the harbour of Lerwick: a five-sided artillery fort with thick grey rubble walls, arched gates and black cannon on wooden carriages, round a tarmac parade with a long pale rendered barrack block under slate roofs and chimneys, and stone service buildings.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

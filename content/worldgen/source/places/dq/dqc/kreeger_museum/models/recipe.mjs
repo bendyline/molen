@@ -152,8 +152,8 @@ const design = {
     { t: 'box', at: [17.7,6.7,6], size: [0.75,6.2,0.75], color: 'd8cdb5' },
     { t: 'box', at: [11.2,7,-0.3], size: [13.6,0.5,0.6], color: 'ded4be' },
     { t: 'box', at: [11.2,7,6], size: [13.6,0.5,0.6], color: 'ded4be' },
-    { t: 'box', at: [11.2,9.55,-0.3], size: [13.9,0.45,0.8], color: 'ded4be' },
-    { t: 'box', at: [11.2,9.55,6], size: [13.9,0.45,0.8], color: 'ded4be' },
+    { t: 'box', at: [11.2,9.55,-0.3], size: [13.9,0.45,0.92], color: 'ded4be' },
+    { t: 'box', at: [11.2,9.55,6], size: [13.9,0.45,0.92], color: 'ded4be' },
     {
       t: 'rods',
       color: 'ded4be',
@@ -191,7 +191,7 @@ const design = {
     },
     { t: 'door', mass: 3, edge: 0, w: 3, h: 4, head: 'flat' },
     { t: 'portico', mass: 3, edge: 0, w: 8, depth: 2.2, h: 4.6, n: 4, r: 0.28, order: 'square', ped: 0 },
-    { t: 'box', at: [12,1.6,-11], size: [1.7,3.2,0.4], color: 'f0ede4' }
+    { t: 'box', at: [12,0,-11], size: [1.7,3.2,0.4], color: 'f0ede4' }
   ],
   bury: 0.9
 };

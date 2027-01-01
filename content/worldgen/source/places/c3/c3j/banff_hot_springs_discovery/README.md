@@ -1,6 +1,6 @@
 # Banff Hot Springs
 
-The bathhouse of the Banff Upper Hot Springs on the slope of Sulphur Mountain, a long building of local stone and pale render under a shingled roof with gables, which opens on the terrace of the outdoor pool.
+The bathhouse of the Banff Upper Hot Springs on Sulphur Mountain: a long building of dark rubble stone with tan framed arched windows, half timbered gables and dormers under steep blue gray shingle roofs, above the curved terrace of the outdoor pool.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

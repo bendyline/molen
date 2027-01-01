@@ -1,11 +1,7 @@
 # Haizhu Bridge
 
-Three linked steel truss spans with a rising mid-river crown and narrow side walks.
+Haizhu Bridge over the Pearl River in Guangzhou: two blue-grey steel arch trusses with polygonal crowns on either side of a flat middle span, a dark deck girder and piers of round columns, with the gilded name on the portals shown as blank gold characters. The three river spans reach from bank to bank as mapped; truss heights are estimates.
 
-Qualla haizhu-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/ws0/haizhu_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=haizhu_bridge`.
-
-## Exterior revision
-
-Low green-grey truss arches rise above a shallow straight girder with a finer contrasting edge. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/ws0/haizhu_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=haizhu_bridge`.

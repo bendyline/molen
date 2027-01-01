@@ -10,7 +10,7 @@ export const site = {
   anchor: [-51.82564151,3.85702127],
   heading: 69.28583,
   description: 'Franco-Brazilian bridge over the Oyapock: two slender pale H pylons with two crossbeams near the top, fans of stays to both edges of a thin two-lane deck with concrete barriers. Pylon places (a 244 m middle span) and heights are estimated from the photographs and the recorded 83 m.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -203,7 +203,8 @@ const design = {
     { t: 'box', at: [-189,-18,0], size: [3.5,16,12], deg: 0, color: '9d998f' },
     { t: 'box', at: [189,-18,0], size: [3.5,16,12], deg: 0, color: '9d998f' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [12, -0.00524, 0], foot: -18, top: -4 }
 };
 
 export const surfaces = landmarkSurfaces(design);

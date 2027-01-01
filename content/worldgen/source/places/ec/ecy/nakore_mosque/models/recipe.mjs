@@ -1,4 +1,4 @@
-// Nakore Mosque: Small whitewashed mud mosque in the Sahel style: a nearly square room ringed by pointed buttresses with projecting poles, and one plain brown mud tower at the back. A low mud wall encloses the yard.
+// Nakore Mosque: Small whitewashed mud mosque in the Sahel style, the oldest in the village of Nakore near Wa: a nearly square room ringed by pointed buttresses with projecting poles, a plain brown mud tower at one corner, and a low whitewashed wall with pointed pillars round the yard.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -7,9 +7,9 @@ import {
 export const site = {
   id: 'nakore_mosque',
   title: 'Nakore Mosque',
-  anchor: [-2.5453104,10.0221798],
-  heading: 0.031128,
-  description: 'Small whitewashed mud mosque in the Sahel style: a nearly square room ringed by pointed buttresses with projecting poles, and one plain brown mud tower at the back. A low mud wall encloses the yard.',
+  anchor: [-2.5472085,10.0212497],
+  heading: 0.096063,
+  description: 'Small whitewashed mud mosque in the Sahel style, the oldest in the village of Nakore near Wa: a nearly square room ringed by pointed buttresses with projecting poles, a plain brown mud tower at one corner, and a low whitewashed wall with pointed pillars round the yard.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -343,28 +343,31 @@ const design = {
     },
     {
       t: 'wall',
-      path: [[-3.4,12.6],[-11,12.6],[-11,-9],[12.4,-9],[12.4,12.6],[-0.6,12.6]],
+      path: [[-3.4,15],[-7.35,15],[-7.35,-8],[7.45,-8],[7.35,15],[-0.6,15]],
       thick: 0.42,
       h: 1.15,
       color: 'ddd3bf'
     },
     {
       t: 'wall',
-      path: [[-3.2,12.6],[-11,12.6],[-11,-9],[12.4,-9],[12.4,12.6],[-0.8,12.6]],
+      path: [[-3.2,15],[-7.35,15],[-7.35,-8],[7.45,-8],[7.35,15],[-0.8,15]],
       thick: 0.52,
       h: 0.4,
       slot: 'base',
       near: 1
     },
-    { t: 'turned', at: [-3.4,12.6], near: 0, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
-    { t: 'turned', at: [-0.6,12.6], near: 0, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
-    { t: 'turned', at: [-11,12.6], near: 0, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
-    { t: 'turned', at: [-11,-9], near: 0, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
-    { t: 'turned', at: [12.4,-9], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
-    { t: 'turned', at: [12.4,12.6], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
-    { t: 'turned', at: [-11,1.8], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
-    { t: 'turned', at: [12.4,1.8], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
-    { t: 'turned', at: [0.7,-9], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' }
+    { t: 'turned', at: [-3.4,15], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [-0.6,15], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [-7.35,-8], near: 0, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [7.45,-8], near: 0, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [7.35,15], near: 0, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [-7.35,15], near: 0, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [-7.35,7.2], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [7.4,7.2], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [-7.35,-0.4], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [7.45,-0.4], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [0,-8], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' },
+    { t: 'turned', at: [3.4,15], near: 1, layers: [[-0.4,0.62],[1.3,0.52],[2,0.3],[2.35,0.04]], color: 'e2d9c6' }
   ],
   bury: 0.9
 };

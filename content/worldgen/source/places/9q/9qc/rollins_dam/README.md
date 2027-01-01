@@ -1,6 +1,6 @@
 # Rollins Dam
 
-Rollins: a high ochre earth bank with a dirt crest road and grey rock on the lake side, a long curved ungated overflow weir with its concrete chute beside the west end and a small gatehouse. The downstream face is not photographed; weir size is estimated.
+Rollins: a high bank of grey gravel and earth with a dirt road on top, and beside its west end a long curved overflow weir with a wide pale concrete chute that narrows down the hillside. Height of the chute walls and the small house are estimated.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -1469,7 +1469,7 @@ const design = {
       h: 4,
       deg: 4.4,
       color: '5d8a78',
-      slot: 'metal',
+      slot: 'bronze',
       pedestal: [1,0]
     },
     {

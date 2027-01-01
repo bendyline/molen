@@ -1,6 +1,6 @@
 # Meghri Fortress
 
-One of the towers of the fortress above Meghri: a small oblong tower of rough stone with two rows of loopholes, on a bare crest over the town.
+One of the towers of the fortress above Meghri: a small oval tower of rough brown stone with a broken top and one open window, on a jagged crest over the town.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

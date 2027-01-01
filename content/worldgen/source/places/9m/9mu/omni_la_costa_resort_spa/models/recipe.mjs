@@ -1,4 +1,4 @@
-// Omni La Costa Resort & Spa: The main hotel range of the Omni La Costa resort in Carlsbad: white stucco wings of three storeys round a garden court, dark-framed windows, arched ground-floor doors and low red tile hip roofs.
+// Omni La Costa Resort & Spa: The main hotel range of the Omni La Costa resort in Carlsbad: white stucco wings under low red tile hip roofs round a garden court with a pool, with dark-framed windows and arched doors on the ground floor.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,7 +9,7 @@ export const site = {
   title: 'Omni La Costa Resort & Spa',
   anchor: [-117.26618708,33.09200195],
   heading: 69.444,
-  description: 'The main hotel range of the Omni La Costa resort in Carlsbad: white stucco wings of three storeys round a garden court, dark-framed windows, arched ground-floor doors and low red tile hip roofs.',
+  description: 'The main hotel range of the Omni La Costa resort in Carlsbad: white stucco wings under low red tile hip roofs round a garden court with a pool, with dark-framed windows and arched doors on the ground floor.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -47,30 +47,13 @@ const design = {
       courses: [1],
       cornice: 'eaves',
       roof: { type: 'hip', pitch: 24, over: 0.6 }
-    },
-    {
-      of: { rect: [33,8,17,17,0] },
-      y: 10.4,
-      h: 3.4,
-      floors: 1,
-      face: { style: 'arched', bay: 3.6, w: 1.6, h: 0.62, lights: [2,2], surround: 'none', trim: 'f2eee4', frame: '4a4038' },
-      base: false,
-      cornice: 'eaves',
-      roof: { type: 'hip', pitch: 24, over: 0.7 }
-    },
-    {
-      of: { rect: [-1,-18,13,13,0] },
-      y: 10.4,
-      h: 3.4,
-      floors: 1,
-      face: { style: 'arched', bay: 3.6, w: 1.6, h: 0.62, lights: [2,2], surround: 'none', trim: 'f2eee4', frame: '4a4038' },
-      base: false,
-      cornice: 'eaves',
-      roof: { type: 'hip', pitch: 24, over: 0.7 }
     }
   ],
-  bury: 0.9,
-  parts: []
+  parts: [
+    { t: 'boxes', slot: 'glass', color: '58b4bd', at: [[-15,0.1,13.4,7.6,0.12,7.6,22]] },
+    { t: 'boxes', slot: 'base', color: 'd9cfbd', at: [[-15,0,13.4,13.4,0.12,13.4,22]] }
+  ],
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

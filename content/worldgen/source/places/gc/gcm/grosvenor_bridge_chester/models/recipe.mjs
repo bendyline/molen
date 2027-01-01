@@ -10,7 +10,7 @@ export const site = {
   anchor: [-2.8961494,53.1836005],
   heading: -86.934,
   description: 'Grosvenor Bridge, Chester: one very wide, low stone arch with a pale voussoir ring, a pedimented pavilion with a niche on each abutment, a small side arch beyond each and lamps on the parapet. Span 61 m and rise 12.6 m are measured from photographs against the 106 m deck.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -162,7 +162,8 @@ const design = {
     { t: 'box', at: [36,5.1,5.3], size: [0.55,0.6,0.55], deg: 0, color: '2e3032' }
   ],
   ground: false,
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1.05, -0.019811, 0], foot: -20, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

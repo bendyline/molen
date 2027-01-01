@@ -50,7 +50,16 @@ const design = {
       of: { rect: [-34.375,0.9000000000000004,18.75,16.8,0] },
       h: 8.3,
       floors: [1.9,6.4],
-      face: { style: 'georgian', bay: 3.3, w: 1.2, h: 0.42, sillAt: 0.1, lights: [3,4], surround: 'flat' },
+      face: {
+        style: 'georgian',
+        bay: 3.3,
+        w: 1.2,
+        h: 0.42,
+        sillAt: 0.1,
+        lights: [3,4],
+        surround: 'flat',
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
       faces: { "3": 'blank' },
       base: { h: 1.9, out: 0.08 },
       cornice: 'classical',
@@ -70,7 +79,8 @@ const design = {
         sillAt: 0.2,
         lights: [3,4],
         surround: 'flat',
-        rows: { "0": { none: true } }
+        rows: { "0": { none: true } },
+        shutters: { color: '2f5240', kind: 'louvre' }
       },
       base: { h: 1.9, out: 0.08 },
       cornice: 'simple',
@@ -89,7 +99,8 @@ const design = {
         sillAt: 0.2,
         lights: [3,4],
         surround: 'flat',
-        rows: { "0": { none: true } }
+        rows: { "0": { none: true } },
+        shutters: { color: '2f5240', kind: 'louvre' }
       },
       base: { h: 1.9, out: 0.08 },
       cornice: 'simple',
@@ -107,7 +118,8 @@ const design = {
         sillAt: 0.2,
         lights: [3,4],
         surround: 'flat',
-        rows: { "0": { none: true } }
+        rows: { "0": { none: true } },
+        shutters: { color: '2f5240', kind: 'louvre' }
       },
       base: { h: 1.9, out: 0.08 },
       cornice: 'simple',

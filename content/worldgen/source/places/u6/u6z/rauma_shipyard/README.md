@@ -1,11 +1,7 @@
 # Rauma shipyard
 
-Rauma waterfront assembly volumes with ribbed blue cladding, wide doors and a brick office end.
+Rauma shipyard: a tall blue-grey sheet-metal hall with pale sliding doors, and along the quay a big red portal crane among pale grey-blue cranes with lattice jibs.
 
-Qualla rauma-shipyard-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u6/u6z/rauma_shipyard/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rauma_shipyard`.
-
-## Exterior revision
-
-Long low yard roofs and tall cranes seen across the water. Surface tones, courses and frame sections interpreted at model scale. Unseen elevations, ancillary buildings, dimensions and site orientation remain estimates where unmeasured. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u6/u6z/rauma_shipyard/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rauma_shipyard`.

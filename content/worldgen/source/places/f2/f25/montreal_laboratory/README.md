@@ -1,6 +1,6 @@
 # Montreal Laboratory
 
-The main pavilion of the Université de Montréal by Ernest Cormier, where the wartime Montreal Laboratory worked: long buff brick wings with a court, and a tall stepped central tower under a dome.
+The main pavilion of the Université de Montréal by Ernest Cormier, where the wartime Montreal Laboratory worked: long pale yellow brick wings round a court, a stepped front with tall narrow windows, and a slim ribbed tower with a lantern and a small dark dome.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

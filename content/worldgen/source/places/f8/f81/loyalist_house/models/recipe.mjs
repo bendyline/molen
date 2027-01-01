@@ -56,7 +56,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -69,7 +70,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -82,7 +84,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -95,7 +98,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -108,7 +112,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'boxes',
@@ -128,7 +133,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -141,7 +147,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -154,7 +161,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -167,7 +175,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'boxes',
@@ -189,7 +198,8 @@ const design = {
       surround: 'arch',
       lights: [5,1],
       trim: 'e7e6e0',
-      frame: 'e7e6e0'
+      frame: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -202,7 +212,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -215,7 +226,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -228,7 +240,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -241,7 +254,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -254,7 +268,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -267,7 +282,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -280,7 +296,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -293,7 +310,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -306,7 +324,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -319,7 +338,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -332,7 +352,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -345,7 +366,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -358,7 +380,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -371,7 +394,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -384,7 +408,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -397,7 +422,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -410,7 +436,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -423,7 +450,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -436,7 +464,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -449,7 +478,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -462,7 +492,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -475,7 +506,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -488,7 +520,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -501,7 +534,8 @@ const design = {
       surround: 'lintel',
       lights: [3,4],
       frame: 'e7e6e0',
-      trim: 'e7e6e0'
+      trim: 'e7e6e0',
+      shutters: { color: '26402f', kind: 'louvre' }
     },
     { t: 'box', at: [-0.55,0,6.95], size: [1.9,2.08,1.4], color: '6b4636', deg: 3.47 },
     {

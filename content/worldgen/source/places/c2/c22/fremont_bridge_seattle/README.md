@@ -1,6 +1,6 @@
 # Fremont Bridge (Seattle)
 
-Fremont Bridge: the low blue double-leaf bascule with curved steel under each leaf, a pony truss with orange trim and four blue operator towers.
+Fremont Bridge: the low blue double-leaf bascule with curved steel under each leaf, a pony truss with orange trim and four blue operator towers at their mapped places, so that the leaves meet 13 m south of the middle of the deck.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

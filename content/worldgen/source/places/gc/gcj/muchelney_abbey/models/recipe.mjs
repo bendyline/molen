@@ -93,7 +93,7 @@ const design = {
     },
     { t: 'buttresses', mass: 0, edges: [2], bay: 3.05, w: 0.5, d: 0.7, h: 6 },
     { t: 'window', mass: 1, edge: 0, x: 2, y: 0.3, w: 1.4, h: 2.6, head: 'tudor', color: '4f3a28' },
-    { t: 'chimneys', at: [[-4,-4,13,1.1,0.9],[-14,3.6,10.4,1,0.8],[6,-5,13.6,1.2,0.8]], color: 'a7936e' }
+    { t: 'chimneys', at: [[-4.9,3.7,13,1.1,0.9],[-14,3.6,10.4,1,0.8],[6,-5,13.6,1.2,0.8]], color: 'a7936e' }
   ],
   bury: 0.9
 };

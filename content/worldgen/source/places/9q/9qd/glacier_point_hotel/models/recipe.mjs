@@ -120,7 +120,7 @@ const design = {
     { t: 'dormers', mass: 2, edge: 0, n: 3, w: 2.2, h: 1.7, roof: 'gable' },
     { t: 'dormers', mass: 1, edge: 2, n: 4, w: 2, h: 1.6, roof: 'gable' },
     { t: 'door', at: [-3.03,14.25], w: 1.8, h: 2.5, color: '4a3628' },
-    { t: 'chimneys', at: [[-9.19,4.42,14,2.2,2.2,37],[5.18,-8.91,13,1.6,1.6,37]], color: '8b8478' },
+    { t: 'chimneys', at: [[-9.19,4.42,14,2.2,2.2,-37],[5.18,-8.91,13,1.6,1.6,-37]], color: '8b8478' },
     {
       t: 'veranda',
       mass: 4,

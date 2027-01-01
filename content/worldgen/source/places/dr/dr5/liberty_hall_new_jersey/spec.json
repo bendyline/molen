@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 1
+        "errorMeters": 1.07
       },
       "street": {
         "export": "street",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.22
+        "errorMeters": 0.28
       },
       "closeup": {
         "export": "closeup",
@@ -372,20 +372,20 @@
     "max": [
       31.54390525817871,
       15,
-      14.446218490600586
+      14.101888656616211
     ]
   },
   "size": [
     63.58819007873535,
     15.899999976158142,
-    25.790361404418945
+    25.44603157043457
   ],
   "mesh": {
-    "triangles": 20558,
-    "vertices": 41156,
-    "materials": 6,
-    "bytes": 1732128,
-    "sha256": "sha256:9833175b0d6ab0a4741c7b2058b39717a27e9e09831d52cfa8ba6f752f40e316"
+    "triangles": 41940,
+    "vertices": 83924,
+    "materials": 8,
+    "bytes": 3529264,
+    "sha256": "sha256:a08f5b21eacba0d0d01e2ca996a4921468de79670a6c340452975cb03ce19692"
   },
   "sharedSurfaces": [
     {
@@ -394,12 +394,22 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.shingle_asphalt",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -409,7 +419,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -423,42 +433,42 @@
     {
       "name": "overview",
       "position": [
-        -7.88,
-        19.93,
-        74.18
+        -7.87,
+        19.9,
+        73.87
       ],
       "lookAt": [
         -0.25,
         7.05,
-        1.55
+        1.38
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -47.75,
-        18.66,
-        57.4
+        -47.66,
+        18.64,
+        57.13
       ],
       "lookAt": [
         -0.25,
         7.05,
-        1.55
+        1.38
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        16.75,
-        71.94,
-        57.45
+        16.72,
+        71.83,
+        57.19
       ],
       "lookAt": [
         -0.25,
         7.05,
-        1.55
+        1.38
       ],
       "fov": 50
     }
@@ -470,7 +480,7 @@
       "center": [
         -0.25018975351526684,
         7.05,
-        1.5510378538555232
+        1.3788728290135301
       ]
     },
     "cameraYaw": -0.30471975511965976

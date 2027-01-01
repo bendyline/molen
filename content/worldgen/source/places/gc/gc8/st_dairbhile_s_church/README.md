@@ -1,6 +1,6 @@
 # St. Dairbhile's Church
 
-The small roofless church of Saint Dairbhile near Blacksod on the Mullet peninsula: two steep rubble gables, one with a narrow round-headed window, and side walls worn down to knee height.
+The ruined church of Saint Dairbhile at Fallmore on the Mullet peninsula: the rubble east gable with its narrow round-headed window, one tall ragged piece of the west gable beside the old doorway, and the other walls worn down to knee height.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

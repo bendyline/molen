@@ -224,10 +224,10 @@ const design = {
         [[5.7,0,9.37],[5.7,1.2,9.37],0.022]
       ]
     },
-    { t: 'chimneys', at: [[2.2,1.6,14.4,0.95,2,16.8]], color: '8a5f48', pots: 3 },
+    { t: 'chimneys', at: [[2.2,1.6,14.4,0.95,2,-16.8]], color: '8a5f48', pots: 3 },
     { t: 'chimneys', near: 1, at: [[-3,-12.2,12.6,0.9,1.4,16.8]], color: '8a5f48' },
     { t: 'rods', near: 2, color: '26282a', lines: [[[3.66,5,7.8],[4,5,8.94],0.03]] },
-    { t: 'box', near: 2, at: [3.89,4,8.56], size: [0.06,0.95,0.75], deg: 16.8, slot: 'door', color: 'c9a24a' }
+    { t: 'box', near: 2, at: [3.89,4,8.56], size: [0.06,0.95,0.75], deg: -16.8, slot: 'door', color: 'c9a24a' }
   ]
 };
 

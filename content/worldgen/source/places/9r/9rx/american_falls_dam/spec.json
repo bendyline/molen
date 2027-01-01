@@ -10,7 +10,7 @@
     "longitude": -112.87331577,
     "latitude": 42.77948587
   },
-  "visualBrief": "American Falls Dam: a concrete centre with five tall gate hoists between long grey rockfill embankments, a powerhouse at the west and a railway bridge on tall tapered piers across the river below.",
+  "visualBrief": "American Falls Dam: a short concrete section with five gates and the powerhouse below it at the west, and a very long grey rockfill embankment with the road on its top. The road and railway bridges below the dam belong to the map and are not part of the model.",
   "referencePages": [
     "https://qualla.com/a/american-falls-dam-wp",
     "https://en.wikipedia.org/?curid=3205393",
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.07,
+    "errorMeters": 1.19,
     "module": "content/worldgen/source/places/9r/9rx/american_falls_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -366,32 +366,37 @@
   },
   "actualBounds": {
     "min": [
-      -423.03204345703125,
-      -23.68181800842285,
-      -40.78873825073242
+      -423.3975830078125,
+      -25.600000381469727,
+      -56.96728515625
     ],
     "max": [
-      541.502197265625,
+      541.2078857421875,
       26.399999618530273,
-      155.10000610351562
+      117.81246185302734
     ]
   },
   "size": [
-    964.5342407226562,
-    50.081817626953125,
-    195.88874435424805
+    964.60546875,
+    52,
+    174.77974700927734
   ],
   "mesh": {
-    "triangles": 20090,
-    "vertices": 40284,
-    "materials": 6,
-    "bytes": 1695124,
-    "sha256": "sha256:6d244eccd59495e3948e6499b373af7ea3c9ab4476ae86f13bcebfd99a601b27"
+    "triangles": 17594,
+    "vertices": 35338,
+    "materials": 8,
+    "bytes": 1488012,
+    "sha256": "sha256:79fa21b8eb68f0683e540cb7cb24439020de95d30cf00d6b8805f88424f233c1"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -405,7 +410,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -415,7 +425,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -424,42 +434,42 @@
     {
       "name": "overview",
       "position": [
-        503.79,
-        292.15,
-        968.63
+        501.69,
+        290.03,
+        938.27
       ],
       "lookAt": [
-        59.24,
-        1.36,
-        57.16
+        58.91,
+        0.4,
+        30.42
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -93.98,
-        167.92,
-        1097.55
+        -93.7,
+        166.3,
+        1066.68
       ],
       "lookAt": [
-        59.24,
-        1.36,
-        57.16
+        58.91,
+        0.4,
+        30.42
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        622.6,
-        831.42,
-        548.29
+        620.84,
+        828.36,
+        520.31
       ],
       "lookAt": [
-        59.24,
-        1.36,
-        57.16
+        58.91,
+        0.4,
+        30.42
       ],
       "fov": 50
     }
@@ -469,9 +479,9 @@
     "scale": 7,
     "focus": {
       "center": [
-        59.23507543898691,
-        1.3590909090909111,
-        57.155631643097145
+        58.90514172474764,
+        0.40000000000000036,
+        30.422590840959128
       ]
     },
     "cameraYaw": 0.2537856055185257

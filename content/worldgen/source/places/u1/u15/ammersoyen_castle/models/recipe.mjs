@@ -27,7 +27,15 @@ const design = {
       y: 0,
       h: 12.4,
       floors: 3,
-      face: { style: 'georgian', bay: 4.8, w: 1.1, h: 0.48, lights: [2,3], frame: 'e8e2d4' },
+      face: {
+        style: 'georgian',
+        bay: 4.8,
+        w: 1.1,
+        h: 0.48,
+        lights: [2,3],
+        frame: 'e8e2d4',
+        shutters: { color: 'a8322c', kind: 'board' }
+      },
       base: { h: 1.2, out: 0.12 },
       cornice: 'corbel',
       roof: { type: 'gable', pitch: 50, dir: 0, over: 0.15, gableColor: '9e6249' }
@@ -37,7 +45,15 @@ const design = {
       y: 0.02,
       h: 12.4,
       floors: 3,
-      face: { style: 'georgian', bay: 4.8, w: 1.1, h: 0.48, lights: [2,3], frame: 'e8e2d4' },
+      face: {
+        style: 'georgian',
+        bay: 4.8,
+        w: 1.1,
+        h: 0.48,
+        lights: [2,3],
+        frame: 'e8e2d4',
+        shutters: { color: 'a8322c', kind: 'board' }
+      },
       base: { h: 1.2, out: 0.12 },
       cornice: 'corbel',
       roof: { type: 'gable', pitch: 58, dir: 0, over: 0.15, gableColor: '9e6249' }
@@ -47,7 +63,15 @@ const design = {
       y: 0.02,
       h: 12.35,
       floors: 3,
-      face: { style: 'georgian', bay: 4, w: 1.1, h: 0.48, lights: [2,3], frame: 'e8e2d4' },
+      face: {
+        style: 'georgian',
+        bay: 4,
+        w: 1.1,
+        h: 0.48,
+        lights: [2,3],
+        frame: 'e8e2d4',
+        shutters: { color: 'a8322c', kind: 'board' }
+      },
       base: { h: 1.2, out: 0.12 },
       cornice: 'corbel',
       roof: { type: 'gable', pitch: 52, dir: 90, over: 0.15 }
@@ -57,7 +81,15 @@ const design = {
       y: 0.02,
       h: 12.35,
       floors: 3,
-      face: { style: 'georgian', bay: 4, w: 1.1, h: 0.48, lights: [2,3], frame: 'e8e2d4' },
+      face: {
+        style: 'georgian',
+        bay: 4,
+        w: 1.1,
+        h: 0.48,
+        lights: [2,3],
+        frame: 'e8e2d4',
+        shutters: { color: 'a8322c', kind: 'board' }
+      },
       base: { h: 1.2, out: 0.12 },
       cornice: 'corbel',
       roof: { type: 'gable', pitch: 52, dir: 90, over: 0.15 }
@@ -67,7 +99,7 @@ const design = {
       y: 0.02,
       h: 14,
       floors: 3,
-      face: { style: 'georgian', bay: 3, w: 1, h: 0.45, frame: 'e8e2d4' },
+      face: { style: 'georgian', bay: 3, w: 1, h: 0.45, frame: 'e8e2d4', shutters: { color: 'a8322c', kind: 'board' } },
       cornice: 'corbel',
       roof: { type: 'gable', pitch: 55, dir: 90, over: 0.2, verge: 'stepped', gableColor: '9e6249' }
     },
@@ -76,7 +108,15 @@ const design = {
       y: 0.02,
       h: 17,
       floors: 4,
-      face: { style: 'georgian', n: 1, w: 0.8, h: 0.36, edge: 0.02, frame: 'd8d0bc' },
+      face: {
+        style: 'georgian',
+        n: 1,
+        w: 0.8,
+        h: 0.36,
+        edge: 0.02,
+        frame: 'd8d0bc',
+        shutters: { color: 'a8322c', kind: 'board' }
+      },
       base: { h: 1.6, out: 0.2 },
       cornice: 'corbel',
       roof: { type: 'bell', rise: 9, over: 0.4, finial: 'spire', finialH: 2.4 }
@@ -86,7 +126,15 @@ const design = {
       y: 0.02,
       h: 15.5,
       floors: 4,
-      face: { style: 'georgian', n: 1, w: 0.8, h: 0.36, edge: 0.02, frame: 'd8d0bc' },
+      face: {
+        style: 'georgian',
+        n: 1,
+        w: 0.8,
+        h: 0.36,
+        edge: 0.02,
+        frame: 'd8d0bc',
+        shutters: { color: 'a8322c', kind: 'board' }
+      },
       base: { h: 1.6, out: 0.2 },
       cornice: 'corbel',
       roof: { type: 'cone', rise: 8, over: 0.4, finial: 'spire', finialH: 2.4 }
@@ -96,7 +144,15 @@ const design = {
       y: 0.02,
       h: 16,
       floors: 4,
-      face: { style: 'georgian', n: 1, w: 0.8, h: 0.36, edge: 0.02, frame: 'd8d0bc' },
+      face: {
+        style: 'georgian',
+        n: 1,
+        w: 0.8,
+        h: 0.36,
+        edge: 0.02,
+        frame: 'd8d0bc',
+        shutters: { color: 'a8322c', kind: 'board' }
+      },
       base: { h: 1.6, out: 0.2 },
       cornice: 'corbel',
       roof: { type: 'cone', rise: 7.5, over: 0.4, finial: 'spire', finialH: 2.4 }
@@ -106,7 +162,15 @@ const design = {
       y: 0.02,
       h: 14,
       floors: 4,
-      face: { style: 'georgian', n: 1, w: 0.8, h: 0.36, edge: 0.02, frame: 'd8d0bc' },
+      face: {
+        style: 'georgian',
+        n: 1,
+        w: 0.8,
+        h: 0.36,
+        edge: 0.02,
+        frame: 'd8d0bc',
+        shutters: { color: 'a8322c', kind: 'board' }
+      },
       base: { h: 1.6, out: 0.2 },
       cornice: 'corbel',
       roof: { type: 'pyramid', rise: 6.5, over: 0.4, finial: 'spire', finialH: 2.4 }

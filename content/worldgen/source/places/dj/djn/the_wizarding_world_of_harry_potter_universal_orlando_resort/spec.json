@@ -10,7 +10,7 @@
     "longitude": -81.4734,
     "latitude": 28.4728
   },
-  "visualBrief": "Hogsmeade village in Universal Islands of Adventure, Orlando. Crooked dark-stone shops with very steep snow-covered roofs, small dormers and clusters of tall chimneys line a narrow street, entered past a snow-capped arch.",
+  "visualBrief": "Hogsmeade village and Hogwarts castle in Universal Islands of Adventure, Orlando. The castle stands on tall crags at the south-west: a hall with pointed windows and pinnacles, a great round tower with a steep cone and a second group of slender towers beyond a small arched bridge. Crooked dark-stone shops with steep snow-covered roofs and tall chimneys line the street from the station to the castle.",
   "referencePages": [
     "https://qualla.com/a/the-wizarding-world-of-harry-potter-universal-orlando-resort-wp",
     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4484/6839.png",
@@ -39,9 +39,9 @@
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "slate",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -98,7 +98,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.7,
+    "errorMeters": 2.28,
     "module": "content/worldgen/source/places/dj/djn/the_wizarding_world_of_harry_potter_universal_orlando_resort/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -125,9 +125,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "slate",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -184,7 +184,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.35
+        "errorMeters": 0.79
       },
       "street": {
         "export": "street",
@@ -209,9 +209,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "slate",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -268,7 +268,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.19
       },
       "closeup": {
         "export": "closeup",
@@ -293,9 +293,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "slate",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -364,27 +364,27 @@
   },
   "actualBounds": {
     "min": [
-      8.189436912536621,
-      -0.8999999761581421,
-      -20.97255516052246
+      -51.7231559753418,
+      -1.899999976158142,
+      -46.186702728271484
     ],
     "max": [
-      54.57984924316406,
-      18.350000381469727,
-      30.24395751953125
+      105.41313171386719,
+      42.75,
+      100.24500274658203
     ]
   },
   "size": [
-    46.39041233062744,
-    19.25000035762787,
-    51.21651268005371
+    157.13628768920898,
+    44.64999997615814,
+    146.43170547485352
   ],
   "mesh": {
-    "triangles": 12480,
-    "vertices": 25074,
-    "materials": 6,
-    "bytes": 1056256,
-    "sha256": "sha256:4fcb78b9820df4d6df3c9d67702c83c591283b0ff2d432ce326acad6f20f2aab"
+    "triangles": 63419,
+    "vertices": 135269,
+    "materials": 8,
+    "bytes": 5635436,
+    "sha256": "sha256:49def0db053573efe9712dcbe7b711b284df7393f38ce1dd9de584d75ba1704e"
   },
   "sharedSurfaces": [
     {
@@ -403,6 +403,16 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
@@ -413,7 +423,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -422,56 +432,56 @@
     {
       "name": "overview",
       "position": [
-        -36.85,
-        36.36,
-        -0.14
+        -49.34,
+        80.11,
+        -182.28
       ],
       "lookAt": [
-        31.38,
-        8.73,
-        4.64
+        26.84,
+        20.43,
+        27.03
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -26.5,
-        20.42,
-        -41.2
+        83.83,
+        56.77,
+        -195.28
       ],
       "lookAt": [
-        31.38,
-        8.73,
-        4.64
+        26.84,
+        20.43,
+        27.03
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -25.83,
-        75.9,
-        24.25
+        -95.91,
+        220.64,
+        -104.99
       ],
       "lookAt": [
-        31.38,
-        8.73,
-        4.64
+        26.84,
+        20.43,
+        27.03
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": -0.6899999976158142,
-    "scale": 1,
+    "scale": 2,
     "focus": {
       "center": [
-        31.38464301579167,
-        8.725,
-        4.6357005126526865
+        26.844987482255018,
+        20.425,
+        27.029148428290355
       ]
     },
-    "cameraYaw": 4.442575810304916
+    "cameraYaw": 3.290658503988659
   }
 }

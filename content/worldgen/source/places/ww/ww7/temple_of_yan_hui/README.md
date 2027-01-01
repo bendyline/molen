@@ -1,6 +1,6 @@
 # Temple of Yan Hui
 
-The Fusheng Hall of the Temple of Yan Hui in Qufu: a broad red hall on a stone terrace under a double-eaved hip-and-gable roof of grey-green tile, with stone columns across the front and red lattice doors.
+The Fusheng Hall of the Temple of Yan Hui in Qufu: a seven-bay red hall behind gray stone columns under two tiers of gray-green glazed tile with blue and green painted beams and a red name board, on a stone terrace with a marble balustrade and a stair with a carved ramp.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

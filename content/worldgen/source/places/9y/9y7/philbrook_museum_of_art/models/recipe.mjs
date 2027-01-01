@@ -33,7 +33,7 @@ const design = {
       of: 'plan',
       h: 7.4,
       floors: 2,
-      face: { bay: 4.4, w: 1.3, h: 0.55, surround: 'flat', trim: 'e3d2b8' },
+      face: { bay: 4.4, w: 1.3, h: 0.55, surround: 'flat', trim: 'e3d2b8', shutters: { color: '2f5240', kind: 'louvre' } },
       cornice: 'eaves',
       roof: { type: 'hip', pitch: 18, over: 0.5, top: 9.6 }
     },
@@ -42,7 +42,7 @@ const design = {
       y: 0.02,
       h: 14.2,
       floors: [8,5.6],
-      face: { bay: 3.4, w: 1, h: 0.4, rows: { "0": 'blank' } },
+      face: { bay: 3.4, w: 1, h: 0.4, rows: { "0": 'blank' }, shutters: { color: '2f5240', kind: 'louvre' } },
       cornice: 'classical',
       roof: { type: 'hip', pitch: 17, color: 'b5ab9a' }
     },

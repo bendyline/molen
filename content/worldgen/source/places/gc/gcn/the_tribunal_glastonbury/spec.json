@@ -10,7 +10,7 @@
     "longitude": -2.71713333,
     "latitude": 51.14766111
   },
-  "visualBrief": "Late medieval stone house on the High Street of Glastonbury. A narrow two-storey front of pale ashlar has a long row of mullioned lights above, a broad mullioned window and an arched doorway with carved Tudor arms below, and a steep stone-tiled roof.",
+  "visualBrief": "The Tribunal on Glastonbury High Street, a late medieval stone townhouse in the row: a narrow two storey front with a four centred door and carved panels, a band of eight tall stone mullioned lights, a small canted oriel above, two upper windows and a plain parapet.",
   "referencePages": [
     "https://qualla.com/a/the-tribunal-glastonbury-wp",
     "https://commons.wikimedia.org/wiki/File:Glastonbury_Tribunal_front.JPG",
@@ -27,7 +27,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "stone_drywall",
+        "graph": "stucco",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -98,7 +98,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.48,
+    "errorMeters": 1.58,
     "module": "content/worldgen/source/places/gc/gcn/the_tribunal_glastonbury/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -113,7 +113,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -184,7 +184,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.62
+        "errorMeters": 0.78
       },
       "street": {
         "export": "street",
@@ -197,7 +197,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -268,7 +268,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.18
+        "errorMeters": 0.22
       },
       "closeup": {
         "export": "closeup",
@@ -281,7 +281,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -364,37 +364,42 @@
   },
   "actualBounds": {
     "min": [
-      -16.10546875,
+      -46.99022674560547,
       -0.8999999761581421,
-      -7.208639621734619
+      -7.6996283531188965
     ],
     "max": [
-      3.6346561908721924,
-      13.300000190734863,
-      5.086357593536377
+      3.5236923694610596,
+      12.122039794921875,
+      23.6298770904541
     ]
   },
   "size": [
-    19.740124940872192,
-    14.200000166893005,
-    12.294997215270996
+    50.51391911506653,
+    13.022039771080017,
+    31.329505443572998
   ],
   "mesh": {
-    "triangles": 1744,
-    "vertices": 3502,
-    "materials": 7,
-    "bytes": 151272,
-    "sha256": "sha256:b801800f081a52f255d96857425fd045f0e4b12c509d59ca796b0922689a85d2"
+    "triangles": 12511,
+    "vertices": 25057,
+    "materials": 9,
+    "bytes": 1057364,
+    "sha256": "sha256:7969582ccea51beccae12c26a08e3a15e381d1139f52478c256107499777c769"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -403,7 +408,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -413,7 +423,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -427,42 +437,42 @@
     {
       "name": "overview",
       "position": [
-        14.03,
-        12.4,
-        19.93
+        38.88,
+        14.57,
+        27.66
       ],
       "lookAt": [
-        -6.24,
-        6.2,
-        -1.06
+        -21.73,
+        5.61,
+        7.97
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -1.5,
-        10.69,
-        26.89
+        17.04,
+        15.67,
+        58.27
       ],
       "lookAt": [
-        -6.24,
-        6.2,
-        -1.06
+        -21.73,
+        5.61,
+        7.97
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        16.11,
-        33.17,
-        8.46
+        28.31,
+        61.4,
+        3.66
       ],
       "lookAt": [
-        -6.24,
-        6.2,
-        -1.06
+        -21.73,
+        5.61,
+        7.97
       ],
       "fov": 50
     }
@@ -472,11 +482,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -6.235406145303866,
-        6.199999999999999,
-        -1.0611409506117493
+        -21.733267684610297,
+        5.611020131587532,
+        7.965124070291278
       ]
     },
-    "cameraYaw": 0.567944870877505
+    "cameraYaw": 1.0566370614359173
   }
 }

@@ -163,7 +163,7 @@ const design = {
       roof: { type: 'flat', parapet: { h: 0.5, t: 0.7 } }
     },
     {
-      of: { rect: [35.5,-39.5,9,8.4,-7] },
+      of: { rect: [35.5,-39.5,9,8.4,7] },
       y: 0.02,
       h: 9.2,
       floors: [4.4,4.4],

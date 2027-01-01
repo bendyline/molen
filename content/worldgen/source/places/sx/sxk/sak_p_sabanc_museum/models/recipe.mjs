@@ -39,7 +39,15 @@ const design = {
       corniceScale: 1.5,
       dentils: true,
       quoins: true,
-      face: { style: 'georgian', bay: 3.3, w: 1.4, h: 0.66, surround: 'lintel', trim: 'f6f3ea' },
+      face: {
+        style: 'georgian',
+        bay: 3.3,
+        w: 1.4,
+        h: 0.66,
+        surround: 'lintel',
+        trim: 'f6f3ea',
+        shutters: { color: 'eeeae0', kind: 'louvre' }
+      },
       roof: { type: 'flat', parapet: 1 }
     },
     {

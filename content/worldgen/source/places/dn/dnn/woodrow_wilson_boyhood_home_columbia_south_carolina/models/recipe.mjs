@@ -26,7 +26,7 @@ const design = {
       of: { rect: [-1.6,1.1,17,14.6,0] },
       h: 8.6,
       floors: 2,
-      face: { style: 'victorian', bay: 3.4, w: 1.1, h: 0.62 },
+      face: { style: 'victorian', bay: 3.4, w: 1.1, h: 0.62, shutters: { color: '26402f', kind: 'louvre' } },
       base: { h: 1.1, out: 0.08 },
       courses: [1],
       cornice: 'eaves',

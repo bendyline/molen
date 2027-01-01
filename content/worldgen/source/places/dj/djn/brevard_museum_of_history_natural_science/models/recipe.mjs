@@ -117,7 +117,7 @@ const design = {
       w: 11
     },
     { t: 'box', at: [9,2,17.504905660377357], size: [1.8,1.4,0.08], color: 'd8e0e4' },
-    { t: 'door', at: [-0.68,6.5], deg: -90, w: 3, h: 2.7, lights: [3,1] },
+    { t: 'door', at: [-0.68,6.5], deg: 90, w: 3, h: 2.7, lights: [3,1] },
     {
       t: 'sheet',
       color: '243a5e',

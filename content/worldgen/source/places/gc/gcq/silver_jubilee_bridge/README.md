@@ -1,6 +1,6 @@
 # Silver Jubilee Bridge
 
-Silver Jubilee Bridge: a pale green latticed steel arch of 330 m that carries the Runcorn road on hangers, with side spans whose top chords run down to the banks.
+Silver Jubilee Bridge: a pale green latticed steel arch of 330 m that carries the Runcorn road on hangers, with side spans whose top chords run down to the banks and a plain viaduct beyond the Widnes end. The river piers are set where the open height survey shows them.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

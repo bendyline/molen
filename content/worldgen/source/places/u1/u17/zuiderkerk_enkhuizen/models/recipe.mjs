@@ -122,9 +122,9 @@ const design = {
     { t: 'box', at: [8.2,66.8,26], size: [0.14,2.6,0.14], color: 'b89a4a', deg: 0, near: 1 },
     { t: 'box', at: [8.2,68.41199999999999,26], size: [1.4300000000000002,0.14,0.14], color: 'b89a4a', deg: 0, near: 1 },
     { t: 'clock', at: [8.2,30.86], y: 25.6, r: 1.6, deg: 0 },
-    { t: 'clock', at: [13.06,26], y: 25.6, r: 1.6, deg: 90 },
+    { t: 'clock', at: [13.06,26], y: 25.6, r: 1.6, deg: -90 },
     { t: 'clock', at: [8.2,21.14], y: 25.6, r: 1.6, deg: 180 },
-    { t: 'clock', at: [3.34,26], y: 25.6, r: 1.6, deg: 270 },
+    { t: 'clock', at: [3.34,26], y: 25.6, r: 1.6, deg: -270 },
     { t: 'buttresses', mass: 0, edges: [1], bay: 6.4, w: 0.8, d: 0.9, h: 7.4 },
     { t: 'door', mass: 3, edge: 0, w: 2.4, h: 4.4, head: 'pointed' }
   ],

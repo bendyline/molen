@@ -1,6 +1,6 @@
 # Fort Gaspareaux
 
-The old burial ground at Fort Gaspareaux on the point in Baie Verte: a few dark weathered grave stones with rounded heads in mown grass. Of the fort itself only low grassed earthworks remain, which are not modeled.
+Fort Gaspareaux on its point in Baie Verte: the low grassed banks of the small French fort, the tall stone cairn with its white rail fence, a timber footbridge, old grave stones and the red sandstone riprap round the shore.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

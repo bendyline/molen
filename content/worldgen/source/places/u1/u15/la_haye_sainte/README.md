@@ -1,6 +1,6 @@
 # La Haye Sainte
 
-La Haye Sainte on the field of Waterloo: a walled Belgian farmyard of pale rubble stone, with a square gate tower with an arched green door and slate roof on the road, a slate-roofed farmhouse gable, long red-tiled barns and a high yard wall.
+La Haye Sainte on the field of Waterloo: a walled Belgian farmyard beside the main road, whitewashed over a black tarred foot, with a square gate tower, a tall slate-roofed farmhouse and long red-tiled barns.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

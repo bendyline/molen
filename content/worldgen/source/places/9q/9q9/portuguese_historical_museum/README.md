@@ -1,6 +1,6 @@
 # Portuguese Historical Museum
 
-The Portuguese Historical Museum in San Jose's History Park, built as an imperio or Holy Ghost chapel: a white weatherboard house with its gable to the front, teal window frames with pointed pediments, a recessed red doorway, a small round window in the gable and the Portuguese name on a white plaque.
+The Portuguese Historical Museum in San Jose’s History Park, a copy of an old imperio chapel: a pale weatherboard hall with its gable to the front, green trim, a round window, pointed window hoods, a red doorway at the head of a stair and a white octagonal pavilion with an arched upper gallery on each side.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

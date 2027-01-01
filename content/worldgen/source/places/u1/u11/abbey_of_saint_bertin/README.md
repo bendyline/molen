@@ -1,6 +1,6 @@
 # Abbey of Saint Bertin
 
-The ruins of the Abbey of Saint Bertin at Saint-Omer: what is left of the Gothic abbey church, pale broken masonry with a tall pointed arch at the west end where the great tower stood, shafts and buttresses, and low walls along the nave.
+The ruin of the Abbey of Saint Bertin in Saint-Omer: the west portal with its rings of carved pointed arches, the broken great tower with stacked lancets and stepped buttresses beside it, a lone pier and a standing arch to the north, and a tall statue before the front.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

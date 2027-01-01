@@ -10,7 +10,7 @@
     "longitude": 28.20778,
     "latitude": 59.37472
   },
-  "visualBrief": "Border fortress above the Narva river opposite the town of Narva, begun in 1492. Long high limestone curtain walls join round and square towers with dark cone roofs; the ruins of the first small fort, a red-roofed gate range and two churches stand inside.",
+  "visualBrief": "Border fortress above the Narva river opposite the town of Narva, begun in 1492. Long high limestone curtain walls join round and square towers, most of them without roofs today. Inside stand the remains of the first small fort, a red-roofed powder barn and two white churches with gray domes.",
   "referencePages": [
     "https://qualla.com/a/ivangorod-fortress-wp",
     "https://www.openstreetmap.org/way/655514907",
@@ -32,7 +32,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "stone_drywall",
+        "graph": "plaster_lime",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -103,7 +103,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.14,
+    "errorMeters": 1.1,
     "module": "content/worldgen/source/places/ud/uds/ivangorod_fortress/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -118,7 +118,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -189,7 +189,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.62
+        "errorMeters": 0.48
       },
       "street": {
         "export": "street",
@@ -202,7 +202,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -273,7 +273,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.15
+        "errorMeters": 0.13
       },
       "closeup": {
         "export": "closeup",
@@ -286,7 +286,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -369,31 +369,31 @@
   },
   "actualBounds": {
     "min": [
-      -193.09730529785156,
-      -22.08220672607422,
+      -200.89999389648438,
+      -34.67805480957031,
       -140.67544555664062
     ],
     "max": [
-      124.69407653808594,
-      31.85479164123535,
-      180.42242431640625
+      123.32938385009766,
+      31.921314239501953,
+      178.62937927246094
     ]
   },
   "size": [
-    317.7913818359375,
-    53.93699836730957,
-    321.0978698730469
+    324.22937774658203,
+    66.59936904907227,
+    319.30482482910156
   ],
   "mesh": {
-    "triangles": 39380,
-    "vertices": 84292,
-    "materials": 8,
-    "bytes": 3511840,
-    "sha256": "sha256:cdd59fd5e983d3ee265f69bd75a102d398d84fe7387c31208531c19b4c382552"
+    "triangles": 33297,
+    "vertices": 71281,
+    "materials": 9,
+    "bytes": 2970896,
+    "sha256": "sha256:025d97651fbbcd0183a25d4ad1d4a937b47a0c0bce9f73faaa74e3cb6d8ce82f"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -413,7 +413,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -423,7 +428,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -437,42 +442,42 @@
     {
       "name": "overview",
       "position": [
-        -214.12,
-        212.53,
-        -365.96
+        -227.64,
+        179.17,
+        -386.02
       ],
       "lookAt": [
-        -34.2,
-        4.89,
-        19.87
+        -38.79,
+        -1.38,
+        18.98
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        44.45,
-        81.34,
-        -456.38
+        40.44,
+        75.63,
+        -460.75
       ],
       "lookAt": [
-        -34.2,
-        4.89,
-        19.87
+        -38.79,
+        -1.38,
+        18.98
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -300.51,
-        403.39,
-        -220.6
+        -311.67,
+        406.97,
+        -227.44
       ],
       "lookAt": [
-        -34.2,
-        4.89,
-        19.87
+        -38.79,
+        -1.38,
+        18.98
       ],
       "fov": 50
     }
@@ -482,9 +487,9 @@
     "scale": 3,
     "focus": {
       "center": [
-        -34.20161859758194,
-        4.886292195581079,
-        19.873491301691274
+        -38.78530822300828,
+        -1.3783713999599776,
+        18.97697006396112
       ]
     },
     "cameraYaw": 3.3779249665883753

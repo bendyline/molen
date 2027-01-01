@@ -72,7 +72,7 @@ const design = {
     { t: 'relief', edge: 0, u: 0.77, w: 0.7, y: 0, h: 12.4, d: 0.5, color: 'cdbd98' },
     { t: 'relief', edge: 0, u: 0.985, w: 0.7, y: 0, h: 12.4, d: 0.5, color: 'cdbd98' },
     { t: 'turned', at: [-24.3,1.2], n: 8, color: 'd8caa8', layers: [[0,0.01],[0.01,0.01]] },
-    { t: 'box', at: [-25.2,4.6,-1], size: [0.14,1.6,2.2], color: '1e1c1a', deg: 8 }
+    { t: 'box', at: [-25.2,4.6,-1], size: [0.14,1.6,2.2], color: '1e1c1a', deg: -8 }
   ],
   bury: 0.9
 };

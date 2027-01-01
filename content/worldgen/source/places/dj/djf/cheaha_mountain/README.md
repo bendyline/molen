@@ -1,6 +1,6 @@
 # Cheaha Mountain
 
-Bunker Tower on the summit of Cheaha Mountain, the highest point of Alabama: a square lookout tower of rough local stone from the 1930s with an open deck behind a parapet, between two low stone wings.
+Bunker Tower on the summit of Cheaha Mountain: a tapering tower of rough layered stone with small windows, a glazed wooden lookout under a low red pyramid roof, and a low stone building with red roofs and an arched doorway at its foot.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

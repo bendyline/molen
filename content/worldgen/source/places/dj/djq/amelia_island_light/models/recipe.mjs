@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'amelia_island_light',
   title: 'Amelia Island Light',
-  anchor: [-81.4424,30.6732],
-  heading: -78,
+  anchor: [-81.4424815,30.6731704],
+  heading: 1.361357,
   description: 'Amelia Island Light at Fernandina Beach: a squat, strongly tapering white tower with black trim, a bracketed black gallery, a second small gallery round the black watch room and a black lantern with a ball on top, next to a little white gabled oil house.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -21,7 +21,7 @@ const design = {
   mat: { wall: 'brick', trim: 'brick', roof: 'metal_standing_seam', base: 'brick' },
   masses: [
     {
-      of: { rect: [8,1.5,3.6,4.6,0] },
+      of: { rect: [2.4,9.9,3.6,4.6,0] },
       h: 2.9,
       floors: 1,
       face: 'blank',

@@ -288,7 +288,7 @@ const design = {
     { t: 'dormers', near: 2, mass: 1, edge: 2, bay: 8, w: 1.6, h: 1.9, in: 0.7, roof: 'round' },
     { t: 'dormers', near: 1, mass: 2, edge: 2, n: 3, w: 1.8, h: 2.2, in: 1, roof: 'round' },
     { t: 'dormers', near: 1, mass: 3, edge: 2, n: 3, w: 1.8, h: 2.2, in: 1, roof: 'round' },
-    { t: 'flag', at: [-11.9,36,1.6], h: 7, color: '2b2b2b' }
+    { t: 'flag', at: [-11.9,34.25,1.6], h: 7, color: '2b2b2b' }
   ],
   bury: 0.9
 };

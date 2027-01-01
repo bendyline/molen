@@ -10,7 +10,7 @@ export const site = {
   anchor: [-121.19625028,44.39111347],
   heading: 38.34079,
   description: 'Crooked River Railroad Bridge: a near-black two-hinged steel arch of latticed ribs with braced spandrel posts and end towers under one level track. The arch span (104 m), rise and depth are measured against the photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -402,7 +402,8 @@ const design = {
     { t: 'box', at: [61,-32,0], size: [2.4,12,7.6], deg: 0, color: '8b8274', near: 1 },
     { t: 'box', at: [68.5,-8.3,0], size: [3,7,6], deg: 0, color: '8b8274', near: 1 }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1.2, 0, 0], foot: -39.6, top: -29 }
 };
 
 export const surfaces = landmarkSurfaces(design);

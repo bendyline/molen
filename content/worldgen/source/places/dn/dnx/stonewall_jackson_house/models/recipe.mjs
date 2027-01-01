@@ -32,7 +32,7 @@ const design = {
       h: 8.2,
       floors: 1,
       face: 'blank',
-      faces: { "0": { style: 'georgian', bay: 4, w: 1, h: 0.2 }, "1": 'blank' },
+      faces: { "0": { style: 'georgian', bay: 4, w: 1, h: 0.2, shutters: { color: '2f5240', kind: 'louvre' } }, "1": 'blank' },
       base: { h: 2, out: 0.08 },
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 30, dir: 90, over: 0.35, gableColor: '9a4a36' },

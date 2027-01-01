@@ -1,6 +1,6 @@
 # Taganrog Museum of Art
 
-Late nineteenth century merchant house in Taganrog that holds the city art museum: one tall main floor over a half basement, with a wing toward the sculpture garden behind.
+Late nineteenth century merchant house in Taganrog that holds the city art museum: one tall main floor in red and white over a gray half basement, tall windows between white pilasters, and a parapet with small pedestals.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

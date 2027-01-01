@@ -10,7 +10,7 @@ export const site = {
   anchor: [-82.01395426,39.94016619],
   heading: -14.11153,
   description: 'Zanesville\'s Y-Bridge: three white concrete arms that meet over the river, shallow arched girders on oval stone piers, white pilasters with lamp standards and a black railing. The length of the north arm, pier places and girder depth are estimates.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -643,7 +643,8 @@ const design = {
       near: 2
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1.85, 0.003793, 0.018497], foot: -9, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

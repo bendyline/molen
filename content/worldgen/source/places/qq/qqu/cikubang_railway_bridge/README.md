@@ -1,11 +1,7 @@
 # The Cikubang Bridge
 
-Cikubang's straight Java rail deck on four very tall open, braced steel bents.
+Cikubang Bridge in West Java: a straight pale steel truss viaduct with rails on top, carried on tall tapering lattice towers over a deep valley.
 
-Qualla cikubang-railway-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/qq/qqu/cikubang_railway_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cikubang_railway_bridge`.
-
-## Exterior revision
-
-A thin light open truss carried on repeated splayed trestles. Archival view gives structure only. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/qq/qqu/cikubang_railway_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=cikubang_railway_bridge`.

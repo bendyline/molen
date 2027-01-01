@@ -7,7 +7,7 @@ import {
 export const site = {
   id: 'desert_view_tower',
   title: 'Desert View Tower',
-  anchor: [-116.09962581,32.65923886],
+  anchor: [-116.0998584,32.6591715],
   heading: 0,
   description: 'The Desert View Tower above In-Ko-Pah Gorge: a two-stage round tower of rough field stone with diamond windows, timbers sticking out of its sides and an open wooden lookout, rising from a low round house on a rubble base.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]

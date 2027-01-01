@@ -1,6 +1,6 @@
 # Edison and Ford Winter Estates
 
-The Edison winter house at Fort Myers: a white two-storey frame house with a deep veranda on slim posts running round the ground floor and low hipped roofs.
+The riverside winter homes of Thomas Edison and Henry Ford at Fort Myers: two matching white houses with red hipped roofs and deep porches all round, a white pergola between them, and Ford's gray bungalow with two front gables and a pale metal roof.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

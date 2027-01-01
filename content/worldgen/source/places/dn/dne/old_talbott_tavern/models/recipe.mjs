@@ -25,7 +25,16 @@ const design = {
       of: { rect: [9.8,-2.7,12.6,23,0] },
       h: 7,
       floors: 2,
-      face: { style: 'georgian', bay: 3.3, w: 1.1, h: 0.62, frame: '7a2a2c', trim: '7a2a2c', surround: 'lintel' },
+      face: {
+        style: 'georgian',
+        bay: 3.3,
+        w: 1.1,
+        h: 0.62,
+        frame: '7a2a2c',
+        trim: '7a2a2c',
+        surround: 'lintel',
+        shutters: { color: '5e2320', kind: 'panel' }
+      },
       cornice: 'simple',
       roof: { type: 'gable', pitch: 36, dir: 90, over: 0.25 }
     },
@@ -33,7 +42,7 @@ const design = {
       of: { rect: [-1.3,-0.8,9.6,22.4,0] },
       h: 6.6,
       floors: 2,
-      face: { style: 'georgian', bay: 3, w: 1.1, frame: '7a2a2c', trim: '7a2a2c' },
+      face: { style: 'georgian', bay: 3, w: 1.1, frame: '7a2a2c', trim: '7a2a2c', shutters: { color: '5e2320', kind: 'panel' } },
       cornice: 'simple',
       roof: { type: 'gable', pitch: 24, dir: 0, over: 0.25 }
     },
@@ -41,7 +50,15 @@ const design = {
       of: { rect: [-10.8,-3,9.4,22,0] },
       h: 6.8,
       floors: 2,
-      face: { style: 'georgian', bay: 3, w: 1.05, frame: '7a2a2c', trim: '7a2a2c', surround: 'lintel' },
+      face: {
+        style: 'georgian',
+        bay: 3,
+        w: 1.05,
+        frame: '7a2a2c',
+        trim: '7a2a2c',
+        surround: 'lintel',
+        shutters: { color: '5e2320', kind: 'panel' }
+      },
       cornice: 'simple',
       roof: { type: 'gable', pitch: 38, dir: 90, over: 0.25 }
     },
@@ -49,7 +66,7 @@ const design = {
       of: { rect: [-7,11.2,13.8,6.4,0] },
       h: 3.6,
       floors: 1,
-      face: 'cottage',
+      face: { style: 'cottage', shutters: { color: '5e2320', kind: 'panel' } },
       cornice: 'eaves',
       roof: { type: 'hip', pitch: 25 }
     }

@@ -1,6 +1,6 @@
 # Château du Rivau
 
-Fifteenth-century castle in Touraine: pale stone ranges with steep slate roofs, a tall square keep with a high pavilion roof and corner turret, and round towers with conical caps.
+The Château du Rivau in Touraine, a castle of pale tufa: a tall square keep with machicolations, a steep slate pavilion roof and a corner turret, gabled ranges with stone dormers round a court, and round towers with slate cones.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

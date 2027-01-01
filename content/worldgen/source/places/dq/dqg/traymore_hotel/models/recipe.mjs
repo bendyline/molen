@@ -319,7 +319,7 @@ const design = {
     },
     { t: 'front', mass: 1, edge: 0, near: 1, shape: 'arch', w: 8, h: 2.6, thick: 0.5 },
     { t: 'front', mass: 2, edge: 0, near: 1, shape: 'arch', w: 8, h: 2.6, thick: 0.5 },
-    { t: 'chimneys', at: [[-49.67,-18.28,52,3.2,3.2,2]], color: 'b4926c' },
+    { t: 'chimneys', at: [[-49.67,-18.28,52,3.2,3.2,-2]], color: 'b4926c' },
     { t: 'balcony', mass: 0, edge: 0, near: 2, y: 34.7, w: 9, depth: 1.2, color: 'd6c8a8' }
   ],
   bury: 0.9

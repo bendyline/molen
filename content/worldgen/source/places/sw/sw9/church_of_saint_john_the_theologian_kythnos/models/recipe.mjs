@@ -58,7 +58,7 @@ const design = {
     { t: 'turned', at: [3.1,-4.58], slot: 'metal', color: '5a4a36', layers: [[7.05,0.27],[7.35,0.2],[7.6,0.07]] },
     { t: 'finial', at: [3.1,-4.58], y: 8.4, h: 0.6, kind: 'cross' },
     { t: 'box', at: [-1.9,0,-5.45], size: [4.6,0.55,1.1], slot: 'wall', color: 'e6e6e0' },
-    { t: 'steps', at: [1,-5], deg: 183, w: 1.8, n: 2, h: 0.35, out: 0.5 }
+    { t: 'steps', at: [1,-5], deg: -183, w: 1.8, n: 2, h: 0.35, out: 0.5 }
   ],
   bury: 0.9
 };

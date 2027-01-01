@@ -1,6 +1,6 @@
 # Palo Verde Dam
 
-Palo Verde: a low earth bank across the river with a short block of gate piers off to one side. No photograph of this dam; the gate block, its three bays and its place are estimated from the mapped outline and the record.
+Palo Verde Diversion Dam on the Colorado River near Blythe: a low sandy earth bank with a road on it, ending in a rounded concrete head beside a gate structure of three wide bays, from which the river leaves in white water; a canal intake opens on the far bank.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

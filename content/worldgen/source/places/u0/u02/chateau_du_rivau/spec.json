@@ -10,7 +10,7 @@
     "longitude": 0.32316639,
     "latitude": 47.10382026
   },
-  "visualBrief": "Fifteenth-century castle in Touraine: pale stone ranges with steep slate roofs, a tall square keep with a high pavilion roof and corner turret, and round towers with conical caps.",
+  "visualBrief": "The Château du Rivau in Touraine, a castle of pale tufa: a tall square keep with machicolations, a steep slate pavilion roof and a corner turret, gabled ranges with stone dormers round a court, and round towers with slate cones.",
   "referencePages": [
     "https://qualla.com/a/chateau-du-rivau-wp",
     "https://commons.wikimedia.org/wiki/File:Castle_Rivau_Entrance.jpg",
@@ -65,7 +65,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_limestone",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.68,
+    "errorMeters": 1.6,
     "module": "content/worldgen/source/places/u0/u02/chateau_du_rivau/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -151,7 +151,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -186,7 +186,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.72
+        "errorMeters": 0.68
       },
       "street": {
         "export": "street",
@@ -235,7 +235,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -270,7 +270,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.16
+        "errorMeters": 0.18
       },
       "closeup": {
         "export": "closeup",
@@ -319,7 +319,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -366,27 +366,27 @@
   },
   "actualBounds": {
     "min": [
-      -21.23721694946289,
+      -21.75,
       -0.8999999761581421,
-      -19.51224708557129
+      -19.412248611450195
     ],
     "max": [
-      20.607715606689453,
-      28.149999618530273,
-      19.824783325195312
+      20.549999237060547,
+      32.20000076293945,
+      19.714754104614258
     ]
   },
   "size": [
-    41.844932556152344,
-    29.049999594688416,
-    39.3370304107666
+    42.29999923706055,
+    33.100000739097595,
+    39.12700271606445
   ],
   "mesh": {
-    "triangles": 14241,
-    "vertices": 28543,
-    "materials": 6,
-    "bytes": 1202268,
-    "sha256": "sha256:8f731be5ecb8bf546a67bc852898cfb23cc05d9bfa1703b1e98b709dcea3e582"
+    "triangles": 12324,
+    "vertices": 24676,
+    "materials": 7,
+    "bytes": 1040492,
+    "sha256": "sha256:17293916929d9848525e8add8db21dcbec9cc80cc6f5eea8fc017701c63e52d8"
   },
   "sharedSurfaces": [
     {
@@ -400,17 +400,22 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -424,42 +429,42 @@
     {
       "name": "overview",
       "position": [
-        -27.45,
-        30.26,
-        61.1
+        -54.72,
+        27.76,
+        42.43
       ],
       "lookAt": [
-        -0.31,
-        13.63,
-        0.16
+        -0.6,
+        15.65,
+        0.15
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -54.24,
-        23.66,
-        33.36
+        -68.39,
+        26.41,
+        4.44
       ],
       "lookAt": [
-        -0.31,
-        13.63,
-        0.16
+        -0.6,
+        15.65,
+        0.15
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -1.39,
-        76.84,
-        57.06
+        -29.33,
+        81.31,
+        51.82
       ],
       "lookAt": [
-        -0.31,
-        13.63,
-        0.16
+        -0.6,
+        15.65,
+        0.15
       ],
       "fov": 50
     }
@@ -469,11 +474,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.3147507706142072,
-        13.625000000000002,
-        0.1562680219545456
+        -0.5999999999999996,
+        15.650000000000002,
+        0.15125360439090763
       ]
     },
-    "cameraYaw": -0.6188790204786391
+    "cameraYaw": -1.1075712110370515
   }
 }

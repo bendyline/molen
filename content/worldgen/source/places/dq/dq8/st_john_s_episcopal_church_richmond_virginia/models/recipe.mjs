@@ -35,7 +35,8 @@ const design = {
         frame: 'eceae2',
         trim: '3c4a42',
         surround: 'lintel',
-        lights: [3,5]
+        lights: [3,5],
+        shutters: { color: '26402f', kind: 'louvre' }
       },
       faces: { "2": 'blank' },
       cornice: 'eaves',
@@ -56,7 +57,8 @@ const design = {
         frame: 'eceae2',
         trim: '3c4a42',
         surround: 'lintel',
-        lights: [3,5]
+        lights: [3,5],
+        shutters: { color: '26402f', kind: 'louvre' }
       },
       cornice: 'eaves',
       base: { h: 0.6, out: 0.1 },
@@ -76,7 +78,8 @@ const design = {
         frame: 'eceae2',
         trim: '3c4a42',
         surround: 'lintel',
-        lights: [3,5]
+        lights: [3,5],
+        shutters: { color: '26402f', kind: 'louvre' }
       },
       cornice: 'eaves',
       base: { h: 0.6, out: 0.1 },
@@ -107,7 +110,16 @@ const design = {
       y: 14.6,
       h: 3.6,
       floors: 1,
-      face: { style: 'arched', bay: 1.1, w: 0.55, h: 0.7, sillAt: 0.14, frame: 'efede6', glass: '23221e' },
+      face: {
+        style: 'arched',
+        bay: 1.1,
+        w: 0.55,
+        h: 0.7,
+        sillAt: 0.14,
+        frame: 'efede6',
+        glass: '23221e',
+        shutters: { color: '26402f', kind: 'louvre' }
+      },
       cornice: 'classical',
       base: false,
       roof: { type: 'flat' }

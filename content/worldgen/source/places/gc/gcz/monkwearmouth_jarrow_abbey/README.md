@@ -1,6 +1,6 @@
 # Monkwearmouth-Jarrow Abbey
 
-St Peter's Church at Monkwearmouth, the surviving church of Bede's twin monastery: a slim Anglo-Saxon west tower with an arched porch and twin belfry openings in front of two parallel steep-roofed naves of brown-grey sandstone. Built from general knowledge of the church; no photograph of it was available.
+Saxon church of warm brown rubble: a tall narrow square tower with a flat top and a paired belfry window stands before the gable of the nave; four tall traceried windows light the south side, and a second gabled aisle runs along the north.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

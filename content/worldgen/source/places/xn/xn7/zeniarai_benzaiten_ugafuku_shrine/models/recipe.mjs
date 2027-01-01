@@ -1,4 +1,4 @@
-// Zeniarai Benzaiten Ugafuku Shrine: A shrine in a rocky hollow of the Kamakura hills where people wash coins in a spring. The way in from the road passes a stone torii and a short tunnel through the rock; inside stand low wooden halls with curved gray roofs.
+// Zeniarai Benzaiten Ugafuku Shrine: A shrine in a rocky hollow of the Kamakura hills where people wash coins in a spring. The way in from the road passes a stone torii and a short tunnel through the rock, then a row of plain wooden gates; inside stand dark wooden halls with curved roofs of green copper.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,7 +9,7 @@ export const site = {
   title: 'Zeniarai Benzaiten Ugafuku Shrine',
   anchor: [139.5422539,35.3257733],
   heading: -0.007578,
-  description: 'A shrine in a rocky hollow of the Kamakura hills where people wash coins in a spring. The way in from the road passes a stone torii and a short tunnel through the rock; inside stand low wooden halls with curved gray roofs.',
+  description: 'A shrine in a rocky hollow of the Kamakura hills where people wash coins in a spring. The way in from the road passes a stone torii and a short tunnel through the rock, then a row of plain wooden gates; inside stand dark wooden halls with curved roofs of green copper.',
   estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -28,7 +28,7 @@ const plan = {
 
 const design = {
   front: 2,
-  tone: { wall: '6e5542', wall2: 'e9e1cf', trim: 'b9b3a4', roof: '6a6d6a', base: '8a8778', glass: 'cfc4a8', door: '4a3626' },
+  tone: { wall: '4c4038', wall2: 'e9e1cf', trim: 'b9b3a4', roof: '6f8d77', base: '8a8778', glass: 'cfc4a8', door: '4a3626' },
   mat: {
     wall: 'wood_vertical',
     wall2: 'plaster_lime',
@@ -216,7 +216,7 @@ const design = {
       t: 'turned',
       at: [18.159550447931963,19.686901405172343],
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       layers: [[0,0.17010000000000003],[0.324,0.16443000000000002],[0.3267,0.12247200000000003],[2.538,0.10206000000000001]],
       near: 1
     },
@@ -224,14 +224,14 @@ const design = {
       t: 'turned',
       at: [18.840449552068037,17.91309859482766],
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       layers: [[0,0.17010000000000003],[0.324,0.16443000000000002],[0.3267,0.12247200000000003],[2.538,0.10206000000000001]],
       near: 1
     },
     {
       t: 'boxes',
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       at: [[18.5,2.0115000000000003,18.8,2.888,0.2025,0.17010000000000003,-69],[18.5,2.214,18.8,0.209,0.243,0.14742000000000002,-69],[18.5,2.4570000000000003,18.8,2.8499999999999996,0.135,0.22680000000000003,-69],[18.5,2.592,18.8,3.078,0.17550000000000002,0.28350000000000003,-69],[17.99613466293931,2.7270000000000003,20.112614079655067,0.38,0.09450000000000001,0.28350000000000003,-69],[19.00386533706069,2.7270000000000003,17.487385920344934,0.38,0.09450000000000001,0.28350000000000003,-69]],
       near: 1
     },
@@ -239,7 +239,7 @@ const design = {
       t: 'turned',
       at: [14.259550447931964,18.08690140517234],
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       layers: [[0,0.17010000000000003],[0.324,0.16443000000000002],[0.3267,0.12247200000000003],[2.538,0.10206000000000001]],
       near: 1
     },
@@ -247,14 +247,14 @@ const design = {
       t: 'turned',
       at: [14.940449552068035,16.313098594827657],
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       layers: [[0,0.17010000000000003],[0.324,0.16443000000000002],[0.3267,0.12247200000000003],[2.538,0.10206000000000001]],
       near: 1
     },
     {
       t: 'boxes',
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       at: [[14.6,2.0115000000000003,17.2,2.888,0.2025,0.17010000000000003,-69],[14.6,2.214,17.2,0.209,0.243,0.14742000000000002,-69],[14.6,2.4570000000000003,17.2,2.8499999999999996,0.135,0.22680000000000003,-69],[14.6,2.592,17.2,3.078,0.17550000000000002,0.28350000000000003,-69],[14.096134662939308,2.7270000000000003,18.512614079655066,0.38,0.09450000000000001,0.28350000000000003,-69],[15.103865337060691,2.7270000000000003,15.887385920344933,0.38,0.09450000000000001,0.28350000000000003,-69]],
       near: 1
     },
@@ -262,7 +262,7 @@ const design = {
       t: 'turned',
       at: [10.359550447931964,16.58690140517234],
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       layers: [[0,0.17010000000000003],[0.324,0.16443000000000002],[0.3267,0.12247200000000003],[2.538,0.10206000000000001]],
       near: 1
     },
@@ -270,14 +270,14 @@ const design = {
       t: 'turned',
       at: [11.040449552068035,14.813098594827657],
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       layers: [[0,0.17010000000000003],[0.324,0.16443000000000002],[0.3267,0.12247200000000003],[2.538,0.10206000000000001]],
       near: 1
     },
     {
       t: 'boxes',
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       at: [[10.7,2.0115000000000003,15.7,2.888,0.2025,0.17010000000000003,-69],[10.7,2.214,15.7,0.209,0.243,0.14742000000000002,-69],[10.7,2.4570000000000003,15.7,2.8499999999999996,0.135,0.22680000000000003,-69],[10.7,2.592,15.7,3.078,0.17550000000000002,0.28350000000000003,-69],[10.196134662939308,2.7270000000000003,17.012614079655066,0.38,0.09450000000000001,0.28350000000000003,-69],[11.20386533706069,2.7270000000000003,14.387385920344933,0.38,0.09450000000000001,0.28350000000000003,-69]],
       near: 1
     },
@@ -285,7 +285,7 @@ const design = {
       t: 'turned',
       at: [6.4595504479319645,15.286901405172342],
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       layers: [[0,0.17010000000000003],[0.324,0.16443000000000002],[0.3267,0.12247200000000003],[2.538,0.10206000000000001]],
       near: 1
     },
@@ -293,14 +293,14 @@ const design = {
       t: 'turned',
       at: [7.140449552068035,13.513098594827659],
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       layers: [[0,0.17010000000000003],[0.324,0.16443000000000002],[0.3267,0.12247200000000003],[2.538,0.10206000000000001]],
       near: 1
     },
     {
       t: 'boxes',
       slot: 'wall',
-      color: '8a5a3e',
+      color: 'b08a5e',
       at: [[6.8,2.0115000000000003,14.4,2.888,0.2025,0.17010000000000003,-69],[6.8,2.214,14.4,0.209,0.243,0.14742000000000002,-69],[6.8,2.4570000000000003,14.4,2.8499999999999996,0.135,0.22680000000000003,-69],[6.8,2.592,14.4,3.078,0.17550000000000002,0.28350000000000003,-69],[6.296134662939307,2.7270000000000003,15.712614079655065,0.38,0.09450000000000001,0.28350000000000003,-69],[7.303865337060692,2.7270000000000003,13.087385920344936,0.38,0.09450000000000001,0.28350000000000003,-69]],
       near: 1
     }

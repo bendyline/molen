@@ -1,6 +1,6 @@
 # Barley Hall
 
-Barley Hall, a medieval townhouse in Coffee Yard in York: a tall timber-framed great hall with close-set posts, white plaster and high mullioned windows, and a jettied two-storey range over the passage beside it.
+Barley Hall, a medieval townhouse in Coffee Yard in York, restored in the 1990s: white plaster in a frame of oak posts with curved braces, dark tiled roofs, and a small jettied porch with an outside stair to the upper floor. It was once the York house of Nostell Priory.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

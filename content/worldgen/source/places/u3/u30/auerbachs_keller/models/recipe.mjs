@@ -75,8 +75,8 @@ const design = {
       out: 0.1,
       urns: true
     },
-    { t: 'statue', at: [50.9,-18.7], y: 5.6, h: 2.6, pedestal: [0.9,0.8], color: '6a6a60' },
-    { t: 'statue', at: [51.3,-30.9], y: 5.6, h: 2.6, pedestal: [0.9,0.8], color: '6a6a60' },
+    { t: 'statue', at: [49.05,-18.7], y: 5.6, h: 2.6, pedestal: [0.9,0.8], color: '6a6a60' },
+    { t: 'statue', at: [49.6,-30.9], y: 5.6, h: 2.6, pedestal: [0.9,0.8], color: '6a6a60' },
     { t: 'door', edge: 17, u: 0.5, w: 4, h: 4.6, head: 'round', surround: 'arch' },
     { t: 'dormers', edges: [8,17], bay: 6.8, w: 1.5, h: 1.8, in: 0.5, roof: 'round' }
   ],

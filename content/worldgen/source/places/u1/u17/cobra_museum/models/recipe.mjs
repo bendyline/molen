@@ -54,8 +54,8 @@ const design = {
     }
   ],
   parts: [
-    { t: 'boxes', at: [[-20.9,4.6,26.6,1.1,6.2,0.12,22]], color: '23262a', slot: 'trim' },
-    { t: 'boxes', at: [[-19.5,4.6,26.05,1.1,6.2,0.12,22]], color: '6fb4cc', slot: 'trim' },
+    { t: 'boxes', at: [[-20.9,4.6,26.6,1.1,6.2,0.12,-22]], color: '23262a', slot: 'trim' },
+    { t: 'boxes', at: [[-19.5,4.6,26.05,1.1,6.2,0.12,-22]], color: '6fb4cc', slot: 'trim' },
     { t: 'canopy', edge: 0, u: 0.66, w: 13, depth: 2.4, y: 3.8, thick: 0.35 },
     { t: 'canopy', edge: 1, u: 0.5, w: 22, depth: 1.5, y: 3, thick: 0.15, color: 'e9e4d4' },
     {

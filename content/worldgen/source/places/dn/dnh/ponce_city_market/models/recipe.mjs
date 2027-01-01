@@ -306,12 +306,12 @@ const design = {
       color: '4a4a48'
     },
     { t: 'sign', at: [-22,-40.3], deg: 0, y: 44.6, h: 4.2, text: 'PONCE CITY MARKET', color: 'b23a30', w: 50 },
-    { t: 'sign', at: [-18,16.15], deg: 0, y: 6, h: 1.6, text: 'CITY MARKET', color: 'ece4d4', w: 20 },
+    { t: 'sign', at: [-18,16.34], deg: 0.9, y: 6, h: 1.6, text: 'CITY MARKET', color: 'ece4d4', w: 20 },
     { t: 'box', at: [-72,43.2,-62], size: [16,5,12], color: '925a44' },
     { t: 'box', at: [55,43.2,-55], size: [22,5,14], color: '925a44' },
     { t: 'box', at: [52,43.2,40], size: [14,4.5,20], color: '925a44' }
   ],
-  bury: 2.5
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

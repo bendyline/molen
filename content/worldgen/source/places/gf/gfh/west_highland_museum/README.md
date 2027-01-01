@@ -1,6 +1,6 @@
 # West Highland Museum
 
-The West Highland Museum on Cameron Square in Fort William: a two-storey rendered town house with stone window margins, a slate roof with dormers and end chimneys, and the Bronze Ford in front.
+The West Highland Museum on Cameron Square in Fort William: a former bank of brown sandstone, two storeys with four bays, small pediments over the outer bays, two red doors under pedimented hoods, arched hoods over the ground-floor windows and stone end chimneys.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

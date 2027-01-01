@@ -26,7 +26,15 @@ const design = {
       of: { rect: [-5.4,3.6,13.8,14.4,0] },
       h: 7.1,
       floors: 2,
-      face: { style: 'georgian', bay: 2.35, w: 1.05, h: 0.6, frame: 'f4f2ea', surround: 'none' },
+      face: {
+        style: 'georgian',
+        bay: 2.35,
+        w: 1.05,
+        h: 0.6,
+        frame: 'f4f2ea',
+        surround: 'none',
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
       base: { h: 0.8, out: 0.06 },
       cornice: 'eaves',
       roof: { type: 'hip', pitch: 27, over: 0.6 }
@@ -35,7 +43,7 @@ const design = {
       of: { rect: [7,3.4,11.6,7,0] },
       h: 3.6,
       floors: 1,
-      face: { style: 'georgian', bay: 3, w: 1.05, frame: 'f4f2ea' },
+      face: { style: 'georgian', bay: 3, w: 1.05, frame: 'f4f2ea', shutters: { color: '2f5240', kind: 'louvre' } },
       base: { h: 0.6, out: 0.06 },
       cornice: 'eaves',
       roof: { type: 'hip', pitch: 27, over: 0.4 }
@@ -44,7 +52,7 @@ const design = {
       of: { rect: [0.3,-6.9,6.8,6.6,0] },
       h: 3.6,
       floors: 1,
-      face: { style: 'georgian', bay: 3, w: 1.05, frame: 'f4f2ea' },
+      face: { style: 'georgian', bay: 3, w: 1.05, frame: 'f4f2ea', shutters: { color: '2f5240', kind: 'louvre' } },
       base: { h: 0.6, out: 0.06 },
       cornice: 'eaves',
       roof: { type: 'hip', pitch: 27, over: 0.4 }

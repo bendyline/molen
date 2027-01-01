@@ -106,7 +106,7 @@ const design = {
     { t: 'bands', mass: 2, ys: [6], h: 0.34, out: 0.06, color: '9a5e48' },
     { t: 'bands', mass: 2, ys: [9], h: 0.34, out: 0.06, color: '9a5e48' },
     { t: 'bay', mass: 0, edge: 0, u: 0.6, w: 3, depth: 1.1, y: 10.4, h: 5.2, shape: 'box', floors: 1, roof: 'flat' },
-    { t: 'boxes', color: 'd8ccb6', at: [[1.6,9.6,34.9,0.35,0.8,1,8],[3.2,9.6,34.7,0.35,0.8,1,8]] }
+    { t: 'boxes', color: 'd8ccb6', at: [[1.6,9.6,34.9,0.35,0.8,1,-8],[3.2,9.6,34.7,0.35,0.8,1,-8]] }
   ],
   bury: 0.9
 };

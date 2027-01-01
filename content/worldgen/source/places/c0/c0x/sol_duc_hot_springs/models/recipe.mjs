@@ -33,7 +33,7 @@ const design = {
       roof: { type: 'hip', pitch: 30, over: 0.8 }
     },
     {
-      of: { rect: [-11,-10,12,10,40] },
+      of: { rect: [-11,-10,12,10,-40] },
       y: 0.02,
       h: 6.4,
       floors: 2,

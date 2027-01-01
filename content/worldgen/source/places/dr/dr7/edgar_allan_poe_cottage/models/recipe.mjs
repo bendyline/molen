@@ -28,7 +28,14 @@ const design = {
       floors: [2.9,1.4],
       base: { h: 0.55, out: 0.06 },
       cornice: 'eaves',
-      face: { style: 'georgian', bay: 2.6, w: 0.95, h: 0.55, rows: { "1": { h: 0.4, w: 0.9, sillAt: 0.2, surround: 'none' } } },
+      face: {
+        style: 'georgian',
+        bay: 2.6,
+        w: 0.95,
+        h: 0.55,
+        rows: { "1": { h: 0.4, w: 0.9, sillAt: 0.2, surround: 'none' } },
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
       faces: {
         "2": {
           style: 'georgian',
@@ -36,7 +43,8 @@ const design = {
           w: 0.9,
           h: 0.58,
           sillAt: 0.22,
-          rows: { "1": { h: 0.34, w: 0.9, sillAt: 0.2, surround: 'none' } }
+          rows: { "1": { h: 0.34, w: 0.9, sillAt: 0.2, surround: 'none' } },
+          shutters: { color: '2f5240', kind: 'louvre' }
         }
       },
       roof: { type: 'gable', pitch: 34, dir: 0, over: 0.3, verge: 'board' }
@@ -47,7 +55,7 @@ const design = {
       floors: 1,
       base: { h: 0.4, out: 0.05 },
       cornice: 'eaves',
-      face: { style: 'georgian', bay: 2.4, w: 0.9, h: 0.55 },
+      face: { style: 'georgian', bay: 2.4, w: 0.9, h: 0.55, shutters: { color: '2f5240', kind: 'louvre' } },
       roof: { type: 'gable', pitch: 30, dir: 0, over: 0.25, verge: 'board' }
     }
   ],

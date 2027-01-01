@@ -34,7 +34,7 @@ const design = {
       of: { rect: [-4.5,2,5,7.8,0] },
       h: 6.2,
       floors: 2,
-      face: { style: 'georgian', bay: 2.6, w: 1, surround: 'lintel' },
+      face: { style: 'georgian', bay: 2.6, w: 1, surround: 'lintel', shutters: { color: '26402f', kind: 'louvre' } },
       faces: { "1": 'blank' },
       cornice: 'simple',
       roof: { type: 'gable', pitch: 24, dir: 0, over: 0.3 },

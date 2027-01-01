@@ -51,7 +51,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.6 }
     },
     {
-      of: { rect: [-12,-63.4,8,7,-9] },
+      of: { rect: [-12,-63.4,8,7,9] },
       y: 0.02,
       h: 8.2,
       floors: [5,3.2],
@@ -174,7 +174,7 @@ const design = {
     { t: 'rods', color: '8d949a', lines: [[[4,0,66],[4,22,66],0.22]] },
     { t: 'boxes', slot: 'trim', color: 'c9ced2', at: [[4,22,66,3.2,1.2,0.6]] }
   ],
-  bury: 0.93
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

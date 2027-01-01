@@ -1,6 +1,6 @@
 # The Storr
 
-The Old Man of Storr, a fifty-meter pinnacle of dark basalt below the cliffs of the Storr on Skye, with the Needle and smaller spires of the same landslip beside it.
+The Old Man of Storr on Skye, a leaning pinnacle of dark basalt about fifty meters high with a waisted foot and a blunt slanting head, beside jagged and blocky spires of the same landslip and the thin Needle farther north.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -1,6 +1,6 @@
 # Park Royal Shopping Centre
 
-Park Royal South in West Vancouver: a very large two-storey shopping centre in light panels with glazed shopfronts under dark canopies, long glass rooflights over the malls and the red PARK ROYAL name over the entrances.
+Park Royal South in West Vancouver: a very large two-storey shopping centre with parking on its flat roof, long glass rooflights over the malls, a dark glazed street front to the north and the PARK ROYAL name by its entrances.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

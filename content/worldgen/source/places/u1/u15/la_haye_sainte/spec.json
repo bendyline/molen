@@ -10,7 +10,7 @@
     "longitude": 4.41192482,
     "latitude": 50.67798967
   },
-  "visualBrief": "La Haye Sainte on the field of Waterloo: a walled Belgian farmyard of pale rubble stone, with a square gate tower with an arched green door and slate roof on the road, a slate-roofed farmhouse gable, long red-tiled barns and a high yard wall.",
+  "visualBrief": "La Haye Sainte on the field of Waterloo: a walled Belgian farmyard beside the main road, whitewashed over a black tarred foot, with a square gate tower, a tall slate-roofed farmhouse and long red-tiled barns.",
   "referencePages": [
     "https://qualla.com/a/la-haye-sainte-wp",
     "https://www.openstreetmap.org/way/105616615",
@@ -22,7 +22,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_drywall",
+        "graph": "plaster_lime",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -64,7 +64,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "plaster_lime",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.63,
     "module": "content/worldgen/source/places/u1/u15/la_haye_sainte/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -108,7 +108,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -150,7 +150,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "plaster_lime",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -185,14 +185,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.4
+        "errorMeters": 0.48
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -234,7 +234,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "plaster_lime",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -269,14 +269,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.15
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -318,7 +318,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "plaster_lime",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -365,32 +365,37 @@
   },
   "actualBounds": {
     "min": [
-      -31.299999237060547,
+      -31.3700008392334,
       -0.8999999761581421,
-      -25.25
+      -26
     ],
     "max": [
-      30.899999618530273,
-      14,
-      25.5
+      31.020000457763672,
+      12.899999618530273,
+      25.6200008392334
     ]
   },
   "size": [
-    62.19999885559082,
-    14.899999976158142,
-    50.75
+    62.39000129699707,
+    13.799999594688416,
+    51.6200008392334
   ],
   "mesh": {
-    "triangles": 2861,
-    "vertices": 5767,
-    "materials": 7,
-    "bytes": 246152,
-    "sha256": "sha256:a6822d275076acdf5a207c2b1567792097efecabd3fe5448a66d6f2bf22c4181"
+    "triangles": 4732,
+    "vertices": 9500,
+    "materials": 8,
+    "bytes": 403472,
+    "sha256": "sha256:e9dba95f98eaae6e17e311c615418e32d83bbf6072198684f928ff5ceee50ce3"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -399,7 +404,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -409,7 +414,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "foundation",
       "uv": "repeats"
     },
@@ -428,42 +433,42 @@
     {
       "name": "overview",
       "position": [
-        -41.16,
-        40.96,
-        -65.43
+        -44.95,
+        27.06,
+        -71.84
       ],
       "lookAt": [
-        -0.2,
-        6.55,
-        0.12
+        -0.18,
+        6,
+        -0.19
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        3.36,
-        20.14,
-        -85.58
+        3.41,
+        19.7,
+        -86.64
       ],
       "lookAt": [
-        -0.2,
-        6.55,
-        0.12
+        -0.18,
+        6,
+        -0.19
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -54.59,
-        80.37,
-        -38.08
+        -54.53,
+        79.77,
+        -38.36
       ],
       "lookAt": [
-        -0.2,
-        6.55,
-        0.12
+        -0.18,
+        6,
+        -0.19
       ],
       "fov": 50
     }
@@ -473,9 +478,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.1999999999999993,
-        6.55,
-        0.12499999999999822
+        -0.1750000000000007,
+        6,
+        -0.18999999999999773
       ]
     },
     "cameraYaw": 3.5000980142279783

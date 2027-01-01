@@ -1,6 +1,6 @@
 # Briare aqueduct
 
-Briare aqueduct: the canal carried over the Loire in a long dark green steel trough with a walk and green railing on each side, on rounded pale stone piers, with lamp posts and two tall ornamented columns at each entrance. The model draws no water, so the trough shows its dark floor; column details and lamp spacing are estimates.
+Briare aqueduct: the canal carried over the Loire in a long dark green steel trough with a walk and green railing on each side, on rounded pale stone piers 40 m apart, with short masonry ends, lamp posts and two tall ornamented columns at each entrance. The model draws no water, so the trough shows its dark floor; column details and lamp spacing are estimates.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

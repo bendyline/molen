@@ -1,4 +1,4 @@
-// Iizaka Onsen: Sabako-yu, the wooden public bathhouse at the heart of the Iizaka hot spring town: timber and plaster walls under a grey tiled hip-and-gable roof with a raised vent roof on top and a curtained entrance. Its form here is estimated.
+// Iizaka Onsen: Sabako-yu, the wooden public bathhouse at the heart of the Iizaka hot spring town: timber and plaster walls under one long gabled roof of gray tiles with a raised vent roof along its ridge.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,55 +9,58 @@ export const site = {
   title: 'Iizaka Onsen',
   anchor: [140.452181,37.83264192],
   heading: -90,
-  description: 'Sabako-yu, the wooden public bathhouse at the heart of the Iizaka hot spring town: timber and plaster walls under a grey tiled hip-and-gable roof with a raised vent roof on top and a curtained entrance. Its form here is estimated.',
+  description: 'Sabako-yu, the wooden public bathhouse at the heart of the Iizaka hot spring town: timber and plaster walls under one long gabled roof of gray tiles with a raised vent roof along its ridge.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
-const plan = {
-  outlines: [
-    {
-      ring: [[-2.93,-5.99],[-2.93,-3.16],[-9.06,-3.16],[-9.06,4.86],[-3.63,4.86],[-3.63,5.8],[6.51,5.8],[6.51,4.86],[9.1,4.86],[9.1,-4.34],[4.15,-4.34],[4.15,-5.99]]
-    }
-  ],
-  parts: []
-};
+const plan = { outlines: [], parts: [] };
 
 const design = {
-  front: 5,
+  front: 0,
   ground: false,
   eastern: 'jp',
   tone: { wall: 'd8cdb4', wall2: '7a5238', trim: '4a3426', roof: '55585c', base: '8d8a84', glass: '3a3a36', door: '4a3426' },
   mat: { wall: 'plaster_lime', wall2: 'wood_vertical', roof: 'tile_ceramic', trim: 'wood_painted_lap' },
   masses: [
     {
-      of: 'plan',
+      of: { ring: [[-8.7,5.7],[8.7,5.7],[8.7,-4.3],[-8.7,-4.3]] },
       h: 3.9,
       floors: 1,
       face: { style: 'shoji', bay: 2.2, w: 1.7, h: 0.5, sillAt: 0.28, frame: '4a3426', glass: '40362c' },
       timber: { gap: 1.8, w: 0.18, color: '4a3426', braces: false },
       cornice: 'none',
       base: { h: 0.5, color: '8d8a84' },
-      roof: { type: 'irimoya', pitch: 28, over: 1.1, color: '55585c', cap: '3f4246', gableColor: 'd8cdb4' }
+      roof: { type: 'gable', dir: 0, pitch: 27, over: 1.2, color: '55585c', cap: '3f4246', gableColor: 'd8cdb4', verge: 'board' }
     },
     {
-      of: { rect: [0.5,0.10000000000000009,7,5,0] },
-      y: 4.9,
-      h: 2.6,
+      of: { ring: [[-3,-4.3],[4.2,-4.3],[4.2,-6],[-3,-6]] },
+      h: 3.2,
       floors: 1,
       slot: 'wall2',
-      face: { style: 'slits', bay: 1.1, w: 0.7, h: 0.5, frame: 'd8cdb4' },
+      face: 'blank',
+      cornice: 'none',
+      base: { h: 0.4, color: '8d8a84' },
+      roof: { type: 'shed', down: 180, pitch: 12, over: 0.5, color: '55585c' }
+    },
+    {
+      of: { ring: [[-5.4,2.3],[6.4,2.3],[6.4,-0.9],[-5.4,-0.9]] },
+      y: 5.2,
+      h: 2.5,
+      floors: 1,
+      slot: 'wall2',
+      face: { style: 'slits', bay: 0.9, w: 0.6, h: 0.42, sillAt: 0.45, frame: 'd8cdb4' },
       base: false,
       cornice: 'none',
-      roof: { type: 'irimoya', pitch: 30, over: 0.9, color: '55585c', cap: '3f4246', gableColor: 'd8cdb4' }
+      roof: { type: 'gable', dir: 0, pitch: 27, over: 0.8, color: '55585c', cap: '3f4246', gableColor: 'd8cdb4', verge: 'board' }
     }
   ],
   parts: [
     {
       t: 'karahafu',
       mass: 0,
-      edge: 5,
-      u: 0.55,
+      edge: 0,
+      x: 8.7,
       w: 4.6,
       depth: 1.8,
       y: 2.9,
@@ -67,10 +70,14 @@ const design = {
       trim: '4a3426',
       fieldColor: 'd8cdb4'
     },
-    { t: 'door', mass: 0, edge: 5, u: 0.55, w: 2.4, h: 2.6, steps: 1, color: '4a3426', lights: [4,3] },
-    { t: 'box', at: [0.25,1.75,6.03], size: [0.7,0.9,0.05], color: '2e3e66' },
-    { t: 'box', at: [1,1.75,6.03], size: [0.7,0.9,0.05], color: '2e3e66' },
-    { t: 'box', at: [1.75,1.75,6.03], size: [0.7,0.9,0.05], color: '2e3e66' }
+    { t: 'door', mass: 0, edge: 0, x: 8.7, w: 2.4, h: 2.6, steps: 1, color: '4a3426', lights: [4,3] },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '2e3e66',
+      near: 1,
+      at: [[-0.75,1.75,5.94,0.7,0.9,0.05,0],[0,1.75,5.94,0.7,0.9,0.05,0],[0.75,1.75,5.94,0.7,0.9,0.05,0]]
+    }
   ],
   bury: 0.9
 };

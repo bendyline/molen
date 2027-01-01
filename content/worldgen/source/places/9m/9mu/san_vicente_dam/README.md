@@ -1,6 +1,6 @@
 # San Vicente Dam
 
-San Vicente, raised state: a tall straight pale grey concrete wall with close upright joints and a square open-topped intake tower standing just off its lake face. The photographs show the lake face of the present dam; the stepped downstream face is not photographed. Tower size estimated.
+San Vicente, raised state: a tall straight concrete wall, pale on the lake side with close upright joints and brown on its stepped downstream face, an overflow section between two long walls, and an intake tower with a blue top in the lake. Tower size and the depth of the overflow are estimated.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -240,7 +240,6 @@ const design = {
       crenel: { w: 0.8, gap: 0.5, h: 0.6 },
       cornice: 'none'
     },
-    { t: 'relief', mass: 9, edge: 0, y: 0.1, w: 2.9, h: 4.6, d: 0.05, slot: 'glass', color: '2c2622', near: 0 },
     { t: 'door', mass: 9, edge: 0, w: 2.8, h: 4.6, head: 'pointed', surround: 'arch', color: '2f2620', d: 0.1 },
     {
       t: 'gable',

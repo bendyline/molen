@@ -7,7 +7,7 @@ import {
 export const site = {
   id: 'overholser_mansion',
   title: 'Overholser Mansion',
-  anchor: [-97.51948,35.48515],
+  anchor: [-97.5193311,35.4851994],
   heading: 1.5707963267948966,
   description: 'The Overholser Mansion of 1903 in Oklahoma City: a tall house of red-orange brick with a round corner turret under a pointed red cap, a curved central bay, steep red roofs with gabled dormers and finials, tall chimneys and a wide columned porch.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
@@ -23,17 +23,17 @@ const design = {
   mat: { wall: 'brick', roof: 'tile_flat', base: 'stone_sandstone', trim: 'stone_sandstone' },
   masses: [
     {
-      of: { rect: [2.8,-0.8999999999999999,9.200000000000001,12.600000000000001,0] },
+      of: { rect: [0,0.5,13,20,0] },
       h: 9.6,
       floors: [3.6,3.3,2.7],
       face: { style: 'victorian', bay: 3, w: 1.05, h: 0.6, lights: [1,2], surround: 'lintel', frame: 'e8ddcc' },
       base: { h: 1, out: 0.12 },
       courses: [1,2],
       cornice: 'corbel',
-      roof: { type: 'hip', pitch: 50, over: 0.4 }
+      roof: { type: 'hip', pitch: 43, over: 0.4 }
     },
     {
-      of: { rect: [12.649999999999999,-0.8999999999999999,10.499999999999998,6.8,0] },
+      of: { rect: [9.4,6,6.2,9,0] },
       y: 0.02,
       h: 7.4,
       floors: 2,
@@ -46,7 +46,7 @@ const design = {
   parts: [
     {
       t: 'tower',
-      at: [-1.3000000000000007,-6.7],
+      at: [-6,-9],
       r: 2.1,
       n: 'round',
       h: 12,
@@ -102,7 +102,7 @@ const design = {
     { t: 'steps', mass: 0, edge: 3, u: 0.5, w: 2.8, n: 6, h: 1, out: 0.9 },
     {
       t: 'chimneys',
-      at: [[0.40000000000000036,-2.5,17,0.9,0.9],[5,-5.2,16.2,0.9,0.9],[5,3.5999999999999996,15.4,0.8,0.8],[13,-1,13.4,0.8,0.8]],
+      at: [[-1,-3,16.4,0.9,0.9],[3,-6,15.8,0.9,0.9],[3,5,15.2,0.8,0.8],[9.4,6,12.6,0.8,0.8]],
       color: 'a85c42'
     }
   ],

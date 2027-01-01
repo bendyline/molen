@@ -88,7 +88,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'window',
@@ -101,7 +102,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'window',
@@ -114,7 +116,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'window',
@@ -127,7 +130,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'relief',
@@ -236,7 +240,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'window',
@@ -249,7 +254,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'window',
@@ -262,7 +268,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'window',
@@ -275,7 +282,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'relief',
@@ -384,7 +392,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'window',
@@ -397,7 +406,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     { t: 'relief', mass: 0, edge: 3, x: 1.725, y: 0.98, w: 0.45, h: 1.54, d: 0.07, color: '6a3a2c', near: 1 },
     { t: 'relief', mass: 0, edge: 3, x: 3.275, y: 0.98, w: 0.45, h: 1.54, d: 0.07, color: '6a3a2c', near: 1 },
@@ -414,7 +424,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     {
       t: 'window',
@@ -427,7 +438,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'd8d2c4'
+      frame: 'd8d2c4',
+      shutters: { color: '5a4a3a', kind: 'board' }
     },
     { t: 'relief', mass: 0, edge: 1, x: 1.725, y: 0.98, w: 0.45, h: 1.54, d: 0.07, color: '6a3a2c', near: 1 },
     { t: 'relief', mass: 0, edge: 1, x: 3.275, y: 0.98, w: 0.45, h: 1.54, d: 0.07, color: '6a3a2c', near: 1 },

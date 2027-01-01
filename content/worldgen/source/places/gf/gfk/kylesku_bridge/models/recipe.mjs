@@ -10,7 +10,7 @@ export const site = {
   anchor: [-5.02407373,58.25688681],
   heading: 47.60879,
   description: 'Kylesku Bridge: a sharply curved concrete box girder on two supports of four raking legs each, forming a V along the bridge and splayed across it. Leg places, girder depth and end piers are estimates from photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -272,7 +272,8 @@ const design = {
     { t: 'box', at: [-145.59,-8.6,-1.68], size: [4,8,10], deg: 0, color: '8e887a' },
     { t: 'box', at: [145.59,-8.6,-1.06], size: [4,8,10], deg: 0, color: '8e887a' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1.15, -0.017956, 0], foot: -21, top: -4 }
 };
 
 export const surfaces = landmarkSurfaces(design);

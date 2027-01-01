@@ -10,7 +10,7 @@ export const site = {
   anchor: [-80.0864917,39.0901494],
   heading: 35.942,
   description: 'A red covered bridge with vertical boards and a narrow open strip under a dark roof. Diagonal braces cut the corners of the portals, and a white ornament of four petals marks each gable.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -94,7 +94,8 @@ const design = {
     { t: 'rods', color: 'a39f94', slot: 'base', lines: [[[6.5,-8,-2.2],[6.5,-1.7,-2.2],0.48]] },
     { t: 'rods', color: 'a39f94', slot: 'base', lines: [[[6.5,-8,2.2],[6.5,-1.7,2.2],0.48]] }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [2.85, 0.034694, 0], foot: -8, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

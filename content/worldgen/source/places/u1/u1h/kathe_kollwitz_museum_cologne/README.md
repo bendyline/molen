@@ -1,11 +1,7 @@
 # Käthe Kollwitz Museum
 
-Käthe Kollwitz Museum — 4-level study with ribbon.
+Käthe Kollwitz Museum in Cologne, on the top floor of the Neumarkt passage building: a 1980s pale stone block with deep-set windows, shop canopies and tall red museum banners.
 
-Qualla kathe-kollwitz-museum-cologne-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1h/kathe_kollwitz_museum_cologne/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kathe_kollwitz_museum_cologne`.
-
-## Exterior revision
-
-Street view shows continuous pale horizontal slab edges between rows of recessed windows and a tall projecting vertical banner. Photograph guides the visible architectural treatment. Bay spacing, secondary elevations and decorative profiles are estimates. The existing footprint and heading are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1h/kathe_kollwitz_museum_cologne/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kathe_kollwitz_museum_cologne`.

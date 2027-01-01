@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'red_cedar_inn',
   title: 'Red Cedar Inn',
-  anchor: [-90.7177,38.4817],
-  heading: 0,
+  anchor: [-90.7177229,38.4816838],
+  heading: -0.25,
   description: 'The Red Cedar Inn on Route 66 in Pacific, Missouri: a one-storey log roadhouse with dark logs and white chinking, two front gables, a roofed porch on posts and a red sign over it.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -22,7 +22,7 @@ const design = {
   mat: { wall: 'wood_log', roof: 'shingle_asphalt', trim: 'wood_painted_lap' },
   masses: [
     {
-      of: { rect: [-4.3,-1,9,10,0] },
+      of: { rect: [-4.3,-1.5,9,19,0] },
       h: 3.3,
       floors: 1,
       face: {
@@ -42,7 +42,7 @@ const design = {
       roof: { type: 'gable', pitch: 27, dir: 90, over: 0.7, gableColor: 'd8d6cc', verge: 'board' }
     },
     {
-      of: { rect: [4.6,-1,8.4,10,0] },
+      of: { rect: [4.6,-1.5,8.4,19,0] },
       h: 3.6,
       floors: 1,
       face: {
@@ -63,7 +63,7 @@ const design = {
       y: 0.02
     },
     {
-      of: { rect: [-4.6,5.4,10,2.8,0] },
+      of: { rect: [-4.6,9.4,10,2.8,0] },
       y: 2.6,
       h: 0.2,
       floors: 1,
@@ -85,16 +85,16 @@ const design = {
     { t: 'bands', mass: 1, ys: [1.85], h: 0.17, d: 0.04, color: 'e8e6dc', edges: [0,1] },
     { t: 'bands', mass: 1, ys: [2.3], h: 0.17, d: 0.04, color: 'e8e6dc', edges: [0,1] },
     { t: 'bands', mass: 1, ys: [2.75], h: 0.17, d: 0.04, color: 'e8e6dc', edges: [0,1] },
-    { t: 'box', at: [-9.3,1.3,6.5], size: [0.24,2.6,0.24], color: 'd8d4c8', deg: 0 },
-    { t: 'box', at: [-6.2,1.3,6.5], size: [0.24,2.6,0.24], color: 'd8d4c8', deg: 0 },
-    { t: 'box', at: [-3.1,1.3,6.5], size: [0.24,2.6,0.24], color: 'd8d4c8', deg: 0 },
-    { t: 'box', at: [0.1,1.3,6.5], size: [0.24,2.6,0.24], color: 'd8d4c8', deg: 0 },
+    { t: 'box', at: [-9.3,1.3,10.6], size: [0.24,2.6,0.24], color: 'd8d4c8', deg: 0 },
+    { t: 'box', at: [-6.2,1.3,10.6], size: [0.24,2.6,0.24], color: 'd8d4c8', deg: 0 },
+    { t: 'box', at: [-3.1,1.3,10.6], size: [0.24,2.6,0.24], color: 'd8d4c8', deg: 0 },
+    { t: 'box', at: [0.1,1.3,10.6], size: [0.24,2.6,0.24], color: 'd8d4c8', deg: 0 },
     { t: 'door', mass: 0, edge: 0, w: 1.2, h: 2.3 },
     { t: 'door', mass: 1, edge: 0, u: 0.47, w: 1.2, h: 2.4 },
     { t: 'canopy', mass: 1, edge: 0, u: 0.47, w: 2, depth: 1, y: 2.6, thick: 0.25, color: 'e8e4da' },
-    { t: 'box', at: [-4.3,4.55,4.45], size: [3.4,1,0.2], color: 'b02a22', deg: 0 },
-    { t: 'box', at: [-4.3,4.55,4.6], size: [2.4,0.3,0.14], color: 'f2f0ea', deg: 0 },
-    { t: 'box', at: [4.6,0.25,4.9], size: [8,0.5,1.8], color: '7a4a3a', deg: 0 },
+    { t: 'box', at: [-4.3,4.55,8.55], size: [3.4,1,0.2], color: 'b02a22', deg: 0 },
+    { t: 'box', at: [-4.3,4.55,8.7], size: [2.4,0.3,0.14], color: 'f2f0ea', deg: 0 },
+    { t: 'box', at: [4.6,0.25,9], size: [8,0.5,1.8], color: '7a4a3a', deg: 0 },
     { t: 'chimneys', at: [[1.2,-3,6.2,0.7,0.7,0]] }
   ],
   bury: 0.9

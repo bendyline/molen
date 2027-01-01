@@ -36,7 +36,16 @@ const design = {
       h: 2.9,
       floors: 1,
       slot: 'wall2',
-      face: { style: 'arched', bay: 3.8, w: 1.2, h: 0.6, frame: '35664a', trim: '93503c', surround: 'arch' },
+      face: {
+        style: 'arched',
+        bay: 3.8,
+        w: 1.2,
+        h: 0.6,
+        frame: '35664a',
+        trim: '93503c',
+        surround: 'arch',
+        shutters: { color: '2f5240', kind: 'board' }
+      },
       base: { h: 0.25, out: 0.04 },
       cornice: 'none',
       roof: { type: 'gable', pitch: 34, over: 0.35, gableColor: 'cbc4b2' }

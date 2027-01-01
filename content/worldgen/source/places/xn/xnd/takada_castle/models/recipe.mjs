@@ -111,8 +111,8 @@ const design = {
     { t: 'balcony', mass: 2, edge: 1, w: 6.2, depth: 0.6, y: 0.2, rail: 'iron', color: '3a2f2a' },
     { t: 'balcony', mass: 2, edge: 2, w: 7, depth: 0.6, y: 0.2, rail: 'iron', color: '3a2f2a' },
     { t: 'balcony', mass: 2, edge: 3, w: 6.2, depth: 0.6, y: 0.2, rail: 'iron', color: '3a2f2a' },
-    { t: 'box', at: [18,0,-5], size: [8,2.2,0.6], color: 'e8e5dc', deg: 3 },
-    { t: 'box', at: [18,2.2,-5], size: [8.2,0.3,1.2], color: '4d545d', deg: 3, slot: 'trim' }
+    { t: 'box', at: [18,0,-5], size: [8,2.2,0.6], color: 'e8e5dc', deg: -3 },
+    { t: 'box', at: [18,2.2,-5], size: [8.2,0.3,1.2], color: '4d545d', deg: -3, slot: 'trim' }
   ],
   eastern: 'jp',
   bury: 0.9

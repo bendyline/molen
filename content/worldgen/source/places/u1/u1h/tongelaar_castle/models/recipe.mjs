@@ -35,8 +35,8 @@ const design = {
       of: { rect: [-13.6,-2.6,8,27,0] },
       h: 4.8,
       floors: [2.8,2],
-      face: { style: 'georgian', bay: 3.6, w: 1, h: 0.6 },
-      faces: { "1": { style: 'cottage', bay: 3, color: 'e9e7de' } },
+      face: { style: 'georgian', bay: 3.6, w: 1, h: 0.6, shutters: { color: '9a2c26', kind: 'board' } },
+      faces: { "1": { style: 'cottage', bay: 3, color: 'e9e7de', shutters: { color: '9a2c26', kind: 'board' } } },
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 50, dir: 90, over: 0.3 }
     },
@@ -44,7 +44,7 @@ const design = {
       of: { rect: [1.4,-13.8,35.6,8.4,0] },
       h: 4.8,
       floors: [2.8,2],
-      face: { style: 'georgian', bay: 3.6, w: 1, h: 0.6 },
+      face: { style: 'georgian', bay: 3.6, w: 1, h: 0.6, shutters: { color: '9a2c26', kind: 'board' } },
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 50, over: 0.3 }
     },
@@ -52,7 +52,7 @@ const design = {
       of: { rect: [16,3.8,6.8,27.4,0] },
       h: 4.4,
       floors: [2.6,1.8],
-      face: { style: 'georgian', bay: 3.6, w: 1, h: 0.6 },
+      face: { style: 'georgian', bay: 3.6, w: 1, h: 0.6, shutters: { color: '9a2c26', kind: 'board' } },
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 50, dir: 90, over: 0.3 }
     },

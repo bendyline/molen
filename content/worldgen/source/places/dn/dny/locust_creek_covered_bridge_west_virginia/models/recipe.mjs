@@ -10,7 +10,7 @@ export const site = {
   anchor: [-80.2502258,38.0795617],
   heading: 32.829,
   description: 'A covered bridge of dark, unpainted vertical boards with a narrow open strip under a silver metal roof. The portals have cut corners, and dry-laid stone carries both ends.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -55,7 +55,8 @@ const design = {
       at: [[-19.6,-7,-3.05,2.2,6.88,0.8],[-19.6,-7,3.05,2.2,6.88,0.8],[19.6,-7,-3.05,2.2,6.88,0.8],[19.6,-7,3.05,2.2,6.88,0.8]]
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [3.65, 0.024324, 0], foot: -7, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

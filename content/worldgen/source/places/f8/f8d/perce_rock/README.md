@@ -1,6 +1,6 @@
 # Percé Rock
 
-Percé Rock off the Gaspé Peninsula, a ship-shaped limestone wall more than 400 m long and up to 88 m high, with the sea arch near its outer end and the lone stack called the Obelisk beyond it.
+Percé Rock off the Gaspé Peninsula, a ship-shaped limestone wall more than 400 m long and up to 88 m high, with the sea arch near its outer end and a lone stack beyond it.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

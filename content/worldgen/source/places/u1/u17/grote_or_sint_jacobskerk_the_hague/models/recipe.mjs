@@ -418,7 +418,7 @@ const design = {
       layers: [[85,2.4],[86,2.5],[87,1.4],[89,1],[93,0.08]]
     },
     { t: 'finial', at: [0,41.3], y: 93, kind: 'vane', h: 2.2 },
-    { t: 'door', at: [-0.5,47.3], deg: 0, w: 2.8, h: 5, head: 'pointed', surround: 'arch' },
+    { t: 'door', at: [-0.5,47.57], deg: 0, w: 2.8, h: 5, head: 'pointed', surround: 'arch' },
     {
       t: 'sheet',
       slot: 'trim',

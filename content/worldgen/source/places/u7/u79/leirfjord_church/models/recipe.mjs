@@ -73,7 +73,7 @@ const design = {
       h: 3.4,
       y: 9.4,
       stages: 1,
-      deg: 34,
+      deg: -34,
       belfry: { n: 1, w: 0.55, h: 0.55, head: 'pointed' },
       top: 'spire',
       topH: 6.6,

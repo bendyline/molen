@@ -10,7 +10,7 @@ export const site = {
   anchor: [28.85214637,-16.03778763],
   heading: 46.49759,
   description: 'Otto Beit Bridge at Chirundu, over the Zambezi: a narrow suspension bridge with two white steel towers, a white stiffening truss and one long main span of about 320 m. The newer concrete bridge beside it is not part of this model. Tower height and truss depth are estimates from photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -806,7 +806,8 @@ const design = {
     { t: 'box', at: [-214.45,-10.2,0], size: [6,9,11], deg: 0, color: 'a29c8e' },
     { t: 'box', at: [214.45,-10.2,0], size: [6,9,11], deg: 0, color: 'a29c8e' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [0.75, -0.019635, 0], foot: -19, top: -5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

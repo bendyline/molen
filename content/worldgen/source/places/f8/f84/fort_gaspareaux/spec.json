@@ -10,7 +10,7 @@
     "longitude": -64.07277778,
     "latitude": 46.04111111
   },
-  "visualBrief": "The old burial ground at Fort Gaspareaux on the point in Baie Verte: a few dark weathered grave stones with rounded heads in mown grass. Of the fort itself only low grassed earthworks remain, which are not modeled.",
+  "visualBrief": "Fort Gaspareaux on its point in Baie Verte: the low grassed banks of the small French fort, the tall stone cairn with its white rail fence, a timber footbridge, old grave stones and the red sandstone riprap round the shore.",
   "referencePages": [
     "https://qualla.com/a/fort-gaspareaux-wp",
     "https://commons.wikimedia.org/wiki/File:Fort_Gaspareaux_National_Historic_Site_3.jpg",
@@ -21,7 +21,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_granite",
+        "graph": "gravel",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -39,9 +39,9 @@
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "gravel",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -98,7 +98,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.01,
+    "errorMeters": 2.23,
     "module": "content/worldgen/source/places/f8/f84/fort_gaspareaux/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -107,7 +107,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_granite",
+            "graph": "gravel",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -125,9 +125,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -184,14 +184,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.53
+        "errorMeters": 1.2
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_granite",
+            "graph": "gravel",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -209,9 +209,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -268,14 +268,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.15
+        "errorMeters": 0.08
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_granite",
+            "graph": "gravel",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -293,9 +293,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -364,37 +364,52 @@
   },
   "actualBounds": {
     "min": [
-      -5.519999980926514,
+      -81.45824432373047,
       -0.8999999761581421,
-      -1.159999966621399
+      -52.102081298828125
     ],
     "max": [
-      5.349999904632568,
-      1.1502363681793213,
-      3.0170888900756836
+      41.91067886352539,
+      4.75,
+      61.505210876464844
     ]
   },
   "size": [
-    10.869999885559082,
-    2.0502363443374634,
-    4.1770888566970825
+    123.36892318725586,
+    5.649999976158142,
+    113.60729217529297
   ],
   "mesh": {
-    "triangles": 2224,
-    "vertices": 6464,
-    "materials": 2,
-    "bytes": 261352,
-    "sha256": "sha256:06fe216d03c1b0843c4fb42563a31c396a427c17ac78ea218c38ea32857f4fd4"
+    "triangles": 10156,
+    "vertices": 20358,
+    "materials": 5,
+    "bytes": 858068,
+    "sha256": "sha256:331b28de119926f4ba8d39ce8884e05afc35d001dc096689490eae8ea5da1fac"
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
@@ -402,42 +417,42 @@
     {
       "name": "overview",
       "position": [
-        4.12,
-        2.74,
-        12.47
+        129.95,
+        73.82,
+        -55.79
       ],
       "lookAt": [
-        -0.08,
-        0.13,
-        0.93
+        -19.77,
+        1.93,
+        4.7
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -3.17,
-        2.1,
-        12.98
+        155.25,
+        30.31,
+        43.11
       ],
       "lookAt": [
-        -0.08,
-        0.13,
-        0.93
+        -19.77,
+        1.93,
+        4.7
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        6.44,
-        10.77,
-        7.95
+        69.37,
+        141.73,
+        -84.19
       ],
       "lookAt": [
-        -0.08,
-        0.13,
-        0.93
+        -19.77,
+        1.93,
+        4.7
       ],
       "fov": 50
     }
@@ -447,11 +462,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.08499999999999996,
-        0.12511820130695345,
-        0.9285444843411473
+        -19.773781297712993,
+        1.925,
+        4.701565389654412
       ]
     },
-    "cameraYaw": 0.14906585039886588
+    "cameraYaw": 1.7547687622336492
   }
 }

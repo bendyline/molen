@@ -1,6 +1,6 @@
 # National Gallery (Athens)
 
-The National Gallery in Athens, renovated in 2021: a low pale marble block with a deep glazed bay in a broad frame and a darker end wall, before a long taller wing of the same stone with horizontal window bands.
+The National Gallery in Athens after its 2021 renovation: a low white entrance hall whose broad flat frame stands on slender columns before a wall of dark glass and a flight of marble steps, with a glass stair tower at the west end and the long taller marble wing behind.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'cane_ridge_meeting_house',
   title: 'Cane Ridge Meeting House',
-  anchor: [-84.1190981,38.212576],
-  heading: 98,
+  anchor: [-84.1191061,38.2126622],
+  heading: -1.158899,
   description: 'The stone building at Cane Ridge that shelters the 1791 log meeting house: tan rough-cut limestone under a broad pale grey slate roof, a small gabled porch with a deep round arch, and a many-sided bay with arched windows at one end.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -23,7 +23,7 @@ const design = {
   mat: { wall: 'stone_drywall', trim: 'stone_limestone', roof: 'slate' },
   masses: [
     {
-      of: { rect: [0,1.5,12.6,20,0] },
+      of: { rect: [0,0,17.5,23,0] },
       h: 4.2,
       floors: 1,
       face: {
@@ -39,10 +39,10 @@ const design = {
       },
       base: { h: 0.5 },
       cornice: 'eaves',
-      roof: { type: 'gable', pitch: 40, over: 0.45, dir: 90 }
+      roof: { type: 'gable', pitch: 35, over: 0.45, dir: 90 }
     },
     {
-      of: { ring: [[-5,-8.3],[5,-8.3],[5,-11.2],[2.4,-13.6],[-2.4,-13.6],[-5,-11.2]] },
+      of: { ring: [[-5.5,-11.3],[5.5,-11.3],[5.5,-13.8],[2.7,-16.5],[-2.7,-16.5],[-5.5,-13.8]] },
       h: 3.9,
       floors: 1,
       face: { style: 'arched', bay: 2.6, w: 1.2, h: 0.62, sillAt: 0.2, trim: 'd8cdb2', surround: 'arch' },
@@ -51,7 +51,7 @@ const design = {
       roof: { type: 'hip', pitch: 36, over: 0.4 }
     },
     {
-      of: { rect: [7,3,2.2,5,0] },
+      of: { rect: [9.75,1.5,2.2,5,0] },
       h: 3.5,
       floors: 1,
       face: 'blank',
@@ -75,7 +75,7 @@ const design = {
       lights: [2,2]
     },
     { t: 'dormers', mass: 0, edge: 1, n: 3, w: 0.9, h: 0.5, roof: 'round', in: 2.4 },
-    { t: 'chimneys', at: [[0,9.6,10.4,1.4,0.9]], color: 'b09a74' }
+    { t: 'chimneys', at: [[0,10.8,11.4,1.4,0.9]], color: 'b09a74' }
   ],
   bury: 0.9
 };

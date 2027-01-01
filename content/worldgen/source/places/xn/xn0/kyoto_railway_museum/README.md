@@ -1,6 +1,6 @@
 # Kyoto Railway Museum
 
-The Kyoto Railway Museum at Umekoji: the long glazed main hall under a flat roof, the open steel shed with preserved trains beside it, and the old concrete fan roundhouse of steam locomotives around its turntable.
+The Kyoto Railway Museum at Umekoji: the white wedge-shaped entrance with its roof rising to a sharp point over glass walls, the long glazed main hall, the open steel shed with preserved trains and the fan roundhouse around its turntable.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

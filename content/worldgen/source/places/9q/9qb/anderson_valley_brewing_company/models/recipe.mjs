@@ -509,11 +509,11 @@ const design = {
       frame: 'e4e1d6'
     },
     { t: 'door', mass: 0, edge: 2, x: 25, w: 4, h: 4.2, lights: false, color: 'b4b8b2', surround: 'flat' },
-    { t: 'door', mass: 1, edge: 2, w: 3.4, h: 3.4, lights: false, color: 'b4b8b2', surround: 'flat' },
+    { t: 'door', mass: 1, edge: 1, w: 3.4, h: 3.4, lights: false, color: 'b4b8b2', surround: 'flat' },
     {
       t: 'window',
       mass: 1,
-      edge: 1,
+      edge: 2,
       x: 5,
       y: 1.4,
       w: 1.6,
@@ -526,7 +526,7 @@ const design = {
     {
       t: 'window',
       mass: 1,
-      edge: 1,
+      edge: 2,
       x: 12,
       y: 1.4,
       w: 1.6,
@@ -539,7 +539,7 @@ const design = {
     {
       t: 'window',
       mass: 1,
-      edge: 1,
+      edge: 2,
       x: 18,
       y: 1.4,
       w: 1.6,
@@ -552,7 +552,7 @@ const design = {
     {
       t: 'window',
       mass: 1,
-      edge: 3,
+      edge: 0,
       x: 5,
       y: 1.4,
       w: 1.6,
@@ -565,7 +565,7 @@ const design = {
     {
       t: 'window',
       mass: 1,
-      edge: 3,
+      edge: 0,
       x: 11,
       y: 1.4,
       w: 1.6,
@@ -736,7 +736,7 @@ const design = {
     {
       t: 'boxes',
       color: '2f7fc0',
-      at: [[12,1.4,-11.3,0.22,0.75,0.22,2],[12.4,1.4,-11.3,0.22,0.75,0.22,2]],
+      at: [[12,0.27,-11.3,0.22,0.75,0.22,2],[12.4,0.27,-11.3,0.22,0.75,0.22,2]],
       slot: 'trim',
       deg: 0,
       near: 2

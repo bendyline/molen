@@ -1,7 +1,7 @@
 # Mikhail Kroshitsky Sevastopol Art Museum
 
-Mikhail Kroshitsky Sevastopol Art Museum in Sevastopol, Ukraine. Painting in collection only. Merchant mansion frontage and mansard detailing inferred.
+The Kroshitsky Art Museum in a former apartment house of 1899 on Nakhimov Avenue: a richly dressed cream front with big arched windows and a row of small gables along the top.
 
-Qualla mikhail-kroshitsky-sevastopol-art-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxz/mikhail_kroshitsky_sevastopol_art_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mikhail_kroshitsky_sevastopol_art_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sx/sxz/mikhail_kroshitsky_sevastopol_art_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mikhail_kroshitsky_sevastopol_art_museum`.

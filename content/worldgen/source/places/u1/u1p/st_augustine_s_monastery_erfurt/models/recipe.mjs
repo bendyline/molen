@@ -31,7 +31,7 @@ const design = {
       roof: { type: 'gable', pitch: 52, dir: 90, verge: 'coped' }
     },
     {
-      of: { rect: [6,7.8,6.2,31.4,0] },
+      of: { rect: [6,7.74,6.2,31.28,0] },
       y: 0.02,
       h: 9,
       floors: 1,
@@ -40,7 +40,7 @@ const design = {
       roof: { type: 'shed', down: 0, pitch: 40 }
     },
     {
-      of: { rect: [-10.9,7.8,5.6,31.4,0] },
+      of: { rect: [-10.9,7.74,5.6,31.28,0] },
       y: 0.04,
       h: 9,
       floors: 1,

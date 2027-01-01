@@ -1,11 +1,7 @@
 # Königs Wusterhausen radio transmitter
 
-Mast 17, lattice shaft and guy lines on the Funkerberg. The 210 m mast is the survivor of the larger array.
+The surviving 210 m radio mast on the Funkerberg in Koenigs Wusterhausen, where German broadcasting began: a very slender three-sided lattice mast held by guy wires at three heights.
 
-Qualla konigs-wusterhausen-radio-transmitter-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/konigs_wusterhausen_radio_transmitter/models/generate.mjs`, then import and rebuild runtime levels with `--ids=konigs_wusterhausen_radio_transmitter`.
-
-## Exterior revision
-
-Skeletal slender mast with dense diagonal cross-bracing and horizontal ties at regular intervals. Photograph used for visible details and finishes. Dimensions, unseen faces, materials and repetition are interpreted from the pre-existing plan and imagery. Original anchor and orientation retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u3/u33/konigs_wusterhausen_radio_transmitter/models/generate.mjs`, then import and rebuild runtime levels with `--ids=konigs_wusterhausen_radio_transmitter`.

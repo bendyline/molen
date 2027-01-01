@@ -50,8 +50,8 @@ const design = {
     }
   ],
   parts: [
-    { t: 'window', mass: 1, edge: 3, x: -0.55, y: 4.9, w: 0.8, h: 1.8, head: 'round', surround: 'arch' },
-    { t: 'window', mass: 1, edge: 3, x: 0.55, y: 4.9, w: 0.8, h: 1.8, head: 'round', surround: 'arch' },
+    { t: 'window', mass: 1, edge: 3, x: 1.35, y: 4.9, w: 0.8, h: 1.8, head: 'round', surround: 'arch' },
+    { t: 'window', mass: 1, edge: 3, x: 2.45, y: 4.9, w: 0.8, h: 1.8, head: 'round', surround: 'arch' },
     { t: 'window', mass: 0, edge: 8, u: 0.13, y: 4.9, w: 0.75, h: 1.8, head: 'round', surround: 'arch' },
     { t: 'window', mass: 0, edge: 8, u: 0.24, y: 4.9, w: 0.75, h: 1.8, head: 'round', surround: 'arch' },
     { t: 'window', mass: 0, edge: 8, u: 0.76, y: 4.9, w: 0.75, h: 1.8, head: 'round', surround: 'arch' },

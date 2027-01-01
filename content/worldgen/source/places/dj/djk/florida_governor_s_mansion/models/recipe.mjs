@@ -26,7 +26,7 @@ const design = {
       of: { ring: [[10,-12],[-10,-12],[-10,10.4],[10,10.4]] },
       h: 8.6,
       floors: 2,
-      face: { style: 'georgian', bay: 3.6, w: 1.3, h: 0.64, trim: 'f4f1ea' },
+      face: { style: 'georgian', bay: 3.6, w: 1.3, h: 0.64, trim: 'f4f1ea', shutters: { color: 'eeeae0', kind: 'louvre' } },
       cornice: 'classical',
       corniceScale: 1.3,
       roof: { type: 'flat', parapet: 0.7 }
@@ -35,7 +35,7 @@ const design = {
       of: { ring: [[-10,-4],[-17.5,-4],[-17.5,11],[-10,11]] },
       h: 4,
       floors: 1,
-      face: { style: 'georgian', bay: 2.5, w: 1.3, h: 0.66 },
+      face: { style: 'georgian', bay: 2.5, w: 1.3, h: 0.66, shutters: { color: 'eeeae0', kind: 'louvre' } },
       cornice: 'classical',
       roof: { type: 'flat', parapet: 0.6 }
     },
@@ -43,7 +43,7 @@ const design = {
       of: { ring: [[17.5,-12],[10,-12],[10,11],[17.5,11]] },
       h: 4,
       floors: 1,
-      face: { style: 'georgian', bay: 2.5, w: 1.3, h: 0.66 },
+      face: { style: 'georgian', bay: 2.5, w: 1.3, h: 0.66, shutters: { color: 'eeeae0', kind: 'louvre' } },
       cornice: 'classical',
       roof: { type: 'flat', parapet: 0.6 }
     },
@@ -52,7 +52,7 @@ const design = {
       h: 4.8,
       floors: 1,
       y: 0.02,
-      face: { style: 'georgian', bay: 2.7, w: 1.2, h: 0.62 },
+      face: { style: 'georgian', bay: 2.7, w: 1.2, h: 0.62, shutters: { color: 'eeeae0', kind: 'louvre' } },
       cornice: 'classical',
       roof: { type: 'flat', parapet: 0.7 }
     },
@@ -61,7 +61,7 @@ const design = {
       h: 4.8,
       floors: 1,
       y: 0.02,
-      face: { style: 'georgian', bay: 2.7, w: 1.2, h: 0.62 },
+      face: { style: 'georgian', bay: 2.7, w: 1.2, h: 0.62, shutters: { color: 'eeeae0', kind: 'louvre' } },
       cornice: 'classical',
       roof: { type: 'flat', parapet: 0.7 }
     }

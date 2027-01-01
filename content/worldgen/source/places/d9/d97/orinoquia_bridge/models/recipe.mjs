@@ -10,7 +10,7 @@ export const site = {
   anchor: [-62.89962945,8.27182396],
   heading: 89.92807,
   description: 'Orinoquia Bridge over the Orinoco: four pale H-shaped pylons with fans of stays over two 300 m navigation spans, and a long viaduct on closely spaced twin piers. The deck is level. Which part of the line carries the pylons, the pier spacing and the section sizes are estimates.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -382,7 +382,8 @@ const design = {
     { t: 'box', at: [0,-53,5.88], size: [4,49.5,4.2], deg: 0, color: 'a5a299', near: 1 },
     { t: 'box', at: [0,-5.9,-0.62], size: [4.4,2.2,20], deg: 0, color: 'aeaba2', near: 1 }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [3.7, 0.000628, 0], foot: -53, top: -5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

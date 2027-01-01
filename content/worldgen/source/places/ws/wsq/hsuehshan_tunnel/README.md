@@ -1,11 +1,7 @@
 # Hsuehshan Tunnel
 
-Hsuehshan Tunnel — The east mouth has a bright white projecting collar around a dark bore and yellow and black diagonals on the splayed approach barriers.
+Pinglin mouth of the Hsuehshan road tunnel: two white rounded concrete portals and between them the white tunnel building with red window bands and a stepped gable.
 
-Qualla hsuehshan-tunnel-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/hsuehshan_tunnel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hsuehshan_tunnel`.
-
-## Exterior revision
-
-The east mouth has a bright white projecting collar around a dark bore and yellow and black diagonals on the splayed approach barriers. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ws/wsq/hsuehshan_tunnel/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hsuehshan_tunnel`.

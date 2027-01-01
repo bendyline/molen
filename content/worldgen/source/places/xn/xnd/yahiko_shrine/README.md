@@ -1,6 +1,6 @@
 # Yahiko Shrine
 
-Iyahiko (Yahiko) Shrine at the foot of Mount Yahiko: a timber worship hall with a large dark copper hip-and-gable roof, a triangular gable and a humped porch roof with gold fittings toward the court, and the sanctuary behind with crossed beams on its ridge.
+Yahiko (Iyahiko) Shrine at the foot of Mount Yahiko: a long timber worship hall whose dark hip-and-gable roof turns its gable and a humped porch toward the paved court, a side hall, and the main sanctuary behind it inside a roofed wall.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -37,7 +37,7 @@ const design = {
         lights: [2,4],
         trim: 'efe8d4',
         frame: 'ddd8c8',
-        rows: { "0": { h: 0.4, w: 0.9, surround: 'none', lights: [2,2] } }
+        rows: { "0": { h: 0.4, w: 0.9, surround: 'none', lights: [2,2] }, "1": { shutters: { color: 'a9bccb', kind: 'louvre' } } }
       },
       base: { h: 0.5, out: 0.12 },
       courses: [1],

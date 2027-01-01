@@ -161,6 +161,25 @@ const design = {
       face: 'blank',
       cornice: 'simple',
       roof: { type: 'flat', parapet: 0.4 }
+    },
+    {
+      of: { ring: [[-10.4,-19.4],[-10.4,-27],[-7.4,-31.6],[-1.4,-31.6],[1.6,-27],[1.6,-19.4]] },
+      y: 0.03,
+      h: 10.4,
+      floors: 1,
+      face: {
+        style: 'arched',
+        w: 2,
+        h: 0.68,
+        sillAt: 0.14,
+        surround: 'arch',
+        trim: 'cbbfa6',
+        frame: 'e8e4da',
+        lights: [4,8],
+        bay: 4.6
+      },
+      cornice: 'simple',
+      roof: { type: 'hip', pitch: 52, over: 0.25 }
     }
   ],
   parts: [

@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.42,
+    "errorMeters": 2.64,
     "module": "content/worldgen/source/places/k3/k3v/groote_schuur/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.82
+        "errorMeters": 1.2
       },
       "street": {
         "export": "street",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.19
+        "errorMeters": 0.25
       },
       "closeup": {
         "export": "closeup",
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -31.049999237060547,
+      -31.170000076293945,
       -0.8999999761581421,
-      -16.600000381469727
+      -16.719999313354492
     ],
     "max": [
-      31.049999237060547,
-      16.399999618530273,
+      31.170000076293945,
+      16.858816146850586,
       17.219999313354492
     ]
   },
   "size": [
-    62.099998474121094,
-    17.299999594688416,
-    33.81999969482422
+    62.34000015258789,
+    17.758816123008728,
+    33.939998626708984
   ],
   "mesh": {
-    "triangles": 18970,
-    "vertices": 37996,
-    "materials": 5,
-    "bytes": 1598872,
-    "sha256": "sha256:a335ae1d78f622add7f3897244855b2f2030e75ebbcdd8184dc7f8dda382339d"
+    "triangles": 36254,
+    "vertices": 72540,
+    "materials": 7,
+    "bytes": 3050764,
+    "sha256": "sha256:fa01a8bbd1c66d55d64bd436c90a65232cd02ebf73c05eb6265c72587a4b6a42"
   },
   "sharedSurfaces": [
     {
@@ -394,12 +394,22 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.tile_flat",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -409,7 +419,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -418,42 +428,42 @@
     {
       "name": "overview",
       "position": [
-        32.34,
-        26.14,
-        66.62
+        32.46,
+        26.44,
+        66.81
       ],
       "lookAt": [
         0,
-        7.75,
-        0.31
+        7.98,
+        0.25
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -11.01,
-        19.72,
-        75.06
+        -11.05,
+        19.99,
+        75.28
       ],
       "lookAt": [
         0,
-        7.75,
-        0.31
+        7.98,
+        0.25
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        45.73,
-        75.14,
-        40.18
+        46.06,
+        75.84,
+        40.4
       ],
       "lookAt": [
         0,
-        7.75,
-        0.31
+        7.98,
+        0.25
       ],
       "fov": 50
     }
@@ -464,8 +474,8 @@
     "focus": {
       "center": [
         0,
-        7.750000000000001,
-        0.3100000000000005
+        7.979408119004128,
+        0.25
       ]
     },
     "cameraYaw": 0.2537856055185257

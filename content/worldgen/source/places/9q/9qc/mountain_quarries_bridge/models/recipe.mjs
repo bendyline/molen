@@ -10,7 +10,7 @@ export const site = {
   anchor: [-121.04178946,38.91255296],
   heading: -46.34472,
   description: 'No Hands Bridge: three wide concrete arches of weathered grey on heavy piers above the American River, a projecting ledge and a thin dark rail beside the trail. Spans (40.5 m) and rise are estimates.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -42,7 +42,8 @@ const design = {
     { t: 'box', at: [22.33,-23,0], size: [7.6,8,9.2], deg: 0, color: '9b9485' },
     { t: 'box', at: [22.33,-15,0], size: [6.4,1.2,7.8], deg: 0, color: 'aaa393' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [8.7, 0.01062, 0], foot: -23, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

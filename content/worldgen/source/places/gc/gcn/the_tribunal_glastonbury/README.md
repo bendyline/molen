@@ -1,6 +1,6 @@
 # The Tribunal, Glastonbury
 
-Late medieval stone house on the High Street of Glastonbury. A narrow two-storey front of pale ashlar has a long row of mullioned lights above, a broad mullioned window and an arched doorway with carved Tudor arms below, and a steep stone-tiled roof.
+The Tribunal on Glastonbury High Street, a late medieval stone townhouse in the row: a narrow two storey front with a four centred door and carved panels, a band of eight tall stone mullioned lights, a small canted oriel above, two upper windows and a plain parapet.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -42,7 +42,8 @@ const design = {
         lights: [2,3],
         trim: 'f4efe2',
         frame: 'eeeae0',
-        glass: '56605c'
+        glass: '56605c',
+        shutters: { color: 'e2e2de', kind: 'louvre' }
       },
       base: { h: 1.3, out: 0.12 },
       cornice: 'classical',
@@ -63,7 +64,8 @@ const design = {
         lights: [2,3],
         trim: 'f4efe2',
         frame: 'eeeae0',
-        glass: '56605c'
+        glass: '56605c',
+        shutters: { color: 'e2e2de', kind: 'louvre' }
       },
       cornice: 'classical',
       roof: { type: 'gable', pitch: 36, dir: 90, over: 0.9, verge: 'board', gableColor: 'e9d6a6' }
@@ -83,7 +85,8 @@ const design = {
         lights: [2,3],
         trim: 'f4efe2',
         frame: 'eeeae0',
-        glass: '56605c'
+        glass: '56605c',
+        shutters: { color: 'e2e2de', kind: 'louvre' }
       },
       cornice: 'classical',
       roof: { type: 'gable', pitch: 36, dir: 90, over: 0.9, verge: 'board', gableColor: 'e9d6a6' }
@@ -103,7 +106,8 @@ const design = {
         lights: [2,3],
         trim: 'f4efe2',
         frame: 'eeeae0',
-        glass: '56605c'
+        glass: '56605c',
+        shutters: { color: 'e2e2de', kind: 'louvre' }
       },
       cornice: 'classical',
       roof: { type: 'hip', pitch: 30, over: 0.6 }

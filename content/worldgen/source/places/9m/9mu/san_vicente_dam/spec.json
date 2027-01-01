@@ -10,7 +10,7 @@
     "longitude": -116.924,
     "latitude": 32.9122
   },
-  "visualBrief": "San Vicente, raised state: a tall straight pale grey concrete wall with close upright joints and a square open-topped intake tower standing just off its lake face. The photographs show the lake face of the present dam; the stepped downstream face is not photographed. Tower size estimated.",
+  "visualBrief": "San Vicente, raised state: a tall straight concrete wall, pale on the lake side with close upright joints and brown on its stepped downstream face, an overflow section between two long walls, and an intake tower with a blue top in the lake. Tower size and the depth of the overflow are estimated.",
   "referencePages": [
     "https://qualla.com/a/san-vicente-dam-wp",
     "https://en.wikipedia.org/w/index.php?oldid=666583307",
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.02,
+    "errorMeters": 1.27,
     "module": "content/worldgen/source/places/9m/9mu/san_vicente_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -186,7 +186,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.3
+        "errorMeters": 0.39
       },
       "street": {
         "export": "street",
@@ -270,7 +270,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.12
       },
       "closeup": {
         "export": "closeup",
@@ -366,27 +366,27 @@
   },
   "actualBounds": {
     "min": [
-      -306.6511535644531,
-      -23.412500381469727,
-      -82.61597442626953
+      -307.0816955566406,
+      -35,
+      -82.44886016845703
     ],
     "max": [
-      124.98845672607422,
-      83.19999694824219,
-      32.09617614746094
+      125.57646942138672,
+      77.80000305175781,
+      23.83608627319336
     ]
   },
   "size": [
-    431.63961029052734,
-    106.61249732971191,
-    114.71215057373047
+    432.65816497802734,
+    112.80000305175781,
+    106.28494644165039
   ],
   "mesh": {
-    "triangles": 13815,
-    "vertices": 27789,
-    "materials": 2,
-    "bytes": 1168140,
-    "sha256": "sha256:4c1e88aaaa40fc59b13cc9de9fc280326e4f23823a79e777221791fcbd499ca2"
+    "triangles": 23322,
+    "vertices": 46816,
+    "materials": 6,
+    "bytes": 1969028,
+    "sha256": "sha256:972575f5808f3d7f9732cdddcfc96be781a9bba315dd1a298956b857c7c9ef94"
   },
   "sharedSurfaces": [
     {
@@ -395,8 +395,28 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.storefront",
+      "slot": "window",
       "uv": "repeats"
     }
   ],
@@ -404,42 +424,42 @@
     {
       "name": "overview",
       "position": [
-        -154.88,
-        161.85,
-        -480.96
+        -154.64,
+        153.03,
+        -483.89
       ],
       "lookAt": [
-        -90.83,
-        29.89,
-        -25.26
+        -90.75,
+        21.4,
+        -29.31
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        121.18,
-        105.48,
-        -452.78
+        120.74,
+        96.8,
+        -455.77
       ],
       "lookAt": [
-        -90.83,
-        29.89,
-        -25.26
+        -90.75,
+        21.4,
+        -29.31
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -287.04,
-        454,
-        -352.86
+        -288.17,
+        448.11,
+        -358.92
       ],
       "lookAt": [
-        -90.83,
-        29.89,
-        -25.26
+        -90.75,
+        21.4,
+        -29.31
       ],
       "fov": 50
     }
@@ -449,9 +469,9 @@
     "scale": 3,
     "focus": {
       "center": [
-        -90.83135008563832,
-        29.893750000000004,
-        -25.259900193571703
+        -90.75261709855852,
+        21.4,
+        -29.306388243527568
       ]
     },
     "cameraYaw": 3.0812189937493395

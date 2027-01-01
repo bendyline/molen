@@ -1,6 +1,6 @@
 # Ikawa Dam
 
-Ikawa: a tall, straight, dark grey wall across a narrow wooded gorge, fine courses on its face, three ribbed chutes down the middle below the gate piers and a pale square tower beside them. Gate and tower sizes are estimated.
+Ikawa: a tall, straight, dark grey wall across a narrow wooded gorge, fine courses on its face, three ribbed chutes left of the middle below the gate piers, a pale tower beside them, a slim lift shaft to the left and two white pipes running down to the powerhouse. Gate, tower and pipe sizes are estimated.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

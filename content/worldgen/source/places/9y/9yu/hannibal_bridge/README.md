@@ -1,6 +1,6 @@
 # Hannibal Bridge
 
-Second Hannibal Bridge: rusty through trusses, the long camelback swing span on its centre pier, the span under the high girder left from the old upper road deck, a red plate girder at the end and round piers. The line is the recorded one; which bank has the upper girder, and all span lengths, are judged from the 2025 photographs.
+Second Hannibal Bridge: rusty through trusses, the long camelback swing span on its centre pier, the span under the high girder left from the old upper road deck, a red plate girder at the end and round piers. The line follows the two mapped tracks and turns with them on the south bank; the ends of the spans are read from the USGS aerial photograph (which leans by a few meters), heights from the 2025 photographs.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

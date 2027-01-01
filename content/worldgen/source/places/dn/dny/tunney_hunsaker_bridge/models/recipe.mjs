@@ -10,7 +10,7 @@ export const site = {
   anchor: [-81.0770422,38.0648279],
   heading: -50.463,
   description: 'Tunney Hunsaker (Fayette Station) Bridge over the New River: a low single-lane silver-grey through truss with a curved, polygonal top chord and narrow portals, short approaches with metal railings and tan stone piers. The truss span (84 m), height and approach piers are estimates from the photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -150,7 +150,8 @@ const design = {
     { t: 'box', at: [-63.5,-6.3,0], size: [2.2,6,7.4], deg: 0, color: '93836a' },
     { t: 'box', at: [63.5,-6.3,0], size: [2.2,6,7.4], deg: 0, color: '93836a' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [2.05, 0.027132, 0], foot: -16, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

@@ -1,6 +1,6 @@
 # Castle Upton
 
-Castle Upton, Templepatrick: a grey castellated house with broad round towers at its corners, a lower slate roof between them, clustered tall square chimneys and service wings round a small yard.
+Castle Upton at Templepatrick: a tawny stone castle with a tall slim battlemented tower and its stair turret, a two-storey crenellated range with mullioned windows, a three-storey block under a hipped slate roof and broad creeper-covered round towers.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

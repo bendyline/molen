@@ -45,7 +45,8 @@ const design = {
             frame: '2c4a3a',
             glass: '26332e',
             edge: 0.8
-          }
+          },
+          "1": { shutters: { color: '2f5240', kind: 'louvre' } }
         }
       },
       faces: {
@@ -59,7 +60,7 @@ const design = {
           frame: '2c4a3a',
           glass: '26332e',
           edge: 0.8,
-          rows: { "1": 'blank' }
+          rows: { "1": { style: 'blank', shutters: { color: '2f5240', kind: 'louvre' } } }
         }
       },
       cornice: 'eaves',
@@ -90,7 +91,8 @@ const design = {
             frame: '2c4a3a',
             glass: '26332e',
             edge: 0.8
-          }
+          },
+          "1": { shutters: { color: '2f5240', kind: 'louvre' } }
         }
       },
       cornice: 'eaves',
@@ -121,7 +123,8 @@ const design = {
             frame: '2c4a3a',
             glass: '26332e',
             edge: 0.8
-          }
+          },
+          "1": { shutters: { color: '2f5240', kind: 'louvre' } }
         }
       },
       cornice: 'eaves',

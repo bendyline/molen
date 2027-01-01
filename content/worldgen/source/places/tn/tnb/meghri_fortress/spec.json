@@ -10,7 +10,7 @@
     "longitude": 46.244545,
     "latitude": 38.901754
   },
-  "visualBrief": "One of the towers of the fortress above Meghri: a small oblong tower of rough stone with two rows of loopholes, on a bare crest over the town.",
+  "visualBrief": "One of the towers of the fortress above Meghri: a small oval tower of rough brown stone with a broken top and one open window, on a jagged crest over the town.",
   "referencePages": [
     "https://qualla.com/a/meghri-fortress-wp",
     "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%B4%D6%80%D5%B8%D6%81_%D5%84%D5%A5%D5%B2%D6%80%D5%AB.(%D5%84%D5%A5%D5%B2%D6%80%D5%B8%D6%82_%D5%A2%D5%A5%D6%80%D5%A4).JPG",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.12,
+    "errorMeters": 1.41,
     "module": "content/worldgen/source/places/tn/tnb/meghri_fortress/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.35
+        "errorMeters": 0.81
       },
       "street": {
         "export": "street",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.13
+        "errorMeters": 0.34
       },
       "closeup": {
         "export": "closeup",
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -4.270740032196045,
-      -0.8999999761581421,
-      -5.809999942779541
+      -6.323636531829834,
+      -1,
+      -8.572453498840332
     ],
     "max": [
-      4.178279399871826,
-      6.977280616760254,
-      6.613957405090332
+      6.0224609375,
+      5.787827014923096,
+      7.854733467102051
     ]
   },
   "size": [
-    8.449019432067871,
-    7.877280592918396,
-    12.423957347869873
+    12.346097469329834,
+    6.787827014923096,
+    16.427186965942383
   ],
   "mesh": {
-    "triangles": 1961,
-    "vertices": 3925,
-    "materials": 4,
-    "bytes": 167712,
-    "sha256": "sha256:bdc95aa8f021b47a0e78dea73b4e0f556e0946b1062a93b7d8a1d5cd6eaabdfb"
+    "triangles": 6482,
+    "vertices": 18940,
+    "materials": 5,
+    "bytes": 762960,
+    "sha256": "sha256:a8c19105a84ced3074a32836081c7c62993b9549f79b5b612a7461869505b0f6"
   },
   "sharedSurfaces": [
     {
@@ -394,17 +394,22 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.gravel",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -413,42 +418,42 @@
     {
       "name": "overview",
       "position": [
-        -16.55,
-        5.38,
-        -1.92
+        -21.97,
+        5.49,
+        -3.43
       ],
       "lookAt": [
-        -0.05,
-        3.04,
-        0.4
+        -0.15,
+        2.39,
+        -0.36
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -12.51,
-        5.71,
-        -10.97
+        -16.37,
+        5.87,
+        -15.16
       ],
       "lookAt": [
-        -0.05,
-        3.04,
-        0.4
+        -0.15,
+        2.39,
+        -0.36
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -14.57,
-        19.73,
-        4.27
+        -18.05,
+        22.97,
+        4.41
       ],
       "lookAt": [
-        -0.05,
-        3.04,
-        0.4
+        -0.15,
+        2.39,
+        -0.36
       ],
       "fov": 50
     }
@@ -458,9 +463,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.04623028058994105,
-        3.0386402103581274,
-        0.40197880043647816
+        -0.15058781707720748,
+        2.3939136185303997,
+        -0.35885997131003533
       ]
     },
     "cameraYaw": 4.372762640225144

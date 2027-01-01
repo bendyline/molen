@@ -1,6 +1,6 @@
 # Albin Polasek House and Studio
 
-The sculptor Albin Polasek’s villa on Lake Osceola: ochre stucco under a gray-blue tile roof, an outside stair to the upper floor, a navy awning over the door, a chimney with a red ball and a courtyard entered through an arched gateway set with terracotta tiles.
+The sculptor Albin Polasek’s villa on Lake Osceola: yellow stucco under a red tile roof, an outside stair to the upper floor, a red awning over the door, a chimney with a red ball and a courtyard entered through an arched gateway set with terracotta tiles.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

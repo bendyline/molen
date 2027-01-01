@@ -67,7 +67,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.3 }
     },
     {
-      of: { rect: [-5,-5,9,5,-6] },
+      of: { rect: [-5,-5,9,5,6] },
       y: 4.5,
       h: 2.9,
       face: { style: 'ribbon', h: 0.4 },

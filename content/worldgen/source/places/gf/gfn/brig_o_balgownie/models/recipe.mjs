@@ -10,7 +10,7 @@ export const site = {
   anchor: [-2.09850958,57.17726306],
   heading: -14.03624,
   description: 'Brig o\' Balgownie: one tall pointed Gothic arch of about 12 m over the Don, a humped cobbled deck between solid parapets and a buttress at each side. Rise 8.4 m is estimated from photographs; the elevation model hides the lower part of the arch.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -170,7 +170,8 @@ const design = {
     { t: 'box', at: [9.5,4.55,-1.6], size: [0.42,0.55,0.42], deg: 0, color: '2b2e30' }
   ],
   ground: false,
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [3.1, 0.054572, 0], foot: -12, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

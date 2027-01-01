@@ -1,6 +1,6 @@
 # Cyfarthfa Castle
 
-Cyfarthfa Castle: an ironmaster’s castellated mansion of dark grey-brown stone in Merthyr Tydfil, three storeys of white framed windows behind battlements, with a great round tower and a tall thin turret at the south corner, a round entrance tower on the park front and lower service wings running west.
+Cyfarthfa Castle in Merthyr Tydfil, an ironmaster’s castellated mansion of gray brown stone: a long front of tall white framed windows behind battlements, a square tower, a round porch tower in the middle and a great round tower with a tall slim turret at its right end, with lower service ranges running west.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building and 20 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

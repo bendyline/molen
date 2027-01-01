@@ -1,6 +1,6 @@
 # Leach Pottery
 
-The Leach Pottery at Higher Stennack in St Ives: the old granite pottery with steep slate roofs and brick chimneys, the flat-roofed white museum entrance with its slate name sign and timber-framed glazed door in front, and a rubble stone wall along the road.
+The Leach Pottery on Higher Stennack in St Ives: a white roughcast cottage with its gable to the road, a low granite range with blue windows, a brick chimney and the flat-roofed museum entrance of 2008 with its timber-framed glazed front, behind a rubble stone wall. No outline is mapped; the position follows the mapped point and the open lidar heights, the sizes are estimates.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

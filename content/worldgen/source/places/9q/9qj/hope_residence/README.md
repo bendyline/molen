@@ -1,11 +1,7 @@
 # Hope Residence
 
-Hope Residence — 1-level study with oculus, glass.
+The Bob Hope residence on the ridge above Palm Springs by John Lautner, finished in 1979 or 1980: one great dark roof like the cone of a volcano, open over a round court in the middle, that rises into three wide arches of glass at its edge.
 
-Qualla hope-residence-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/hope_residence/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hope_residence`.
-
-## Exterior revision
-
-The dominant light roof curves around a dark opening in the hillside site. The mapped opening is shifted from the center of the envelope and has a diameter close to 17 m. The 2016 Sentinel mosaic supplies setting only. Use the mapped perimeter and preserve the surrounding ground. Vertical scale, finishes, openings and fine details estimated.  See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9q/9qj/hope_residence/models/generate.mjs`, then import and rebuild runtime levels with `--ids=hope_residence`.

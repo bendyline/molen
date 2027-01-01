@@ -10,7 +10,7 @@
     "longitude": -1.1450984,
     "latitude": 60.1554032
   },
-  "visualBrief": "Five-sided artillery fort above the harbour of Lerwick, rebuilt in the 1780s. Dark rubble walls with a projecting stone cordon and low cannon on the parapet enclose a parade with a long two-storey barrack range between gabled end blocks.",
+  "visualBrief": "Fort Charlotte above the harbour of Lerwick: a five-sided artillery fort with thick grey rubble walls, arched gates and black cannon on wooden carriages, round a tarmac parade with a long pale rendered barrack block under slate roofs and chimneys, and stone service buildings.",
   "referencePages": [
     "https://qualla.com/a/fort-charlotte-shetland-wp",
     "https://www.openstreetmap.org/way/181491051",
@@ -30,7 +30,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "stone_drywall",
+        "graph": "stucco",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -101,7 +101,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 1.22,
     "module": "content/worldgen/source/places/gf/gfx/fort_charlotte_shetland/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -116,7 +116,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -187,7 +187,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.3
+        "errorMeters": 0.36
       },
       "street": {
         "export": "street",
@@ -200,7 +200,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -271,7 +271,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.11
       },
       "closeup": {
         "export": "closeup",
@@ -284,7 +284,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -373,25 +373,30 @@
     ],
     "max": [
       58.250946044921875,
-      13.829132080078125,
+      13.729131698608398,
       49.88623046875
     ]
   },
   "size": [
     98.11318969726562,
-    21.4363112449646,
+    21.336310863494873,
     108.33859634399414
   ],
   "mesh": {
-    "triangles": 10106,
-    "vertices": 20330,
-    "materials": 7,
-    "bytes": 857408,
-    "sha256": "sha256:d51e1276c5501d14196bb82ad2d61622877ffa4e766755c13516e9b4c0ed0d95"
+    "triangles": 21942,
+    "vertices": 44008,
+    "materials": 9,
+    "bytes": 1852744,
+    "sha256": "sha256:ac0c19f14b05c2986fd516d9b5e9fae13fc40f1697ac1e1aff76867f0d3577dd"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -411,12 +416,17 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -430,13 +440,13 @@
     {
       "name": "overview",
       "position": [
-        138.2,
-        56.29,
-        64.31
+        133.46,
+        65.72,
+        61.79
       ],
       "lookAt": [
         9.19,
-        3.11,
+        3.06,
         -4.28
       ],
       "fov": 50
@@ -445,12 +455,12 @@
       "name": "profile",
       "position": [
         81.6,
-        27.85,
+        27.8,
         134.09
       ],
       "lookAt": [
         9.19,
-        3.11,
+        3.06,
         -4.28
       ],
       "fov": 50
@@ -458,13 +468,13 @@
     {
       "name": "above",
       "position": [
-        126.85,
-        134.3,
-        6.18
+        126.8,
+        134.19,
+        6.17
       ],
       "lookAt": [
         9.19,
-        3.11,
+        3.06,
         -4.28
       ],
       "fov": 50
@@ -476,7 +486,7 @@
     "focus": {
       "center": [
         9.194351433205942,
-        3.1109764538090108,
+        3.06097645380901,
         -4.283066596296575
       ]
     },

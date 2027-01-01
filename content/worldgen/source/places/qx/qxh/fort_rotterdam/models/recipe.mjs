@@ -43,7 +43,8 @@ const design = {
         glass: '5d2724',
         frame: '4a1d1b',
         lights: [2,3],
-        surround: 'none'
+        surround: 'none',
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       faces: {
         "0": {
@@ -56,7 +57,8 @@ const design = {
           glass: '6e2c28',
           frame: '5a2320',
           surround: 'none',
-          n: 3
+          n: 3,
+          shutters: { color: '7a2a24', kind: 'panel' }
         },
         "2": {
           style: 'cottage',
@@ -68,7 +70,8 @@ const design = {
           glass: '6e2c28',
           frame: '5a2320',
           surround: 'none',
-          n: 2
+          n: 2,
+          shutters: { color: '7a2a24', kind: 'panel' }
         }
       },
       roof: { type: 'gable', pitch: 47, over: 0.45, verge: 'coped' }
@@ -89,7 +92,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 44, over: 0.45, verge: 'coped' }
     },
@@ -109,7 +113,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 46, over: 0.45, verge: 'coped' }
     },
@@ -129,7 +134,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 44, over: 0.45, verge: 'coped' }
     },
@@ -149,7 +155,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 44, over: 0.45, verge: 'coped' }
     },
@@ -169,7 +176,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 46, over: 0.45, verge: 'coped' }
     },
@@ -189,7 +197,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 48, over: 0.45, verge: 'coped' }
     },
@@ -209,7 +218,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 48, over: 0.45, verge: 'coped' }
     },
@@ -229,7 +239,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 42, over: 0.45, verge: 'coped' }
     },
@@ -249,7 +260,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 42, over: 0.45, verge: 'coped' }
     },
@@ -269,7 +281,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 42, over: 0.45, verge: 'coped' }
     },
@@ -286,7 +299,8 @@ const design = {
         lights: [2,1],
         glass: '6e2c28',
         frame: '5a2320',
-        surround: 'none'
+        surround: 'none',
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 42, over: 0.45, verge: 'coped' }
     },
@@ -303,7 +317,8 @@ const design = {
         lights: [2,1],
         glass: '6e2c28',
         frame: '5a2320',
-        surround: 'none'
+        surround: 'none',
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 42, over: 0.45, verge: 'coped' }
     },
@@ -320,7 +335,8 @@ const design = {
         lights: [2,1],
         glass: '6e2c28',
         frame: '5a2320',
-        surround: 'none'
+        surround: 'none',
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 42, over: 0.45, verge: 'coped' }
     },
@@ -337,7 +353,8 @@ const design = {
         lights: [2,1],
         glass: '6e2c28',
         frame: '5a2320',
-        surround: 'none'
+        surround: 'none',
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 44, over: 0.45, verge: 'coped' }
     },
@@ -357,7 +374,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 48, over: 0.45, verge: 'coped', dir: 96.4 }
     },
@@ -377,7 +395,8 @@ const design = {
         surround: 'none',
         rows: {
           "0": { style: 'arched', bay: 4.6, w: 1.7, h: 0.62, glass: '5d2724', frame: '4a1d1b', lights: [2,2], surround: 'none' }
-        }
+        },
+        shutters: { color: '7a2a24', kind: 'panel' }
       },
       roof: { type: 'gable', pitch: 48, over: 0.45, verge: 'coped', dir: 96.4 }
     }

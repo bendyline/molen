@@ -26,7 +26,15 @@ const design = {
       of: { rect: [-1.6999999999999993,-0.04999999999999982,20,21.299999999999997,0] },
       h: 7.6,
       floors: 2,
-      face: { style: 'arched', bay: 3.4, w: 1.15, h: 0.6, head: 'round', frame: 'f0ebdc' },
+      face: {
+        style: 'arched',
+        bay: 3.4,
+        w: 1.15,
+        h: 0.6,
+        head: 'round',
+        frame: 'f0ebdc',
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
       faces: { "1": 'blank' },
       base: { h: 0.6, out: 0.08 },
       cornice: 'classical',
@@ -283,7 +291,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,4],
-      frame: 'eeeae0'
+      frame: 'eeeae0',
+      shutters: { color: '2f5240', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -296,7 +305,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,4],
-      frame: 'eeeae0'
+      frame: 'eeeae0',
+      shutters: { color: '2f5240', kind: 'louvre' }
     },
     { t: 'relief', mass: 0, edge: 1, x: 1.4375, y: 4.48, w: 0.575, h: 2.24, d: 0.07, color: '33503c', near: 1 },
     { t: 'relief', mass: 0, edge: 1, x: 3.3625, y: 4.48, w: 0.575, h: 2.24, d: 0.07, color: '33503c', near: 1 },
@@ -324,7 +334,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,4],
-      frame: 'eeeae0'
+      frame: 'eeeae0',
+      shutters: { color: '2f5240', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -337,7 +348,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,4],
-      frame: 'eeeae0'
+      frame: 'eeeae0',
+      shutters: { color: '2f5240', kind: 'louvre' }
     },
     { t: 'relief', mass: 0, edge: 1, x: 15.0375, y: 4.48, w: 0.575, h: 2.24, d: 0.07, color: '33503c', near: 1 },
     { t: 'relief', mass: 0, edge: 1, x: 16.9625, y: 4.48, w: 0.575, h: 2.24, d: 0.07, color: '33503c', near: 1 },
@@ -365,7 +377,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,4],
-      frame: 'eeeae0'
+      frame: 'eeeae0',
+      shutters: { color: '2f5240', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -378,7 +391,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,4],
-      frame: 'eeeae0'
+      frame: 'eeeae0',
+      shutters: { color: '2f5240', kind: 'louvre' }
     },
     { t: 'relief', mass: 0, edge: 1, x: 1.4375, y: 0.78, w: 0.575, h: 2.44, d: 0.07, color: '33503c', near: 1 },
     { t: 'relief', mass: 0, edge: 1, x: 3.3625, y: 0.78, w: 0.575, h: 2.44, d: 0.07, color: '33503c', near: 1 },
@@ -406,7 +420,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,4],
-      frame: 'eeeae0'
+      frame: 'eeeae0',
+      shutters: { color: '2f5240', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -419,7 +434,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,4],
-      frame: 'eeeae0'
+      frame: 'eeeae0',
+      shutters: { color: '2f5240', kind: 'louvre' }
     },
     { t: 'relief', mass: 0, edge: 1, x: 15.0375, y: 0.78, w: 0.575, h: 2.44, d: 0.07, color: '33503c', near: 1 },
     { t: 'relief', mass: 0, edge: 1, x: 16.9625, y: 0.78, w: 0.575, h: 2.44, d: 0.07, color: '33503c', near: 1 },
@@ -441,11 +457,61 @@ const design = {
     { t: 'box', at: [14.1,-0.020000000000000018,0], size: [0.35,0.38,2.6], color: 'a39c90' },
     { t: 'box', at: [14.45,-0.030000000000000027,0], size: [0.35,0.26,2.6], color: 'a39c90' },
     { t: 'box', at: [14.8,-0.040000000000000036,0], size: [0.35,0.14,2.6], color: 'a39c90' },
-    { t: 'window', mass: 1, edge: 1, y: 0.9, w: 0.95, h: 2.3, head: 'round', frame: 'f0ebdc' },
-    { t: 'window', mass: 1, edge: 1, y: 4.5, w: 0.95, h: 2.3, head: 'round', frame: 'f0ebdc' },
-    { t: 'window', mass: 1, edge: 3, y: 0.9, w: 0.95, h: 2.3, head: 'round', frame: 'f0ebdc' },
-    { t: 'window', mass: 1, edge: 3, y: 4.5, w: 0.95, h: 2.3, head: 'round', frame: 'f0ebdc' },
-    { t: 'window', mass: 1, edge: 2, y: 4.4, w: 1.3, h: 2.6, head: 'round', frame: 'f0ebdc' },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 1,
+      y: 0.9,
+      w: 0.95,
+      h: 2.3,
+      head: 'round',
+      frame: 'f0ebdc',
+      shutters: { color: '2f5240', kind: 'louvre' }
+    },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 1,
+      y: 4.5,
+      w: 0.95,
+      h: 2.3,
+      head: 'round',
+      frame: 'f0ebdc',
+      shutters: { color: '2f5240', kind: 'louvre' }
+    },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 3,
+      y: 0.9,
+      w: 0.95,
+      h: 2.3,
+      head: 'round',
+      frame: 'f0ebdc',
+      shutters: { color: '2f5240', kind: 'louvre' }
+    },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 3,
+      y: 4.5,
+      w: 0.95,
+      h: 2.3,
+      head: 'round',
+      frame: 'f0ebdc',
+      shutters: { color: '2f5240', kind: 'louvre' }
+    },
+    {
+      t: 'window',
+      mass: 1,
+      edge: 2,
+      y: 4.4,
+      w: 1.3,
+      h: 2.6,
+      head: 'round',
+      frame: 'f0ebdc',
+      shutters: { color: '2f5240', kind: 'louvre' }
+    },
     { t: 'chimneys', at: [[-6,-6,11.6,0.9,0.7],[-6,6,11.6,0.9,0.7]], color: 'd0a54a' }
   ],
   bury: 0.9

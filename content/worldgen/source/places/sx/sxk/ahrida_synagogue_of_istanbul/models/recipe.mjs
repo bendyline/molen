@@ -10,21 +10,11 @@ export const site = {
   anchor: [28.94551895,41.03291497],
   heading: 115.64100582,
   description: 'Ahrida Synagogue in Balat: a high gray-green street wall with a salmon-red arched gateway between white pilasters, a black studded door, a stone plaque and urns on top, and the tiled roof of the synagogue behind.',
-  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
-const plan = {
-  outlines: [],
-  parts: [],
-  ground: {
-    x: -13.6,
-    z: -18.1,
-    step: 6,
-    nx: 7,
-    h: [-0.8,-0.6,-0.4,-0.1,0.1,0.3,0.5,-0.7,-0.5,-0.3,-0.1,0.1,0.3,0.6,-0.6,-0.4,-0.2,0,0.2,0.4,0.7,-0.5,-0.3,-0.1,0.1,0.3,0.5,0.8,-0.3,-0.1,0.1,0.3,0.5,0.7,0.8,-0.1,0.1,0.3,0.4,0.6,0.8,1,0.1,0.3,0.5,0.6,0.8,1,1.1,0.4,0.5,0.7,0.8,1,1.2,1.3]
-  }
-};
+const plan = { outlines: [], parts: [] };
 
 const design = {
   front: 0,
@@ -53,8 +43,8 @@ const design = {
     }
   ],
   parts: [
-    { t: 'box', at: [11.200000000000001,0,-7.699999999999999], size: [0.6,4.2,11.8], color: '9a988a' },
-    { t: 'box', at: [11.200000000000001,0,8.7], size: [0.6,4.2,9.8], color: '9a988a' },
+    { t: 'box', at: [11.200000000000001,0,-7.699999999999999], size: [0.6,4.2,11.8], color: '9a988a', deg: 0 },
+    { t: 'box', at: [11.200000000000001,0,8.7], size: [0.6,4.2,9.8], color: '9a988a', deg: 0 },
     {
       t: 'rods',
       color: '3a3c3e',
@@ -101,16 +91,16 @@ const design = {
       ],
       near: 1
     },
-    { t: 'box', at: [11.3,0,1], size: [0.9,5.3,5.4], color: 'b65a44' },
-    { t: 'box', at: [11.8,0,-1.4500000000000002], size: [0.2,4.9,0.5], color: 'e2ddd2' },
-    { t: 'box', at: [11.8,0,3.45], size: [0.2,4.9,0.5], color: 'e2ddd2' },
-    { t: 'box', at: [11.82,2.95,-0.55], size: [0.2,0.28,1.3], color: 'e2ddd2' },
-    { t: 'box', at: [11.82,2.95,2.55], size: [0.2,0.28,1.3], color: 'e2ddd2' },
-    { t: 'box', at: [11.55,4.9,1], size: [0.9,0.32,5.9], color: 'e2ddd2' },
-    { t: 'box', at: [11.35,5.3,1], size: [0.7,0.8,5.4], color: 'b65a44' },
-    { t: 'box', at: [11.72,5.45,1], size: [0.1,0.85,2.7], color: 'cfc8b8' },
+    { t: 'box', at: [11.3,0,1], size: [0.9,5.3,5.4], color: 'b65a44', deg: 0 },
+    { t: 'box', at: [11.8,0,-1.4500000000000002], size: [0.2,4.9,0.5], color: 'e2ddd2', deg: 0 },
+    { t: 'box', at: [11.8,0,3.45], size: [0.2,4.9,0.5], color: 'e2ddd2', deg: 0 },
+    { t: 'box', at: [11.82,2.95,-0.55], size: [0.2,0.28,1.3], color: 'e2ddd2', deg: 0 },
+    { t: 'box', at: [11.82,2.95,2.55], size: [0.2,0.28,1.3], color: 'e2ddd2', deg: 0 },
+    { t: 'box', at: [11.55,4.9,1], size: [0.9,0.32,5.9], color: 'e2ddd2', deg: 0 },
+    { t: 'box', at: [11.35,5.3,1], size: [0.7,0.8,5.4], color: 'b65a44', deg: 0 },
+    { t: 'box', at: [11.72,5.45,1], size: [0.1,0.85,2.7], color: 'cfc8b8', deg: 0 },
     { t: 'sign', at: [11.82,1], deg: -90, y: 5.75, h: 0.26, text: 'AHRIDA', color: '57524a' },
-    { t: 'box', at: [11.35,6.1,1], size: [0.8,0.18,5.7], color: 'e2ddd2' },
+    { t: 'box', at: [11.35,6.1,1], size: [0.8,0.18,5.7], color: 'e2ddd2', deg: 0 },
     {
       t: 'turned',
       at: [11.4,-1.4],
@@ -165,7 +155,7 @@ const design = {
       color: 'b09a58',
       near: 2
     },
-    { t: 'box', at: [11.85,4.35,1], size: [0.2,0.55,0.45], color: 'e2ddd2', near: 1 }
+    { t: 'box', at: [11.85,4.35,1], size: [0.2,0.55,0.45], color: 'e2ddd2', deg: 0, near: 1 }
   ],
   bury: 0.9
 };

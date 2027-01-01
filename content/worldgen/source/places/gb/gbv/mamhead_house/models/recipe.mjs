@@ -73,7 +73,7 @@ const design = {
       y: 0.02
     },
     {
-      of: { rect: [-5.8,14,6.4,10.399999999999999,0] },
+      of: { rect: [-5.775,14,6.35,10.4,0] },
       h: 10.6,
       floors: 2,
       face: { style: 'tudor', bay: 4.2, w: 2, h: 0.56, lights: [3,2], head: 'flat', surround: 'hood' },

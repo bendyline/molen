@@ -46,7 +46,7 @@ const design = {
     { t: 'box', at: [-22.2,0,-1], size: [2.6,6.3,0.7], color: 'bdb9ae', slot: 'trim' },
     { t: 'box', at: [-22.2,0,1.2], size: [2.6,6.3,0.7], color: 'bdb9ae', slot: 'trim' },
     { t: 'box', at: [-21.6,6.3,-3.2], size: [4.4,0.9,10.2], color: 'bdb9ae', slot: 'trim' },
-    { t: 'door', at: [-19.36,-4.3], deg: -90, w: 3, h: 3.4, steps: 0 },
+    { t: 'door', at: [-19.36,-4.3], deg: 90, w: 3, h: 3.4, steps: 0 },
     { t: 'box', at: [-25.4,3.1,-9.9], size: [7.4,0.28,3.4], color: '7c463a' },
     { t: 'box', at: [-25.4,3.1,0.4], size: [6.8,0.28,3.4], color: '7c463a' },
     { t: 'box', at: [-28.9,0,-11.4], size: [0.18,3.1,0.18], color: '33302d' },

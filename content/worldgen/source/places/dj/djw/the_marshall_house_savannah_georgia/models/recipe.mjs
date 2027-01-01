@@ -26,7 +26,16 @@ const design = {
       of: { ring: [[24,13],[23.1,5],[27.6,4.2],[27.6,-0.9],[26.1,-14.2],[-27.6,-13.8],[-27.8,13.6]] },
       h: 14.6,
       floors: [4.2,3.6,3.4,3.4],
-      face: { style: 'georgian', bay: 3.2, w: 1.1, h: 0.6, surround: 'lintel', trim: 'd8d2c4', frame: 'd8d2c4' },
+      face: {
+        style: 'georgian',
+        bay: 3.2,
+        w: 1.1,
+        h: 0.6,
+        surround: 'lintel',
+        trim: 'd8d2c4',
+        frame: 'd8d2c4',
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
       faces: {
         "4": {
           style: 'shop',
@@ -35,7 +44,8 @@ const design = {
           h: 0.72,
           frame: 'e4e0d4',
           glass: '262e32',
-          rows: { "1": 'blank', "2": 'blank', "3": 'blank' }
+          rows: { "1": 'blank', "2": 'blank', "3": 'blank' },
+          shutters: { color: '2f5240', kind: 'louvre' }
         }
       },
       base: false,
@@ -339,7 +349,7 @@ const design = {
       pots: false
     }
   ],
-  bury: 0.93
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

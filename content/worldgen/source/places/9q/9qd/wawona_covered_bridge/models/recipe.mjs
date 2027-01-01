@@ -10,7 +10,7 @@ export const site = {
   anchor: [-119.6559385,37.538622],
   heading: -77.619,
   description: 'A long covered timber bridge over the South Fork Merced River with closed dark brown board walls, a shingle roof and leaning outrigger braces along both sides.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -70,7 +70,8 @@ const design = {
       ]
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [0.65, -0.030952, 0], foot: -8, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

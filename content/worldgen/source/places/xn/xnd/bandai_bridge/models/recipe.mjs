@@ -10,7 +10,7 @@ export const site = {
   anchor: [139.053134,37.9195776],
   heading: 31.372,
   description: 'Bandai Bridge, Niigata: six long low granite-faced arches with heavy voussoir rings, rounded cutwaters, pier pedestals carrying black lamp standards, a granite parapet rail and a small arch through each abutment. Spans and rise are estimated from the 307 m length and photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -415,7 +415,8 @@ const design = {
       near: 3
     }
   ],
-  bury: 0.9
+  bury: 0.9,
+  raise: { by: [1.5, -0.016287, -0.000011], foot: -12, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

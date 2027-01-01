@@ -286,7 +286,7 @@ const design = {
     },
     { t: 'finial', at: [43.3,58,-34.4], h: 2.4, kind: 'vane', color: '3a3a3a', near: 1 },
     { t: 'box', at: [41.45,0,-0.4], size: [0.5,11.5,9], color: 'cfc4ac' },
-    { t: 'door', at: [41.75,-0.4], deg: 90, w: 3.6, h: 6, head: 'round', surround: 'arch', color: '4a3424' },
+    { t: 'door', at: [41.75,-0.4], deg: -90, w: 3.6, h: 6, head: 'round', surround: 'arch', color: '4a3424' },
     {
       t: 'turned',
       at: [42,-3.6],

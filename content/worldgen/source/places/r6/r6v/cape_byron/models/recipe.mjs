@@ -33,7 +33,7 @@ const plan = {
 
 const design = {
   front: 0,
-  bury: 2.5,
+  bury: 2,
   tone: {
     wall: 'f3f1eb',
     wall2: 'eeebe3',
@@ -176,7 +176,7 @@ const design = {
       size: [0.7,1.3,0.3],
       slot: 'glass',
       color: '4d5b5f',
-      deg: 55
+      deg: -55
     },
     {
       t: 'box',
@@ -185,7 +185,7 @@ const design = {
       size: [0.7,1.3,0.3],
       slot: 'glass',
       color: '4d5b5f',
-      deg: 55
+      deg: -55
     },
     {
       t: 'box',
@@ -194,7 +194,7 @@ const design = {
       size: [0.7,1.3,0.3],
       slot: 'glass',
       color: '4d5b5f',
-      deg: 235
+      deg: -235
     },
     {
       t: 'box',
@@ -203,7 +203,7 @@ const design = {
       size: [0.7,1.3,0.3],
       slot: 'glass',
       color: '4d5b5f',
-      deg: 235
+      deg: -235
     },
     { t: 'door', edge: 12, w: 1.3, h: 2.5, hood: 'pediment' },
     {

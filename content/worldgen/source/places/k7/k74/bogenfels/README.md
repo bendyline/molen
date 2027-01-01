@@ -1,6 +1,6 @@
 # Bogenfels
 
-Bogenfels: a crooked rock arch about 55 m high, a thick ramp from the land and a thin dark leg in the sea.
+Bogenfels on the coast of the Namib: a rock arch 55 m high. A long sandy back rises gently to a sharp summit, from which a slender dark leg comes down into the surf.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

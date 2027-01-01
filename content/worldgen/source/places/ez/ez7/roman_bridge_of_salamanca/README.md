@@ -1,6 +1,6 @@
 # Roman bridge of Salamanca
 
-Roman bridge of Salamanca: a long low line of round stone arches over the Tormes, fifteen toward the city and eleven beyond the broad central pier, with pointed cutwaters and a solid parapet. The arch counts and spans are estimated from a photograph that does not show every arch.
+Roman bridge of Salamanca: a long low line of round stone arches over the Tormes, fifteen toward the city and eleven beyond the broad central pier, with pointed cutwaters and a solid parapet. The broad pier and the cutwaters stand where an open aerial photograph shows them; the other arches are spaced evenly.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -1,11 +1,7 @@
 # Dule Temple
 
-Dule Temple — Guanyin Pavilion with two strong projecting eave lines and timber bays.
+Dule Temple at Jizhou: the timber Guanyin Pavilion of 984 with a lower eave, a railed gallery and a great swept hip-and-gable roof over heavy brown brackets, and the Liao Mountain Gate with its hip roof and open middle bay in front of it.
 
-Qualla dule-temple-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx5/dule_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dule_temple`.
-
-## Exterior revision
-
-Strongly curved corners rise above close-set exposed bracket ends. The roofs are weathered buff and the wooden lower panels are deep red. Exterior details and relative proportions follow the photograph. Dimensions and unseen sides are estimates. Existing plan and placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx5/dule_temple/models/generate.mjs`, then import and rebuild runtime levels with `--ids=dule_temple`.

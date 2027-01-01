@@ -1,6 +1,6 @@
 # Golden Gate Fields
 
-Golden Gate Fields racetrack: a long grandstand of raked seats under a deep flat roof on the home stretch, glazed club floors behind it, and across the track the long dark green tote board of the infield.
+Golden Gate Fields racetrack by San Francisco Bay: a grandstand about 230 meters long along the home stretch, its raked seats under one deep gray roof that tilts up toward the track, club rooms behind, and across the track the long dark green tote board with its flower beds.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

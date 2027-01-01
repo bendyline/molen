@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'washinomiya_shrine',
   title: 'Washinomiya Shrine',
-  anchor: [139.6548722,36.0999795],
-  heading: 34,
+  anchor: [139.6549867,36.0998169],
+  heading: 0.314159,
   description: 'Washinomiya Shrine in Kuki: the great reddish wooden torii with its upswept roofed lintel, a stone path lined with red post lanterns and behind it the wooden worship hall under a dark gabled roof.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -24,7 +24,7 @@ const design = {
   mat: { wall: 'wood_vertical', roof: 'metal_painted', trim: 'wood_painted_lap', base: 'stone_drywall' },
   masses: [
     {
-      of: { rect: [0,-10,14.6,10.6,0] },
+      of: { rect: [0,-9.85,18.54,13.25,0] },
       h: 0.8,
       floors: 1,
       color: 'a29e92',
@@ -34,7 +34,7 @@ const design = {
       roof: { type: 'flat', color: 'a29e92' }
     },
     {
-      of: { rect: [0,-10.6,11,7,0] },
+      of: { rect: [0,-10.6,13.97,8.75,0] },
       y: 0.8,
       h: 3.4,
       floors: 1,
@@ -44,7 +44,7 @@ const design = {
       roof: { type: 'irimoya', rise: 3.2, over: 1.8, lift: 0.6, gableColor: '7a5236' }
     },
     {
-      of: { rect: [0,-6,6,3,0] },
+      of: { rect: [0,-4.85,7.62,3.75,0] },
       y: 3.9,
       h: 0.3,
       floors: 1,
@@ -55,11 +55,11 @@ const design = {
     }
   ],
   parts: [
-    { t: 'box', at: [-2.8,0.8,-4.9], size: [0.28,3.2,0.28], color: '7a5236' },
-    { t: 'box', at: [2.8,0.8,-4.9], size: [0.28,3.2,0.28], color: '7a5236' },
-    { t: 'box', at: [0,0,-4.5], size: [4.6,0.8,0.34], color: 'a29e92' },
-    { t: 'box', at: [0,0,-4.16], size: [4.6,0.56,0.34], color: 'a29e92' },
-    { t: 'box', at: [0,0,-3.82], size: [4.6,0.32000000000000006,0.34], color: 'a29e92' },
+    { t: 'box', at: [-3.56,0.8,-3.48], size: [0.28,3.2,0.28], color: '7a5236' },
+    { t: 'box', at: [3.56,0.8,-3.48], size: [0.28,3.2,0.28], color: '7a5236' },
+    { t: 'box', at: [0,0,-2.97], size: [4.6,0.8,0.34], color: 'a29e92' },
+    { t: 'box', at: [0,0,-2.55], size: [4.6,0.56,0.34], color: 'a29e92' },
+    { t: 'box', at: [0,0,-2.12], size: [4.6,0.32000000000000006,0.34], color: 'a29e92' },
     { t: 'torii', at: [0,12], deg: 0, w: 8.2, h: 7.6, r: 0.42, color: '8e4a38', top: '3e2c22', style: 'myojin' },
     { t: 'sheet', slot: 'trim', color: '6f8a78', faces: [[[0,8.25,13],[-4.6,8.35,13],[-4.5,8.85,12],[0,8.75,12]]] },
     { t: 'sheet', slot: 'trim', color: '6f8a78', faces: [[[-4.6,8.35,13],[-6.5,9.2,13],[-6.3,9.55,12],[-4.5,8.85,12]]] },

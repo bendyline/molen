@@ -32,7 +32,15 @@ const design = {
       of: 'plan',
       h: 8.4,
       floors: 2,
-      face: { style: 'georgian', bay: 4, w: 1.2, h: 0.5, frame: 'e8e4d8', surround: 'flat' },
+      face: {
+        style: 'georgian',
+        bay: 4,
+        w: 1.2,
+        h: 0.5,
+        frame: 'e8e4d8',
+        surround: 'flat',
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
       faces: { "1": 'blank' },
       base: { h: 0.7, out: 0.1, color: 'b0a89a' },
       cornice: 'eaves',

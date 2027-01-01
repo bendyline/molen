@@ -18,7 +18,7 @@ const plan = { outlines: [], parts: [] };
 
 const design = {
   front: 1,
-  tone: { wall: 'cdc7b6', trim: 'dcd7c8', roof: '5d666d', base: 'a69f8e', glass: '3b4750', door: '3a2f28', metal: '4a4d50' },
+  tone: { wall: 'cdaf7e', trim: 'd2bb8d', roof: '565c62', base: 'a8916a', glass: '3b4750', door: '3a2f28', metal: '4a4d50' },
   mat: { wall: 'stone_sandstone', trim: 'stone_sandstone', roof: 'slate', base: 'stone_ashlar' },
   masses: [
     {
@@ -184,7 +184,7 @@ const design = {
     }
   ],
   parts: [
-    { t: 'relief', mass: 1, edge: 3, x: 5.55, w: 5.6, y: 6.9, h: 8.2, d: 0.2, slot: 'wall', color: 'd6d0c0' },
+    { t: 'relief', mass: 1, edge: 3, x: 5.55, w: 5.6, y: 6.9, h: 8.2, d: 0.2, slot: 'wall', color: 'd2bb8d' },
     {
       t: 'window',
       mass: 1,
@@ -197,11 +197,11 @@ const design = {
       lights: [4,5],
       surround: 'none',
       d: 0.22,
-      trim: 'dcd7c8'
+      trim: 'd2bb8d'
     },
     { t: 'column', at: [-2.3499999999999996,22.95], y: 7.5, h: 5.4, r: 0.3, order: 'ionic' },
     { t: 'column', at: [2.75,22.95], y: 7.5, h: 5.4, r: 0.3, order: 'ionic' },
-    { t: 'relief', mass: 1, edge: 3, x: 1.35, w: 1.9, y: 7.5, h: 6.8, d: 0.22, color: 'dcd7c8' },
+    { t: 'relief', mass: 1, edge: 3, x: 1.35, w: 1.9, y: 7.5, h: 6.8, d: 0.22, color: 'd2bb8d' },
     {
       t: 'window',
       mass: 1,
@@ -214,10 +214,10 @@ const design = {
       lights: [1,1],
       surround: 'none',
       d: 0.22,
-      trim: 'cfc8b7',
+      trim: 'd2bb8d',
       glass: '8f8a7d'
     },
-    { t: 'relief', mass: 1, edge: 3, x: 1.35, w: 2.2, y: 12.3, h: 0.35, d: 0.5, color: 'dcd7c8' },
+    { t: 'relief', mass: 1, edge: 3, x: 1.35, w: 2.2, y: 12.3, h: 0.35, d: 0.5, color: 'd2bb8d' },
     {
       t: 'statue',
       near: 1,
@@ -228,7 +228,7 @@ const design = {
       color: '4a4842',
       stone: 'cdc7b6'
     },
-    { t: 'relief', mass: 1, edge: 3, x: 9.75, w: 1.9, y: 7.5, h: 6.8, d: 0.22, color: 'dcd7c8' },
+    { t: 'relief', mass: 1, edge: 3, x: 9.75, w: 1.9, y: 7.5, h: 6.8, d: 0.22, color: 'd2bb8d' },
     {
       t: 'window',
       mass: 1,
@@ -241,14 +241,14 @@ const design = {
       lights: [1,1],
       surround: 'none',
       d: 0.22,
-      trim: 'cfc8b7',
+      trim: 'd2bb8d',
       glass: '8f8a7d'
     },
-    { t: 'relief', mass: 1, edge: 3, x: 9.75, w: 2.2, y: 12.3, h: 0.35, d: 0.5, color: 'dcd7c8' },
+    { t: 'relief', mass: 1, edge: 3, x: 9.75, w: 2.2, y: 12.3, h: 0.35, d: 0.5, color: 'd2bb8d' },
     { t: 'statue', near: 1, at: [4.4,22.95], y: 7.7, h: 2.6, pedestal: [0.6,0.5], color: '4a4842', stone: 'cdc7b6' },
-    { t: 'relief', mass: 1, edge: 3, x: 5.55, w: 6.4, y: 15.2, h: 0.8, d: 0.3, color: 'dcd7c8' },
-    { t: 'balustrade', mass: 1, edges: [3], y: 6.9, d: 0.55, color: 'dcd7c8' },
-    { t: 'relief', mass: 1, edge: 3, x: 5.55, w: 11, y: 6.55, h: 0.35, d: 0.75, color: 'dcd7c8' },
+    { t: 'relief', mass: 1, edge: 3, x: 5.55, w: 6.4, y: 15.2, h: 0.8, d: 0.3, color: 'd2bb8d' },
+    { t: 'balustrade', mass: 1, edges: [3], y: 6.9, d: 0.55, color: 'd2bb8d' },
+    { t: 'relief', mass: 1, edge: 3, x: 5.55, w: 11, y: 6.55, h: 0.35, d: 0.75, color: 'd2bb8d' },
     {
       t: 'portal',
       mass: 1,
@@ -260,7 +260,7 @@ const design = {
       d: 0.8,
       rise: 0,
       slot: 'trim',
-      color: 'dcd7c8',
+      color: 'd2bb8d',
       doorW: 1.9,
       doorH: 3.7,
       lights: [2,2]
@@ -276,7 +276,7 @@ const design = {
       head: 'flat',
       lights: [2,2],
       surround: 'none',
-      trim: 'dcd7c8'
+      trim: 'd2bb8d'
     },
     {
       t: 'window',
@@ -289,13 +289,13 @@ const design = {
       head: 'flat',
       lights: [2,2],
       surround: 'none',
-      trim: 'dcd7c8'
+      trim: 'd2bb8d'
     },
     { t: 'steps', mass: 3, edge: 0, n: 9, w: 6.6, h: 1.7, out: 0.4, color: 'b5ae9e' },
     { t: 'boxes', slot: 'trim', color: 'c6bfae', at: [[-4.2,0,24.3,0.9,2.2,3],[4.6,0,24.3,0.9,2.2,3]] },
     { t: 'chimneys', at: [[-11,-3,16.2,1.2,1],[12,-3,16.2,1.2,1],[-10.4,6,16.4,1,1]], color: '94503f', pots: 0 }
   ],
-  bury: 0.99
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

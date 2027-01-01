@@ -32,7 +32,15 @@ const design = {
       of: 'plan',
       h: 6.6,
       floors: 2,
-      face: { bay: 2.6, w: 1, h: 0.62, lights: [2,3], surround: 'flat', trim: 'f4f2ea' },
+      face: {
+        bay: 2.6,
+        w: 1,
+        h: 0.62,
+        lights: [2,3],
+        surround: 'flat',
+        trim: 'f4f2ea',
+        shutters: { color: '26402f', kind: 'louvre' }
+      },
       base: { h: 0.6 },
       courses: [1],
       cornice: 'eaves',

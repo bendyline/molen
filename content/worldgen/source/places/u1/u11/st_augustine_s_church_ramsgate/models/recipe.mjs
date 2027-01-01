@@ -93,7 +93,7 @@ const design = {
     { t: 'bands', mass: 0, ys: [4.2], h: 0.18, d: 0.05, color: 'b49e7a' },
     { t: 'bands', mass: 0, ys: [6.6], h: 0.18, d: 0.05, color: 'b49e7a' },
     { t: 'door', mass: 6, edge: 3, w: 1.9, h: 3.2, head: 'pointed', surround: 'arch' },
-    { t: 'finial', at: [15.4,13.6], y: 19.3, h: 1.6, kind: 'cross' },
+    { t: 'finial', at: [15.4,13.6], y: 18.45, h: 1.6, kind: 'cross' },
     { t: 'wall', path: [[-8.4,18.6],[-8.6,31],[14,33.4]], thick: 0.5, h: 2.6 },
     { t: 'chimneys', at: [[-4.5,6,10.5,0.9,0.9]] }
   ],

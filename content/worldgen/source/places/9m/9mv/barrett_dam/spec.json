@@ -10,20 +10,19 @@
     "longitude": -116.67035248,
     "latitude": 32.67900707
   },
-  "visualBrief": "Barrett: a plain curved concrete arch, warm grey, in a rocky gorge, with a small outlet tower on the lake side. The one photograph of this dam is a distant hazy view; color, face profile and tower are estimated.",
+  "visualBrief": "Barrett Dam on Cottonwood Creek, southern California: a curved concrete gravity dam about 227 meters along the crest in a rocky gorge, its broad pale face stepping down to the brush, with a round intake tower under a low pointed roof on the lake side.",
   "referencePages": [
     "https://qualla.com/a/barrett-dam-wp",
     "https://en.wikipedia.org/?curid=43055931",
     "https://www.openstreetmap.org/way/95762251",
-    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2882/6616.png",
-    "https://commons.wikimedia.org/wiki/File:LovelandDamByPhilKonstantin.jpg"
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/2882/6616.png"
   ],
   "runtimeLodOverlay": {
     "export": "skyline",
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stucco",
+        "graph": "concrete_plain",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -35,7 +34,7 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
+        "graph": "concrete_plain",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -100,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.08,
+    "errorMeters": 1.61,
     "module": "content/worldgen/source/places/9m/9mv/barrett_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -109,7 +108,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "concrete_plain",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -121,7 +120,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "concrete_plain",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -186,14 +185,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.3
+        "errorMeters": 0.49
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "concrete_plain",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -205,7 +204,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "concrete_plain",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -270,14 +269,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.12
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "concrete_plain",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -289,7 +288,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "concrete_plain",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -366,42 +365,37 @@
   },
   "actualBounds": {
     "min": [
-      -123.36868286132812,
-      -35.20000076293945,
-      2.907111644744873
+      -121.6832504272461,
+      -34.75,
+      -4.5
     ],
     "max": [
-      95.40933990478516,
-      18.5,
-      30.794919967651367
+      95.2677001953125,
+      17.08597183227539,
+      37.53550338745117
     ]
   },
   "size": [
-    218.77802276611328,
-    53.70000076293945,
-    27.887808322906494
+    216.9509506225586,
+    51.83597183227539,
+    42.03550338745117
   ],
   "mesh": {
-    "triangles": 3908,
-    "vertices": 7896,
-    "materials": 3,
-    "bytes": 333548,
-    "sha256": "sha256:722509ecb9b9f656817277b69a5d5bf6edd03203a37a467a18d28d4e4271a251"
+    "triangles": 4178,
+    "vertices": 8486,
+    "materials": 2,
+    "bytes": 357584,
+    "sha256": "sha256:7bff251965683abdd0b1acc946091cd28476afacdec21af30a6525800f375f59"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
-      "slot": "window",
       "uv": "repeats"
     }
   ],
@@ -409,42 +403,42 @@
     {
       "name": "overview",
       "position": [
-        41,
-        56.81,
-        237.34
+        31.03,
+        85.9,
+        224.65
       ],
       "lookAt": [
-        -13.98,
-        -8.35,
-        16.85
+        -13.21,
+        -8.83,
+        16.52
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -96.03,
-        28.97,
-        237.75
+        -103.1,
+        28.57,
+        234.85
       ],
       "lookAt": [
-        -13.98,
-        -8.35,
-        16.85
+        -13.21,
+        -8.83,
+        16.52
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        99.61,
-        201.68,
-        168.04
+        94.68,
+        200.5,
+        171.07
       ],
       "lookAt": [
-        -13.98,
-        -8.35,
-        16.85
+        -13.21,
+        -8.83,
+        16.52
       ],
       "fov": 50
     }
@@ -454,11 +448,11 @@
     "scale": 2,
     "focus": {
       "center": [
-        -13.9796710492651,
-        -8.350000000000005,
-        16.851015403923796
+        -13.207774867247423,
+        -8.832013888888888,
+        16.51775146238295
       ]
     },
-    "cameraYaw": 0.04434609527920613
+    "cameraYaw": 0.00943951023931952
   }
 }

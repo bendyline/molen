@@ -26,8 +26,8 @@ const design = {
       of: { ring: [[10.6,-8.7],[-14.2,-8.7],[-14.2,0.1],[12,0.1]] },
       h: 11.5,
       floors: [4.6,3.8,3.1],
-      face: { style: 'georgian', bay: 3.2, w: 1.2, h: 0.66 },
-      faces: { "0": { style: 'georgian', bay: 3.6, w: 1.1, h: 0.6 }, "3": 'blank' },
+      face: { style: 'georgian', bay: 3.2, w: 1.2, h: 0.66, shutters: { color: 'd9b23a', kind: 'board' } },
+      faces: { "0": { style: 'georgian', bay: 3.6, w: 1.1, h: 0.6, shutters: { color: 'd9b23a', kind: 'board' } }, "3": 'blank' },
       cornice: 'classical',
       roof: { type: 'gable', pitch: 48, dir: 0, over: 0.15, gables: [1,3], verge: 'coped' }
     },
@@ -35,7 +35,7 @@ const design = {
       of: { ring: [[13.4,6],[-14.2,6],[-14.2,14],[13.4,14]] },
       h: 7.4,
       floors: 2,
-      face: { style: 'georgian', bay: 3, w: 1.2, h: 0.64 },
+      face: { style: 'georgian', bay: 3, w: 1.2, h: 0.64, shutters: { color: 'd9b23a', kind: 'board' } },
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 45, dir: 0, verge: 'coped' }
     },
@@ -43,14 +43,14 @@ const design = {
       of: { ring: [[0.6,0.1],[-12.8,0.1],[-12.8,6],[0.6,6]] },
       h: 7,
       floors: 2,
-      face: { style: 'georgian', bay: 3 },
+      face: { style: 'georgian', bay: 3, shutters: { color: 'd9b23a', kind: 'board' } },
       roof: { type: 'flat' }
     },
     {
       of: { ring: [[9.6,-13],[-14.3,-13],[-14.3,-8.7],[9.6,-8.7]] },
       h: 9,
       floors: 2,
-      face: { style: 'georgian', bay: 3 },
+      face: { style: 'georgian', bay: 3, shutters: { color: 'd9b23a', kind: 'board' } },
       roof: { type: 'gable', pitch: 40, dir: 0 }
     }
   ],

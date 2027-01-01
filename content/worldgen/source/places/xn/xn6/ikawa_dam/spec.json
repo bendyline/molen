@@ -10,7 +10,7 @@
     "longitude": 138.22282176,
     "latitude": 35.21023216
   },
-  "visualBrief": "Ikawa: a tall, straight, dark grey wall across a narrow wooded gorge, fine courses on its face, three ribbed chutes down the middle below the gate piers and a pale square tower beside them. Gate and tower sizes are estimated.",
+  "visualBrief": "Ikawa: a tall, straight, dark grey wall across a narrow wooded gorge, fine courses on its face, three ribbed chutes left of the middle below the gate piers, a pale tower beside them, a slim lift shaft to the left and two white pipes running down to the powerhouse. Gate, tower and pipe sizes are estimated.",
   "referencePages": [
     "https://qualla.com/a/ikawa-dam-wp",
     "https://en.wikipedia.org/?curid=22549050",
@@ -101,7 +101,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.36,
+    "errorMeters": 1.32,
     "module": "content/worldgen/source/places/xn/xn6/ikawa_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -187,7 +187,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.57
+        "errorMeters": 0.45
       },
       "street": {
         "export": "street",
@@ -271,7 +271,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.1
+        "errorMeters": 0.11
       },
       "closeup": {
         "export": "closeup",
@@ -367,27 +367,27 @@
   },
   "actualBounds": {
     "min": [
-      -108.6102066040039,
-      -61.780555725097656,
-      -2.7012903690338135
+      -109.65235137939453,
+      -65.4468765258789,
+      -2.749868154525757
     ],
     "max": [
-      107.93156433105469,
-      29.5,
+      108.95738983154297,
+      36.5,
       123.11347961425781
     ]
   },
   "size": [
-    216.5417709350586,
-    91.28055572509766,
-    125.81476998329163
+    218.6097412109375,
+    101.9468765258789,
+    125.86334776878357
   ],
   "mesh": {
-    "triangles": 12776,
-    "vertices": 25664,
-    "materials": 5,
-    "bytes": 1080556,
-    "sha256": "sha256:d6767501b6fc25fe52374216b31138b886986a46e9c8dbd6ce245078ed4c7b13"
+    "triangles": 13388,
+    "vertices": 26894,
+    "materials": 7,
+    "bytes": 1133080,
+    "sha256": "sha256:7b1f9bd655bd17d3479155c9ed8d48bebf57732c751a8fc02b75b269c9e99b2c"
   },
   "sharedSurfaces": [
     {
@@ -396,12 +396,22 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -411,7 +421,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -420,42 +430,42 @@
     {
       "name": "overview",
       "position": [
-        -18.35,
-        57.89,
-        317.76
+        -19.22,
+        63.11,
+        330.09
       ],
       "lookAt": [
-        -0.34,
-        -16.14,
-        60.21
+        -0.35,
+        -14.47,
+        60.18
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -166.47,
-        26.24,
-        269.98
+        -167.68,
+        28.22,
+        271.47
       ],
       "lookAt": [
-        -0.34,
-        -16.14,
-        60.21
+        -0.35,
+        -14.47,
+        60.18
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        74.29,
-        239.49,
-        277.94
+        76.47,
+        248.66,
+        284.31
       ],
       "lookAt": [
-        -0.34,
-        -16.14,
-        60.21
+        -0.35,
+        -14.47,
+        60.18
       ],
       "fov": 50
     }
@@ -465,9 +475,9 @@
     "scale": 2,
     "focus": {
       "center": [
-        -0.3393190956712573,
-        -16.140277777777776,
-        60.20609560151455
+        -0.34748309169596325,
+        -14.473437499999996,
+        60.181806618101
       ]
     },
     "cameraYaw": -0.2698131700797732

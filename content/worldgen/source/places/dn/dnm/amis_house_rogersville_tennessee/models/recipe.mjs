@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'amis_house_rogersville_tennessee',
   title: 'Amis House (Rogersville, Tennessee)',
-  anchor: [-82.955833,36.419444],
-  heading: 0,
+  anchor: [-82.9554758,36.4194009],
+  heading: 2.141519,
   description: 'Amis House near Rogersville, Tennessee: a two-storey fieldstone house with a two-storey porch along the front, the upper one faced with white clapboard below a row of openings, under a white metal roof.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -23,7 +23,7 @@ const design = {
   mat: { wall: 'stone_drywall', roof: 'metal_standing_seam' },
   masses: [
     {
-      of: { rect: [0,-1.2,16,7.6,0] },
+      of: { rect: [0,-1.14,14.4,7.22,0] },
       h: 5.6,
       floors: 2,
       face: { style: 'cottage', bay: 4, w: 0.95, h: 0.45, frame: 'e8e7e0' },
@@ -33,7 +33,7 @@ const design = {
       roof: { type: 'flat' }
     },
     {
-      of: { rect: [0,0.1,16.3,10.2,0] },
+      of: { rect: [0,0.1,14.67,9.69,0] },
       y: 5.55,
       h: 0.22,
       face: 'blank',
@@ -47,7 +47,7 @@ const design = {
   parts: [
     {
       t: 'window',
-      at: [-6.55,2.6],
+      at: [-5.89,2.47],
       deg: 0,
       y: 0.95,
       w: 0.9,
@@ -60,7 +60,7 @@ const design = {
     },
     {
       t: 'window',
-      at: [-3.95,2.6],
+      at: [-3.56,2.47],
       deg: 0,
       y: 0.95,
       w: 0.9,
@@ -73,7 +73,7 @@ const design = {
     },
     {
       t: 'window',
-      at: [3.95,2.6],
+      at: [3.56,2.47],
       deg: 0,
       y: 0.95,
       w: 0.9,
@@ -86,7 +86,7 @@ const design = {
     },
     {
       t: 'window',
-      at: [6.55,2.6],
+      at: [5.89,2.47],
       deg: 0,
       y: 0.95,
       w: 0.9,
@@ -97,10 +97,10 @@ const design = {
       frame: 'e8e4da',
       trim: 'd8d2c4'
     },
-    { t: 'door', at: [0.4,2.65], deg: 0, y: 0.25, w: 1.2, h: 2.25, color: 'dcd9d0' },
+    { t: 'door', at: [0.36,2.52], deg: 0, y: 0.25, w: 1.2, h: 2.25, color: 'dcd9d0' },
     {
       t: 'window',
-      at: [-6.55,2.6],
+      at: [-5.89,2.47],
       deg: 0,
       y: 3.85,
       w: 1.05,
@@ -113,7 +113,7 @@ const design = {
     },
     {
       t: 'window',
-      at: [-3.95,2.6],
+      at: [-3.56,2.47],
       deg: 0,
       y: 3.85,
       w: 1.05,
@@ -126,7 +126,7 @@ const design = {
     },
     {
       t: 'window',
-      at: [-1.35,2.6],
+      at: [-1.22,2.47],
       deg: 0,
       y: 3.85,
       w: 1.05,
@@ -139,7 +139,7 @@ const design = {
     },
     {
       t: 'window',
-      at: [1.3,2.6],
+      at: [1.17,2.47],
       deg: 0,
       y: 3.85,
       w: 1.05,
@@ -152,7 +152,7 @@ const design = {
     },
     {
       t: 'window',
-      at: [3.95,2.6],
+      at: [3.56,2.47],
       deg: 0,
       y: 3.85,
       w: 1.05,
@@ -165,7 +165,7 @@ const design = {
     },
     {
       t: 'window',
-      at: [6.55,2.6],
+      at: [5.89,2.47],
       deg: 0,
       y: 3.85,
       w: 1.05,
@@ -176,28 +176,28 @@ const design = {
       frame: 'e8e4da',
       trim: 'd8d2c4'
     },
-    { t: 'box', at: [0,0.08,3.8], size: [16.05,0.22,2.4], color: '8d8678', deg: 0 },
-    { t: 'turned', at: [-7.85,4.86], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
-    { t: 'turned', at: [-5.25,4.86], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
-    { t: 'turned', at: [-2.65,4.86], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
-    { t: 'turned', at: [-0.05,4.86], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
-    { t: 'turned', at: [2.65,4.86], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
-    { t: 'turned', at: [5.25,4.86], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
-    { t: 'turned', at: [7.85,4.86], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
-    { t: 'box', at: [0,2.85,3.8], size: [16.05,0.32,2.4], color: 'e8e7e0', deg: 0 },
-    { t: 'box', at: [0,3.07,4.92], size: [16,1.1,0.14], color: 'e8e7e0', deg: 0 },
-    { t: 'box', at: [-8,3.07,3.8], size: [0.14,1.1,2.4], color: 'e8e7e0' },
-    { t: 'box', at: [8,3.07,3.8], size: [0.14,1.1,2.4], color: 'e8e7e0' },
-    { t: 'box', at: [0,2.95,3.8], size: [16.2,0.2,2.45], color: 'e8e7e0' },
-    { t: 'turned', at: [-7.85,4.86], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
-    { t: 'turned', at: [-5.25,4.86], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
-    { t: 'turned', at: [-2.65,4.86], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
-    { t: 'turned', at: [-0.05,4.86], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
-    { t: 'turned', at: [2.65,4.86], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
-    { t: 'turned', at: [5.25,4.86], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
-    { t: 'turned', at: [7.85,4.86], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
-    { t: 'chimneys', at: [[-7.6,-1.2,9,0.9,1.1,0]], color: '8d8474', pots: false },
-    { t: 'flag', at: [-8.6,5.6], y: 0, h: 6 }
+    { t: 'box', at: [0,0.08,3.61], size: [14.45,0.22,2.4], color: '8d8678', deg: 0 },
+    { t: 'turned', at: [-7.06,4.62], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
+    { t: 'turned', at: [-4.73,4.62], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
+    { t: 'turned', at: [-2.38,4.62], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
+    { t: 'turned', at: [-0.05,4.62], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
+    { t: 'turned', at: [2.38,4.62], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
+    { t: 'turned', at: [4.73,4.62], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
+    { t: 'turned', at: [7.06,4.62], layers: [[0.3,0.13],[2.85,0.1105]], color: 'e8e7e0', n: 8 },
+    { t: 'box', at: [0,2.85,3.61], size: [14.45,0.32,2.4], color: 'e8e7e0', deg: 0 },
+    { t: 'box', at: [0,3.07,4.67], size: [14.4,1.1,0.14], color: 'e8e7e0', deg: 0 },
+    { t: 'box', at: [-7.2,3.07,3.61], size: [0.14,1.1,2.4], color: 'e8e7e0' },
+    { t: 'box', at: [7.2,3.07,3.61], size: [0.14,1.1,2.4], color: 'e8e7e0' },
+    { t: 'box', at: [0,2.95,3.61], size: [14.58,0.2,2.45], color: 'e8e7e0' },
+    { t: 'turned', at: [-7.06,4.62], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
+    { t: 'turned', at: [-4.73,4.62], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
+    { t: 'turned', at: [-2.38,4.62], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
+    { t: 'turned', at: [-0.05,4.62], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
+    { t: 'turned', at: [2.38,4.62], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
+    { t: 'turned', at: [4.73,4.62], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
+    { t: 'turned', at: [7.06,4.62], layers: [[4.1,0.1],[5.6,0.1]], color: 'e8e7e0', n: 4 },
+    { t: 'chimneys', at: [[-6.84,-1.14,9,0.9,1.1,0]], color: '8d8474', pots: false },
+    { t: 'flag', at: [-7.74,5.32], y: 0, h: 6 }
   ],
   bury: 0.9
 };

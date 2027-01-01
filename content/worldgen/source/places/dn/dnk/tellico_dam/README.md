@@ -1,6 +1,6 @@
 # Tellico Dam
 
-Tellico Dam: a short concrete wall with three gated spillway bays between heavy sloping piers, joined to grassy embankments. The extent of the embankments is estimated.
+Tellico Dam: a short concrete wall with three gated spillway bays between heavy sloping piers. The long earth dam that joins it on the right stands in the terrain and is not part of the model.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

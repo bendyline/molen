@@ -1,6 +1,6 @@
 # Dobele Castle
 
-The ruined Livonian Order castle at Dobele, on a mound by the Berze River: long broken fieldstone curtain walls and the tall shell of the chapel with its brick window jambs.
+The ruined Livonian Order castle at Dobele: the tall roofless chapel of brown fieldstone and red brick with arched openings, a small brick turret with a dark pointed roof at its west end and a glazed arch at the east, and long broken walls with rows of openings running south round the court.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

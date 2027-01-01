@@ -8,7 +8,7 @@ export const site = {
   id: 'wressle_castle',
   title: 'Wressle Castle',
   anchor: [-0.9288958,53.775509],
-  heading: 0,
+  heading: 0.324631,
   description: 'Wressle Castle: the surviving south range of the Percy castle, a long wall of pale cream limestone with traceried window openings between two taller square towers with battered feet, parapets and tall chimney turrets.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };

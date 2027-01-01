@@ -1,11 +1,7 @@
 # Tallinn TV Tower
 
-A 190 m tall cast shaft, projecting disc with dark window belt and long red and white antenna mast.
+The Tallinn TV Tower at Kloostrimetsa: a 314 m tower with a tapering grey concrete shaft, a broad round pod with dark glazing and a bronze-coloured underside at about 170 m, and a long red and white steel aerial.
 
-Qualla tallinn-tv-tower-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ud/ud9/tallinn_tv_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tallinn_tv_tower`.
-
-## Exterior revision
-
-The narrow shaft broadens abruptly into a disk of dark glazing below a very long red and white striped aerial. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ud/ud9/tallinn_tv_tower/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tallinn_tv_tower`.

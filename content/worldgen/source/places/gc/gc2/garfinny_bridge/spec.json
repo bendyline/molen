@@ -10,7 +10,7 @@
     "longitude": -10.2271124,
     "latitude": 52.1499461
   },
-  "visualBrief": "Garfinny Bridge: a single small rubble arch with rough low parapets. No photograph shows it; the form follows the recorded description, 10 m length and 2.8 m width, and the arch size and stonework are estimates.",
+  "visualBrief": "Garfinny Bridge near Dingle: a small old humpbacked bridge of thin rough stones over a stream, with one round arch, a ring of stones set on edge and low ragged parapets that ramp up to the middle.",
   "referencePages": [
     "https://qualla.com/a/garfinny-bridge-wp",
     "https://en.wikipedia.org/w/index.php?oldid=1391438672",
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.09,
+    "errorMeters": 1.22,
     "module": "content/worldgen/source/places/gc/gc2/garfinny_bridge/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -186,7 +186,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.65
+        "errorMeters": 0.35
       },
       "street": {
         "export": "street",
@@ -270,7 +270,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.09
       },
       "closeup": {
         "export": "closeup",
@@ -366,27 +366,27 @@
   },
   "actualBounds": {
     "min": [
-      -5.105000019073486,
-      -5,
-      -1.590000033378601
+      -6.199999809265137,
+      -2.4000000953674316,
+      -1.690000057220459
     ],
     "max": [
-      5.204999923706055,
-      0.8999999761581421,
-      1.590000033378601
+      6.505000114440918,
+      2.5999999046325684,
+      1.690000057220459
     ]
   },
   "size": [
-    10.309999942779541,
-    5.899999976158142,
-    3.180000066757202
+    12.704999923706055,
+    5,
+    3.380000114440918
   ],
   "mesh": {
-    "triangles": 2788,
-    "vertices": 5576,
-    "materials": 2,
-    "bytes": 236148,
-    "sha256": "sha256:69e72f21933f466de40cdf036fc60bf2d0816304418b0965db42114990e79ccc"
+    "triangles": 6612,
+    "vertices": 13232,
+    "materials": 3,
+    "bytes": 558156,
+    "sha256": "sha256:a52174db1cb7be17232a4af212750736b6e1bd53a573028d698ab7ff2c242048"
   },
   "sharedSurfaces": [
     {
@@ -395,8 +395,13 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -404,13 +409,13 @@
     {
       "name": "overview",
       "position": [
-        5.35,
-        0.16,
-        11.36
+        5.41,
+        2.32,
+        13.02
       ],
       "lookAt": [
-        0.05,
-        -2.05,
+        0.15,
+        0.1,
         0
       ],
       "fov": 50
@@ -418,13 +423,13 @@
     {
       "name": "profile",
       "position": [
-        -1.97,
-        -0.09,
-        12.22
+        -2.86,
+        2.32,
+        13.72
       ],
       "lookAt": [
-        0.05,
-        -2.05,
+        0.15,
+        0.1,
         0
       ],
       "fov": 50
@@ -432,13 +437,13 @@
     {
       "name": "above",
       "position": [
-        8.15,
-        10.08,
-        7.32
+        8.76,
+        13.64,
+        8.63
       ],
       "lookAt": [
-        0.05,
-        -2.05,
+        0.15,
+        0.1,
         0
       ],
       "fov": 50
@@ -449,11 +454,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.050000000000000266,
-        -2.05,
+        0.1525000000000003,
+        0.10000000000000009,
         0
       ]
     },
-    "cameraYaw": 0.23633231299858237
+    "cameraYaw": 0.18397243543875247
   }
 }

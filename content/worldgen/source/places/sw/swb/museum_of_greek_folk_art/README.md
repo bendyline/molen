@@ -1,7 +1,7 @@
 # Museum of Greek Folk Art
 
-Museum of Greek Folk Art in Athens, Greece. Single-storey muted pink street facade with white window surrounds.
+The Tzistarakis mosque on Monastiraki square, a branch of the Museum of Greek Folk Art: a square stone hall with an octagonal drum and tiled dome, and a raised porch of pointed arches on thin columns above shops.
 
-Qualla museum-of-greek-folk-art-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/museum_of_greek_folk_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_greek_folk_art`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swb/museum_of_greek_folk_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_of_greek_folk_art`.

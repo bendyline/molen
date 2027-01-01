@@ -44,7 +44,8 @@ const design = {
         surround: 'flat',
         trim: 'f4f3ee',
         frame: 'f4f3ee',
-        rows: { "2": { h: 0.6, w: 1.1 } }
+        rows: { "2": { h: 0.6, w: 1.1 } },
+        shutters: { color: 'e6e5e0', kind: 'louvre' }
       },
       cornice: 'classical',
       corniceColor: 'f4f3ee',

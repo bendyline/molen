@@ -10,7 +10,7 @@ export const site = {
   anchor: [-79.74542847,36.47202339],
   heading: -84.39073,
   description: 'Mebane\'s Bridge: three open-spandrel concrete arches, each of two ribs with slender posts, under a narrow slab with low curbs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -154,7 +154,8 @@ const design = {
     { t: 'box', at: [50.4,-17,0], size: [2.8,8,7.2], deg: 0, color: '7b705f' },
     { t: 'box', at: [50.4,-0.9,0], size: [1,0.6,5.6], deg: 0, color: 'a2937a' }
   ],
-  bury: 0.9
+  bury: 0.9,
+  raise: { by: [0.5, -0.026658, 0], foot: -17, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

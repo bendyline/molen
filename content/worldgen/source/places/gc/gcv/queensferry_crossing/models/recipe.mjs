@@ -10,7 +10,7 @@ export const site = {
   anchor: [-3.4139964,56.0027541],
   heading: -70.162,
   description: 'Queensferry Crossing over the Firth of Forth: three slender single concrete pylons in the middle of a wide steel box deck, pale stay fans that cross in the two main spans, wind screens along both edges and V-shaped approach piers. The central pylon stands on Beamer Rock; pylon sections, stay count and pier spacing are estimates.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -1814,7 +1814,8 @@ const design = {
       near: 3
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1.15, 0.000259, -0.000002], foot: -37, top: -5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

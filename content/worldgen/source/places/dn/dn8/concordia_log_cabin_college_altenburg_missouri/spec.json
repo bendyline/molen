@@ -10,7 +10,7 @@
     "longitude": -89.6025,
     "latitude": 37.6286
   },
-  "visualBrief": "The 1839 log cabin college of the Saxon Lutherans, dark squared logs with pale chinking, standing under an open protective pavilion with a hip roof and small white gables.",
+  "visualBrief": "The 1839 log cabin college of the Saxon Lutherans in Altenburg, dark squared logs with pale chinking, under an open protective pavilion with a hip roof and small white gables, with a second lower open pavilion beside it.",
   "referencePages": [
     "https://qualla.com/a/concordia-log-cabin-college-altenburg-missouri-wp",
     "https://commons.wikimedia.org/wiki/File:Concordia_Lutheran_College_Cabin,_Altenburg,_Missouri.jpg",
@@ -98,7 +98,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.5,
+    "errorMeters": 1.72,
     "module": "content/worldgen/source/places/dn/dn8/concordia_log_cabin_college_altenburg_missouri/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -357,34 +357,34 @@
     }
   },
   "limitations": [
-    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
+    "Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -7,
-      -0.8999999761581421,
+      -16.200000762939453,
+      -1.1691666841506958,
       -6.199999809265137
     ],
     "max": [
       7,
-      7.699999809265137,
-      6.25
+      7.755833148956299,
+      6.599999904632568
     ]
   },
   "size": [
-    14,
-    8.599999785423279,
-    12.449999809265137
+    23.200000762939453,
+    8.924999833106995,
+    12.799999713897705
   ],
   "mesh": {
-    "triangles": 1242,
-    "vertices": 2498,
-    "materials": 6,
-    "bytes": 108592,
-    "sha256": "sha256:899e84247701a9bff95920b44d14e8264a93f8b562f06f82dc9e17446e2b9849"
+    "triangles": 1552,
+    "vertices": 3122,
+    "materials": 7,
+    "bytes": 135256,
+    "sha256": "sha256:0040b8bd3610f9c3ddc1a1300462d489d28818e5a2b31388641161955363ed5f"
   },
   "sharedSurfaces": [
     {
@@ -398,7 +398,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -408,7 +413,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -422,42 +427,42 @@
     {
       "name": "overview",
       "position": [
-        9.58,
-        7.74,
-        18.05
+        8.52,
+        9.23,
+        24.87
       ],
       "lookAt": [
-        0,
-        3.4,
-        0.02
+        -4.6,
+        3.29,
+        0.2
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -2.22,
-        6.57,
-        19.92
+        -7.74,
+        7.78,
+        28.34
       ],
       "lookAt": [
-        0,
-        3.4,
-        0.02
+        -4.6,
+        3.29,
+        0.2
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        14.07,
-        23.53,
-        11.45
+        14.01,
+        29.92,
+        15.32
       ],
       "lookAt": [
-        0,
-        3.4,
-        0.02
+        -4.6,
+        3.29,
+        0.2
       ],
       "fov": 50
     }
@@ -467,9 +472,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        0,
-        3.4,
-        0.02499999999999991
+        -4.6,
+        3.2933333333333334,
+        0.19999999999999973
       ]
     },
     "cameraYaw": 0.2886921905584123

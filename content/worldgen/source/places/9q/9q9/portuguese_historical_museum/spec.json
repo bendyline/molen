@@ -10,7 +10,7 @@
     "longitude": -121.85826029,
     "latitude": 37.31953578
   },
-  "visualBrief": "The Portuguese Historical Museum in San Jose's History Park, built as an imperio or Holy Ghost chapel: a white weatherboard house with its gable to the front, teal window frames with pointed pediments, a recessed red doorway, a small round window in the gable and the Portuguese name on a white plaque.",
+  "visualBrief": "The Portuguese Historical Museum in San Jose’s History Park, a copy of an old imperio chapel: a pale weatherboard hall with its gable to the front, green trim, a round window, pointed window hoods, a red doorway at the head of a stair and a white octagonal pavilion with an arched upper gallery on each side.",
   "referencePages": [
     "https://qualla.com/a/portuguese-historical-museum-wp",
     "https://www.openstreetmap.org/way/28503226",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.08,
+    "errorMeters": 2.39,
     "module": "content/worldgen/source/places/9q/9q9/portuguese_historical_museum/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.5
+        "errorMeters": 0.77
       },
       "street": {
         "export": "street",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.15
+        "errorMeters": 0.19
       },
       "closeup": {
         "export": "closeup",
@@ -365,32 +365,37 @@
   },
   "actualBounds": {
     "min": [
-      -6.93665885925293,
+      -6.936990737915039,
       -0.8999999761581421,
-      -5.980045318603516
+      -11.800000190734863
     ],
     "max": [
-      8.968911170959473,
-      9.800000190734863,
-      6.099933624267578
+      15.329999923706055,
+      9.962891578674316,
+      12.800000190734863
     ]
   },
   "size": [
-    15.905570030212402,
-    10.700000166893005,
-    12.079978942871094
+    22.266990661621094,
+    10.862891554832458,
+    24.600000381469727
   ],
   "mesh": {
-    "triangles": 2582,
-    "vertices": 5194,
+    "triangles": 14245,
+    "vertices": 28533,
     "materials": 7,
-    "bytes": 222232,
-    "sha256": "sha256:e922b1ff7ab73e5bdd6097639f41526043da146a3b46302e8489a434933b98d4"
+    "bytes": 1202400,
+    "sha256": "sha256:c6206de3ef241d310c04359ba3e9c5c3a1d29dc6ae527bc987118707eb1d5b92"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -400,11 +405,6 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.stucco",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -428,42 +428,42 @@
     {
       "name": "overview",
       "position": [
-        21.64,
-        8.5,
-        -10
+        36.06,
+        10.15,
+        -15.04
       ],
       "lookAt": [
-        1.02,
-        4.45,
-        0.06
+        4.2,
+        4.53,
+        0.5
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        23.46,
-        8.04,
-        3.37
+        39.27,
+        10.15,
+        5.67
       ],
       "lookAt": [
-        1.02,
-        4.45,
-        0.06
+        4.2,
+        4.53,
+        0.5
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        14.22,
-        26.77,
-        -15.09
+        23.82,
+        37.7,
+        -22.01
       ],
       "lookAt": [
-        1.02,
-        4.45,
-        0.06
+        4.2,
+        4.53,
+        0.5
       ],
       "fov": 50
     }
@@ -473,9 +473,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        1.0161260084063026,
-        4.45,
-        0.05994410472603695
+        4.19650472186304,
+        4.531445800088969,
+        0.5
       ]
     },
     "cameraYaw": 1.8245819323134225

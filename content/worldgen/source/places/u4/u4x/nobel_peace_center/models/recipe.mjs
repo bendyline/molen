@@ -275,8 +275,8 @@ const design = {
     { t: 'steps', mass: 0, edge: 1, n: 3, w: 9.6, h: 0.45, out: 1.4 },
     { t: 'relief', near: 1, mass: 1, edge: 7, w: 1.5, y: 3.6, h: 8, d: 0.16, color: 'c9d8e2' },
     { t: 'relief', near: 1, mass: 2, edge: 0, w: 1.5, y: 3.6, h: 8, d: 0.16, color: '5f8fb8' },
-    { t: 'finial', at: [9.6,20.9,16.7], h: 1.8, kind: 'spire', color: '3a3d42' },
-    { t: 'finial', at: [19.1,20.9,3.2], h: 1.8, kind: 'spire', color: '3a3d42' }
+    { t: 'finial', at: [9.6,18.55,16.7], h: 1.8, kind: 'spire', color: '3a3d42' },
+    { t: 'finial', at: [19.1,18.55,3.2], h: 1.8, kind: 'spire', color: '3a3d42' }
   ],
   bury: 0.9
 };

@@ -1,6 +1,6 @@
 # Barrett Dam
 
-Barrett: a plain curved concrete arch, warm grey, in a rocky gorge, with a small outlet tower on the lake side. The one photograph of this dam is a distant hazy view; color, face profile and tower are estimated.
+Barrett Dam on Cottonwood Creek, southern California: a curved concrete gravity dam about 227 meters along the crest in a rocky gorge, its broad pale face stepping down to the brush, with a round intake tower under a low pointed roof on the lake side.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

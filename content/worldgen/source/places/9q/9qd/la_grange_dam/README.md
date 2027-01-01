@@ -1,6 +1,6 @@
 # La Grange Dam
 
-La Grange: a short curved masonry overflow dam in a narrow canyon, water sliding over its whole middle. No photograph shows the dam: form and colors are estimated from the records and the mapped crest.
+La Grange Dam on the Tuolumne River, finished in 1893: a curved masonry overflow dam about 95 meters along the crest across a narrow rocky canyon, its broad stained face sloping to a pool.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

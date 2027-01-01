@@ -61,11 +61,31 @@ const design = {
         surround: 'none',
         sill: false,
         frame: '3f4a40',
-        rows: { "0": { skip: [2,7,12,17,22,27,32,37,42,47,52,57,62,67,72] } }
+        rows: { "0": { skip: [2,7,12,17,22,27,32,37,42,47,52,57,62,67,72], shutters: { color: '7a2a24', kind: 'panel' } } }
       },
       faces: {
-        "1": { style: 'cottage', n: 2, w: 1, h: 0.52, lights: [2,3], surround: 'none', sill: false, frame: '3f4a40' },
-        "3": { style: 'cottage', n: 2, w: 1, h: 0.52, lights: [2,3], surround: 'none', sill: false, frame: '3f4a40' }
+        "1": {
+          style: 'cottage',
+          n: 2,
+          w: 1,
+          h: 0.52,
+          lights: [2,3],
+          surround: 'none',
+          sill: false,
+          frame: '3f4a40',
+          rows: { "0": { shutters: { color: '7a2a24', kind: 'panel' } } }
+        },
+        "3": {
+          style: 'cottage',
+          n: 2,
+          w: 1,
+          h: 0.52,
+          lights: [2,3],
+          surround: 'none',
+          sill: false,
+          frame: '3f4a40',
+          rows: { "0": { shutters: { color: '7a2a24', kind: 'panel' } } }
+        }
       },
       cornice: 'simple',
       corniceColor: 'd9c9a4',
@@ -86,11 +106,31 @@ const design = {
         surround: 'none',
         sill: false,
         frame: '3f4a40',
-        rows: { "0": { skip: [2,7,12,17,22,27,32,37,42,47,52,57,62,67,72] } }
+        rows: { "0": { skip: [2,7,12,17,22,27,32,37,42,47,52,57,62,67,72], shutters: { color: '7a2a24', kind: 'panel' } } }
       },
       faces: {
-        "1": { style: 'cottage', n: 2, w: 1, h: 0.52, lights: [2,3], surround: 'none', sill: false, frame: '3f4a40' },
-        "3": { style: 'cottage', n: 2, w: 1, h: 0.52, lights: [2,3], surround: 'none', sill: false, frame: '3f4a40' }
+        "1": {
+          style: 'cottage',
+          n: 2,
+          w: 1,
+          h: 0.52,
+          lights: [2,3],
+          surround: 'none',
+          sill: false,
+          frame: '3f4a40',
+          rows: { "0": { shutters: { color: '7a2a24', kind: 'panel' } } }
+        },
+        "3": {
+          style: 'cottage',
+          n: 2,
+          w: 1,
+          h: 0.52,
+          lights: [2,3],
+          surround: 'none',
+          sill: false,
+          frame: '3f4a40',
+          rows: { "0": { shutters: { color: '7a2a24', kind: 'panel' } } }
+        }
       },
       cornice: 'simple',
       corniceColor: 'd9c9a4',
@@ -112,11 +152,31 @@ const design = {
         surround: 'none',
         sill: false,
         frame: '3f4a40',
-        rows: { "0": { skip: [2,7,12,17,22,27,32,37,42,47,52,57,62,67,72] } }
+        rows: { "0": { skip: [2,7,12,17,22,27,32,37,42,47,52,57,62,67,72], shutters: { color: '7a2a24', kind: 'panel' } } }
       },
       faces: {
-        "1": { style: 'cottage', n: 2, w: 1, h: 0.52, lights: [2,3], surround: 'none', sill: false, frame: '3f4a40' },
-        "3": { style: 'cottage', n: 2, w: 1, h: 0.52, lights: [2,3], surround: 'none', sill: false, frame: '3f4a40' }
+        "1": {
+          style: 'cottage',
+          n: 2,
+          w: 1,
+          h: 0.52,
+          lights: [2,3],
+          surround: 'none',
+          sill: false,
+          frame: '3f4a40',
+          rows: { "0": { shutters: { color: '7a2a24', kind: 'panel' } } }
+        },
+        "3": {
+          style: 'cottage',
+          n: 2,
+          w: 1,
+          h: 0.52,
+          lights: [2,3],
+          surround: 'none',
+          sill: false,
+          frame: '3f4a40',
+          rows: { "0": { shutters: { color: '7a2a24', kind: 'panel' } } }
+        }
       },
       cornice: 'simple',
       corniceColor: 'd9c9a4',
@@ -138,11 +198,31 @@ const design = {
         surround: 'none',
         sill: false,
         frame: '3f4a40',
-        rows: { "0": { skip: [2,7,12,17,22,27,32,37,42,47,52,57,62,67,72] } }
+        rows: { "0": { skip: [2,7,12,17,22,27,32,37,42,47,52,57,62,67,72], shutters: { color: '7a2a24', kind: 'panel' } } }
       },
       faces: {
-        "1": { style: 'cottage', n: 2, w: 1, h: 0.52, lights: [2,3], surround: 'none', sill: false, frame: '3f4a40' },
-        "3": { style: 'cottage', n: 2, w: 1, h: 0.52, lights: [2,3], surround: 'none', sill: false, frame: '3f4a40' }
+        "1": {
+          style: 'cottage',
+          n: 2,
+          w: 1,
+          h: 0.52,
+          lights: [2,3],
+          surround: 'none',
+          sill: false,
+          frame: '3f4a40',
+          rows: { "0": { shutters: { color: '7a2a24', kind: 'panel' } } }
+        },
+        "3": {
+          style: 'cottage',
+          n: 2,
+          w: 1,
+          h: 0.52,
+          lights: [2,3],
+          surround: 'none',
+          sill: false,
+          frame: '3f4a40',
+          rows: { "0": { shutters: { color: '7a2a24', kind: 'panel' } } }
+        }
       },
       cornice: 'simple',
       corniceColor: 'd9c9a4',

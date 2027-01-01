@@ -10,7 +10,7 @@
     "longitude": 28.98820965,
     "latitude": 41.04790915
   },
-  "visualBrief": "The Harbiye Military Museum in Istanbul, in the long ranges of the former War Academy: three storeys of pale ochre render with tall windows, red tile roofs round several courts, and old cannon and the museum sign in the garden before the north end.",
+  "visualBrief": "The Harbiye Military Museum in Istanbul, in the long ranges of the former War Academy: pale cream stone with two tall storeys of round-arched windows over a basement, a central pedimented bay with a two-storey columned porch and a stair with a red carpet, low red tile roofs round several courts, and a fountain and old cannon in the gardens.",
   "referencePages": [
     "https://qualla.com/a/istanbul-military-museum-wp",
     "https://www.openstreetmap.org/relation/2994886",
@@ -64,7 +64,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_limestone",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.59,
+    "errorMeters": 2.29,
     "module": "content/worldgen/source/places/sx/sxk/istanbul_military_museum/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -150,7 +150,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 1.11
+        "errorMeters": 1.2
       },
       "street": {
         "export": "street",
@@ -234,7 +234,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.4
+        "errorMeters": 0.16
       },
       "closeup": {
         "export": "closeup",
@@ -318,7 +318,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -371,21 +371,21 @@
     ],
     "max": [
       120.39520263671875,
-      20.717418670654297,
-      44.00703430175781
+      18.399377822875977,
+      67.5999984741211
     ]
   },
   "size": [
     240.64520263671875,
-    21.61741864681244,
-    92.20703506469727
+    19.29937779903412,
+    115.79999923706055
   ],
   "mesh": {
-    "triangles": 60922,
-    "vertices": 121900,
-    "materials": 7,
-    "bytes": 5123728,
-    "sha256": "sha256:822cf387ffa6fa98c1ab9f96c0d8cf314c10bd47e5f200e439db09f01e08b46d"
+    "triangles": 26696,
+    "vertices": 53454,
+    "materials": 8,
+    "bytes": 2249408,
+    "sha256": "sha256:a1d6360e98b9135b1cdecbfee2d94a2181a57e80cffdf7e446bd90f6627c4b37"
   },
   "sharedSurfaces": [
     {
@@ -394,12 +394,17 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -409,7 +414,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     },
@@ -428,42 +433,42 @@
     {
       "name": "overview",
       "position": [
-        108.64,
-        143.42,
-        202.09
+        114.63,
+        68.62,
+        267
       ],
       "lookAt": [
         0.07,
-        9.91,
-        -2.1
+        8.75,
+        9.7
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -30.51,
-        53.52,
-        271.55
+        -51.33,
+        53.94,
+        290.38
       ],
       "lookAt": [
         0.07,
-        9.91,
-        -2.1
+        8.75,
+        9.7
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        155.34,
-        232.06,
-        124
+        150.31,
+        237.21,
+        150.2
       ],
       "lookAt": [
         0.07,
-        9.91,
-        -2.1
+        8.75,
+        9.7
       ],
       "fov": 50
     }
@@ -474,10 +479,10 @@
     "focus": {
       "center": [
         0.07260072756654523,
-        9.908709363557728,
-        -2.096483765460473
+        8.749688693029091,
+        9.699999999999996
       ]
     },
-    "cameraYaw": 0.2886921905584123
+    "cameraYaw": 0.21887902047863905
   }
 }

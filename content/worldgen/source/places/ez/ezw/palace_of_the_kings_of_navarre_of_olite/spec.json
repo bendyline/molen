@@ -101,7 +101,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.86,
+    "errorMeters": 1.84,
     "module": "content/worldgen/source/places/ez/ezw/palace_of_the_kings_of_navarre_of_olite/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -187,7 +187,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.95
+        "errorMeters": 0.94
       },
       "street": {
         "export": "street",
@@ -367,32 +367,37 @@
   },
   "actualBounds": {
     "min": [
-      -47.84822082519531,
+      -47.90700912475586,
       -5.008056640625,
       -32.50040817260742
     ],
     "max": [
       48.42966079711914,
       40.165523529052734,
-      32.87839889526367
+      32.9069709777832
     ]
   },
   "size": [
-    96.27788162231445,
+    96.336669921875,
     45.173580169677734,
-    65.3788070678711
+    65.40737915039062
   ],
   "mesh": {
-    "triangles": 32984,
-    "vertices": 66908,
-    "materials": 7,
-    "bytes": 2808788,
-    "sha256": "sha256:3e55f09812713902675478ba2e4589163904a3069eb93e69432c634ab25c81f4"
+    "triangles": 47224,
+    "vertices": 95348,
+    "materials": 9,
+    "bytes": 4004412,
+    "sha256": "sha256:7174868dc38b58a02b57b0a35ddd79b1d5743cb65160e4af90f677b823738c01"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -406,7 +411,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -416,7 +426,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -430,42 +440,42 @@
     {
       "name": "overview",
       "position": [
-        89.74,
-        37.27,
-        -86.19
+        89.76,
+        37.28,
+        -86.22
       ],
       "lookAt": [
-        0.29,
+        0.26,
         17.58,
-        0.19
+        0.2
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        122.89,
-        37.27,
-        -20.6
+        122.93,
+        37.28,
+        -20.59
       ],
       "lookAt": [
-        0.29,
+        0.26,
         17.58,
-        0.19
+        0.2
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        42.77,
-        137.93,
-        -99.5
+        42.76,
+        137.98,
+        -99.53
       ],
       "lookAt": [
-        0.29,
+        0.26,
         17.58,
-        0.19
+        0.2
       ],
       "fov": 50
     }
@@ -475,9 +485,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.29071998817836686,
+        0.2613269357156689,
         17.578732548984938,
-        0.1889953237702926
+        0.20328039014631472
       ]
     },
     "cameraYaw": 2.138741197672401

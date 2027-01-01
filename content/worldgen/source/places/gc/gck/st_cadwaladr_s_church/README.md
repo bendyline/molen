@@ -1,6 +1,6 @@
 # St Cadwaladr's Church
 
-St Cadwaladr's Church at Llangadwaladr on Anglesey: a small low grey stone church with a nave, a chancel and two gabled side chapels under slate roofs, large traceried windows in the chapel and east gables with small pinnacles, a south porch and a bellcote on the west gable.
+St Cadwaladr’s Church at Llangadwaladr on Anglesey: a long low medieval church of gray rubble stone under slate, with a bellcote of three openings on the west gable, a gabled south porch and the Bodowen chapel with its large traceried window.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -42,7 +42,16 @@ const design = {
       h: 5.6,
       floors: 2,
       slot: 'wall2',
-      face: { style: 'georgian', bay: 2.7, w: 1, h: 0.58, lights: [3,4], frame: 'f4f4f2', surround: 'flat' },
+      face: {
+        style: 'georgian',
+        bay: 2.7,
+        w: 1,
+        h: 0.58,
+        lights: [3,4],
+        frame: 'f4f4f2',
+        surround: 'flat',
+        shutters: { color: '24272b', kind: 'louvre' }
+      },
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 32, over: 0.35 }
     }

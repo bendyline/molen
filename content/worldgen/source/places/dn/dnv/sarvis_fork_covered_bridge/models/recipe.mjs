@@ -10,7 +10,7 @@ export const site = {
   anchor: [-81.6446386,38.92145],
   heading: 43.727,
   description: 'A one-lane covered bridge in faded red with vertical boards. The low roof reaches far over the side walls, and the wide flat portal shows the timber trusses inside.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -75,7 +75,8 @@ const design = {
       at: [[-16.04,4.55,0,0.08,0.4,0.5],[16.04,4.55,0,0.08,0.4,0.5]]
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [2.45, 0.028125, 0], foot: -9, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

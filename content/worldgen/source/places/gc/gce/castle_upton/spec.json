@@ -10,7 +10,7 @@
     "longitude": -6.0968302,
     "latitude": 54.7050959
   },
-  "visualBrief": "Castle Upton, Templepatrick: a grey castellated house with broad round towers at its corners, a lower slate roof between them, clustered tall square chimneys and service wings round a small yard.",
+  "visualBrief": "Castle Upton at Templepatrick: a tawny stone castle with a tall slim battlemented tower and its stair turret, a two-storey crenellated range with mullioned windows, a three-storey block under a hipped slate roof and broad creeper-covered round towers.",
   "referencePages": [
     "https://qualla.com/a/castle-upton-wp",
     "https://www.openstreetmap.org/relation/18195569",
@@ -22,7 +22,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stucco",
+        "graph": "stone_drywall",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.88,
+    "errorMeters": 2.04,
     "module": "content/worldgen/source/places/gc/gce/castle_upton/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -108,7 +108,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -185,14 +185,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.67
+        "errorMeters": 0.79
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -269,14 +269,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.1
+        "errorMeters": 0.18
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_drywall",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -365,32 +365,37 @@
   },
   "actualBounds": {
     "min": [
-      -9.904627799987793,
-      -2.0984318256378174,
-      -24.463539123535156
+      -9.414261817932129,
+      -1.177303671836853,
+      -24.43982696533203
     ],
     "max": [
-      31.558691024780273,
-      19.199785232543945,
-      13.726872444152832
+      31.704437255859375,
+      20.17940330505371,
+      14.354623794555664
     ]
   },
   "size": [
-    41.463318824768066,
-    21.298217058181763,
-    38.19041156768799
+    41.118699073791504,
+    21.356706976890564,
+    38.794450759887695
   ],
   "mesh": {
-    "triangles": 18252,
-    "vertices": 39194,
-    "materials": 7,
-    "bytes": 1634260,
-    "sha256": "sha256:25b8b26b4b797bca0c68ae6c7a861b30f8b6626283d33a6d255c560310478017"
+    "triangles": 20814,
+    "vertices": 42634,
+    "materials": 8,
+    "bytes": 1789316,
+    "sha256": "sha256:76a3acfd48d7a5dfc7a3ae618b72f9144d2824d5f58b7f3de2040609a2171d91"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -399,7 +404,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -428,42 +433,42 @@
     {
       "name": "overview",
       "position": [
-        -7.8,
-        29.31,
-        51.97
+        -26.77,
+        24.21,
+        40.14
       ],
       "lookAt": [
-        10.83,
-        8.55,
-        -5.37
+        11.15,
+        9.5,
+        -5.04
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -36.88,
-        18.09,
-        31.4
+        -47.03,
+        19.07,
+        11.22
       ],
       "lookAt": [
-        10.83,
-        8.55,
-        -5.37
+        11.15,
+        9.5,
+        -5.04
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        15.3,
-        66.52,
-        46.63
+        -4.23,
+        67.63,
+        44.99
       ],
       "lookAt": [
-        10.83,
-        8.55,
-        -5.37
+        11.15,
+        9.5,
+        -5.04
       ],
       "fov": 50
     }
@@ -473,11 +478,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        10.827031577421582,
-        8.550677071977134,
-        -5.36833328891932
+        11.145087589122408,
+        9.501049569045913,
+        -5.042601716115523
       ]
     },
-    "cameraYaw": -0.5141592653589793
+    "cameraYaw": -0.8981317007977319
   }
 }

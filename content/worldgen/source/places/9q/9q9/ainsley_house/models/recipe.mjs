@@ -26,7 +26,7 @@ const design = {
       of: { rect: [0.10000000000000009,2.3,15.8,12.6,0] },
       h: 5.4,
       floors: 2,
-      face: { style: 'cottage', bay: 4, w: 1.5, h: 0.5 },
+      face: { style: 'cottage', bay: 4, w: 1.5, h: 0.5, shutters: { color: '5e4230', kind: 'louvre' } },
       faces: { "0": 'blank' },
       roof: { type: 'hip', pitch: 40, over: 0.7 }
     },
@@ -34,21 +34,21 @@ const design = {
       of: { rect: [0.5,-5.65,5.2,7.300000000000001,0] },
       h: 5.2,
       floors: 2,
-      face: { style: 'cottage', bay: 2.8, w: 1.2 },
+      face: { style: 'cottage', bay: 2.8, w: 1.2, shutters: { color: '5e4230', kind: 'louvre' } },
       roof: { type: 'hip', pitch: 40, over: 0.6 }
     },
     {
       of: { rect: [-9,4.4,2.8000000000000007,6.8,0] },
       h: 2.9,
       floors: 1,
-      face: { style: 'cottage', bay: 2.6, w: 1.6, h: 0.55 },
+      face: { style: 'cottage', bay: 2.6, w: 1.6, h: 0.55, shutters: { color: '5e4230', kind: 'louvre' } },
       roof: { type: 'hip', pitch: 36, over: 0.5 }
     },
     {
       of: { rect: [9.05,2.1,3.299999999999999,11.8,0] },
       h: 3.3,
       floors: 1,
-      face: { style: 'cottage', bay: 3, w: 1.8, h: 0.55 },
+      face: { style: 'cottage', bay: 3, w: 1.8, h: 0.55, shutters: { color: '5e4230', kind: 'louvre' } },
       roof: { type: 'gable', pitch: 54, dir: 90, over: 0.5, gableColor: 'd8ae6c' }
     }
   ],

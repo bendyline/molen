@@ -1,6 +1,6 @@
 # McPhaul Suspension Bridge
 
-McPhaul Suspension Bridge: two dark X-braced steel towers, long cables and a rusty pony truss over a dry river channel.
+McPhaul Suspension Bridge: two dark X-braced steel towers, long cables and a rusty pony truss over a dry river channel. The places of the towers are read from an open aerial photograph.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

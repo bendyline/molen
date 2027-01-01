@@ -10,7 +10,7 @@
     "longitude": -74.51161248,
     "latitude": 39.32083587
   },
-  "visualBrief": "Lucy the Elephant in Margate City, a building of 1882 about six storeys tall in the shape of a grey tin-skinned elephant, with round eyes, white tusks, a red and gold saddle cloth and an open howdah with a double gabled roof on her back.",
+  "visualBrief": "Lucy the Elephant in Margate City, a building of 1882 about six storeys tall in the shape of a tin-skinned gray elephant, with white tusks in gilded sleeves, her trunk in a round tub, a red blanket and orange saddle, and a howdah with a double arched roof on her back.",
   "referencePages": [
     "https://qualla.com/a/lucy-the-elephant-wp",
     "https://www.openstreetmap.org/way/1352096419",
@@ -64,7 +64,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "brick",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.56,
+    "errorMeters": 2.15,
     "module": "content/worldgen/source/places/dq/dqg/lucy_the_elephant/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -150,7 +150,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "brick",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.66
+        "errorMeters": 0.85
       },
       "street": {
         "export": "street",
@@ -234,7 +234,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "brick",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.22
+        "errorMeters": 0.19
       },
       "closeup": {
         "export": "closeup",
@@ -318,7 +318,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "brick",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -5.890736103057861,
-      -1.2491244077682495,
-      -5.674794673919678
+      -6.280844211578369,
+      -0.30000001192092896,
+      -5.482357978820801
     ],
     "max": [
-      10.665497779846191,
-      19.799999237060547,
-      8.271561622619629
+      10.645162582397461,
+      19.700000762939453,
+      8.509329795837402
     ]
   },
   "size": [
-    16.556233882904053,
-    21.049123644828796,
-    13.946356296539307
+    16.92600679397583,
+    20.000000774860382,
+    13.991687774658203
   ],
   "mesh": {
-    "triangles": 24332,
-    "vertices": 71944,
-    "materials": 4,
-    "bytes": 2884872,
-    "sha256": "sha256:8bccc442953ff88720222b271be14ec205ff3e48497926ecafd746aa1be0495d"
+    "triangles": 28205,
+    "vertices": 80555,
+    "materials": 7,
+    "bytes": 3242732,
+    "sha256": "sha256:2c0f3575e9d9762be4a1b4856d2c510f85a9efa62a59437e6d4292262ca49cdd"
   },
   "sharedSurfaces": [
     {
@@ -404,8 +404,23 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.storefront",
+      "slot": "window",
       "uv": "repeats"
     }
   ],
@@ -413,42 +428,42 @@
     {
       "name": "overview",
       "position": [
-        9.57,
-        13.52,
-        35.1
+        9.16,
+        13.82,
+        34.32
       ],
       "lookAt": [
-        2.39,
-        9.28,
-        1.3
+        2.18,
+        9.7,
+        1.51
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -10.97,
-        14.83,
-        33.73
+        -10.79,
+        15.1,
+        33.03
       ],
       "lookAt": [
-        2.39,
-        9.28,
-        1.3
+        2.18,
+        9.7,
+        1.51
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        17.61,
-        38.81,
-        23.11
+        17.23,
+        38.9,
+        23.07
       ],
       "lookAt": [
-        2.39,
-        9.28,
-        1.3
+        2.18,
+        9.7,
+        1.51
       ],
       "fov": 50
     }
@@ -458,9 +473,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        2.3873806938311297,
-        9.275437774244605,
-        1.2983837412032764
+        2.182159117392757,
+        9.7,
+        1.5134861087273639
       ]
     },
     "cameraYaw": 0.00943951023931952

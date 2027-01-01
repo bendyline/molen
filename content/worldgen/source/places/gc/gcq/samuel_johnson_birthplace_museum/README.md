@@ -1,6 +1,6 @@
 # Samuel Johnson Birthplace Museum
 
-The house on the corner of Breadmarket Street in Lichfield where Samuel Johnson was born in 1709: three plastered storeys whose two upper floors stand forward over the pavement on columns, under a steep hipped roof.
+The house on the corner of Breadmarket Street in Lichfield where Samuel Johnson was born in 1709: cream plastered walls, two upper floors with five and two sash windows that stand forward over the pavement on columns, and a steep dark tiled roof with a tall chimney.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

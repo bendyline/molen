@@ -32,7 +32,7 @@ const design = {
   tone: {
     wall: 'e9e3d6',
     wall2: '8f6f55',
-    roof: '9db0a6',
+    roof: '8aa58d',
     trim: '8f6f55',
     base: 'b3ada0',
     glass: '4a3a30',

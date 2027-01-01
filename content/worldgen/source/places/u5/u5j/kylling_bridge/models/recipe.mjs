@@ -10,7 +10,7 @@ export const site = {
   anchor: [8.05958967,62.33811695],
   heading: -16.77122,
   description: 'Kylling Bridge: one great granite arch over the Rauma gorge with rows of small arched openings in its spandrels and a larger arch at each end.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -92,7 +92,8 @@ const design = {
       parapet: { style: 'rail', h: 1.1, bars: [0.55,1], every: 2.4, color: '3f4140' }
     }
   ],
-  bury: 0.9
+  bury: 0.9,
+  raise: { by: [3.2, -0.010493, 0], foot: -24, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

@@ -10,7 +10,7 @@
     "longitude": -2.42949,
     "latitude": 50.5385
   },
-  "visualBrief": "The ruin of a small five-sided keep of Portland stone on a rock above Church Ope Cove. The west wall stands almost to its full height; the seaward sides are broken down.",
+  "visualBrief": "The ruined five-sided keep of Rufus Castle on its rock of Portland stone above Church Ope Cove. The road to the cove passes under a small stone arch at the foot of the rock.",
   "referencePages": [
     "https://qualla.com/a/rufus-castle-wp",
     "https://commons.wikimedia.org/wiki/File:Rufus_from_west.jpg",
@@ -39,9 +39,9 @@
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "gravel",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -63,7 +63,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_limestone_weathered",
+        "graph": "stone_limestone_raw",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -98,7 +98,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1,
+    "errorMeters": 2.56,
     "module": "content/worldgen/source/places/gb/gby/rufus_castle/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -125,9 +125,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -149,7 +149,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_limestone_weathered",
+            "graph": "stone_limestone_raw",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -184,7 +184,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.55
+        "errorMeters": 0.84
       },
       "street": {
         "export": "street",
@@ -209,9 +209,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -233,7 +233,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_limestone_weathered",
+            "graph": "stone_limestone_raw",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -268,7 +268,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.22
+        "errorMeters": 0.32
       },
       "closeup": {
         "export": "closeup",
@@ -293,9 +293,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -317,7 +317,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_limestone_weathered",
+            "graph": "stone_limestone_raw",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -364,27 +364,27 @@
   },
   "actualBounds": {
     "min": [
-      -6.333943843841553,
-      -5.400000095367432,
-      -6.549545764923096
+      -22.096708297729492,
+      -15.399999618530273,
+      -22.27465057373047
     ],
     "max": [
-      6.294067859649658,
-      9.22390365600586,
-      8.641894340515137
+      12.632633209228516,
+      15.84292984008789,
+      11.436046600341797
     ]
   },
   "size": [
-    12.628011703491211,
-    14.623903751373291,
-    15.191440105438232
+    34.72934150695801,
+    31.242929458618164,
+    33.710697174072266
   ],
   "mesh": {
-    "triangles": 603,
-    "vertices": 1209,
-    "materials": 3,
-    "bytes": 53196,
-    "sha256": "sha256:e6ee012c9c31866e2b924af8fd2445b0aa4f74b2fd2aa1090e196f37c8b1d849"
+    "triangles": 48926,
+    "vertices": 145118,
+    "materials": 5,
+    "bytes": 5814780,
+    "sha256": "sha256:3f5659279f97659cb012cefbb1483c230bf1e4e78a49e3dcba565ae7fa6c8f00"
   },
   "sharedSurfaces": [
     {
@@ -398,8 +398,18 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
-      "slot": "window",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -407,42 +417,42 @@
     {
       "name": "overview",
       "position": [
-        -25.13,
-        5.15,
-        9.2
+        47.2,
+        6.4,
+        -33.03
       ],
       "lookAt": [
-        -0.02,
-        1.91,
-        1.05
+        -4.73,
+        0.22,
+        -5.42
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -25.85,
-        6.18,
-        -6.55
+        55.77,
+        9.86,
+        1.34
       ],
       "lookAt": [
-        -0.02,
-        1.91,
-        1.05
+        -4.73,
+        0.22,
+        -5.42
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -16.6,
-        26.27,
-        15.41
+        27.68,
+        57.32,
+        -45.33
       ],
       "lookAt": [
-        -0.02,
-        1.91,
-        1.05
+        -4.73,
+        0.22,
+        -5.42
       ],
       "fov": 50
     }
@@ -452,11 +462,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.01993790896274872,
-        1.911951895109965,
-        1.0461739923488085
+        -4.732037334493287,
+        0.22146483602227196,
+        -5.41930222524922
       ]
     },
-    "cameraYaw": -1.4566370614359172
+    "cameraYaw": 1.8594885173533087
   }
 }

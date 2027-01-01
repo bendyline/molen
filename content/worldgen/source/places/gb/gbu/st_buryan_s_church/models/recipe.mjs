@@ -135,7 +135,7 @@ const design = {
     { t: 'window', at: [-7.3,-15.22], deg: 180, y: 1.2, w: 2.4, h: 3.4, head: 'pointed', frame: 'a99f8d' },
     { t: 'window', at: [3.9,-15.12], deg: 180, y: 1.2, w: 2.4, h: 3.4, head: 'pointed', frame: 'a99f8d' },
     { t: 'finial', at: [-1.7,-19.1], y: 8.2, kind: 'cross', h: 1.1 },
-    { t: 'door', at: [10.22,6.8], deg: 90, w: 1.5, h: 2.4, head: 'pointed' },
+    { t: 'door', at: [10.22,6.8], deg: -90, w: 1.5, h: 2.4, head: 'pointed' },
     {
       t: 'tower',
       at: [-1.2,15.4],

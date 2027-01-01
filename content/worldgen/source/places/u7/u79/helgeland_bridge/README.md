@@ -1,11 +1,7 @@
 # Helgeland Bridge
 
-Two tall cable fans support a slender 425 m main span with a curved southern approach.
+Helgeland Bridge: a very slim curved deck hung by two fans of pale cables from two tall diamond-shaped concrete pylons that narrow to a single mast at the top, with plain rectangular piers under the approaches. The pylons stand on the two mapped rocks, 425 m apart; pylon sections, cable count and pier places are estimates.
 
-Qualla helgeland-bridge-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u7/u79/helgeland_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=helgeland_bridge`.
-
-## Exterior revision
-
-Slender pale gray pylons, fine fans extending into the long approach, bright deck edge and dark narrow piers over water. The mapped centerline, endpoint controls and heading are retained. Member spacing, structural depths, weathering, colors and hidden surfaces are estimates based on the cited view and the existing span geometry. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u7/u79/helgeland_bridge/models/generate.mjs`, then import and rebuild runtime levels with `--ids=helgeland_bridge`.

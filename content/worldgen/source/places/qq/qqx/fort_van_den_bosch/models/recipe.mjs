@@ -53,7 +53,8 @@ const design = {
         surround: 'none',
         glass: '8f5236',
         frame: '74432e',
-        rows: { "1": { sillAt: 0.14 } }
+        rows: { "1": { sillAt: 0.14 } },
+        shutters: { color: '5e4230', kind: 'louvre' }
       },
       base: { h: 0.6, out: 0.06 },
       cornice: 'simple',
@@ -73,7 +74,8 @@ const design = {
         surround: 'none',
         glass: '8f5236',
         frame: '74432e',
-        rows: { "1": { sillAt: 0.14 } }
+        rows: { "1": { sillAt: 0.14 } },
+        shutters: { color: '5e4230', kind: 'louvre' }
       },
       base: { h: 0.6, out: 0.06 },
       cornice: 'simple',
@@ -93,7 +95,8 @@ const design = {
         surround: 'none',
         glass: '8f5236',
         frame: '74432e',
-        rows: { "1": { sillAt: 0.14 } }
+        rows: { "1": { sillAt: 0.14 } },
+        shutters: { color: '5e4230', kind: 'louvre' }
       },
       base: { h: 0.6, out: 0.06 },
       cornice: 'simple',
@@ -113,7 +116,8 @@ const design = {
         surround: 'none',
         glass: '8f5236',
         frame: '74432e',
-        rows: { "1": { sillAt: 0.14 } }
+        rows: { "1": { sillAt: 0.14 } },
+        shutters: { color: '5e4230', kind: 'louvre' }
       },
       base: { h: 0.6, out: 0.06 },
       cornice: 'simple',
@@ -133,7 +137,8 @@ const design = {
         surround: 'none',
         glass: '8f5236',
         frame: '74432e',
-        rows: { "1": { sillAt: 0.14 } }
+        rows: { "1": { sillAt: 0.14 } },
+        shutters: { color: '5e4230', kind: 'louvre' }
       },
       base: { h: 0.6, out: 0.06 },
       cornice: 'simple',
@@ -153,7 +158,8 @@ const design = {
         surround: 'none',
         glass: '8f5236',
         frame: '74432e',
-        rows: { "1": { sillAt: 0.14 } }
+        rows: { "1": { sillAt: 0.14 } },
+        shutters: { color: '5e4230', kind: 'louvre' }
       },
       base: { h: 0.6, out: 0.06 },
       cornice: 'simple',
@@ -170,7 +176,16 @@ const design = {
       of: 'plan:6',
       h: 5,
       floors: 1,
-      face: { bay: 4, w: 1.35, h: 0.46, lights: [2,1], surround: 'none', glass: '8f5236', frame: '74432e' },
+      face: {
+        bay: 4,
+        w: 1.35,
+        h: 0.46,
+        lights: [2,1],
+        surround: 'none',
+        glass: '8f5236',
+        frame: '74432e',
+        shutters: { color: '5e4230', kind: 'louvre' }
+      },
       base: { h: 0.5, out: 0.06 },
       cornice: 'simple',
       roof: { type: 'hip', pitch: 33, over: 0.7 }
@@ -179,7 +194,16 @@ const design = {
       of: 'plan:7',
       h: 4.6,
       floors: 1,
-      face: { bay: 4, w: 1.2, h: 0.46, lights: [2,1], surround: 'none', glass: '8f5236', frame: '74432e' },
+      face: {
+        bay: 4,
+        w: 1.2,
+        h: 0.46,
+        lights: [2,1],
+        surround: 'none',
+        glass: '8f5236',
+        frame: '74432e',
+        shutters: { color: '5e4230', kind: 'louvre' }
+      },
       base: { h: 0.5, out: 0.06 },
       cornice: 'simple',
       roof: { type: 'hip', pitch: 33, over: 0.6 }

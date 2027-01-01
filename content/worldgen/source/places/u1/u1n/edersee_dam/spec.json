@@ -10,7 +10,7 @@
     "longitude": 9.0588889,
     "latitude": 51.1833333
   },
-  "visualBrief": "Edersee: a sweeping curved wall of grey-brown rubble masonry with a long row of round-headed overflow arches under the walk, two stone towers with steep slate roofs and slate-roofed power stations at the foot. Arch count, tower and roof sizes are estimated.",
+  "visualBrief": "Edersee Dam in Hesse: a curved wall of grey-brown rubble stone, 400 m along the crest, with 39 round-headed overflow openings under the road, a stone gatehouse with a steep slate roof and an open hall at each end of the overflow, and the power stations and valve houses at its foot. Heights of the buildings and the pattern of the carved panels are estimated.",
   "referencePages": [
     "https://qualla.com/a/edersee-dam-wp",
     "https://en.wikipedia.org/w/index.php?oldid=1362067050",
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.62,
+    "errorMeters": 1.53,
     "module": "content/worldgen/source/places/u1/u1n/edersee_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -186,7 +186,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.5
+        "errorMeters": 0.67
       },
       "street": {
         "export": "street",
@@ -270,7 +270,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.13
+        "errorMeters": 0.17
       },
       "closeup": {
         "export": "closeup",
@@ -366,27 +366,27 @@
   },
   "actualBounds": {
     "min": [
-      -187.08349609375,
-      -15.824999809265137,
-      -53.47700119018555
+      -188.31849670410156,
+      -24.18000030517578,
+      -44.024959564208984
     ],
     "max": [
-      181.306884765625,
-      46,
-      67.23799896240234
+      183.93101501464844,
+      37.01868438720703,
+      68.3479232788086
     ]
   },
   "size": [
-    368.390380859375,
-    61.82499980926514,
-    120.71500015258789
+    372.24951171875,
+    61.19868469238281,
+    112.37288284301758
   ],
   "mesh": {
-    "triangles": 46100,
-    "vertices": 92932,
-    "materials": 5,
-    "bytes": 3902096,
-    "sha256": "sha256:0f4c1b5eccf437ffc46123c453e329cd727ceda7a115212f062e0bb7305e697d"
+    "triangles": 55822,
+    "vertices": 114652,
+    "materials": 7,
+    "bytes": 4801604,
+    "sha256": "sha256:5f218d4d5f0acd692c14cf6754a008e007fad36fdfdf8cf04245ad078c2925f0"
   },
   "sharedSurfaces": [
     {
@@ -395,12 +395,22 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -410,7 +420,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -419,42 +429,42 @@
     {
       "name": "overview",
       "position": [
-        -214.56,
-        129.62,
-        345.62
+        -99.12,
+        121.3,
+        400.91
       ],
       "lookAt": [
-        -2.89,
-        15.09,
-        6.88
+        -2.19,
+        6.42,
+        12.16
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -382.39,
-        80.69,
-        172.86
+        -312.77,
+        72.22,
+        288.12
       ],
       "lookAt": [
-        -2.89,
-        15.09,
-        6.88
+        -2.19,
+        6.42,
+        12.16
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -52.74,
-        365.84,
-        318.74
+        46.85,
+        357.77,
+        324.7
       ],
       "lookAt": [
-        -2.89,
-        15.09,
-        6.88
+        -2.19,
+        6.42,
+        12.16
       ],
       "fov": 50
     }
@@ -464,11 +474,11 @@
     "scale": 3,
     "focus": {
       "center": [
-        -2.8883040432979215,
-        15.087499999999999,
-        6.880498376341329
+        -2.1937434150565878,
+        6.4193422995207765,
+        12.161482831429296
       ]
     },
-    "cameraYaw": -0.7585053606381855
+    "cameraYaw": -0.44434609527920615
   }
 }

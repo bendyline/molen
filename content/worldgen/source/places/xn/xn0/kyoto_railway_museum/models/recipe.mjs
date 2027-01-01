@@ -1,4 +1,4 @@
-// Kyoto Railway Museum: The Kyoto Railway Museum at Umekoji: the long glazed main hall under a flat roof, the open steel shed with preserved trains beside it, and the old concrete fan roundhouse of steam locomotives around its turntable.
+// Kyoto Railway Museum: The Kyoto Railway Museum at Umekoji: the white wedge-shaped entrance with its roof rising to a sharp point over glass walls, the long glazed main hall, the open steel shed with preserved trains and the fan roundhouse around its turntable.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,7 +9,7 @@ export const site = {
   title: 'Kyoto Railway Museum',
   anchor: [135.74224143,34.98710308],
   heading: -46.109,
-  description: 'The Kyoto Railway Museum at Umekoji: the long glazed main hall under a flat roof, the open steel shed with preserved trains beside it, and the old concrete fan roundhouse of steam locomotives around its turntable.',
+  description: 'The Kyoto Railway Museum at Umekoji: the white wedge-shaped entrance with its roof rising to a sharp point over glass walls, the long glazed main hall, the open steel shed with preserved trains and the fan roundhouse around its turntable.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -70,20 +70,21 @@ const design = {
       color: 'cfccc3',
       cornice: 'simple',
       roof: { type: 'flat', parapet: 0.35, color: '7d7c76' }
+    },
+    {
+      of: { rect: [70.7,-7.2,19.6,14,0] },
+      h: 4.9,
+      y: 0.02,
+      floors: 1,
+      color: 'eef0ee',
+      face: { style: 'curtain', bay: 2.2, h: 0.92, frame: 'dfe3e2', glass: '7d96a2' },
+      faces: { "0": 'blank', "3": 'blank' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', color: 'c9ccca' }
     }
   ],
   parts: [
-    {
-      t: 'sign',
-      mass: 0,
-      edge: 4,
-      text: 'KYOTO RAILWAY\nMUSEUM',
-      h: 1.5,
-      y: 9.4,
-      color: '1f2b3a',
-      board: 'f2f2ee',
-      w: 23
-    },
     {
       t: 'sign',
       mass: 0,
@@ -95,7 +96,6 @@ const design = {
       board: 'f2f2ee',
       w: 34
     },
-    { t: 'door', mass: 0, edge: 4, w: 6, h: 3.4, color: '33424c' },
     {
       t: 'rods',
       near: 1,
@@ -674,7 +674,34 @@ const design = {
       near: 2,
       color: 'd8b95a',
       lines: [[[31.426635037574645,3.05,89.97948499508533],[31.1331907573545,3.05,89.91711148784],0.26]]
-    }
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'eef0ee',
+      faces: [
+        [[85,13.4,16],[82.6,6.3,-16],[61.7,6.6,-14],[61.7,11.2,12.5]],
+        [[85,12.5,16],[61.7,10.299999999999999,12.5],[61.7,5.699999999999999,-14],[82.6,5.3999999999999995,-16]],
+        [[85,13.4,16],[85,12.5,16],[82.6,5.3999999999999995,-16],[82.6,6.3,-16]],
+        [[82.6,6.3,-16],[82.6,5.3999999999999995,-16],[61.7,5.699999999999999,-14],[61.7,6.6,-14]],
+        [[61.7,11.2,12.5],[61.7,10.299999999999999,12.5],[85,12.5,16],[85,13.4,16]]
+      ]
+    },
+    {
+      t: 'sheet',
+      slot: 'trim',
+      color: 'e6e8e6',
+      faces: [
+        [[80.8,0,7],[80.8,0,0],[80.8,5.2,0],[80.8,5.2,10.6]],
+        [[80.8,5.2,0],[80.8,8.7,0],[84,12.5,15.6],[80.8,5.2,10.6]],
+        [[80.8,0,7],[80.8,5.2,10.6],[61.7,5,11.4],[61.7,0,11]],
+        [[80.8,5.2,10.6],[84,12.5,15.6],[61.7,10.4,12.3],[61.7,5,11.4]],
+        [[80.8,4.9,0],[80.8,4.9,-14.6],[80.8,5.032500000000001,-14.6],[80.8,8.7,0]],
+        [[80.8,4.9,-14.6],[61.7,4.9,-14],[61.7,5.8,-14],[80.8,5.032500000000001,-14.6]]
+      ]
+    },
+    { t: 'sign', at: [80.92,4.2], deg: -90, y: 2.7, h: 0.85, text: 'KYOTO\nRAILWAY MUSEUM', color: '2a2f38', w: 6.4 },
+    { t: 'door', at: [80.6,-5], deg: -90, w: 4.2, h: 3.1, color: '33424c' }
   ],
   bury: 0.9
 };

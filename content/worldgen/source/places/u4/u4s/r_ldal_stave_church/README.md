@@ -1,11 +1,7 @@
 # Røldal Stave Church
 
-Røldal Stave Church — timber nave under a steep ridge and small western entrance canopy.
+Røldal stave church in Vestland: dark tarred timber walls, a low ambulatory with lean-to slate roofs, a tall gabled nave with small white windows, a porch gable over the west door and a square wooden turret with a slate pyramid spire.
 
-Qualla r-ldal-stave-church-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u4/u4s/r_ldal_stave_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=r_ldal_stave_church`.
-
-## Exterior revision
-
-Three tiny pale-framed windows sit under a dark timber gable. Pale verge boards edge the layered grey roofs below a square peaked bell turret. The exterior reference guides visible colors and architectural details. Opening depths, dimensions, hidden sides and roof geometry are interpreted from the view. The prior mapped anchor and orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u4/u4s/r_ldal_stave_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=r_ldal_stave_church`.

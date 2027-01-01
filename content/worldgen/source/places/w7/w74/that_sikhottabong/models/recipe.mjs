@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'that_sikhottabong',
   title: 'That Sikhottabong',
-  anchor: [104.7404971,17.4359819],
-  heading: 0,
+  anchor: [104.80692,17.34995],
+  heading: 0.166,
   description: 'That Sikhottabong near Thakhek: a tall stupa on stepped white terraces, a white square waisted body and a long golden lotus bud ending in a thin spire, with small gilded stupas at the corners inside a low white enclosure.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -175,7 +175,7 @@ const design = {
     { t: 'box', at: [0,0.85,14], size: [28,0.2,0.25], color: 'e9e6dc', deg: 0 },
     { t: 'box', at: [14,0.85,0], size: [0.25,0.2,28], color: 'e9e6dc', deg: 0 }
   ],
-  bury: 1.57
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

@@ -141,7 +141,7 @@ const design = {
     }
   ],
   parts: [
-    { t: 'window', mass: 11, edge: 2, y: 0, w: 2.8, h: 4, head: 'round', glass: '2a201a', frame: 'e8dcb8' },
+    { t: 'window', mass: 10, edge: 2, y: 0.1, w: 2.8, h: 4, head: 'round', glass: '2a201a', frame: 'e8dcb8' },
     { t: 'front', mass: 11, edge: 2, shape: 'triangle', h: 1.6, w: 5, thick: 0.4 },
     { t: 'finial', at: [0,-1.6], y: 25, kind: 'spire', h: 3 },
     { t: 'wall', path: [[-30,-26],[-3.2,-26]], h: 2.6, thick: 0.6, color: 'd9c48e' },

@@ -1,7 +1,7 @@
 # Meguro Parasitological Museum
 
-Meguro Parasitological Museum in Shimokitazawa, Japan. Public galleries and cases inside. Narrow urban museum building exterior estimated.
+A narrow six-storey house faced in grey-purple tiles with ribbon windows, the letters MPM on top and steps with a steel railing up to the glazed museum entrance.
 
-Qualla meguro-parasitological-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/meguro_parasitological_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=meguro_parasitological_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xn7/meguro_parasitological_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=meguro_parasitological_museum`.

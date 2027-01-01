@@ -10,7 +10,7 @@ export const site = {
   anchor: [-120.663895,37.81974873],
   heading: 60.80251,
   description: 'A very long covered bridge of weathered brown vertical boards with a narrow open strip under the eaves, white arched portals with red-brown gables, and rubble stone piers.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -72,7 +72,8 @@ const design = {
       ]
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [5.25, -0.004279, 0], foot: -11, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

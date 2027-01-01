@@ -34,7 +34,8 @@ const design = {
         surround: 'arch',
         trim: 'f0efea',
         glass: '3f6a58',
-        edge: 1.2
+        edge: 1.2,
+        shutters: { color: '2f5240', kind: 'louvre' }
       },
       base: { h: 0.6 },
       cornice: 'classical',

@@ -57,14 +57,14 @@ const design = {
       color: '8f6e5c'
     },
     { t: 'door', at: [0,5.45], w: 1.1, h: 2.2, head: 'pointed', surround: 'arch' },
-    { t: 'window', at: [2.85,4.55], deg: 32, y: 4.4, w: 1.2, h: 1.5, head: 'round' },
-    { t: 'window', at: [1.83,5.02], deg: 20, y: 9.6, w: 0.5, h: 0.8, head: 'round' },
-    { t: 'window', at: [4.62,2.67], deg: 60, y: 6, w: 0.35, h: 0.9, head: 'round' },
-    { t: 'window', at: [-2.26,4.84], deg: -25, y: 8, w: 0.35, h: 1.1, head: 'round' },
-    { t: 'window', at: [-1.83,5.02], deg: -20, y: 3, w: 0.3, h: 0.9, head: 'round' },
-    { t: 'window', at: [5.02,-1.83], deg: 110, y: 9.5, w: 0.6, h: 0.8, head: 'round' },
-    { t: 'window', at: [1.83,-5.02], deg: 160, y: 5.5, w: 0.35, h: 0.9, head: 'round' },
-    { t: 'window', at: [-1.83,-5.02], deg: 200, y: 9.5, w: 0.6, h: 0.8, head: 'round' }
+    { t: 'window', at: [2.85,4.55], deg: -32, y: 4.4, w: 1.2, h: 1.5, head: 'round' },
+    { t: 'window', at: [1.83,5.02], deg: -20, y: 9.6, w: 0.5, h: 0.8, head: 'round' },
+    { t: 'window', at: [4.62,2.67], deg: -60, y: 6, w: 0.35, h: 0.9, head: 'round' },
+    { t: 'window', at: [-2.26,4.84], deg: 25, y: 8, w: 0.35, h: 1.1, head: 'round' },
+    { t: 'window', at: [-1.83,5.02], deg: 20, y: 3, w: 0.3, h: 0.9, head: 'round' },
+    { t: 'window', at: [5.02,-1.83], deg: -110, y: 9.5, w: 0.6, h: 0.8, head: 'round' },
+    { t: 'window', at: [1.83,-5.02], deg: -160, y: 5.5, w: 0.35, h: 0.9, head: 'round' },
+    { t: 'window', at: [-1.83,-5.02], deg: -200, y: 9.5, w: 0.6, h: 0.8, head: 'round' }
   ],
   bury: 0.9
 };

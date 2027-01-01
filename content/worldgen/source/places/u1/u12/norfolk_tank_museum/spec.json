@@ -10,7 +10,7 @@
     "longitude": 1.19711974,
     "latitude": 52.49418113
   },
-  "visualBrief": "The Norfolk Tank Museum: a grey corrugated metal shed under a low gable with a large dull green door, with a lozenge-shaped First World War tank replica and a green turreted tank standing in front.",
+  "visualBrief": "A plain farm hangar with pale boarded gable and green lower walls, a tall sliding door and a name board, a low white shed along its side, and tanks and field guns standing outside.",
   "referencePages": [
     "https://qualla.com/a/norfolk-tank-museum-wp",
     "https://www.openstreetmap.org/way/973455706",
@@ -28,7 +28,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "brick",
+        "graph": "plaster_lime",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -82,9 +82,9 @@
       },
       "paint": {
         "slot": "trim",
-        "graph": "stucco",
+        "graph": "metal_painted",
         "roughness": 0.8,
-        "metallic": 0
+        "metallic": 0.2
       },
       "bronze": {
         "slot": "trim",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.2,
+    "errorMeters": 2.27,
     "module": "content/worldgen/source/places/u1/u12/norfolk_tank_museum/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -114,7 +114,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -168,9 +168,9 @@
           },
           "paint": {
             "slot": "trim",
-            "graph": "stucco",
+            "graph": "metal_painted",
             "roughness": 0.8,
-            "metallic": 0
+            "metallic": 0.2
           },
           "bronze": {
             "slot": "trim",
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.35
+        "errorMeters": 0.45
       },
       "street": {
         "export": "street",
@@ -198,7 +198,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -252,9 +252,9 @@
           },
           "paint": {
             "slot": "trim",
-            "graph": "stucco",
+            "graph": "metal_painted",
             "roughness": 0.8,
-            "metallic": 0
+            "metallic": 0.2
           },
           "bronze": {
             "slot": "trim",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.1
       },
       "closeup": {
         "export": "closeup",
@@ -282,7 +282,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -336,9 +336,9 @@
           },
           "paint": {
             "slot": "trim",
-            "graph": "stucco",
+            "graph": "metal_painted",
             "roughness": 0.8,
-            "metallic": 0
+            "metallic": 0.2
           },
           "bronze": {
             "slot": "trim",
@@ -365,31 +365,36 @@
   },
   "actualBounds": {
     "min": [
-      -18.329992294311523,
+      -18.2450008392334,
       -0.8999999761581421,
-      -9.430001258850098
+      -9.244999885559082
     ],
     "max": [
-      18.469999313354492,
-      8.102280616760254,
-      16.417951583862305
+      35.894466400146484,
+      8.199999809265137,
+      17.985862731933594
     ]
   },
   "size": [
-    36.799991607666016,
-    9.002280592918396,
-    25.847952842712402
+    54.13946723937988,
+    9.099999785423279,
+    27.230862617492676
   ],
   "mesh": {
-    "triangles": 1460,
-    "vertices": 2934,
-    "materials": 6,
-    "bytes": 126972,
-    "sha256": "sha256:fb2db69bcb1f85a43ff702f6f80a0920fbb13e4e891d4eed3f86474b751ef24f"
+    "triangles": 5296,
+    "vertices": 10604,
+    "materials": 7,
+    "bytes": 449584,
+    "sha256": "sha256:764f136d00924eec555122ccd3485229cc396e6c3ded4fd95022463629478a31"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -409,7 +414,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -423,42 +428,42 @@
     {
       "name": "overview",
       "position": [
-        11.28,
-        16.89,
-        48.45
+        64.97,
+        18.33,
+        34.22
       ],
       "lookAt": [
-        0.07,
-        3.6,
-        3.49
+        8.82,
+        3.65,
+        4.37
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -16.66,
-        11.21,
-        48.54
+        38.85,
+        13.91,
+        61.74
       ],
       "lookAt": [
-        0.07,
-        3.6,
-        3.49
+        8.82,
+        3.65,
+        4.37
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        22.64,
-        45.32,
-        33.53
+        57.71,
+        58.16,
+        8.72
       ],
       "lookAt": [
-        0.07,
-        3.6,
-        3.49
+        8.82,
+        3.65,
+        4.37
       ],
       "fov": 50
     }
@@ -468,11 +473,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.07000370296409386,
-        3.601140378794412,
-        3.4939746682823962
+        8.824733566943499,
+        3.6499999999999995,
+        4.370431148034787
       ]
     },
-    "cameraYaw": 0.04434609527920613
+    "cameraYaw": 0.8821041362364843
   }
 }

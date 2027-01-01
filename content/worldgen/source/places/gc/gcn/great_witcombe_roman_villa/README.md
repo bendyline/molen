@@ -1,6 +1,6 @@
 # Great Witcombe Roman Villa
 
-The low walls of a Roman villa on a slope below the Cotswold edge: a long corridor between two wings, with two small modern stone sheds that shelter the mosaics of the bath house.
+Great Witcombe Roman villa below the Cotswold edge: low grey-buff stone foundations of corridors and rooms with gravel floors, and two small modern cream-stone buildings with red-brown tiled gable roofs over the baths.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

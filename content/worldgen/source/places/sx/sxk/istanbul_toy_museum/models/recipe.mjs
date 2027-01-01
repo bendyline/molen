@@ -45,7 +45,7 @@ const design = {
       roof: { type: 'hip', pitch: 27, over: 0.8 }
     },
     {
-      of: { rect: [-0.45,6,4.9,2.2,-4] },
+      of: { rect: [-0.45,6,4.9,2.2,4] },
       y: 0.02,
       h: 10.5,
       floors: [3.6,3.3,3.6],

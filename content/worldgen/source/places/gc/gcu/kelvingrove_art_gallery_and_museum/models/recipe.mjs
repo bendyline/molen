@@ -436,7 +436,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.8, color: 'a4adb1' }
     },
     {
-      of: { rect: [-8.1,-26.4,6.6,6.6,0] },
+      of: { rect: [-8.1,-26.45,6.6,6.7,0] },
       y: 0.01,
       h: 31,
       floors: [8,8,8,7],
@@ -448,7 +448,7 @@ const design = {
       roof: { type: 'flat' }
     },
     {
-      of: { rect: [8.7,-26.4,6.6,6.6,0] },
+      of: { rect: [8.7,-26.45,6.6,6.7,0] },
       y: 0.01,
       h: 31,
       floors: [8,8,8,7],

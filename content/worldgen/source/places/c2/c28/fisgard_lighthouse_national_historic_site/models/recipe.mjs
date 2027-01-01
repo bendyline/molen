@@ -44,7 +44,8 @@ const design = {
         lights: [2,3],
         surround: 'flat',
         trim: 'f0eee8',
-        frame: 'f0eee8'
+        frame: 'f0eee8',
+        shutters: { color: 'eeeae0', kind: 'louvre' }
       },
       base: { h: 0.6 },
       cornice: 'eaves',
@@ -95,7 +96,7 @@ const design = {
         vane: true
       }
     },
-    { t: 'chimneys', at: [[-4.3,-9.3,9.6,0.8,0.8,22]], color: '9a3b30', potColor: '5a2a22' },
+    { t: 'chimneys', at: [[-4.3,-9.3,9.6,0.8,0.8,-22]], color: '9a3b30', potColor: '5a2a22' },
     { t: 'door', mass: 0, edge: 3, u: 0.5, w: 1, h: 2.2, y: 0.6 },
     {
       t: 'rods',

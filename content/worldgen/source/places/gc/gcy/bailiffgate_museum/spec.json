@@ -10,7 +10,7 @@
     "longitude": -1.70985091,
     "latitude": 55.41631488
   },
-  "visualBrief": "Local history museum in a former Roman Catholic church of the 1830s on Bailiffgate in Alnwick: a sandstone gable front with tall pointed windows between buttresses, set in the row of street houses.",
+  "visualBrief": "Local history museum in a former Roman Catholic church of the 1830s on Bailiffgate in Alnwick: a tall sandstone gable with three lancets between stepped octagonal pinnacles, a lower aisle front beside it and blue banners by the pointed door.",
   "referencePages": [
     "https://qualla.com/a/bailiffgate-museum-wp",
     "https://www.openstreetmap.org/way/134813294",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.62,
+    "errorMeters": 1.35,
     "module": "content/worldgen/source/places/gc/gcy/bailiffgate_museum/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.56
+        "errorMeters": 0.53
       },
       "street": {
         "export": "street",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.13
+        "errorMeters": 0.09
       },
       "closeup": {
         "export": "closeup",
@@ -358,34 +358,34 @@
     }
   },
   "limitations": [
-    "Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
+    "Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -6.400000095367432,
-      -0.8999999761581421,
-      -14.121012687683105
+      -6.760000228881836,
+      -2.3546667098999023,
+      -14
     ],
     "max": [
-      7.400000095367432,
-      15.880000114440918,
-      14.699999809265137
+      7.820000171661377,
+      16.930334091186523,
+      14.479999542236328
     ]
   },
   "size": [
-    13.800000190734863,
-    16.78000009059906,
-    28.821012496948242
+    14.580000400543213,
+    19.285000801086426,
+    28.479999542236328
   ],
   "mesh": {
-    "triangles": 3614,
-    "vertices": 7328,
-    "materials": 6,
-    "bytes": 310988,
-    "sha256": "sha256:f3769d0ca2fe9c4c2751028f6ded8b325961dde4182109ffece4f020392abada"
+    "triangles": 5380,
+    "vertices": 12288,
+    "materials": 7,
+    "bytes": 511176,
+    "sha256": "sha256:3573326b730c69c487039d758ab49fbae80b24962d18a01ce38a78f1c7edf0a9"
   },
   "sharedSurfaces": [
     {
@@ -399,7 +399,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -409,7 +414,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -423,42 +428,42 @@
     {
       "name": "overview",
       "position": [
-        16.77,
-        15.38,
-        33.65
+        18.01,
+        15.76,
+        36.07
       ],
       "lookAt": [
-        0.5,
-        7.49,
-        0.29
+        0.53,
+        7.29,
+        0.24
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -4.73,
-        13.18,
-        35.83
+        -5.11,
+        13.42,
+        38.55
       ],
       "lookAt": [
-        0.5,
-        7.49,
-        0.29
+        0.53,
+        7.29,
+        0.24
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        24.61,
-        43.01,
-        21.31
+        25.62,
+        44.26,
+        22.11
       ],
       "lookAt": [
-        0.5,
-        7.49,
-        0.29
+        0.53,
+        7.29,
+        0.24
       ],
       "fov": 50
     }
@@ -468,9 +473,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.5000000000000009,
-        7.49,
-        0.2894936798622698
+        0.5300000000000002,
+        7.287833333333333,
+        0.2400000000000002
       ]
     },
     "cameraYaw": 0.2537856055185257

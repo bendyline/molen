@@ -1,4 +1,4 @@
-// Bullard Hotel: The Bullard Hotel in Silver City: a two-storey white painted brick block with thin dark banding, tall sash windows under dark lintels, a flat parapet and an open two-storey porch bay with a black name sign in the middle of the street front.
+// Bullard Hotel: The Bullard Hotel in Silver City, built in 1916 at 105 South Bullard Street: a long, narrow two-storey brick block, painted white, with thin dark banding, tall sash windows, a flat parapet and an open two-storey porch with a black name sign in the middle of the street front.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -7,67 +7,82 @@ import {
 export const site = {
   id: 'bullard_hotel',
   title: 'Bullard Hotel',
-  anchor: [-108.27626565,32.76991727],
-  heading: 6.71,
-  description: 'The Bullard Hotel in Silver City: a two-storey white painted brick block with thin dark banding, tall sash windows under dark lintels, a flat parapet and an open two-storey porch bay with a black name sign in the middle of the street front.',
+  anchor: [-108.2765266,32.7687768],
+  heading: -0.104258,
+  description: 'The Bullard Hotel in Silver City, built in 1916 at 105 South Bullard Street: a long, narrow two-storey brick block, painted white, with thin dark banding, tall sash windows, a flat parapet and an open two-storey porch with a black name sign in the middle of the street front.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
-const plan = { outlines: [{"ring":[[-14.92,-8.06],[-15.01,8.38],[14.29,8.22],[14.13,-8.19]]}], parts: [] };
+const plan = { outlines: [{"ring":[[16.05,15.87],[15.99,3.25],[5.15,3.37],[4.95,16.01]]}], parts: [] };
 
 const design = {
   ground: false,
-  front: 1,
+  front: 3,
   tone: { wall: 'e6e4dd', trim: '3c3a3c', roof: '6a6862', base: '55525a', glass: '2e383e', door: '2c2a2c' },
   mat: { wall: 'brick', roof: 'membrane' },
   masses: [
     {
-      of: 'plan',
-      h: 4.1,
-      floors: 1,
-      face: { style: 'georgian', bay: 3.1, w: 1.15, h: 0.6, lights: [1,2], surround: 'lintel', trim: '57545a', frame: 'd8d6cf' },
-      base: { h: 0.6, out: 0.07 },
+      of: { ring: [[5.05,-16.05],[5.05,16.05],[-5.17,16.05],[-5.17,1.9],[-2.6,1.9],[-2.6,-1.9],[-5.17,-1.9],[-5.17,-16.05]] },
+      h: 8.2,
+      floors: [4.3,3.9],
+      face: { style: 'georgian', bay: 3.2, w: 1.15, h: 0.6, lights: [1,2], surround: 'lintel', trim: 'f0eee8', frame: 'd8d6cf' },
+      base: { h: 0.55, out: 0.06 },
       cornice: 'none',
-      roof: { type: 'flat' }
-    },
-    {
-      of: { ring: [[-14.9,-8.1],[-15,8.4],[-3.4,8.35],[-3.4,6],[3.4,6],[3.4,8.3],[14.3,8.2],[14.1,-8.2]] },
-      y: 4.1,
-      h: 3.8,
-      floors: 1,
-      face: { style: 'georgian', bay: 3.1, w: 1.15, h: 0.62, lights: [1,2], surround: 'lintel', trim: '57545a', frame: 'd8d6cf' },
-      base: false,
-      cornice: 'none',
-      roof: { type: 'flat' }
+      roof: { type: 'flat', parapet: 0.75, coping: '45434a' }
     },
     {
       of: 'plan',
-      y: 7.9,
-      h: 0.5,
+      y: 0.003,
+      h: 4,
       floors: 1,
-      face: 'blank',
+      face: { style: 'georgian', bay: 3.6, w: 1.15, h: 0.6, lights: [1,2], surround: 'lintel', trim: 'f0eee8', frame: 'd8d6cf' },
       base: false,
-      cornice: 'simple',
-      corniceColor: 'e6e4dd',
-      roof: { type: 'flat', parapet: 0.7, coping: '3c3a3c' }
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.4 }
     }
   ],
   parts: [
-    { t: 'bands', ys: [3.95], h: 0.18, out: 0.09, color: '3c3a3c' },
-    { t: 'bands', ys: [7.95], h: 0.16, out: 0.09, color: '3c3a3c' },
-    { t: 'box', at: [-3.2,4.1,8.15], size: [0.26,3.8,0.26], color: 'e6e4dd' },
-    { t: 'box', at: [-1.1,4.1,8.15], size: [0.26,3.8,0.26], color: 'e6e4dd' },
-    { t: 'box', at: [1.1,4.1,8.15], size: [0.26,3.8,0.26], color: 'e6e4dd' },
-    { t: 'box', at: [3.2,4.1,8.15], size: [0.26,3.8,0.26], color: 'e6e4dd' },
-    { t: 'box', at: [0,4.9,8.2], size: [6.6,0.12,0.08], color: 'e6e4dd' },
     {
       t: 'boxes',
-      at: [[-3,4.1,8.2,0.06,0.8,0.06],[-2.6,4.1,8.2,0.06,0.8,0.06],[-2.2,4.1,8.2,0.06,0.8,0.06],[-1.7999999999999998,4.1,8.2,0.06,0.8,0.06],[-1.4,4.1,8.2,0.06,0.8,0.06],[-1,4.1,8.2,0.06,0.8,0.06],[-0.5999999999999996,4.1,8.2,0.06,0.8,0.06],[-0.19999999999999973,4.1,8.2,0.06,0.8,0.06],[0.20000000000000018,4.1,8.2,0.06,0.8,0.06],[0.6000000000000001,4.1,8.2,0.06,0.8,0.06],[1,4.1,8.2,0.06,0.8,0.06],[1.4000000000000004,4.1,8.2,0.06,0.8,0.06],[1.8000000000000007,4.1,8.2,0.06,0.8,0.06],[2.2,4.1,8.2,0.06,0.8,0.06],[2.6000000000000005,4.1,8.2,0.06,0.8,0.06],[3,4.1,8.2,0.06,0.8,0.06]],
-      color: 'e6e4dd'
+      slot: 'wall',
+      color: 'e2e0da',
+      at: [[-3.9,4.15,0,2.6,0.35,3.84],[-4.95,7.55,0,0.44,1.4,3.84],[-3.9,8.15,0,2.5,0.12,3.84]]
     },
-    { t: 'door', at: [0,8.33], w: 1.8, h: 2.9, color: '3c3a3c' },
-    { t: 'sign', mass: 0, edge: 1, u: 0.5, y: 3.25, h: 0.55, text: 'BULLARD', color: 'eeeeea', board: '222224' }
+    {
+      t: 'boxes',
+      slot: 'wall',
+      color: 'e2e0da',
+      near: 1,
+      at: [[-4.95,0,-1.72,0.34,4.2,0.3],[-4.95,4.5,-1.72,0.3,3.1,0.26],[-4.95,0,-0.55,0.34,4.2,0.3],[-4.95,4.5,-0.55,0.3,3.1,0.26],[-4.95,0,0.55,0.34,4.2,0.3],[-4.95,4.5,0.55,0.3,3.1,0.26],[-4.95,0,1.72,0.34,4.2,0.3],[-4.95,4.5,1.72,0.3,3.1,0.26]]
+    },
+    {
+      t: 'rods',
+      slot: 'metal',
+      color: '3f3d42',
+      near: 2,
+      lines: [
+        [[-5,5.4,-1.8],[-5,5.4,1.8],0.04],
+        [[-5,4.5,-1.7],[-5,5.4,-1.7],0.02],
+        [[-5,4.5,-1.44],[-5,5.4,-1.44],0.02],
+        [[-5,4.5,-1.18],[-5,5.4,-1.18],0.02],
+        [[-5,4.5,-0.92],[-5,5.4,-0.92],0.02],
+        [[-5,4.5,-0.66],[-5,5.4,-0.66],0.02],
+        [[-5,4.5,-0.4],[-5,5.4,-0.4],0.02],
+        [[-5,4.5,-0.14],[-5,5.4,-0.14],0.02],
+        [[-5,4.5,0.12],[-5,5.4,0.12],0.02],
+        [[-5,4.5,0.38],[-5,5.4,0.38],0.02],
+        [[-5,4.5,0.64],[-5,5.4,0.64],0.02],
+        [[-5,4.5,0.9],[-5,5.4,0.9],0.02],
+        [[-5,4.5,1.16],[-5,5.4,1.16],0.02],
+        [[-5,4.5,1.42],[-5,5.4,1.42],0.02],
+        [[-5,4.5,1.68],[-5,5.4,1.68],0.02]
+      ]
+    },
+    { t: 'sign', text: 'BULLARD', at: [-5.24,0], deg: 90, y: 3.55, h: 0.42, color: 'f2efe6', board: '17171a', w: 3.2 },
+    { t: 'bands', mass: 0, ys: [0.95,3.75,4.35,7.55,8.35], h: 0.12, out: 0.05, color: '55525a', near: 1 },
+    { t: 'bands', mass: 0, ys: [8.7], h: 0.2, out: 0.08, color: '45434a' },
+    { t: 'boxes', slot: 'door', color: '3a3236', near: 1, at: [[-2.64,0,0,0.1,2.7,1.9]] }
   ],
   bury: 0.9
 };

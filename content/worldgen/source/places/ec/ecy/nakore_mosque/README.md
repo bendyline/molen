@@ -1,6 +1,6 @@
 # Nakore Mosque
 
-Small whitewashed mud mosque in the Sahel style: a nearly square room ringed by pointed buttresses with projecting poles, and one plain brown mud tower at the back. A low mud wall encloses the yard.
+Small whitewashed mud mosque in the Sahel style, the oldest in the village of Nakore near Wa: a nearly square room ringed by pointed buttresses with projecting poles, a plain brown mud tower at one corner, and a low whitewashed wall with pointed pillars round the yard.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

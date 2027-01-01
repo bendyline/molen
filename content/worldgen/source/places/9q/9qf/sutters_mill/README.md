@@ -1,6 +1,6 @@
 # Sutter's Mill
 
-The replica of Sutter's sawmill at Coloma, where gold was found in 1848: an open two-level frame of heavy timbers under a long shingled gable roof, with long log ramps running down from the sawing deck.
+The replica of Sutter's sawmill at Coloma, where gold was found in 1848: an open two-level frame of heavy timbers under a long gable roof, with two groups of log slides running down from the sawing deck on the river side and a line of stones along its foot.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

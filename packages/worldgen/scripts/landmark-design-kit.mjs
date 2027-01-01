@@ -323,6 +323,18 @@ const LETTERS = (() => {
   };
 })();
 
+// Roofs whose slope runs on past the wall as an eave.
+const SLOPED = [
+  'gable',
+  'hip',
+  'halfhip',
+  'mansard',
+  'gambrel',
+  'barrel',
+  'vault',
+  'flared',
+  'irimoya',
+];
 const CORNICES = {
   none: null,
   simple: [
@@ -470,7 +482,9 @@ export function composeLandmark({ plan = {}, design }) {
         break;
       }
     const clear = FRAMED.test(design.mat?.glass ?? SLOTS.glass[1]);
-    for (const [slot, points, normal, color] of kept.faces) {
+    for (const [slot, points, normal, color] of design.raise
+      ? raised(design.raise, kept.faces)
+      : kept.faces) {
       if (points.length === 3) out.addTriangle(slot, 'palette:#ffffff', points, normal, UV3, color);
       else if (clear && slot === 'glass')
         out.addQuad(slot, 'metric:uv', points, normal, points.map(inCell), color);
@@ -478,6 +492,30 @@ export function composeLandmark({ plan = {}, design }) {
     }
   };
   return build;
+}
+/**
+ * A bridge fitted to its banks: `raise: { by: [c, x, z], foot, top }` lifts what lies above `top` by c + x * px + z * pz
+ * meters, leaves what lies at `foot` and below where it is, and stretches the piers between the two.
+ */
+function raised({ by: [c, ax, az], foot, top }, faces) {
+  const share = (y) => min(1, max(0, (y - foot) / (top - foot))),
+    move = ([x, y, z]) => [x, y + (c + ax * x + az * z) * share(y), z];
+  return faces.flatMap(([slot, points, normal, color]) => {
+    const p = points.map(move),
+      flat = (q) => {
+        const n = cross(sub(q[1], q[0]), sub(q[2], q[0])),
+          l = hypot(...n);
+        return l < 1e-9 ? normal : n.map((v) => v / l);
+      };
+    if (p.length === 3) return [[slot, p, flat(p), color]];
+    const n = flat(p),
+      off = sub(p[3], p[0]);
+    if (abs(n[0] * off[0] + n[1] * off[1] + n[2] * off[2]) < 1e-3) return [[slot, p, n, color]];
+    return [
+      [p[0], p[1], p[2]],
+      [p[0], p[2], p[3]],
+    ].map((q) => [slot, q, flat(q), color]);
+  });
 }
 /** Texture coordinates inside one cell of a glazing graph, away from the frame it draws at the edges. */
 const inCell = ([x, y, z]) => [x + z * 0.6, y].map((v) => 0.5 + 0.36 * sin(v * 0.011));
@@ -520,6 +558,17 @@ function draw(plan, design, q) {
     const key = c ?? fallback,
       color = rgb(tones[key] ?? key);
     return AS_GIVEN.has(c === undefined || c === null ? fallback : c) ? color : color.map(lift);
+  };
+  /**
+   * Ridge and hip tiles: a little darker than the general roof color. A roof whose own color is clearly another one
+   * (more than 45 of 255 away) keeps that color on its ridges as well. `cap` names a color of its own.
+   */
+  const ridgeTone = (r) => {
+    const steps = (c) => [0, 2, 4].map((i) => parseInt(String(tones[c] ?? c).slice(i, i + 2), 16));
+    const own = typeof r.color === 'string' && hypot(...sub(steps(r.color), steps('roof'))) > 45;
+    return tone(r.cap ?? (own ? r.color : undefined), r.cap ? undefined : 'roof').map((v) =>
+      min(1, v * 0.86),
+    );
   };
   /** The surface of an opening: glass, unless its own color is the brown or black of an unglazed one. */
   const opening = (hex) => {
@@ -953,10 +1002,13 @@ function draw(plan, design, q) {
         y + offset(s) < s.y1 - 0.1 &&
         inside([x, z], s.ring),
     );
-  /** The stretches of a wall line that no other volume covers at height y, as shares of its length. */
-  function open(F, L, y, self) {
+  /**
+   * The stretches of a wall line that no other volume covers at height y, as shares of its length. `d` is
+   * how far in front of the wall to look; below 0, a volume flush with the wall covers it too.
+   */
+  function open(F, L, y, self, d = 0.012) {
     const cuts = [0, 1];
-    const a = F.P(0, 0, 0.012),
+    const a = F.P(0, 0, d),
       dx = F.along[0],
       dz = F.along[1];
     for (const s of solids) {
@@ -979,7 +1031,7 @@ function draw(plan, design, q) {
     const runs = [];
     for (let i = 0; i + 1 < cuts.length; i++) {
       if (cuts[i + 1] - cuts[i] < 1e-5) continue;
-      const p = F.P(((cuts[i] + cuts[i + 1]) / 2) * L, 0, 0.012);
+      const p = F.P(((cuts[i] + cuts[i + 1]) / 2) * L, 0, d);
       if (covered(p[0], p[2], y, self, 0.3)) continue;
       if (runs.length && abs(runs.at(-1)[1] - cuts[i]) < 1e-6) runs.at(-1)[1] = cuts[i + 1];
       else runs.push([cuts[i], cuts[i + 1]]);
@@ -1659,6 +1711,32 @@ function draw(plan, design, q) {
     }
   }
 
+  /**
+   * The wall's color where a level cannot afford windows: masonry and glass mixed by the share of each, so
+   * a tower does not turn pale with distance. Glass mirrors some sky, so it counts a little less. The share
+   * follows from the window treatment alone: walls of two volumes on one plane keep one color.
+   */
+  function averaged(L, y0, y1, spec, storeys, color, low) {
+    if (spec.none) return color;
+    const heights = Array.isArray(storeys) ? storeys : Array(max(1, storeys)).fill(1),
+      total = heights.reduce((a, b) => a + b, 0);
+    let share = 0,
+      glass = [0, 0, 0];
+    heights.forEach((raw, k) => {
+      const H = (raw / total) * (y1 - y0),
+        row = spec.rows?.[k],
+        s = { ...spec, ...(typeof row === 'string' ? style(row) : (row ?? {})) };
+      if (s.none || row === null) return;
+      const h = s.h > 1 ? min(s.h, H * 0.96) : s.h * H,
+        wide = s.ribbon ? 0.96 : min(0.94, s.n ? (s.n * s.w) / L : s.w / s.bay),
+        a = (0.9 * wide * h) / (y1 - low),
+        c = barred({ s, ribbon: s.ribbon, w: s.w ?? 1, y0: 0, y1: h }, tone(s.glass, 'glass'));
+      glass = glass.map((v, i) => v + c[i] * a);
+      share += a;
+    });
+    return color.map((v, i) => v * (1 - share) + glass[i]);
+  }
+
   /** One wall: masonry, openings, dressings. */
   function wall(slot, F, y0, y1, spec, storeys, color, self, edgeIndex, low = y0) {
     const L = F.length;
@@ -1677,7 +1755,17 @@ function draw(plan, design, q) {
       } else flat.push(row);
     const depth = spec.depth ?? (spec.ribbon ? 0.14 : 0.24);
     if (cut.length) pierced(slot, F, L, low, y1, cut, color, { depth });
-    else panel(slot, F, 0, L, low, y1, 0, color);
+    else
+      panel(
+        slot,
+        F,
+        0,
+        L,
+        low,
+        y1,
+        0,
+        q.win ? color : averaged(L, y0, y1, spec, storeys, color, low),
+      );
     for (const row of cut) for (const o of row.list) dress(F, o, -depth);
     for (const row of flat)
       for (const o of row.list) {
@@ -2292,6 +2380,118 @@ function draw(plan, design, q) {
     }
     poly(slot, [...A, at(a, PI * 1.33), at(a, PI * 1.67)], shade(color, 0.85), outOf(F));
   }
+  /** How far a roof running on past the wall has sunk below the wall top, `d` metres out. */
+  function eaveDip(rings, r, d) {
+    const type = r?.type ?? 'flat',
+      over = q.bare ? 0 : (r?.over ?? 0.35);
+    if (!SLOPED.includes(type) || d >= over - 0.01) return 0;
+    let first = tan((r.pitch ?? 38) * RAD);
+    if (type === 'mansard' || type === 'gambrel' || type === 'barrel' || type === 'vault')
+      first = 2;
+    else if (r.rise || type === 'flared' || type === 'irimoya') {
+      const solution = solveRoof(rings.map((ring) => tidyRing(ring, 0.02)));
+      if (!solution) return 0;
+      const reach = roofReach(solution);
+      first = (r.rise ?? reach * (type === 'irimoya' ? 0.85 : 0.8)) / reach;
+      if (type === 'flared' || type === 'irimoya') first *= 0.45 + 0.55 / max(2, ceil(q.seg / 6));
+    }
+    return (min(over * first, 0.5) * d) / over;
+  }
+  /** How steeply the eaves of a volume sink outward, per metre (0: no eaves over a slope). */
+  const sinks = new Map();
+  function eaveSlope(w) {
+    const over = q.bare ? 0 : (w.m.roof?.over ?? 0.35);
+    if (w.m.hidden || w.far || w.slab || over < 0.05) return 0;
+    if (!SLOPED.includes(w.m.roof?.type)) return 0;
+    const key = `${w.id}/${q.seg}`;
+    if (!sinks.has(key))
+      sinks.set(key, eaveDip([w.outer, ...(w.holes ?? [])], w.m.roof, over / 2) / (over / 2));
+    return sinks.get(key);
+  }
+  /**
+   * How much lower a thing outside a wall must sit to stay under the eaves above it, instead of
+   * breaking through the slope. `pts` are its corners in plan, `y` its foot and `top` its upper side.
+   */
+  function underEaves(pts, y, top) {
+    let drop = 0;
+    for (const w of volumes) {
+      if (top <= w.y1 - 0.55 || top > w.y1 + 0.6 || y > w.y1 - 0.1) continue;
+      const slope = eaveSlope(w),
+        over = w.m.roof?.over ?? 0.35;
+      if (!slope) continue;
+      let out = 0,
+        middle = 0;
+      for (const p of pts) {
+        if (inside(p, w.outer)) continue;
+        let near = Infinity;
+        w.outer.forEach((a, i) => {
+          const b = w.outer[(i + 1) % w.outer.length],
+            dx = b[0] - a[0],
+            dz = b[1] - a[1];
+          const k = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / max(1e-9, dx * dx + dz * dz),
+            c = max(0, min(1, k));
+          near = min(near, hypot(p[0] - a[0] - dx * c, p[1] - a[1] - dz * c));
+        });
+        out = max(out, near);
+        middle += near / pts.length;
+      }
+      if (out < 0.01 || middle > over) continue;
+      drop = max(drop, top - (w.y1 - slope * min(out, over) - 0.06));
+    }
+    // What stands mostly above the slope is meant to: only a part hanging under it is moved.
+    return drop > 0.75 * (top - y) || drop > 1 ? 0 : drop;
+  }
+  const alongEaves = (F, d, y, top) =>
+    underEaves(
+      [F.P(F.length * 0.3, 0, d), F.P(F.length * 0.7, 0, d)].map((p) => [p[0], p[2]]),
+      y,
+      top,
+    );
+  /**
+   * The same for a loose board, beam or post, as [foot, height]: what stands on the ground or is tall gets
+   * shorter, the rest moves down. Blocks thicker than that are left as they are.
+   */
+  function underSlope(x, y, z, w, h, d, deg) {
+    if (min(w, d) > 0.8) return [y, h];
+    const go = turn(deg);
+    const drop = underEaves(
+      [
+        [-1, -1],
+        [1, -1],
+        [1, 1],
+        [-1, 1],
+      ].map(([a, b]) => {
+        const [u, v] = go((a * w) / 2, (b * d) / 2);
+        return [x + u, z + v];
+      }),
+      y,
+      y + h,
+    );
+    return y < 0.5 || h > 3 ? [y, h - drop] : [y - drop, h];
+  }
+  /** The highest roof slope over a point, or undefined. */
+  function slopeAt(x, z) {
+    let best;
+    for (const r of roofs)
+      for (const f of r.polys) {
+        if (f.gable) continue;
+        const plan = f.points.map((p) => [p[0], p[2]]);
+        if (!inside([x, z], plan)) continue;
+        const n = [0, 0, 0],
+          m = f.points.length;
+        f.points.forEach((a, i) => {
+          const b = f.points[(i + 1) % m];
+          n[0] += (a[1] - b[1]) * (a[2] + b[2]);
+          n[1] += (a[2] - b[2]) * (a[0] + b[0]);
+          n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+        });
+        if (abs(n[1]) < 1e-6) continue;
+        const o = f.points[0],
+          y = o[1] - (n[0] * (x - o[0]) + n[2] * (z - o[2])) / n[1];
+        if (best === undefined || y > best) best = y;
+      }
+    return best;
+  }
   function roofOver(rings, y, r, wallSlot, wallColor, self) {
     const type = r.type ?? 'flat',
       slot = r.slot ?? (type === 'flat' ? level : 'roof'),
@@ -2312,45 +2512,55 @@ function draw(plan, design, q) {
           for (let i = 0; i < m; i++) {
             const j = (i + 1) % m,
               F = wallFace(ring[i], ring[j]);
-            const a = ring[i],
-              b = ring[j],
-              c = inner[j],
-              d = inner[i],
-              n = outOf(F);
-            poly(
-              wallSlot,
-              [
-                [a[0], y, a[1]],
-                [b[0], y, b[1]],
-                [b[0], y + p, b[1]],
-                [a[0], y + p, a[1]],
-              ],
-              wallColor,
-              n,
-            );
-            if (q.bare) continue;
-            poly(
-              wallSlot,
-              [
-                [d[0], y, d[1]],
-                [c[0], y, c[1]],
-                [c[0], y + p, c[1]],
-                [d[0], y + p, d[1]],
-              ],
-              wallColor,
-              n.map((v) => -v),
-            );
-            poly(
-              'trim',
-              [
-                [a[0], y + p, a[1]],
-                [b[0], y + p, b[1]],
-                [c[0], y + p, c[1]],
-                [d[0], y + p, d[1]],
-              ],
-              tone(r.coping, 'trim'),
-              [0, 1, 0],
-            );
+            const n = outOf(F),
+              at = (from, to, t) => [
+                from[0] + (to[0] - from[0]) * t,
+                from[1] + (to[1] - from[1]) * t,
+              ];
+            // Without windows the wall of a storey set flush on this one has a color of its own.
+            let runs = q.win ? [[0, 1]] : open(F, F.length, y + p / 2, undefined, -0.05);
+            if (runs.length > 1) runs = [[runs[0][0], runs.at(-1)[1]]];
+            for (const [t0, t1] of runs) {
+              const whole = t0 === 0 && t1 === 1,
+                a = whole ? ring[i] : at(ring[i], ring[j], t0),
+                b = whole ? ring[j] : at(ring[i], ring[j], t1),
+                c = whole ? inner[j] : at(inner[i], inner[j], t1),
+                d = whole ? inner[i] : at(inner[i], inner[j], t0);
+              poly(
+                wallSlot,
+                [
+                  [a[0], y, a[1]],
+                  [b[0], y, b[1]],
+                  [b[0], y + p, b[1]],
+                  [a[0], y + p, a[1]],
+                ],
+                wallColor,
+                n,
+              );
+              if (q.bare) continue;
+              poly(
+                wallSlot,
+                [
+                  [d[0], y, d[1]],
+                  [c[0], y, c[1]],
+                  [c[0], y + p, c[1]],
+                  [d[0], y + p, d[1]],
+                ],
+                wallColor,
+                n.map((v) => -v),
+              );
+              poly(
+                'trim',
+                [
+                  [a[0], y + p, a[1]],
+                  [b[0], y + p, b[1]],
+                  [c[0], y + p, c[1]],
+                  [d[0], y + p, d[1]],
+                ],
+                tone(r.coping, 'trim'),
+                [0, 1, 0],
+              );
+            }
           }
           if (r.crenel)
             merlons(
@@ -2794,7 +3004,7 @@ function draw(plan, design, q) {
             [a[0], y + 0.04, a[1]],
             [d[0], y - drop + la + 0.04, d[1]],
             0.13,
-            tone(r.cap, r.cap ? undefined : 'roof').map((v) => min(1, v * 0.86)),
+            ridgeTone(r),
             4,
           );
         // Hip tiles reach the corner of the eave.
@@ -2807,14 +3017,7 @@ function draw(plan, design, q) {
           weights[k0 + ((i + m - 1) % m)] &&
           juts(i)
         )
-          rod(
-            slot,
-            [a[0], y, a[1]],
-            [d[0], y - drop, d[1]],
-            0.11,
-            tone(r.cap, r.cap ? undefined : 'roof').map((v) => min(1, v * 0.86)),
-            4,
-          );
+          rod(slot, [a[0], y, a[1]], [d[0], y - drop, d[1]], 0.11, ridgeTone(r), 4);
         // The eave's open end where a gable stands beside it.
         for (const [k, p, w2, s] of [
           [(i + m - 1) % m, a, d, -1],
@@ -2927,7 +3130,7 @@ function draw(plan, design, q) {
     if (q.roof >= 2 && r.caps !== false) {
       const seen = new Map(),
         slopes = polys.filter((f) => !f.gable && !f.deck);
-      const cap = tone(r.cap, r.cap ? undefined : 'roof').map((v) => min(1, v * 0.86));
+      const cap = ridgeTone(r);
       for (const f of slopes)
         for (let i = 0; i < f.points.length; i++) {
           const a = f.points[i],
@@ -2988,6 +3191,7 @@ function draw(plan, design, q) {
     }
     roofs.push({
       self,
+      polys,
       solution,
       profile,
       y,
@@ -3328,11 +3532,14 @@ function draw(plan, design, q) {
       }
       const profile = CORNICES[m.cornice ?? 'none'];
       if (profile && q.trim >= 1) {
-        const k = m.corniceScale ?? 1;
+        const k = m.corniceScale ?? 1,
+          // Eaves come down outside the wall: the shelf goes under them, not through the roof.
+          dip = eaveDip(rings, m.roof, max(...profile.map(([d]) => d)) * k),
+          yc = dip > 0 ? y1 - dip - 0.06 : y1;
         moulding(
           'trim',
           ring,
-          y1,
+          yc,
           profile.map(([d, h]) => [d * k, h * k]),
           tone(m.corniceColor, 'trim'),
           { self: id },
@@ -3350,8 +3557,8 @@ function draw(plan, design, q) {
                 F,
                 u - step * 0.22,
                 u + step * 0.22,
-                y1 - 0.62 * k,
-                y1 - 0.36 * k,
+                yc - 0.62 * k,
+                yc - 0.36 * k,
                 0.04,
                 0.24 * k,
                 tone(m.corniceColor, 'trim'),
@@ -5399,8 +5606,11 @@ function draw(plan, design, q) {
         const inset = f.inset ?? 0.4,
           d = f.depth ?? 2.5,
           y = f.y ?? 0,
-          h = f.h ?? 4,
           bay = f.bay ?? 3;
+        // Without a roof of its own the beam runs under the eaves of the building, not through them.
+        const top = v.y0 + y + (f.h ?? 4) + (f.beam ?? 0.35),
+          drop = f.roof === 0 ? alongEaves(F, d, v.y0 + y, top) : 0,
+          h = (f.h ?? 4) - drop;
         const n = f.n ?? max(1, round((L - 2 * inset) / bay)),
           r = f.r ?? 0.24;
         const deg = Math.atan2(F.along[1], F.along[0]) / RAD;
@@ -5698,7 +5908,21 @@ function draw(plan, design, q) {
       }
     },
     chimneys(f) {
-      for (const [x, z, top, w = 1.1, d = 0.8, deg = design.deg ?? 0] of f.at) {
+      for (const [x, z, given, w = 1.1, d = 0.8, deg = design.deg ?? 0] of f.at) {
+        // A stack shows above the slope it goes through, not just its pots.
+        const slope = max(
+          ...[
+            [0, 0],
+            [-w / 2, -d / 2],
+            [w / 2, -d / 2],
+            [w / 2, d / 2],
+            [-w / 2, d / 2],
+          ].map(([a, b]) => {
+            const [u, v] = turn(deg)(a, b);
+            return slopeAt(x + u, z + v) ?? -Infinity;
+          }),
+        );
+        const top = slope - given < 2.5 ? max(given, slope + 0.7) : given;
         sit(x, z);
         const y0 = f.from ?? min(...volumes.map((v) => v.y1)) - 0.3,
           c = tone(f.color, f.slot ?? 'wall');
@@ -5785,6 +6009,34 @@ function draw(plan, design, q) {
                 c,
                 [F.along[0] * s, 0, F.along[1] * s],
               );
+            // One that rises past the wall is seen from behind too.
+            if (b === 1 && yb + rise > v.y1 + 0.05) {
+              const behind = [-F.normal[0], 0, -F.normal[1]],
+                from = max(ya, v.y1 - 0.2);
+              if (yb > from + 0.01)
+                poly(
+                  slot,
+                  [
+                    V(F, u - w / 2, from, -0.05),
+                    V(F, u + w / 2, from, -0.05),
+                    V(F, u + w / 2, yb, -0.05),
+                    V(F, u - w / 2, yb, -0.05),
+                  ],
+                  c,
+                  behind,
+                );
+              poly(
+                slot,
+                [
+                  V(F, u - w / 2, yb, 0),
+                  V(F, u + w / 2, yb, 0),
+                  V(F, u + w / 2, yb + rise, 0),
+                  V(F, u - w / 2, yb + rise, 0),
+                ],
+                c,
+                behind,
+              );
+            }
           }
           if (f.pinnacle) {
             const pt = F.P(u, 0, d * 0.25),
@@ -6049,14 +6301,26 @@ function draw(plan, design, q) {
       for (const y of f.ys) {
         if (some)
           for (const e of some) {
-            const { F, L } = edgeFrame({ ...f, edge: e });
-            block(f.slot ?? 'trim', F, 0, L, v.y0 + y, v.y0 + y + h, -0.02, out, color, 'b');
+            const { F, L } = edgeFrame({ ...f, edge: e }),
+              at = v.y0 + y - alongEaves(F, out, v.y0 + y, v.y0 + y + h);
+            block(f.slot ?? 'trim', F, 0, L, at, at + h, -0.02, out, color, 'b');
           }
         else
           moulding(
             f.slot ?? 'trim',
             v.outer,
-            v.y0 + y,
+            v.y0 +
+              y -
+              max(
+                ...v.outer.map((p, i) =>
+                  alongEaves(
+                    wallFace(p, v.outer[(i + 1) % v.outer.length]),
+                    out,
+                    v.y0 + y,
+                    v.y0 + y + h,
+                  ),
+                ),
+              ),
             // A deep band is a ledge that is seen from above, so it keeps its top at every level.
             [[0, 0], [out, 0], [out, h], ...(out > 0.25 ? [] : [[0, h]])],
             color,
@@ -7547,12 +7811,14 @@ function draw(plan, design, q) {
           ]);
       }
       if (q.trim >= 1) {
-        const ring = outline({ rect: [f.at[0], f.at[1], w, t, f.deg ?? design.deg ?? 0] }).outer;
+        const ring = outline({ rect: [f.at[0], f.at[1], w, t, f.deg ?? design.deg ?? 0] }).outer,
+          profile = CORNICES[f.cornice ?? 'simple'] ?? COURSE,
+          dip = f.roof ? eaveDip([ring], f.roof, max(...profile.map(([d]) => d))) : 0;
         moulding(
           'trim',
           ring,
-          (f.y ?? 0) + h,
-          CORNICES[f.cornice ?? 'simple'] ?? COURSE,
+          (f.y ?? 0) + h - (dip > 0 ? dip + 0.06 : 0),
+          profile,
           tone(f.trim, 'trim'),
         );
       }
@@ -9481,8 +9747,9 @@ function draw(plan, design, q) {
       sculpted(x, y + ph, z, f.h ?? 3, f, f.slot);
     },
     box(f) {
-      const [x, y, z] = f.at,
-        [w, h, d] = f.size;
+      const [x, , z] = f.at,
+        [w, tall, d] = f.size;
+      const [y, h] = underSlope(x, f.at[1], z, w, tall, d, f.deg ?? design.deg ?? 0);
       glazing(x, y, z, w, h, d, f.deg ?? design.deg ?? 0, f);
       boxAt(
         f.slot ?? 'wall',
@@ -9497,7 +9764,8 @@ function draw(plan, design, q) {
       );
     },
     boxes(f) {
-      for (const [x, y, z, w, h, d, deg = f.deg ?? design.deg ?? 0] of f.at) {
+      for (const [x, y1, z, w, tall, d, deg = f.deg ?? design.deg ?? 0] of f.at) {
+        const [y, h] = underSlope(x, y1, z, w, tall, d, deg);
         sit(x, z, min(w, d) / 2);
         glazing(x, y, z, w, h, d, deg, f);
         const foot = y < 0.05 ? bury - sunk : 0;
@@ -9793,14 +10061,17 @@ function draw(plan, design, q) {
       });
     },
     relief(f) {
-      const { v, F, u } = edgeFrame(f);
+      const { v, F, u } = edgeFrame(f),
+        d = f.d ?? 0.1,
+        foot = v.y0 + f.y,
+        y = foot - alongEaves(F, d, foot, foot + (f.h ?? 1));
       block(
         f.slot ?? 'trim',
         F,
         u - (f.w ?? 3) / 2,
         u + (f.w ?? 3) / 2,
-        v.y0 + f.y,
-        v.y0 + f.y + (f.h ?? 1),
+        y,
+        y + (f.h ?? 1),
         -0.02,
         f.d ?? 0.1,
         tone(f.color, f.slot ?? 'trim'),

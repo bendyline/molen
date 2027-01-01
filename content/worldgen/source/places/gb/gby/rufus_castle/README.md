@@ -1,6 +1,6 @@
 # Rufus Castle
 
-The ruin of a small five-sided keep of Portland stone on a rock above Church Ope Cove. The west wall stands almost to its full height; the seaward sides are broken down.
+The ruined five-sided keep of Rufus Castle on its rock of Portland stone above Church Ope Cove. The road to the cove passes under a small stone arch at the foot of the rock.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

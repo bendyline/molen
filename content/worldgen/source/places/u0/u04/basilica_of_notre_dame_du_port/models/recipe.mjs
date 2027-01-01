@@ -319,7 +319,7 @@ const design = {
       ]
     },
     { near: 2, t: 'finial', at: [18.05,15.1,-10.6], h: 1.3, kind: 'cross', color: 'c7b592' },
-    { near: 2, t: 'finial', at: [4.15,17.2,-15.6], h: 1.4, kind: 'cross', color: 'c7b592' }
+    { near: 2, t: 'finial', at: [4.15,15.5,-15.6], h: 1.4, kind: 'cross', color: 'c7b592' }
   ],
   bury: 0.9
 };

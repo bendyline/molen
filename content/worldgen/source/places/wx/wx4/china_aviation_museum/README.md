@@ -1,7 +1,7 @@
 # China Aviation Museum
 
-China Aviation Museum in Beijing, China. Ochre-red exterior marker by the exhibition grounds. One above-ground hangar based on the nearby mapped range.
+Entrance building of the China Aviation Museum: pale green wings, a tall glazed middle bay, a round top storey with a projecting crown and two towers with round openings.
 
-Qualla china-aviation-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/china_aviation_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=china_aviation_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/wx/wx4/china_aviation_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=china_aviation_museum`.

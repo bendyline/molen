@@ -1,6 +1,6 @@
 # Bullard Hotel
 
-The Bullard Hotel in Silver City: a two-storey white painted brick block with thin dark banding, tall sash windows under dark lintels, a flat parapet and an open two-storey porch bay with a black name sign in the middle of the street front.
+The Bullard Hotel in Silver City, built in 1916 at 105 South Bullard Street: a long, narrow two-storey brick block, painted white, with thin dark banding, tall sash windows, a flat parapet and an open two-storey porch with a black name sign in the middle of the street front.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

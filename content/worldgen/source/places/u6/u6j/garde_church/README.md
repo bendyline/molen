@@ -1,6 +1,6 @@
 # Garde Church
 
-Garde Church on Gotland: a whitewashed medieval country church with steep wooden roofs, a narrower chancel and a high west tower with paired arched openings, gables on each face and a thin dark spire.
+Garde Church on Gotland: a slim whitewashed west tower whose four steep gables with twin arches carry a tall eight-sided spire of tarred boards, a low nave behind it and a higher chancel with a steep roof and a traceried east window.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

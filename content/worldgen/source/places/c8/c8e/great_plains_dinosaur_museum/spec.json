@@ -10,7 +10,7 @@
     "longitude": -107.87482077,
     "latitude": 48.35879186
   },
-  "visualBrief": "A small one-storey hall with a low metal roof on the main road through Malta, next to the county museum. It shows fossils found on ranches nearby.",
+  "visualBrief": "The Great Plains Dinosaur Museum in Malta, Montana: a dark gray-green metal hall under one long sloping roof, two white corrugated fin walls standing above it on the west side, and a corner entrance with hanging name boards, stairs and a ramp.",
   "referencePages": [
     "https://qualla.com/a/great-plains-dinosaur-museum-wk",
     "https://www.openstreetmap.org/way/835426554",
@@ -28,9 +28,9 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "stone_sandstone",
+        "graph": "metal_painted",
         "roughness": 0.86,
-        "metallic": 0
+        "metallic": 0.2
       },
       "roof": {
         "slot": "roof",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.5,
+    "errorMeters": 1.61,
     "module": "content/worldgen/source/places/c8/c8e/great_plains_dinosaur_museum/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -114,9 +114,9 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_sandstone",
+            "graph": "metal_painted",
             "roughness": 0.86,
-            "metallic": 0
+            "metallic": 0.2
           },
           "roof": {
             "slot": "roof",
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.45
+        "errorMeters": 0.3
       },
       "street": {
         "export": "street",
@@ -198,9 +198,9 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_sandstone",
+            "graph": "metal_painted",
             "roughness": 0.86,
-            "metallic": 0
+            "metallic": 0.2
           },
           "roof": {
             "slot": "roof",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.12
+        "errorMeters": 0.08
       },
       "closeup": {
         "export": "closeup",
@@ -282,9 +282,9 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "stone_sandstone",
+            "graph": "metal_painted",
             "roughness": 0.86,
-            "metallic": 0
+            "metallic": 0.2
           },
           "roof": {
             "slot": "roof",
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -5.859989643096924,
+      -8.460000038146973,
       -0.8999999761581421,
-      -12.04998779296875
+      -12.359999656677246
     ],
     "max": [
-      5.9100141525268555,
-      5.924118518829346,
-      13.879901885986328
+      8.350000381469727,
+      11.44827938079834,
+      13.81274127960205
     ]
   },
   "size": [
-    11.77000379562378,
-    6.824118494987488,
-    25.929889678955078
+    16.8100004196167,
+    12.348279356956482,
+    26.172740936279297
   ],
   "mesh": {
-    "triangles": 1002,
-    "vertices": 2010,
+    "triangles": 3122,
+    "vertices": 6256,
     "materials": 6,
-    "bytes": 88212,
-    "sha256": "sha256:765390d64712bc0ae3c01e0f020b18a00986c6a27721de02561a4f4c271ccfdd"
+    "bytes": 266500,
+    "sha256": "sha256:13739748c92a09e9d63f0499933915ef404de747f4b128b5afed572d9774a330"
   },
   "sharedSurfaces": [
     {
@@ -404,18 +404,18 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "door",
       "uv": "repeats"
     }
   ],
@@ -423,42 +423,42 @@
     {
       "name": "overview",
       "position": [
-        13.97,
-        9.92,
-        27.15
+        18.2,
+        12.81,
+        27.78
       ],
       "lookAt": [
-        0.03,
-        2.51,
-        0.91
+        -0.06,
+        5.27,
+        0.73
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -3.35,
-        7.33,
-        31.15
+        -0.27,
+        10.54,
+        33.96
       ],
       "lookAt": [
-        0.03,
-        2.51,
-        0.91
+        -0.06,
+        5.27,
+        0.73
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        18.94,
-        29.57,
-        16.27
+        24.33,
+        37.6,
+        16.61
       ],
       "lookAt": [
-        0.03,
-        2.51,
-        0.91
+        -0.06,
+        5.27,
+        0.73
       ],
       "fov": 50
     }
@@ -468,11 +468,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.025012218147205445,
-        2.5120592938162565,
-        0.9149570535077718
+        -0.055000000000000604,
+        5.274139846553129,
+        0.7263707100558161
       ]
     },
-    "cameraYaw": 0.2886921905584123
+    "cameraYaw": 0.3934119456780721
   }
 }

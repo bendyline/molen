@@ -1,6 +1,6 @@
 # Hampton House Motel
 
-Historic Hampton House in Miami: a low two-storey modern motel with two wings round a court, walkway galleries and flat roofs.
+The Historic Hampton House in Miami, a motel of the 1950s now a museum: two storeys under a flat roof, wrapped round an open court with a small pool and a planted second court, with walkway galleries and teal accents.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

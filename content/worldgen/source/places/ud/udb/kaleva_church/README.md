@@ -1,7 +1,7 @@
 # Kaleva Church
 
-Kaleva Church. Curved pale concrete fins and thin full-height shadow strips follow the irregular perimeter beneath a small central crown.
+Tall concrete church of curved pale fins with full-height strips of glazing between them and a small open white bell turret on the roof.
 
-Qualla kaleva-church-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building and 2 of its mapped parts to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ud/udb/kaleva_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kaleva_church`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ud/udb/kaleva_church/models/generate.mjs`, then import and rebuild runtime levels with `--ids=kaleva_church`.

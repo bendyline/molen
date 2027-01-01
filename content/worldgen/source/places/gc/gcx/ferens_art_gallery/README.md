@@ -1,6 +1,6 @@
 # Ferens Art Gallery
 
-The Ferens Art Gallery in Hull, a 1920s classical gallery of pale Portland stone: windowless top-lit walls under a deep cornice and parapet and a taller middle block with a columned entrance facing Queen Victoria Square.
+The Ferens Art Gallery on Queen Victoria Square in Hull: a Portland stone front with a taller middle block, a recessed entrance behind two Corinthian columns, a round-headed window in each end pavilion, the name on the frieze and an open balustrade, between low windowless wings.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

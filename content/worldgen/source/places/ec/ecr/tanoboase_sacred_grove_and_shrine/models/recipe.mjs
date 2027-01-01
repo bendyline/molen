@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'tanoboase_sacred_grove_and_shrine',
   title: 'Tanoboase Sacred Grove and Shrine',
-  anchor: [-1.05,7.75],
-  heading: 4,
+  anchor: [-1.8574,7.6657],
+  heading: 0,
   description: 'The Tano sacred rock shrine at Tanoboase: a cluster of large rounded grey brown rock domes with darker overhanging caps, a shallow rock shelter and a narrow cleft that climbs between two of them.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };

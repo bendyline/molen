@@ -33,7 +33,17 @@ const design = {
       of: 'plan',
       h: 8,
       floors: 2,
-      face: { style: 'georgian', bay: 3, w: 1.1, h: 0.62, lights: [3,3], surround: 'lintel', trim: 'f2efe6', frame: 'f2efe6' },
+      face: {
+        style: 'georgian',
+        bay: 3,
+        w: 1.1,
+        h: 0.62,
+        lights: [3,3],
+        surround: 'lintel',
+        trim: 'f2efe6',
+        frame: 'f2efe6',
+        shutters: { color: '2f5240', kind: 'louvre' }
+      },
       faces: { "0": 'blank', "2": 'blank', "4": 'blank', "6": 'blank', "8": 'blank' },
       base: { h: 0.7, out: 0.08 },
       cornice: 'classical',
@@ -374,11 +384,11 @@ const design = {
         [[7.5,9,16.9],[0.6,11.7,16.9],[0.6,11.7,11],[7.5,9,11]]
       ]
     },
-    { t: 'window', at: [-4,13.16], deg: 0, y: 1, w: 1.05, h: 2.1, head: 'flat', frame: 'f4f2ea' },
-    { t: 'window', at: [-1,13.16], deg: 0, y: 4.9, w: 1.05, h: 2.1, head: 'flat', frame: 'f4f2ea' },
-    { t: 'window', at: [2.2,13.16], deg: 0, y: 4.9, w: 1.05, h: 2.1, head: 'flat', frame: 'f4f2ea' },
-    { t: 'window', at: [5.2,13.16], deg: 0, y: 1, w: 1.05, h: 2.1, head: 'flat', frame: 'f4f2ea' },
-    { t: 'door', at: [0.6,13.16], y: 0.5, w: 2, h: 3.3, head: 'round', surround: 'arch', trim: 'ebe8de' },
+    { t: 'window', at: [-4,13.24], deg: 1.7, y: 1, w: 1.05, h: 2.1, head: 'flat', frame: 'f4f2ea' },
+    { t: 'window', at: [-1,13.33], deg: 1.7, y: 4.9, w: 1.05, h: 2.1, head: 'flat', frame: 'f4f2ea' },
+    { t: 'window', at: [2.2,13.42], deg: 1.7, y: 4.9, w: 1.05, h: 2.1, head: 'flat', frame: 'f4f2ea' },
+    { t: 'window', at: [5.2,13.51], deg: 1.7, y: 1, w: 1.05, h: 2.1, head: 'flat', frame: 'f4f2ea' },
+    { t: 'door', at: [0.6,13.38], y: 0.5, w: 2, h: 3.3, head: 'round', surround: 'arch', trim: 'ebe8de', deg: 1.7 },
     {
       t: 'chimneys',
       at: [[-20,-3,13.4,1.1,0.8,0],[-14,-2,14,1.1,0.8,0],[-8,-2,13.6,1,0.8,0],[8,-1,13.6,1,0.8,0],[14,2,14,1.1,0.8,0],[20,-2,13.4,1.1,0.8,0]],

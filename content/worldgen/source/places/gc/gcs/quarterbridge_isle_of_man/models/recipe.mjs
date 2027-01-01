@@ -10,7 +10,7 @@ export const site = {
   anchor: [-4.5016289,54.1558615],
   heading: 38.157,
   description: 'Quarterbridge: a flat concrete span over the River Glass with a plain deep fascia, pale metal railings and short stone walls at the ends. The 11 m opening, depth and railing are estimated from one photograph.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -49,7 +49,8 @@ const design = {
     { t: 'box', at: [0,-0.12,6.55], size: [12,0.18,0.12], deg: 0, color: '9a968c' },
     { t: 'box', at: [0.6,0.3,6.25], size: [2.6,0.55,0.35], deg: 0, color: '4a3b2e', near: 2 }
   ],
-  bury: 0.9
+  bury: 0.9,
+  raise: { by: [0.8, 0.033333, 0], foot: -6, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

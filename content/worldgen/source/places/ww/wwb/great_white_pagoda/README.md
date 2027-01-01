@@ -1,11 +1,7 @@
 # Great White Pagoda
 
-Great White Pagoda — White reliquary stupa with thirteen spire courses, gilded canopy and suspended bells.
+Great White Pagoda of Tayuan Temple: a tall broad bottle dome with upright seams on a high many-cornered base of heavy ledges, a ringed spire and a gilded canopy hung with bells.
 
-Qualla great-white-pagoda-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwb/great_white_pagoda/models/generate.mjs`, then import and rebuild runtime levels with `--ids=great_white_pagoda`.
-
-## Exterior revision
-
-A weathered, light grey rounded body stands on a series of projecting bands and tapers into a stack of thin discs with a dark crown. Visible forms and colors are interpreted from the exterior photograph. Dimensions, unseen returns and detail spacing are approximate. The existing mapped position is retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwb/great_white_pagoda/models/generate.mjs`, then import and rebuild runtime levels with `--ids=great_white_pagoda`.

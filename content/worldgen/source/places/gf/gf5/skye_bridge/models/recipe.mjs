@@ -10,7 +10,7 @@ export const site = {
   anchor: [-5.742821141924674,57.27639619523433],
   heading: -66.175,
   description: 'Skye Bridge over Loch Alsh: a smooth, high-arched concrete box girder, much deeper over its two main piers than at midspan, with a metal railing. Pier places (a 270 m main span) and girder depths are estimates from photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -224,7 +224,8 @@ const design = {
     { t: 'box', at: [-278,-8.2,-2.65], size: [6,7,11], deg: 0, color: '99958a' },
     { t: 'box', at: [278,-8.2,0], size: [6,7,11], deg: 0, color: '99958a' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [3.25, 0.011403, 0.000054], foot: -13, top: -3 }
 };
 
 export const surfaces = landmarkSurfaces(design);

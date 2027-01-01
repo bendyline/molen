@@ -50,7 +50,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.3 }
     },
     {
-      of: { rect: [-1.7,-11.6,14,7.8,-2.5] },
+      of: { rect: [-1.7,-11.6,14,7.8,2.5] },
       y: 0,
       h: 3.9,
       floors: 1,

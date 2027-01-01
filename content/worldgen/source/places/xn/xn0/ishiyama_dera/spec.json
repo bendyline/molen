@@ -10,7 +10,7 @@
     "longitude": 135.9056031,
     "latitude": 34.9604464
   },
-  "visualBrief": "The main hall of Ishiyama-dera: two joined halls of dark timber under broad brown bark roofs, with the front hall raised on posts over the slope and ringed by a railed veranda. The roof arrangement is estimated.",
+  "visualBrief": "Ishiyama-dera above Lake Biwa: the main hall, two dark timber halls joined under broad hipped bark roofs, the front one on a stage of tall posts over the slope with a railed veranda; and on the ledge above it the two-storeyed pagoda of 1194, a square lower storey, a white plaster dome and a round upper storey under a wide square roof with a bronze spire.",
   "referencePages": [
     "https://qualla.com/a/ishiyama-dera-wp",
     "https://www.openstreetmap.org/way/183543317",
@@ -28,7 +28,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "brick",
+        "graph": "plaster_lime",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.2,
+    "errorMeters": 2,
     "module": "content/worldgen/source/places/xn/xn0/ishiyama_dera/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -114,7 +114,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.39
+        "errorMeters": 0.7
       },
       "street": {
         "export": "street",
@@ -198,7 +198,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.1
+        "errorMeters": 0.17
       },
       "closeup": {
         "export": "closeup",
@@ -282,7 +282,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -365,29 +365,34 @@
   },
   "actualBounds": {
     "min": [
-      -18.873777389526367,
-      -8.9350004196167,
-      -17.67462158203125
+      -56.215919494628906,
+      -4.9975199699401855,
+      -47.215919494628906
     ],
     "max": [
-      17.399999618530273,
-      16.35333251953125,
-      18.274621963500977
+      17.625,
+      38.45920181274414,
+      18.42462158203125
     ]
   },
   "size": [
-    36.27377700805664,
-    25.28833293914795,
-    35.94924354553223
+    73.8409194946289,
+    43.456721782684326,
+    65.64054107666016
   ],
   "mesh": {
-    "triangles": 8846,
-    "vertices": 17978,
-    "materials": 6,
-    "bytes": 757160,
-    "sha256": "sha256:bfd82949347db95148045bdf3bb741e7ab7cf4ca95d8054a3fab605829441cab"
+    "triangles": 18486,
+    "vertices": 37828,
+    "materials": 9,
+    "bytes": 1588832,
+    "sha256": "sha256:e6a384260c174ec208d63f07e06b97f37fc08c38a9d40f3389f110d8e853c96a"
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.wood_vertical",
       "slot": "wall",
@@ -409,8 +414,18 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {
@@ -423,42 +438,42 @@
     {
       "name": "overview",
       "position": [
-        49.86,
-        20.82,
-        31.92
+        73.72,
+        48.18,
+        43.72
       ],
       "lookAt": [
-        -0.74,
-        3.71,
-        0.3
+        -19.3,
+        16.73,
+        -14.4
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        21.59,
-        12.53,
-        51.35
+        23,
+        33.45,
+        82.32
       ],
       "lookAt": [
-        -0.74,
-        3.71,
-        0.3
+        -19.3,
+        16.73,
+        -14.4
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        48.97,
-        59.61,
-        8.25
+        74.11,
+        121.79,
+        0.54
       ],
       "lookAt": [
-        -0.74,
-        3.71,
-        0.3
+        -19.3,
+        16.73,
+        -14.4
       ],
       "fov": 50
     }
@@ -468,9 +483,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.7368884958633313,
-        3.7091666666666683,
-        0.3000000000000007
+        -19.295459573452728,
+        16.73084185185185,
+        -14.39564885303091
       ]
     },
     "cameraYaw": 0.8122909661567113

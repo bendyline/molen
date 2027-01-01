@@ -1,6 +1,6 @@
 # Great Plains Dinosaur Museum
 
-A small one-storey hall with a low metal roof on the main road through Malta, next to the county museum. It shows fossils found on ranches nearby.
+The Great Plains Dinosaur Museum in Malta, Montana: a dark gray-green metal hall under one long sloping roof, two white corrugated fin walls standing above it on the west side, and a corner entrance with hanging name boards, stairs and a ramp.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

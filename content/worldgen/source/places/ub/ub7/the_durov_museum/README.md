@@ -1,7 +1,7 @@
 # The Durov Museum
 
-The Durov Museum in Taganrog, Russia. Compact roof amidst planted streets in satellite imagery. Single-storey form and ochre walls estimated.
+One-storey house of red brick with stone dressings in the Art Nouveau taste: a big arched window under a curved gable, a steep silver tent roof with iron cresting at the corner, and a red door between two stone urns.
 
-Qualla the-durov-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ub/ub7/the_durov_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_durov_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ub/ub7/the_durov_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_durov_museum`.

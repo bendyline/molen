@@ -1,6 +1,6 @@
 # Norfolk Tank Museum
 
-The Norfolk Tank Museum: a grey corrugated metal shed under a low gable with a large dull green door, with a lozenge-shaped First World War tank replica and a green turreted tank standing in front.
+A plain farm hangar with pale boarded gable and green lower walls, a tall sliding door and a name board, a low white shed along its side, and tanks and field guns standing outside.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

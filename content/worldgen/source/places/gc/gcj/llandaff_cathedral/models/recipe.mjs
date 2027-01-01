@@ -268,7 +268,7 @@ const design = {
     { t: 'window', mass: 0, edge: 0, x: 8.6, y: 8, w: 1.5, h: 7, head: 'pointed', surround: 'arch', trim: 'c2b696' },
     { t: 'portal', mass: 0, edge: 0, w: 4.8, h: 6, d: 0.7, rise: 1.8, doorW: 2.8, doorH: 4.2 },
     { t: 'rose', mass: 0, edge: 0, y: 18.6, r: 1.2, petals: 8 },
-    { t: 'finial', at: [4,38.2], y: 22.6, kind: 'cross', h: 1.8, color: '6c6658' },
+    { t: 'finial', at: [4,37.9], y: 22.6, kind: 'cross', h: 1.8, color: '6c6658' },
     { t: 'window', mass: 0, edge: 2, y: 11.4, w: 6, h: 6.4, head: 'pointed', lights: [5,3] },
     {
       t: 'turned',

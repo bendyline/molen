@@ -1,6 +1,6 @@
 # Methven Castle
 
-Methven Castle: a square seventeenth century Scottish house of four storeys with pale pink harled walls, round towers at the corners capped with curved slate roofs, a steep slate roof and tall chimneys.
+Methven Castle: a tall block of pale harled rubble of four storeys and an attic, with a round tower at each corner under a small slate cap, crow-stepped wall-head gables and tall chimneys above a steep slate roof.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

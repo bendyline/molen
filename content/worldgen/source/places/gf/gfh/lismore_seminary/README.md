@@ -1,11 +1,7 @@
 # Lismore Seminary
 
-Lismore Seminary — Kilcheran House with flanking wings, chimney stacks and adjacent remains of the lime kilns.
+Kilcheran House on the island of Lismore, a Catholic seminary from 1803 to 1828: two white houses in line above the bay, with steep slate roofs, gray chimney stacks on the gables, round-headed dormers, a gabled porch and a garden wing with a bay window.
 
-Qualla lismore-seminary-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfh/lismore_seminary/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lismore_seminary`.
-
-## Exterior revision
-
-The overview places the house by the shore. OSM way 1206021193 shows a stepped plan with a broad central southern projection, an asymmetrical west wing and a shallow rear extension. OSM plan from the local Protomaps z15 archive, sequence 123645, 2026-10-21, object revision unavailable. Satellite context and the Qualla account constrain the scene. Roofs, openings and small details remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/gf/gfh/lismore_seminary/models/generate.mjs`, then import and rebuild runtime levels with `--ids=lismore_seminary`.

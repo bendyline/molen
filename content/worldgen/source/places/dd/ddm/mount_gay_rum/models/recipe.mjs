@@ -34,7 +34,16 @@ const design = {
       of: { rect: [9.2,-1.6,12,17,0] },
       h: 7.4,
       floors: 2,
-      face: { style: 'georgian', bay: 3.4, w: 1.5, h: 0.5, lights: [4,3], surround: 'flat', frame: 'e8ebee' },
+      face: {
+        style: 'georgian',
+        bay: 3.4,
+        w: 1.5,
+        h: 0.5,
+        lights: [4,3],
+        surround: 'flat',
+        frame: 'e8ebee',
+        shutters: { color: '7f95a5', kind: 'louvre' }
+      },
       base: { h: 0.5, out: 0.05 },
       courses: [1],
       cornice: 'simple',

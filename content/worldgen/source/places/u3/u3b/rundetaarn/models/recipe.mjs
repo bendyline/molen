@@ -61,7 +61,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 11.25
+      deg: -11.25
     },
     {
       t: 'box',
@@ -70,7 +70,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 33.75
+      deg: -33.75
     },
     {
       t: 'box',
@@ -79,7 +79,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 56.25
+      deg: -56.25
     },
     {
       t: 'box',
@@ -88,7 +88,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 78.75
+      deg: -78.75
     },
     {
       t: 'box',
@@ -97,7 +97,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 101.24999999999999
+      deg: -101.24999999999999
     },
     {
       t: 'box',
@@ -106,7 +106,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 123.74999999999999
+      deg: -123.74999999999999
     },
     {
       t: 'box',
@@ -115,7 +115,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 146.25000000000003
+      deg: -146.25000000000003
     },
     {
       t: 'box',
@@ -124,7 +124,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 168.74999999999997
+      deg: -168.74999999999997
     },
     {
       t: 'box',
@@ -133,7 +133,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 191.25000000000003
+      deg: -191.25000000000003
     },
     {
       t: 'box',
@@ -142,7 +142,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 213.74999999999997
+      deg: -213.74999999999997
     },
     {
       t: 'box',
@@ -151,7 +151,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 236.25000000000003
+      deg: -236.25000000000003
     },
     {
       t: 'box',
@@ -160,7 +160,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 258.75
+      deg: -258.75
     },
     {
       t: 'box',
@@ -169,7 +169,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 281.25
+      deg: -281.25
     },
     {
       t: 'box',
@@ -178,7 +178,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 303.75
+      deg: -303.75
     },
     {
       t: 'box',
@@ -187,7 +187,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 326.25
+      deg: -326.25
     },
     {
       t: 'box',
@@ -196,7 +196,7 @@ const design = {
       size: [0.75,31.8,0.26],
       slot: 'wall',
       color: 'b79069',
-      deg: 348.75
+      deg: -348.75
     },
     { t: 'balustrade', mass: 0, edges: 'all', kind: 'iron', h: 1.6, d: -0.25 },
     { t: 'box', at: [0,0,7.75], size: [3,4.6,0.5], slot: 'trim', deg: 0 },

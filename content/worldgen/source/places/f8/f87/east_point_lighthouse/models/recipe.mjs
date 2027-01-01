@@ -41,7 +41,7 @@ const design = {
       roof: { type: 'gable', pitch: 42, dir: 100, over: 0.35, maxGable: 18 }
     },
     {
-      of: { rect: [-4.6,-18,6,7,-10] },
+      of: { rect: [-4.6,-18,6,7,10] },
       h: 3,
       floors: 1,
       face: { style: 'cottage', bay: 2.8, w: 0.9, h: 0.45, lights: [2,2], surround: 'flat', trim: 'b3362c' },

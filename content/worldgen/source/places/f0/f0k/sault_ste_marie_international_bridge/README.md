@@ -1,6 +1,6 @@
 # Sault Ste. Marie International Bridge
 
-Sault Ste. Marie International Bridge: a narrow high road on slender concrete bents, with two pale steel truss arches over the Soo Locks in Michigan and one larger arch over the Canadian canal. The places of the arches along the line, their rise and the bent spacing are estimates; the land ramps are not part of the model.
+Sault Ste. Marie International Bridge: a narrow high road on slender concrete bents, with two pale steel truss arches over the Soo Locks in Michigan and one arch over the Canadian canal. Arches and bents stand where an open aerial photograph shows them; the rise of the arches is an estimate and the land ramps are not part of the model.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -1,6 +1,6 @@
 # Umbrella Rock
 
-Umbrella Rock near Boti in Ghana: a broad layered sandstone cap that overhangs the narrow neck of the rock below it on every side.
+Umbrella Rock near Boti in Ghana: a thick layered sandstone slab about eleven meters across that overhangs a narrow waist on every side, above a stepped foot where a dozen people can stand in its shade.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

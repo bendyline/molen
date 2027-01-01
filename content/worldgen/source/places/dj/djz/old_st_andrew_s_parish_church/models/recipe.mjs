@@ -34,7 +34,8 @@ const design = {
         lights: [3,5],
         surround: 'none',
         glass: '3b4548',
-        frame: 'eceae2'
+        frame: 'eceae2',
+        shutters: { color: '24272b', kind: 'louvre' }
       },
       faces: {
         "0": 'blank',
@@ -48,7 +49,8 @@ const design = {
           surround: 'none',
           glass: '3b4548',
           frame: 'eceae2',
-          skip: []
+          skip: [],
+          shutters: { color: '24272b', kind: 'louvre' }
         },
         "2": {
           style: 'georgian',
@@ -60,7 +62,8 @@ const design = {
           surround: 'none',
           glass: '3b4548',
           frame: 'eceae2',
-          n: 1
+          n: 1,
+          shutters: { color: '24272b', kind: 'louvre' }
         }
       },
       base: { h: 0.35, out: 0.06 },
@@ -81,7 +84,8 @@ const design = {
         surround: 'none',
         glass: '3b4548',
         frame: 'eceae2',
-        n: 1
+        n: 1,
+        shutters: { color: '24272b', kind: 'louvre' }
       },
       faces: { "1": 'blank', "3": 'blank' },
       base: { h: 0.35, out: 0.06 },

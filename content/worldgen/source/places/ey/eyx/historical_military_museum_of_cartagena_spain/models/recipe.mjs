@@ -178,7 +178,7 @@ const design = {
       n: 10
     },
     { t: 'box', at: [46.8,6.7,0], size: [1,0.8,11.4], color: 'd4c6a8' },
-    { t: 'window', at: [46.42,0], deg: 90, y: 8, w: 1.8, h: 2.8, head: 'segment', frame: '5a5248' },
+    { t: 'window', at: [46.42,0], deg: -90, y: 8, w: 1.8, h: 2.8, head: 'segment', frame: '5a5248' },
     { t: 'front', mass: 5, edge: 1, shape: 'triangle', w: 7, h: 2, thick: 0.6 }
   ],
   bury: 0.9

@@ -10,7 +10,7 @@
     "longitude": 15.391952,
     "latitude": -27.460855
   },
-  "visualBrief": "Bogenfels: a crooked rock arch about 55 m high, a thick ramp from the land and a thin dark leg in the sea.",
+  "visualBrief": "Bogenfels on the coast of the Namib: a rock arch 55 m high. A long sandy back rises gently to a sharp summit, from which a slender dark leg comes down into the surf.",
   "referencePages": [
     "https://qualla.com/a/bogenfels-wp",
     "https://qualla.com/bogenfels/",
@@ -25,7 +25,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stucco",
+        "graph": "stone_limestone_raw",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -37,15 +37,15 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
+        "graph": "gravel",
         "roughness": 0.8,
         "metallic": 0
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "gravel",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -102,7 +102,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.61,
+    "errorMeters": 2.22,
     "module": "content/worldgen/source/places/k7/k74/bogenfels/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -111,7 +111,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_limestone_raw",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -123,15 +123,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "gravel",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -188,14 +188,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 1.17
+        "errorMeters": 0.95
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_limestone_raw",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -207,15 +207,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "gravel",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -272,14 +272,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.4
+        "errorMeters": 0.16
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stucco",
+            "graph": "stone_limestone_raw",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -291,15 +291,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "gravel",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -368,29 +368,34 @@
   },
   "actualBounds": {
     "min": [
-      -70.06237030029297,
-      -15.446303367614746,
-      -13.35499382019043
+      -104,
+      -6,
+      -29.399999618530273
     ],
     "max": [
-      45.86551284790039,
-      56.18877029418945,
-      19.31540870666504
+      53.562496185302734,
+      55.79999923706055,
+      33
     ]
   },
   "size": [
-    115.92788314819336,
-    71.6350736618042,
-    32.67040252685547
+    157.56249618530273,
+    61.79999923706055,
+    62.39999961853027
   ],
   "mesh": {
-    "triangles": 15228,
-    "vertices": 45684,
-    "materials": 1,
-    "bytes": 1828904,
-    "sha256": "sha256:757b41ef6a08380ac0d3f9a44608441f7e3a4bc4edbe21e12371b12f1d34b72d"
+    "triangles": 18331,
+    "vertices": 54993,
+    "materials": 2,
+    "bytes": 2201668,
+    "sha256": "sha256:542178e64867e1e6bdb182c4926ae39d1865f5c45457b9c8e41141b1aa510d2d"
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "foundation",
@@ -401,54 +406,54 @@
     {
       "name": "overview",
       "position": [
-        40.34,
-        64.33,
-        147.05
+        37.12,
+        47.28,
+        173.08
       ],
       "lookAt": [
-        -12.1,
-        20.37,
-        2.98
+        -25.22,
+        24.9,
+        1.8
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -48.03,
-        43.29,
-        143.15
+        -70.18,
+        53.58,
+        177.2
       ],
       "lookAt": [
-        -12.1,
-        20.37,
-        2.98
+        -25.22,
+        24.9,
+        1.8
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        72.9,
-        159,
-        94.39
+        80.85,
+        197.9,
+        115.87
       ],
       "lookAt": [
-        -12.1,
-        20.37,
-        2.98
+        -25.22,
+        24.9,
+        1.8
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": 0,
-    "scale": 1,
+    "scale": 2,
     "focus": {
       "center": [
-        -12.098430703222032,
-        20.371232549687413,
-        2.980207158902914
+        -25.218751229413527,
+        24.9,
+        1.8000000000000007
       ]
     },
     "cameraYaw": 0.14906585039886588

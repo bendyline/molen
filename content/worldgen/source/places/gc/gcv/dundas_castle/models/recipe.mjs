@@ -282,7 +282,7 @@ const design = {
       rise: 0.8,
       roofColor: 'c4c0b2'
     },
-    { t: 'window', mass: 6, edge: 2, y: 6.6, w: 3.4, h: 3.6, head: 'pointed' },
+    { t: 'window', mass: 0, edge: 2, y: 6.6, w: 3.4, h: 3.6, head: 'pointed' },
     {
       t: 'chimneys',
       near: 1,

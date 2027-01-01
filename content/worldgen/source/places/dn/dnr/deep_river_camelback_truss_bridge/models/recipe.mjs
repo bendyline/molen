@@ -10,7 +10,7 @@ export const site = {
   anchor: [-79.24113861,35.57040376],
   heading: -85.40575,
   description: 'Camelback truss bridge over the Deep River: one light grey riveted through truss with a polygonal top chord and thin crossed ties, a narrow planked deck with guardrails, short approach spans on concrete piers and two brown stone posts at the south end. Truss span (52 m), heights and approach supports are estimates.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -238,7 +238,8 @@ const design = {
     { t: 'turned', at: [57,4.4], layers: [[3.35,0.5],[3.95,0.08]], color: '6e4a3e', near: 1 },
     { t: 'box', at: [57,-0.2,4.4], size: [1.55,0.6,1.55], deg: 0, color: '6e4a3e', near: 1 }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [0.7, 0.0089, 0], foot: -8, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

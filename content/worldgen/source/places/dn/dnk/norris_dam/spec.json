@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.1,
+    "errorMeters": 1.14,
     "module": "content/worldgen/source/places/dn/dnk/norris_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -366,27 +366,27 @@
   },
   "actualBounds": {
     "min": [
-      -216.9099578857422,
-      -52.896427154541016,
-      -5.9936652183532715
+      -217.05979919433594,
+      -56.48512649536133,
+      -2.857819080352783
     ],
     "max": [
-      284.2859191894531,
-      18.5,
+      284.0041809082031,
+      29.100000381469727,
       84.40177917480469
     ]
   },
   "size": [
-    501.1958770751953,
-    71.39642715454102,
-    90.39544439315796
+    501.06398010253906,
+    85.58512687683105,
+    87.25959825515747
   ],
   "mesh": {
-    "triangles": 10988,
-    "vertices": 22070,
-    "materials": 5,
-    "bytes": 929716,
-    "sha256": "sha256:96b0177f3f37902e12e93885e3d66ddfc898a6b6b097a283a9618f636c283e13"
+    "triangles": 11096,
+    "vertices": 22260,
+    "materials": 7,
+    "bytes": 938760,
+    "sha256": "sha256:94436ba634b87e559f4ddffc3fbbe2b567c31178d3ec1c5a83ef3c82bbd8191b"
   },
   "sharedSurfaces": [
     {
@@ -395,12 +395,22 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -410,7 +420,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -419,42 +429,42 @@
     {
       "name": "overview",
       "position": [
-        -220.71,
-        133.27,
-        498.16
+        -220.59,
+        136.58,
+        499.11
       ],
       "lookAt": [
-        33.69,
-        -17.2,
-        39.2
+        33.47,
+        -13.69,
+        40.77
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -452.77,
-        68.99,
-        283.05
+        -452.34,
+        72.38,
+        284.29
       ],
       "lookAt": [
-        33.69,
-        -17.2,
-        39.2
+        33.47,
+        -13.69,
+        40.77
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -9.74,
-        438.03,
-        446.79
+        -10.67,
+        449.01,
+        455.05
       ],
       "lookAt": [
-        33.69,
-        -17.2,
-        39.2
+        33.47,
+        -13.69,
+        40.77
       ],
       "fov": 50
     }
@@ -464,9 +474,9 @@
     "scale": 4,
     "focus": {
       "center": [
-        33.68797741750866,
-        -17.198214285714286,
-        39.204056534885964
+        33.47218739568986,
+        -13.692564102564099,
+        40.771979589490144
       ]
     },
     "cameraYaw": -0.7061454830783556

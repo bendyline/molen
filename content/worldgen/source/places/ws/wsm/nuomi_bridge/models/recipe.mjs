@@ -10,7 +10,7 @@ export const site = {
   anchor: [120.9064962604371,24.058530368504897],
   heading: 63.79989,
   description: 'Nuomi (glutinous rice) Bridge: four round-headed stone arches on piers with rounded cutwaters over wider concrete plinths, a projecting course and a post-and-rail stone parapet. Spans and rise are estimated from photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -335,7 +335,8 @@ const design = {
       near: 2
     }
   ],
-  bury: 0.9
+  bury: 0.9,
+  raise: { by: [1.45, -0.029909, 0], foot: -12, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

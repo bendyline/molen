@@ -34,7 +34,8 @@ const design = {
         trim: 'eee8d8',
         frame: 'f4f1e8',
         edge: 0.5,
-        rows: { "2": { h: 0.45, w: 1 } }
+        rows: { "2": { h: 0.45, w: 1 } },
+        shutters: { color: '7f8f80', kind: 'louvre' }
       },
       base: { h: 0.6 },
       courses: [1],
@@ -55,7 +56,8 @@ const design = {
         trim: 'eee8d8',
         frame: 'f4f1e8',
         edge: 0.5,
-        rows: { "2": { h: 0.45, w: 1 } }
+        rows: { "2": { h: 0.45, w: 1 } },
+        shutters: { color: '7f8f80', kind: 'louvre' }
       },
       faces: { "1": 'blank', "3": 'blank' },
       base: { h: 0.6 },
@@ -78,7 +80,8 @@ const design = {
         trim: 'eee8d8',
         frame: 'f4f1e8',
         edge: 0.5,
-        rows: { "2": { h: 0.45, w: 1 } }
+        rows: { "2": { h: 0.45, w: 1 } },
+        shutters: { color: '7f8f80', kind: 'louvre' }
       },
       faces: { "1": 'blank', "3": 'blank' },
       cornice: 'classical',

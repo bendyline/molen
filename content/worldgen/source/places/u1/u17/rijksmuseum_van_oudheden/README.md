@@ -1,11 +1,7 @@
 # Rijksmuseum van Oudheden
 
-Rijksmuseum van Oudheden — Dark brick between white full-height pilasters, tall gridded window openings and small pale dormers in a dark tiled roof.
+The National Museum of Antiquities at Rapenburg 28 in Leiden: a long dark brick front with two storeys of white pilasters, an arched entrance in the middle and a steep dark tiled roof with white dormers.
 
-Qualla rijksmuseum-van-oudheden-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/rijksmuseum_van_oudheden/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rijksmuseum_van_oudheden`.
-
-## Exterior revision
-
-Dark brick between white full-height pilasters, tall gridded window openings and small pale dormers in a dark tiled roof. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/272492526 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u17/rijksmuseum_van_oudheden/models/generate.mjs`, then import and rebuild runtime levels with `--ids=rijksmuseum_van_oudheden`.

@@ -1,7 +1,7 @@
 # Takkoku-no-Iwaya
 
-Takkoku-no-Iwaya. Red braced timber platform with exposed tall piers and an outside flight rising against the cliff beneath low wooden eaves. Only the exposed superstructure, no rock chamber.
+The Bishamon hall of Takkoku no Iwaya in Hiraizumi: a red timber hall raised on a braced forest of posts with a railed gallery and an outside stair, under a low swept roof, built hard against a tall overhanging rock face.
 
-Qualla takkoku-no-iwaya-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/xn/xnu/takkoku_no_iwaya/models/generate.mjs`, then import and rebuild runtime levels with `--ids=takkoku_no_iwaya`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/xn/xnu/takkoku_no_iwaya/models/generate.mjs`, then import and rebuild runtime levels with `--ids=takkoku_no_iwaya`.

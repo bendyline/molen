@@ -31,7 +31,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.5 }
     },
     {
-      of: { rect: [-23.5,-0.5,43,11,54] },
+      of: { rect: [-23.5,-0.5,43,11,-54] },
       h: 12,
       floors: 3,
       y: 0.02,
@@ -41,7 +41,7 @@ const design = {
       roof: { type: 'flat' }
     },
     {
-      of: { rect: [-33.3784,13.0912,8.2,9.5,54] },
+      of: { rect: [-33.3784,13.0912,8.2,9.5,-54] },
       y: 12,
       h: 0.4,
       floors: 1,
@@ -51,7 +51,7 @@ const design = {
       roof: { type: 'pyramid', rise: 6, color: '74433d' }
     },
     {
-      of: { rect: [-28.4392,6.2956,8.2,9.5,54] },
+      of: { rect: [-28.4392,6.2956,8.2,9.5,-54] },
       y: 12,
       h: 0.4,
       floors: 1,
@@ -71,7 +71,7 @@ const design = {
       roof: { type: 'pyramid', rise: 6, color: '74433d' }
     },
     {
-      of: { rect: [-18.5608,-7.2956,8.2,9.5,54] },
+      of: { rect: [-18.5608,-7.2956,8.2,9.5,-54] },
       y: 12,
       h: 0.4,
       floors: 1,
@@ -81,7 +81,7 @@ const design = {
       roof: { type: 'pyramid', rise: 6, color: '74433d' }
     },
     {
-      of: { rect: [-13.6216,-14.0912,8.2,9.5,54] },
+      of: { rect: [-13.6216,-14.0912,8.2,9.5,-54] },
       y: 12,
       h: 0.4,
       floors: 1,
@@ -102,7 +102,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.4 }
     },
     {
-      of: { rect: [28,2,24,16,-36] },
+      of: { rect: [28,2,24,16,36] },
       h: 13,
       floors: 1,
       y: 0.02,

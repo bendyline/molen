@@ -10,7 +10,7 @@
     "longitude": 85.8397309,
     "latitude": 19.8165663
   },
-  "visualBrief": "Puri temple in a walled garden: a line of halls with stepped pyramid roofs leading to a curved tower, and a cream-yellow gatehouse with a tiered roof, green-banded cap and dark doorway in the crenellated wall.",
+  "visualBrief": "Puri temple in a walled garden: a line of stone halls with stepped pyramid roofs leading to a curved tower, and in the battlemented cream wall the painted Lion Gate, a blue stepped pyramid over a golden door between red pillars.",
   "referencePages": [
     "https://qualla.com/a/gundicha-temple-wp",
     "https://www.openstreetmap.org/way/323884642",
@@ -30,7 +30,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "brick",
+        "graph": "plaster_lime",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -84,7 +84,7 @@
       },
       "paint": {
         "slot": "trim",
-        "graph": "stucco",
+        "graph": "plaster_lime",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -101,7 +101,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.26,
+    "errorMeters": 2.39,
     "module": "content/worldgen/source/places/tg/tgt/gundicha_temple/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -116,7 +116,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -170,7 +170,7 @@
           },
           "paint": {
             "slot": "trim",
-            "graph": "stucco",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -187,7 +187,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.67
+        "errorMeters": 0.96
       },
       "street": {
         "export": "street",
@@ -200,7 +200,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -254,7 +254,7 @@
           },
           "paint": {
             "slot": "trim",
-            "graph": "stucco",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -271,7 +271,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.3
+        "errorMeters": 0.26
       },
       "closeup": {
         "export": "closeup",
@@ -284,7 +284,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "plaster_lime",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -338,7 +338,7 @@
           },
           "paint": {
             "slot": "trim",
-            "graph": "stucco",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -367,31 +367,31 @@
   },
   "actualBounds": {
     "min": [
-      -55.43199920654297,
+      -55.5099983215332,
       -2.299999952316284,
-      -34.41999816894531
+      -34.448001861572266
     ],
     "max": [
       36.4119987487793,
       22.34366226196289,
-      70.94999694824219
+      71.5
     ]
   },
   "size": [
-    91.84399795532227,
+    91.9219970703125,
     24.643662214279175,
-    105.3699951171875
+    105.94800186157227
   ],
   "mesh": {
-    "triangles": 4686,
-    "vertices": 9802,
-    "materials": 7,
-    "bytes": 413356,
-    "sha256": "sha256:98bc7612759d78ee4a8024b6927e8a637fbbbc60f59f971a9c0923e3f1644439"
+    "triangles": 6846,
+    "vertices": 14158,
+    "materials": 8,
+    "bytes": 596576,
+    "sha256": "sha256:254eacc67956a276a4e8899428b1fb0cdb1656008bb713724b5d8382305ad17c"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -406,12 +406,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -424,48 +424,53 @@
       "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
     }
   ],
   "qaCameras": [
     {
       "name": "overview",
       "position": [
-        -121.95,
-        65.48,
-        -60.46
+        -122.38,
+        65.67,
+        -60.48
       ],
       "lookAt": [
-        -9.51,
+        -9.55,
         10.02,
-        18.27
+        18.53
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -62.11,
-        33.68,
-        -121.51
+        -62.33,
+        33.76,
+        -121.74
       ],
       "lookAt": [
-        -9.51,
+        -9.55,
         10.02,
-        18.27
+        18.53
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -122.03,
-        137.82,
-        -5.82
+        -122.42,
+        138.22,
+        -5.63
       ],
       "lookAt": [
-        -9.51,
+        -9.55,
         10.02,
-        18.27
+        18.53
       ],
       "fov": 50
     }
@@ -475,9 +480,9 @@
     "scale": 1,
     "focus": {
       "center": [
-        -9.510000000000002,
+        -9.549000000000003,
         10.021830978753558,
-        18.265
+        18.526
       ]
     },
     "cameraYaw": 3.901523742186674

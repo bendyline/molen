@@ -35,7 +35,8 @@ const design = {
         trim: 'eeebe2',
         frame: '33503f',
         surround: 'flat',
-        sillAt: 0.05
+        sillAt: 0.05,
+        shutters: { color: '2f5240', kind: 'louvre' }
       },
       base: false,
       cornice: 'none',

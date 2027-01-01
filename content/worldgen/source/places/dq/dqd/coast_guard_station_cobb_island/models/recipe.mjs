@@ -26,7 +26,7 @@ const design = {
       of: { rect: [0,0,20.8,10.6,0] },
       h: 7,
       floors: 2,
-      face: { style: 'georgian', bay: 3.7, w: 1.1, surround: 'flat' },
+      face: { style: 'georgian', bay: 3.7, w: 1.1, surround: 'flat', shutters: { color: '24272b', kind: 'louvre' } },
       base: { h: 1.3, out: 0.05 },
       cornice: 'simple',
       roof: { type: 'gable', pitch: 40, dir: 0, over: 0.4 }
@@ -43,7 +43,7 @@ const design = {
       of: { rect: [-0.9,-6.6,9.4,3,0] },
       h: 6.2,
       floors: 2,
-      face: 'cottage',
+      face: { style: 'cottage', shutters: { color: '24272b', kind: 'louvre' } },
       roof: { type: 'shed', down: 270, pitch: 18 }
     },
     { of: { rect: [-0.9,0,6,6,0] }, y: 9, h: 3.2, face: 'blank', roof: { type: 'flat' } },

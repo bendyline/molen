@@ -1,6 +1,6 @@
 # Liesborn Abbey
 
-The former abbey church of Liesborn, Sankt Cosmas und Damian: a pale stone Gothic church with tall traceried windows between buttresses, steep slate roofs, a polygonal choir and a massive square west tower with a green peaked roof.
+Liesborn Abbey: the tan sandstone Gothic church with a square west tower under a tall green copper pyramid, and beside it the white baroque abbey ranges with pale green window frames and corner stones, dark hipped roofs, a pedimented middle bay and a portal with gilded arms above a double stair.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

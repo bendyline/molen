@@ -1,6 +1,6 @@
 # Air Mobility Command Museum
 
-The Air Mobility Command Museum at Dover Air Force Base: Hangar 1301, a wide arched-roof hangar with a tall flat door front and sliding doors toward the aircraft apron, a low metal annex behind, and the restored white octagonal control tower with its glazed cab.
+The Air Mobility Command Museum at Dover Air Force Base: Hangar 1301, a wide hangar whose pale front follows the arched roof, with a round star emblem at the top, flat shoulders at both sides and tall sliding doors with a strip of windows toward the aircraft apron; a metal annex behind and the restored white octagonal control tower.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

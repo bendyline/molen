@@ -1,128 +1,355 @@
-import {abox,lathe,rgb,quad4,tri,fan} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-export const surfaces={
- stone:{slot:'wall',graph:'stone_ashlar',roughness:.92,metallic:0},
- base:{slot:'foundation',graph:'concrete_plain',roughness:.92,metallic:0},
- steel:{slot:'trim',graph:'metal_painted',roughness:.57,metallic:.25},
- glass:{slot:'window',graph:'window_grid',roughness:.28,metallic:.21},
- roof:{slot:'roof',graph:'metal_painted',roughness:.66,metallic:.21},
- wall:{slot:'wall',graph:'concrete_plain',roughness:.91,metallic:0}
-}
-// Closed rectangular section with its long axis along the line from A to B.
-function beam(out,slot,A,B,w,h,c){
- const [dx,dy,dz]=B.map((v,i)=>v-A[i]), length=Math.hypot(dx,dy,dz),t=Math.atan2(dz,dx);
- const a=[-Math.sin(t),0,Math.cos(t)],b=[dy*Math.cos(t)/length,-Math.hypot(dx,dz)/length,dy*Math.sin(t)/length];
- const loop=p=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>p.map((v,i)=>v+.5*(s*w*a[i]+t*h*b[i])));
- const L=loop(A),R=loop(B);
- for(let i=0;i<4;i++){const j=(i+1)%4;quad4(out,slot,L[i],L[j],R[j],R[i],c)}
- quad4(out,slot,...L.reverse(),c);quad4(out,slot,...R,c);
-}
+// Glendronach Distillery: The GlenDronach Distillery at Forgue: stone ranges round a courtyard, the still house with its tall wall of glass between rubble piers, a slim pale chimney, the twin-gabled warehouse that carries the red name board, and the arched visitor centre over the burn.
+import {
+  composeLandmark,
+  landmarkSurfaces,
+} from '../../../../../../../../packages/worldgen/scripts/landmark-design-kit.mjs';
 
-function roof(out,x,y,z,w,l,rise,c,inset=0,ridgeX=true){
- const a=(w+.57)/2,b=(l+.57)/2;
- const ring=(x1,z1,h)=>[[-x1,-z1],[-x1,z1],[x1,z1],[x1,-z1]].map(([u,v])=>[x+u,y+h,z+v]);
- const B=ring(a,b,0),A=ring(a,b,.17),T=ring(ridgeX?a-inset:.078,ridgeX?.078:b-inset,rise);
- for(let j=0;j<4;j++){
-  const k=(j+1)%4;
-  quad4(out,'roof',B[j],B[k],A[k],A[j],c);
-  quad4(out,'roof',A[j],A[k],T[k],T[j],c);
- }
- quad4(out,'roof',...B.reverse(),c);quad4(out,'roof',...T,c);
-}
-
-
-export const site={
-  "id": "glendronach_distillery",
-  "title": "Glendronach Distillery",
-  "description": "White distillery ranges with slate roofs, kiln cowl and tall slender stack.",
-  "anchor": [
-    -2.62517808,
-    57.48485508
-  ],
-  "heading": -17,
-  "estimates": [
-    "Offset from the story by 5.5 m east and 5 m south using the mapped reference. Local X heads -17 degrees clockwise from east. Fit local zero to terrain at the anchor.",
-    "The form is an exterior interpretation. Dimensions beyond the documented controls, paint, orientation and smaller details are estimated."
-  ],
-  "sources": [
-    {
-      "url": "https://qualla.com/a/glendronach-distillery-wp",
-      "license": "Qualla local story overlay. Factual references only.",
-      "facts": "Glendronach Distillery article coordinate -2.62527,57.4849. Whisky distillery in the Forgue valley. Twin range orientation follows diagonal walls mapped at the pin."
-    },
-    {
-      "url": "https://en.wikipedia.org/?curid=26575500",
-      "license": "Wikimedia contributors, CC BY-SA. No media or prose reused.",
-      "facts": "Reference article identified in the Qualla story for Glendronach Distillery."
-    },
-    {
-      "url": "https://www.openstreetmap.org/relation/16538022",
-      "license": "OpenStreetMap contributors, Open Database License. https://www.openstreetmap.org/copyright",
-      "facts": "Qualla Protomaps Basemap z15, archive sequence 123645 dated 2026-10-21, element revision unavailable. Packed id 52776574671270, building bounds -16, -19, 27, 29 m in local east and south offsets from story."
-    }
-  ]
+export const site = {
+  id: 'glendronach_distillery',
+  title: 'Glendronach Distillery',
+  anchor: [-2.62517808,57.48485508],
+  heading: -17,
+  description: 'The GlenDronach Distillery at Forgue: stone ranges round a courtyard, the still house with its tall wall of glass between rubble piers, a slim pale chimney, the twin-gabled warehouse that carries the red name board, and the arched visitor centre over the burn.',
+  estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
-const form={};
-export function build(out,d){
- const writer=out;let used=0;
- const count=name=>(slot,ref,pts,...args)=>{used+=pts.length-2;writer[name](slot,ref,pts,...args)};
- out={addQuad:count('addQuad'),addTriangle:count('addTriangle'),addConvexPolygon:count('addConvexPolygon')};
- const limit=[985,3980,15950,63950][d],ornaments=[[],[],[],[]],orn=(p,n,fn)=>ornaments[p].push([n,fn]);
- 
- const b=(x,y,z,w,h,t,c,s='wall')=>abox(out,s,[x-w/2,y,z-t/2],[x+w/2,y+h,z+t/2],c);
- const f=(x,y,z,u,v,w,a,h,c,s='steel')=>beam(out,s,[x,y,z],[u,v,w],a,h,c);
- const l=(x,z,rows,c,s='stone',n=[8,12,20,32][d],rot=0)=>lathe(out,s,[x,z],rows.map(([y,r,q=r])=>[y,r,q]),n,c,{capBottom:true,rotation:rot});
- const C=rgb,W=C('e8e5d9'),K=C('272d32'),G=C('405c68'),A=C('a7a295'),S=C('797e7e'),I=C('575851'),R=C('bb3e2a'),Y=C('dca845'),T=C('956646'),B=C('875243'),U=C('697656'),P=C('c5b399'),Q=C('ccbaa1');
- const sides=[-1,1],tau=Math.PI*2,cos=Math.cos,sin=Math.sin;
 
- // Individual hall blocks, trim and glazing follow the bay rhythm on all four elevations.
- 
- const skin=C('867969'),fascia=C('3d3a35'),reveal=skin.map(a=>a*.75),stoneBand=skin.map(a=>a*.63+.32);
- const hall=(x,z,w,t,h,n,c,cap=I,rise=0,y=0,bays=Math.max(3,Math.min(20,Math.round(w/4))))=>{
- 
- c=c.map((a,i)=>skin[i]*.79+a*.21);
- cap=cap.map((a,i)=>fascia[i]*.73+a*.27);
- b(x,y-.24,z,w,h+.24,t,c);
- orn(0,12,()=>b(x,y+h-.34,z,w+.284,.159,t+.284,reveal,'stone'));
- if(d)orn(0,24,()=>{b(x,y+h-.179,z,w+.381,.134,t+.381,stoneBand,'stone');b(x,y-.102,z,w+.229,.55,t+.229,reveal,'stone')});
- 
- if(rise)roof(out,x,y+h-.07,z,w,t,rise,cap,rise<2?0:Math.min(w,t)*.27,w>=t);
- else b(x,y+h-.15,z,w+.5,.54,t+.5,cap,'roof');
- if(d===0)return;
- for(let k=0;k<2;k++)for(let s of sides){
- const span=k?t:w,q=k?w:t,N=k?Math.max(2,Math.round(t*bays/w)):bays,dx=span/N;
- const box=(u,v,W,H,T,C0,S0='glass')=>b(x+(k?s*q/2:u),y+v,z+(k?u:s*q/2),k?T:W,H,k?W:T,C0,S0);
- 
- const edge=(u,v,a,H,proj,C0)=>b(x+(k?s*(q/2+proj):u),y+v,z+(k?u:s*(q/2+proj)),k?.085:a,H,k?a:.085,C0,'wall');
- if(d>1){
- for(let i=0;i<=N;i++)orn(2,24,()=>{let u=dx*i-span*.5;edge(u,h-.572,.39,.211,.168,stoneBand);edge(u,.141,.462,.48,.159,reveal)});
- }
- for(let j=0;j<n;j++){
- let v=(j+.27)*h/n;
- if(d===1)box(0,v,span*.91,h/n*.53,.14,G);
- else for(let i=0;i<N;i++){
- let u=dx*(i+.5)-span/2;
- box(u,v,dx*.59,h/n*.56,.15,G);
- 
- orn(1,36,()=>{for(let a of sides)edge(u+a*(dx*.295+.044),v,.099,h/n*.56,.093,stoneBand);edge(u,v+h/n*.56,dx*.68,.132,.112,stoneBand)});
- if(d===3){
- orn(2,24,()=>{edge(u,v+h/n*.361,dx*.592,.068,.087,fascia);edge(u,v+h/n*.56+.146,dx*.73,.06,.176,reveal)});
- for(let a of sides)orn(3,12,()=>edge(u+a*dx*.143,v,.041,h/n*.55,.082,fascia));
- }
- if(d===3){box(u,v-.15,dx*.72,.15,.31,P,'wall');box(u,v,.084,h/n*.55,.19,I,'steel')}
- }
- }
- if(d>1)for(let i=0;i<=N;i++)box(i*dx-span/2,0,.22,h,.32,c,'stone')
- }
- };
- const stack=(x,z,r,h,c)=>{l(x,z,[[-.73,r*1.2],[h*.74,r*.81],[h,r*.68]],c,'stone',d===0?8:18);if(d)for(let j of [.54,.78,.96])l(x,z,[[h*j,r*(1.23-.46*j)],[h*j+.39,r*(1.23-.46*j)]],I,'steel',d>1?22:12)};
- const tank=(x,z,r,h,c=A)=>{l(x,z,[[-.34,r],[h,r],[h+r*.39,r*.22]],c,'steel',d?18:8);if(d>1)for(let j of [.27,.63,.96])l(x,z,[[h*j,r+.087],[h*j+.17,r+.087]],I,'steel',d===2?20:32)};
-hall(-10,0,14,37,8,2,W,I,3.4);hall(9,-7,14,23,9,2,W,K,2.34);hall(8,11,19,13,5,1,W,I,2.18);stack(1,-16,1.21,24,B);l(-10,0,[[9,4.84],[13.95,1.04],[14.07,1.68],[15.42,1.68],[16.4,.24]],K,'roof',4,.785);
- 
- for(const group of ornaments)for(const [n,put] of group)if(limit-used>=n)put();
-}
+/** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
+const plan = {
+  outlines: [],
+  parts: [],
+  ground: {
+    x: -88.7,
+    z: -26.3,
+    step: 6,
+    nx: 20,
+    h: [-1.8,-2,-2.1,-2.1,-2.1,-2,-1.9,-1.8,-1.6,-1.5,-1.2,-0.9,-0.6,-0.3,0,0.3,0.6,0.9,1.3,1.7,-1.7,-1.9,-2,-2,-2,-1.9,-1.8,-1.7,-1.6,-1.4,-1.2,-0.9,-0.6,-0.4,-0.1,0.2,0.6,0.9,1.2,1.6,-1.6,-1.8,-1.8,-1.9,-1.8,-1.8,-1.7,-1.7,-1.5,-1.4,-1.2,-0.9,-0.7,-0.4,-0.1,0.2,0.5,0.9,1.2,1.5,-1.5,-1.6,-1.7,-1.7,-1.7,-1.7,-1.6,-1.6,-1.5,-1.3,-1.1,-0.9,-0.7,-0.4,-0.1,0.2,0.5,0.8,1.2,1.5,-1.3,-1.5,-1.6,-1.6,-1.6,-1.6,-1.5,-1.4,-1.4,-1.3,-1.1,-0.9,-0.7,-0.4,-0.2,0.1,0.4,0.8,1.2,1.5,-1.2,-1.4,-1.5,-1.5,-1.5,-1.5,-1.4,-1.3,-1.3,-1.2,-1,-0.9,-0.7,-0.4,-0.2,0,0.3,0.7,1.1,1.4,-1,-1.2,-1.3,-1.3,-1.3,-1.3,-1.3,-1.2,-1.2,-1.1,-1,-0.8,-0.7,-0.5,-0.3,0,0.3,0.7,1,1.3,-0.8,-1,-1.1,-1.2,-1.1,-1.1,-1.1,-1.1,-1.1,-1,-0.9,-0.8,-0.6,-0.4,-0.2,0,0.3,0.6,0.9,1.3,-0.6,-0.8,-0.9,-1,-1,-1,-1,-1,-0.9,-0.9,-0.8,-0.7,-0.6,-0.4,-0.2,0,0.3,0.6,0.9,1.3,-0.5,-0.6,-0.8,-0.8,-0.9,-0.9,-0.8,-0.9,-0.8,-0.8,-0.7,-0.7,-0.6,-0.4,-0.2,0,0.3,0.6,1,1.3]
+  }
+};
 
-export const skyline = (out)=>build(out,0);
-export const district = (out)=>build(out,1);
-export const street = (out)=>build(out,2);
-export const closeup = (out)=>build(out,3);
+const design = {
+  front: 3,
+  tone: {
+    wall: '8c847a',
+    wall2: '8b867d',
+    roof: '4b4e57',
+    roof2: '55585c',
+    trim: 'a39b8f',
+    base: '7c756c',
+    glass: '4e6170',
+    door: '6e2b28'
+  },
+  mat: { wall: 'stone_drywall', wall2: 'plaster_lime', roof: 'slate', roof2: 'metal_painted', base: 'stone_drywall' },
+  masses: [
+    {
+      of: { ring: [[-18.2,4.6],[-7.2,4.6],[-7.2,-14.4],[-18.2,-14.4]] },
+      h: 8.2,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'flat', parapet: 0.35 }
+    },
+    {
+      of: { ring: [[-18.2,19.9],[-7.2,19.9],[-7.2,4.6],[-18.2,4.6]] },
+      h: 5.3,
+      floors: 2,
+      face: { style: 'cottage', bay: 3.1, w: 1, h: 0.52, head: 'flat', lights: [2,2], frame: '6e2b28', surround: 'lintel' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 40, dir: 90, over: 0.25 }
+    },
+    {
+      of: { ring: [[-7.2,20.2],[15.5,20.2],[15.5,12.1],[-7.2,12.1]] },
+      h: 5.6,
+      floors: 2,
+      face: { style: 'cottage', bay: 3.4, w: 1, h: 0.5, head: 'flat', lights: [2,2], frame: '6e2b28', surround: 'lintel' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 40, dir: 0, over: 0.25 }
+    },
+    {
+      of: { ring: [[7.1,12.1],[15.6,12.1],[15.6,-4],[7.1,-4]] },
+      h: 5.6,
+      floors: 2,
+      face: { style: 'cottage', bay: 3.4, w: 1, h: 0.5, head: 'flat', lights: [2,2], frame: '6e2b28', surround: 'lintel' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 40, dir: 90, over: 0.25 }
+    },
+    {
+      of: { ring: [[-7.2,-4],[15.6,-4],[15.6,-14.2],[-7.2,-14.2]] },
+      h: 6.4,
+      floors: 2,
+      face: { style: 'cottage', bay: 3.6, w: 1.05, h: 0.48, head: 'flat', lights: [2,2], frame: '6e2b28', surround: 'lintel' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 36, dir: 0, over: 0.25 }
+    },
+    {
+      of: { ring: [[-9.2,-14.2],[14.7,-14.2],[14.7,-20.7],[-9.2,-20.7]] },
+      h: 4.6,
+      face: { style: 'cottage', bay: 4, w: 1, h: 0.4, head: 'flat', surround: 'lintel', frame: '6e2b28' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 34, dir: 0, over: 0.2 }
+    },
+    {
+      of: { ring: [[-84.4,21.3],[-69.55,21.3],[-69.55,-21.8],[-84.4,-21.8]] },
+      slot: 'wall2',
+      h: 5.4,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 27, dir: 90, over: 0.05, verge: 'none', slot: 'roof2' }
+    },
+    {
+      of: { ring: [[-69.55,21.3],[-54.7,21.3],[-54.7,-21.8],[-69.55,-21.8]] },
+      slot: 'wall2',
+      h: 5.4,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 27, dir: 90, over: 0.05, verge: 'none', slot: 'roof2' },
+      faces: {  }
+    },
+    {
+      of: { ring: [[-51.4,20.7],[-44.4,20.7],[-44.4,0.4],[-51.4,0.4]] },
+      h: 4.6,
+      face: { style: 'cottage', bay: 4, w: 1, h: 0.4, head: 'flat', frame: '6e2b28' },
+      faces: { "0": 'blank' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 42, dir: 90, over: 0.1, verge: 'coped', verge2: true }
+    },
+    {
+      of: { ring: [[-44.4,20.3],[-31.6,20.3],[-31.6,8.4],[-44.4,8.4]] },
+      h: 4.2,
+      face: { style: 'cottage', bay: 4.2, w: 1, h: 0.36, head: 'flat', frame: '6e2b28' },
+      faces: { "0": 'blank' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 37, dir: 0, over: 0.2 }
+    },
+    {
+      of: { ring: [[-31.6,20],[-23.6,20],[-23.6,9.4],[-31.6,9.4]] },
+      h: 3.2,
+      face: 'blank',
+      faces: {  },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 35, dir: 0, over: 0.2 }
+    },
+    {
+      of: { ring: [[-44.4,8.4],[-35.5,8.4],[-35.5,0.4],[-44.4,0.4]] },
+      h: 3.4,
+      face: { style: 'cottage', bay: 4, w: 1, h: 0.4, head: 'flat', frame: '6e2b28' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'shed', down: -90, pitch: 18, over: 0.2 }
+    },
+    {
+      of: { ring: [[-54.7,-4],[-51.9,-4],[-51.9,-21],[-54.7,-21]] },
+      slot: 'wall2',
+      h: 2.7,
+      face: 'blank',
+      base: false,
+      cornice: 'none',
+      roof: { type: 'shed', down: 0, pitch: 16, over: 0.15, slot: 'roof2' }
+    }
+  ],
+  parts: [
+    {
+      t: 'boxes',
+      slot: 'wall2',
+      color: '9c7767',
+      at: [[-18.22,0.35,-4.1,0.1,2.15,12.8,0],[-18.22,7.05,-4.1,0.1,0.85,12.8,0]]
+    },
+    {
+      t: 'window',
+      at: [-18.2,-4.1],
+      deg: 90,
+      y: 2.55,
+      w: 12.5,
+      h: 4.4,
+      head: 'flat',
+      lights: [10,4],
+      frame: 'b9b7b0',
+      surround: 'none'
+    },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: 'c9c6bd',
+      near: 2,
+      at: [[-18.3,2.45,-4.1,0.28,0.12,12.9,0],[-18.3,6.95,-4.1,0.28,0.12,12.9,0]]
+    },
+    {
+      t: 'window',
+      near: 2,
+      at: [-18.275,-9.4],
+      deg: 90,
+      y: 0.95,
+      w: 1.5,
+      h: 0.62,
+      head: 'flat',
+      lights: [2,1],
+      frame: 'c9c6bd',
+      surround: 'none'
+    },
+    {
+      t: 'window',
+      near: 2,
+      at: [-18.275,-5.9],
+      deg: 90,
+      y: 0.95,
+      w: 1.5,
+      h: 0.62,
+      head: 'flat',
+      lights: [2,1],
+      frame: 'c9c6bd',
+      surround: 'none'
+    },
+    {
+      t: 'window',
+      near: 2,
+      at: [-18.275,-2.4],
+      deg: 90,
+      y: 0.95,
+      w: 1.5,
+      h: 0.62,
+      head: 'flat',
+      lights: [2,1],
+      frame: 'c9c6bd',
+      surround: 'none'
+    },
+    {
+      t: 'window',
+      near: 2,
+      at: [-18.275,1.1],
+      deg: 90,
+      y: 0.95,
+      w: 1.5,
+      h: 0.62,
+      head: 'flat',
+      lights: [2,1],
+      frame: 'c9c6bd',
+      surround: 'none'
+    },
+    { t: 'turned', slot: 'wall2', color: 'aab4bb', at: [-4.6,-2], n: 16, layers: [[0,0.86],[15.2,0.8]] },
+    {
+      t: 'turned',
+      slot: 'wall2',
+      color: '35383d',
+      at: [-4.6,-2],
+      n: 16,
+      layers: [[15.2,0.8],[15.5,0.84],[16.6,1.12],[17,1.14],[17,0.7],[15.4,0.6]]
+    },
+    { t: 'boxes', slot: 'wall2', color: '4a4c50', at: [[-12.7,9,8.2,1.9,1.6,1.9,0]] },
+    { t: 'boxes', slot: 'trim', color: '2f3135', at: [[-12.7,10.6,8.2,2.5,0.16,2.5,0],[-12.7,10.76,8.2,1.7,0.14,1.7,0]] },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '6a6d72',
+      near: 3,
+      at: [[-12.7,9.25,8.2,2.04,0.1,2.04,0],[-12.7,9.6,8.2,2.04,0.1,2.04,0],[-12.7,9.95,8.2,2.04,0.1,2.04,0],[-12.7,10.3,8.2,2.04,0.1,2.04,0]]
+    },
+    { t: 'door', mass: 1, edge: 3, u: 0.3, w: 1.1, h: 2.1, color: '6e2b28' },
+    { t: 'door', mass: 2, edge: 0, u: 0.6, w: 2.6, h: 2.8, color: '6e2b28', near: 2 },
+    { t: 'chimneys', at: [[-12.7,19.4,9.9,1.2,0.7],[14.8,16.1,10,0.7,1.2]] },
+    {
+      t: 'boxes',
+      slot: 'wall2',
+      color: '827d74',
+      near: 1,
+      at: [[-84.2,0,-22.14,0.36,5.1,0.24,0],[-79.4,0,-22.14,0.36,5.1,0.24,0],[-74.5,0,-22.14,0.36,5.1,0.24,0],[-64.6,0,-22.14,0.36,5.1,0.24,0],[-59.7,0,-22.14,0.36,5.1,0.24,0],[-54.9,0,-22.14,0.36,5.1,0.24,0]]
+    },
+    {
+      t: 'sign',
+      text: 'THE GLENDRONACH DISTILLERY',
+      at: [-69.55,-22.23],
+      deg: 180,
+      y: 4.5,
+      h: 0.52,
+      w: 8,
+      color: 'e9e4d8',
+      board: '8c2c2c'
+    },
+    { t: 'boxes', slot: 'paint', color: '8c2c2c', near: 1, at: [[-69.55,0,-22.1,1.05,2.1,0.12,0]] },
+    {
+      t: 'boxes',
+      slot: 'trim',
+      color: '35373a',
+      near: 2,
+      at: [[-82,0.5,-22.08,0.7,0.35,0.1,0],[-77,0.5,-22.08,0.7,0.35,0.1,0],[-72.4,0.5,-22.08,0.7,0.35,0.1,0],[-66.7,0.5,-22.08,0.7,0.35,0.1,0],[-62,0.5,-22.08,0.7,0.35,0.1,0],[-57,0.5,-22.08,0.7,0.35,0.1,0]]
+    },
+    {
+      t: 'window',
+      mass: 8,
+      edge: 0,
+      u: 0.5,
+      y: 0,
+      w: 3.7,
+      h: 3.5,
+      head: 'round',
+      lights: [4,3],
+      frame: '6e2b28',
+      surround: 'arch',
+      trim: 'a39b8f'
+    },
+    { t: 'rose', mass: 8, edge: 0, u: 0.5, y: 5.6, r: 0.62, petals: 0 },
+    {
+      t: 'window',
+      mass: 9,
+      edge: 0,
+      x: 2.3,
+      y: 0.7,
+      w: 2.5,
+      h: 2.5,
+      head: 'round',
+      lights: [2,2],
+      frame: '6e2b28',
+      surround: 'arch',
+      trim: 'a39b8f'
+    },
+    {
+      t: 'window',
+      mass: 9,
+      edge: 0,
+      x: 6.2,
+      y: 0.7,
+      w: 2.5,
+      h: 2.5,
+      head: 'round',
+      lights: [2,2],
+      frame: '6e2b28',
+      surround: 'arch',
+      trim: 'a39b8f'
+    },
+    {
+      t: 'window',
+      mass: 9,
+      edge: 0,
+      x: 10.1,
+      y: 0.7,
+      w: 2.5,
+      h: 2.5,
+      head: 'round',
+      lights: [2,2],
+      frame: '6e2b28',
+      surround: 'arch',
+      trim: 'a39b8f'
+    },
+    { t: 'door', mass: 10, edge: 0, x: 2, w: 1.2, h: 2.1, color: '9b2e2c' },
+    { t: 'door', mass: 10, edge: 0, x: 5.4, w: 1.2, h: 2.1, color: '9b2e2c' },
+    { t: 'turned', slot: 'paint', color: 'c6cace', at: [-20.6,17.6], n: 14, layers: [[0,1.25],[4,1.25],[4.5,0.5]] },
+    { t: 'turned', slot: 'paint', color: 'c6cace', at: [-20.6,14.4], n: 14, layers: [[0,1.25],[4,1.25],[4.5,0.5]] }
+  ],
+  bury: 0.9
+};
+
+export const surfaces = landmarkSurfaces(design);
+const build = composeLandmark({ plan, design });
+export const skyline = (out) => build(out, 0);
+export const district = (out) => build(out, 1);
+export const street = (out) => build(out, 2);
+export const closeup = (out) => build(out, 3);
 export const buildMaster = closeup;

@@ -1,6 +1,6 @@
 # Swing Bridge (Belize)
 
-Swing Bridge, Belize City: a short, low hand-turned swing bridge over Haulover Creek with a humped riveted girder on each side of the two-lane road, footways outside them, a red, white and blue railing and a round pivot pier in the middle. Sizes are estimated from the photographs.
+Swing Bridge, Belize City: a short, low hand turned swing bridge over Haulover Creek with a humped riveted girder on each side of the two lane road, footways outside them, a red, white and blue railing, a round pivot pier in the middle and white end pillars with lamps.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

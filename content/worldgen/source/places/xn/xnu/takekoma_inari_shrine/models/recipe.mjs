@@ -143,7 +143,7 @@ const design = {
       ],
       color: 'd2b878'
     },
-    { t: 'box', at: [0,11,15.9], size: [1.4,0.9,0.2], color: 'c8a44a', near: 1 },
+    { t: 'box', at: [0,11,13.75], size: [1.4,0.9,0.2], color: 'c8a44a', near: 1 },
     { t: 'box', at: [0,8.6,15.7], size: [0.7,1.1,0.2], color: 'c8a44a', near: 2 },
     { t: 'turned', at: [8.6,21.5], layers: [[0,0.8],[0.6,0.45],[3.6,0.3],[3.8,0.8],[3.9,0.3]], color: '9a968c', n: 6 },
     { t: 'box', at: [8.6,3.9,21.5], size: [0.9,1,0.9], color: 'e8dcb8' },

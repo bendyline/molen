@@ -1,11 +1,7 @@
 # North Dakota Museum of Art
 
-North Dakota Museum of Art — Close-up shows a red brick end gable, pale sculpted stone lintel band, dark-framed doors and a raised central crest.
+Red brick former university gymnasium of 1907 with curved, stepped parapet gables, a carved stone name frieze over glass doors and tall windows.
 
-Qualla north-dakota-museum-of-art-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/cb/cbd/north_dakota_museum_of_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=north_dakota_museum_of_art`.
-
-## Exterior revision
-
-Close-up shows a red brick end gable, pale sculpted stone lintel band, dark-framed doors and a raised central crest. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/cb/cbd/north_dakota_museum_of_art/models/generate.mjs`, then import and rebuild runtime levels with `--ids=north_dakota_museum_of_art`.

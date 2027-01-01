@@ -1,6 +1,6 @@
 # Hazlitt Theatre
 
-Theatre in the former corn exchange and market building of Maidstone: a long white building with a round-arched arcade on stout columns along Market Buildings.
+The Hazlitt Theatre in the former corn exchange of Maidstone: toward Earl Street a cream front with three arched windows, a small clock gable, a purple name band and a sloping glass canopy; along Market Buildings a long arcade on stout columns.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

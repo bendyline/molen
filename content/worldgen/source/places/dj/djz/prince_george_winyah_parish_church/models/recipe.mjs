@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'prince_george_winyah_parish_church',
   title: 'Prince George Winyah Parish Church',
-  anchor: [-79.2806064,33.3685036],
-  heading: 77,
+  anchor: [-79.2809022,33.3687578],
+  heading: -2.261947,
   description: 'Prince George Winyah church in Georgetown: a red brick church with tall white round-headed sash windows, a curved front gable and a square west tower that turns eight-sided, with a clock, an arched belfry and a small dome.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };

@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'a_p_and_sara_carter_house',
   title: 'A. P. and Sara Carter House',
-  anchor: [-82.41055556,36.66861111],
-  heading: 0,
+  anchor: [-82.410242,36.6688222],
+  heading: -2.653,
   description: 'White farmhouse under the hill with a dark roof, a front gable wing at the left, a wide dormer with three windows, a porch on white posts and a red brick chimney.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };

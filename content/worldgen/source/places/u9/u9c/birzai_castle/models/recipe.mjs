@@ -44,7 +44,8 @@ const design = {
         lights: [2,3],
         trim: 'efebdf',
         frame: '6f7068',
-        rows: { "0": { head: 'round' }, "1": { h: 0.7 } }
+        rows: { "0": { head: 'round' }, "1": { h: 0.7 } },
+        shutters: { color: '3a3230', kind: 'board' }
       },
       base: { h: 1.2 },
       cornice: 'classical',
@@ -55,7 +56,17 @@ const design = {
       y: 0.02,
       h: 14.4,
       floors: [4.6,5,4.8],
-      face: { style: 'mill', bay: 3.2, w: 1.15, h: 0.55, surround: 'flat', lights: [2,3], trim: 'efebdf', frame: '6f7068' },
+      face: {
+        style: 'mill',
+        bay: 3.2,
+        w: 1.15,
+        h: 0.55,
+        surround: 'flat',
+        lights: [2,3],
+        trim: 'efebdf',
+        frame: '6f7068',
+        shutters: { color: '3a3230', kind: 'board' }
+      },
       base: { h: 1.2, out: 0.2 },
       courses: [1,2],
       cornice: 'classical',
@@ -66,7 +77,17 @@ const design = {
       y: 0.02,
       h: 14.4,
       floors: [4.6,5,4.8],
-      face: { style: 'mill', bay: 3.2, w: 1.15, h: 0.55, surround: 'flat', lights: [2,3], trim: 'efebdf', frame: '6f7068' },
+      face: {
+        style: 'mill',
+        bay: 3.2,
+        w: 1.15,
+        h: 0.55,
+        surround: 'flat',
+        lights: [2,3],
+        trim: 'efebdf',
+        frame: '6f7068',
+        shutters: { color: '3a3230', kind: 'board' }
+      },
       base: { h: 1.2, out: 0.2 },
       courses: [1,2],
       cornice: 'classical',
@@ -76,7 +97,17 @@ const design = {
       of: { ring: [[48,-19.1],[60.3,-18.8],[61.3,-77.9],[48.9,-78.2]] },
       h: 7,
       floors: 2,
-      face: { style: 'mill', bay: 3.8, w: 1.15, h: 0.55, surround: 'flat', lights: [2,3], trim: 'efebdf', frame: '6f7068' },
+      face: {
+        style: 'mill',
+        bay: 3.8,
+        w: 1.15,
+        h: 0.55,
+        surround: 'flat',
+        lights: [2,3],
+        trim: 'efebdf',
+        frame: '6f7068',
+        shutters: { color: '3a3230', kind: 'board' }
+      },
       base: { h: 0.6 },
       cornice: 'eaves',
       roof: { type: 'hip', pitch: 42, over: 0.4 }
@@ -90,8 +121,8 @@ const design = {
     { t: 'sheet', color: 'a8493a', faces: [[[-20.4,12.3,-12],[-20.4,13.6,-8.1],[20.4,13.6,-8.1],[20.4,12.3,-12]]] },
     { t: 'dormers', mass: 0, edges: [0,2], n: 6, w: 1.4, h: 1.6, roof: 'gable' },
     { t: 'dormers', mass: 3, edges: 'all', bay: 8, w: 1.3, h: 1.4, roof: 'gable' },
-    { t: 'finial', at: [-28.4,0], y: 27.6, kind: 'vane', h: 2.4 },
-    { t: 'finial', at: [28.4,0], y: 27.6, kind: 'vane', h: 2.4 },
+    { t: 'finial', at: [-28.4,0], y: 22.7, kind: 'vane', h: 2.4 },
+    { t: 'finial', at: [28.4,0], y: 22.7, kind: 'vane', h: 2.4 },
     {
       t: 'chimneys',
       color: 'e8e4d8',

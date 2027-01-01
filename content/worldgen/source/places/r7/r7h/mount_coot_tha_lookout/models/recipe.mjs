@@ -1,4 +1,4 @@
-// Mount Coot-tha Lookout: The lookout on the summit of Mount Coot-tha above Brisbane: a curved viewing terrace behind a dark steel railing, the direction plinth in its middle, steel shade roofs and the low summit cafe.
+// Mount Coot-tha Lookout: The lookout on the summit of Mount Coot-tha above Brisbane: a curved viewing terrace on a gray stone wall with a dark steel railing, the direction plinth in its middle, steel shade roofs and the low summit cafe under red tiles.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,7 +9,7 @@ export const site = {
   title: 'Mount Coot-tha Lookout',
   anchor: [152.959118,-27.4848361],
   heading: -0.21853,
-  description: 'The lookout on the summit of Mount Coot-tha above Brisbane: a curved viewing terrace behind a dark steel railing, the direction plinth in its middle, steel shade roofs and the low summit cafe.',
+  description: 'The lookout on the summit of Mount Coot-tha above Brisbane: a curved viewing terrace on a gray stone wall with a dark steel railing, the direction plinth in its middle, steel shade roofs and the low summit cafe under red tiles.',
   estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -34,21 +34,15 @@ const design = {
   front: 3,
   tone: {
     wall: 'd9cdb8',
-    trim: '3b3f42',
-    roof: '8a9096',
-    base: 'a08f7c',
+    trim: 'e8e2d4',
+    roof: 'a4523d',
+    base: 'a89a85',
     glass: '34434c',
     door: '3b3f42',
-    wall2: '9a8674',
+    wall2: '85878c',
     metal: '34383a'
   },
-  mat: {
-    wall: 'stucco',
-    trim: 'metal_painted',
-    roof: 'metal_corrugated',
-    base: 'stone_sandstone',
-    wall2: 'stone_sandstone'
-  },
+  mat: { wall: 'stucco', trim: 'metal_painted', roof: 'tile_ceramic', base: 'stone_sandstone', wall2: 'stone_sandstone' },
   masses: [
     {
       of: 'plan',
@@ -56,16 +50,16 @@ const design = {
       floors: 1,
       face: { style: 'curtain', bay: 2.4 },
       cornice: 'eaves',
-      roof: { type: 'hip', pitch: 17, over: 1.6 }
+      roof: { type: 'hip', pitch: 17, over: 1.6, color: 'a4523d' }
     }
   ],
   parts: [
     {
       t: 'wall',
       path: [[19.2,-1.18],[20.6,9.77],[18.86,20.4],[13.65,29.24],[5.73,35.09],[-4.03,37.26],[-11.84,34.38]],
-      h: 0.45,
+      h: 0.6,
       thick: 0.4,
-      color: '9a8674',
+      color: '85878c',
       slot: 'wall2'
     },
     {
@@ -130,11 +124,11 @@ const design = {
         [[-11.84,0.4,34.38],[-11.84,1.35,34.38],0.035]
       ]
     },
-    { t: 'box', at: [8.12,0,22.78], size: [1.9,1,1.9], slot: 'wall2', color: '9a8674', deg: 20 },
+    { t: 'box', at: [8.12,0,22.78], size: [1.9,1,1.9], slot: 'wall2', color: '85878c', deg: 20 },
     { t: 'box', at: [8.12,1,22.78], size: [1.6,0.14,1.6], slot: 'trim', color: 'b9b4a6', deg: 20 },
     {
       t: 'sheet',
-      slot: 'roof',
+      slot: 'metal',
       color: 'b9bdb8',
       faces: [
         [[6.84,2.85,5.63],[14.84,2.85,5.63],[14.84,3.1,6.48],[6.84,3.1,6.48]],
@@ -157,7 +151,7 @@ const design = {
     },
     {
       t: 'sheet',
-      slot: 'roof',
+      slot: 'metal',
       color: 'b9bdb8',
       faces: [
         [[-5.9,2.85,11.05],[2.02,2.85,12.16],[1.9,3.1,13],[-6.02,3.1,11.89]],
@@ -179,7 +173,7 @@ const design = {
       ]
     }
   ],
-  bury: 2.5
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

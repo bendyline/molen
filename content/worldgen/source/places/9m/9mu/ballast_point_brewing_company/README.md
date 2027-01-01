@@ -1,11 +1,7 @@
 # Ballast Point Brewing Company
 
-Ballast Point Brewing Company — The tasting room shows repeated exposed timber roof trusses over a wide pitched span. Use this structural rhythm and the traced exterior dimensions, with the outside finish estimated.
+Ballast Point brewery and distillery on Old Grove Road, San Diego: a warehouse in dark brown ribbed siding with cream piers, a glazed tasting room entrance with barrel ends and steel tanks outside.
 
-Qualla ballast-point-brewing-company-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/ballast_point_brewing_company/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ballast_point_brewing_company`.
-
-## Exterior revision
-
-The tasting room shows repeated exposed timber roof trusses over a wide pitched span. Use this structural rhythm and the traced exterior dimensions, with the outside finish estimated. The reference shows interior structure. External dimensions, finish, bay spacing and cladding remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9m/9mu/ballast_point_brewing_company/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ballast_point_brewing_company`.

@@ -1,6 +1,6 @@
 # The Wizarding World of Harry Potter (Universal Orlando Resort)
 
-Hogsmeade village in Universal Islands of Adventure, Orlando. Crooked dark-stone shops with very steep snow-covered roofs, small dormers and clusters of tall chimneys line a narrow street, entered past a snow-capped arch.
+Hogsmeade village and Hogwarts castle in Universal Islands of Adventure, Orlando. The castle stands on tall crags at the south-west: a hall with pointed windows and pinnacles, a great round tower with a steep cone and a second group of slender towers beyond a small arched bridge. Crooked dark-stone shops with steep snow-covered roofs and tall chimneys line the street from the station to the castle.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

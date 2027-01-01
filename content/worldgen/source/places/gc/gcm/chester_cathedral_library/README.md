@@ -1,6 +1,6 @@
 # Chester Cathedral Library
 
-A range of dark red Chester sandstone west of the cathedral: buttressed walls, pointed windows in two tiers, a parapet and a steep slate roof.
+The former King's School beside Chester Cathedral, whose upper hall holds the cathedral library: dark red sandstone, two tall gables with large traceried windows, an oriel tower with a pyramid roof between them, a three-storey link with mullioned windows and a slim turret with a lead spire.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

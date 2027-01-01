@@ -1,7 +1,7 @@
 # Round House (Nunspeet, Netherlands)
 
-Round House (Nunspeet, Netherlands) in Nunspeet, Netherlands. Circular villa, broad flat roof, second-floor balcony and radiating groups of windows. Pre-demolition mass estimated.
+The Ronde Huis (Round House) in the woods near Nunspeet, begun in 1906 for Frank van Vloten and pulled down in 1967: a round brick villa of two storeys on a raised terrace, with a thin flat roof that reaches far over the wall, shuttered windows, and a glazed porch at the top of a broad stair.
 
-Qualla round-house-nunspeet-netherlands-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1k/round_house_nunspeet_netherlands/models/generate.mjs`, then import and rebuild runtime levels with `--ids=round_house_nunspeet_netherlands`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u1/u1k/round_house_nunspeet_netherlands/models/generate.mjs`, then import and rebuild runtime levels with `--ids=round_house_nunspeet_netherlands`.

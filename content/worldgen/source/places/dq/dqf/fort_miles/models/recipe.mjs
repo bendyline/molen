@@ -30,20 +30,20 @@ const design = {
     },
     { t: 'box', at: [0,18.6,2.68], size: [1.5,0.24,0.12], color: '141414', deg: 0, near: 1 },
     { t: 'box', at: [0,19.5,2.68], size: [1.5,0.24,0.12], color: '141414', deg: 0, near: 1 },
-    { t: 'box', at: [2.11,18.6,1.65], size: [1.5,0.24,0.12], color: '141414', deg: 52, near: 1 },
-    { t: 'box', at: [-2.11,19.5,1.65], size: [1.5,0.24,0.12], color: '141414', deg: -52, near: 1 },
-    { t: 'box', at: [-1.31,2.6,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -28, near: 1 },
-    { t: 'box', at: [1.31,2.6,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 28, near: 1 },
-    { t: 'box', at: [1.31,2.6,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 152, near: 1 },
-    { t: 'box', at: [-1.31,2.6,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -152, near: 1 },
-    { t: 'box', at: [-1.31,7.2,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -28, near: 1 },
-    { t: 'box', at: [1.31,7.2,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 28, near: 1 },
-    { t: 'box', at: [1.31,7.2,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 152, near: 1 },
-    { t: 'box', at: [-1.31,7.2,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -152, near: 1 },
-    { t: 'box', at: [-1.31,11.8,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -28, near: 1 },
-    { t: 'box', at: [1.31,11.8,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 28, near: 1 },
-    { t: 'box', at: [1.31,11.8,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 152, near: 1 },
-    { t: 'box', at: [-1.31,11.8,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -152, near: 1 },
+    { t: 'box', at: [2.11,18.6,1.65], size: [1.5,0.24,0.12], color: '141414', deg: -52, near: 1 },
+    { t: 'box', at: [-2.11,19.5,1.65], size: [1.5,0.24,0.12], color: '141414', deg: 52, near: 1 },
+    { t: 'box', at: [-1.31,2.6,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 28, near: 1 },
+    { t: 'box', at: [1.31,2.6,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -28, near: 1 },
+    { t: 'box', at: [1.31,2.6,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -152, near: 1 },
+    { t: 'box', at: [-1.31,2.6,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 152, near: 1 },
+    { t: 'box', at: [-1.31,7.2,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 28, near: 1 },
+    { t: 'box', at: [1.31,7.2,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -28, near: 1 },
+    { t: 'box', at: [1.31,7.2,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -152, near: 1 },
+    { t: 'box', at: [-1.31,7.2,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 152, near: 1 },
+    { t: 'box', at: [-1.31,11.8,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 28, near: 1 },
+    { t: 'box', at: [1.31,11.8,2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -28, near: 1 },
+    { t: 'box', at: [1.31,11.8,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: -152, near: 1 },
+    { t: 'box', at: [-1.31,11.8,-2.47], size: [0.34,0.6,0.14], color: '1b1a18', deg: 152, near: 1 },
     { t: 'box', at: [0,0,2.82], size: [1.1,2,0.14], color: '3c352c', deg: 0, near: 1 },
     {
       t: 'rods',
@@ -101,7 +101,7 @@ const design = {
       near: 1
     }
   ],
-  bury: 1.13
+  bury: 0.9
 };
 
 export const surfaces = landmarkSurfaces(design);

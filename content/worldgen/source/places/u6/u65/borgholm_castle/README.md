@@ -1,11 +1,7 @@
 # Borgholm Castle
 
-Borgholm Castle — roofless square of high curtain walls with cylindrical corner shells and open interior courts.
+Borgholm Castle on Öland: the roofless shell of a square palace with round corner towers, rows of empty windows, an arcaded courtyard and bastion walls below.
 
-Qualla borgholm-castle-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u6/u65/borgholm_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=borgholm_castle`.
-
-## Exterior revision
-
-The aerial photo shows light unroofed court walls, broad smooth cylindrical corner towers, many evenly spaced dark openings on the long sides and extensive green ground in the open court. Exterior photograph guides silhouette, visible openings, masonry and roof treatment. Positions within the existing plan, heights, hidden faces and fragment profiles remain interpretive. Existing placement retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u6/u65/borgholm_castle/models/generate.mjs`, then import and rebuild runtime levels with `--ids=borgholm_castle`.

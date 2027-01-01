@@ -1,6 +1,6 @@
 # Missouri School of Journalism
 
-The arch tower of the Missouri School of Journalism: limestone fronts between brick corners with quoins, a frieze of framed brick panels, a balustrade with four tapering pinnacles, and below it the vaulted passage with two Chinese stone lions; the brick hall beside it has a stone portal with oak doors.
+The Missouri School of Journalism in Columbia: a square arch tower with limestone fronts, framed brick panels and four tapering pinnacles over a vaulted passage with two Chinese stone lions; it joins the two red brick halls of the quadrangle, Neff Hall and Walter Williams Hall, which have quoined windows, low hipped roofs and stone portals.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

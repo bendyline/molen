@@ -1,6 +1,6 @@
 # Convent of Santa Clara of Gandia
 
-The Convent of Santa Clara in Gandia: its church with a raised white gable, a small round window and a stone arched door on the street, joined to plain two storey convent ranges with tile roofs around an enclosed yard.
+The Convent of Santa Clara in Gandia: a church with a plain white stepped gable that ends in a small bell opening and an iron cross, a round window, a tall round-headed window and a doorway in a broad arch of stone wedges, with cream convent ranges on both sides and roof terraces around small courts behind.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

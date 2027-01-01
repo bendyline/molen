@@ -33,7 +33,17 @@ const design = {
       of: 'plan',
       h: 8.6,
       floors: [4.3,4.3],
-      face: { style: 'georgian', bay: 3.1, w: 1.1, h: 0.55, frame: 'e2ded2', surround: 'lintel', trim: '94604e', lights: [3,4] },
+      face: {
+        style: 'georgian',
+        bay: 3.1,
+        w: 1.1,
+        h: 0.55,
+        frame: 'e2ded2',
+        surround: 'lintel',
+        trim: '94604e',
+        lights: [3,4],
+        shutters: { color: '5e4230', kind: 'board' }
+      },
       faces: { "2": 'blank' },
       base: { h: 0.5, out: 0.05 },
       cornice: 'corbel',

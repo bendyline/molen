@@ -1,6 +1,6 @@
 # Ampera Bridge
 
-Ampera Bridge: two red lift towers with latticed crowns and green crosspieces, about 72 m apart, and haunched red girders on broad pale piers over the Musi.
+Ampera Bridge: two red lift towers with latticed crowns and green crosspieces, 73 m apart at their mapped places, and haunched red girders on broad pale piers over the Musi.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

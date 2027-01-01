@@ -10,7 +10,7 @@
     "longitude": -120.89289112,
     "latitude": 38.79972034
   },
-  "visualBrief": "The replica of Sutter's sawmill at Coloma, where gold was found in 1848: an open two-level frame of heavy timbers under a long shingled gable roof, with long log ramps running down from the sawing deck.",
+  "visualBrief": "The replica of Sutter's sawmill at Coloma, where gold was found in 1848: an open two-level frame of heavy timbers under a long gable roof, with two groups of log slides running down from the sawing deck on the river side and a line of stones along its foot.",
   "referencePages": [
     "https://qualla.com/a/sutters-mill-wk",
     "https://en.wikivoyage.org/?curid=29774",
@@ -35,7 +35,7 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
+        "graph": "shingle_cedar",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -53,19 +53,19 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone_raw",
+        "graph": "wood_plain",
         "roughness": 0.8,
         "metallic": 0
       },
       "block": {
         "slot": "trim",
-        "graph": "stone_limestone",
+        "graph": "wood_plain",
         "roughness": 0.8,
         "metallic": 0
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_granite",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.93,
+    "errorMeters": 2.43,
     "module": "content/worldgen/source/places/9q/9qf/sutters_mill/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -121,7 +121,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "shingle_cedar",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -139,19 +139,19 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_granite",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -186,7 +186,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.56
+        "errorMeters": 0.69
       },
       "street": {
         "export": "street",
@@ -205,7 +205,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "shingle_cedar",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -223,19 +223,19 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_granite",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -289,7 +289,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "shingle_cedar",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -307,19 +307,19 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_granite",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -366,27 +366,27 @@
   },
   "actualBounds": {
     "min": [
-      -12.079051971435547,
-      -0.30000001192092896,
-      -5.121589660644531
+      -10.68162727355957,
+      -1.5,
+      -9.328798294067383
     ],
     "max": [
-      12.899999618530273,
-      9.245098114013672,
-      5.400000095367432
+      6.352027416229248,
+      9.380000114440918,
+      15.0739107131958
     ]
   },
   "size": [
-    24.97905158996582,
-    9.5450981259346,
-    10.521589756011963
+    17.03365468978882,
+    10.880000114440918,
+    24.402709007263184
   ],
   "mesh": {
-    "triangles": 7716,
-    "vertices": 15432,
-    "materials": 3,
-    "bytes": 650576,
-    "sha256": "sha256:edd2e03434738f51d8c6db7b37c7ffaf93aa8913472753eb9df9b156f6255b61"
+    "triangles": 29776,
+    "vertices": 85344,
+    "materials": 4,
+    "bytes": 3432588,
+    "sha256": "sha256:890dad2ab3a3b73b6de89b45cbf471c44eb6f38db90621df2df6162db66f2ba1"
   },
   "sharedSurfaces": [
     {
@@ -395,13 +395,18 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -409,42 +414,42 @@
     {
       "name": "overview",
       "position": [
-        11.26,
-        9.06,
-        26.99
+        25.68,
+        10.07,
+        -11.93
       ],
       "lookAt": [
-        0.41,
-        4.47,
-        0.14
+        -2.16,
+        3.94,
+        2.87
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -5.8,
-        9.06,
-        28.43
+        29.44,
+        8.98,
+        6.4
       ],
       "lookAt": [
-        0.41,
-        4.47,
-        0.14
+        -2.16,
+        3.94,
+        2.87
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        17.88,
-        31.95,
-        17.66
+        15.09,
+        34.33,
+        -18.37
       ],
       "lookAt": [
-        0.41,
-        4.47,
-        0.14
+        -2.16,
+        3.94,
+        2.87
       ],
       "fov": 50
     }
@@ -454,11 +459,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.41047408219229187,
-        4.472549294332457,
-        0.13920512505361016
+        -2.164799718471675,
+        3.9400000000000004,
+        2.8725562711461414
       ]
     },
-    "cameraYaw": 0.18397243543875247
+    "cameraYaw": 1.8594885173533087
   }
 }

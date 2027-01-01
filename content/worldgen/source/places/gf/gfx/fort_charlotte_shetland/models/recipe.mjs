@@ -1,4 +1,4 @@
-// Fort Charlotte, Shetland: Five-sided artillery fort above the harbour of Lerwick, rebuilt in the 1780s. Dark rubble walls with a projecting stone cordon and low cannon on the parapet enclose a parade with a long two-storey barrack range between gabled end blocks.
+// Fort Charlotte, Shetland: Fort Charlotte above the harbour of Lerwick: a five-sided artillery fort with thick grey rubble walls, arched gates and black cannon on wooden carriages, round a tarmac parade with a long pale rendered barrack block under slate roofs and chimneys, and stone service buildings.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,7 +9,7 @@ export const site = {
   title: 'Fort Charlotte, Shetland',
   anchor: [-1.1450984,60.1554032],
   heading: 6,
-  description: 'Five-sided artillery fort above the harbour of Lerwick, rebuilt in the 1780s. Dark rubble walls with a projecting stone cordon and low cannon on the parapet enclose a parade with a long two-storey barrack range between gabled end blocks.',
+  description: 'Fort Charlotte above the harbour of Lerwick: a five-sided artillery fort with thick grey rubble walls, arched gates and black cannon on wooden carriages, round a tarmac parade with a long pale rendered barrack block under slate roofs and chimneys, and stone service buildings.',
   estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -19,6 +19,7 @@ const plan = {
     { ring: [[-18.41,-11.19],[-14.89,20.87],[-2.33,19.55],[-5.7,-12.52]] },
     { ring: [[-14,29.29],[0.76,27.74],[-0.26,19.33],[-14.89,20.87]] },
     { ring: [[-3.93,-12.71],[-4.71,-20.1],[-19.34,-18.56],[-18.41,-11.19]] },
+    { ring: [[9.87,-27.75],[7.78,-44.86],[-16.85,-41.83],[-14.6,-24.73]] },
     { ring: [[-21.44,6.92],[-26.45,7.59],[-25.19,16.72],[-20.33,16.06]] }
   ],
   parts: [],
@@ -32,20 +33,21 @@ const plan = {
 };
 
 const design = {
+  front: 0,
   bury: 6,
   tone: {
     wall: '8d8779',
-    wall2: 'a39c8c',
-    roof: '59606a',
-    roof2: '7f8a5a',
-    trim: 'a39c8d',
+    wall2: 'd5d0c1',
+    roof: '565c66',
+    roof2: '6f7f4a',
+    trim: 'b0a996',
     base: '7d776b',
     glass: '39434a',
-    door: '4a4038'
+    door: '34493a'
   },
   mat: {
     wall: 'stone_drywall',
-    wall2: 'stone_drywall',
+    wall2: 'stucco',
     roof: 'slate',
     roof2: 'thatch',
     trim: 'stone_granite',
@@ -77,37 +79,53 @@ const design = {
     },
     {
       of: 'plan',
-      h: 6.6,
+      h: 6.4,
       floors: 2,
       slot: 'wall2',
-      face: { style: 'georgian', bay: 3.4, surround: 'flat' },
+      color: 'd5d0c1',
+      face: { style: 'georgian', bay: 3.1, w: 1, h: 0.55, surround: 'flat', lights: [3,4], frame: 'eeeee8', trim: 'e8e6dc' },
+      base: { h: 0.35, color: '6f6a60' },
       cornice: 'eaves',
-      roof: { type: 'gable', pitch: 36, over: 0.2, verge: 'coped' }
+      roof: { type: 'gable', pitch: 36, over: 0.2, verge: 'coped', gableColor: 'd5d0c1' }
     },
     {
       of: 'plan:1',
-      h: 6.8,
+      h: 7,
       floors: 2,
       slot: 'wall2',
-      face: { style: 'georgian', bay: 3.4, surround: 'flat' },
+      color: 'd5d0c1',
+      face: { style: 'georgian', bay: 3.1, w: 1, h: 0.55, surround: 'flat', lights: [3,4], frame: 'eeeee8', trim: 'e8e6dc' },
+      base: { h: 0.35, color: '6f6a60' },
       cornice: 'eaves',
-      roof: { type: 'gable', pitch: 40, over: 0.2, verge: 'coped' }
+      roof: { type: 'gable', pitch: 40, over: 0.2, verge: 'coped', gableColor: 'd5d0c1' }
     },
     {
       of: 'plan:2',
-      h: 6.8,
+      h: 7,
       floors: 2,
       slot: 'wall2',
-      face: { style: 'georgian', bay: 3.4, surround: 'flat' },
+      color: 'd5d0c1',
+      face: { style: 'georgian', bay: 3.1, w: 1, h: 0.55, surround: 'flat', lights: [3,4], frame: 'eeeee8', trim: 'e8e6dc' },
+      base: { h: 0.35, color: '6f6a60' },
       cornice: 'eaves',
-      roof: { type: 'gable', pitch: 40, over: 0.2, verge: 'coped' }
+      roof: { type: 'gable', pitch: 40, over: 0.2, verge: 'coped', gableColor: 'd5d0c1' }
     },
     {
       of: 'plan:3',
-      h: 3.2,
+      h: 5.8,
+      floors: 2,
+      slot: 'wall',
+      color: 'a29a8b',
+      face: { style: 'georgian', bay: 3.1, w: 1, h: 0.55, surround: 'flat', lights: [3,4], frame: 'eeeee8', trim: 'e8e6dc' },
+      base: { h: 0.35, color: '6f6a60' },
+      cornice: 'eaves',
+      roof: { type: 'gable', pitch: 36, over: 0.2, verge: 'coped', gableColor: 'a29a8b' }
+    },
+    {
+      of: 'plan:4',
+      h: 2.8,
       floors: 1,
-      slot: 'wall2',
-      face: { style: 'cottage', bay: 3.4 },
+      face: { style: 'cottage', bay: 3.4, w: 0.8, h: 0.4 },
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 36, over: 0.2, verge: 'coped' }
     }
@@ -143,30 +161,104 @@ const design = {
       t: 'boxes',
       slot: 'wall',
       color: 'wall',
-      at: [[-10.19,-3,36.31,0.8400000000000002,7.86,5,173.07],[-6.19,-3,35.83,0.8400000000000002,7.86,5,173.07],[-8.19,3.56,36.07,3.1,1.28,5,173.07]]
+      at: [[-10.19,-3,36.31,0.84,7.86,5,173.07],[-6.19,-3,35.83,0.84,7.86,5,173.07],[-8.19,3.56,36.07,3.1,1.28,5,173.07]]
     },
+    { t: 'flag', at: [17,0,6], h: 13, color: '2f4f8f' },
     {
       t: 'chimneys',
-      at: [[-12.2,-4.6,12.9,1.1,2,-6],[-9.4,12,12.9,1.1,2,-6],[-17.6,-16.4,12.4,1,1.6,-6],[0.2,23.4,12.4,1,1.6,-6]],
-      from: 7,
-      color: 'a39c8c'
+      at: [[-12.2,-4.6,12.4,1.1,2,-6],[-9.4,12,12.4,1.1,2,-6],[-11.9,-19,12.8,2,1,-6],[-6.8,28.6,12.8,2,1,-6],[-6.5,20.6,12.4,2,1,-6],[-11.6,-12,12.4,2,1,-6]],
+      color: 'cdc6b4',
+      pots: true
     },
-    { t: 'door', mass: 2, edge: 2, w: 1.3, h: 2.5, surround: 'flat' },
+    { t: 'door', mass: 2, edge: 2, w: 1.4, h: 2.7, surround: 'pediment', color: '34493a' },
+    {
+      t: 'sign',
+      near: 2,
+      mass: 2,
+      edge: 2,
+      y: 3.15,
+      text: 'ARMY RESERVE\nCENTRE',
+      h: 0.2,
+      w: 2,
+      color: 'f2f0ea',
+      board: 'a23b30'
+    },
     {
       t: 'rods',
-      color: '2c2f31',
+      near: 1,
+      color: '1f2224',
       lines: [
-        [[37.58,4.5,-34.38],[40.36,4.75,-35.23],0.2],
-        [[39.91,4.5,-26.71],[42.69,4.75,-27.56],0.2],
-        [[42.25,4.5,-19.05],[45.03,4.75,-19.9],0.2],
-        [[46.12,4.5,2.3],[48.98,4.75,2.78],0.2],
-        [[44.69,4.5,10.8],[47.55,4.75,11.28],0.2],
-        [[43.26,4.5,19.3],[46.12,4.75,19.78],0.2],
-        [[-8.19,4.5,-42.22],[-8.53,4.75,-45.1],0.2],
-        [[10.81,4.5,-44.42],[10.47,4.75,-47.3],0.2]
+        [[37.44,4.65,-34.34],[38.3,4.68,-34.6],0.25],
+        [[38.3,4.68,-34.6],[40.12,4.78,-35.16],0.18],
+        [[39.77,4.65,-26.67],[40.63,4.68,-26.93],0.25],
+        [[40.63,4.68,-26.93],[42.45,4.78,-27.49],0.18],
+        [[42.11,4.65,-19.01],[42.97,4.68,-19.27],0.25],
+        [[42.97,4.68,-19.27],[44.79,4.78,-19.83],0.18],
+        [[45.97,4.65,2.28],[46.86,4.68,2.42],0.25],
+        [[46.86,4.68,2.42],[48.73,4.78,2.74],0.18],
+        [[44.54,4.65,10.78],[45.43,4.68,10.92],0.25],
+        [[45.43,4.68,10.92],[47.3,4.78,11.24],0.18],
+        [[43.11,4.65,19.28],[44,4.68,19.42],0.25],
+        [[44,4.68,19.42],[45.87,4.78,19.74],0.18],
+        [[-8.17,4.65,-42.07],[-8.28,4.68,-42.96],0.25],
+        [[-8.28,4.68,-42.96],[-8.5,4.78,-44.85],0.18],
+        [[10.83,4.65,-44.27],[10.72,4.68,-45.16],0.25],
+        [[10.72,4.68,-45.16],[10.5,4.78,-47.05],0.18]
       ]
     },
-    { t: 'flag', at: [40,3,-40], h: 9, color: '2f4f8f' }
+    {
+      t: 'boxes',
+      near: 1,
+      slot: 'trim',
+      color: '5a2e24',
+      at: [[38.59,4.03,-34.69,1.7,0.34,0.8,-17],[38.35,4.37,-34.61,1.1,0.22,0.72,-17],[40.92,4.03,-27.02,1.7,0.34,0.8,-17],[40.68,4.37,-26.94,1.1,0.22,0.72,-17],[43.26,4.03,-19.36,1.7,0.34,0.8,-17],[43.02,4.37,-19.28,1.1,0.22,0.72,-17],[47.16,4.03,2.47,1.7,0.34,0.8,9.53],[46.91,4.37,2.43,1.1,0.22,0.72,9.53],[45.73,4.03,10.97,1.7,0.34,0.8,9.53],[45.48,4.37,10.93,1.1,0.22,0.72,9.53],[44.3,4.03,19.47,1.7,0.34,0.8,9.53],[44.05,4.37,19.43,1.1,0.22,0.72,9.53],[-8.31,4.03,-43.26,1.7,0.34,0.8,-96.73],[-8.28,4.37,-43.01,1.1,0.22,0.72,-96.73],[10.69,4.03,-45.46,1.7,0.34,0.8,-96.73],[10.72,4.37,-45.21,1.1,0.22,0.72,-96.73]]
+    },
+    {
+      t: 'rods',
+      near: 2,
+      color: '26221f',
+      lines: [
+        [[37.86,4,-35.03],[37.9,4,-34.88],0.25],
+        [[38.12,4,-34.15],[38.17,4,-34],0.25],
+        [[39,4,-35.38],[39.05,4,-35.23],0.25],
+        [[39.27,4,-34.5],[39.32,4,-34.35],0.25],
+        [[40.19,4,-27.36],[40.23,4,-27.21],0.25],
+        [[40.45,4,-26.48],[40.5,4,-26.33],0.25],
+        [[41.33,4,-27.71],[41.38,4,-27.56],0.25],
+        [[41.6,4,-26.83],[41.65,4,-26.68],0.25],
+        [[42.53,4,-19.7],[42.57,4,-19.55],0.25],
+        [[42.79,4,-18.82],[42.84,4,-18.67],0.25],
+        [[43.67,4,-20.05],[43.72,4,-19.9],0.25],
+        [[43.94,4,-19.17],[43.99,4,-19.02],0.25],
+        [[46.65,4,1.84],[46.63,4,2],0.25],
+        [[46.5,4,2.75],[46.47,4,2.91],0.25],
+        [[47.84,4,2.04],[47.81,4,2.2],0.25],
+        [[47.68,4,2.95],[47.66,4,3.11],0.25],
+        [[45.22,4,10.34],[45.2,4,10.5],0.25],
+        [[45.07,4,11.25],[45.04,4,11.41],0.25],
+        [[46.41,4,10.54],[46.38,4,10.7],0.25],
+        [[46.25,4,11.45],[46.23,4,11.61],0.25],
+        [[43.79,4,18.84],[43.77,4,19],0.25],
+        [[43.64,4,19.75],[43.61,4,19.91],0.25],
+        [[44.98,4,19.04],[44.95,4,19.2],0.25],
+        [[44.82,4,19.95],[44.8,4,20.11],0.25],
+        [[-8.78,4,-42.6],[-8.62,4,-42.62],0.25],
+        [[-7.87,4,-42.71],[-7.71,4,-42.73],0.25],
+        [[-8.92,4,-43.8],[-8.76,4,-43.81],0.25],
+        [[-8.01,4,-43.9],[-7.85,4,-43.92],0.25],
+        [[10.22,4,-44.8],[10.38,4,-44.82],0.25],
+        [[11.13,4,-44.91],[11.29,4,-44.93],0.25],
+        [[10.08,4,-46],[10.24,4,-46.01],0.25],
+        [[10.99,4,-46.1],[11.15,4,-46.12],0.25]
+      ]
+    },
+    {
+      t: 'boxes',
+      near: 2,
+      slot: 'trim',
+      color: '948d80',
+      at: [[38.59,3.73,-34.69,3.2,0.06,2.2,-17],[40.92,3.73,-27.02,3.2,0.06,2.2,-17],[43.26,3.73,-19.36,3.2,0.06,2.2,-17],[47.16,3.73,2.47,3.2,0.06,2.2,9.53],[45.73,3.73,10.97,3.2,0.06,2.2,9.53],[44.3,3.73,19.47,3.2,0.06,2.2,9.53],[-8.31,3.73,-43.26,3.2,0.06,2.2,-96.73],[10.69,3.73,-45.46,3.2,0.06,2.2,-96.73]]
+    }
   ]
 };
 

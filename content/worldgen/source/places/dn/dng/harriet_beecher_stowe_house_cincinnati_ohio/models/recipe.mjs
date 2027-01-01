@@ -35,7 +35,7 @@ const design = {
       y: 0.02,
       h: 5.6,
       floors: 2,
-      face: { style: 'georgian', bay: 3.4, w: 1, h: 0.55, frame: 'ece8dc' },
+      face: { style: 'georgian', bay: 3.4, w: 1, h: 0.55, frame: 'ece8dc', shutters: { color: '2f5240', kind: 'louvre' } },
       cornice: 'simple',
       roof: { type: 'gable', pitch: 22, dir: 0, over: 0.25, gableColor: 'd3bb78' }
     },
@@ -44,7 +44,7 @@ const design = {
       y: 0.02,
       h: 5.2,
       floors: 2,
-      face: { style: 'georgian', bay: 3.4, w: 1, h: 0.5, frame: 'ece8dc' },
+      face: { style: 'georgian', bay: 3.4, w: 1, h: 0.5, frame: 'ece8dc', shutters: { color: '2f5240', kind: 'louvre' } },
       cornice: 'simple',
       roof: { type: 'hip', pitch: 22, over: 0.25 }
     }

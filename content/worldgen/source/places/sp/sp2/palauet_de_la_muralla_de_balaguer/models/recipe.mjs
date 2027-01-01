@@ -45,13 +45,32 @@ const design = {
         h: 0.72,
         sillAt: 0.04,
         surround: 'flat',
-        rows: { "0": { head: 'round', w: 1.5, h: 0.62, sillAt: 0.14 }, "3": { w: 1.1, h: 0.6, sillAt: 0.18 } }
+        rows: { "0": { head: 'round', w: 1.5, h: 0.62, sillAt: 0.14 }, "3": { w: 1.1, h: 0.6, sillAt: 0.18 } },
+        shutters: { color: '8a3a2c', kind: 'louvre' }
       },
       roof: { type: 'hip', pitch: 18, over: 0.3 }
     },
-    { of: 'part:1', h: 9, floors: 2, face: { style: 'classical', bay: 3 }, roof: { type: 'flat', parapet: 0.6 } },
-    { of: 'part:2', h: 11, floors: 3, face: { style: 'classical', bay: 3 }, roof: { type: 'hip', pitch: 18 } },
-    { of: 'part:3', h: 5, floors: 1, face: { style: 'classical', bay: 4 }, roof: { type: 'flat', parapet: 0.5 } },
+    {
+      of: 'part:1',
+      h: 9,
+      floors: 2,
+      face: { style: 'classical', bay: 3, shutters: { color: '8a3a2c', kind: 'louvre' } },
+      roof: { type: 'flat', parapet: 0.6 }
+    },
+    {
+      of: 'part:2',
+      h: 11,
+      floors: 3,
+      face: { style: 'classical', bay: 3, shutters: { color: '8a3a2c', kind: 'louvre' } },
+      roof: { type: 'hip', pitch: 18 }
+    },
+    {
+      of: 'part:3',
+      h: 5,
+      floors: 1,
+      face: { style: 'classical', bay: 4, shutters: { color: '8a3a2c', kind: 'louvre' } },
+      roof: { type: 'flat', parapet: 0.5 }
+    },
     { of: 'part:4', h: 11, floors: 3, face: 'blank', roof: { type: 'flat', parapet: 0.4 } }
   ],
   parts: [

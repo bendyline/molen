@@ -10,7 +10,7 @@ export const site = {
   anchor: [21.87497295,37.05538806],
   heading: -45,
   description: 'Ntempriz Bridge: a high, slightly pointed rubble arch with a steeply humped gravel footway and a small triangular relief arch beside it. Spans and rises are estimated from photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -246,7 +246,8 @@ const design = {
     }
   ],
   ground: false,
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [0.8, -0.035356, 0], foot: -10, top: -1 }
 };
 
 export const surfaces = landmarkSurfaces(design);

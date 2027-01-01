@@ -97,7 +97,7 @@ const design = {
     { t: 'door', mass: 0, edge: 0, x: 6.5, w: 2.1, h: 3.6, head: 'pointed', surround: 'arch', color: '2f6f9e' },
     { t: 'turned', at: [-22,14.6], n: 8, slot: 'trim', layers: [[0,0.55],[14,0.55],[14.2,0.75],[14.6,0.55],[17.4,0.05]] },
     { t: 'turned', at: [-13,14.6], n: 8, slot: 'trim', layers: [[0,0.55],[14,0.55],[14.2,0.75],[14.6,0.55],[17.4,0.05]] },
-    { t: 'finial', at: [-17.5,14.6], y: 18.4, h: 1.6, kind: 'cross' },
+    { t: 'finial', at: [-17.5,14.6], y: 17.5, h: 1.6, kind: 'cross' },
     { t: 'bands', mass: 3, edge: 0, ys: [3.1,6.2,9.3], h: 0.35, color: 'd8d8d4' },
     { t: 'balustrade', mass: 3, edge: 0, y: 12.6, kind: 'iron' }
   ],

@@ -38,7 +38,7 @@ const design = {
       face: { style: 'cottage', bay: 4, w: 0.95, h: 0.42, lights: [2,2], surround: 'none', frame: 'a8322a' },
       base: { h: 0.3, out: 0.04, color: '3d3d3d' },
       cornice: 'none',
-      roof: { type: 'gable', dir: 90, pitch: 38, over: 0.15, verge: 'coped' }
+      roof: { type: 'gable', dir: 90, pitch: 38, over: 0.15, verge: 'none', gableColor: 'efece3' }
     },
     {
       of: { rect: [5.96,-8.9,26,8,69.4] },
@@ -47,7 +47,7 @@ const design = {
       face: { style: 'cottage', bay: 4.2, w: 0.95, h: 0.32, lights: [2,2], surround: 'none', frame: 'a8322a' },
       base: { h: 0.3, out: 0.04, color: '3d3d3d' },
       cornice: 'none',
-      roof: { type: 'gable', dir: 69.4, pitch: 38, over: 0.15, verge: 'coped' }
+      roof: { type: 'gable', dir: 69.4, pitch: 38, over: 0.15, verge: 'none', gableColor: 'efece3' }
     },
     {
       of: { rect: [6.6,7.6,13.1,8.2,-19] },
@@ -56,7 +56,7 @@ const design = {
       face: { style: 'cottage', bay: 3.6, w: 0.95, h: 0.32, lights: [2,2], surround: 'none', frame: 'a8322a' },
       base: { h: 0.3, out: 0.04, color: '3d3d3d' },
       cornice: 'none',
-      roof: { type: 'gable', dir: -19, pitch: 38, over: 0.15, verge: 'coped' }
+      roof: { type: 'gable', dir: -19, pitch: 38, over: 0.15, verge: 'none', gableColor: 'efece3' }
     },
     {
       of: 'plan',
@@ -65,16 +65,16 @@ const design = {
       face: { style: 'cottage', bay: 4.2, w: 0.95, h: 0.32, lights: [2,2], surround: 'none', frame: 'a8322a' },
       base: { h: 0.3, out: 0.04, color: '3d3d3d' },
       cornice: 'none',
-      roof: { type: 'gable', dir: 69.4, pitch: 38, over: 0.15, verge: 'coped' }
+      roof: { type: 'gable', dir: 69.4, pitch: 38, over: 0.15, verge: 'none', gableColor: 'efece3' }
     },
     {
-      of: { ring: [[-41.29,-36.64],[-33.4,-40.85],[-43.6,-54.6],[-49.32,-51.59]] },
+      of: { ring: [[-45.36,-44.22],[-38.5,-47.76],[-43.6,-54.6],[-49.32,-51.59]] },
       h: 4.8,
       floors: [2.7,2.1],
       face: { style: 'cottage', bay: 3.6, w: 0.95, h: 0.42, lights: [2,2], surround: 'none', frame: 'a8322a' },
       base: { h: 0.3, out: 0.04, color: '3d3d3d' },
       cornice: 'none',
-      roof: { type: 'gable', dir: 61.7, pitch: 38, over: 0.15, verge: 'coped' }
+      roof: { type: 'gable', dir: 61.7, pitch: 38, over: 0.15, verge: 'none', gableColor: 'efece3' }
     },
     {
       of: { ring: [[-33.59,-35.29],[-25.4,-39.62],[-35.7,-58.91],[-43.7,-54.6]] },
@@ -83,7 +83,17 @@ const design = {
       face: { style: 'cottage', bay: 4, w: 0.95, h: 0.32, lights: [2,2], surround: 'none', frame: 'a8322a' },
       base: { h: 0.3, out: 0.04, color: '3d3d3d' },
       cornice: 'none',
-      roof: { type: 'gable', dir: 61.7, pitch: 38, over: 0.15, verge: 'coped' }
+      roof: { type: 'gable', dir: 61.7, pitch: 38, over: 0.15, verge: 'none', gableColor: 'efece3' }
+    },
+    {
+      of: { rect: [-39.3,-42.4,8.9,8.6,-28] },
+      y: 0.03,
+      h: 4.8,
+      floors: 1,
+      face: 'blank',
+      base: { h: 0.3, out: 0.04, color: '3d3d3d' },
+      cornice: 'none',
+      roof: { type: 'none' }
     }
   ],
   parts: [
@@ -91,7 +101,7 @@ const design = {
     { t: 'door', mass: 0, edge: 3, x: 26, w: 2.2, h: 2.4, surround: 'none' },
     { t: 'door', mass: 0, edge: 3, x: 36, w: 1.3, h: 2.2, surround: 'none' },
     { t: 'door', mass: 2, edge: 0, x: 6.5, w: 1.6, h: 2.3, surround: 'none' },
-    { t: 'door', mass: 3, edge: 3, x: 12, w: 2, h: 2.4, surround: 'none' },
+    { t: 'door', mass: 3, edge: 2, x: 12, w: 2, h: 2.4, surround: 'none' },
     { t: 'door', mass: 5, edge: 1, x: 10, w: 1.4, h: 2.2, surround: 'none' },
     { t: 'chimneys', at: [[-0.4,20.6,9.2,0.7,1.1],[-0.2,-20,9.2,0.7,1.1],[-41,-48.5,9.4,0.7,1.1,61.7]], pots: 1 },
     {
@@ -102,6 +112,33 @@ const design = {
         [[-4.95,4.2,2],[-4.95,0.3,2],0.06],
         [[-4.95,4.2,-10],[-4.95,0.3,-10],0.06]
       ]
+    },
+    {
+      t: 'turned',
+      at: [-39.3,-42.4],
+      n: 4,
+      deg: 17,
+      slot: 'roof',
+      color: '555b60',
+      layers: [[4.75,6.7175144212722016],[6.78,3.778601861965613],[9.2,1.0606601717798214]]
+    },
+    {
+      t: 'turned',
+      at: [-39.3,-42.4],
+      n: 4,
+      deg: 17,
+      slot: 'metal',
+      color: '2f3234',
+      layers: [[9.2,0.9545941546018393],[11,0.9545941546018393]]
+    },
+    {
+      t: 'turned',
+      at: [-39.3,-42.4],
+      n: 4,
+      deg: 17,
+      slot: 'metal',
+      color: '2f3234',
+      layers: [[11,1.8031222920256962],[11.299999999999999,0.9545941546018393],[11.7,0.37123106012293744],[11.899999999999999,0.06]]
     }
   ],
   bury: 0.9

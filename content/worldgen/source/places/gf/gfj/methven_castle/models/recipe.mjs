@@ -1,4 +1,4 @@
-// Methven Castle: Methven Castle: a square seventeenth century Scottish house of four storeys with pale pink harled walls, round towers at the corners capped with curved slate roofs, a steep slate roof and tall chimneys.
+// Methven Castle: Methven Castle: a tall block of pale harled rubble of four storeys and an attic, with a round tower at each corner under a small slate cap, crow-stepped wall-head gables and tall chimneys above a steep slate roof.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,7 +9,7 @@ export const site = {
   title: 'Methven Castle',
   anchor: [-3.55493827,56.41681688],
   heading: -12.99461679,
-  description: 'Methven Castle: a square seventeenth century Scottish house of four storeys with pale pink harled walls, round towers at the corners capped with curved slate roofs, a steep slate roof and tall chimneys.',
+  description: 'Methven Castle: a tall block of pale harled rubble of four storeys and an attic, with a round tower at each corner under a small slate cap, crow-stepped wall-head gables and tall chimneys above a steep slate roof.',
   estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -19,87 +19,108 @@ const plan = {
   parts: [],
   ground: {
     x: -15.6,
-    z: -14.2,
+    z: -14,
     step: 6,
     nx: 7,
-    h: [0.5,0.6,0.7,0.7,0.8,0.8,0.9,0.4,0.4,0.4,0.5,0.5,0.6,0.7,0.1,0.1,0.1,0.2,0.2,0.2,0.2,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.2,-0.8,-0.9,-0.9,-0.9,-0.8,-0.8,-0.7,-1.4,-1.5,-1.5,-1.5,-1.4,-1.4,-1.3]
+    h: [0.5,0.6,0.7,0.7,0.8,0.8,0.9,0.4,0.4,0.4,0.5,0.5,0.6,0.6,0.1,0.1,0.1,0.2,0.2,0.2,0.2,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.2,-0.8,-0.9,-0.9,-0.9,-0.8,-0.8,-0.8,-1.5,-1.5,-1.5,-1.5,-1.4,-1.4,-1.3]
   }
 };
 
 const design = {
-  front: 5,
-  tone: { wall: 'cdb8a6', trim: 'b4a290', base: '9a8a7c', roof: '5b6066', glass: '2c343a', door: '3e2e26' },
-  mat: { wall: 'plaster_lime', roof: 'slate', trim: 'stone_sandstone' },
+  front: 0,
+  tone: { wall: 'cbc5b4', trim: 'a9a18f', base: 'a29b8a', roof: '545a61', glass: '2a3238', door: '3e2e26' },
+  mat: { wall: 'plaster_lime', roof: 'slate', trim: 'stone_sandstone', base: 'stone_drywall' },
   masses: [
     {
-      of: { rect: [0.1,-0.6,17.6,14.6,3] },
-      h: 12,
+      of: { rect: [0.1,-0.4,17.6,14.2,3] },
+      h: 13.6,
       floors: 4,
-      face: { style: 'georgian', bay: 3.4, w: 1.05, h: 0.58, surround: 'flat', trim: 'b4a290', frame: 'e8e6de', lights: [3,4] },
-      base: { h: 0.6 },
+      face: { style: 'georgian', bay: 3, w: 0.95, h: 0.5, surround: 'flat', trim: 'a79f8e', frame: 'e4e0d4', lights: [2,3] },
+      base: { h: 0.5, out: 0.08 },
       cornice: 'eaves',
-      roof: { type: 'hip', pitch: 42, over: 0.3 }
+      roof: { type: 'gable', pitch: 42, dir: 0, over: 0.25, verge: 'stepped', gableColor: 'cbc5b4' }
+    },
+    {
+      of: { rect: [-1.55,3.7,7.8,6.4,3] },
+      h: 14.9,
+      y: 0.02,
+      floors: 4,
+      face: { style: 'georgian', bay: 2.6, w: 0.95, h: 0.5, surround: 'flat', trim: 'a79f8e', frame: 'e4e0d4', lights: [2,3] },
+      faces: { "2": 'blank' },
+      base: false,
+      cornice: 'none',
+      roof: { type: 'gable', pitch: 46, dir: 90, over: 0.1, verge: 'stepped', gableColor: 'cbc5b4' }
     }
   ],
   parts: [
     {
       t: 'tower',
-      at: [-8.8,-7.4],
-      w: 5,
-      h: 13.4,
+      at: [-8.9,-7.3],
+      w: 4.8,
+      h: 15.6,
       n: 'round',
-      stages: [1.2,1.2,1.2,1],
+      stages: [1,1,1,1],
       shrink: 1,
       belfry: false,
+      slits: true,
       top: 'bell',
-      topH: 3.8,
-      topColor: '5b6066',
+      topH: 2.7,
+      topColor: '545a61',
       finial: 'ball'
     },
     {
       t: 'tower',
-      at: [9,-6.6],
-      w: 5,
-      h: 13.4,
+      at: [9.3,-6.7],
+      w: 4.8,
+      h: 15.6,
       n: 'round',
-      stages: [1.2,1.2,1.2,1],
+      stages: [1,1,1,1],
       shrink: 1,
       belfry: false,
+      slits: true,
       top: 'bell',
-      topH: 3.8,
-      topColor: '5b6066',
+      topH: 2.7,
+      topColor: '545a61',
       finial: 'ball'
     },
     {
       t: 'tower',
-      at: [-8.3,6.4],
-      w: 5,
-      h: 13.4,
+      at: [-8.4,6.6],
+      w: 4.8,
+      h: 15.6,
       n: 'round',
-      stages: [1.2,1.2,1.2,1],
+      stages: [1,1,1,1],
       shrink: 1,
       belfry: false,
+      slits: true,
       top: 'bell',
-      topH: 3.8,
-      topColor: '5b6066',
+      topH: 2.7,
+      topColor: '545a61',
       finial: 'ball'
     },
     {
       t: 'tower',
-      at: [8.6,7],
-      w: 5,
-      h: 13.4,
+      at: [8.8,7.1],
+      w: 4.8,
+      h: 15.6,
       n: 'round',
-      stages: [1.2,1.2,1.2,1],
+      stages: [1,1,1,1],
       shrink: 1,
       belfry: false,
+      slits: true,
       top: 'bell',
-      topH: 3.8,
-      topColor: '5b6066',
+      topH: 2.7,
+      topColor: '545a61',
       finial: 'ball'
     },
-    { t: 'door', mass: 0, edge: 0, w: 1.6, h: 2.8, head: 'round', surround: true },
-    { t: 'chimneys', at: [[-6,-1,19.4,1.1,2.2,3],[6,-0.6,19.4,1.1,2.2,3]] }
+    { t: 'window', mass: 1, edge: 0, y: 15.3, w: 0.8, h: 1.1, head: 'flat', lights: [2,2] },
+    { t: 'door', mass: 0, edge: 0, x: 13.6, w: 1.3, h: 2.4, head: 'round', surround: true },
+    {
+      t: 'chimneys',
+      slot: 'wall',
+      color: 'cbc5b4',
+      at: [[-1.4,6.2,21.6,1.8,1,3],[-7.2,-0.9,21.4,1.1,2.2,3],[7.4,-0.1,21.4,1.1,2.2,3]]
+    }
   ],
   bury: 0.9
 };

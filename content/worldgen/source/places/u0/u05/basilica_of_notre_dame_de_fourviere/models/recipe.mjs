@@ -297,7 +297,7 @@ const design = {
       layers: [[40.15,5.35],[41,5.45],[41,4.9],[40.22,4.8]]
     },
     { near: 1, t: 'statue', at: [-0.6,-28], y: 33, h: 5, pedestal: [1.6,1.6], color: '6f9a88' },
-    { near: 1, t: 'finial', at: [-0.4,34.2,-17], h: 6, kind: 'cross', color: '4c5654' },
+    { near: 1, t: 'finial', at: [-0.4,31.25,-17], h: 6, kind: 'cross', color: '4c5654' },
     { near: 1, t: 'finial', at: [-0.8,32.6,37], h: 3, kind: 'cross', color: '4c5654' },
     {
       t: 'gate',

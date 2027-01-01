@@ -146,7 +146,7 @@ const design = {
       frame: '8a8f8c',
       glass: 'c2c6b4'
     },
-    { t: 'window', at: [11.2,19.07], deg: 10, y: 0.2, w: 8, h: 4.2, head: 'flat', lights: [7,1], frame: '5d625f' },
+    { t: 'window', at: [11.2,19.07], deg: -10.3, y: 0.2, w: 8, h: 4.2, head: 'flat', lights: [7,1], frame: '5d625f' },
     {
       t: 'rods',
       color: '646968',

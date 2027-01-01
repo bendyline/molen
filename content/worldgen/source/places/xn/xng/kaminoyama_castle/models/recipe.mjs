@@ -78,7 +78,7 @@ const design = {
     { t: 'prism', of: { rect: [11.2,5.5,12,9.6,0] }, h: 5.4, inset: 1.4, slot: 'base', top: '8d897c' },
     { t: 'prism', of: { rect: [2.6,6.2,3.6,6.4,0] }, h: 3.2, inset: 0.2, slot: 'base', top: '8d897c', color: '5a4438' },
     { t: 'boxes', slot: 'roof', at: [[2.6,3.9,9.4,4.6,0.35,2.4,0]] },
-    { t: 'boxes', slot: 'trim', color: 'c9a04a', at: [[-10.4,23,0.2,0.4,0.9,0.7,0],[-3.6,23,0.2,0.4,0.9,0.7,0]] }
+    { t: 'boxes', slot: 'trim', color: 'c9a04a', at: [[-7,22.95,-2,0.4,0.9,0.7,0],[-7,22.95,2.4,0.4,0.9,0.7,0]] }
   ],
   eastern: 'jp',
   bury: 0.9

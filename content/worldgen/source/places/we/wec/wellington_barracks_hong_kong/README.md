@@ -1,7 +1,7 @@
 # Wellington Barracks, Hong Kong
 
-Wellington Barracks, Hong Kong in Hong Kong, China. Modern city view only. Approximate historical barrack range at the former site with its clock, mass and proportions estimated.
+Rodney Block of the Wellington Barracks in Hong Kong as a postcard shows it about 1910: a long pink two-storey range with open verandas, a gabled middle with a clock, and an iron fence along Queen’s Road. The barracks are gone.
 
-Qualla wellington-barracks-hong-kong-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/wellington_barracks_hong_kong/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wellington_barracks_hong_kong`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/we/wec/wellington_barracks_hong_kong/models/generate.mjs`, then import and rebuild runtime levels with `--ids=wellington_barracks_hong_kong`.

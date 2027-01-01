@@ -189,8 +189,8 @@ const design = {
     { t: 'box', at: [-7,0,-70], size: [1.2,2.2,1.2], color: 'e2ded2', slot: 'trim' },
     { t: 'box', at: [-3,0,-70], size: [1.2,2.2,1.2], color: 'e2ded2', slot: 'trim' },
     { t: 'box', at: [1,0,-70], size: [1.2,2.2,1.2], color: 'e2ded2', slot: 'trim' },
-    { t: 'finial', at: [-12,15.8,0], h: 1.3, kind: 'ball' },
-    { t: 'finial', at: [12,15.8,0], h: 1.3, kind: 'ball' }
+    { t: 'finial', at: [-9.2,17.2,0], h: 1.3, kind: 'ball' },
+    { t: 'finial', at: [9.2,17.2,0], h: 1.3, kind: 'ball' }
   ],
   eastern: 'cn',
   bury: 0.9

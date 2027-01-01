@@ -7,7 +7,7 @@ import {
 export const site = {
   id: 'fort_assinniboine',
   title: 'Fort Assinniboine',
-  anchor: [-109.7956986,48.4981501],
+  anchor: [-109.7958016,48.4981537],
   heading: -2.363176,
   description: 'The company officers quarters of the largest post of its time in Montana: a long brick row of four houses with a corbelled cornice, a white wooden porch along the parade front and an eight-sided tower with battlements at each end.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]

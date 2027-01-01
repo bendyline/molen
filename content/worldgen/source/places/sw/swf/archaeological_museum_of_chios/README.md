@@ -1,11 +1,7 @@
 # Archaeological Museum of Chios
 
-Archaeological Museum of Chios — model adapted to the mapped building perimeter. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates.
+The Archaeological Museum of Chios by Suzana and Dimitris Antonakakis and Eleni Gousi-Desylla, built from 1966 to 1971: low halls on several levels, laid out on squares of seven meters around open courts.
 
-Qualla archaeological-museum-of-chios-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sw/swf/archaeological_museum_of_chios/models/generate.mjs`, then import and rebuild runtime levels with `--ids=archaeological_museum_of_chios`.
-
-## Exterior revision
-
-The dark roof group is set back from Chios harbour among brighter, smaller blocks. Follow the recesses in the mapped perimeter to separate the wings. Existing anchor and heading retained. Geometry follows the OpenStreetMap wall outline. The 2016 Sentinel image provides site context only. Opening patterns, heights, fine trim, roof pitch and material colors remain estimates. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sw/swf/archaeological_museum_of_chios/models/generate.mjs`, then import and rebuild runtime levels with `--ids=archaeological_museum_of_chios`.

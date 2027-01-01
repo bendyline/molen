@@ -38,7 +38,16 @@ const design = {
       },
       h: 10.6,
       floors: [4,3.2,3.4],
-      face: { bay: 4.4, w: 1.15, h: 0.56, lights: [2,4], surround: 'flat', frame: '8c3f30', trim: 'e2d8c4' },
+      face: {
+        bay: 4.4,
+        w: 1.15,
+        h: 0.56,
+        lights: [2,4],
+        surround: 'flat',
+        frame: '8c3f30',
+        trim: 'e2d8c4',
+        shutters: { color: '7a2a24', kind: 'louvre' }
+      },
       base: { h: 0.8, out: 0.08 },
       cornice: 'simple',
       corniceColor: 'cbbba0',
@@ -48,7 +57,15 @@ const design = {
       of: { ring: [[-1.1,-1.1],[21.4,-3.3],[27.4,-5],[28.5,-9.7],[11.5,-8.5],[-4.3,-8.6]] },
       h: 6.8,
       floors: 2,
-      face: { bay: 4, w: 1.05, h: 0.5, lights: [2,3], surround: 'flat', frame: '8c3f30' },
+      face: {
+        bay: 4,
+        w: 1.05,
+        h: 0.5,
+        lights: [2,3],
+        surround: 'flat',
+        frame: '8c3f30',
+        shutters: { color: '7a2a24', kind: 'louvre' }
+      },
       base: { h: 0.6 },
       cornice: 'simple',
       corniceColor: 'cbbba0',
@@ -59,7 +76,15 @@ const design = {
       y: 10.6,
       h: 3.6,
       floors: 1,
-      face: { bay: 3.4, w: 0.95, h: 0.42, lights: [2,2], surround: 'flat', frame: '8c3f30' },
+      face: {
+        bay: 3.4,
+        w: 0.95,
+        h: 0.42,
+        lights: [2,2],
+        surround: 'flat',
+        frame: '8c3f30',
+        shutters: { color: '7a2a24', kind: 'louvre' }
+      },
       cornice: 'simple',
       corniceColor: 'cbbba0',
       roof: { type: 'flat', color: 'd3c9b4' }
@@ -69,7 +94,15 @@ const design = {
       y: 10.6,
       h: 3.6,
       floors: 1,
-      face: { bay: 9, w: 2, h: 0.5, lights: [3,2], surround: 'flat', frame: '8c3f30' },
+      face: {
+        bay: 9,
+        w: 2,
+        h: 0.5,
+        lights: [3,2],
+        surround: 'flat',
+        frame: '8c3f30',
+        shutters: { color: '7a2a24', kind: 'louvre' }
+      },
       cornice: 'simple',
       corniceColor: 'cbbba0',
       roof: { type: 'flat', color: 'd3c9b4' }
@@ -79,7 +112,7 @@ const design = {
       y: 10.6,
       h: 2.8,
       floors: 1,
-      face: { bay: 4, w: 0.9, h: 0.5, lights: [2,3] },
+      face: { bay: 4, w: 0.9, h: 0.5, lights: [2,3], shutters: { color: '7a2a24', kind: 'louvre' } },
       roof: { type: 'hip', pitch: 16, over: 0.4 }
     }
   ],

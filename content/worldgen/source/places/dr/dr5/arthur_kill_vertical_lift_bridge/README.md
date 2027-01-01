@@ -1,6 +1,6 @@
 # Arthur Kill Vertical Lift Bridge
 
-Arthur Kill Vertical Lift Bridge, span lowered: a 170 m blue-grey truss with a curved upper chord between two 65 m braced towers with sheave houses.
+Arthur Kill Vertical Lift Bridge, span lowered: a 170 m blue-grey truss with a curved upper chord between two 65 m braced towers with sheave houses, on concrete shafts with long pointed fenders. The places of the towers are read from an open aerial photograph.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

@@ -39,7 +39,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.35, coping: 'd6d1c6' }
     },
     {
-      of: { circle: [5.6,-2.3,9,12,15] },
+      of: { circle: [5.6,-2.3,9.75,12,15] },
       h: 6.8,
       floors: 1,
       face: 'blank',
@@ -48,7 +48,7 @@ const design = {
       roof: { type: 'flat', parapet: 0.25 }
     },
     {
-      of: { circle: [5.6,-2.3,7.2,24,0] },
+      of: { circle: [5.6,-2.3,7.6,24,0] },
       y: 6.8,
       h: 0.6,
       floors: 1,
@@ -81,7 +81,28 @@ const design = {
     }
   ],
   parts: [
-    { t: 'sign', at: [8.6,7], deg: 15, y: 3.4, h: 0.65, text: 'HISTORIC\nLIBERTY JAIL', color: '4a463e', near: 2 },
+    {
+      t: 'sign',
+      at: [5.6,7.22],
+      deg: 0,
+      y: 3.5,
+      h: 0.42,
+      w: 4.4,
+      text: 'HISTORIC LIBERTY JAIL',
+      color: '4a463e',
+      near: 2
+    },
+    {
+      t: 'sign',
+      at: [5.6,7.22],
+      deg: 0,
+      y: 2.75,
+      h: 0.2,
+      w: 3.6,
+      text: 'THE CHURCH OF JESUS CHRIST\nOF LATTER-DAY SAINTS',
+      color: '4a463e',
+      near: 3
+    },
     { t: 'steps', at: [-11.8,11.1], w: 4.2, n: 3, h: 0.5, out: 0.3 },
     { t: 'rods', color: 'c6cacc', lines: [[[-18.5,0,14],[-18.5,14,14],0.1]] },
     { t: 'box', at: [-17.3,12,14], size: [2.3,1.5,0.08], color: '9c3a3c' },

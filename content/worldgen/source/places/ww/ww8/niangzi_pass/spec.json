@@ -10,7 +10,7 @@
     "longitude": 113.877958,
     "latitude": 37.967039
   },
-  "visualBrief": "The south gate of Niangzi Pass in the Taihang mountains, a brick gate block with an arched way and a two-storey timber tower, and the start of the fortress wall that climbs the slope beside it.",
+  "visualBrief": "The gate of Niangzi Pass in the Taihang mountains: a tall narrow bastion of grey stone with a single arched way and a tablet, a small double-eaved timber tower on top, a stone-paved climb with a crenellated wall beside it and the fortress wall running up the slope.",
   "referencePages": [
     "https://qualla.com/a/niangzi-pass-wp",
     "https://www.openstreetmap.org/#map=15/37.967039/113.877958",
@@ -26,7 +26,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "brick",
+        "graph": "stone_ashlar",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -103,7 +103,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.03,
+    "errorMeters": 1.38,
     "module": "content/worldgen/source/places/ww/ww8/niangzi_pass/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -112,7 +112,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -189,14 +189,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.49
+        "errorMeters": 0.44
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -273,14 +273,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.17
+        "errorMeters": 0.16
       },
       "closeup": {
         "export": "closeup",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -369,31 +369,31 @@
   },
   "actualBounds": {
     "min": [
-      -22.508691787719727,
-      -11.867344856262207,
-      -28.062862396240234
+      -22.097204208374023,
+      -11.62525463104248,
+      -28.078371047973633
     ],
     "max": [
       32.6136589050293,
-      20.579334259033203,
-      12.71365737915039
+      20.606332778930664,
+      27.115446090698242
     ]
   },
   "size": [
-    55.12235069274902,
-    32.44667911529541,
-    40.776519775390625
+    54.71086311340332,
+    32.231587409973145,
+    55.193817138671875
   ],
   "mesh": {
-    "triangles": 12866,
-    "vertices": 26230,
-    "materials": 8,
-    "bytes": 1103404,
-    "sha256": "sha256:fbd3005ea85c8f4d9767e3d070a99c4d02caa5abbab9bab68bd02154ffa12713"
+    "triangles": 12188,
+    "vertices": 25736,
+    "materials": 9,
+    "bytes": 1077964,
+    "sha256": "sha256:d6ec22c5c717ecf02f60dbe88e46cce2eae33de5f22f741c0bb54226cfda098e"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -423,6 +423,11 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
@@ -437,42 +442,42 @@
     {
       "name": "overview",
       "position": [
-        40.99,
-        22.03,
-        59.91
+        25.42,
+        16.2,
+        80.37
       ],
       "lookAt": [
-        5.05,
-        4.36,
-        -7.67
+        5.26,
+        4.49,
+        -0.48
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -3.09,
-        15.96,
-        65.13
+        -23.66,
+        17.64,
+        77.36
       ],
       "lookAt": [
-        5.05,
-        4.36,
-        -7.67
+        5.26,
+        4.49,
+        -0.48
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        56.92,
-        78.56,
-        34.45
+        49.36,
+        86.02,
+        58.21
       ],
       "lookAt": [
-        5.05,
-        4.36,
-        -7.67
+        5.26,
+        4.49,
+        -0.48
       ],
       "fov": 50
     }
@@ -482,11 +487,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        5.052483322907245,
-        4.355994378864731,
-        -7.674602268165728
+        5.258226508185066,
+        4.490539326521656,
+        -0.4814627096996329
       ]
     },
-    "cameraYaw": 0.2886921905584123
+    "cameraYaw": 0.04434609527920613
   }
 }

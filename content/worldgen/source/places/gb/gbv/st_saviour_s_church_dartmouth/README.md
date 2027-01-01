@@ -1,6 +1,6 @@
 # St Saviour's Church, Dartmouth
 
-St Saviour's Church in Dartmouth: a low, broad town church of rough stone with slate roofs over nave, aisles and transepts, and a square battlemented west tower with pinnacles.
+St Saviour's Church in Dartmouth: a town church of dark red-brown rubble stone whose square battlemented west tower with pinnacles and gold clock rises between the two gabled ends of the aisles, with slate roofs, transepts and a three-gabled east end.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

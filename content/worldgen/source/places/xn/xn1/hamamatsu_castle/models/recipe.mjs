@@ -60,8 +60,8 @@ const design = {
     { t: 'gable', mass: 1, edge: 0, w: 5, h: 1, rise: 2.2, out: 0.3, window: true },
     { t: 'gable', mass: 1, edge: 2, w: 5, h: 1, rise: 2.2, out: 0.3 },
     { t: 'door', mass: 0, edge: 0, w: 1.8, h: 2.6 },
-    { t: 'finial', at: [-1.6,21.9,0.4], h: 1.3, style: 'spire' },
-    { t: 'finial', at: [1.6,21.9,0.4], h: 1.3, style: 'spire' }
+    { t: 'finial', at: [-1.6,20.7,0.4], h: 1.3, style: 'spire' },
+    { t: 'finial', at: [1.6,20.7,0.4], h: 1.3, style: 'spire' }
   ],
   eastern: 'jp',
   bury: 0.9

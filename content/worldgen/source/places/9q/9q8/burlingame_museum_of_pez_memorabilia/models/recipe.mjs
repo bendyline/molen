@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'burlingame_museum_of_pez_memorabilia',
   title: 'Burlingame Museum of Pez Memorabilia',
-  anchor: [-122.344209,37.579196],
-  heading: -28,
+  anchor: [-122.3441659,37.5792697],
+  heading: 0.4886921905584123,
   description: 'The Burlingame Museum of Pez Memorabilia, a narrow one-storey shopfront on California Drive: a tall bright blue sign board with the museum\'s name in white above dark display windows, a dark door at one side, a red brick base and cut-out Pez dispenser figures in the window.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };

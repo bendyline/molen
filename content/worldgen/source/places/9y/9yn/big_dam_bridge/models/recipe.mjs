@@ -10,7 +10,7 @@ export const site = {
   anchor: [-92.35789216,34.79285347],
   heading: -34.26896,
   description: 'Big Dam Bridge: the pale concrete footbridge on single round columns with flared heads, bent approaches, dark railing, lamp posts with banners, and the gate piers of Murray Lock and Dam below the main run. Column spacing, the number of gate bays and their place are estimates.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -300,7 +300,8 @@ const design = {
       near: 1
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [-0.25, -0.007806, 0], foot: -13, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

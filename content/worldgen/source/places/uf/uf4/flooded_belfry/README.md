@@ -1,11 +1,7 @@
 # Flooded Belfry
 
-Kalyazin's isolated white campanile, rising through diminishing open bell stages to a gilded spike and cross.
+The flooded belfry of Saint Nicholas at Kalyazin: the white neoclassical bell tower, 74.5 m high, that stands alone on a tiny island in the Uglich reservoir, with diminishing tiers of columns and arches, a small dome and a thin spire.
 
-Qualla flooded-belfry-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/uf/uf4/flooded_belfry/models/generate.mjs`, then import and rebuild runtime levels with `--ids=flooded_belfry`.
-
-## Exterior revision
-
-White open tiered belfry above water. Pale bands step inward beneath a gold spire. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/uf/uf4/flooded_belfry/models/generate.mjs`, then import and rebuild runtime levels with `--ids=flooded_belfry`.

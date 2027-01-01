@@ -1,6 +1,6 @@
 # Bellingrath Gardens and Home
 
-An old-brick garden house with two-storey cast-iron lace galleries, steep gables, tall chimneys and a little copper-green porch roof.
+The Bellingrath Home of 1935 above the Fowl River near Mobile: a house of old brick round a paved courtyard with a fountain, a long low west wing, a high main range with a copper-hooded iron balcony in its south gable, an arched entrance gallery with iron lace, and a two-storey glazed veranda toward the river. Flat links and porches have copper roofs.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

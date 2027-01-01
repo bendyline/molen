@@ -1,6 +1,6 @@
 # Castle Leod
 
-Tower house of the Mackenzies near Strathpeffer, built about 1600: two joined blocks of pinkish rubble with a corbelled, battlemented parapet and round corner turrets, and lower later wings behind.
+Tower house of the Mackenzies near Strathpeffer, built about 1600 of red-pink rubble: a plain block with a slate roof, small dormers and a round corner turret, joined to a second one with a rounded, corbelled parapet and a crow-stepped cap-house; lower later wings behind.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

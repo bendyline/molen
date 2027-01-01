@@ -10,7 +10,7 @@
     "longitude": 138.18324272,
     "latitude": 35.32150567
   },
-  "visualBrief": "Hatanagi I Dam: a steep grey concrete wall in a wooded gorge with three pale spillway chutes under gate piers, and a steel switchyard on the powerhouse at the foot. Spillway and powerhouse sizes are estimated.",
+  "visualBrief": "Hatanagi I Dam: a steep grey concrete wall with a white band under its crest in a wooded gorge, four gates whose chutes run side by side to the water, and an outdoor switchyard of steel frames on a terrace at the foot. Gate depth, yard and frame sizes are estimated.",
   "referencePages": [
     "https://qualla.com/a/hatanagi-i-dam-wp",
     "https://en.wikipedia.org/?curid=22535405",
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.08,
+    "errorMeters": 1.56,
     "module": "content/worldgen/source/places/xn/xn6/hatanagi_i_dam/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -186,7 +186,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.31
+        "errorMeters": 0.49
       },
       "street": {
         "export": "street",
@@ -270,7 +270,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.08
+        "errorMeters": 0.14
       },
       "closeup": {
         "export": "closeup",
@@ -366,27 +366,27 @@
   },
   "actualBounds": {
     "min": [
-      -144.21621704101562,
-      -76.93333435058594,
-      -9.29922103881836
+      -164.77281188964844,
+      -92,
+      -37.144386291503906
     ],
     "max": [
-      133.4162139892578,
-      14,
-      112.60047149658203
+      150.1239471435547,
+      36.03883361816406,
+      129.96615600585938
     ]
   },
   "size": [
-    277.63243103027344,
-    90.93333435058594,
-    121.89969253540039
+    314.8967590332031,
+    128.03883361816406,
+    167.11054229736328
   ],
   "mesh": {
-    "triangles": 8532,
-    "vertices": 17174,
-    "materials": 5,
-    "bytes": 723980,
-    "sha256": "sha256:fb944ce0ceef2d1e426ce5f26f8f49456059b1dc827ce69571c1c4a647a1355c"
+    "triangles": 16672,
+    "vertices": 33544,
+    "materials": 7,
+    "bytes": 1411888,
+    "sha256": "sha256:637ea2f6e9d14fc09f5db5d368086ad744d8a1f92ef8dd9c3484db6ca63c8341"
   },
   "sharedSurfaces": [
     {
@@ -395,12 +395,22 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -410,7 +420,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -419,54 +429,54 @@
     {
       "name": "overview",
       "position": [
-        111.63,
-        58.12,
-        341.32
+        130.27,
+        77.35,
+        386.98
       ],
       "lookAt": [
-        -5.4,
-        -31.47,
-        51.65
+        -7.32,
+        -27.98,
+        46.41
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -74.84,
-        19.85,
-        368.1
+        -88.97,
+        32.35,
+        418.46
       ],
       "lookAt": [
-        -5.4,
-        -31.47,
-        51.65
+        -7.32,
+        -27.98,
+        46.41
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        184.33,
-        266.96,
-        241.92
+        223.34,
+        334.82,
+        277.73
       ],
       "lookAt": [
-        -5.4,
-        -31.47,
-        51.65
+        -7.32,
+        -27.98,
+        46.41
       ],
       "fov": 50
     }
   ],
   "mediumFiContext": {
     "groundY": -126.49881744384766,
-    "scale": 2,
+    "scale": 3,
     "focus": {
       "center": [
-        -5.400000000000006,
-        -31.46666666666666,
-        51.65062328651888
+        -7.324430377055862,
+        -27.98058333333333,
+        46.41088199447543
       ]
     },
     "cameraYaw": 0.18397243543875247

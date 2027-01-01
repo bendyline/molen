@@ -140,8 +140,8 @@ const design = {
     { t: 'relief', mass: 1, edge: 1, x: 12.89, y: 5.9, w: 0.42, h: 5.2, d: 0.22 },
     { t: 'relief', mass: 1, edge: 1, x: 16.05, y: 5.9, w: 0.42, h: 5.2, d: 0.22 },
     { t: 'front', mass: 1, edge: 1, shape: 'triangle', w: 10, h: 2.9, thick: 0.6, out: 0.15 },
-    { t: 'boxes', color: 'd3b989', at: [[20.4,13.5,13.4,4.6,1.2,4.6,0]] },
-    { t: 'boxes', color: 'd3b989', at: [[20,13.5,-10.9,4.6,1.2,4.6,0]] },
+    { t: 'boxes', color: 'd3b989', at: [[20.4,12.55,13.4,4.6,2.15,4.6,0]] },
+    { t: 'boxes', color: 'd3b989', at: [[20,12.55,-10.9,4.6,2.15,4.6,0]] },
     { t: 'boxes', color: 'a8936c', at: [[37,0,1.6,2.8,3.6,2.8,0],[37,0,1.6,4,1,4,0]] },
     { t: 'statue', at: [37,1.6], y: 3.6, h: 2.8, pedestal: [0.8,0.2], color: 'd8d4ca' }
   ],

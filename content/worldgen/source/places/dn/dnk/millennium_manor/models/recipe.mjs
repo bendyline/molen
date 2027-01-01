@@ -1,4 +1,4 @@
-// Millennium Manor: Millennium Manor in Alcoa, a house built by hand of pink Tennessee marble: thick coursed walls, round-arched doors and windows and a stone vault for a roof.
+// Millennium Manor: Millennium Manor in Alcoa, Tennessee, built by hand by William Nicholson and his wife from pink Tennessee marble and cement between 1937 and 1946 to last a thousand years: thick stone walls with round arches under a pale vaulted concrete roof, and a flat stone terrace along one side.
 import {
   composeLandmark,
   landmarkSurfaces,
@@ -9,7 +9,7 @@ export const site = {
   title: 'Millennium Manor',
   anchor: [-83.9652321,35.7801985],
   heading: 0,
-  description: 'Millennium Manor in Alcoa, a house built by hand of pink Tennessee marble: thick coursed walls, round-arched doors and windows and a stone vault for a roof.',
+  description: 'Millennium Manor in Alcoa, Tennessee, built by hand by William Nicholson and his wife from pink Tennessee marble and cement between 1937 and 1946 to last a thousand years: thick stone walls with round arches under a pale vaulted concrete roof, and a flat stone terrace along one side.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
 
@@ -18,34 +18,56 @@ const plan = { outlines: [], parts: [] };
 
 const design = {
   front: 0,
-  deg: 90,
-  tone: { wall: 'bf9a92', trim: 'd2b6ae', roof: '8f7d79', base: '9d8078', glass: '2e3538', door: '4d3a2e' },
-  mat: { wall: 'stone_drywall', roof: 'stone_drywall', trim: 'stone_marble' },
+  ground: false,
+  tone: { wall: 'b3a097', trim: 'cdb8b0', roof: 'd9d4cb', base: '93807a', glass: '2e3538', door: '4d3a2e' },
+  mat: { wall: 'stone_drywall', roof: 'concrete_plain', trim: 'stone_marble' },
   masses: [
     {
-      of: { rect: [0,0,19,22,0] },
-      h: 4.4,
+      of: { rect: [2.03,-3.95,20.8,8.6,10] },
+      h: 4.6,
       floors: 1,
-      face: { style: 'arched', bay: 3.6, w: 1.4, h: 0.56, sillAt: 0.22, surround: 'arch' },
-      base: { h: 0.6, out: 0.2 },
+      face: { style: 'arched', bay: 3.4, w: 1.3, h: 0.58, sillAt: 0.22, surround: 'arch', lights: [2,2], frame: '5b5148' },
+      base: { h: 0.5, out: 0.15 },
       cornice: 'band',
-      roof: { type: 'barrel', rise: 4.2, over: 0.35, gableColor: 'bf9a92', dir: 0 }
+      roof: { type: 'barrel', rise: 1.9, over: 0.25, gableColor: 'b3a097', dir: 10 }
     },
     {
-      of: { rect: [-10.5,0,2.1999999999999993,6,0] },
-      y: 0.02,
-      h: 3.6,
+      of: { rect: [-0.78,3.89,18,7.8,10] },
+      h: 3.5,
       floors: 1,
-      face: 'blank',
-      cornice: 'simple',
-      roof: { type: 'flat', parapet: 0.4 }
+      face: {
+        style: 'arched',
+        bay: 3.4,
+        w: 2,
+        h: 0.76,
+        sillAt: 0.02,
+        surround: 'arch',
+        lights: [1,1],
+        frame: '5b5148',
+        glass: '262422'
+      },
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.8, color: 'b3aa9d' }
+    },
+    {
+      of: { rect: [10.14,4.19,3.6,4.6,10] },
+      h: 4,
+      floors: 1,
+      face: { style: 'arched', bay: 3.4, w: 1.3, h: 0.58, sillAt: 0.22, surround: 'arch', lights: [2,2], frame: '5b5148' },
+      base: false,
+      cornice: 'band',
+      roof: { type: 'flat', parapet: 0.5, color: 'b3aa9d' }
     }
   ],
   parts: [
-    { t: 'door', at: [-11.62,0], deg: 90, w: 2, h: 2.9, head: 'round', surround: 'arch' },
-    { t: 'box', at: [-11.65,0,-2.2], size: [0.25,3.6,0.5], color: 'd2b6ae' },
-    { t: 'box', at: [-11.65,0,2.2], size: [0.25,3.6,0.5], color: 'd2b6ae' },
-    { t: 'chimneys', at: [[4,-7,9.6,1.2,1.2,0]] }
+    { t: 'door', mass: 0, edge: 2, w: 1.5, h: 2.6, head: 'round', surround: 'arch', steps: 1 },
+    { t: 'chimneys', at: [[8.06,-5.93,7.6,1.1,1.1,10]], pots: 0, color: 'b3a097' },
+    { t: 'boxes', slot: 'wall', color: 'b0a49a', at: [[-10.9,0,0,0.45,1.1,30,-5]] },
+    { t: 'boxes', slot: 'wall', color: 'b3a097', at: [[-9.76,0,6.47,0.7,4.7,0.7,10]] },
+    { t: 'boxes', slot: 'wall', color: 'b3a097', at: [[-4.25,0,7.44,0.7,4.7,0.7,10]] },
+    { t: 'boxes', slot: 'wall', color: 'b3a097', at: [[1.27,0,8.41,0.7,4.7,0.7,10]] },
+    { t: 'boxes', slot: 'wall', color: 'b3a097', at: [[6.78,0,9.38,0.7,4.7,0.7,10]] }
   ],
   bury: 0.9
 };

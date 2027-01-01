@@ -37,7 +37,8 @@ const design = {
         frame: 'f6f4ec',
         trim: 'f6f4ec',
         glass: '303a40',
-        n: 4
+        n: 4,
+        shutters: { color: '26402f', kind: 'louvre' }
       },
       faces: {
         "0": {
@@ -51,7 +52,8 @@ const design = {
           frame: 'f6f4ec',
           trim: 'f6f4ec',
           glass: '303a40',
-          n: 2
+          n: 2,
+          shutters: { color: '26402f', kind: 'louvre' }
         },
         "2": {
           style: 'georgian',
@@ -64,7 +66,8 @@ const design = {
           frame: 'f6f4ec',
           trim: 'f6f4ec',
           glass: '303a40',
-          n: 2
+          n: 2,
+          shutters: { color: '26402f', kind: 'louvre' }
         }
       },
       base: { h: 1.1, out: 0.12 },
@@ -86,7 +89,8 @@ const design = {
         surround: 'flat',
         frame: 'f6f4ec',
         trim: 'f6f4ec',
-        glass: '303a40'
+        glass: '303a40',
+        shutters: { color: '26402f', kind: 'louvre' }
       },
       base: { h: 1.1, out: 0.12 },
       cornice: 'classical',

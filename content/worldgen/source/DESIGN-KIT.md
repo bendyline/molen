@@ -104,6 +104,10 @@ them with `gables: [edges]` if it picks wrongly, or raise `maxGable` (16 m) for 
 `dir` (ridge direction), `top` (cut off at this height), `verge: 'board' | 'coped' | 'stepped' | 'none'`,
 `crest`, `gableColor`, `color`, `slot: 'roof2'`.
 
+Eaves sink outside the wall, so whatever is fixed to the top of a wall would break through the slope. The kit sets cornices,
+colonnade beams, `bands`, `relief` and loose `box` beams under the eaves by itself, and shortens posts that would come
+through. Other parts near the wall top need a look from above.
+
 ### East Asian eaves
 
 `eastern: 'cn' | 'jp' | 'kr' | 'vn'` in a design dresses its `flared` and `irimoya` roofs for that tradition: rafters under
@@ -132,7 +136,7 @@ Each part is `{ t: 'name', … }`. A part on a wall takes `mass` (0), `edge` (de
 | `turret` | a slim round tower on a corner: `mass corner w h y corbel` |
 | `dome` / `cupola` | `r`, `drum` (height), `rise`, `shape`, `n`, `wins`, `columns`, `ribs`, `lantern`, `dome` (color), `roofSlot` |
 | `minaret` | `r h balconies top topColor square` |
-| `chimneys` | `at: [[x, z, top, w, d, deg], …]`, where `top` is the height above the ground; `pots` |
+| `chimneys` | `at: [[x, z, top, w, d, deg], …]`, where `top` is the height above the ground (a stack always stands at least 0.7 m above the slope it goes through); `pots` |
 | `buttresses` | `edges bay n w d h pinnacle` |
 | `window`, `rose`, `clock` | one large opening: `y w h` or `y r petals`; a `clock` also stands free with `at: [x, z]` and `deg`, for the faces of a tower |
 | `steps` | `w n h` (whole height) `out` (depth of the landing); up to 7 steps can be climbed from three sides, a longer narrow flight runs straight between side walls (`sides: true` or `false` decides otherwise) |
@@ -317,6 +321,24 @@ higher in the middle.
 
 Long rows of posts, hangers and lattice thin out by themselves at the coarse levels.
 
+Where a level cannot afford windows, its walls take the average color of masonry and glass, so a tower does
+not turn pale with distance. That covers windows from `face`. Windows or piers that a design adds as parts
+with `near: 1` are missing from the skyline level: compare that level with the street level, and add a plain
+stand-in with `far: 0` if the color changes.
+
+### Fit the deck to its banks
+
+Compare both ends of the deck with the published ground before the model is finished. Where a deck ends
+below the top of its bank, the road runs into the hill, and a clearance grade only digs a pit there. Lift
+the bridge instead:
+
+```js
+raise: { by: [3.1, 0.012, 0], foot: -8, top: -1.5 }
+```
+
+Every point above `top` rises by `c + ax · x + az · z` (`by: [c, ax, az]`), points at or below `foot` stay,
+and the piers stretch between them. Apply the same lift to `deckHeights` and `deckProfile` in the placement.
+
 ## Uneven ground
 
 A design is written as if the ground were level at y = 0. Where it is not, the plan carries `ground`, a
@@ -365,6 +387,22 @@ painted frame. A free pane is a `box` with `slot: 'glass'`. A dark box in a wall
 An opening without glass is different. A gateway, a belfry or an open arcade must stay open, so that people can walk or
 look through. Where that is not possible (the back of a niche, an unglazed slit), use a `glass` color that is almost black or
 dark brown: the kit then draws a matt dark surface that is not lit at night.
+
+## Details that are easy to get wrong
+
+- Edges of a `rect` are 0 = +z, 1 = +x, 2 = -z, 3 = -x. `x` on a wall part counts from the start of the edge and
+  overrides `u`. A hand-drawn ring may be turned round by the kit, so look at a render before trusting its edge numbers.
+- A free `window` or `door` with `deg` faces (-sin deg, cos deg): 0 = +z, 90 = -x, -90 = +x, 180 = -z. Round a drum, the
+  part at the angle `a` from +z toward +x takes `deg: -a`.
+- Free `window` parts take a pointed head unless `head` says otherwise. A row object in `face.rows` keeps the head and
+  size of the wall's own style unless it gives them.
+- Walls narrower than one window bay stay blank. Give a small round bay free `window` parts.
+- A `base` taller than the basement windows hides them; draw them as thin `boxes` in front of it.
+- A `clock` with `at` needs `edge` too. `steps` ignores `y`, and `portico` ignores `at`.
+- `rock` and a ragged `wall` always reach down below their `y`. Cut two tiers of openings into one tall wall, not into two
+  walls on top of each other.
+- `cornice: 'corbel'` also runs across gable ends.
+- The ridge takes a darker tone of the roof color; `cap` in `roof` sets another one.
 
 ## Detail levels
 

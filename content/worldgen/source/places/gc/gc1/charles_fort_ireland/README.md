@@ -1,6 +1,6 @@
 # Charles Fort
 
-The star fort on the harbour shore at Summercove near Kinsale: thick rubble ramparts with arrow-shaped bastions, a pedimented gate behind a timber footbridge on the landward side, and roofless barrack ranges inside.
+Charles Fort at Summercove near Kinsale: a star-shaped fort with high rubble ramparts and arrow-shaped bastions, a grey pedimented gate reached by a timber bridge over the dry ditch, long roofless two-storey barracks with rows of window openings and gable chimneys, and a roofed seven-bay stone house.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

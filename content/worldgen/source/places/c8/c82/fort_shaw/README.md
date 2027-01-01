@@ -1,6 +1,6 @@
 # Fort Shaw
 
-A surviving white frame range of old Fort Shaw: a long low house under a steep grey roof with dormers and red brick chimneys, a front cross gable at the west end and a porch on white posts.
+A surviving white frame house of old Fort Shaw: a low house under a grey gable roof with dormers and red brick chimneys, a porch on white posts toward the road and two gabled wings behind.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

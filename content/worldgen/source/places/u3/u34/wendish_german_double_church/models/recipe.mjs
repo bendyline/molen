@@ -99,9 +99,9 @@ const design = {
     },
     { t: 'door', mass: 3, edge: 0, w: 1.4, h: 2.2 },
     { t: 'clock', at: [4.7,18.12], deg: 0, y: 23.6, r: 1.15, near: 1 },
-    { t: 'clock', at: [8.82,14], deg: 90, y: 23.6, r: 1.15, near: 1 },
+    { t: 'clock', at: [8.82,14], deg: -90, y: 23.6, r: 1.15, near: 1 },
     { t: 'clock', at: [4.7,9.88], deg: 180, y: 23.6, r: 1.15, near: 1 },
-    { t: 'clock', at: [0.58,14], deg: -90, y: 23.6, r: 1.15, near: 1 },
+    { t: 'clock', at: [0.58,14], deg: 90, y: 23.6, r: 1.15, near: 1 },
     { t: 'window', mass: 0, edge: 2, y: 9.6, w: 1.4, h: 1.4, head: 'round' },
     { t: 'finial', at: [-6.9,-14.8], y: 15.5, kind: 'vane', h: 1.3, color: 'c9a13c' },
     { t: 'boxes', at: [[4.7,0,18.56,1.6,2.8,0.14]], color: 'e0dcd0' }

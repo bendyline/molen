@@ -213,8 +213,8 @@ const design = {
       n: 8,
       near: 1
     },
-    { t: 'door', near: 1, at: [32.6,4], deg: 95, w: 3.2, h: 4, head: 'round', surround: true, color: '4f3a2c' },
-    { t: 'door', near: 1, at: [-32.6,28.6], deg: 63, w: 2.2, h: 3.4, head: 'round', hood: 'pediment' }
+    { t: 'door', near: 1, at: [31.5,3.9], deg: 94.2, w: 3.2, h: 4, head: 'round', surround: true, color: '4f3a2c' },
+    { t: 'door', near: 1, at: [-32.38,28.5], deg: -114.8, w: 2.2, h: 3.4, head: 'round', hood: 'pediment' }
   ],
   bury: 0.9
 };

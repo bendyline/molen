@@ -1,7 +1,7 @@
 # Frontier Culture Museum
 
-Frontier Culture Museum in Staunton, United States. White farmstead with steep thatch and chimney stacks. One farm range represented.
+The Irish farm of the Frontier Culture Museum in Staunton: a long whitewashed house under thatch, a whitewashed outbuilding at right angle and a dry stone yard wall.
 
-Qualla frontier-culture-museum-wp. Named physical feature
+Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnz/frontier_culture_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=frontier_culture_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dn/dnz/frontier_culture_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=frontier_culture_museum`.

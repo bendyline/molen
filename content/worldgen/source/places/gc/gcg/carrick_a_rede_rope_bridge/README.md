@@ -1,6 +1,6 @@
 # Carrick-a-Rede Rope Bridge
 
-Carrick-a-Rede rope bridge: a sagging 20 m walkway one plank run wide on wooden crosspieces, with knotted rope handrails and netted sides, hung from steel posts and anchors on the mainland and the islet. The cliffs come from the terrain, which is smoother and lower than the real chasm.
+Carrick-a-Rede rope bridge: a sagging 20 m walkway one plank run wide on wooden crosspieces, with knotted rope handrails and netted sides, hung from steel posts and anchors on the mainland and the islet. A terrain grade shapes the chasm and the cliffs on both sides; their heights are estimated.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

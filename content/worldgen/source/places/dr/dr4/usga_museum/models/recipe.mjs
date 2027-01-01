@@ -34,7 +34,8 @@ const design = {
         trim: 'f2efe6',
         frame: 'f2efe6',
         glass: '56616a',
-        bay: 3
+        bay: 3,
+        shutters: { color: '24272b', kind: 'louvre' }
       },
       faces: {
         "0": {
@@ -47,7 +48,8 @@ const design = {
           frame: 'f2efe6',
           glass: '56616a',
           n: 7,
-          skip: [3]
+          skip: [3],
+          shutters: { color: '24272b', kind: 'louvre' }
         }
       },
       base: { h: 0.6, out: 0.06, color: '985545' },
@@ -68,7 +70,8 @@ const design = {
         surround: 'flat',
         trim: 'f2efe6',
         frame: 'f2efe6',
-        glass: '56616a'
+        glass: '56616a',
+        shutters: { color: '24272b', kind: 'louvre' }
       },
       faces: {
         "0": {
@@ -81,7 +84,8 @@ const design = {
           frame: 'f2efe6',
           glass: '56616a',
           n: 3,
-          head: 'round'
+          head: 'round',
+          shutters: { color: '24272b', kind: 'louvre' }
         }
       },
       base: { h: 0.5, out: 0.06, color: '985545' },
@@ -100,7 +104,8 @@ const design = {
         surround: 'flat',
         trim: 'f2efe6',
         frame: 'f2efe6',
-        glass: '56616a'
+        glass: '56616a',
+        shutters: { color: '24272b', kind: 'louvre' }
       },
       faces: {
         "0": {
@@ -113,7 +118,8 @@ const design = {
           frame: 'f2efe6',
           glass: '56616a',
           n: 3,
-          skip: [1]
+          skip: [1],
+          shutters: { color: '24272b', kind: 'louvre' }
         }
       },
       base: { h: 0.5, out: 0.06, color: '985545' },
@@ -133,7 +139,8 @@ const design = {
         trim: 'f2efe6',
         frame: 'f2efe6',
         glass: '56616a',
-        bay: 4.4
+        bay: 4.4,
+        shutters: { color: '24272b', kind: 'louvre' }
       },
       cornice: 'simple',
       roof: { type: 'flat', parapet: 0.6 }

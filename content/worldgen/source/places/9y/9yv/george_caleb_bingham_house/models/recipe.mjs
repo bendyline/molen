@@ -35,7 +35,8 @@ const design = {
         surround: 'flat',
         trim: 'e6e3d8',
         frame: 'e6e3d8',
-        sillAt: 0.25
+        sillAt: 0.25,
+        shutters: { color: '24272b', kind: 'louvre' }
       },
       faces: { "1": 'blank' },
       base: { h: 0.7, out: 0.1 },

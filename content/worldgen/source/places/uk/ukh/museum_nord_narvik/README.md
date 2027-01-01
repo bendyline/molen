@@ -1,7 +1,7 @@
 # Museum Nord, Narvik
 
-Museum Nord, Narvik in Narvik, Norway. Small symmetrical red-brown brick building, dark arch trim and shallow pyramidal roof.
+The old administration house that holds the Narvik museum: yellow brick with dark red brick corners, bands and window arches, a central bay with a wide round window over an arched door, and a dark hipped roof with two chimneys.
 
-Qualla museum-nord-narvik-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/uk/ukh/museum_nord_narvik/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_nord_narvik`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/uk/ukh/museum_nord_narvik/models/generate.mjs`, then import and rebuild runtime levels with `--ids=museum_nord_narvik`.

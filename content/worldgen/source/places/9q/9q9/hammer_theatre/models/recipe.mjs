@@ -91,7 +91,7 @@ const design = {
         [[17.46,20.445247584249856,-9.1],[17.38,19.7,-8],0.2]
       ]
     },
-    { t: 'boxes', slot: 'trim', color: 'e8c524', at: [[18.45,19.6,17.2,0.5,1.7,1.7,10]] },
+    { t: 'boxes', slot: 'trim', color: 'e8c524', at: [[16.55,19.6,17.2,0.5,1.7,1.7,10]] },
     { t: 'sign', at: [23.57,1.2], deg: -80.2, y: 8.15, h: 0.55, text: 'SUSAN AND PHIL HAMMER', color: 'f2f2ee', w: 9.6 },
     { t: 'sign', at: [23.57,1.2], deg: -80.2, y: 6.95, h: 0.7, text: 'THEATRE CENTER', color: 'f2f2ee', w: 9.2 }
   ],

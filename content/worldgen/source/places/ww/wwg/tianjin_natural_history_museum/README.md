@@ -1,7 +1,7 @@
 # Tianjin Natural History Museum
 
-Tianjin Natural History Museum in Tianjin, China. Long wing-like prow and deeply curved illuminated glazed screen under the shell. Roof section and projection estimated.
+The former Tianjin Museum, now the natural history museum: a wide silver shell shaped like a swan spreading its wings, with a glass front toward the round pool and a long neck of approach.
 
-Qualla tianjin-natural-history-museum-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwg/tianjin_natural_history_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tianjin_natural_history_museum`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/ww/wwg/tianjin_natural_history_museum/models/generate.mjs`, then import and rebuild runtime levels with `--ids=tianjin_natural_history_museum`.

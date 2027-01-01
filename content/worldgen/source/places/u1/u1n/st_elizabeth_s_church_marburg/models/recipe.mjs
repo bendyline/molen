@@ -217,7 +217,7 @@ const design = {
     {
       t: 'cupola',
       at: [-1,-17],
-      y: 34,
+      y: 31.7,
       r: 1.5,
       n: 8,
       drum: 4,

@@ -67,7 +67,7 @@ const design = {
     { t: 'window', mass: 2, edge: 3, u: 0.68, y: 11.4, w: 1, h: 2.6, head: 'round' },
     { t: 'front', mass: 2, edge: 0, shape: 'triangle', w: 5.4, h: 3.5, thick: 0.4, finial: 'cross', finialH: 1 },
     { t: 'front', mass: 2, edge: 2, shape: 'triangle', w: 5.4, h: 3.5, thick: 0.4 },
-    { t: 'finial', at: [-15.6,12.3,0], h: 1.4, kind: 'cross', color: 'c9c6bc' }
+    { t: 'finial', at: [-10.5,12.2,0], h: 1.4, kind: 'cross', color: 'c9c6bc' }
   ],
   bury: 0.9
 };

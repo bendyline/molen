@@ -26,7 +26,15 @@ const design = {
       of: { rect: [0,3.6,9.5,6.4,0] },
       h: 5.6,
       floors: [2.8,2.8],
-      face: { style: 'cottage', bay: 3, w: 0.95, h: 0.58, frame: 'e6dcc0', surround: 'lintel' },
+      face: {
+        style: 'cottage',
+        bay: 3,
+        w: 0.95,
+        h: 0.58,
+        frame: 'e6dcc0',
+        surround: 'lintel',
+        shutters: { color: 'b49a74', kind: 'board' }
+      },
       faces: { "0": 'blank' },
       base: false,
       cornice: 'eaves',
@@ -36,7 +44,7 @@ const design = {
       of: { rect: [-1.45,-3.2,6.6,7.2,0] },
       h: 5.2,
       floors: [2.7,2.5],
-      face: { style: 'cottage', bay: 2.4, w: 0.9, h: 0.58, frame: 'e6dcc0' },
+      face: { style: 'cottage', bay: 2.4, w: 0.9, h: 0.58, frame: 'e6dcc0', shutters: { color: 'b49a74', kind: 'board' } },
       base: false,
       cornice: 'eaves',
       roof: { type: 'gable', pitch: 44, dir: 90, over: 0.3, verge: 'board', gableColor: '8f7f6a' }

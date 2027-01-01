@@ -10,7 +10,7 @@ export const site = {
   anchor: [-8.597164186282159,41.13973243195349],
   heading: -36.12289,
   description: 'Maria Pia Bridge: the grey iron crescent arch over the Douro, braced ribs spreading toward the hinges, tapering lattice piers and a thin trussed rail deck.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -753,7 +753,8 @@ const design = {
     { t: 'box', at: [-174.4,-14.3,0], size: [4,14,6], deg: 0, color: '8f887a' },
     { t: 'box', at: [174.4,-14.3,0], size: [4,14,6], deg: 0, color: '8f887a' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [8, 0.011337, 0], foot: -47.5, top: -4.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

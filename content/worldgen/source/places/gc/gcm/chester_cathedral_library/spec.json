@@ -10,7 +10,7 @@
     "longitude": -2.89183671,
     "latitude": 53.19197425
   },
-  "visualBrief": "A range of dark red Chester sandstone west of the cathedral: buttressed walls, pointed windows in two tiers, a parapet and a steep slate roof.",
+  "visualBrief": "The former King's School beside Chester Cathedral, whose upper hall holds the cathedral library: dark red sandstone, two tall gables with large traceried windows, an oriel tower with a pyramid roof between them, a three-storey link with mullioned windows and a slim turret with a lead spire.",
   "referencePages": [
     "https://qualla.com/a/chester-cathedral-library-wp",
     "https://www.openstreetmap.org/way/583359802",
@@ -34,15 +34,15 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
+        "graph": "tile_flat",
         "roughness": 0.8,
         "metallic": 0
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "slate",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -64,7 +64,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_sandstone",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.6,
+    "errorMeters": 1.44,
     "module": "content/worldgen/source/places/gc/gcm/chester_cathedral_library/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -120,15 +120,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "tile_flat",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "slate",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -150,7 +150,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_sandstone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.75
+        "errorMeters": 0.68
       },
       "street": {
         "export": "street",
@@ -204,15 +204,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "tile_flat",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "slate",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -234,7 +234,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_sandstone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.2
+        "errorMeters": 0.18
       },
       "closeup": {
         "export": "closeup",
@@ -288,15 +288,15 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
+            "graph": "tile_flat",
             "roughness": 0.8,
             "metallic": 0
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "slate",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -318,7 +318,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_sandstone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -15.492308616638184,
+      -27.74495506286621,
       -0.8999999761581421,
-      -7.313521862030029
+      -23.988439559936523
     ],
     "max": [
-      15.434897422790527,
-      16,
-      8.218507766723633
+      15.015000343322754,
+      21.200000762939453,
+      9.949999809265137
     ]
   },
   "size": [
-    30.92720603942871,
-    16.899999976158142,
-    15.532029628753662
+    42.759955406188965,
+    22.100000739097595,
+    33.93843936920166
   ],
   "mesh": {
-    "triangles": 10060,
-    "vertices": 20356,
-    "materials": 6,
-    "bytes": 857344,
-    "sha256": "sha256:af236e266ceb6252e8e44e8174ee47fc71089f70ce9df8ac2c255d188251a516"
+    "triangles": 15704,
+    "vertices": 31506,
+    "materials": 9,
+    "bytes": 1327848,
+    "sha256": "sha256:e087e84f102e4e5470897db176e54c8469b04de5e86235e78a3afe2104c4684f"
   },
   "sharedSurfaces": [
     {
@@ -394,22 +394,37 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -423,42 +438,42 @@
     {
       "name": "overview",
       "position": [
-        16.31,
-        19.07,
-        37.16
+        22.8,
+        19.39,
+        43.5
       ],
       "lookAt": [
-        -0.03,
-        7.55,
-        0.45
+        -6.36,
+        10.15,
+        -7.02
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -6.78,
-        13.49,
-        37.33
+        -10.82,
+        19.39,
+        51.14
       ],
       "lookAt": [
-        -0.03,
-        7.55,
-        0.45
+        -6.36,
+        10.15,
+        -7.02
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        24.8,
-        45.3,
-        23.67
+        34.56,
+        67.12,
+        23.91
       ],
       "lookAt": [
-        -0.03,
-        7.55,
-        0.45
+        -6.36,
+        10.15,
+        -7.02
       ],
       "fov": 50
     }
@@ -468,11 +483,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.028705731631893272,
-        7.55,
-        0.4524928169306266
+        -6.364977625058643,
+        10.150000000000002,
+        -7.019220010040383
       ]
     },
-    "cameraYaw": 0.21887902047863905
+    "cameraYaw": 0.3235987755982988
   }
 }

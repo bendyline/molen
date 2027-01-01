@@ -1,7 +1,7 @@
 # Jefferson Barracks Military Post
 
-Jefferson Barracks Military Post in Mehlville, United States. Aerial view of the Mississippi bluff complex. One mapped post building only with estimated historic brick detailing.
+The Laborer's House of 1851 at Jefferson Barracks: a small two storey house of rough gray-white limestone with a plain gable roof.
 
-Qualla jefferson-barracks-military-post-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/jefferson_barracks_military_post/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jefferson_barracks_military_post`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/9y/9yz/jefferson_barracks_military_post/models/generate.mjs`, then import and rebuild runtime levels with `--ids=jefferson_barracks_military_post`.

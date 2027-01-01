@@ -1,11 +1,7 @@
 # Friendship Fountain
 
-Three concentric jet arrays in the 200-foot circular Friendship Fountain
+Friendship Fountain in Jacksonville: a very wide round basin behind a pale concrete ring wall with a rail, an outer ring of jets arching inward, a ring of upright jets and tall white plumes in the middle.
 
-Qualla friendship-fountain-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/dj/djm/friendship_fountain/models/generate.mjs`, then import and rebuild runtime levels with `--ids=friendship_fountain`.
-
-## Exterior revision
-
-Night photograph with low bright red symmetric water arcs around contrasting blue and green lower jets and a pale central plume. Credited view used for visible materials and proportions. Hidden details, distances and precise colors estimated. Retained site position and heading. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/dj/djm/friendship_fountain/models/generate.mjs`, then import and rebuild runtime levels with `--ids=friendship_fountain`.

@@ -1,6 +1,6 @@
 # Báo Quốc Temple
 
-A Buddhist temple on a low hill in Huế. The path climbs from the street through a weathered masonry gate with three arched doors and stacked tile roofs, to the wide main hall with its double tile roof.
+A Buddhist temple on a low hill in Huế. The path climbs from the street through a weathered masonry gate with three arched doors to a raised court between two tall inscribed pillars, and to the wide main hall with dark timber doors and dragons on its ridge.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

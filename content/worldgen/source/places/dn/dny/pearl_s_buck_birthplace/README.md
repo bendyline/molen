@@ -1,6 +1,6 @@
 # Pearl S. Buck Birthplace
 
-The Stulting House near Hillsboro, a large white wooden house with a dark hipped roof, two brick chimneys and a two-storey porch in the middle of its front. An old log barn stands behind it.
+The Stulting House near Hillsboro, birthplace of Pearl S. Buck: a square white two-storey house with a low shingled hip roof topped by a flat railed deck, two brick chimneys, a two-tier columned porch in the middle of the front and a bay window beside it. A log barn stands behind.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

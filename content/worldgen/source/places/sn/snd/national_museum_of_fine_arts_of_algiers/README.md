@@ -1,11 +1,7 @@
 # National Museum of Fine Arts of Algiers
 
-National Museum of Fine Arts of Algiers — Open upper terrace framed by slender pale square columns with broad capitals and repeated crossbeams against the sky.
+National Museum of Fine Arts: a long white museum above the botanical garden with end pavilions, rows of windows, an arched top storey and a terrace pergola of stone columns with brown capitals.
 
-Qualla national-museum-of-fine-arts-of-algiers-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/sn/snd/national_museum_of_fine_arts_of_algiers/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_museum_of_fine_arts_of_algiers`.
-
-## Exterior revision
-
-Open upper terrace framed by slender pale square columns with broad capitals and repeated crossbeams against the sky. The photograph guides the visible profile, openings and finishes. Unseen elevations, offsets, spacing and colors are estimated. The existing site anchor and plan orientation are retained. The replacement boundary follows openstreetmap.org/way/264333156 in the local Protomaps z15 snapshot (2026-10-21, sequence 123645). The model uses a simplified plan and may overhang the trace. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/sn/snd/national_museum_of_fine_arts_of_algiers/models/generate.mjs`, then import and rebuild runtime levels with `--ids=national_museum_of_fine_arts_of_algiers`.

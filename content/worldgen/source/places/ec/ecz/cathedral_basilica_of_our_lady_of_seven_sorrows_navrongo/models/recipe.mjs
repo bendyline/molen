@@ -97,8 +97,8 @@ const design = {
     { t: 'box', at: [2.7,18.950000000000003,23.5], size: [0.25,0.6,5.4], color: 'd9d4c8', deg: 0 },
     { t: 'box', at: [0,18.950000000000003,26.2], size: [5.4,0.6,0.25], color: 'd9d4c8', deg: 0 },
     { t: 'door', mass: 3, edge: 0, w: 2.8, h: 4.6, head: 'pointed', surround: 'arch', color: '24479a' },
-    { t: 'box', at: [0,19.9,23.5], size: [0.18,2,0.18], color: 'd9d4c8', deg: 0 },
-    { t: 'box', at: [0,21.1,23.5], size: [1,0.18,0.18], color: 'd9d4c8', deg: 0 },
+    { t: 'box', at: [0,18.9,23.5], size: [0.18,2,0.18], color: 'd9d4c8', deg: 0 },
+    { t: 'box', at: [0,20.1,23.5], size: [1,0.18,0.18], color: 'd9d4c8', deg: 0 },
     { t: 'buttresses', mass: 0, edges: [1,3], bay: 6.8, w: 0.5, d: 0.35, h: 4.8 }
   ],
   bury: 0.9

@@ -10,7 +10,7 @@
     "longitude": -120.48622743,
     "latitude": 37.30214217
   },
-  "visualBrief": "The Tioga Hotel in Merced: a cream five-storey corner block with dark storefronts under green awnings, a bracketed cornice, a light court between two wings and an iron fire escape.",
+  "visualBrief": "The Tioga Hotel at 17th and N Streets in Merced, opened in 1928: two cream wings of five storeys with paired sash windows, arched ones on top, bracketed cornices and white fire escapes, joined by a low tiled arcade; dark storefronts under green awnings run round the whole ground floor.",
   "referencePages": [
     "https://qualla.com/a/tioga-hotel-wp",
     "https://www.openstreetmap.org/way/311712005",
@@ -40,9 +40,9 @@
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "tile_ceramic",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.2,
+    "errorMeters": 2.6,
     "module": "content/worldgen/source/places/9q/9qd/tioga_hotel/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -126,9 +126,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "tile_ceramic",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 1
+        "errorMeters": 1.11
       },
       "street": {
         "export": "street",
@@ -210,9 +210,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "tile_ceramic",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.22
+        "errorMeters": 0.4
       },
       "closeup": {
         "export": "closeup",
@@ -294,9 +294,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "tile_ceramic",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -365,27 +365,27 @@
   },
   "actualBounds": {
     "min": [
-      -23.483999252319336,
+      -18.652000427246094,
       -0.8999999761581421,
-      -16.30060577392578
+      -23.902000427246094
     ],
     "max": [
-      24.65468406677246,
-      22.610864639282227,
-      16.09600067138672
+      19.469463348388672,
+      23.492387771606445,
+      24.9698486328125
     ]
   },
   "size": [
-    48.1386833190918,
-    23.51086461544037,
-    32.3966064453125
+    38.121463775634766,
+    24.392387747764587,
+    48.871849060058594
   ],
   "mesh": {
-    "triangles": 25552,
-    "vertices": 51240,
-    "materials": 5,
-    "bytes": 2154620,
-    "sha256": "sha256:f433a6b7a224c9876c822aa1d95efad5bdbbac65900828745055e4a23ed4901b"
+    "triangles": 53476,
+    "vertices": 107148,
+    "materials": 7,
+    "bytes": 4503304,
+    "sha256": "sha256:849a382838224fc04387bd2c154489c26991a22371d0b678631401da0ebb0f7d"
   },
   "sharedSurfaces": [
     {
@@ -399,7 +399,17 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -409,7 +419,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -418,42 +428,42 @@
     {
       "name": "overview",
       "position": [
-        33.31,
-        21.74,
-        -52.47
+        42.98,
+        21.79,
+        51.27
       ],
       "lookAt": [
-        0.59,
-        10.86,
-        -0.1
+        0.41,
+        11.3,
+        0.53
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        57.39,
-        20.67,
-        -24.95
+        6.9,
+        21.79,
+        66.44
       ],
       "lookAt": [
-        0.59,
-        10.86,
-        -0.1
+        0.41,
+        11.3,
+        0.53
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        9.19,
-        71.42,
-        -53.95
+        51.94,
+        75.58,
+        26.89
       ],
       "lookAt": [
-        0.59,
-        10.86,
-        -0.1
+        0.41,
+        11.3,
+        0.53
       ],
       "fov": 50
     }
@@ -463,11 +473,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.5853416401034384,
-        10.855432771950678,
-        -0.10230258116425084
+        0.4087319152665394,
+        11.296193976625565,
+        0.5339244746698597
       ]
     },
-    "cameraYaw": 2.3830872929516076
+    "cameraYaw": 0.4981317007977318
   }
 }

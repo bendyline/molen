@@ -1,6 +1,6 @@
 # The Tioga Hotel
 
-The Tioga Hotel in Merced: a cream five-storey corner block with dark storefronts under green awnings, a bracketed cornice, a light court between two wings and an iron fire escape.
+The Tioga Hotel at 17th and N Streets in Merced, opened in 1928: two cream wings of five storeys with paired sash windows, arched ones on top, bracketed cornices and white fire escapes, joined by a low tiled arcade; dark storefronts under green awnings run round the whole ground floor.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

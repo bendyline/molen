@@ -859,9 +859,9 @@ const design = {
       color: '2c4f8c',
       faces: [[[-100.91,14.4,-11.98],[-86.03,14.4,-49.62],[-86.03,17,-49.62],[-100.91,17,-11.98]]]
     },
-    { t: 'sign', at: [-101.3,-26], deg: 108, y: 14.9, h: 1.5, text: 'NIL SATIS NISI OPTIMUM', color: 'f4f4ee', w: 27 },
+    { t: 'sign', at: [-94.3,-29], deg: 111.5, y: 14.9, h: 1.5, text: 'NIL SATIS NISI OPTIMUM', color: 'f4f4ee', w: 27 },
     { t: 'box', at: [-56.6,0,-71], size: [2,22,17], color: 'd4d3cb', deg: -12 },
-    { t: 'sign', at: [-57.9,-71], deg: 102, y: 17.5, h: 1.6, text: 'GOODISON\nPARK', color: '2c4f8c', w: 13 },
+    { t: 'sign', at: [-57.9,-71], deg: 78, y: 17.5, h: 1.6, text: 'GOODISON\nPARK', color: '2c4f8c', w: 13 },
     { t: 'turned', at: [-57.3,-71], color: '2c4f8c', layers: [[9,0.4],[11,1.8],[14,1.6]] },
     { t: 'rods', color: 'a9adad', lines: [[[-70,0,-66],[-70,30,-66],0.4]] },
     { t: 'box', at: [-70,28.6,-66], size: [5.5,3,0.6], color: 'e2e2da', deg: -45.86 },

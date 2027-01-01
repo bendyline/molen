@@ -32,7 +32,7 @@ const design = {
   mat: { wall: 'stone_sandstone', roof: 'slate' },
   masses: [
     {
-      of: { rect: [0,-12.75,44,8.299999999999999,0] },
+      of: { rect: [0,-12.7,44,8.399999999999999,0] },
       h: 11.2,
       floors: 3,
       face: {

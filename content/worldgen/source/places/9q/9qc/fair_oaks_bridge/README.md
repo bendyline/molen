@@ -1,6 +1,6 @@
 # Fair Oaks Bridge
 
-Fair Oaks Bridge: two rusty red through trusses with bent upper chords, overhead ties, a black footway fence and one pale pier in the American River. Span lengths (72 m) and truss heights are estimated from the photographs.
+Fair Oaks Bridge: two rusty red through trusses with bent upper chords, overhead ties, a black footway fence one pale pier in the American River and a longer concrete approach on one bank. The two 60 m spans are placed from an open aerial photograph; truss heights are estimated.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

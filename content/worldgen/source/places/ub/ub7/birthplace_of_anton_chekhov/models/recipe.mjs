@@ -53,7 +53,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'f3f1ea'
+      frame: 'f3f1ea',
+      shutters: { color: '26402f', kind: 'panel' }
     },
     { t: 'boxes', slot: 'trim', color: '264a3a', at: [[5.36,1.45,-2.88,0.1,1.5,0.46]] },
     { t: 'boxes', slot: 'trim', color: '264a3a', at: [[5.36,1.45,-1.32,0.1,1.5,0.46]] },
@@ -87,7 +88,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'f3f1ea'
+      frame: 'f3f1ea',
+      shutters: { color: '26402f', kind: 'panel' }
     },
     {
       t: 'window',
@@ -100,7 +102,8 @@ const design = {
       head: 'flat',
       surround: 'flat',
       lights: [2,3],
-      frame: 'f3f1ea'
+      frame: 'f3f1ea',
+      shutters: { color: '26402f', kind: 'panel' }
     },
     { t: 'steps', mass: 0, edge: 3, w: 1.8, out: 0.9, n: 2 }
   ],

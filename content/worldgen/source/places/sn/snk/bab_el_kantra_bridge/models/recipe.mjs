@@ -10,7 +10,7 @@ export const site = {
   anchor: [6.618117460920099,36.36902799102185],
   heading: 3.08218,
   description: 'El Kantara bridge: one pale flat arch with an arcade of slender spandrel posts, a tall masonry pier and a smaller round arch beside it, over the Rhumel gorge.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -198,7 +198,8 @@ const design = {
     },
     { t: 'box', at: [-46,-30,0], size: [6,14,11.6], deg: 0, color: '93876f' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [3, 0.023044, 0], foot: -46, top: -2 }
 };
 
 export const surfaces = landmarkSurfaces(design);

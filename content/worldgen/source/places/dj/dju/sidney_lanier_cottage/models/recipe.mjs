@@ -26,7 +26,7 @@ const design = {
       of: { rect: [-1.75,12.1,16.1,11.6,0] },
       h: 4.7,
       floors: 1,
-      face: { style: 'cottage', bay: 3.6, w: 1, h: 0.4, sillAt: 0.42 },
+      face: { style: 'cottage', bay: 3.6, w: 1, h: 0.4, sillAt: 0.42, shutters: { color: '26402f', kind: 'louvre' } },
       faces: { "0": 'blank' },
       base: { h: 0.75, out: 0.05, color: 'b9b1a4' },
       cornice: 'eaves',
@@ -36,7 +36,7 @@ const design = {
       of: { rect: [-1.75,2.9,16.1,6.8,0] },
       h: 3.9,
       floors: 1,
-      face: { style: 'cottage', bay: 3.4, w: 1, h: 0.42, sillAt: 0.42 },
+      face: { style: 'cottage', bay: 3.4, w: 1, h: 0.42, sillAt: 0.42, shutters: { color: '26402f', kind: 'louvre' } },
       base: { h: 0.75, out: 0.05, color: 'b9b1a4' },
       cornice: 'eaves',
       roof: { type: 'hip', pitch: 24, over: 0.3 }
@@ -45,7 +45,7 @@ const design = {
       of: { rect: [3.55,-5,5.3,9.2,0] },
       h: 3.8,
       floors: 1,
-      face: { style: 'cottage', bay: 3, w: 0.95, h: 0.42, sillAt: 0.42 },
+      face: { style: 'cottage', bay: 3, w: 0.95, h: 0.42, sillAt: 0.42, shutters: { color: '26402f', kind: 'louvre' } },
       cornice: 'eaves',
       roof: { type: 'gable', dir: 90, pitch: 32, over: 0.3 }
     },
@@ -61,7 +61,7 @@ const design = {
       of: { rect: [3.45,-19,11,6.2,0] },
       h: 3.5,
       floors: 1,
-      face: { style: 'cottage', bay: 3.4, w: 1, h: 0.42, sillAt: 0.4 },
+      face: { style: 'cottage', bay: 3.4, w: 1, h: 0.42, sillAt: 0.4, shutters: { color: '26402f', kind: 'louvre' } },
       cornice: 'eaves',
       roof: { type: 'gable', dir: 0, pitch: 30, over: 0.3 }
     }

@@ -26,7 +26,17 @@ const design = {
       of: { ring: [[-7.5,7.1],[7.8,6.9],[7.8,-7.1],[-7.5,-7]] },
       h: 8.4,
       floors: [4.7,3.7],
-      face: { style: 'georgian', bay: 3.5, w: 1.1, h: 2.1, surround: 'lintel', trim: 'e9e6dc', frame: 'e9e6dc', lights: [3,4] },
+      face: {
+        style: 'georgian',
+        bay: 3.5,
+        w: 1.1,
+        h: 2.1,
+        surround: 'lintel',
+        trim: 'e9e6dc',
+        frame: 'e9e6dc',
+        lights: [3,4],
+        shutters: { color: '26402f', kind: 'louvre' }
+      },
       faces: { "0": 'blank' },
       base: { h: 1.2, out: 0.08 },
       cornice: 'classical',

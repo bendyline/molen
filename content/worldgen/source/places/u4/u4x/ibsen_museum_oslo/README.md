@@ -1,7 +1,7 @@
 # Ibsen Museum (Oslo)
 
-Ibsen Museum (Oslo) in Oslo, Norway. White upper stucco with rows of narrow lights and dark pitched roof above the mixed-use street.
+The building at Arbins gate 1 in Oslo where Henrik Ibsen lived, now the Ibsen Museum: an ornate 1890s corner block with pale stone base, red brick between white stripes and window frames, iron balconies, red museum windows and a curved gable at the sharp corner.
 
-Qualla ibsen-museum-oslo-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/u4/u4x/ibsen_museum_oslo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ibsen_museum_oslo`.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/u4/u4x/ibsen_museum_oslo/models/generate.mjs`, then import and rebuild runtime levels with `--ids=ibsen_museum_oslo`.

@@ -10,7 +10,7 @@ export const site = {
   anchor: [-76.713171,39.22146904],
   heading: 102.43956,
   description: 'Thomas Viaduct: eight round granite arches on a curve, with a flat buttress on every pier.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -38,7 +38,8 @@ const design = {
       tracks: 2
     }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [0.1, -0.010531, 0], foot: -22, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

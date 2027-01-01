@@ -10,7 +10,7 @@
     "longitude": -88.14010236,
     "latitude": 30.43035863
   },
-  "visualBrief": "An old-brick garden house with two-storey cast-iron lace galleries, steep gables, tall chimneys and a little copper-green porch roof.",
+  "visualBrief": "The Bellingrath Home of 1935 above the Fowl River near Mobile: a house of old brick round a paved courtyard with a fountain, a long low west wing, a high main range with a copper-hooded iron balcony in its south gable, an arched entrance gallery with iron lace, and a two-storey glazed veranda toward the river. Flat links and porches have copper roofs.",
   "referencePages": [
     "https://qualla.com/a/bellingrath-gardens-and-home-wp",
     "https://www.openstreetmap.org/way/176533247",
@@ -53,19 +53,19 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone_raw",
+        "graph": "plaster_lime",
         "roughness": 0.8,
         "metallic": 0
       },
       "block": {
         "slot": "trim",
-        "graph": "stone_limestone",
+        "graph": "plaster_lime",
         "roughness": 0.8,
         "metallic": 0
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "brick",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.89,
+    "errorMeters": 2.17,
     "module": "content/worldgen/source/places/dj/dj3/bellingrath_gardens_and_home/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -139,19 +139,19 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "brick",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -186,7 +186,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.77
+        "errorMeters": 0.97
       },
       "street": {
         "export": "street",
@@ -223,19 +223,19 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "brick",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -270,7 +270,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.24
+        "errorMeters": 0.31
       },
       "closeup": {
         "export": "closeup",
@@ -307,19 +307,19 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "roughness": 0.8,
             "metallic": 0
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "brick",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -366,32 +366,37 @@
   },
   "actualBounds": {
     "min": [
-      -17.1299991607666,
+      -12.670000076293945,
       -0.8999999761581421,
-      -6.090000152587891
+      -17.940000534057617
     ],
     "max": [
-      17.389999389648438,
-      12.600000381469727,
-      8.079999923706055
+      11.34000015258789,
+      11.899999618530273,
+      16.75
     ]
   },
   "size": [
-    34.51999855041504,
-    13.500000357627869,
-    14.170000076293945
+    24.010000228881836,
+    12.799999594688416,
+    34.69000053405762
   ],
   "mesh": {
-    "triangles": 12181,
-    "vertices": 24609,
-    "materials": 7,
-    "bytes": 1036360,
-    "sha256": "sha256:47f6dc03860fe91c6c21d74bcf8c87427071ee34ed5e9b148604fbdfae57a5d2"
+    "triangles": 30416,
+    "vertices": 60956,
+    "materials": 9,
+    "bytes": 2564536,
+    "sha256": "sha256:3d786aa49b60bf48486737a80f86dafc3b5a4948e516a2bc6cca9a2e62a82d35"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -405,17 +410,22 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     },
@@ -429,42 +439,42 @@
     {
       "name": "overview",
       "position": [
-        14.71,
-        15.56,
-        37.09
+        -21.33,
+        16.47,
+        38.27
       ],
       "lookAt": [
-        0.13,
-        5.85,
-        0.99
+        -0.66,
+        5.5,
+        -0.59
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -8.42,
-        12.16,
-        39.94
+        -40.6,
+        12.64,
+        20.3
       ],
       "lookAt": [
-        0.13,
-        5.85,
-        0.99
+        -0.66,
+        5.5,
+        -0.59
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        24.31,
-        43.88,
-        25.24
+        -3.98,
+        47.11,
+        36.72
       ],
       "lookAt": [
-        0.13,
-        5.85,
-        0.99
+        -0.66,
+        5.5,
+        -0.59
       ],
       "fov": 50
     }
@@ -474,11 +484,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.129999999999999,
-        5.85,
-        0.9949999999999997
+        -0.665,
+        5.5,
+        -0.5949999999999989
       ]
     },
-    "cameraYaw": 0.18397243543875247
+    "cameraYaw": -0.6886921905584122
   }
 }

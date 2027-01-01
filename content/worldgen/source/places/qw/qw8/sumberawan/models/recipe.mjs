@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'sumberawan',
   title: 'Sumberawan',
-  anchor: [112.652,-7.85722],
-  heading: -36,
+  anchor: [112.644815,-7.855354],
+  heading: -0.43,
   description: 'A Buddhist stupa of the Majapahit period on the slopes of Mount Arjuno in East Java. A stepped square base of dark stone carries a smaller square stage and a banded bell that ends in a flat broken top.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };

@@ -1,6 +1,6 @@
 # Monkwearmouth Railway Bridge
 
-Monkwearmouth Railway Bridge: two grey bowstring plate ribs with rows of oval holes beside the tracks, stone pylons at their ends and arched stone approaches.
+Monkwearmouth Railway Bridge: two grey bowstring plate ribs with rows of oval holes beside the tracks, stone pylons at their ends and arched stone approaches, the longer one on the south bank. The iron span is set over the river as the open height survey shows it.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

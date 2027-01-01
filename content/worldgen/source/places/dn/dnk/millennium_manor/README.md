@@ -1,6 +1,6 @@
 # Millennium Manor
 
-Millennium Manor in Alcoa, a house built by hand of pink Tennessee marble: thick coursed walls, round-arched doors and windows and a stone vault for a roof.
+Millennium Manor in Alcoa, Tennessee, built by hand by William Nicholson and his wife from pink Tennessee marble and cement between 1937 and 1946 to last a thousand years: thick stone walls with round arches under a pale vaulted concrete roof, and a flat stone terrace along one side.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

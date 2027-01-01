@@ -31,7 +31,7 @@ const design = {
   masses: [
     { of: 'plan', h: 5.6, floors: 1, face: 'blank', base: false, cornice: 'band', roof: { type: 'flat', parapet: 0.4 } },
     {
-      of: { rect: [2,-4,27,24,-8] },
+      of: { rect: [2,-4,27,24,8] },
       h: 9.8,
       y: 0.02,
       face: { style: 'ribbon', h: 0.1 },

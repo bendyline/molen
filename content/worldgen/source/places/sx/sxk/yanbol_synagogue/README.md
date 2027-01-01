@@ -1,6 +1,6 @@
 # Yanbol Synagogue
 
-Synagogue in Balat hidden behind a narrow street front: a pale carved stone arch round a tall light blue door with an iron-railed opening above, and a tiled hall behind.
+Yanbol Synagogue in Balat: only a pale carved stone gate with a tall light blue door shows in the row of shops on Lavanta Street; behind it a passage leads to the plain hall under a tiled roof in the middle of the block. Gate, passage and hall follow the mapped outline; the hall itself is not shown by a free photograph and its windows and height are estimates.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

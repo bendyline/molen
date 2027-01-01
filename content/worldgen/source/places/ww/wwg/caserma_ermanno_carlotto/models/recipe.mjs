@@ -82,7 +82,7 @@ const design = {
       out: 0.12
     },
     { t: 'clock', mass: 0, edge: 0, u: 0.5, y: 15.2, r: 0.8 },
-    { t: 'flag', at: [0,-7], y: 17, h: 5 },
+    { t: 'flag', at: [0,-6], y: 0, h: 21 },
     { t: 'door', mass: 0, edge: 0, u: 0.5, w: 2.4, h: 3.3, head: 'round', steps: 2 }
   ],
   bury: 0.9

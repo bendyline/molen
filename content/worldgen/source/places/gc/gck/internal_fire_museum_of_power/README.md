@@ -1,6 +1,6 @@
 # Internal Fire Museum of Power
 
-The Internal Fire Museum of Power at Tan-y-Groes in Ceredigion: plain engine halls clad in corrugated steel sheet, with low gabled roofs and green doors, with exhaust pipes from the working engines.
+The Internal Fire Museum of Power at Tan-y-Groes: long low engine halls of pale corrugated sheet with blue-grey sliding doors and rooflights, black exhaust stacks, and a red-wheeled stationary engine on the grass by the entrance.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

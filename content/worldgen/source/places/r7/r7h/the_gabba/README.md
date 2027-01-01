@@ -1,11 +1,7 @@
 # The Gabba
 
-The Gabba — Pale scalloped membrane edge with broad exposed dark radial roof frames over the oval playing field.
+The Gabba, the Brisbane Cricket Ground: a continuous ring of stands around the oval field, a white scalloped roof on dark frames and tall light towers.
 
-Qualla the-gabba-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/r7/r7h/the_gabba/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_gabba`.
-
-## Exterior revision
-
-Pale scalloped membrane edge with broad exposed dark radial roof frames over the oval playing field. Visible stand finishes and profiles follow the photograph, including its historical period where applicable. Structural depths, spacing, secondary elevations and colors are approximate. Field center and heading retained. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/r7/r7h/the_gabba/models/generate.mjs`, then import and rebuild runtime levels with `--ids=the_gabba`.

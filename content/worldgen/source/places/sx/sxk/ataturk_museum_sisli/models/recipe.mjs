@@ -79,7 +79,7 @@ const design = {
     {
       t: 'sign',
       at: [-8.8,-2.45],
-      deg: 270,
+      deg: 90,
       y: 3.75,
       text: 'ATATURK\nVATANIN KURTULUSUNU\n1919 SENESINDE\nBU EVDE HAZIRLADI',
       h: 0.13,

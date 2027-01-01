@@ -169,7 +169,7 @@ const design = {
     { t: 'rods', near: 1, color: '5a4030', lines: [[[-9.4,0,-13.8],[-9.4,3.1,-13.8],0.09]] },
     { t: 'rods', near: 1, color: '5a4030', lines: [[[-4.6,0,-13.8],[-4.6,3.1,-13.8],0.09]] },
     { t: 'rods', near: 1, color: '5a4030', lines: [[[-0.2,0,-13.8],[-0.2,3.1,-13.8],0.09]] },
-    { t: 'door', mass: 0, edge: 0, x: -1, w: 2.6, h: 3.2, color: '2a140e' },
+    { t: 'door', mass: 0, edge: 0, x: 20, w: 2.6, h: 3.2, color: '2a140e' },
     { t: 'box', at: [-7,0,-16.4], size: [7,0.5,2.4], color: '9a948a', slot: 'base', deg: 0 },
     { t: 'box', at: [-7,9.4,-18.4], size: [4.6,0.35,1], color: 'c9a046', slot: 'trim', deg: 0 },
     {

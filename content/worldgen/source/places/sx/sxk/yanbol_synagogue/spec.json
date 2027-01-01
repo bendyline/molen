@@ -10,7 +10,7 @@
     "longitude": 28.94786889,
     "latitude": 41.03319859
   },
-  "visualBrief": "Synagogue in Balat hidden behind a narrow street front: a pale carved stone arch round a tall light blue door with an iron-railed opening above, and a tiled hall behind.",
+  "visualBrief": "Yanbol Synagogue in Balat: only a pale carved stone gate with a tall light blue door shows in the row of shops on Lavanta Street; behind it a passage leads to the plain hall under a tiled roof in the middle of the block. Gate, passage and hall follow the mapped outline; the hall itself is not shown by a free photograph and its windows and height are estimates.",
   "referencePages": [
     "https://qualla.com/a/yanbol-synagogue-wp",
     "https://commons.wikimedia.org/wiki/File:Yanbol_Synagogue_(1).jpg",
@@ -28,7 +28,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "brick",
+        "graph": "stone_limestone",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -64,7 +64,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_limestone",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 2.01,
+    "errorMeters": 1.73,
     "module": "content/worldgen/source/places/sx/sxk/yanbol_synagogue/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -114,7 +114,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stone_limestone",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -150,7 +150,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -185,7 +185,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.63
+        "errorMeters": 0.44
       },
       "street": {
         "export": "street",
@@ -198,7 +198,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stone_limestone",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -234,7 +234,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -269,7 +269,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.18
+        "errorMeters": 0.16
       },
       "closeup": {
         "export": "closeup",
@@ -282,7 +282,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stone_limestone",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -318,7 +318,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_limestone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -365,32 +365,42 @@
   },
   "actualBounds": {
     "min": [
-      -7,
+      -12.15503215789795,
       -0.8999999761581421,
-      -9.5
+      -13.16240119934082
     ],
     "max": [
-      7.900000095367432,
-      9.949153900146484,
-      9.899999618530273
+      9.029999732971191,
+      9.699999809265137,
+      10.800000190734863
     ]
   },
   "size": [
-    14.900000095367432,
-    10.849153876304626,
-    19.399999618530273
+    21.18503189086914,
+    10.599999785423279,
+    23.962401390075684
   ],
   "mesh": {
-    "triangles": 5720,
-    "vertices": 11568,
-    "materials": 5,
-    "bytes": 488424,
-    "sha256": "sha256:e17ac001aaabb474a37433f6b02fd5c1c1791b6faa3ed142e1f8d6c5232c3995"
+    "triangles": 5663,
+    "vertices": 11373,
+    "materials": 8,
+    "bytes": 482108,
+    "sha256": "sha256:fabce1465195d2fdcd4d2eded1bf6ccbebc65d9b7542607ef1c8a5035518413d"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -404,12 +414,17 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
       "uv": "repeats"
     }
@@ -418,42 +433,42 @@
     {
       "name": "overview",
       "position": [
-        26.48,
-        9.12,
-        0.2
+        27.54,
+        13.85,
+        14.29
       ],
       "lookAt": [
-        0.45,
-        4.52,
-        0.2
+        -1.56,
+        4.4,
+        -1.18
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        22.02,
-        8.66,
-        14.96
+        14.28,
+        9.81,
+        29.1
       ],
       "lookAt": [
-        0.45,
-        4.52,
-        0.2
+        -1.56,
+        4.4,
+        -1.18
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        22.06,
-        30.59,
-        -8.94
+        27.18,
+        36.45,
+        1.37
       ],
       "lookAt": [
-        0.45,
-        4.52,
-        0.2
+        -1.56,
+        4.4,
+        -1.18
       ],
       "fov": 50
     }
@@ -463,11 +478,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.44999999999999973,
-        4.524576928890869,
-        0.1999999999999993
+        -1.5625158661685683,
+        4.3999999999999995,
+        -1.1812005321137091
       ]
     },
-    "cameraYaw": 1.3707963267948966
+    "cameraYaw": 0.8821041362364843
   }
 }

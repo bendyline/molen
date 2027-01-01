@@ -1,6 +1,6 @@
 # Bastei
 
-The Bastei Bridge in Saxon Switzerland, the sandstone footbridge of 1851 that carries the path on seven arches between free-standing rock towers high above the Elbe.
+The Bastei in Saxon Switzerland: the stone footbridge of 1851 on round arches between tall free-standing towers of pale bedded sandstone, high above the Elbe.
 
 Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

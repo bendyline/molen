@@ -46,7 +46,8 @@ const design = {
       surround: 'lintel',
       lights: [2,1],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -59,7 +60,8 @@ const design = {
       surround: 'lintel',
       lights: [2,1],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -72,7 +74,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -85,7 +88,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -98,7 +102,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -111,7 +116,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -124,7 +130,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'boxes',
@@ -144,7 +151,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -157,7 +165,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'boxes',
@@ -177,7 +186,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -190,7 +200,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'boxes',
@@ -272,7 +283,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -285,7 +297,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'boxes',
@@ -305,7 +318,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -318,7 +332,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'boxes',
@@ -338,7 +353,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -351,7 +367,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -364,7 +381,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'boxes',
@@ -384,7 +402,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -397,7 +416,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'window',
@@ -410,7 +430,8 @@ const design = {
       surround: 'hood',
       lights: [2,2],
       frame: 'e0dac8',
-      trim: 'e0dac8'
+      trim: 'e0dac8',
+      shutters: { color: '24272b', kind: 'louvre' }
     },
     {
       t: 'boxes',

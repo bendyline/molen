@@ -56,7 +56,8 @@ const design = {
             trim: '8a3229',
             glass: '2c2523'
           }
-        }
+        },
+        shutters: { color: '4a3226', kind: 'louvre' }
       },
       base: false,
       cornice: 'none',
@@ -92,7 +93,8 @@ const design = {
             n: 1,
             sill: false
           }
-        }
+        },
+        shutters: { color: '4a3226', kind: 'louvre' }
       },
       base: false,
       courses: [1],
@@ -115,7 +117,8 @@ const design = {
         trim: '8a3229',
         glass: '2c2523',
         n: 2,
-        rows: { "0": null }
+        rows: { "0": null },
+        shutters: { color: '4a3226', kind: 'louvre' }
       },
       base: false,
       courses: [1],
@@ -146,7 +149,8 @@ const design = {
         surround: 'flat',
         trim: '8a3229',
         glass: '2c2523',
-        rows: { "0": null }
+        rows: { "0": null },
+        shutters: { color: '4a3226', kind: 'louvre' }
       },
       base: false,
       courses: [1],
@@ -167,7 +171,8 @@ const design = {
         surround: 'flat',
         trim: '8a3229',
         glass: '2c2523',
-        rows: { "0": null }
+        rows: { "0": null },
+        shutters: { color: '4a3226', kind: 'louvre' }
       },
       base: false,
       cornice: 'none',

@@ -27,7 +27,7 @@ const design = {
       h: 4,
       floors: 1,
       face: 'blank',
-      faces: { "2": { style: 'georgian', bay: 3, w: 1, h: 0.55 } },
+      faces: { "2": { style: 'georgian', bay: 3, w: 1, h: 0.55, shutters: { color: '26402f', kind: 'louvre' } } },
       base: { h: 0.5, out: 0.06 },
       cornice: 'simple',
       roof: { type: 'gable', pitch: 27, dir: 0, over: 0.4, gableColor: '9c5644' }
@@ -39,8 +39,8 @@ const design = {
       floors: 2,
       face: 'blank',
       faces: {
-        "1": { style: 'georgian', bay: 3.4, w: 1, h: 0.55, frame: 'eeeae0' },
-        "2": { style: 'georgian', bay: 3.4, w: 1, h: 0.55, frame: 'eeeae0' }
+        "1": { style: 'georgian', bay: 3.4, w: 1, h: 0.55, frame: 'eeeae0', shutters: { color: '26402f', kind: 'louvre' } },
+        "2": { style: 'georgian', bay: 3.4, w: 1, h: 0.55, frame: 'eeeae0', shutters: { color: '26402f', kind: 'louvre' } }
       },
       base: { h: 0.5, out: 0.06 },
       cornice: 'classical',
@@ -52,7 +52,7 @@ const design = {
       y: 0.04,
       h: 3.2,
       floors: 1,
-      face: { style: 'georgian', bay: 3, w: 0.9, h: 0.5 },
+      face: { style: 'georgian', bay: 3, w: 0.9, h: 0.5, shutters: { color: '26402f', kind: 'louvre' } },
       cornice: 'simple',
       roof: { type: 'shed', pitch: 15, down: 270 }
     },

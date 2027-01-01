@@ -10,7 +10,7 @@ export const site = {
   anchor: [13.09022645,52.41346326],
   heading: 0.38453,
   description: 'Glienicke Bridge: pale green steel trusses whose upper chord swoops up to a portal with an arch and little posts over each river pier.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -475,7 +475,8 @@ const design = {
     { t: 'box', at: [-76,-8.6,0], size: [3,8,18], deg: 0, color: '8d7560' },
     { t: 'box', at: [76,-8.6,0], size: [3,8,18], deg: 0, color: '8d7560' }
   ],
-  bury: 0.9
+  bury: 0.9,
+  raise: { by: [1.15, 0.012751, 0], foot: -9, top: -2 }
 };
 
 export const surfaces = landmarkSurfaces(design);

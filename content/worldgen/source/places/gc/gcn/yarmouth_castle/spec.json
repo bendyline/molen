@@ -10,7 +10,7 @@
     "longitude": -1.50007897,
     "latitude": 50.70640679
   },
-  "visualBrief": "Yarmouth Castle: the squat square Tudor fort on the Solent shore, sheer grey-green stone walls with a plain parapet, a few low gun ports, the open gun platform with cannon on the sea side and tiled lodgings behind.",
+  "visualBrief": "Yarmouth Castle on the Solent shore: a low square Tudor fort with sheer grey-green stone walls rising from the sea, a grassed gun platform with railings, cannon and a tall white flagpole, and behind it a stone lodging under a red tile roof with the arched entrance.",
   "referencePages": [
     "https://qualla.com/a/yarmouth-castle-wp",
     "https://commons.wikimedia.org/wiki/File:Yarmouth_-_Harbour_with_Castle.jpg",
@@ -23,7 +23,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_drywall",
+        "graph": "stone_ashlar",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -41,9 +41,9 @@
       },
       "roof2": {
         "slot": "roof",
-        "graph": "metal_painted",
+        "graph": "gravel",
         "roughness": 0.6,
-        "metallic": 0.2
+        "metallic": 0
       },
       "flat": {
         "slot": "roof",
@@ -65,7 +65,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_drywall",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.5,
+    "errorMeters": 1.24,
     "module": "content/worldgen/source/places/gc/gcn/yarmouth_castle/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -109,7 +109,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -127,9 +127,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -151,7 +151,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -186,14 +186,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.3
+        "errorMeters": 0.58
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -211,9 +211,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -235,7 +235,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -277,7 +277,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "stone_ashlar",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -295,9 +295,9 @@
           },
           "roof2": {
             "slot": "roof",
-            "graph": "metal_painted",
+            "graph": "gravel",
             "roughness": 0.6,
-            "metallic": 0.2
+            "metallic": 0
           },
           "flat": {
             "slot": "roof",
@@ -319,7 +319,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_drywall",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -366,37 +366,37 @@
   },
   "actualBounds": {
     "min": [
-      -15.550000190734863,
-      -0.8999999761581421,
-      -11.050000190734863
+      -15.10099983215332,
+      -2,
+      -10.609856605529785
     ],
     "max": [
-      14.850000381469727,
-      15.199999809265137,
-      10.720000267028809
+      14.640000343322754,
+      20,
+      7.983914852142334
     ]
   },
   "size": [
-    30.40000057220459,
-    16.09999978542328,
-    21.770000457763672
+    29.741000175476074,
+    22,
+    18.59377145767212
   ],
   "mesh": {
-    "triangles": 3700,
-    "vertices": 7418,
-    "materials": 6,
-    "bytes": 315260,
-    "sha256": "sha256:cf37c9e6e832d62eb0ff7a629ca77ea32012d4c253dfa260f9aad4bbb6a0d76d"
+    "triangles": 6508,
+    "vertices": 13046,
+    "materials": 8,
+    "bytes": 552436,
+    "sha256": "sha256:1971396e42c44a63480b48e2345386f39b2439df6cd179851cdfdf8aa24b02a3"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
-      "slot": "wall",
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -405,18 +405,28 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
@@ -424,42 +434,42 @@
     {
       "name": "overview",
       "position": [
-        -22.32,
-        19.83,
-        -35.32
+        -15.82,
+        21.22,
+        -44.15
       ],
       "lookAt": [
-        -0.35,
-        7.15,
-        -0.16
+        -0.23,
+        9,
+        -1.31
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        1.31,
-        13.48,
-        -40.08
+        10.55,
+        15.87,
+        -43.36
       ],
       "lookAt": [
-        -0.35,
-        7.15,
-        -0.16
+        -0.23,
+        9,
+        -1.31
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -29.5,
-        46.71,
-        -20.64
+        -25.38,
+        50.01,
+        -28.36
       ],
       "lookAt": [
-        -0.35,
-        7.15,
-        -0.16
+        -0.23,
+        9,
+        -1.31
       ],
       "fov": 50
     }
@@ -469,11 +479,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        -0.34999999999999964,
-        7.1499999999999995,
-        -0.16499999999999915
+        -0.23049999999999926,
+        9,
+        -1.3129707790997385
       ]
     },
-    "cameraYaw": 3.5000980142279783
+    "cameraYaw": 3.290658503988659
   }
 }

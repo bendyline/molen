@@ -10,7 +10,7 @@
     "longitude": 8.2599101,
     "latitude": 51.71247734
   },
-  "visualBrief": "The former abbey church of Liesborn, Sankt Cosmas und Damian: a pale stone Gothic church with tall traceried windows between buttresses, steep slate roofs, a polygonal choir and a massive square west tower with a green peaked roof.",
+  "visualBrief": "Liesborn Abbey: the tan sandstone Gothic church with a square west tower under a tall green copper pyramid, and beside it the white baroque abbey ranges with pale green window frames and corner stones, dark hipped roofs, a pedimented middle bay and a portal with gilded arms above a double stair.",
   "referencePages": [
     "https://qualla.com/a/liesborn-abbey-wp",
     "https://commons.wikimedia.org/wiki/File:Abtei_Liesborn_mit_Kirche_2009.JPG",
@@ -29,7 +29,7 @@
       },
       "wall2": {
         "slot": "wall",
-        "graph": "brick",
+        "graph": "stucco",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -65,7 +65,7 @@
       },
       "base": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "stone_sandstone",
         "roughness": 0.88,
         "metallic": 0
       },
@@ -100,7 +100,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.53,
+    "errorMeters": 2.15,
     "module": "content/worldgen/source/places/u1/u1j/liesborn_abbey/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -115,7 +115,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -151,7 +151,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_sandstone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -186,7 +186,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.64
+        "errorMeters": 0.99
       },
       "street": {
         "export": "street",
@@ -199,7 +199,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -235,7 +235,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_sandstone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -270,7 +270,7 @@
             "metallic": 0
           }
         },
-        "errorMeters": 0.14
+        "errorMeters": 0.38
       },
       "closeup": {
         "export": "closeup",
@@ -283,7 +283,7 @@
           },
           "wall2": {
             "slot": "wall",
-            "graph": "brick",
+            "graph": "stucco",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -319,7 +319,7 @@
           },
           "base": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "stone_sandstone",
             "roughness": 0.88,
             "metallic": 0
           },
@@ -366,31 +366,36 @@
   },
   "actualBounds": {
     "min": [
-      -15.645000457763672,
+      -47.56999969482422,
       -0.8999999761581421,
       -27.53499984741211
     ],
     "max": [
-      16.2450008392334,
-      46.75,
-      28.940000534057617
+      24.540000915527344,
+      41.75,
+      58.869998931884766
     ]
   },
   "size": [
-    31.89000129699707,
-    47.64999997615814,
-    56.47500038146973
+    72.11000061035156,
+    42.64999997615814,
+    86.40499877929688
   ],
   "mesh": {
-    "triangles": 9099,
-    "vertices": 18451,
-    "materials": 7,
-    "bytes": 777672,
-    "sha256": "sha256:01ebeaafbd91d930d8cf389ce38a48c13033d94eb1d7e8f57e716ff3c6361f96"
+    "triangles": 62613,
+    "vertices": 134433,
+    "materials": 8,
+    "bytes": 5595676,
+    "sha256": "sha256:913d8aeaa95be002543543d5541bfe9f968aef55c208a04a5ebdc787a19aa8d5"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -400,7 +405,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -410,7 +415,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "foundation",
       "uv": "repeats"
     },
@@ -429,42 +434,42 @@
     {
       "name": "overview",
       "position": [
-        -73.51,
-        45.67,
-        54.33
+        82.06,
+        56.73,
+        88.77
       ],
       "lookAt": [
-        0.3,
-        22.93,
-        0.7
+        -11.51,
+        20.43,
+        15.67
       ],
       "fov": 50
     },
     {
       "name": "profile",
       "position": [
-        -87.66,
-        36.86,
-        3.19
+        24.89,
+        39.47,
+        130.27
       ],
       "lookAt": [
-        0.3,
-        22.93,
-        0.7
+        -11.51,
+        20.43,
+        15.67
       ],
       "fov": 50
     },
     {
       "name": "above",
       "position": [
-        -36.79,
-        102.7,
-        62.22
+        89.16,
+        136.22,
+        42.8
       ],
       "lookAt": [
-        0.3,
-        22.93,
-        0.7
+        -11.51,
+        20.43,
+        15.67
       ],
       "fov": 50
     }
@@ -474,11 +479,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        0.3000000000000007,
-        22.925,
-        0.7024999999999988
+        -11.515,
+        20.425,
+        15.667499999999997
       ]
     },
-    "cameraYaw": -1.142477796076938
+    "cameraYaw": 0.7075712110370513
   }
 }

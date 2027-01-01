@@ -7,8 +7,8 @@ import {
 export const site = {
   id: 'cabot_s_pueblo_museum',
   title: 'Cabot\'s Pueblo Museum',
-  anchor: [-116.48204332,33.95828746],
-  heading: 17,
+  anchor: [-116.4815213,33.9580225],
+  heading: -1.570796,
   description: 'Hand-built Hopi-style pueblo of stacked, stepped adobe rooms with dark roof beams sticking out, small square windows and rough stone walls in front.',
   estimates: ["Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
 };
@@ -22,7 +22,7 @@ const plan = {
     z: -13.1,
     step: 6,
     nx: 7,
-    h: [1.9,1.6,1.3,1,0.8,0.5,0.4,1.3,1.1,0.8,0.5,0.2,-0.1,-0.2,0.8,0.5,0.3,0,-0.2,-0.3,-0.5,0.3,0.1,-0.1,-0.3,-0.4,-0.6,-0.8,-0.2,-0.3,-0.5,-0.6,-0.7,-0.9,-1,-0.6,-0.8,-0.9,-0.9,-1,-1.1,-1.2]
+    h: [1.9,1.5,1.2,0.8,0.6,0.3,0.1,1.3,1,0.7,0.4,0.2,0,-0.2,0.6,0.4,0.2,0,-0.1,-0.3,-0.5,0.2,0.1,-0.1,-0.2,-0.4,-0.6,-0.8,-0.1,-0.3,-0.4,-0.5,-0.7,-0.9,-1.1,-0.4,-0.6,-0.7,-0.8,-1,-1.2,-1.4]
   }
 };
 

@@ -10,7 +10,7 @@ export const site = {
   anchor: [-86.85256171,39.07522814],
   heading: 4.37388,
   description: 'Tulip Viaduct: a long, high rail trestle of dark rusty steel. Deep plate girders carry one open track on braced towers, each two bents with legs spread across the line, with longer girder spans between the towers. The number of towers (18), their spacing and the member sizes are estimated from the photographs.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -907,7 +907,8 @@ const design = {
     { t: 'box', at: [-352,-12,0], size: [4,9,7], deg: 0, color: '8f897d' },
     { t: 'box', at: [352,-12,0], size: [4,9,7], deg: 0, color: '8f897d' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [1.3, 0.003672, 0], foot: -41.67, top: -4 }
 };
 
 export const surfaces = landmarkSurfaces(design);

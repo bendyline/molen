@@ -1,6 +1,6 @@
 # Sweetwater Dam
 
-Sweetwater: a short, strongly curved pale wall with a dark line under its crest, a gated spillway block at the south end and a small red-capped intake tower in the lake. Tower and gate sizes are estimated.
+Sweetwater: a short, strongly curved pale wall with a dark line under its crest, a small red-capped intake tower with a footbridge in the lake and a long side channel spillway with cross struts beside its south end. Tower size and spillway depth are estimated.
 
 Walls and buildings are seated one by one on the published terrain heights round the anchor (Qualla world 2026-10). Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 

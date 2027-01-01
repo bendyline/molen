@@ -10,7 +10,7 @@
     "longitude": -101.0874606,
     "latitude": 47.2982981
   },
-  "visualBrief": "The rebuilt Fort Mandan of Lewis and Clark: a triangular stockade of tall weathered upright logs with pointed tops, a wide gate in the west side and low log huts inside.",
+  "visualBrief": "The rebuilt Fort Mandan of Lewis and Clark: a triangular stockade of upright logs with pointed tops and a wide gate, inside it low log huts whose plank roofs rise to the outer wall, with timber chimneys, around a small yard with a flagpole.",
   "referencePages": [
     "https://qualla.com/a/fort-mandan-wp",
     "https://www.openstreetmap.org/way/1530163351",
@@ -22,7 +22,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "wood_log",
+        "graph": "wood_vertical",
         "roughness": 0.86,
         "metallic": 0
       },
@@ -34,7 +34,7 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "shingle_cedar",
+        "graph": "wood_painted_lap",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -52,13 +52,13 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone_raw",
+        "graph": "wood_plain",
         "roughness": 0.8,
         "metallic": 0
       },
       "block": {
         "slot": "trim",
-        "graph": "stone_limestone",
+        "graph": "wood_log",
         "roughness": 0.8,
         "metallic": 0
       },
@@ -99,7 +99,7 @@
         "metallic": 0
       }
     },
-    "errorMeters": 1.79,
+    "errorMeters": 1.61,
     "module": "content/worldgen/source/places/cb/cb2/fort_mandan/models/recipe.mjs",
     "level": "skyline",
     "authoredLevels": {
@@ -108,7 +108,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "wood_log",
+            "graph": "wood_vertical",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -120,7 +120,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "shingle_cedar",
+            "graph": "wood_painted_lap",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -138,13 +138,13 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "wood_log",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -185,14 +185,14 @@
             "metallic": 0
           }
         },
-        "errorMeters": 1.07
+        "errorMeters": 0.94
       },
       "street": {
         "export": "street",
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "wood_log",
+            "graph": "wood_vertical",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -204,7 +204,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "shingle_cedar",
+            "graph": "wood_painted_lap",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -222,13 +222,13 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "wood_log",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -276,7 +276,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "wood_log",
+            "graph": "wood_vertical",
             "roughness": 0.86,
             "metallic": 0
           },
@@ -288,7 +288,7 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "shingle_cedar",
+            "graph": "wood_painted_lap",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -306,13 +306,13 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
+            "graph": "wood_plain",
             "roughness": 0.8,
             "metallic": 0
           },
           "block": {
             "slot": "trim",
-            "graph": "stone_limestone",
+            "graph": "wood_log",
             "roughness": 0.8,
             "metallic": 0
           },
@@ -365,42 +365,37 @@
   },
   "actualBounds": {
     "min": [
-      -13.352763175964355,
+      -13.312501907348633,
       -0.8999999761581421,
-      -10.543877601623535
+      -10.513511657714844
     ],
     "max": [
-      16.564443588256836,
-      8,
-      11.443841934204102
+      16.614442825317383,
+      7.599999904632568,
+      11.41347885131836
     ]
   },
   "size": [
-    29.91720676422119,
-    8.899999976158142,
-    21.987719535827637
+    29.926944732666016,
+    8.49999988079071,
+    21.926990509033203
   ],
   "mesh": {
-    "triangles": 5522,
-    "vertices": 11064,
-    "materials": 5,
-    "bytes": 467892,
-    "sha256": "sha256:b05967931e33b39babfeb85b1dfddf1a9b633037bdb737e398e1d359b24ce8e6"
+    "triangles": 9824,
+    "vertices": 19668,
+    "materials": 6,
+    "bytes": 829736,
+    "sha256": "sha256:dc5c5bd0a3d52e20df6a47189302f420ebee000aaabd43f3199c3ecdcb55b459"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -409,8 +404,18 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.storefront",
       "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
@@ -418,13 +423,13 @@
     {
       "name": "overview",
       "position": [
-        37.74,
-        15.17,
-        12.19
+        34.93,
+        18.07,
+        15.27
       ],
       "lookAt": [
-        1.61,
-        3.55,
+        1.65,
+        3.35,
         0.45
       ],
       "fov": 50
@@ -432,13 +437,13 @@
     {
       "name": "profile",
       "position": [
-        25.82,
-        9.83,
-        31.87
+        22.44,
+        9.63,
+        34.2
       ],
       "lookAt": [
-        1.61,
-        3.55,
+        1.65,
+        3.35,
         0.45
       ],
       "fov": 50
@@ -446,13 +451,13 @@
     {
       "name": "above",
       "position": [
-        33.25,
-        38.83,
-        -2.27
+        33.19,
+        38.38,
+        1.05
       ],
       "lookAt": [
-        1.61,
-        3.55,
+        1.65,
+        3.35,
         0.45
       ],
       "fov": 50
@@ -463,11 +468,11 @@
     "scale": 1,
     "focus": {
       "center": [
-        1.6058401125084432,
-        3.55,
-        0.44998208270722717
+        1.6509709941974604,
+        3.3499999999999996,
+        0.4499837628552008
       ]
     },
-    "cameraYaw": 1.0566370614359173
+    "cameraYaw": 0.9519173063162576
   }
 }

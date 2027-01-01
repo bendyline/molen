@@ -10,7 +10,7 @@ export const site = {
   anchor: [-89.0683282,17.15685449],
   heading: -2.33052,
   description: 'Hawkesworth Bridge: red braced steel towers, a one-lane timber deck with shallow edge trusses, and teal gate pylons with yellow caps.',
-  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]
+  estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones. The deck is fitted to the published ground at both banks; its true level was not measured."]
 };
 
 /** Mapped walls in the model frame, meters (OpenStreetMap, ODbL). */
@@ -163,7 +163,8 @@ const design = {
     { t: 'cable', from: [-42.7,11.5,3.3], to: [-80,0.3,3.3], r: 0.13, color: '4b3d38' },
     { t: 'cable', from: [42.7,11.5,3.3], to: [80,0.3,3.3], r: 0.13, color: '4b3d38' }
   ],
-  bury: 2.5
+  bury: 2.5,
+  raise: { by: [3.75, -0.001743, 0], foot: -9, top: -1.5 }
 };
 
 export const surfaces = landmarkSurfaces(design);

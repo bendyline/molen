@@ -7,7 +7,7 @@ import {
 export const site = {
   id: 'a_p_carter_store',
   title: 'A. P. Carter Store',
-  anchor: [-82.413153,36.668211],
+  anchor: [-82.4129178,36.6683907],
   heading: 0,
   description: 'A. P. Carter Store, now the Carter Family Museum in Maces Spring, Virginia: a small white frame store with two steep dark-shingled front gables, a recessed porch between them and a blue-gray metal roof.',
   estimates: ["Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones."]

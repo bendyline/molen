@@ -1,11 +1,7 @@
 # Zeppelin Mooring Mast, Recife
 
-Recife's broad-footed open lattice mooring mast rising to a narrow capped connector.
+Yellow steel mooring mast for airships: a square lattice shaft braced by three inclined lattice legs, with ring galleries and a small dark cap.
 
-Qualla mooring-mast-wp. Named physical feature
+Outline and wall positions follow the mapped building to a few centimeters. Heights, storeys, roof pitch, openings and colors are read from the credited photographs or estimated from them; elevations no photograph shows repeat the visible ones.
 
-See reference-observations.json for controls, sources and approximations. Rebuild from the repository root with `node content/worldgen/source/places/7n/7nx/mooring_mast/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mooring_mast`.
-
-## Exterior revision
-
-Ochre metal tower with four splayed stays, stacked open platforms and a much thinner central mast above the crown. The image or drawing constrains visible features. Positions, relative scale, tones, rear details and distances between elements are approximate. See the credited photograph in reference-observations.json.
+The recipe is a design for the landmark design kit ([DESIGN-KIT.md](../../../../DESIGN-KIT.md)): the mapped outline in `plan`, and volumes, roofs, walls and parts in `design`. See reference-observations.json for sources. Rebuild from the repository root with `node content/worldgen/source/places/7n/7nx/mooring_mast/models/generate.mjs`, then import and rebuild runtime levels with `--ids=mooring_mast`.
