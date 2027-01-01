@@ -145,12 +145,17 @@ describe('node helpers', () => {
         path.includes('/space_needle/') ||
         path.includes('/map_smock_windmill/'),
     );
-    const files = await Promise.all(
-      selected.map(async (path) => ({
-        path,
-        bytes: new Uint8Array(await readFile(join(source.dir, path))),
-      })),
-    );
+    // Read in groups: thousands of files at once run out of handles on Windows.
+    const files: { path: string; bytes: Uint8Array }[] = [];
+    for (let i = 0; i < selected.length; i += 256)
+      files.push(
+        ...(await Promise.all(
+          selected.slice(i, i + 256).map(async (path) => ({
+            path,
+            bytes: new Uint8Array(await readFile(join(source.dir, path))),
+          })),
+        )),
+      );
     const raw = files.reduce((total, file) => total + file.bytes.length, 0);
     const { bytes } = await createPack(files, { id: 'molen.worldgen.default', version: '1' });
     // Imported model geometry and repetitive documents both compress well.

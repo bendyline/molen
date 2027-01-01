@@ -2517,9 +2517,13 @@ function draw(plan, design, q) {
                 from[0] + (to[0] - from[0]) * t,
                 from[1] + (to[1] - from[1]) * t,
               ];
-            // Without windows the wall of a storey set flush on this one has a color of its own.
+            // Without windows the wall of a storey set flush on this one has a color of its own, so the
+            // parapet stops beside it: the longest free stretch stays, and where it is cheap its twin.
             let runs = q.win ? [[0, 1]] : open(F, F.length, y + p / 2, undefined, -0.05);
-            if (runs.length > 1) runs = [[runs[0][0], runs.at(-1)[1]]];
+            if (runs.length > 1) {
+              const long = max(...runs.map(([t0, t1]) => t1 - t0));
+              runs = runs.filter(([t0, t1]) => t1 - t0 > long * 0.95).slice(0, q.bare ? 2 : 1);
+            }
             for (const [t0, t1] of runs) {
               const whole = t0 === 0 && t1 === 1,
                 a = whole ? ring[i] : at(ring[i], ring[j], t0),
@@ -4421,7 +4425,7 @@ function draw(plan, design, q) {
       ring = ringAt(1);
     stages.forEach((share, k) => {
       const h = (f.h * share) / total;
-      ring = ringAt(shrink ** k);
+      ring = ringAt(Math.pow(shrink, k));
       const last = k === stages.length - 1;
       const plain = style(
         f.face ?? {
@@ -4477,8 +4481,8 @@ function draw(plan, design, q) {
         for (let i = 0; i < m; i++) {
           const a = ((i + (k % 2) * 0.5) / m) * 360 + (f.turn ?? 0),
             G = frameAt(
-              x + (W / 2) * shrink ** k * cos((a + 90) * RAD),
-              z + (W / 2) * shrink ** k * sin((a + 90) * RAD),
+              x + (W / 2) * Math.pow(shrink, k) * cos((a + 90) * RAD),
+              z + (W / 2) * Math.pow(shrink, k) * sin((a + 90) * RAD),
               a,
             );
           const ww = last && f.belfry ? min(W * 0.16, 1.3) : 0.45,
@@ -4558,7 +4562,7 @@ function draw(plan, design, q) {
       const cy =
           y0 + f.h * (f.clock.at ?? (f.belfry === false ? 0.86 : 1 - stages.at(-1) / total - 0.09)),
         cr = f.clock.r ?? W * 0.2;
-      const k = shrink ** max(0, stages.length - 2);
+      const k = Math.pow(shrink, max(0, stages.length - 2));
       if (sides === 4)
         ringAt(k).forEach((p, i, all) => {
           const F = wallFace(p, all[(i + 1) % 4]);
