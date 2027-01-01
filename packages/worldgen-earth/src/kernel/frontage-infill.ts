@@ -6,6 +6,7 @@ import {
   type TerrainBuildingFeature,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
+  transportWidth,
   WEB_MERCATOR_EARTH_RADIUS_METERS,
   waterwayWidth,
 } from '@bendyline/molen-terrain/kernel';
@@ -75,6 +76,12 @@ type Segment = {
   a: Vec2;
   b: Vec2;
   width: number;
+  /**
+   * Width the surface draws it at, where that is less: `width` goes by the basemap's broad class
+   * (12 m for a secondary street drawn 8 m wide). Lots keep their distance by `width`, while
+   * front paths and driveways run on to the curb that is drawn.
+   */
+  drawn: number;
   street: boolean;
   /** A street of the neighbourhood itself (LOCAL_STREETS), not a lane or a road through. */
   local: boolean;
@@ -306,6 +313,7 @@ export function inferBuildingFootprints(
     walkable = false,
     local = false,
     lane = false,
+    drawn = width,
   ): void => {
     for (let i = 1; i < line.length; i++) {
       let a = metric(line[i - 1] as Vec2),
@@ -322,7 +330,7 @@ export function inferBuildingFootprints(
         if (lane) known.lane = true;
         continue;
       }
-      const s = { a, b, width, street, local, lane, walkable, key, rank: 0 };
+      const s = { a, b, width, drawn, street, local, lane, walkable, key, rank: 0 };
       all.set(key, s);
       segments.add(s, [
         Math.min(a[0], b[0]) - width,
@@ -345,8 +353,9 @@ export function inferBuildingFootprints(
       r.class === 'path' &&
       ['sidewalk', 'footway', 'crossing', 'cycleway'].includes(r.subclass ?? '');
     const local = street && LOCAL_STREETS.has(r.subclass ?? r.class);
-    for (const line of r.lines)
-      addLine(line, roadWidth(r.class, r.width), street, walkable, local, lane);
+    const width = roadWidth(r.class, r.width);
+    const drawn = street || lane ? Math.min(width, transportWidth(r)) : width;
+    for (const line of r.lines) addLine(line, width, street, walkable, local, lane, drawn);
   }
   for (const w of tile.water)
     for (const line of w.lines ?? []) addLine(line, waterwayWidth(w.class, w.width) + 8, false);
@@ -467,6 +476,8 @@ export function inferBuildingFootprints(
           }
         }
         const setback = front - (road.width / 2) * metricScale;
+        /** Where front paths and driveways start: just inside the curb, as the house's z. */
+        const curb = (road.drawn / 2) * metricScale - front + 0.02;
         const at = (x: number, z: number): Vec2 => [
           anchor[0] + ux * x + nx * (front + z),
           anchor[1] + uz * x + nz * (front + z),
@@ -686,7 +697,7 @@ export function inferBuildingFootprints(
                     parcel,
                     groundOutline: outline,
                     access: {
-                      from: at(door, nth ? near - 1 * scale : near - apron - 0.63),
+                      from: at(door, nth ? near - 1 * scale : curb),
                       to: at(door, near),
                       width: 1.2,
                       lift: 0.25,
@@ -812,7 +823,7 @@ export function inferBuildingFootprints(
               halfLot: (PITCH * scale) / 2 - 0.7,
               front: Math.max(-setback + 0.9, fenceFront - front),
               back: depth + 0.65,
-              curb: -setback + 0.02,
+              curb,
               hasGarage: plan.garage !== undefined,
               at,
               entrances: [
@@ -863,7 +874,7 @@ export function inferBuildingFootprints(
             groundOutline: envelope.outer,
             access: {
               ...access(entrance, garage),
-              from: at(entrance[0], -setback + 0.02),
+              from: at(entrance[0], curb),
               lift: garage ? 0.28 : 0.25,
             },
             ...(!garage && yard ? { yard } : {}),

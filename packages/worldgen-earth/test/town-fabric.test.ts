@@ -455,9 +455,10 @@ describe('invented streets follow the region', () => {
       expect(front).toBeGreaterThanOrEqual(0);
       const sides = [(front + 1) % 4, (front + 3) % 4].sort((a, b) => a - b);
       expect([...(house.partyEdges ?? [])].sort((a, b) => a - b)).toEqual(sides);
-      // Close to the street: a footway and a doorstep, not a front yard.
+      // Close to the street: a footway and a doorstep, not a front yard. The path starts at the
+      // curb of the 6 m street drawn here, 1 m inside the 8 m its lots allow for it.
       const from = house.access?.from as [number, number];
-      expect(span(from, to)).toBeLessThan(3);
+      expect(span(from, to)).toBeLessThan(4);
     }
   });
 

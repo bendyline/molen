@@ -286,7 +286,10 @@ land. A sidewalk then runs about 40 m past the last house, bridges gaps under ab
 skips stretches shorter than about 80 m. A tile without building footprints reads mapped
 residential land as built up, and a tile with no land data at all keeps sidewalks on every street.
 Where a sidewalk mapped as its own footway runs alongside a street, the inferred one on that side
-is left out (the curb stays). Streetlights, poles, hydrants and mailboxes stand only where there is
+is left out (the curb stays). A way tagged as a sidewalk counts up to 7 m behind the curb, across a
+planting strip; any other footway or cycle track counts only where the inferred sidewalk would lie
+(`terrainWalkReach`, which street trees and [walkers](ambient-life.md) read too). Gaps of up to 30 m
+in a mapped sidewalk, at a corner or a driveway, get no inferred stub. Streetlights, poles, hydrants and mailboxes stand only where there is
 a sidewalk. Living streets have none.
 
 Where a road continues into another feature (for example where its tags change at a bridge's
